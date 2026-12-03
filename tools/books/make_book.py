@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Build an exam study book (PDF) from shared chapters + the A2Z Prep question bank.
+
+Usage: python3 tools/books/make_book.py NTPC [NTPC ...]
+Output: study-material/<slug>-study-book.pdf
+"""
+import html, json, os, re, sys, random
+import markdown
+from pypdf import PdfReader
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+D = json.load(open(os.path.join(ROOT, 'tools', 'data.json'), encoding='utf-8'))
+G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
+OUT = os.path.join(ROOT, 'study-material')
+e = lambda s: html.escape(str(s), quote=True)
+
+import importlib.util
+spec = importlib.util.spec_from_file_location('build', os.path.join(ROOT, 'tools', 'build.py'))
+B = importlib.util.module_from_spec(spec)
+_argv = sys.argv; sys.argv = ['build.py']
+spec.loader.exec_module(B)  # reuse SLUG, SHORT, EXSUBJ, pay_range, agefull ... (does not build)
+sys.argv = _argv
+
+QA, RE, EN, GA, CO, CD = B.SUBJ
+SUBJ_TITLE = {QA: 'Mathematics', RE: 'General Intelligence & Reasoning', EN: 'English Language', GA: 'General Awareness & Science',
+              CO: 'Computer Knowledge', CD: 'Child Development & Pedagogy'}
+
+BOOKS = {
+    'NTPC': dict(chapters=['maths1', 'maths2', 'maths_short', 'reasoning', 'reasoning_more', 'ga1', 'ga2', 'ga_rapid'],
+                 practice={GA: 108, QA: 81, RE: 50},
+                 mock=dict(name='Model Paper: CBT 1', time='90 minutes', neg='1/3 mark per wrong answer',
+                           parts=[(GA, 40, 'General Awareness'), (QA, 30, 'Mathematics'), (RE, 30, 'General Intelligence & Reasoning')]),
+                 focus=[('Mathematics', 'Percentage, profit and loss, time and work, time–speed–distance, mensuration, simplification, ratio, average, SI/CI, number system.'),
+                        ('Reasoning', 'Series, coding–decoding, analogy, classification, seating arrangement, blood relations, direction, syllogism, Venn diagrams, calendar and clock.'),
+                        ('General Awareness', 'Current affairs is the single biggest block (about 6–13 of 40 in CBT 1 shifts of 2025), then polity, history, geography, science and static GK including railways.')]),
+}
+
+
+# ------------------------------------------------------------------ helpers
+def md(text):
+    return markdown.markdown(text, extensions=['tables', 'admonition', 'sane_lists'])
+
+
+def opt_html(q):
+    L = 'ABCDE'
+    return '<ol class="opts">' + ''.join(f'<li><b>({L[i]})</b> {e(o)}</li>' for i, o in enumerate(q['o'])) + '</ol>'
+
+
+def qtext(q):
+    return e(q['q']).replace('\n', '<br>').replace('&lt;u&gt;', '<u>').replace('&lt;/u&gt;', '</u>')
+
+
+def q_block(q, n):
+    return f'<div class="q"><p><b>Q{n}.</b> {qtext(q)}</p>{opt_html(q)}</div>'
+
+
+def sol_block(q, n):
+    L = 'ABCDE'
+    extra = ''
+    if q.get('sc'):
+        extra += f' <span class="sc"><b>Shortcut:</b> {e(q["sc"])}</span>'
+    if q.get('tr'):
+        extra += f' <span class="tr"><b>Trap:</b> {e(q["tr"])}</span>'
+    return f'<div class="sol"><b>Q{n}. ({L[q["a"]]})</b> {e(q["m"])}{extra}</div>'
+
+
+def pick(code, subj, n, exclude, seed):
+    pool = [q for q in Q if code in q['ex'] and q['s'] == subj and q['id'] not in exclude]
+    # keep passage sets together and order by topic for practice
+    random.Random(seed).shuffle(pool)
+    out, seen_sets = [], set()
+    for q in pool:
+        if len(out) >= n:
+            break
+        if q.get('set'):
+            if q['set'] in seen_sets:
+                continue
+            grp = [x for x in Q if x.get('set') == q['set'] and code in x['ex']]
+            if len(out) + len(grp) > n:
+                continue
+            seen_sets.add(q['set']); out += grp
+        else:
+            out.append(q)
+    return out
+
+
+# ------------------------------------------------------------------ exam part (generated from site data)
+def exam_part(code, cfg):
+    g, s = G[code], S[code]
+    name = B.SHORT[code]
+    posts = ''.join(f'<tr><td>{e(p[0])}</td><td>{e(p[1])}</td><td>{e(p[2])}</td><td>{e(p[3])}</td></tr>' for p in g['posts'])
+    stages = ''
+    for st in s['stages']:
+        rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{B.num(r[1])}</td><td class="r">{B.num(r[2])}</td></tr>' for r in st['rows'])
+        stages += f'<h3>{e(st["name"])}</h3><p class="meta">Time: {e(st["time"])} · Negative marking: {e(st["neg"])}</p><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{rows}</tbody></table>'
+    syl = ''.join(f'<h3>{e(SUBJ_TITLE[sj])}</h3><p>{e(TOP[sj])}</p>' for sj in B.EXSUBJ[code])
+    focus = ''.join(f'<li><b>{e(a)}:</b> {e(b)}</li>' for a, b in cfg['focus'])
+    weight = ''
+    if s.get('weight'):
+        for sec, rows in s['weight'].items():
+            weight += f'<h3>{e(sec)}: questions per topic in recent papers</h3><table><thead><tr><th>Topic</th><th class="r">Questions</th></tr></thead><tbody>' + ''.join(
+                f'<tr><td>{e(r[0])}</td><td class="r">{r[1] if r[1] == r[2] else f"{r[1]}–{r[2]}"}</td></tr>' for r in rows) + '</tbody></table>'
+    sel = ''.join(f'<li>{e(x)}</li>' for x in g['select'])
+    return f'''<section class="chap"><h1 id="exam">Part 1 · Know the {e(name)} Exam</h1>
+<p class="lead">{e(g['full'])}. {e(g['about'])}</p>
+<h2>Who conducts it and how often</h2><p>{e(g['body'])}. {e(g['freq'])}. Official website: {e(g['site'])}. Latest cycle: {e(g['vac'])}.</p>
+<h2>Eligibility</h2><table><tbody><tr><th>Education</th><td>{e(g['qual'])}</td></tr><tr><th>Age</th><td>{e(B.agefull(g))} (General). {e(g['ageNote'])}</td></tr>
+<tr><th>Relaxation</th><td>{e(g.get('relax') or B.RELAX)}</td></tr></tbody></table>
+<h2>Posts and starting pay</h2><table><thead><tr><th>Post</th><th>Level / where</th><th>Pay level</th><th>Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table>
+<p class="small">Take-home pay is higher once DA, HRA and other allowances are added.</p>
+<h2>Selection process</h2><ol>{sel}</ol>
+<h2>Exam pattern</h2>{stages}
+<p class="small">{e(s['wsrc'])}</p>
+<h2>What recent papers focus on</h2><ul>{focus}</ul>{weight}
+<h2>Complete syllabus</h2>{syl}
+<h2>8-week study plan</h2>
+<table><thead><tr><th>Week</th><th>Mathematics</th><th>Reasoning</th><th>General Awareness</th></tr></thead><tbody>
+<tr><td>1</td><td>Number system, HCF–LCM, simplification</td><td>Alphabet test, analogy, classification</td><td>Ancient and medieval history</td></tr>
+<tr><td>2</td><td>Percentage, profit–loss–discount</td><td>Series, coding–decoding</td><td>Modern history and freedom struggle</td></tr>
+<tr><td>3</td><td>SI–CI, ratio, partnership, average, ages</td><td>Blood relations, direction, ranking</td><td>Polity</td></tr>
+<tr><td>4</td><td>Time and work, pipes, mixtures</td><td>Seating arrangement, puzzles</td><td>Geography (India and world)</td></tr>
+<tr><td>5</td><td>Time–speed–distance, trains, boats</td><td>Syllogism, Venn diagrams, statements</td><td>Economy and schemes</td></tr>
+<tr><td>6</td><td>Mensuration, algebra, geometry</td><td>Calendar, clock, dice, figures</td><td>Physics, chemistry</td></tr>
+<tr><td>7</td><td>Trigonometry, statistics, data interpretation</td><td>Mixed practice sets</td><td>Biology, static GK, railways, computers</td></tr>
+<tr><td>8</td><td>Practice sets and model paper</td><td>Practice sets and model paper</td><td>Current affairs (last 6–8 months) revision</td></tr>
+</tbody></table>
+<p>Every day: one timed practice set of 25 questions, then read every solution, including those you got right. Keep an error notebook and re-solve it every Sunday.</p>
+<h2>Exam-day strategy</h2><ul>
+<li>Negative marking is {e(s['stages'][0]['neg'])}: attempt a question only if you can eliminate at least two options.</li>
+<li>Do General Awareness first (fast, no calculation), then Reasoning, then Mathematics.</li>
+<li>Do not spend more than 60–70 seconds on any question in the first round; mark it and return.</li>
+<li>Keep the last 5 minutes to review marked questions.</li></ul>
+<h2>How to use this book</h2><p>Part 2 gives concept notes, formulas and worked examples for every syllabus topic, with the traps that cost marks. Part 3 gives practice sets in the style of recent papers, with full solutions. Part 4 is a full-length model paper with an answer key and explanations. All questions are original, written by studying the topics, style and difficulty of recent papers; they are not copied from past papers.</p>
+</section>'''
+
+
+def practice_part(code, cfg, used):
+    out = '<section class="chap"><h1 id="practice">Part 3 · Practice Sets with Solutions</h1><p class="lead">Questions in the style of recent papers. Attempt each set against the clock (about 40 seconds per question), then check the solutions.</p>'
+    for subj, n in cfg['practice'].items():
+        qs = pick(code, subj, n, used, seed=sum(map(ord, subj)))
+        qs.sort(key=lambda q: (q['t'], q.get('set') or '', q['id']))
+        used.update(q['id'] for q in qs)
+        # split into sets of up to 25
+        for si in range(0, len(qs), 25):
+            chunk = qs[si:si + 25]
+            title = f'{SUBJ_TITLE[subj]}: Set {si // 25 + 1}'
+            body = ''.join(q_block(q, i + 1) for i, q in enumerate(chunk))
+            sols = ''.join(sol_block(q, i + 1) for i, q in enumerate(chunk))
+            out += f'<h2>{e(title)}</h2><div class="qs">{body}</div><h3 class="solh">Answers and solutions: {e(title)}</h3><div class="sols">{sols}</div>'
+    return out + '</section>'
+
+
+def mock_part(code, cfg, used):
+    m = cfg['mock']
+    total = sum(p[1] for p in m['parts'])
+    out = f'<section class="chap"><h1 id="mock">Part 4 · {e(m["name"])}</h1><p class="lead">{total} questions · {e(m["time"])} · Negative marking: {e(m["neg"])}. Sit this paper in one go with a timer, then mark it with the key.</p>'
+    n, allq = 0, []
+    for subj, k, label in m['parts']:
+        qs = pick(code, subj, k, used, seed=7)
+        if len(qs) < k:  # top up from questions used in practice if the bank is short
+            qs += pick(code, subj, k - len(qs), {q['id'] for q in qs}, seed=11)
+        used.update(q['id'] for q in qs)
+        out += f'<h2>Section: {e(label)} ({len(qs)} questions)</h2><div class="qs">' + ''.join(q_block(q, n + i + 1) for i, q in enumerate(qs)) + '</div>'
+        allq += qs; n += len(qs)
+    L = 'ABCDE'
+    key = ''.join(f'<span>{i + 1}. {L[q["a"]]}</span>' for i, q in enumerate(allq))
+    out += f'<h2>Answer key</h2><div class="key">{key}</div><h2>Explanations</h2><div class="sols">' + ''.join(sol_block(q, i + 1) for i, q in enumerate(allq)) + '</div>'
+    out += '<h2>Score yourself</h2><p>Score = correct − (wrong × penalty). Note the topics of every wrong answer and go back to that topic in Part 2.</p></section>'
+    return out
+
+
+def notes_part(cfg):
+    html_ = ''
+    for ch in cfg['chapters']:
+        html_ += md(open(os.path.join(HERE, 'ch', ch + '.md'), encoding='utf-8').read())
+    # h1 → chapter sections; Part 2 heading first
+    html_ = re.sub(r'<h1>(.*?)</h1>', r'</section><section class="chap"><h1>\1</h1>', html_)
+    html_ = html_.replace('</section>', '', 1)
+    html_ = html_.replace('<h1>', '<p class="partlabel">Part 2 · Concept Notes and Worked Examples</p><h1>', 1)
+    return '<section class="chap">' + html_ + '</section>'
+
+
+def drills_part(code):
+    """Speed drills generated with computed answers, plus a topic checklist."""
+    rnd = random.Random(42)
+    items = []
+    pcts = [(12.5, '1/8'), (37.5, '3/8'), (62.5, '5/8'), (87.5, '7/8'), (25, '1/4'), (75, '3/4'), (20, '1/5'), (40, '2/5'), (16.66, '1/6'), (83.33, '5/6')]
+    from fractions import Fraction
+    for _ in range(12):
+        pc, fr = rnd.choice(pcts)
+        f = Fraction(fr)
+        base = f.denominator * rnd.randint(11, 99)
+        items.append((f'{B.num(pc) if pc not in (16.66, 83.33) else ("16⅔" if pc == 16.66 else "83⅓")}% of {base:,}', f'{int(f * base):,}'))
+    for _ in range(8):
+        n = rnd.choice([rnd.randint(41, 59), rnd.randint(91, 109), rnd.randrange(15, 96, 10)])
+        items.append((f'{n}²', f'{n * n:,}'))
+    for _ in range(6):
+        n = rnd.randint(12, 98)
+        items.append((f'{n} × 11', f'{n * 11:,}'))
+    for _ in range(6):
+        a, b = rnd.randint(5, 30), rnd.randint(5, 30)
+        items.append((f'Successive change +{a}% then −{b}%', f'{B.num(round(a - b - a * b / 100, 2))}%'))
+    for _ in range(8):
+        a, b = rnd.randint(12, 48), rnd.randint(12, 48)
+        if a == b: b += 1
+        items.append((f'Together: A alone {a} days, B alone {b} days', f'{B.num(round(a * b / (a + b), 2))} days'))
+    L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    rs = []
+    for _ in range(10):
+        c = rnd.choice(L)
+        rs.append((f'Opposite letter of {c} (A↔Z)', L[25 - L.index(c)]))
+    for _ in range(10):
+        kind = rnd.choice(['ap', 'gp', 'sq', 'sqp'])
+        if kind == 'ap':
+            a, d = rnd.randint(2, 40), rnd.randint(3, 17); seq = [a + i * d for i in range(6)]
+        elif kind == 'gp':
+            a, r = rnd.randint(2, 5), rnd.choice([2, 3]); seq = [a * r ** i for i in range(6)]
+        elif kind == 'sq':
+            a = rnd.randint(2, 9); seq = [(a + i) ** 2 for i in range(6)]
+        else:
+            a, k = rnd.randint(2, 8), rnd.choice([1, -1, 2]); seq = [(a + i) ** 2 + k for i in range(6)]
+        rs.append((', '.join(map(str, seq[:5])) + ', ?', str(seq[5])))
+    words = ['TRAIN', 'STATION', 'SIGNAL', 'TICKET', 'ENGINE', 'COACH', 'TRACK', 'GUARD', 'PLATFORM', 'RAILWAY']
+    for w in words:
+        k = rnd.choice([1, 2, -1])
+        rs.append((f'Code {w} by shifting each letter {"+" if k > 0 else "−"}{abs(k)}', ''.join(L[(L.index(ch) + k) % 26] for ch in w)))
+    def grid(xs, start):
+        return '<ol class="drill" start="%d">' % start + ''.join(f'<li>{e(q)} = ____</li>' for q, a in xs) + '</ol>'
+    def keyg(xs, start):
+        return '<div class="key">' + ''.join(f'<span>{start + i}. {e(a)}</span>' for i, (q, a) in enumerate(xs)) + '</div>'
+    checklist = ''
+    for sj in B.EXSUBJ[code]:
+        rows = ''.join(f'<tr><td>{e(t)}</td><td></td><td></td><td></td></tr>' for t in TOP[sj].split(' · '))
+        checklist += f'<h3>{e(SUBJ_TITLE[sj])}</h3><table class="check"><thead><tr><th>Topic</th><th>Notes read</th><th>Practised</th><th>Revised</th></tr></thead><tbody>{rows}</tbody></table>'
+    return f"""<section class="chap"><h1 id="drills">Speed Drills and Topic Checklist</h1>
+<p class="lead">Five minutes a day on these drills builds the calculation speed the exam needs. Write answers in pencil, check with the key, and repeat until each set takes under three minutes.</p>
+<h2>Calculation drills ({len(items)})</h2>{grid(items, 1)}
+<h2>Reasoning drills ({len(rs)})</h2>{grid(rs, len(items) + 1)}
+<h2>Answer key: drills</h2>{keyg(items, 1)}{keyg(rs, len(items) + 1)}
+<h2>Topic checklist</h2><p>Tick each column as you go. Every topic should have all three ticks before the exam.</p>{checklist}</section>"""
+
+
+CSS = '''@page{size:A4;margin:18mm 16mm 18mm 16mm}
+*{box-sizing:border-box}html{font-family:Inter,"DejaVu Sans",sans-serif;font-size:10.2pt;line-height:1.48;color:#141b34}
+h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;line-height:1.2;break-after:avoid}
+h1{font-size:21pt;margin:0 0 10pt;padding:10pt 12pt;background:#1d2a6b;color:#fff;border-radius:6pt}
+h2{font-size:13.5pt;margin:16pt 0 6pt;color:#1d2a6b;border-bottom:1.5pt solid #e0a100;padding-bottom:3pt}
+h3{font-size:11pt;margin:11pt 0 4pt}
+p{margin:0 0 6pt}ul,ol{margin:0 0 6pt;padding-left:16pt}li{margin:1pt 0}
+.chap{break-before:page}.lead{font-size:11pt;color:#3d4566}
+table{width:100%;border-collapse:collapse;margin:4pt 0 8pt;font-size:9.2pt;break-inside:auto}
+th,td{border:0.6pt solid #c9cde0;padding:3pt 5pt;text-align:left;vertical-align:top}th{background:#eef0f8}
+tr{break-inside:avoid}.r{text-align:right}
+.admonition{border:0.8pt solid #c9cde0;border-left:3.5pt solid #1d2a6b;border-radius:4pt;padding:5pt 8pt;margin:6pt 0;break-inside:avoid;background:#fafbfe}
+.admonition.tip{border-left-color:#e0a100;background:#fffaf0}
+.admonition-title{font-weight:700;margin-bottom:2pt;color:#1d2a6b}.admonition.tip .admonition-title{color:#7a4b00}
+.admonition p{margin:0 0 3pt}
+.q{break-inside:avoid;margin:0 0 7pt}.q p{margin:0 0 2pt}
+.opts{list-style:none;padding:0;margin:0 0 0 14pt;display:grid;grid-template-columns:1fr 1fr;gap:0 12pt}
+.sols{columns:2;column-gap:14pt;font-size:8.9pt}.sol{break-inside:avoid;margin:0 0 5pt}
+.sc,.tr{display:block;color:#3d4566}.solh{margin-top:10pt;color:#7a4b00}
+.key{display:grid;grid-template-columns:repeat(10,1fr);gap:2pt 6pt;font-size:9pt}
+.partlabel{font-size:9pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a4b00;margin:0 0 4pt}
+.drill{columns:2;column-gap:16pt;font-size:9.4pt;padding-left:22pt}.drill li{margin:2.5pt 0;break-inside:avoid}
+.check td{height:14pt}.check td:first-child{width:52%}
+.small{font-size:8.8pt;color:#545c79}.meta{font-size:9pt;color:#545c79;margin-bottom:3pt}
+.cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;background:#1d2a6b;color:#fff;margin:-18mm -16mm 0;padding:28mm 22mm}
+.cover .brand{font-weight:800;font-size:14pt;letter-spacing:.04em}.cover .brand b{color:#e0a100}
+.cover h1{background:none;padding:0;font-size:38pt;margin:0}.cover .sub{font-size:15pt;color:#cfd4ee}
+.cover .tag{font-size:11pt;color:#e0a100;font-weight:700}.cover .fine{font-size:9pt;color:#aab1d6}
+.toc{list-style:none;padding:0}.toc li{display:flex;gap:6pt;margin:2.5pt 0}.toc li.l1{font-weight:700;margin-top:8pt}
+.toc li.l2{padding-left:14pt;font-size:9.6pt}.toc .dots{flex:1;border-bottom:0.6pt dotted #9aa0bd;transform:translateY(-3pt)}
+'''
+
+
+def build(code):
+    cfg = BOOKS[code]
+    name = B.SHORT[code]
+    used = set()
+    body = exam_part(code, cfg) + notes_part(cfg) + drills_part(code) + practice_part(code, cfg, used) + mock_part(code, cfg, used)
+    # number h2s for TOC anchors
+    heads = []
+    def tag(m):
+        lvl, txt = m.group(1), m.group(3)
+        hid = f'h{len(heads)}'
+        heads.append((lvl, re.sub('<.*?>', '', txt), hid))
+        return f'<h{lvl} id="{hid}"{m.group(2)}>{txt}</h{lvl}>'
+    body = re.sub(r'<h([12])((?: [^>]*)?)>(.*?)</h\1>', lambda m: tag(m), body)
+    body = re.sub(r'<h([12]) id="(h\d+)" id="[^"]*"', r'<h\1 id="\2"', body)
+
+    def page_html(pages):
+        toc = ''.join(f'<li class="l{l}"><span>{html.escape(html.unescape(t))}</span><span class="dots"></span><span>{pages.get(i, "")}</span></li>'
+                      for l, t, i in heads if l == '1' or not t.startswith(('Answers and', 'Section:')))
+        cover = f'''<section class="cover"><div class="brand">A<b>2</b>Z PREP</div>
+<div><p class="tag">FREE STUDY BOOK · 2026–27</p><h1>{e(name)}</h1><p class="sub">Complete syllabus notes, worked examples, recent-pattern practice sets and a full model paper</p></div>
+<div class="fine">www.a2zprep.in · Every exam. Every topic. Expert-checked.<br>Free to read, print and share. Exam details change every cycle; confirm with the official notice.</div></section>'''
+        return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}<section class="chap"><h1>Contents</h1><ul class="toc">{toc}</ul></section>{body}</body></html>'
+
+    os.makedirs(OUT, exist_ok=True)
+    pdf = os.path.join(OUT, f'{B.SLUG[code]}-study-book.pdf')
+    tmp = os.path.join(OUT, '_tmp.html')
+    footer = f'<div style="font-size:7pt;color:#7b82a3;width:100%;padding:0 16mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif"><span>A2Z Prep · {e(name)} Study Book · www.a2zprep.in</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+    pages = {}
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        pg = br.new_page()
+        for _ in range(2):
+            open(tmp, 'w', encoding='utf-8').write(page_html(pages))
+            pg.goto('file://' + tmp)
+            pg.pdf(path=pdf, format='A4', print_background=True, display_header_footer=True,
+                   header_template='<span></span>', footer_template=footer,
+                   margin=dict(top='18mm', bottom='18mm', left='16mm', right='16mm'))
+            # find the page of each heading
+            texts = [re.sub(r'\s+', ' ', (pg_.extract_text() or '')) for pg_ in PdfReader(pdf).pages]
+            pages, start = {}, 2
+            for lvl, t, hid in heads:
+                key = re.sub(r'\s+', ' ', html.unescape(t)).strip()[:40]
+                for k in range(start, len(texts)):
+                    if key in texts[k]:
+                        pages[hid] = k + 1; start = k
+                        break
+        br.close()
+    os.remove(tmp)
+    n = len(PdfReader(pdf).pages)
+    print(f'{code}: {pdf} — {n} pages, {len(used)} questions')
+    return pdf, n
+
+
+if __name__ == '__main__':
+    for c in sys.argv[1:] or ['NTPC']:
+        build(c)

@@ -52,6 +52,7 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
+BOOKS = {k: f'/study-material/{v}-study-book.pdf' for k, v in SLUG.items() if os.path.exists(os.path.join(ROOT, 'study-material', f'{v}-study-book.pdf'))}
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -233,7 +234,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam guides</h2><ul class="two">{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
-<div><h2>Study</h2><ul><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Study</h2><ul><li><a href="/study-material/">Free study books (PDF)</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -373,7 +374,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     subj = EXSUBJ[k][0]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            f'<a href="{subj_url(subj)}">Practice questions</a><a href="/eligibility-checker/">Am I eligible?</a></div>')
+            f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
 
 
 def build_upcoming():
@@ -512,7 +513,7 @@ def build_guides():
 <div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
-<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns"><a class="btn" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
+<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
@@ -582,6 +583,31 @@ def build_syllabus():
                              'Latest syllabus and exam pattern for SSC, RRB, SBI and IBPS exams, CTET, Agniveer, Kerala PSC LDC, TNPSC Group 4 and UP Police Constable.',
                              body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus')], nav='/syllabus/'))
 
+
+
+def build_study():
+    from pypdf import PdfReader
+    cards = ''
+    for k in ORDER:
+        if k in BOOKS:
+            f = os.path.join(ROOT, BOOKS[k].lstrip('/'))
+            n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
+            cards += f'''<article class="card"><div class="top"><h3>{SHORT[k]} Study Book</h3><span class="badge">{n} pages · PDF</span></div>
+<p>Full syllabus notes with formulas and worked examples, speed drills, practice sets in the style of recent papers with solutions, and a full model paper with answer key.</p>
+<div class="links"><a class="pri" href="{BOOKS[k]}" download>Download free ({mb:.1f} MB)</a><a href="/{SLUG[k]}/">Exam guide</a></div></article>'''
+    first = {}
+    for u in sorted(UPC, key=lambda u: u['d']):
+        first.setdefault(u['code'], u['d'])
+    soon = ', '.join(SHORT[k] for k in sorted((k for k in ORDER if k not in BOOKS), key=lambda k: (first.get(k, '9999'), ORDER.index(k))))
+    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Free study material</p><h1>Free Study Books (PDF) for Government Exams</h1>
+<p class="lead">Complete exam books you can download, print and share: syllabus notes, worked examples, practice sets in the style of recent papers with full solutions, and a model paper. Free, no sign-up.</p>
+<p class="updated">Last updated {UPDATED}</p></div>
+<div class="grid3">{cards}</div>
+<div class="panel"><h2>Coming next</h2><p style="margin-top:6px">Books are being added in order of upcoming exam dates. Next: {e(soon)}.</p><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">See upcoming exam dates →</a></p></div>
+<p class="muted small">All questions are original, written to match the topics, style and difficulty of recent papers. Exam details change every cycle; confirm with the official notice.</p></div></section>'''
+    write('/study-material/', page('/study-material/', 'Free Study Material PDF for Govt Exams | A2Z Prep',
+                                   'Download free study books (PDF) for government exams: full syllabus notes, worked examples, practice sets with solutions and a model paper. Starting with RRB NTPC.',
+                                   body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material')], nav='/practice/'))
 
 # ---------------------------------------------------------------- PRACTICE
 def build_practice():
@@ -715,5 +741,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_meta()
+    build_home(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
     print(f'Built {len(PAGES)} pages')
