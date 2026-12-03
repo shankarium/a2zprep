@@ -503,6 +503,7 @@ def build_guides():
 <div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}</div>
+{papers_html(k)}
 {faq_html}
 <div class="panel"><h2>Related exams</h2><ul class="clean" style="margin-top:8px">{rel}</ul></div>
 </div>
@@ -527,6 +528,25 @@ def build_guides():
 
 
 # ---------------------------------------------------------------- SYLLABUS
+def official_html(k):
+    off = S[k].get('official')
+    if not off:
+        return ''
+    cols = ''.join(f'<div><h3>{e(sj)}</h3><ul class="clean">' + ''.join(f'<li>{e(it)}</li>' for it in its) + '</ul></div>' for sj, its in off.items())
+    book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}" download>Every point is covered in the free {SHORT[k]} study book (PDF) →</a></p>' if k in BOOKS else ''
+    return (f'<div class="panel"><h2>Official {SHORT[k]} syllabus (as in the notification)</h2><div class="grid3" style="margin-top:8px">{cols}</div>{book}'
+            f'<p class="muted small" style="margin-top:6px">Source: <a href="{e(S[k]["officialSrc"][1])}" rel="nofollow noopener" target="_blank">{e(S[k]["officialSrc"][0])}</a></p></div>')
+
+
+def papers_html(k):
+    ps = G[k].get('papers')
+    if not ps:
+        return ''
+    li = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in ps)
+    return (f'<div class="panel"><h2>{SHORT[k]} previous year question papers</h2><p style="margin-top:6px">Free past papers hosted by other sites. Solve them under exam conditions to learn which topics repeat.</p>'
+            f'<ul class="clean" style="margin-top:8px">{li}</ul></div>')
+
+
 def build_syllabus():
     for k in ORDER:
         x, slug = S[k], SLUG[k]
@@ -569,7 +589,7 @@ def build_syllabus():
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid2">{stages}</div>
 {weight}
-<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}{f'<p class="muted small" style="margin-top:14px">{e(x["note"])}</p>' if x.get('note') else ''}</div>
+{official_html(k)}{papers_html(k)}<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}{f'<p class="muted small" style="margin-top:14px">{e(x["note"])}</p>' if x.get('note') else ''}</div>
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''

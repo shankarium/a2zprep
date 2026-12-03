@@ -29,7 +29,7 @@ SUBJ_TITLE = {QA: 'Mathematics', RE: 'General Intelligence & Reasoning', EN: 'En
               CO: 'Computer Knowledge', CD: 'Child Development & Pedagogy'}
 
 BOOKS = {
-    'NTPC': dict(chapters=['maths1', 'maths2', 'maths_short', 'reasoning', 'reasoning_more', 'ga1', 'ga2', 'ga_rapid'],
+    'NTPC': dict(chapters=['maths1', 'maths_dec', 'maths2', 'maths_short', 'reasoning', 'reasoning_gaps', 'reasoning_more', 'ga1', 'ga2', 'ga3', 'ga_rapid'],
                  practice={GA: 108, QA: 81, RE: 50},
                  mock=dict(name='Model Paper: CBT 1', time='90 minutes', neg='1/3 mark per wrong answer',
                            parts=[(GA, 40, 'General Awareness'), (QA, 30, 'Mathematics'), (RE, 30, 'General Intelligence & Reasoning')]),
@@ -37,6 +37,37 @@ BOOKS = {
                         ('Reasoning', 'Series, coding–decoding, analogy, classification, seating arrangement, blood relations, direction, syllogism, Venn diagrams, calendar and clock.'),
                         ('General Awareness', 'Current affairs is the single biggest block (about 6–13 of 40 in CBT 1 shifts of 2025), then polity, history, geography, science and static GK including railways.')]),
 }
+
+COVER = {'NTPC': {
+ 'Number System': ['Number System'], 'Decimals and Fractions': ['Decimals and Fractions', 'Simplification (BODMAS)'],
+ 'LCM and HCF': ['HCF and LCM'], 'Ratio and Proportions': ['Ratio and Proportion', 'Partnership', 'Mixture and Alligation'],
+ 'Percentage': ['Percentage'], 'Mensuration': ['Mensuration: 2D Figures', 'Mensuration: 3D Solids'],
+ 'Time and Work': ['Time and Work', 'Pipes and Cisterns'], 'Time and Distance': ['Time, Speed and Distance', 'Problems on Trains', 'Boats and Streams'],
+ 'Simple and Compound Interest': ['Simple and Compound Interest'], 'Profit and Loss': ['Profit, Loss and Discount'],
+ 'Elementary Algebra': ['Algebra', 'Surds, Indices and Square Roots'], 'Geometry and Trigonometry': ['Geometry', 'Trigonometry', 'Heights and Distances'],
+ 'Elementary Statistics': ['Statistics', 'Average', 'Data Interpretation'],
+ 'Analogies': ['Analogy'], 'Completion of Number and Alphabetical Series': ['Number Series and Missing Numbers', 'Letter and Alphanumeric Series'],
+ 'Coding and Decoding': ['Coding–Decoding'], 'Mathematical Operations': ['Mathematical Operations'],
+ 'Similarities and Differences': ['Classification (Odd One Out)', 'Analogy'], 'Relationships': ['Blood Relations'],
+ 'Analytical Reasoning': ['Seating Arrangement', 'Order and Ranking', 'Direction Sense'], 'Syllogism': ['Syllogism'],
+ 'Jumbling': ['Jumbling (Word Formation and Logical Order)'], 'Venn Diagrams': ['Venn Diagrams (Relations)'], 'Puzzles': ['Puzzles'],
+ 'Data Sufficiency': ['Data Sufficiency'], 'Statement and Conclusion': ['Statement and Conclusion / Assumption / Course of Action'],
+ 'Statement and Courses of Action': ['Statement and Conclusion / Assumption / Course of Action'], 'Decision Making': ['Decision Making'],
+ 'Maps': ['Maps'], 'Interpretation of Graphs': ['Interpretation of Graphs (Reasoning)'],
+ 'Current Events of National and International Importance': ['Current Affairs: How to Cover Them'],
+ 'Games and Sports': ['Games and Sports', 'Static GK'], 'Art and Culture of India': ['Art, Culture and Monuments of India', 'Static GK'],
+ 'Indian Literature': ['Indian Literature'], 'Monuments and Places of India': ['Art, Culture and Monuments of India'],
+ 'General Science and Life Science (up to Class 10 CBSE)': ['Physics', 'Chemistry', 'Biology'],
+ 'History of India and Freedom Struggle': ['Ancient India', 'Medieval India', 'Modern India and the Freedom Struggle'],
+ 'Physical, Social and Economic Geography of India and World': ['Indian Geography', 'World Geography'],
+ 'Indian Polity and Governance: Constitution and Political System': ['Indian Polity'],
+ 'General Scientific and Technological Developments, including Space and Nuclear Programmes of India': ['Science and Technology: Space and Nuclear Programmes'],
+ 'UN and Other Important World Organisations': ['UN and World Organisations'], 'Environmental Issues concerning India and the World': ['Environment'],
+ 'Basics of Computers and Computer Applications': ['Computer Basics'], 'Common Abbreviations': ['Common Abbreviations'],
+ 'Transport Systems in India': ['Transport Systems in India', 'Indian Railways GK'], 'Indian Economy': ['Indian Economy'],
+ 'Famous Personalities of India and the World': ['Famous Personalities'], 'Flagship Government Programmes': ['Flagship Government Programmes'],
+ 'Flora and Fauna of India': ['Flora and Fauna of India'], 'Important Government and Public Sector Organisations of India': ['Important Government and Public Sector Organisations'],
+}}
 
 
 # ------------------------------------------------------------------ helpers
@@ -115,7 +146,8 @@ def exam_part(code, cfg):
 <h2>Exam pattern</h2>{stages}
 <p class="small">{e(s['wsrc'])}</p>
 <h2>What recent papers focus on</h2><ul>{focus}</ul>{weight}
-<h2>Complete syllabus</h2>{syl}
+<h2>Official syllabus and where this book covers it</h2><!--COVER-->
+<h2>Past question papers</h2><!--PAPERS-->
 <h2>8-week study plan</h2>
 <table><thead><tr><th>Week</th><th>Mathematics</th><th>Reasoning</th><th>General Awareness</th></tr></thead><tbody>
 <tr><td>1</td><td>Number system, HCF–LCM, simplification</td><td>Alphabet test, analogy, classification</td><td>Ancient and medieval history</td></tr>
@@ -266,6 +298,9 @@ tr{break-inside:avoid}.r{text-align:right}
 .partlabel{font-size:9pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a4b00;margin:0 0 4pt}
 .drill{columns:2;column-gap:16pt;font-size:9.4pt;padding-left:22pt}.drill li{margin:2.5pt 0;break-inside:avoid}
 .check td{height:14pt}.check td:first-child{width:52%}
+.cov td:first-child{width:45%}.cov tr.sub th{background:#1d2a6b;color:#fff}
+a{color:#1d2a6b}
+.mk{font-size:1px;color:rgba(0,0,0,0);letter-spacing:0}
 .small{font-size:8.8pt;color:#545c79}.meta{font-size:9pt;color:#545c79;margin-bottom:3pt}
 .cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;background:#1d2a6b;color:#fff;margin:-18mm -16mm 0;padding:28mm 22mm}
 .cover .brand{font-weight:800;font-size:14pt;letter-spacing:.04em}.cover .brand b{color:#e0a100}
@@ -287,17 +322,37 @@ def build(code):
         lvl, txt = m.group(1), m.group(3)
         hid = f'h{len(heads)}'
         heads.append((lvl, re.sub('<.*?>', '', txt), hid))
-        return f'<h{lvl} id="{hid}"{m.group(2)}>{txt}</h{lvl}>'
+        return f'<h{lvl} id="{hid}"{m.group(2)}>{txt}<span class="mk">QQ{hid}QQ</span></h{lvl}>'
     body = re.sub(r'<h([12])((?: [^>]*)?)>(.*?)</h\1>', lambda m: tag(m), body)
     body = re.sub(r'<h([12]) id="(h\d+)" id="[^"]*"', r'<h\1 id="\2"', body)
 
+    texts = {t for l, t, i in heads}
+    missing = [(it, x) for it, xs in COVER.get(code, {}).items() for x in xs if x not in texts]
+    assert not missing, missing
+    unmapped = [it for its in S[code].get('official', {}).values() for it in its if it not in COVER.get(code, {})]
+    assert not unmapped, unmapped
+
     def page_html(pages):
+        ptext = {t: pages.get(i, '') for l, t, i in heads}
+        off = S[code].get('official', {})
+        rows = ''
+        for subj, items in off.items():
+            rows += f'<tr class="sub"><th colspan="2">{e(subj)}</th></tr>'
+            for it in items:
+                secs = COVER[code][it]
+                rows += f'<tr><td>{e(it)}</td><td>' + '; '.join(f'{e(x)} (p. {ptext.get(x, "")})' for x in secs) + '</td></tr>'
+        cov = (f'<p>Every point of the official syllabus is listed below with the sections of this book that cover it. Source: <a href="{e(S[code]["officialSrc"][1])}">{e(S[code]["officialSrc"][0])}</a>.</p>'
+               f'<table class="cov"><thead><tr><th>Official syllabus point</th><th>Covered in (page)</th></tr></thead><tbody>{rows}</tbody></table>')
+        papers = ('<p>Solve at least 5 full past papers under exam conditions in the last month, and use them to check which topics repeat. These free collections are maintained by other sites (links open in your browser):</p><ul>'
+                  + ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in G[code].get('papers', [])) + '</ul>'
+                  '<p class="small">A2Z Prep does not reproduce past papers. The practice sets and model paper in this book are original questions written to match their topics, style and difficulty.</p>')
+        body_x = body.replace('<!--COVER-->', cov).replace('<!--PAPERS-->', papers)
         toc = ''.join(f'<li class="l{l}"><span>{html.escape(html.unescape(t))}</span><span class="dots"></span><span>{pages.get(i, "")}</span></li>'
                       for l, t, i in heads if l == '1' or not t.startswith(('Answers and', 'Section:')))
         cover = f'''<section class="cover"><div class="brand">A<b>2</b>Z PREP</div>
 <div><p class="tag">FREE STUDY BOOK · 2026–27</p><h1>{e(name)}</h1><p class="sub">Complete syllabus notes, worked examples, recent-pattern practice sets and a full model paper</p></div>
 <div class="fine">www.a2zprep.in · Every exam. Every topic. Expert-checked.<br>Free to read, print and share. Exam details change every cycle; confirm with the official notice.</div></section>'''
-        return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}<section class="chap"><h1>Contents</h1><ul class="toc">{toc}</ul></section>{body}</body></html>'
+        return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}<section class="chap"><h1>Contents</h1><ul class="toc">{toc}</ul></section>{body_x}</body></html>'
 
     os.makedirs(OUT, exist_ok=True)
     pdf = os.path.join(OUT, f'{B.SLUG[code]}-study-book.pdf')
@@ -317,10 +372,9 @@ def build(code):
             texts = [re.sub(r'\s+', ' ', (pg_.extract_text() or '')) for pg_ in PdfReader(pdf).pages]
             pages, start = {}, 2
             for lvl, t, hid in heads:
-                key = re.sub(r'\s+', ' ', html.unescape(t)).strip()[:40]
-                for k in range(start, len(texts)):
-                    if key in texts[k]:
-                        pages[hid] = k + 1; start = k
+                for k in range(len(texts)):
+                    if f'QQ{hid}QQ' in texts[k].replace(' ', ''):
+                        pages[hid] = k + 1
                         break
         br.close()
     os.remove(tmp)
