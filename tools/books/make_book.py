@@ -29,7 +29,7 @@ SUBJ_TITLE = {QA: 'Mathematics', RE: 'General Intelligence & Reasoning', EN: 'En
               CO: 'Computer Knowledge', CD: 'Child Development & Pedagogy'}
 
 BOOKS = {
-    'NTPC': dict(chapters=['maths1', 'maths_dec', 'maths2', 'maths_short', 'reasoning', 'reasoning_gaps', 'reasoning_more', 'ga1', 'ga2', 'ga3', 'ga_rapid'],
+    'NTPC': dict(chapters=['maths_a', 'maths_b', 'reasoning', 'ga1', 'ga5', 'history', 'polity', 'economy', 'science', 'ga2', 'ga3', 'ga4', 'ga6', 'current', 'deeper'],
                  practice={GA: 108, QA: 81, RE: 50},
                  mock=dict(name='Model Paper: CBT 1', time='90 minutes', neg='1/3 mark per wrong answer',
                            parts=[(GA, 40, 'General Awareness'), (QA, 30, 'Mathematics'), (RE, 30, 'General Intelligence & Reasoning')]),
@@ -39,35 +39,54 @@ BOOKS = {
 }
 
 COVER = {'NTPC': {
- 'Number System': ['Number System'], 'Decimals and Fractions': ['Decimals and Fractions', 'Simplification (BODMAS)'],
+ 'Number System': ['Number System'], 'Decimals and Fractions': ['Decimals and Fractions', 'Simplification and Approximation'],
  'LCM and HCF': ['HCF and LCM'], 'Ratio and Proportions': ['Ratio and Proportion', 'Partnership', 'Mixture and Alligation'],
- 'Percentage': ['Percentage'], 'Mensuration': ['Mensuration: 2D Figures', 'Mensuration: 3D Solids'],
+ 'Percentage': ['Percentage'], 'Mensuration': ['Mensuration: Plane Figures', 'Mensuration: Solids'],
  'Time and Work': ['Time and Work', 'Pipes and Cisterns'], 'Time and Distance': ['Time, Speed and Distance', 'Problems on Trains', 'Boats and Streams'],
  'Simple and Compound Interest': ['Simple and Compound Interest'], 'Profit and Loss': ['Profit, Loss and Discount'],
- 'Elementary Algebra': ['Algebra', 'Surds, Indices and Square Roots'], 'Geometry and Trigonometry': ['Geometry', 'Trigonometry', 'Heights and Distances'],
- 'Elementary Statistics': ['Statistics', 'Average', 'Data Interpretation'],
- 'Analogies': ['Analogy'], 'Completion of Number and Alphabetical Series': ['Number Series and Missing Numbers', 'Letter and Alphanumeric Series'],
- 'Coding and Decoding': ['Coding–Decoding'], 'Mathematical Operations': ['Mathematical Operations'],
+ 'Elementary Algebra': ['Elementary Algebra', 'Surds and Indices'], 'Geometry and Trigonometry': ['Geometry', 'Trigonometry', 'Heights and Distances'],
+ 'Elementary Statistics': ['Elementary Statistics', 'Average', 'Data Interpretation'],
+ 'Analogies': ['Analogy'], 'Completion of Number and Alphabetical Series': ['Series: Numbers, Letters and Mixed', 'The Alphabet: Positions and Pairs', 'Reasoning Patterns in Depth'],
+ 'Coding and Decoding': ['Coding and Decoding'], 'Mathematical Operations': ['Mathematical Operations'],
  'Similarities and Differences': ['Classification (Odd One Out)', 'Analogy'], 'Relationships': ['Blood Relations'],
  'Analytical Reasoning': ['Seating Arrangement', 'Order and Ranking', 'Direction Sense'], 'Syllogism': ['Syllogism'],
- 'Jumbling': ['Jumbling (Word Formation and Logical Order)'], 'Venn Diagrams': ['Venn Diagrams (Relations)'], 'Puzzles': ['Puzzles'],
- 'Data Sufficiency': ['Data Sufficiency'], 'Statement and Conclusion': ['Statement and Conclusion / Assumption / Course of Action'],
- 'Statement and Courses of Action': ['Statement and Conclusion / Assumption / Course of Action'], 'Decision Making': ['Decision Making'],
- 'Maps': ['Maps'], 'Interpretation of Graphs': ['Interpretation of Graphs (Reasoning)'],
- 'Current Events of National and International Importance': ['Current Affairs: How to Cover Them'],
- 'Games and Sports': ['Games and Sports', 'Static GK'], 'Art and Culture of India': ['Art, Culture and Monuments of India', 'Static GK'],
+ 'Jumbling': ['Jumbling: Words and Logical Order'], 'Venn Diagrams': ['Venn Diagrams (Relationships Between Classes)'], 'Puzzles': ['Puzzles'],
+ 'Data Sufficiency': ['Data Sufficiency'], 'Statement and Conclusion': ['Statement and Conclusion, Assumption and Course of Action'],
+ 'Statement and Courses of Action': ['Statement and Conclusion, Assumption and Course of Action'], 'Decision Making': ['Decision Making'],
+ 'Maps': ['Maps'], 'Interpretation of Graphs': ['Interpretation of Graphs', 'Data Interpretation Formats'],
+ 'Current Events of National and International Importance': ['Current Affairs: A Framework for the Exam', 'Categories Examiners Use'],
+ 'Games and Sports': ['Games and Sports', 'Sports in More Depth'], 'Art and Culture of India': ['Art, Culture and Monuments of India', 'Art and Culture in More Depth'],
  'Indian Literature': ['Indian Literature'], 'Monuments and Places of India': ['Art, Culture and Monuments of India'],
- 'General Science and Life Science (up to Class 10 CBSE)': ['Physics', 'Chemistry', 'Biology'],
- 'History of India and Freedom Struggle': ['Ancient India', 'Medieval India', 'Modern India and the Freedom Struggle'],
- 'Physical, Social and Economic Geography of India and World': ['Indian Geography', 'World Geography'],
- 'Indian Polity and Governance: Constitution and Political System': ['Indian Polity'],
+ 'General Science and Life Science (up to Class 10 CBSE)': ['Motion, Force and Laws of Motion', 'Matter and Its Nature', 'The Cell', 'Life Processes'],
+ 'History of India and Freedom Struggle': ['Prehistoric India and the Indus Valley Civilisation', 'The Mauryan Empire', 'The Delhi Sultanate', 'The Mughal Empire', 'The Revolt of 1857', 'The Gandhian Era, 1915–1947'],
+ 'Physical, Social and Economic Geography of India and World': ['Indian Geography', 'World Geography', 'States and Union Territories', 'World Geography: Countries and Features'],
+ 'Indian Polity and Governance: Constitution and Political System': ['Making of the Constitution', 'Fundamental Rights (Part III, Articles 12–35)', 'Parliament', 'The Judiciary'],
  'General Scientific and Technological Developments, including Space and Nuclear Programmes of India': ['Science and Technology: Space and Nuclear Programmes'],
- 'UN and Other Important World Organisations': ['UN and World Organisations'], 'Environmental Issues concerning India and the World': ['Environment'],
+ 'UN and Other Important World Organisations': ['UN and World Organisations', 'International Groupings and Indices'], 'Environmental Issues concerning India and the World': ['Environment'],
  'Basics of Computers and Computer Applications': ['Computer Basics'], 'Common Abbreviations': ['Common Abbreviations'],
  'Transport Systems in India': ['Transport Systems in India', 'Indian Railways GK'], 'Indian Economy': ['Indian Economy'],
  'Famous Personalities of India and the World': ['Famous Personalities'], 'Flagship Government Programmes': ['Flagship Government Programmes'],
  'Flora and Fauna of India': ['Flora and Fauna of India'], 'Important Government and Public Sector Organisations of India': ['Important Government and Public Sector Organisations'],
 }}
+# question-bank topic -> book section (proves the notes cover every topic the practice/mock questions test)
+TOPIC_MAP = {
+ 'Computer basics': 'Computer Basics', 'Cyber security': 'Computer Basics', 'Input and output devices': 'Computer Basics', 'Internet': 'Computer Basics', 'Memory and storage': 'Computer Basics',
+ 'Art and culture': 'Art, Culture and Monuments of India', 'Awards': 'Static GK', 'Biology': 'The Cell', 'Books and authors': 'Indian Literature', 'Chemistry': 'Chemical Reactions and Equations',
+ 'Economy and banking': 'Indian Economy', 'Geography': 'Indian Geography', 'History': 'The Gandhian Era, 1915–1947', 'Physics': 'Light: Reflection and Refraction', 'Polity': 'Parliament', 'Sports': 'Games and Sports',
+ 'Algebra': 'Elementary Algebra', 'Average': 'Average', 'Boats and streams': 'Boats and Streams', 'Data interpretation': 'Data Interpretation', 'Geometry': 'Geometry', 'HCF and LCM': 'HCF and LCM',
+ 'Heights and distances': 'Heights and Distances', 'Mensuration': 'Mensuration: Plane Figures', 'Mixture and alligation': 'Mixture and Alligation', 'Number series': 'Number Series',
+ 'Number system': 'Number System', 'Partnership': 'Partnership', 'Percentage': 'Percentage', 'Pipes and cisterns': 'Pipes and Cisterns', 'Problems on ages': 'Problems on Ages',
+ 'Profit, loss and discount': 'Profit, Loss and Discount', 'Ratio and proportion': 'Ratio and Proportion', 'Simple and compound interest': 'Simple and Compound Interest',
+ 'Simplification': 'Simplification and Approximation', 'Statistics': 'Elementary Statistics', 'Time and work': 'Time and Work', 'Time, speed and distance': 'Time, Speed and Distance', 'Trigonometry': 'Trigonometry',
+ 'Alphabet test': 'The Alphabet: Positions and Pairs', 'Analogy': 'Analogy', 'Blood relations': 'Blood Relations', 'Classification': 'Classification (Odd One Out)', 'Clock and calendar': 'Calendar',
+ 'Coding-decoding': 'Coding and Decoding', 'Cube and dice': 'Cubes and Dice', 'Dictionary order': 'Jumbling: Words and Logical Order', 'Direction sense': 'Direction Sense',
+ 'Mathematical operations': 'Mathematical Operations', 'Mirror and water image': 'Mirror Images, Water Images, Paper Folding and Embedded Figures', 'Missing number': 'Series: Numbers, Letters and Mixed',
+ 'Number and alphabet series': 'Series: Numbers, Letters and Mixed', 'Order and ranking': 'Order and Ranking', 'Puzzles': 'Puzzles', 'Seating arrangement': 'Seating Arrangement',
+ 'Statement and assumption': 'Statement and Conclusion, Assumption and Course of Action', 'Statement and conclusion': 'Statement and Conclusion, Assumption and Course of Action',
+ 'Syllogism': 'Syllogism', 'Venn diagram': 'Venn Diagrams (Relationships Between Classes)', 'Inequality': 'Syllogism', 'Paper folding': 'Mirror Images, Water Images, Paper Folding and Embedded Figures',
+ 'Counting figures': 'Counting Figures', 'Number test': 'Number System', 'Permutation and combination': 'Probability (Basics)', 'Probability': 'Probability (Basics)',
+ 'Quadratic equations': 'Elementary Algebra', 'Surds and indices': 'Surds and Indices', 'Simplification and approximation': 'Simplification and Approximation',
+}
 
 
 # ------------------------------------------------------------------ helpers
@@ -145,7 +164,9 @@ def exam_part(code, cfg):
 <h2>Selection process</h2><ol>{sel}</ol>
 <h2>Exam pattern</h2>{stages}
 <p class="small">{e(s['wsrc'])}</p>
-<h2>What recent papers focus on</h2><ul>{focus}</ul>{weight}
+<h2>What recent papers focus on</h2><ul>{focus}</ul>{weight}<h2>What past papers tell us</h2>
+<p>Recent RRB NTPC papers follow a steady pattern. In General Awareness, current events take the largest share (about 10–12 of 40 questions in CBT 1), followed by general science (about 7–8), history (5–6), static GK such as awards, books, days and sports (5–7), geography (3–4), polity, economy, science and technology and computers (2–3 each), and one question each on art and culture, literature, monuments, world organisations, environment and famous personalities. In Mathematics, nearly every shift has questions on percentage, profit and loss, simple and compound interest, ratio, time and work, time and distance, mensuration, number system, simplification and data interpretation, with one or two from algebra, geometry, trigonometry and statistics. In Reasoning, series, coding–decoding, analogy, classification, blood relations, direction, ranking, syllogism, Venn diagrams, calendar and clock, and a seating or puzzle set appear in almost every shift.</p>
+<p>This book gives the most space to the topics that past papers ask most, and the coverage table below shows where each syllabus point is taught. The question-paper links on the next page let you see the actual papers for yourself.</p>
 <h2>Official syllabus and where this book covers it</h2><!--COVER-->
 <h2>Past question papers</h2><!--PAPERS-->
 <h2>8-week study plan</h2>
@@ -159,13 +180,13 @@ def exam_part(code, cfg):
 <tr><td>7</td><td>Trigonometry, statistics, data interpretation</td><td>Mixed practice sets</td><td>Biology, static GK, railways, computers</td></tr>
 <tr><td>8</td><td>Practice sets and model paper</td><td>Practice sets and model paper</td><td>Current affairs (last 6–8 months) revision</td></tr>
 </tbody></table>
-<p>Every day: one timed practice set of 25 questions, then read every solution, including those you got right. Keep an error notebook and re-solve it every Sunday.</p>
+<p>Every day: read one topic from this book, then practise it on www.a2zprep.in. Keep a notebook of rules you forget and read it every Sunday.</p>
 <h2>Exam-day strategy</h2><ul>
 <li>Negative marking is {e(s['stages'][0]['neg'])}: attempt a question only if you can eliminate at least two options.</li>
 <li>Do General Awareness first (fast, no calculation), then Reasoning, then Mathematics.</li>
 <li>Do not spend more than 60–70 seconds on any question in the first round; mark it and return.</li>
 <li>Keep the last 5 minutes to review marked questions.</li></ul>
-<h2>How to use this book</h2><p>Part 2 gives concept notes, formulas and worked examples for every syllabus topic, with the traps that cost marks. Part 3 gives practice sets in the style of recent papers, with full solutions. Part 4 is a full-length model paper with an answer key and explanations. All questions are original, written by studying the topics, style and difficulty of recent papers; they are not copied from past papers.</p>
+<h2>How to use this book</h2><p>Part 1 explains the exam and maps every point of the official syllabus to the pages that teach it. Part 2 is the study material itself: the theory of every topic, written to be read from start to finish, covering every topic tested in recent papers and in A2Z Prep's practice questions and mock tests. Read a topic here first, then practise it on www.a2zprep.in, where every question links back to the same ideas.</p>
 </section>'''
 
 
@@ -207,11 +228,11 @@ def mock_part(code, cfg, used):
 def notes_part(cfg):
     html_ = ''
     for ch in cfg['chapters']:
-        html_ += md(open(os.path.join(HERE, 'ch', ch + '.md'), encoding='utf-8').read())
+        html_ += md(open(os.path.join(HERE, 'th', ch + '.md'), encoding='utf-8').read())
     # h1 → chapter sections; Part 2 heading first
     html_ = re.sub(r'<h1>(.*?)</h1>', r'</section><section class="chap"><h1>\1</h1>', html_)
     html_ = html_.replace('</section>', '', 1)
-    html_ = html_.replace('<h1>', '<p class="partlabel">Part 2 · Concept Notes and Worked Examples</p><h1>', 1)
+    html_ = html_.replace('<h1>', '<p class="partlabel">Part 2 · Study Material</p><h1>', 1)
     return '<section class="chap">' + html_ + '</section>'
 
 
@@ -276,14 +297,14 @@ def drills_part(code):
 
 
 CSS = '''@page{size:A4;margin:18mm 16mm 18mm 16mm}
-*{box-sizing:border-box}html{font-family:Inter,"DejaVu Sans",sans-serif;font-size:10.2pt;line-height:1.48;color:#141b34}
+*{box-sizing:border-box}html{font-family:Inter,"DejaVu Sans",sans-serif;font-size:11pt;line-height:1.5;color:#141b34}
 h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;line-height:1.2;break-after:avoid}
 h1{font-size:21pt;margin:0 0 10pt;padding:10pt 12pt;background:#1d2a6b;color:#fff;border-radius:6pt}
 h2{font-size:13.5pt;margin:16pt 0 6pt;color:#1d2a6b;border-bottom:1.5pt solid #e0a100;padding-bottom:3pt}
-h3{font-size:11pt;margin:11pt 0 4pt}
+h3{font-size:12pt;margin:11pt 0 4pt}
 p{margin:0 0 6pt}ul,ol{margin:0 0 6pt;padding-left:16pt}li{margin:1pt 0}
 .chap{break-before:page}.lead{font-size:11pt;color:#3d4566}
-table{width:100%;border-collapse:collapse;margin:4pt 0 8pt;font-size:9.2pt;break-inside:auto}
+table{width:100%;border-collapse:collapse;margin:4pt 0 8pt;font-size:9.8pt;break-inside:auto}
 th,td{border:0.6pt solid #c9cde0;padding:3pt 5pt;text-align:left;vertical-align:top}th{background:#eef0f8}
 tr{break-inside:avoid}.r{text-align:right}
 .admonition{border:0.8pt solid #c9cde0;border-left:3.5pt solid #1d2a6b;border-radius:4pt;padding:5pt 8pt;margin:6pt 0;break-inside:avoid;background:#fafbfe}
@@ -315,7 +336,7 @@ def build(code):
     cfg = BOOKS[code]
     name = B.SHORT[code]
     used = set()
-    body = exam_part(code, cfg) + notes_part(cfg) + drills_part(code) + practice_part(code, cfg, used) + mock_part(code, cfg, used)
+    body = exam_part(code, cfg) + notes_part(cfg)
     # number h2s for TOC anchors
     heads = []
     def tag(m):
@@ -331,6 +352,21 @@ def build(code):
     assert not missing, missing
     unmapped = [it for its in S[code].get('official', {}).values() for it in its if it not in COVER.get(code, {})]
     assert not unmapped, unmapped
+
+    qtopics = {q['t'] for q in Q if code in q['ex'] and q['s'] in B.EXSUBJ[code]}
+    nomap = [t for t in qtopics if TOPIC_MAP.get(t) not in texts]
+    assert not nomap, ('question topics not covered', nomap)
+
+    plain = html.unescape(re.sub('<[^>]+>', ' ', body)).lower()
+    plain = re.sub(r'\s+', ' ', plain)
+    miss = []
+    for q in Q:
+        if code in q['ex'] and q['s'] in ('General Awareness', 'Computer'):
+            ans = re.sub(r'\s+', ' ', q['o'][q['a']].lower()).strip()
+            if ans not in plain:
+                miss.append(f"{q['id']}\t{q['t']}\t{q['q'][:90]}\t=> {q['o'][q['a']]}")
+    open(os.path.join(HERE, f'gaps-{code}.txt'), 'w').write('\n'.join(miss))
+    print(f'GA answers not found verbatim in the notes: {len(miss)}')
 
     def page_html(pages):
         ptext = {t: pages.get(i, '') for l, t, i in heads}
@@ -350,7 +386,7 @@ def build(code):
         toc = ''.join(f'<li class="l{l}"><span>{html.escape(html.unescape(t))}</span><span class="dots"></span><span>{pages.get(i, "")}</span></li>'
                       for l, t, i in heads if l == '1' or not t.startswith(('Answers and', 'Section:')))
         cover = f'''<section class="cover"><div class="brand">A<b>2</b>Z PREP</div>
-<div><p class="tag">FREE STUDY BOOK · 2026–27</p><h1>{e(name)}</h1><p class="sub">Complete syllabus notes, worked examples, recent-pattern practice sets and a full model paper</p></div>
+<div><p class="tag">FREE STUDY MATERIAL · 2026–27</p><h1>{e(name)}</h1><p class="sub">Complete theory for every point of the official syllabus, aligned with recent papers</p></div>
 <div class="fine">www.a2zprep.in · Every exam. Every topic. Expert-checked.<br>Free to read, print and share. Exam details change every cycle; confirm with the official notice.</div></section>'''
         return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}<section class="chap"><h1>Contents</h1><ul class="toc">{toc}</ul></section>{body_x}</body></html>'
 

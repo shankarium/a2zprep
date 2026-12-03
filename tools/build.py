@@ -613,20 +613,20 @@ def build_study():
             f = os.path.join(ROOT, BOOKS[k].lstrip('/'))
             n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
             cards += f'''<article class="card"><div class="top"><h3>{SHORT[k]} Study Book</h3><span class="badge">{n} pages · PDF</span></div>
-<p>Full syllabus notes with formulas and worked examples, speed drills, practice sets in the style of recent papers with solutions, and a full model paper with answer key.</p>
+<p>Readable theory for every point of the official syllabus, aligned with recent papers, with a page-by-page syllabus coverage map and links to past papers.</p>
 <div class="links"><a class="pri" href="{BOOKS[k]}" download>Download free ({mb:.1f} MB)</a><a href="/{SLUG[k]}/">Exam guide</a></div></article>'''
     first = {}
     for u in sorted(UPC, key=lambda u: u['d']):
         first.setdefault(u['code'], u['d'])
     soon = ', '.join(SHORT[k] for k in sorted((k for k in ORDER if k not in BOOKS), key=lambda k: (first.get(k, '9999'), ORDER.index(k))))
     body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Free study material</p><h1>Free Study Books (PDF) for Government Exams</h1>
-<p class="lead">Complete exam books you can download, print and share: syllabus notes, worked examples, practice sets in the style of recent papers with full solutions, and a model paper. Free, no sign-up.</p>
+<p class="lead">Complete study material you can download, print and share: clear theory for every point of the official syllabus, aligned with the topics of recent papers and our practice questions. Practise on the website; read and revise from the book. Free, no sign-up.</p>
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid3">{cards}</div>
 <div class="panel"><h2>Coming next</h2><p style="margin-top:6px">Books are being added in order of upcoming exam dates. Next: {e(soon)}.</p><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">See upcoming exam dates →</a></p></div>
-<p class="muted small">All questions are original, written to match the topics, style and difficulty of recent papers. Exam details change every cycle; confirm with the official notice.</p></div></section>'''
+<p class="muted small">The study material is theory only. Practice questions and mock tests are on the website. Exam details change every cycle; confirm with the official notice.</p></div></section>'''
     write('/study-material/', page('/study-material/', 'Free Study Material PDF for Govt Exams | A2Z Prep',
-                                   'Download free study books (PDF) for government exams: full syllabus notes, worked examples, practice sets with solutions and a model paper. Starting with RRB NTPC.',
+                                   'Download free study material (PDF) for government exams: complete theory for every point of the official syllabus, aligned with recent papers. Starting with RRB NTPC.',
                                    body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material')], nav='/practice/'))
 
 # ---------------------------------------------------------------- PRACTICE
