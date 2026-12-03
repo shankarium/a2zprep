@@ -15,19 +15,33 @@ UPDATED = '3 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 
-ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'NTPC', 'GRPD', 'IBPSCL', 'IBPSPO']
+ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'NTPC', 'GRPD', 'ALP',
+         'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'CTET', 'AGNI', 'KLDC', 'TNG4', 'UPPC']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
-        'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po'}
+        'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
+        'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
+        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
-         'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO'}
-BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'NTPC': 'Railways', 'GRPD': 'Railways',
-        'IBPSCL': 'Banking', 'IBPSPO': 'Banking'}
-SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer']
+         'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
+         'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
+         'CTET': 'CTET', 'AGNI': 'Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable'}
+BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
+        'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
+        'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
+        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State'}
+GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Teaching': 'Teaching exams',
+              'Defence': 'Defence exams', 'State': 'State government exams'}
+SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
-             'General Awareness': 'general-awareness-and-science', 'Computer': 'computer-awareness'}
+             'General Awareness': 'general-awareness-and-science', 'Computer': 'computer-awareness',
+             'Child Development & Pedagogy': 'child-development-and-pedagogy'}
 SUBJ_NAME = {'General Awareness': 'General Awareness & Science', 'Computer': 'Computer Awareness'}
-EXSUBJ = {'CGL': SUBJ, 'CHSL': SUBJ, 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': SUBJ[:2] + [SUBJ[3]],
-          'GRPD': SUBJ[:2] + [SUBJ[3]], 'IBPSCL': SUBJ, 'IBPSPO': SUBJ[:4]}
+QA, RE, EN, GA, CO, CD = SUBJ
+EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
+          'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
+          'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA]}
+EXAM_LIST = 'SSC, Railway, Bank, Teaching, Defence and State exams'
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -45,6 +59,22 @@ FIND = [
          desc='Station masters, goods train managers, ticket supervisors and senior clerks for Indian Railways.'),
     dict(code='IBPSCL', label='IBPS Clerk', q='grad', min=20, max=28),
     dict(code='IBPSPO', label='IBPS PO', q='grad', min=20, max=30),
+    dict(code='ALP', label='RRB Assistant Loco Pilot', q='10', min=18, max=30,
+         desc='Needs an ITI, apprenticeship or engineering diploma along with Class 10.'),
+    dict(code='SELPOST', label='SSC Selection Post', q='10', min=18, max=30,
+         desc='Hundreds of central government posts at 10th, 12th and graduate level; age limit varies by post.'),
+    dict(code='AGNI', label='Agniveer (Army)', q='10', min=17.5, max=22),
+    dict(code='KLDC', label='Kerala PSC LDC (Kerala)', q='10', min=18, max=36),
+    dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=32),
+    dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=22),
+    dict(code='CTET', label='CTET Paper I (teacher, Classes 1–5)', q='12', min=18, max=None,
+         desc='Teacher eligibility test; needs a D.El.Ed or B.El.Ed along with 12th.'),
+    dict(code='CPO', label='SSC CPO (Sub-Inspector)', q='grad', min=20, max=25),
+    dict(code='SBICL', label='SBI Clerk', q='grad', min=20, max=28),
+    dict(code='SBIPO', label='SBI PO', q='grad', min=21, max=30),
+    dict(code='IBPSRRB', label='IBPS RRB Office Assistant', q='grad', min=18, max=28, posts='Office Assistant'),
+    dict(code='IBPSRRB', label='IBPS RRB Officer Scale I', q='grad', min=18, max=30, posts='Officer Scale I (',
+         desc='Assistant Manager in a Regional Rural Bank.'),
 ]
 MIN_TOPIC = 3  # topics with fewer questions are shown on the subject page instead of their own page
 
@@ -64,7 +94,7 @@ def pay_nums(s):
 
 
 def pay_range(code, only=None):
-    posts = [p for p in G[code]['posts'] if not only or p[1] == only]
+    posts = [p for p in G[code]['posts'] if not only or p[1] == only or p[0].startswith(only)]
     nums = [n for p in posts for n in pay_nums(p[3]) if n > 1000]
     lo, hi = min(nums), max(nums)
     f = lambda n: '₹' + f'{n:,}'.replace(',', '_').replace('_', ',') if n < 100000 else '₹' + f'{n:,}'
@@ -86,7 +116,29 @@ def indian(n):
 
 
 def ex_qual(code):
+    if G[code].get('qlabel'):
+        return G[code]['qlabel']
     return '12th pass or Graduate' if code == 'NTPC' else QL[G[code]['q']]
+
+
+def num(n):
+    return '17½' if n == 17.5 else (str(int(n)) if float(n).is_integer() else str(n))
+
+
+def agestr(g):
+    a, b = g['age']
+    return f'{num(a)}+' if b is None else f'{num(a)}–{num(b)}'
+
+
+def agefull(g):
+    return 'No upper age limit' if g['age'][1] is None else f'{agestr(g)} years'
+
+
+def rowage(r):
+    return f'{num(r["min"])}+' if r['max'] is None else f'{num(r["min"])}–{num(r["max"])}'
+
+
+RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), ex-servicemen as per rules.'
 
 
 # ---------------------------------------------------------------- page shell
@@ -143,12 +195,12 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <footer class="site"><div class="wrap cols">
 <div><a class="logo" href="/"><span class="mark">A<b>2</b>Z</span>A2Z Prep</a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
-<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway and Bank exams.</p></div>
-<div><h2>Exam guides</h2><ul>{foot_ex}</ul></div>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
+<div><h2>Exam guides</h2><ul class="two">{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
 <div><h2>Study</h2><ul><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+<div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
@@ -245,14 +297,14 @@ def exam_card(k):
     vac = g['vac'].split(' (')[0]
     return f'''<article class="card"><div class="top"><h3><a href="/{SLUG[k]}/">{SHORT[k]}</a></h3><span class="{badge}">{ex_qual(k)}</span></div>
 <p>{e(first_sentence(g['about']))}</p>
-<dl class="kv"><div><dt>Age</dt><dd>{g['age'][0]}–{g['age'][1]}</dd></div><div><dt>Starting pay</dt><dd>{pay_range(k).split('–')[0]}+</dd></div><div><dt>Vacancies</dt><dd>{e(vac)}</dd></div></dl>
+<dl class="kv"><div><dt>Age</dt><dd>{agestr(g)}</dd></div><div><dt>Starting pay</dt><dd>{pay_range(k).split('–')[0]}+</dd></div><div><dt>Vacancies</dt><dd>{e(vac)}</dd></div></dl>
 <div class="links"><a class="pri" href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; practice</a></div></article>'''
 
 
 def find_json():
     rows = []
     for r in FIND:
-        rows.append(dict(label=r['label'], q=r['q'], min=r['min'], max=r['max'],
+        rows.append(dict(label=r['label'], q=r['q'], min=r['min'], max=r['max'] if r['max'] is not None else 99, nomax=r['max'] is None,
                          desc=e(r.get('desc') or first_sentence(G[r['code']]['about'])),
                          pay=pay_range(r['code'], r.get('posts')), url=f'/{SLUG[r["code"]]}/'))
     return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
@@ -274,8 +326,9 @@ FINDER = '''<div class="panel finder" id="finder">
 def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
     quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
-                    for lv, sub in [('10', 'MTS, GD Constable, Group D'), ('12', 'Adds CHSL and NTPC 12th-level'), ('grad', 'Adds CGL, NTPC graduate, IBPS PO & Clerk')])
-    cards = ''.join(exam_card(k) for k in ORDER)
+                    for lv, sub in [('10', 'MTS, GD, Group D, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, UP Police, CTET'), ('grad', 'Adds CGL, CPO, SBI & IBPS PO and Clerk')])
+    cards = ''.join(f'<h3 class="ghead">{GROUP_NAME[gname]}</h3><div class="grid3">' + ''.join(exam_card(k) for k in ORDER if BODY[k] == gname) + '</div>'
+                    for gname in GROUP_NAME)
     subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in SUBJ)
     comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
     mx = max(v for _, v in comp)
@@ -283,12 +336,12 @@ def build_home():
     body = f'''<section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Every exam. Every topic. Expert-checked.</p>
 <h1>Find the right <em>government exam</em> for you. Prepare for free.</h1>
-<p class="lead">SSC, Railway and Bank exams explained simply: who can apply, what the job is, what it pays and how your career grows. Then study the syllabus and practise {len(Q)} questions with step-by-step solutions, all free.</p>
+<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays and how your career grows. Then study the syllabus and practise {len(Q)} questions with step-by-step solutions, all free.</p>
 <div class="btns"><a class="btn" href="/eligibility-checker/">Check which exams you can apply for</a><a class="btn ghost" href="/practice/">Start practising</a></div></div>
 <aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
 </div></section>
 <section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore every exam</h2></div><p class="muted">Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
-<div class="grid3">{cards}</div></div></section>
+{cards}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
 <section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
 <div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
@@ -296,20 +349,20 @@ def build_home():
 <div class="toc">{subj}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/favicon.svg'}]
-    write('/', page('/', 'A2Z Prep – Free SSC, Railway & Bank Exam Guides',
-                    'Find which government exams you can apply for after 10th, 12th or graduation. Free guides for SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, IBPS PO and Clerk with salary, syllabus and practice questions.',
+    write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Practice',
+                    'Find which government exams you can apply for after 10th, 12th or graduation. Free guides for SSC, Railway, SBI, IBPS, CTET, Agniveer and state exams with salary, syllabus and practice.',
                     body, jsonld=ld, nav='/'))
 
 
 # ---------------------------------------------------------------- EXAMS INDEX
 def build_exams_index():
-    groups = OrderedDict([('SSC', []), ('Railways', []), ('Banking', [])])
+    groups = OrderedDict((g, []) for g in GROUP_NAME)
     for k in ORDER:
         groups[BODY[k]].append(k)
-    sec = ''.join(f'<section><div class="wrap"><h2 style="margin-bottom:14px">{g} exams</h2><div class="grid3">{"".join(exam_card(k) for k in ks)}</div></div></section>' for g, ks in groups.items())
-    body = f'<section style="padding-bottom:0"><div class="wrap"><h1>Government exams: complete guides</h1><p class="lead">Eight major SSC, Railway and Bank exams, each explained: what it is for, who can apply, posts and salary, career path and selection process.</p><p class="updated">Last updated {UPDATED}</p></div></section>{sec}'
-    write('/exams/', page('/exams/', 'Government Exam Guides: SSC, Railway & Bank | A2Z Prep',
-                          'Guides to SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, IBPS PO and IBPS Clerk: eligibility, age limit, salary, posts, career path and selection.',
+    sec = ''.join(f'<section><div class="wrap"><h2 style="margin-bottom:14px">{GROUP_NAME[g]}</h2><div class="grid3">{"".join(exam_card(k) for k in ks)}</div></div></section>' for g, ks in groups.items())
+    body = f'<section style="padding-bottom:0"><div class="wrap"><h1>Government exams: complete guides</h1><p class="lead">{len(ORDER)} major {EXAM_LIST}, each explained: what it is for, who can apply, posts and salary, career path and selection process.</p><p class="updated">Last updated {UPDATED}</p></div></section>{sec}'
+    write('/exams/', page('/exams/', 'Government Exam Guides: SSC, Railway, Bank & More | A2Z Prep',
+                          'Guides to SSC CGL, CHSL, CPO, RRB NTPC, ALP, SBI and IBPS PO and Clerk, IBPS RRB, CTET, Agniveer, Kerala PSC LDC, TNPSC Group 4 and UP Police: eligibility, salary and selection.',
                           body, crumbs=[('/', 'Home'), ('/exams/', 'Exams')], nav='/exams/'))
 
 
@@ -318,7 +371,7 @@ def guide_faqs(k):
     g = G[k]
     posts = ', '.join(p[0] for p in g['posts'][:6]) + (' and more' if len(g['posts']) > 6 else '')
     return [
-        (f'What is the age limit for {SHORT[k]}?', f'{g["age"][0]} to {g["age"][1]} years for the General category. {g["ageNote"]} Relaxation: OBC 3 years, SC/ST 5 years, PwBD 10 years.'),
+        (f'What is the age limit for {SHORT[k]}?', (f'{agestr(g)} years for the General category. ' if g['age'][1] is not None else '') + f'{g["ageNote"]} Relaxation: {g.get("relax") or RELAX}'),
         (f'What qualification is needed for {SHORT[k]}?', g['qual']),
         (f'What is the salary in {SHORT[k]}?', f'Starting basic pay is {pay_range(k)} depending on the post. Take-home pay is higher once DA, HRA and other allowances are added.'),
         (f'Which posts are filled through {SHORT[k]}?', posts + '.'),
@@ -348,14 +401,14 @@ def build_guides():
 <p class="updated">Last updated {UPDATED} · Compiled from official notifications</p>
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
-<div class="fact"><small>Age (General)</small><b class="num">{g['age'][0]}–{g['age'][1]} years</b></div>
+<div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
 <div class="fact"><small>Starting basic pay</small><b class="num">{pay_range(k)}</b></div>
 <div class="fact"><small>Vacancies</small><b class="num">{e(g['vac'])}</b></div></div>
 <div class="layout"><div class="stack">
 <div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
-<p class="muted small" style="margin-top:8px">Basic pay at entry under the 7th Pay Commission (bank pay under the bipartite settlement). Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
+<p class="muted small" style="margin-top:8px">Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
 <div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}</div>
@@ -365,8 +418,8 @@ def build_guides():
 <aside class="side">
 <div class="panel"><h2 style="font-size:1.1rem;margin-bottom:10px">Eligibility</h2><dl class="list">
 <div><dt>Education</dt><dd>{e(g['qual'])}</dd></div>
-<div><dt>Age</dt><dd>{g['age'][0]}–{g['age'][1]} years (General). {e(g['ageNote'])}</dd></div>
-<div><dt>Age relaxation</dt><dd>OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), ex-servicemen as per rules.</dd></div>
+<div><dt>Age</dt><dd>{(agefull(g) + ' (General). ') if g['age'][1] is not None else ''}{e(g['ageNote'])}</dd></div>
+<div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
 <div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns"><a class="btn" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
@@ -376,7 +429,7 @@ def build_guides():
 <p class="muted small" style="margin-top:10px">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
 </aside></div></div></section>'''
         title = f'{SHORT[k]}: Eligibility, Age Limit, Salary & Posts | A2Z Prep'
-        desc = f'{SHORT[k]} guide: {ex_qual(k).lower()} eligibility, age {g["age"][0]}–{g["age"][1]}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
+        desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Exams'), (f'/{slug}/', SHORT[k])],
                                 jsonld=[faq_ld], nav='/exams/'))
@@ -388,8 +441,8 @@ def build_syllabus():
         x, slug = S[k], SLUG[k]
         stages = ''
         for st in x['stages']:
-            tq, tm = sum(r[1] for r in st['rows']), sum(r[2] for r in st['rows'])
-            rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{r[1]}</td><td class="r">{r[2]}</td></tr>' for r in st['rows'])
+            tq, tm = num(sum(r[1] for r in st['rows'])), num(sum(r[2] for r in st['rows']))
+            rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{num(r[1])}</td><td class="r">{num(r[2])}</td></tr>' for r in st['rows'])
             stages += f'''<div class="panel"><h3>{e(st['name'])}</h3><div class="meta"><span>Time: <b>{e(st['time'])}</b></span><span>Negative marking: <b>{e(st['neg'])}</b></span></div>
 <div class="tscroll"><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><td>Total</td><td class="r">{tq}</td><td class="r">{tm}</td></tr></tfoot></table></div></div>'''
         if x.get('weight'):
@@ -407,8 +460,10 @@ def build_syllabus():
             n = sum(1 for q in Q if q['s'] == s and k in q['ex'])
             tops = ''.join(f'<span>{e(t)}</span>' for t in TOP[s].split(' · '))
             label = SUBJ_NAME.get(s, s)
-            if k == 'GRPD' and s == 'General Awareness':
+            if k in ('GRPD', 'ALP', 'AGNI') and s == 'General Awareness':
                 label = 'General Science and General Awareness'
+            if k in ('KLDC', 'TNG4') and s == 'General Awareness':
+                label = 'General Knowledge and ' + ('Kerala' if k == 'KLDC' else 'Tamil Nadu') + ' GK'
             subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div><p style="margin-top:8px"><a href="{subj_url(s)}">Practise {e(SUBJ_NAME.get(s, s))} questions ({n} for {SHORT[k]}) →</a></p></div>'
         first = x['stages'][0]
         faqs = [
@@ -423,7 +478,7 @@ def build_syllabus():
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid2">{stages}</div>
 {weight}
-<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}</div>
+<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}{f'<p class="muted small" style="margin-top:14px">{e(x["note"])}</p>' if x.get('note') else ''}</div>
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
@@ -432,9 +487,9 @@ def build_syllabus():
                                          body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus'), (f'/{slug}/syllabus/', f'{SHORT[k]} syllabus')],
                                          jsonld=[faq_ld], nav='/syllabus/'))
     items = ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]} syllabus<span>{sum(len(st["rows"]) for st in S[k]["stages"])} sections</span></a>' for k in ORDER)
-    body = f'<section><div class="wrap"><h1>Syllabus and Exam Pattern for SSC, Railway and Bank Exams</h1><p class="lead">Pick an exam to see sections, marks, negative marking, the full topic list and topic weightage.</p><p class="updated">Last updated {UPDATED}</p><div class="toc" style="margin-top:20px">{items}</div></div></section>'
-    write('/syllabus/', page('/syllabus/', 'Syllabus & Exam Pattern: SSC, Railway, Bank | A2Z Prep',
-                             'Latest syllabus and exam pattern for SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, IBPS PO and Clerk, with topic-wise weightage.',
+    body = f'<section><div class="wrap"><h1>Syllabus and Exam Pattern for {EXAM_LIST}</h1><p class="lead">Pick an exam to see sections, marks, negative marking, the full topic list and topic weightage.</p><p class="updated">Last updated {UPDATED}</p><div class="toc" style="margin-top:20px">{items}</div></div></section>'
+    write('/syllabus/', page('/syllabus/', 'Syllabus & Exam Pattern for Govt Exams | A2Z Prep',
+                             'Latest syllabus and exam pattern for SSC, RRB, SBI and IBPS exams, CTET, Agniveer, Kerala PSC LDC, TNPSC Group 4 and UP Police Constable.',
                              body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus')], nav='/syllabus/'))
 
 
@@ -489,11 +544,11 @@ def build_practice():
                             body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s)), (url, t)], nav='/practice/'))
     by_exam = ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ORDER)
     body = f'''<section style="padding-bottom:0"><div class="wrap"><h1>Free Practice Questions with Solutions</h1>
-<p class="lead">{len(Q)} original questions written to match five years of SSC, Railway and Bank exam patterns. Every answer is explained: the method, a faster shortcut and the trap most people fall into.</p>
+<p class="lead">{len(Q)} original questions written to match recent papers of {EXAM_LIST}. Every answer is explained: the method, a faster shortcut and the trap most people fall into.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <h2 style="margin-top:24px;font-size:1.1rem">By exam (syllabus with practice links)</h2><div class="toc" style="margin-top:10px">{by_exam}</div></div></section>{sub_blocks}'''
     write('/practice/', page('/practice/', 'Free Practice Questions with Solutions | A2Z Prep',
-                             f'{len(Q)} free practice questions for SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D and IBPS: quant, reasoning, English, GA, science and computer, with step-by-step solutions.',
+                             f'{len(Q)} free practice questions for SSC, Railway, Bank, CTET, Agniveer and state exams: quant, reasoning, English, GK, computer and pedagogy, with step-by-step solutions.',
                              body, crumbs=[('/', 'Home'), ('/practice/', 'Practice')], nav='/practice/'))
 
 
@@ -506,7 +561,7 @@ def build_levels():
 
         def table(rs):
             return '<div class="tscroll"><table><thead><tr><th>Exam</th><th>What you become</th><th class="r">Age (Gen)</th><th class="r">Starting pay</th></tr></thead><tbody>' + ''.join(
-                f'<tr><td><a href="/{SLUG[r["code"]]}/">{e(r["label"])}</a></td><td>{e(r.get("desc") or first_sentence(G[r["code"]]["about"]))}</td><td class="r">{r["min"]}–{r["max"]}</td><td class="r">{pay_range(r["code"], r.get("posts"))}</td></tr>'
+                f'<tr><td><a href="/{SLUG[r["code"]]}/">{e(r["label"])}</a></td><td>{e(r.get("desc") or first_sentence(G[r["code"]]["about"]))}</td><td class="r">{rowage(r)}</td><td class="r">{pay_range(r["code"], r.get("posts"))}</td></tr>'
                 for r in rs) + '</tbody></table></div>'
         lower_html = f'<div class="panel"><h2>Also open to you (need a lower qualification)</h2><div style="margin-top:8px">{table(lower)}</div></div>' if lower else ''
         best = max(rows, key=lambda r: max(pay_nums(pay_range(r['code'], r.get('posts')))))
@@ -518,8 +573,8 @@ def build_levels():
         faq_html, faq_ld = faq_block(faqs)
         nice = {'10': '10th', '12': '12th', 'grad': 'Graduation'}[lv]
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">Find your exam</p><h1>Government Jobs After {nice}: SSC, Railway and Bank Exams</h1>
-<p class="lead">Every central government exam you can apply for after {label}, with what the job is, the age limit and the starting pay. Tap an exam for the full guide.</p>
+<div><p class="eyebrow">Find your exam</p><h1>Government Jobs After {nice}: Exams, Age Limit and Salary</h1>
+<p class="lead">Every major government exam on A2Z Prep that you can apply for after {label}, with what the job is, the age limit and the starting pay. Tap an exam for the full guide.</p>
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="panel"><h2>Exams that need {label}</h2><div style="margin-top:8px">{table(need)}</div></div>
 {lower_html}
@@ -527,14 +582,14 @@ def build_levels():
 {faq_html}
 </div></section>'''
         write(f'/{slug}/', page(f'/{slug}/', f'Government Jobs After {nice}: Exams & Salary | A2Z Prep',
-                                f'List of central government jobs after {label}: {", ".join(r["label"] for r in need)} and more, with job role, age limit and starting pay.',
+                                f'Government jobs after {label}: {", ".join(r["label"] for r in need)} and more, with job role, age limit and starting pay.',
                                 body, crumbs=[('/', 'Home'), (f'/{slug}/', f'Jobs after {nice}')], jsonld=[faq_ld], nav='/eligibility-checker/'))
     links = ''.join(f'<a class="chip" href="/{s}/">Jobs after {dict(zip(LEVELS, ["10th", "12th", "graduation"]))[lv]}</a>' for lv, (s, _) in LEVELS.items())
     body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Eligibility checker</p><h1>Government Exam Eligibility Checker</h1>
-<p class="lead">Enter your qualification, age and category to see which SSC, Railway and Bank exams you can apply for, what each job is and what it pays.</p>
+<p class="lead">Enter your qualification, age and category to see which government exams you can apply for, what each job is and what it pays.</p>
 <p class="updated">Last updated {UPDATED}</p></div>{FINDER}<div class="chips">{links}</div></div></section>'''
     write('/eligibility-checker/', page('/eligibility-checker/', 'Govt Exam Eligibility Checker | A2Z Prep',
-                                        'Free eligibility checker: enter your qualification, age and category to see which SSC, RRB and IBPS exams you can apply for, with job role and salary.',
+                                        'Free eligibility checker: enter your qualification, age and category to see which SSC, Railway, Bank, Teaching, Defence and State exams you can apply for.',
                                         body, crumbs=[('/', 'Home'), ('/eligibility-checker/', 'Eligibility checker')], nav='/eligibility-checker/'))
 
 
@@ -542,13 +597,13 @@ def build_levels():
 def build_about():
     body = f'''<section><div class="wrap stack" style="max-width:820px">
 <div><h1>About A2Z Prep</h1><p class="lead">A2Z Prep is a free website that helps anyone who has passed 10th, 12th or a degree find the right government exam and prepare for it, without paying for coaching.</p><p class="updated">Last updated {UPDATED}</p></div>
-<div class="panel"><h2>Why we built it</h2><p style="margin-top:8px">Every year crores of young Indians apply for SSC, Railway and Bank exams, often without knowing which exam suits them, what the job really involves or how the career grows. Good guidance is usually hidden behind paid courses. A2Z Prep puts it in one place, in plain language, for free.</p></div>
+<div class="panel"><h2>Why we built it</h2><p style="margin-top:8px">Every year crores of young Indians apply for government exams, often without knowing which exam suits them, what the job really involves or how the career grows. Good guidance is usually hidden behind paid courses. A2Z Prep puts it in one place, in plain language, for free.</p></div>
 <div class="panel"><h2>How our content is made</h2><ul class="clean" style="margin-top:8px">
-<li><b>Exam guides</b> are compiled from official notifications (SSC, RRB, IBPS) and reputable exam sources, which are listed on every guide.</li>
+<li><b>Exam guides</b> are compiled from official notifications (SSC, RRB, IBPS, SBI, CBSE, state PSCs and boards) and reputable exam sources, which are listed on every guide.</li>
 <li><b>Syllabus and patterns</b> follow the latest notifications; topic weightage comes from published analyses of recent papers.</li>
 <li><b>Practice questions</b> are original. We study previous-year papers for topics, styles and difficulty, then write new questions in the same style. Every maths answer is re-calculated and every puzzle is checked to have exactly one answer.</li>
 <li><b>Corrections:</b> if you spot a mistake, tell us and we fix it, usually within 24 hours.</li></ul></div>
-<div class="panel"><h2>What A2Z Prep is not</h2><p style="margin-top:8px">We are not a government body and are not linked to SSC, RRB or IBPS. Notifications change every year, so always confirm dates, age limits and vacancies on the official website before applying.</p></div>
+<div class="panel"><h2>What A2Z Prep is not</h2><p style="margin-top:8px">We are not a government body and are not linked to any exam body. Notifications change every year, so always confirm dates, age limits and vacancies on the official website before applying.</p></div>
 <div class="panel"><h2>Contact</h2><p style="margin-top:8px">Email: <span class="num">hello@a2zprep.in</span></p></div>
 </div></section>'''
     write('/about/', page('/about/', 'About A2Z Prep – Free Government Exam Guidance', 'Who we are, how A2Z Prep content is researched and checked, and how to report a correction.',

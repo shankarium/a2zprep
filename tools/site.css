@@ -207,3 +207,7 @@ footer.site ul a{color:var(--ink);text-decoration:none}
 footer.site ul a:hover{text-decoration:underline}
 @media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.ghead{margin:26px 0 12px;font-size:1.05rem;color:var(--muted,inherit);text-transform:uppercase;letter-spacing:.04em}
+.ghead:first-of-type{margin-top:6px}
+footer.site ul.two{columns:2;column-gap:18px}

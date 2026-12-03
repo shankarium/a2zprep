@@ -49,7 +49,7 @@
     var run=function(){
       var qual=$('#f-qual').value,age=+$('#f-age').value,rel=+$('#f-cat').value;
       var rows=D.map(function(r){
-        var ok=true,why='Age limit '+r.min+'–'+(r.max+rel);
+        var ok=true,why=r.nomax?'No upper age limit':'Age limit '+r.min+'–'+(r.max+rel);
         if(RANK[qual]<RANK[r.q]){ok=false;why='Needs '+QL[r.q]}
         else if(age<r.min){ok=false;why='Minimum age '+r.min}
         else if(age>r.max+rel){ok=false}
