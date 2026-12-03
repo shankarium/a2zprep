@@ -14,6 +14,7 @@ UPDATED_ISO = '2026-12-03'
 UPDATED = '3 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
+UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
@@ -176,7 +177,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/eligibility-checker/', 'Which exam for me?'),
+NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/upcoming-exams/', 'Upcoming'), ('/eligibility-checker/', 'Which exam for me?'),
        ('/syllabus/', 'Syllabus'), ('/practice/', 'Practice'), ('/about/', 'About')]
 
 
@@ -231,7 +232,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam guides</h2><ul class="two">{foot_ex}</ul></div>
-<div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
 <div><h2>Study</h2><ul><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
@@ -356,6 +357,43 @@ FINDER = '''<div class="panel finder" id="finder">
 <script type="application/json" id="find-data">''' + find_json() + '''</script>
 </div>'''
 
+
+# ---------------------------------------------------------------- UPCOMING
+ST_LABEL = {'official': ('Official date', 'up-o'), 'tentative': ('Announced, tentative', 'up-t'), 'expected': ('Expected (past pattern)', 'up-e')}
+
+
+def up_row(u, show_exam=True):
+    lab, cls = ST_LABEL[u['st']]
+    ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
+    return (f'<li class="uprow"><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
+            f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a></div></li>')
+
+
+def build_upcoming():
+    import datetime
+    months = OrderedDict()
+    for u in sorted(UPC, key=lambda u: u['d']):
+        m = datetime.date.fromisoformat(u['d']).strftime('%B %Y')
+        months.setdefault(m, []).append(u)
+    blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u) for u in us)}</ul></div>' for m, us in months.items())
+    aw = ''.join(f'<li class="uprow aw"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a></div></li>' for a in AWAIT)
+    faqs = [('Which government exams are coming up in the next few months?', '; '.join(f'{SHORT[u["code"]]}: {u["event"]} ({u["when"]})' for u in sorted(UPC, key=lambda u: u['d'])[:8]) + '.'),
+            ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
+    faq_html, faq_ld = faq_block(faqs)
+    body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government Exams: December 2026 to May 2027</h1>
+<p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep. Each entry links to its source and to our free guide.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p></div>
+{blocks}
+<div class="panel"><h2>Dates awaited</h2><ul class="uplist">{aw}</ul></div>
+{faq_html}
+<p class="muted small">Exam bodies often revise dates. Always confirm on the official website before you plan travel or leave.</p>
+</div></section>'''
+    write('/upcoming-exams/', page('/upcoming-exams/', 'Upcoming Govt Exams Dec 2026 – May 2027 | A2Z Prep',
+                                   'Upcoming exam dates and deadlines: SSC CHSL, GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
+                                   body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
+
 # ---------------------------------------------------------------- HOME
 def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
@@ -376,6 +414,8 @@ def build_home():
 </div></section>
 <section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore every exam</h2></div><p class="muted">Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
 {cards}</div></section>
+<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
+<div class="panel"><ul class="uplist">{''.join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
 <section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
 <div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
@@ -414,6 +454,15 @@ def guide_faqs(k):
     ]
 
 
+def upbox(k):
+    us = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
+    aw = [a for a in AWAIT if a['code'] == k]
+    if not us and not aw:
+        return ''
+    rows = ''.join(up_row(u, False) for u in us) + ''.join(f'<li class="uprow aw"><div class="upwhat">{e(a["note"])}</div></li>' for a in aw)
+    return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2><ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
+
+
 def build_guides():
     for k in ORDER:
         g, slug = G[k], SLUG[k]
@@ -439,7 +488,7 @@ def build_guides():
 <div class="fact"><small>Starting basic pay</small><b class="num">{pay_range(k)}</b></div>
 <div class="fact"><small>Vacancies</small><b class="num">{e(g['vac'])}</b></div></div>
 <div class="layout"><div class="stack">
-<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
+{upbox(k)}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
 <p class="muted small" style="margin-top:8px">Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
@@ -659,5 +708,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_meta()
+    build_home(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_meta()
     print(f'Built {len(PAGES)} pages')
