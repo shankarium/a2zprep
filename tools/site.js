@@ -65,3 +65,13 @@
     run();
   }
 })();
+/* category tabs */
+(function(){
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=box.querySelectorAll('.ctab'),panes=box.querySelectorAll('.cpane');
+    box.classList.add('tabs-on');
+    function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',i===j?'true':'false');t.tabIndex=i===j?0:-1});panes.forEach(function(p,j){p.classList.toggle('on',i===j)})}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(ev){var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(k){var n=(i+k+tabs.length)%tabs.length;show(n);tabs[n].focus()}})});
+    show(0);
+  });
+})();

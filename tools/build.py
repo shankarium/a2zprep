@@ -39,6 +39,15 @@ BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC'
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
               'Defence': 'Defence exams', 'State': 'State government exams'}
+CAT = OrderedDict([
+    ('SSC', ('ssc-exams', 'SSC', 'Central government jobs through the Staff Selection Commission, from 10th-pass to graduate level.')),
+    ('Railways', ('railway-exams', 'Railways', 'Indian Railways jobs: clerks, station masters, loco pilots, technicians and engineers.')),
+    ('Banking', ('bank-exams', 'Banking', 'Clerk and officer jobs in SBI, public sector banks and regional rural banks.')),
+    ('Civil', ('civil-services-exams', 'Civil services', 'IAS, IPS, IFS and other top services through UPSC.')),
+    ('Teaching', ('teaching-exams', 'Teaching', 'Teacher eligibility for Kendriya Vidyalayas, Navodaya Vidyalayas and other schools.')),
+    ('Defence', ('defence-exams', 'Defence', 'Officer and Agniveer entries into the Army, Navy and Air Force.')),
+    ('State', ('state-government-exams', 'State exams', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
+])
 SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
              'General Awareness': 'general-awareness-and-science', 'Computer': 'computer-awareness',
@@ -178,8 +187,8 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/upcoming-exams/', 'Upcoming'), ('/eligibility-checker/', 'Which exam for me?'),
-       ('/syllabus/', 'Syllabus'), ('/practice/', 'Practice'), ('/about/', 'About')]
+NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/upcoming-exams/', 'Upcoming'), ('/study-material/', 'Study material'),
+       ('/practice/', 'Practice'), ('/syllabus/', 'Syllabus'), ('/eligibility-checker/', 'Which exam for me?')]
 
 
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
@@ -197,7 +206,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
                         for i, (p, n) in enumerate(crumbs))
         crumbh = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
-    foot_ex = ''.join(f'<li><a href="/{SLUG[k]}/">{SHORT[k]}</a></li>' for k in ORDER)
+    foot_ex = ''.join(f'<li><a href="/{v[0]}/">{e(v[1])} exams</a></li>' for v in CAT.values()) + '<li><a href="/exams/">All exam guides</a></li>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -232,7 +241,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div><a class="logo" href="/"><span class="mark">A<b>2</b>Z</span>A2Z Prep</a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
-<div><h2>Exam guides</h2><ul class="two">{foot_ex}</ul></div>
+<div><h2>Exam categories</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
 <div><h2>Study</h2><ul><li><a href="/study-material/">Free study books (PDF)</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
@@ -403,37 +412,68 @@ def build_upcoming():
                                    body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 # ---------------------------------------------------------------- HOME
+def exam_row(k):
+    g = G[k]
+    book = f'<a href="{BOOKS[k]}" download>Study material</a>' if k in BOOKS else ''
+    return (f'<li class="xrow"><div class="xmain"><a class="xname" href="/{SLUG[k]}/">{SHORT[k]}</a>'
+            f'<span class="xmeta">{e(ex_qual(k))} · Age {agestr(g)} · From {pay_range(k).split("–")[0]}</span></div>'
+            f'<div class="xlinks"><a href="/{SLUG[k]}/">Guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus</a>{book}</div></li>')
+
+
+def cat_tabs():
+    tabs = ''.join(f'<button type="button" role="tab" class="ctab" id="tab-{CAT[c][0]}" aria-controls="pane-{CAT[c][0]}" aria-selected="{"true" if i == 0 else "false"}">'
+                   f'{e(CAT[c][1])}<span>{sum(BODY[k] == c for k in ORDER)}</span></button>' for i, c in enumerate(CAT))
+    panes = ''.join(f'<div class="cpane" role="tabpanel" id="pane-{CAT[c][0]}" aria-labelledby="tab-{CAT[c][0]}"><h3 class="cpane-h">{e(CAT[c][1])} exams</h3><p class="muted small">{e(CAT[c][2])}</p>'
+                    f'<ul class="xlist">{"".join(exam_row(k) for k in ORDER if BODY[k] == c)}</ul>'
+                    f'<p class="small" style="margin-top:10px"><a href="/{CAT[c][0]}/">All {e(CAT[c][1])} exams in detail →</a></p></div>' for c in CAT)
+    return f'<div class="cats" data-tabs><div class="ctabs" role="tablist" aria-label="Exam categories">{tabs}</div>{panes}</div>'
+
+
 def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
     quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
                     for lv, sub in [('10', 'MTS, GD, Group D, ALP, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, NDA, Delhi & UP Police'), ('grad', 'Adds CGL, UPSC, CDS, SBI & IBPS')])
-    cards = ''.join(f'<h3 class="ghead">{GROUP_NAME[gname]}</h3><div class="grid3">' + ''.join(exam_card(k) for k in ORDER if BODY[k] == gname) + '</div>'
-                    for gname in GROUP_NAME)
-    subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in SUBJ)
-    comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
-    mx = max(v for _, v in comp)
-    bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
+    nxt = ''.join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:5])
+    feats = [('/study-material/', 'Free study material', 'Readable theory for every syllabus point, as a free PDF.', f'{len(BOOKS)} book' + ('s' if len(BOOKS) != 1 else '') + ' ready'),
+             ('/practice/', 'Practice questions', 'Every answer explained with method, shortcut and common trap.', f'{len(Q)} questions'),
+             ('/eligibility-checker/', 'Which exam for me?', 'Enter qualification, age and category to see what you can apply for.', f'{len(FIND)} exam routes'),
+             ('/syllabus/', 'Syllabus and pattern', 'Sections, marks, negative marking and topic weightage.', f'{len(ORDER)} exams')]
+    feat = ''.join(f'<a class="feat" href="{u}"><b>{e(t)}</b><span>{e(d)}</span><em>{e(n)}</em></a>' for u, t, d, n in feats)
     body = f'''<section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Every exam. Every topic. Expert-checked.</p>
 <h1>Find the right <em>government exam</em> for you. Prepare for free.</h1>
-<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays and how your career grows. Then study the syllabus and practise {len(Q)} questions with step-by-step solutions, all free.</p>
-<div class="btns"><a class="btn" href="/eligibility-checker/">Check which exams you can apply for</a><a class="btn ghost" href="/practice/">Start practising</a></div></div>
+<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays, and how to prepare, with free study material and practice.</p>
+<div class="btns"><a class="btn" href="/eligibility-checker/">Check which exams you can apply for</a><a class="btn ghost" href="/study-material/">Free study material</a></div></div>
 <aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
 </div></section>
-<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore every exam</h2></div><p class="muted">Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
-{cards}</div></section>
+<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Browse by category</p><h2>Choose your exam category</h2></div><p class="muted">Pick a category to see its exams. Each guide covers eligibility, salary, the job, career path and selection.</p></div>
+{cat_tabs()}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
-<div class="panel"><ul class="uplist">{''.join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
-<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
-<section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
-<div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
-<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
-<div class="toc">{subj}</div></div></section>'''
+<div class="panel"><ul class="uplist">{nxt}</ul></div></div></section>
+<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Prepare for free</p><h2>Everything you need, in one place</h2></div></div>
+<div class="feats">{feat}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/favicon.svg'}]
-    write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Practice',
-                    'Find which government exams you can apply for after 10th, 12th or graduation. Free guides for SSC, Railway, SBI, IBPS, CTET, Agniveer and state exams with salary, syllabus and practice.',
+    write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Study Material',
+                    'Find which government exams you can apply for after 10th, 12th or graduation. Free guides, study material and practice for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.',
                     body, jsonld=ld, nav='/'))
+
+
+def build_categories():
+    for c, (slug, name, desc) in CAT.items():
+        ks = [k for k in ORDER if BODY[k] == c]
+        ups = sorted([u for u in UPC if BODY[u['code']] == c], key=lambda u: u['d'])
+        upc = f'<div class="panel"><h2>Upcoming {e(name)} exam dates</h2><ul class="uplist">{"".join(up_row(u) for u in ups)}</ul></div>' if ups else ''
+        others = ''.join(f'<a class="chip" href="/{CAT[o][0]}/">{e(CAT[o][1])}</a>' for o in CAT if o != c)
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam category</p><h1>{e(name)} Exams: Eligibility, Salary and Free Preparation</h1>
+<p class="lead">{e(desc)} Pick an exam for its full guide, syllabus and free study material.</p><p class="updated">Last updated {UPDATED}</p></div>
+<div class="grid3">{"".join(exam_card(k) for k in ks)}</div>
+{upc}
+<div class="panel"><h2>Other categories</h2><div class="chips" style="margin-top:8px">{others}</div></div>
+</div></section>'''
+        write(f'/{slug}/', page(f'/{slug}/', f'{name} Exams: Eligibility, Salary & Syllabus | A2Z Prep',
+                                f'{name} exams explained: ' + ', '.join(SHORT[k] for k in ks) + '. Eligibility, age limit, salary, syllabus and free study material.',
+                                body, crumbs=[('/', 'Home'), ('/exams/', 'Exams'), (f'/{slug}/', f'{name} exams')], nav='/exams/'))
 
 
 # ---------------------------------------------------------------- EXAMS INDEX
@@ -441,8 +481,8 @@ def build_exams_index():
     groups = OrderedDict((g, []) for g in GROUP_NAME)
     for k in ORDER:
         groups[BODY[k]].append(k)
-    sec = ''.join(f'<section><div class="wrap"><h2 style="margin-bottom:14px">{GROUP_NAME[g]}</h2><div class="grid3">{"".join(exam_card(k) for k in ks)}</div></div></section>' for g, ks in groups.items())
-    body = f'<section style="padding-bottom:0"><div class="wrap"><h1>Government exams: complete guides</h1><p class="lead">{len(ORDER)} major {EXAM_LIST}, each explained: what it is for, who can apply, posts and salary, career path and selection process.</p><p class="updated">Last updated {UPDATED}</p></div></section>{sec}'
+    sec = ''.join(f'<section id="{CAT[g][0]}"><div class="wrap"><h2 style="margin-bottom:14px"><a href="/{CAT[g][0]}/" style="color:inherit">{GROUP_NAME[g]}</a></h2><div class="grid3">{"".join(exam_card(k) for k in ks)}</div></div></section>' for g, ks in groups.items())
+    body = f'<section style="padding-bottom:0"><div class="wrap"><h1>Government exams: complete guides</h1><p class="lead">{len(ORDER)} major {EXAM_LIST}, each explained: what it is for, who can apply, posts and salary, career path and selection process.</p><p class="updated">Last updated {UPDATED}</p><div class="chips" style="margin-top:12px">' + ''.join(f'<a class="chip" href="#{CAT[c][0]}">{e(CAT[c][1])}</a>' for c in CAT) + f'</div></div></section>{sec}'
     write('/exams/', page('/exams/', 'Government Exam Guides: SSC, Railway, Bank & More | A2Z Prep',
                           'Guides to SSC CGL, CHSL, CPO, RRB NTPC, ALP, SBI and IBPS PO and Clerk, IBPS RRB, CTET, Agniveer, Kerala PSC LDC, TNPSC Group 4 and UP Police: eligibility, salary and selection.',
                           body, crumbs=[('/', 'Home'), ('/exams/', 'Exams')], nav='/exams/'))
@@ -761,5 +801,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
     print(f'Built {len(PAGES)} pages')
