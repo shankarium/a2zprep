@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Instagram post images for A2Z Prep (1080x1350) + profile picture. Output: social/<name>.jpg"""
+import os, sys, json
+from playwright.sync_api import sync_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, 'social'); os.makedirs(OUT, exist_ok=True)
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">'
+CSS = '''*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;background:#1d2a6b;color:#fff;font-family:Inter,sans-serif;
+padding:84px 80px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.brand{font:700 40px 'Space Grotesk','DM Sans',sans-serif;letter-spacing:2px}.brand b{color:#e8a20c}
+.tag{display:inline-block;background:#e8a20c;color:#141b34;font:800 26px Inter;letter-spacing:2px;padding:10px 22px;border-radius:8px;margin-top:70px;align-self:flex-start}
+h1{font:700 88px/1.04 'Space Grotesk','DM Sans',sans-serif;margin-top:30px}h1 em{font-style:normal;color:#e8a20c}
+.sub{font-size:34px;line-height:1.4;color:#c9d0f2;margin-top:28px}
+.card{background:#fff;color:#141b34;border-radius:22px;padding:34px 40px;margin-top:44px}
+.row{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:2px solid #e1e4ef;font-size:31px}.row:last-child{border:0}
+.row b{font-weight:800;color:#1d2a6b;white-space:nowrap}.row span{text-align:right;color:#545c79}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:30px;color:#c9d0f2}
+.foot b{color:#fff;font-size:36px}.pill{border:2px solid #e8a20c;color:#e8a20c;padding:12px 24px;border-radius:40px;font-weight:600}
+.ring{position:absolute;right:-180px;top:-180px;width:520px;height:520px;border:60px solid rgba(232,162,12,.14);border-radius:50%}
+ul{list-style:none;padding:0}li{font-size:34px;padding:12px 0 12px 46px;position:relative;line-height:1.35}li:before{content:"✓";position:absolute;left:0;color:#e8a20c;font-weight:800}
+.big{font:700 150px/1 'Space Grotesk','DM Sans',sans-serif;color:#e8a20c}
+'''
+def page(inner): return f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}</style></head><body><div class="ring"></div><div class="brand">A<b>2</b>Z PREP</div>{inner}</body></html>'
+FOOT = '<div class="foot"><div><b>www.a2zprep.in</b><br>Every exam. Every topic. Free.</div><div class="pill">Link in bio</div></div>'
+def rows(rs): return '<div class="card">' + ''.join(f'<div class="row"><b>{a}</b><span>{b}</span></div>' for a, b in rs) + '</div>'
+
+POSTS = {
+ '01-welcome': page('<div class="tag">NEW · 100% FREE</div><h1>Govt exam prep,<br><em>all in one place.</em></h1>'
+   '<div class="sub">27 exams. SSC, Railway, Bank, UPSC, CTET, Defence and State PSC.</div>'
+   '<div class="card"><ul style="color:#141b34"><li>Eligibility, salary and posts for every exam</li><li>Full syllabus and exam pattern</li><li>Practice questions with explanations</li><li>Free study books (PDF)</li><li>Admit card, answer key and result updates</li></ul></div>' + FOOT),
+ '02-december-exams': page('<div class="tag">EXAM CALENDAR</div><h1>Exams in <em>December 2026</em></h1>' + rows([
+   ('SSC CHSL Tier 1', 'till 31 Dec'), ('IBPS RRB Clerk prelims', '6, 12, 13 Dec'), ('CTET Paper I & II', '12–13 Dec'),
+   ('IBPS RRB PO mains', '20 Dec'), ('NDA / CDS (I) 2027', 'apply by 22 Dec'), ('RRB NTPC Graduate CBT 1', '23–31 Dec*'), ('IBPS Clerk mains', '27 Dec')])
+   + '<div class="sub" style="font-size:26px">*Tentative. Always confirm on the official website.</div>' + FOOT),
+ '03-ntpc-book': page('<div class="tag">FREE PDF</div><h1>RRB NTPC<br><em>Study Book</em></h1><div class="big" style="margin-top:40px">88 pages</div>'
+   '<div class="sub">Complete theory for every point of the official CBT 1 syllabus: Maths, Reasoning and General Awareness. Aligned with recent papers.</div>'
+   '<div class="sub" style="color:#fff;font-weight:600">Graduate CBT 1 expected from 23 Dec. Start revising now.</div>' + FOOT),
+ '04-chsl-book': page('<div class="tag">FREE PDF</div><h1>SSC CHSL<br><em>Study Book</em></h1><div class="big" style="margin-top:40px">121 pages</div>'
+   '<div class="sub">English, Quant, Reasoning, General Awareness and the Tier 2 Computer module. Every syllabus point mapped to its page.</div>' + FOOT),
+ '05-articles': page('<div class="tag">POLITY · MUST KNOW</div><h1>Articles asked <em>again and again</em></h1>' + rows([
+   ('Article 14', 'Equality before law'), ('Article 17', 'Abolition of untouchability'), ('Article 21', 'Life and personal liberty'),
+   ('Article 32', 'Constitutional remedies'), ('Article 110', 'Money Bill'), ('Article 324', 'Election Commission'),
+   ('Article 352', 'National emergency'), ('Article 356', "President's Rule"), ('Article 368', 'Amendment')]) + FOOT),
+ '06-eligibility': page('<div class="tag">FREE TOOL</div><h1>Which govt exams<br>can <em>you</em> write?</h1>'
+   '<div class="sub">Enter your age and qualification. See every exam you are eligible for, with age relaxation for your category.</div>'
+   '<div class="card"><ul style="color:#141b34"><li>10th pass: SSC MTS, GD, Railway Group D, Agniveer</li><li>12th pass: SSC CHSL, NTPC (UG), NDA</li><li>Graduate: SSC CGL, Bank PO, UPSC, CDS</li></ul></div>' + FOOT),
+ '07-nda-cds': page('<div class="tag">LAST DATE 22 DEC</div><h1>NDA &amp; CDS (I) 2027<br><em>applications open</em></h1>' + rows([
+   ('Exam date', '11 April 2027'), ('Apply on', 'upsconline.gov.in'), ('NDA', '12th pass / appearing'), ('CDS', 'Graduates')])
+   + '<div class="sub">Eligibility, syllabus and exam pattern for both on our website.</div>' + FOOT),
+}
+LOGO = f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>*{{margin:0}}body{{width:1080px;height:1080px;background:#1d2a6b;display:grid;place-items:center;font:700 300px "Space Grotesk","DM Sans",sans-serif;color:#fff;letter-spacing:-6px}}b{{color:#e8a20c}}small{{display:block;font:800 70px Inter;letter-spacing:22px;text-align:center;margin-top:-10px}}</style></head><body><div>A<b>2</b>Z<small>PREP</small></div></body></html>'
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1080, 'height': 1350})
+        for name, h in list(POSTS.items()) + [('profile', LOGO)]:
+            pg.set_viewport_size({'width': 1080, 'height': 1080 if name == 'profile' else 1350})
+            pg.set_content(h, wait_until='networkidle'); pg.wait_for_timeout(300)
+            pg.screenshot(path=os.path.join(OUT, name + '.jpg'), type='jpeg', quality=92)
+        br.close()
+    print(sorted(os.listdir(OUT)))
