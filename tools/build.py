@@ -362,11 +362,18 @@ FINDER = '''<div class="panel finder" id="finder">
 ST_LABEL = {'official': ('Official date', 'up-o'), 'tentative': ('Announced, tentative', 'up-t'), 'expected': ('Expected (past pattern)', 'up-e')}
 
 
-def up_row(u, show_exam=True):
+def up_row(u, show_exam=True, links=False):
     lab, cls = ST_LABEL[u['st']]
     ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
     return (f'<li class="uprow"><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
-            f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a></div></li>')
+            f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a>'
+            f'{uplinks(u["code"]) if links else ""}</div></li>')
+
+
+def uplinks(k):
+    subj = EXSUBJ[k][0]
+    return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
+            f'<a href="{subj_url(subj)}">Practice questions</a><a href="/eligibility-checker/">Am I eligible?</a></div>')
 
 
 def build_upcoming():
@@ -375,8 +382,8 @@ def build_upcoming():
     for u in sorted(UPC, key=lambda u: u['d']):
         m = datetime.date.fromisoformat(u['d']).strftime('%B %Y')
         months.setdefault(m, []).append(u)
-    blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u) for u in us)}</ul></div>' for m, us in months.items())
-    aw = ''.join(f'<li class="uprow aw"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a></div></li>' for a in AWAIT)
+    blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u, links=True) for u in us)}</ul></div>' for m, us in months.items())
+    aw = ''.join(f'<li class="uprow aw"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a>{uplinks(a["code"])}</div></li>' for a in AWAIT)
     faqs = [('Which government exams are coming up in the next few months?', '; '.join(f'{SHORT[u["code"]]}: {u["event"]} ({u["when"]})' for u in sorted(UPC, key=lambda u: u['d'])[:8]) + '.'),
             ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
     faq_html, faq_ld = faq_block(faqs)

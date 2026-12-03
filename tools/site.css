@@ -226,3 +226,4 @@ footer.site .cols{grid-template-columns:1.6fr 1.6fr 1fr 1fr}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up-o{background:#173a26;color:#9be0b5}:root:not([data-theme="light"]) .up-t{background:#3d2e0d;color:#f5cf7f}:root:not([data-theme="light"]) .up-e{background:#262c45;color:#c3c8e0}}
 :root[data-theme="dark"] .up-o{background:#173a26;color:#9be0b5}:root[data-theme="dark"] .up-t{background:#3d2e0d;color:#f5cf7f}:root[data-theme="dark"] .up-e{background:#262c45;color:#c3c8e0}
 .uprow.aw{grid-template-columns:1fr}
+.uplinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.uplinks a{font-size:.8rem;padding:2px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--surface)}.uplinks a:hover{border-color:var(--muted)}
