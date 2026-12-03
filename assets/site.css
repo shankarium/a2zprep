@@ -254,3 +254,25 @@ footer.site .cols{grid-template-columns:1.6fr 1.6fr 1fr 1fr}
 .feat b{font-size:1.02rem}.feat span{font-size:.88rem;color:var(--muted)}.feat em{font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:#7a4b00}
 @media (max-width:900px){.feats{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.feats{grid-template-columns:1fr}.ctab{padding:7px 11px;font-size:.86rem}}
+/* home: collapsible category sections */
+.catlist{display:grid;gap:12px}
+.catsec{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;border-left:5px solid var(--navy)}
+.catsec:nth-child(7n+2){border-left-color:#c2410c}.catsec:nth-child(7n+3){border-left-color:#0f766e}.catsec:nth-child(7n+4){border-left-color:#7c3aed}
+.catsec:nth-child(7n+5){border-left-color:#be185d}.catsec:nth-child(7n+6){border-left-color:#15803d}.catsec:nth-child(7n+7){border-left-color:var(--marigold)}
+.catsec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px}
+.catsec>summary::-webkit-details-marker{display:none}
+.catsec>summary:hover{background:var(--bg)}
+.cs-l{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.cs-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#fff;background:var(--hero)}
+.cs-l b{font-size:1.12rem;display:block}
+.cs-l small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.cs-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cs-names span{font-size:.76rem;padding:2px 9px;border-radius:99px;background:var(--navy-soft);color:var(--ink)}
+.cs-r{display:flex;align-items:center;gap:12px;flex:none}
+.cs-r em{font-style:normal;font-family:var(--f-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.cs-r i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.cs-r i::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.catsec[open] .cs-r i::before{transform:translateY(2px) rotate(-135deg)}
+.catsec[open]>summary{border-bottom:1px solid var(--line)}
+.cs-body{padding:16px 18px 18px}
+@media (max-width:640px){.cs-r em{display:none}.cs-names{display:none}.catsec>summary{padding:14px}}

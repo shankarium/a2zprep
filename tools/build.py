@@ -46,7 +46,7 @@ CAT = OrderedDict([
     ('Civil', ('civil-services-exams', 'Civil services', 'IAS, IPS, IFS and other top services through UPSC.')),
     ('Teaching', ('teaching-exams', 'Teaching', 'Teacher eligibility for Kendriya Vidyalayas, Navodaya Vidyalayas and other schools.')),
     ('Defence', ('defence-exams', 'Defence', 'Officer and Agniveer entries into the Army, Navy and Air Force.')),
-    ('State', ('state-government-exams', 'State exams', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
+    ('State', ('state-government-exams', 'State government', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
 ])
 SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
@@ -433,25 +433,34 @@ def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
     quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
                     for lv, sub in [('10', 'MTS, GD, Group D, ALP, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, NDA, Delhi & UP Police'), ('grad', 'Adds CGL, UPSC, CDS, SBI & IBPS')])
-    nxt = ''.join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:5])
-    feats = [('/study-material/', 'Free study material', 'Readable theory for every syllabus point, as a free PDF.', f'{len(BOOKS)} book' + ('s' if len(BOOKS) != 1 else '') + ' ready'),
-             ('/practice/', 'Practice questions', 'Every answer explained with method, shortcut and common trap.', f'{len(Q)} questions'),
-             ('/eligibility-checker/', 'Which exam for me?', 'Enter qualification, age and category to see what you can apply for.', f'{len(FIND)} exam routes'),
-             ('/syllabus/', 'Syllabus and pattern', 'Sections, marks, negative marking and topic weightage.', f'{len(ORDER)} exams')]
-    feat = ''.join(f'<a class="feat" href="{u}"><b>{e(t)}</b><span>{e(d)}</span><em>{e(n)}</em></a>' for u, t, d, n in feats)
+    cats = ''
+    colors = ['#1d2a6b', '#c2410c', '#0f766e', '#7c3aed', '#be185d', '#15803d', '#b7791f']
+    for ci, (c, (slug, name, desc)) in enumerate(CAT.items()):
+        ks = [k for k in ORDER if BODY[k] == c]
+        names = ''.join(f'<span>{SHORT[k]}</span>' for k in ks)
+        cats += (f'<details class="catsec" id="{slug}"><summary><div class="cs-l"><span class="cs-ic" style="background:{colors[ci]}">{e(name[0])}</span><div><b>{e(name)} exams</b><small>{e(desc)}</small>'
+                 f'<div class="cs-names">{names}</div></div></div><span class="cs-r"><em>{len(ks)} exam{"s" if len(ks) != 1 else ""}</em><i aria-hidden="true"></i></span></summary>'
+                 f'<div class="cs-body"><div class="grid3">{"".join(exam_card(k) for k in ks)}</div><p class="small" style="margin-top:12px"><a href="/{slug}/">Open the {e(name)} exams page →</a></p></div></details>')
+    subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in SUBJ)
+    comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
+    mx = max(v for _, v in comp)
+    bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
     body = f'''<section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Every exam. Every topic. Expert-checked.</p>
 <h1>Find the right <em>government exam</em> for you. Prepare for free.</h1>
-<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays, and how to prepare, with free study material and practice.</p>
+<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays and how your career grows. Then study the syllabus, read the free study material and practise {len(Q)} questions with step-by-step solutions.</p>
 <div class="btns"><a class="btn" href="/eligibility-checker/">Check which exams you can apply for</a><a class="btn ghost" href="/study-material/">Free study material</a></div></div>
 <aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
 </div></section>
-<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Browse by category</p><h2>Choose your exam category</h2></div><p class="muted">Pick a category to see its exams. Each guide covers eligibility, salary, the job, career path and selection.</p></div>
-{cat_tabs()}</div></section>
+<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore exams by category</h2></div><p class="muted">Open a category to see its exams. Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
+<div class="catlist">{cats}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
-<div class="panel"><ul class="uplist">{nxt}</ul></div></div></section>
-<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Prepare for free</p><h2>Everything you need, in one place</h2></div></div>
-<div class="feats">{feat}</div></div></section>'''
+<div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
+<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
+<section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
+<div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
+<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
+<div class="toc">{subj}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/favicon.svg'}]
     write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Study Material',
