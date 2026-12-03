@@ -88,6 +88,95 @@ TOPIC_MAP = {
  'Quadratic equations': 'Elementary Algebra', 'Surds and indices': 'Surds and Indices', 'Simplification and approximation': 'Simplification and Approximation',
 }
 
+BOOKS['NTPC'].update(
+    analysis='<p>Recent RRB NTPC papers follow a steady pattern. In General Awareness, current events take the largest share (about 10–12 of 40 questions in CBT 1), followed by general science (about 7–8), history (5–6), static GK such as awards, books, days and sports (5–7), geography (3–4), polity, economy, science and technology and computers (2–3 each), and one question each on art and culture, literature, monuments, world organisations, environment and famous personalities. In Mathematics, nearly every shift has questions on percentage, profit and loss, simple and compound interest, ratio, time and work, time and distance, mensuration, number system, simplification and data interpretation, with one or two from algebra, geometry, trigonometry and statistics. In Reasoning, series, coding–decoding, analogy, classification, blood relations, direction, ranking, syllogism, Venn diagrams, calendar and clock, and a seating or puzzle set appear in almost every shift.</p>',
+    plan=[('Week', 'Mathematics', 'Reasoning', 'General Awareness'),
+          ('1', 'Number system, HCF–LCM, simplification', 'Alphabet test, analogy, classification', 'Ancient and medieval history'),
+          ('2', 'Percentage, profit–loss–discount', 'Series, coding–decoding', 'Modern history and freedom struggle'),
+          ('3', 'SI–CI, ratio, partnership, average, ages', 'Blood relations, direction, ranking', 'Polity'),
+          ('4', 'Time and work, pipes, mixtures', 'Seating arrangement, puzzles', 'Geography (India and world)'),
+          ('5', 'Time–speed–distance, trains, boats', 'Syllogism, Venn diagrams, statements', 'Economy and schemes'),
+          ('6', 'Mensuration, algebra, geometry', 'Calendar, clock, dice, figures', 'Physics, chemistry'),
+          ('7', 'Trigonometry, statistics, data interpretation', 'Mixed practice sets', 'Biology, static GK, railways, computers'),
+          ('8', 'Practice sets and model paper', 'Practice sets and model paper', 'Current affairs (last 6–8 months) revision')],
+    strategy=['Negative marking is {NEG}: attempt a question only if you can eliminate at least two options.',
+              'Do General Awareness first (fast, no calculation), then Reasoning, then Mathematics.',
+              'Do not spend more than 60–70 seconds on any question in the first round; mark it and return.',
+              'Keep the last 5 minutes to review marked questions.'])
+
+BOOKS['CHSL'] = dict(
+    chapters=['english', 'maths_a', 'maths_b', 'maths_c', 'reasoning', 'reasoning_nv', 'history', 'polity', 'economy', 'ga1', 'ga5',
+              'neighbours', 'science', 'ga3', 'ga4', 'ga6', 'ga2', 'computer', 'current'],
+    focus=[('English', 'Error spotting, fill in the blanks, synonyms and antonyms, idioms, one-word substitution, voice, narration, cloze and comprehension.'),
+           ('Quantitative Aptitude', 'Geometry, mensuration, trigonometry and algebra carry more weight than in railway papers; percentage, profit and loss, SI–CI, time–work and time–distance appear every shift; one DI set.'),
+           ('General Intelligence', 'Analogy, classification, series, coding–decoding and blood relations, plus figure-based questions: mirror images, paper folding, embedded figures and counting figures.'),
+           ('General Awareness', 'History, polity, geography and science dominate (static GK), with a smaller share of current affairs than railway papers.')],
+    analysis='<p>Recent SSC CHSL Tier 1 papers are evenly split: 25 questions each in English, General Intelligence, Quantitative Aptitude and General Awareness. In English, nearly every shift has two or three questions each on synonyms, antonyms, idioms, one-word substitution, spelling and error spotting, one or two on voice, narration and sentence improvement, a cloze passage of five blanks and a short comprehension passage. In Quantitative Aptitude, geometry, mensuration, trigonometry and algebra together supply about a third of the questions, alongside percentage, profit and loss, interest, ratio, time and work, time and distance, averages and a data-interpretation set. In General Intelligence, verbal and number questions (analogy, classification, series, coding, blood relations, direction, order) mix with non-verbal ones (mirror and water images, paper folding, embedded figures, counting figures, figure series). General Awareness leans on static knowledge: history and polity (four or five questions each), geography and general science (about five each), economy, art and culture, sports, awards, books and important days, with only three or four current-affairs questions. Tier 2 asks harder versions of the same topics and adds a qualifying Computer Knowledge module.</p>',
+    plan=[('Week', 'English', 'Quantitative Aptitude', 'Reasoning', 'General Awareness'),
+          ('1', 'Parts of speech, nouns, pronouns, articles', 'Number system, HCF–LCM, simplification, surds', 'Analogy, classification, series', 'Ancient and medieval history'),
+          ('2', 'Tenses, subject–verb agreement, error spotting', 'Percentage, profit and loss, discount', 'Coding–decoding, operations, alphabet', 'Modern history, neighbours'),
+          ('3', 'Adjectives, prepositions, conjunctions', 'SI–CI, ratio, partnership, mixtures, average', 'Blood relations, direction, ranking', 'Polity'),
+          ('4', 'Voice and narration', 'Time and work, time–speed–distance', 'Syllogism, Venn, statements', 'Geography of India and the world'),
+          ('5', 'Synonyms, antonyms, one-word substitution', 'Algebra, linear graphs', 'Figure series, analogy, classification', 'Economy and schemes'),
+          ('6', 'Idioms, spelling, confused words', 'Geometry: triangles, circles', 'Mirror images, paper folding, embedded figures', 'Physics and chemistry'),
+          ('7', 'Rearrangement, cloze, comprehension', 'Mensuration, trigonometry', 'Cubes, dice, counting figures, puzzles', 'Biology, static GK, culture'),
+          ('8', 'Full-length mixed revision', 'Statistics, DI, mixed revision', 'Mixed revision', 'Current affairs revision; computers for Tier 2')],
+    strategy=['Negative marking in Tier 1 is {NEG}: attempt a question only if you can eliminate at least two options.',
+              'Start with General Awareness (about 8–10 minutes), then English, then Reasoning, and keep the most time for Quantitative Aptitude.',
+              'Tier 1 is 100 questions in 60 minutes: about 36 seconds per question. Do not stay on any question for more than a minute in the first round.',
+              'In English, read the whole cloze or comprehension passage once before answering; in Mathematics, use option values and substitution for algebra and trigonometry.',
+              'Keep the last 5 minutes to review marked questions.'])
+
+COVER['CHSL'] = {
+ 'Spot the Error': ['Spotting Errors: A Method', 'Subject–Verb Agreement', 'Verbs, Tenses and Their Uses'],
+ 'Fill in the Blanks': ['Sentence Improvement and Fill in the Blanks', 'Prepositions', 'Articles'],
+ 'Synonyms and Homonyms': ['Vocabulary: Synonyms and Antonyms'], 'Antonyms': ['Vocabulary: Synonyms and Antonyms'],
+ 'Spellings and Detecting Mis-spelt Words': ['Spelling'], 'Idioms and Phrases': ['Idioms and Phrases'],
+ 'One-word Substitution': ['One-Word Substitution'], 'Improvement of Sentences': ['Sentence Improvement and Fill in the Blanks', 'Adjectives and Adverbs'],
+ 'Active and Passive Voice': ['Active and Passive Voice'], 'Direct and Indirect Narration': ['Direct and Indirect Speech'],
+ 'Shuffling of Sentence Parts': ['Sentence Rearrangement'], 'Shuffling of Sentences in a Passage': ['Sentence Rearrangement'],
+ 'Cloze Passage': ['Cloze Passages'], 'Comprehension Passage': ['Reading Comprehension'],
+ 'Semantic Analogy': ['Analogy'], 'Symbolic and Number Analogy': ['Analogy', 'Symbolic and Numerical Operations'],
+ 'Figural Analogy': ['Figural Analogy, Classification and Series'], 'Semantic Classification': ['Classification (Odd One Out)'],
+ 'Symbolic and Number Classification': ['Classification (Odd One Out)', 'Symbolic and Numerical Operations'], 'Figural Classification': ['Figural Analogy, Classification and Series'],
+ 'Semantic Series': ['Series: Numbers, Letters and Mixed'], 'Number Series': ['Series: Numbers, Letters and Mixed', 'Number Series'],
+ 'Figural Series': ['Figural Analogy, Classification and Series'], 'Symbolic Operations and Numerical Operations': ['Mathematical Operations', 'Symbolic and Numerical Operations'],
+ 'Trends': ['Word Building and Trends'], 'Space Orientation': ['Space Orientation and Visualisation', 'Direction Sense'],
+ 'Venn Diagrams': ['Venn Diagrams (Relationships Between Classes)'], 'Drawing Inferences': ['Critical Thinking and Problem Solving', 'Statement and Conclusion, Assumption and Course of Action'],
+ 'Punched Hole, Pattern Folding and Unfolding': ['Pattern Folding, Punched Holes and Figure Completion', 'Mirror Images, Water Images, Paper Folding and Embedded Figures'],
+ 'Figural Pattern Folding and Completion': ['Pattern Folding, Punched Holes and Figure Completion', 'Cubes and Dice'],
+ 'Embedded Figures': ['Embedded and Hidden Figures'], 'Critical Thinking': ['Critical Thinking and Problem Solving'],
+ 'Problem Solving': ['Critical Thinking and Problem Solving', 'Puzzles', 'Seating Arrangement'], 'Emotional Intelligence': ['Emotional and Social Intelligence'],
+ 'Social Intelligence': ['Emotional and Social Intelligence'], 'Word Building': ['Word Building and Trends'], 'Coding and Decoding': ['Coding and Decoding'],
+ 'Number Systems: whole numbers, decimals, fractions and relationships between numbers': ['Number System', 'Decimals and Fractions', 'HCF and LCM'],
+ 'Percentage, Ratio and Proportion, Square Roots, Averages': ['Percentage', 'Ratio and Proportion', 'Simplification and Approximation', 'Average'],
+ 'Simple and Compound Interest, Profit and Loss, Discount': ['Simple and Compound Interest', 'Profit, Loss and Discount'],
+ 'Partnership Business, Mixture and Alligation': ['Partnership', 'Mixture and Alligation'],
+ 'Time and Distance, Time and Work': ['Time, Speed and Distance', 'Time and Work'],
+ 'Algebra: identities, elementary surds, graphs of linear equations': ['Elementary Algebra', 'Algebra: Identities, Surds and Graphs of Linear Equations'],
+ 'Geometry: triangles and their centres, congruence and similarity, circles, chords, tangents': ['Geometry', 'Triangles: Centres, Congruence and Similarity', 'Circles: Chords, Tangents and Angles'],
+ 'Mensuration: plane figures, prisms, cones, cylinders, spheres, pyramids': ['Mensuration: Plane Figures', 'Mensuration: Solids', 'More Mensuration: Prisms, Pyramids and Frustums'],
+ 'Trigonometry: ratios, complementary angles, identities, heights and distances': ['Trigonometry', 'Trigonometry: Identities and Complementary Angles', 'Heights and Distances'],
+ 'Statistical Charts: tables, histogram, frequency polygon, bar diagram, pie chart': ['Statistical Charts', 'Data Interpretation'],
+ 'Current Events': ['Current Affairs: A Framework for the Exam'], 'Environment and its Application to Society': ['Environment', 'Ecology and Environment (Life Science)', 'Everyday Chemistry and the Environment'],
+ 'Everyday Science (Scientific Aspect of Everyday Observation)': ['Motion, Force and Laws of Motion', 'Light: Reflection and Refraction', 'Acids, Bases and Salts', 'Health, Disease and Nutrition'],
+ 'History of India and Neighbouring Countries': ['Prehistoric India and the Indus Valley Civilisation', 'The Mughal Empire', 'The Gandhian Era, 1915–1947', 'History and Culture of the Neighbours'],
+ 'Culture of India and Neighbouring Countries': ['Art, Culture and Monuments of India', 'Art and Culture in More Depth', 'History and Culture of the Neighbours'],
+ 'Geography of India and Neighbouring Countries': ['Indian Geography', 'River Systems', 'Geography of the Neighbours', 'Borders and Boundary Lines'],
+ 'Economic Scene and General Policy': ['Basic Concepts', 'Money and Banking', 'Government Schemes: Economic and Social', 'Making of the Constitution', 'Parliament'],
+ 'Scientific Research': ['Science and Technology: Space and Nuclear Programmes', 'Scientists and Discoveries'],
+ 'Computer Basics: organisation, CPU, input and output devices, memory, keyboard shortcuts': ['Computer Organisation', 'Computer Basics', 'Common Keyboard Shortcuts'],
+ 'Software: Windows, MS Word, Excel and PowerPoint': ['Software and Operating Systems', 'MS Word in Detail', 'MS Excel in Detail', 'MS PowerPoint and Other Office Programs'],
+ 'Internet and Email': ['Internet and Email'], 'Networking and Cyber Security': ['Networking and Cyber Security'],
+}
+TOPIC_MAP.update({
+ 'Active and passive voice': 'Active and Passive Voice', 'Antonyms': 'Vocabulary: Synonyms and Antonyms', 'Synonyms': 'Vocabulary: Synonyms and Antonyms',
+ 'Cloze test': 'Cloze Passages', 'Direct and indirect speech': 'Direct and Indirect Speech', 'Error spotting': 'Spotting Errors: A Method',
+ 'Fill in the blanks': 'Sentence Improvement and Fill in the Blanks', 'Idioms and phrases': 'Idioms and Phrases', 'One-word substitution': 'One-Word Substitution',
+ 'Reading comprehension': 'Reading Comprehension', 'Sentence improvement': 'Sentence Improvement and Fill in the Blanks', 'Sentence rearrangement': 'Sentence Rearrangement',
+ 'Spelling': 'Spelling', 'MS Office': 'MS Word in Detail', 'Number system (computer)': 'Computer Organisation', 'Shortcuts': 'Common Keyboard Shortcuts',
+})
+
 
 # ------------------------------------------------------------------ helpers
 def md(text):
@@ -154,6 +243,10 @@ def exam_part(code, cfg):
             weight += f'<h3>{e(sec)}: questions per topic in recent papers</h3><table><thead><tr><th>Topic</th><th class="r">Questions</th></tr></thead><tbody>' + ''.join(
                 f'<tr><td>{e(r[0])}</td><td class="r">{r[1] if r[1] == r[2] else f"{r[1]}–{r[2]}"}</td></tr>' for r in rows) + '</tbody></table>'
     sel = ''.join(f'<li>{e(x)}</li>' for x in g['select'])
+    ph = cfg['plan'][0]
+    plan = '<table><thead><tr>' + ''.join(f'<th>{e(h)}</th>' for h in ph) + '</tr></thead><tbody>' + ''.join(
+        '<tr>' + ''.join(f'<td>{e(c)}</td>' for c in r) + '</tr>' for r in cfg['plan'][1:]) + '</tbody></table>'
+    strat = ''.join(f'<li>{e(x)}</li>' for x in cfg['strategy']).replace('{NEG}', e(s['stages'][0]['neg']))
     return f'''<section class="chap"><h1 id="exam">Part 1 · Know the {e(name)} Exam</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
 <h2>Who conducts it and how often</h2><p>{e(g['body'])}. {e(g['freq'])}. Official website: {e(g['site'])}. Latest cycle: {e(g['vac'])}.</p>
@@ -165,27 +258,14 @@ def exam_part(code, cfg):
 <h2>Exam pattern</h2>{stages}
 <p class="small">{e(s['wsrc'])}</p>
 <h2>What recent papers focus on</h2><ul>{focus}</ul>{weight}<h2>What past papers tell us</h2>
-<p>Recent RRB NTPC papers follow a steady pattern. In General Awareness, current events take the largest share (about 10–12 of 40 questions in CBT 1), followed by general science (about 7–8), history (5–6), static GK such as awards, books, days and sports (5–7), geography (3–4), polity, economy, science and technology and computers (2–3 each), and one question each on art and culture, literature, monuments, world organisations, environment and famous personalities. In Mathematics, nearly every shift has questions on percentage, profit and loss, simple and compound interest, ratio, time and work, time and distance, mensuration, number system, simplification and data interpretation, with one or two from algebra, geometry, trigonometry and statistics. In Reasoning, series, coding–decoding, analogy, classification, blood relations, direction, ranking, syllogism, Venn diagrams, calendar and clock, and a seating or puzzle set appear in almost every shift.</p>
+{cfg['analysis']}
 <p>This book gives the most space to the topics that past papers ask most, and the coverage table below shows where each syllabus point is taught. The question-paper links on the next page let you see the actual papers for yourself.</p>
 <h2>Official syllabus and where this book covers it</h2><!--COVER-->
 <h2>Past question papers</h2><!--PAPERS-->
 <h2>8-week study plan</h2>
-<table><thead><tr><th>Week</th><th>Mathematics</th><th>Reasoning</th><th>General Awareness</th></tr></thead><tbody>
-<tr><td>1</td><td>Number system, HCF–LCM, simplification</td><td>Alphabet test, analogy, classification</td><td>Ancient and medieval history</td></tr>
-<tr><td>2</td><td>Percentage, profit–loss–discount</td><td>Series, coding–decoding</td><td>Modern history and freedom struggle</td></tr>
-<tr><td>3</td><td>SI–CI, ratio, partnership, average, ages</td><td>Blood relations, direction, ranking</td><td>Polity</td></tr>
-<tr><td>4</td><td>Time and work, pipes, mixtures</td><td>Seating arrangement, puzzles</td><td>Geography (India and world)</td></tr>
-<tr><td>5</td><td>Time–speed–distance, trains, boats</td><td>Syllogism, Venn diagrams, statements</td><td>Economy and schemes</td></tr>
-<tr><td>6</td><td>Mensuration, algebra, geometry</td><td>Calendar, clock, dice, figures</td><td>Physics, chemistry</td></tr>
-<tr><td>7</td><td>Trigonometry, statistics, data interpretation</td><td>Mixed practice sets</td><td>Biology, static GK, railways, computers</td></tr>
-<tr><td>8</td><td>Practice sets and model paper</td><td>Practice sets and model paper</td><td>Current affairs (last 6–8 months) revision</td></tr>
-</tbody></table>
+{plan}
 <p>Every day: read one topic from this book, then practise it on www.a2zprep.in. Keep a notebook of rules you forget and read it every Sunday.</p>
-<h2>Exam-day strategy</h2><ul>
-<li>Negative marking is {e(s['stages'][0]['neg'])}: attempt a question only if you can eliminate at least two options.</li>
-<li>Do General Awareness first (fast, no calculation), then Reasoning, then Mathematics.</li>
-<li>Do not spend more than 60–70 seconds on any question in the first round; mark it and return.</li>
-<li>Keep the last 5 minutes to review marked questions.</li></ul>
+<h2>Exam-day strategy</h2><ul>{strat}</ul>
 <h2>How to use this book</h2><p>Part 1 explains the exam and maps every point of the official syllabus to the pages that teach it. Part 2 is the study material itself: the theory of every topic, written to be read from start to finish, covering every topic tested in recent papers and in A2Z Prep's practice questions and mock tests. Read a topic here first, then practise it on www.a2zprep.in, where every question links back to the same ideas.</p>
 </section>'''
 
