@@ -15,21 +15,28 @@ UPDATED = '3 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 
-ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'NTPC', 'GRPD', 'ALP',
-         'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'CTET', 'AGNI', 'KLDC', 'TNG4', 'UPPC']
+ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
+         'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
+         'KLDC', 'TNG4', 'UPPC']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable'}
+        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable',
+        'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
+        'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'AGNI': 'Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable'}
+         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable',
+         'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
+         'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State'}
-GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Teaching': 'Teaching exams',
+        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State',
+        'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
+        'NAVY': 'Defence', 'IAF': 'Defence'}
+GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
               'Defence': 'Defence exams', 'State': 'State government exams'}
 SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
@@ -40,8 +47,10 @@ QA, RE, EN, GA, CO, CD = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
-          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA]}
-EXAM_LIST = 'SSC, Railway, Bank, Teaching, Defence and State exams'
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA],
+          'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
+          'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
+EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -67,6 +76,22 @@ FIND = [
     dict(code='KLDC', label='Kerala PSC LDC (Kerala)', q='10', min=18, max=36),
     dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=32),
     dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=22),
+    dict(code='TECH', label='RRB Technician Grade III', q='10', min=18, max=30, posts='Technician Grade III',
+         desc='Needs an ITI or apprenticeship in the trade along with Class 10.'),
+    dict(code='NAVY', label='Navy Agniveer MR', q='10', min=17.5, max=21, posts='Agniveer MR',
+         desc='Chef, steward and hygienist sailors for a 4-year tenure; needs 50% in Class 10.'),
+    dict(code='NAVY', label='Navy Agniveer SSR', q='12', min=17.5, max=21, posts='Agniveer SSR',
+         desc='Sailors for a 4-year tenure; needs 12th with Physics and Maths.'),
+    dict(code='IAF', label='Air Force Agniveer (Agniveervayu)', q='12', min=17.5, max=22),
+    dict(code='NDA', label='NDA (Army, Navy, Air Force officer)', q='12', min=16.5, max=19.5),
+    dict(code='DPC', label='Delhi Police Constable', q='12', min=18, max=25),
+    dict(code='RRBJE', label='RRB Junior Engineer', q='12', min=18, max=33,
+         desc='Needs an engineering diploma or degree.'),
+    dict(code='TECH', label='RRB Technician Grade I (Signal)', q='12', min=18, max=33, posts='Technician Grade I',
+         desc='Needs a B.Sc (Physics, Electronics, CS, IT) or an engineering diploma.'),
+    dict(code='UPSC', label='UPSC Civil Services (IAS, IPS)', q='grad', min=21, max=32),
+    dict(code='CDS', label='CDS (officer via IMA, OTA, INA, AFA)', q='grad', min=19, max=25,
+         desc='Officer entry for graduates; OTA (19–25) is open to women. IMA/INA/AFA limit is 24.'),
     dict(code='CTET', label='CTET Paper I (teacher, Classes 1–5)', q='12', min=18, max=None,
          desc='Teacher eligibility test; needs a D.El.Ed or B.El.Ed along with 12th.'),
     dict(code='CPO', label='SSC CPO (Sub-Inspector)', q='grad', min=20, max=25),
@@ -122,7 +147,16 @@ def ex_qual(code):
 
 
 def num(n):
-    return '17½' if n == 17.5 else (str(int(n)) if float(n).is_integer() else str(n))
+    if n is None:
+        return '–'
+    if float(n).is_integer():
+        return str(int(n))
+    return f'{int(n)}½' if n % 1 == 0.5 and n < 100 else str(n)
+
+
+def tot(vals):
+    v = [x for x in vals if x is not None]
+    return num(sum(v)) if v else '–'
 
 
 def agestr(g):
@@ -326,7 +360,7 @@ FINDER = '''<div class="panel finder" id="finder">
 def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
     quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
-                    for lv, sub in [('10', 'MTS, GD, Group D, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, UP Police, CTET'), ('grad', 'Adds CGL, CPO, SBI & IBPS PO and Clerk')])
+                    for lv, sub in [('10', 'MTS, GD, Group D, ALP, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, NDA, Delhi & UP Police'), ('grad', 'Adds CGL, UPSC, CDS, SBI & IBPS')])
     cards = ''.join(f'<h3 class="ghead">{GROUP_NAME[gname]}</h3><div class="grid3">' + ''.join(exam_card(k) for k in ORDER if BODY[k] == gname) + '</div>'
                     for gname in GROUP_NAME)
     subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in SUBJ)
@@ -441,7 +475,7 @@ def build_syllabus():
         x, slug = S[k], SLUG[k]
         stages = ''
         for st in x['stages']:
-            tq, tm = num(sum(r[1] for r in st['rows'])), num(sum(r[2] for r in st['rows']))
+            tq, tm = tot(r[1] for r in st['rows']), tot(r[2] for r in st['rows'])
             rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{num(r[1])}</td><td class="r">{num(r[2])}</td></tr>' for r in st['rows'])
             stages += f'''<div class="panel"><h3>{e(st['name'])}</h3><div class="meta"><span>Time: <b>{e(st['time'])}</b></span><span>Negative marking: <b>{e(st['neg'])}</b></span></div>
 <div class="tscroll"><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><td>Total</td><td class="r">{tq}</td><td class="r">{tm}</td></tr></tfoot></table></div></div>'''
@@ -460,14 +494,14 @@ def build_syllabus():
             n = sum(1 for q in Q if q['s'] == s and k in q['ex'])
             tops = ''.join(f'<span>{e(t)}</span>' for t in TOP[s].split(' · '))
             label = SUBJ_NAME.get(s, s)
-            if k in ('GRPD', 'ALP', 'AGNI') and s == 'General Awareness':
+            if k in ('GRPD', 'ALP', 'AGNI', 'TECH', 'RRBJE', 'NAVY') and s == 'General Awareness':
                 label = 'General Science and General Awareness'
             if k in ('KLDC', 'TNG4') and s == 'General Awareness':
                 label = 'General Knowledge and ' + ('Kerala' if k == 'KLDC' else 'Tamil Nadu') + ' GK'
             subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div><p style="margin-top:8px"><a href="{subj_url(s)}">Practise {e(SUBJ_NAME.get(s, s))} questions ({n} for {SHORT[k]}) →</a></p></div>'
         first = x['stages'][0]
         faqs = [
-            (f'What is the exam pattern of {SHORT[k]}?', '; '.join(f'{st["name"]}: ' + ', '.join(f'{r[0]} ({r[1]} questions)' for r in st['rows']) for st in x['stages']) + '.'),
+            (f'What is the exam pattern of {SHORT[k]}?', '; '.join(f'{st["name"]}: ' + ', '.join(f'{r[0]} ({r[1]} questions)' if r[1] else r[0] for r in st['rows']) for st in x['stages']) + '.'),
             (f'Is there negative marking in {SHORT[k]}?', f'{first["name"]}: {first["neg"]}.' + (f' {x["stages"][1]["name"]}: {x["stages"][1]["neg"]}.' if len(x['stages']) > 1 else '')),
             (f'How long is the {SHORT[k]} exam?', f'{first["name"]}: {first["time"]}.'),
         ]
