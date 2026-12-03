@@ -15,6 +15,7 @@ UPDATED = '3 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
+UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
@@ -383,7 +384,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     subj = EXSUBJ[k][0]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
 
 
 def build_upcoming():
@@ -410,6 +411,42 @@ def build_upcoming():
     write('/upcoming-exams/', page('/upcoming-exams/', 'Upcoming Govt Exams Dec 2026 – May 2027 | A2Z Prep',
                                    'Upcoming exam dates and deadlines: SSC CHSL, GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
                                    body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
+
+
+# ---------------------------------------------------------------- EXAM UPDATES (admit card, answer key, result)
+UPD_SLUG = 'admit-card-answer-key-result'
+ST_UPD = {'done': ('Done', 'up-o'), 'live': ('Happening now', 'up-t'), 'next': ('Coming up', 'up-e'), 'wait': ('Awaited', 'up-e')}
+
+
+def build_updates():
+    for k, u in UPD.items():
+        slug = SLUG[k]
+        rows = ''.join(f'<li class="uprow"><div class="upwhen">{e(a)}</div><div class="upwhat">{e(b)} <span class="upst {ST_UPD[c][1]}">{ST_UPD[c][0]}</span></div></li>' for a, b, c in u['stages'])
+        cut = ''
+        if u.get('cutoff'):
+            c = u['cutoff']
+            cut = (f'<div class="panel"><h2>{e(c["title"])}</h2><div class="tscroll"><table><thead><tr><th>Category</th><th class="r">Cut-off</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><td>{e(a)}</td><td class="r num">{e(b)}</td></tr>' for a, b in c['rows'])
+                   + f'</tbody></table></div><p class="muted small" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p></div>')
+        srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in u['src'])
+        book = f'<a class="btn ghost" href="{BOOKS[k]}" download>Free study material (PDF)</a>' if k in BOOKS else ''
+        faqs = [(f'When will the {SHORT[k]} admit card be released?', next((b for a, b, c in u['stages'] if 'dmit' in a or 'call letter' in a.lower()), 'Check the official website.')),
+                (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
+                (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
+        faq_html, faq_ld = faq_block(faqs)
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card 2026, Answer Key, Result and Cut-off</h1>
+<p class="lead">{e(u["intro"])}</p><p class="updated">Last updated {e(u["updated"])}</p>
+<div class="btns" style="margin-top:12px"><a class="btn" href="{e(u["official"][1])}" rel="nofollow noopener" target="_blank">Go to {e(u["official"][0])}</a>{book}</div></div>
+<div class="panel"><h2>Status: every stage at a glance</h2><ul class="uplist">{rows}</ul></div>
+{cut}
+<div class="panel"><h2>How to download the admit card</h2><ol class="clean" style="margin-top:8px"><li>Open {e(u["official"][1].replace("https://", ""))} (the official website only).</li><li>Find the admit card or call letter link for {SHORT[k]} 2026.</li><li>Log in with your registration number and password or date of birth.</li><li>Download and print it; check your name, photo, exam centre and reporting time.</li><li>Carry the printed admit card with an original photo ID to the centre.</li></ol></div>
+<div class="panel"><h2>Prepare for {SHORT[k]}</h2><div class="btns" style="margin-top:8px"><a class="btn ghost" href="/{slug}/">Exam guide</a><a class="btn ghost" href="/{slug}/syllabus/">Syllabus and pattern</a><a class="btn ghost" href="/upcoming-exams/">All upcoming exams</a></div></div>
+{faq_html}
+<div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Dates can change. Always confirm on the official website. This page is updated as notices come out.</p></div>
+</div></section>'''
+        write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', f'{SHORT[k]} Admit Card 2026, Answer Key, Result & Cut Off | A2Z Prep',
+                                          f'{SHORT[k]} 2026 admit card date, exam dates, answer key, result and previous cut-off, with official download links. Updated {u["updated"]}.',
+                                          body, crumbs=[('/', 'Home'), (f'/{slug}/', SHORT[k]), (f'/{slug}/{UPD_SLUG}/', 'Admit card and result')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 # ---------------------------------------------------------------- HOME
 def exam_row(k):
@@ -517,7 +554,8 @@ def upbox(k):
     if not us and not aw:
         return ''
     rows = ''.join(up_row(u, False) for u in us) + ''.join(f'<li class="uprow aw"><div class="upwhat">{e(a["note"])}</div></li>' for a in aw)
-    return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2><ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
+    upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">{SHORT[k]} admit card, answer key and result →</a> · ' if k in UPD else ''
+    return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2><ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
 
 
 def build_guides():
@@ -569,7 +607,7 @@ def build_guides():
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
 <p class="muted small" style="margin-top:10px">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
 </aside></div></div></section>'''
-        title = f'{SHORT[k]}: Eligibility, Age Limit, Salary & Posts | A2Z Prep'
+        title = f'{SHORT[k]} 2026: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
         desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Exams'), (f'/{slug}/', SHORT[k])],
@@ -642,7 +680,7 @@ def build_syllabus():
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
-        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus & Exam Pattern | A2Z Prep',
+        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus 2026' + (' PDF' if k in BOOKS else '') + ' & Exam Pattern | A2Z Prep',
                                          f'{SHORT[k]} syllabus and exam pattern: questions and marks per section, time, negative marking, full topic list and topic-wise weightage from recent papers. Free practice questions.',
                                          body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus'), (f'/{slug}/syllabus/', f'{SHORT[k]} syllabus')],
                                          jsonld=[faq_ld], nav='/syllabus/'))
@@ -810,5 +848,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
     print(f'Built {len(PAGES)} pages')
