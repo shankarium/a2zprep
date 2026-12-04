@@ -178,6 +178,53 @@ TOPIC_MAP.update({
 })
 
 
+
+BOOKS['GD'] = dict(
+    chapters=['reasoning', 'reasoning_nv', 'gd_extra', 'maths_a', 'maths_b', 'history', 'polity', 'economy', 'ga1', 'ga5', 'neighbours',
+              'science', 'ga3', 'ga6', 'ga2', 'current', 'english', 'hindi'],
+    focus=[('General Intelligence & Reasoning', 'Odd one out and number series (3–4 questions each), coding–decoding (2–3), and one or two each of analogy, seating, syllogism, missing term and figure completion; occasionally Venn diagrams, paper folding, mirror images and hidden figures.'),
+           ('General Knowledge & Awareness', 'Static GK (5–6), science (4–5), current affairs (4–5), history (3–5), geography (3–4) and polity (2–3).'),
+           ('Elementary Mathematics', 'Profit and loss, ratio and proportion and data interpretation (2–3 each), with one or two each from percentage, interest, average, time–speed–distance, time and work, simplification, number system and mensuration.'),
+           ('English / Hindi', 'Comprehension and fill in the blanks (4–5 each), error detection and sentence improvement (2–3 each), and one or two each of synonyms, antonyms, idioms, one-word substitution and spelling.')],
+    analysis='<p>The SSC GD computer-based exam has 80 questions in four equal sections of 20, at Class 10 level, in 60 minutes. Topic-wise analyses of previous papers show a steady pattern. Reasoning leans on classification (odd one out), number series and coding–decoding, with a mix of verbal and figure-based questions. General Knowledge is mostly static: general knowledge facts, science, history and geography, with a smaller share of current affairs and polity. Mathematics is entirely arithmetic: profit and loss, ratio, percentage, interest, average, time and work, time and distance, mensuration and a small data-interpretation question; there is no algebra, geometry or trigonometry in the syllabus. In the language section, comprehension and fill-in-the-blanks carry the most marks. Because every section has equal weight and the questions are straightforward, accuracy and speed matter more than depth: about 45 seconds per question.</p>',
+    plan=[('Week', 'Reasoning', 'Mathematics', 'General Knowledge', 'English / Hindi'),
+          ('1', 'Alphabet, analogy, odd one out', 'Number system, simplification, HCF–LCM', 'Ancient and medieval history', 'Parts of speech / संज्ञा–सर्वनाम'),
+          ('2', 'Number and letter series, coding', 'Percentage, profit and loss', 'Modern history, freedom struggle', 'Tenses, agreement / लिंग–वचन, कारक'),
+          ('3', 'Blood relations, direction, ranking', 'Ratio, average, interest', 'Polity and Constitution', 'Error spotting / संधि'),
+          ('4', 'Syllogism, Venn diagrams, missing term', 'Time and work, time–distance', 'Geography of India and neighbours', 'Fill in the blanks / समास'),
+          ('5', 'Mirror images, paper folding, hidden figures', 'Mensuration', 'Physics and chemistry', 'Synonyms, antonyms / पर्यायवाची–विलोम'),
+          ('6', 'Figure series and completion, visual memory', 'Data interpretation', 'Biology, static GK, sports', 'Idioms, one word / मुहावरे'),
+          ('7', 'Seating, puzzles, cubes and dice', 'Mixed revision', 'CAPF and defence, economy, schemes', 'Comprehension, cloze / वर्तनी, वाक्य शुद्धि'),
+          ('8', 'Mixed practice sets', 'Mixed practice sets', 'Current affairs revision (last 6 months)', 'Mixed revision')],
+    strategy=['Negative marking is {NEG}: attempt a question only if you can eliminate at least two options.',
+              '80 questions in 60 minutes is 45 seconds a question. Do General Knowledge first (fast), then English or Hindi, then Reasoning, and keep the most time for Mathematics.',
+              'Do not stay on any question for more than a minute in the first round; mark it and return.',
+              'Prepare for the race alongside the written exam: the PET (men 5 km in 24 minutes, women 1.6 km in 8 minutes) is qualifying and many candidates fail it.',
+              'Keep the last 5 minutes to review marked questions.'])
+
+COVER['GD'] = {
+ 'Analogies, similarities and differences': ['Analogy', 'Classification (Odd One Out)', 'Figural Analogy, Classification and Series'],
+ 'Spatial visualisation and orientation': ['Space Orientation and Visualisation', 'Direction Sense', 'Mirror Images, Water Images, Paper Folding and Embedded Figures'],
+ 'Visual memory, discrimination, observation': ['Visual Memory, Discrimination and Observation', 'Embedded and Hidden Figures', 'Counting Figures'],
+ 'Relationship concepts, arithmetical reasoning and figural classification': ['Blood Relations', 'Symbolic and Numerical Operations', 'Mathematical Operations', 'Figural Analogy, Classification and Series'],
+ 'Arithmetic number series, non-verbal series': ['Series: Numbers, Letters and Mixed', 'Number Series', 'Figural Analogy, Classification and Series'],
+ 'Coding and decoding': ['Coding and Decoding'],
+ 'Current events': ['Current Affairs: A Framework for the Exam', 'Central Armed Police Forces and Defence'],
+ 'India and its neighbouring countries: sports, history, culture, geography': ['Games and Sports', 'History and Culture of the Neighbours', 'Geography of the Neighbours', 'Art, Culture and Monuments of India', 'Indian Geography', 'The Gandhian Era, 1915–1947'],
+ 'Economic scene, general policy': ['Basic Concepts', 'Money and Banking', 'Government Schemes: Economic and Social'],
+ 'Indian Constitution': ['Making of the Constitution', 'Fundamental Rights (Part III, Articles 12–35)', 'Parliament', 'Important Articles at a Glance'],
+ 'Scientific research': ['Science and Technology: Space and Nuclear Programmes', 'Scientists and Discoveries'],
+ 'Number systems, whole numbers, decimals and fractions': ['Number System', 'Decimals and Fractions'],
+ 'Fundamental arithmetical operations': ['Simplification and Approximation', 'HCF and LCM', 'Calculation Techniques'],
+ 'Percentages, ratio and proportion, averages': ['Percentage', 'Ratio and Proportion', 'Average'],
+ 'Interest, profit and loss, discount': ['Simple and Compound Interest', 'Profit, Loss and Discount'],
+ 'Mensuration': ['Mensuration: Plane Figures', 'Mensuration: Solids'],
+ 'Time and distance, ratio and time, time and work': ['Time, Speed and Distance', 'Time and Work', 'Pipes and Cisterns'],
+ 'Basic comprehension and grammar: synonyms, antonyms, fill in the blanks, error detection, sentence improvement, idioms, one-word substitution, spellings': [
+     'Reading Comprehension', 'Vocabulary: Synonyms and Antonyms', 'Sentence Improvement and Fill in the Blanks', 'Spotting Errors: A Method', 'Idioms and Phrases', 'One-Word Substitution', 'Spelling',
+     'पर्यायवाची शब्द', 'विलोम शब्द', 'मुहावरे और लोकोक्तियाँ', 'वाक्यांश के लिए एक शब्द', 'वर्तनी और वाक्य शुद्धि'],
+}
+
 # ------------------------------------------------------------------ helpers
 def md(text):
     return markdown.markdown(text, extensions=['tables', 'admonition', 'sane_lists'])
@@ -376,9 +423,11 @@ def drills_part(code):
 <h2>Topic checklist</h2><p>Tick each column as you go. Every topic should have all three ticks before the exam.</p>{checklist}</section>"""
 
 
-CSS = '''@page{size:A4;margin:18mm 16mm 18mm 16mm}
-*{box-sizing:border-box}html{font-family:Inter,"DejaVu Sans",sans-serif;font-size:11pt;line-height:1.5;color:#141b34}
-h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;line-height:1.2;break-after:avoid}
+CSS = '''@font-face{font-family:'Noto Sans Devanagari';font-weight:400;src:url(file:///home/claude/a2zprep/tools/books/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:700;src:url(file:///home/claude/a2zprep/tools/books/fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2')}
+@page{size:A4;margin:18mm 16mm 18mm 16mm}
+*{box-sizing:border-box}html{font-family:Inter,"Noto Sans Devanagari","DejaVu Sans",sans-serif;font-size:11pt;line-height:1.5;color:#141b34}
+h1,h2,h3{font-family:"Inter Display",Inter,"Noto Sans Devanagari",sans-serif;line-height:1.2;break-after:avoid}
 h1{font-size:21pt;margin:0 0 10pt;padding:10pt 12pt;background:#1d2a6b;color:#fff;border-radius:6pt}
 h2{font-size:13.5pt;margin:16pt 0 6pt;color:#1d2a6b;border-bottom:1.5pt solid #e0a100;padding-bottom:3pt}
 h3{font-size:12pt;margin:11pt 0 4pt}
@@ -410,6 +459,7 @@ a{color:#1d2a6b}
 .toc{list-style:none;padding:0}.toc li{display:flex;gap:6pt;margin:2.5pt 0}.toc li.l1{font-weight:700;margin-top:8pt}
 .toc li.l2{padding-left:14pt;font-size:9.6pt}.toc .dots{flex:1;border-bottom:0.6pt dotted #9aa0bd;transform:translateY(-3pt)}
 '''
+CSS = CSS.replace('file:///home/claude/a2zprep/tools/books/fonts/', 'file://' + os.path.join(HERE, 'fonts') + '/')
 
 
 def build(code):
