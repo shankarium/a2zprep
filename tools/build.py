@@ -1139,9 +1139,9 @@ def build_login():
 <p class="lead" style="font-size:1rem">Free account. Sign in once to download every study book; practice questions stay open to all.</p>
 <div id="l-form">
 <button class="btn" type="button" id="l-google" style="width:100%;margin-top:14px">Continue with Google</button>
-<p class="muted small" style="text-align:center;margin:14px 0 6px">or get a one-time code by email</p>
-<form id="l-step1" class="stack" style="gap:8px"><label for="l-mail">Email address</label><input id="l-mail" type="email" required autocomplete="email" placeholder="you@example.com" class="inp"><button class="btn ghost" type="submit">Send code</button></form>
-<form id="l-step2" class="stack" style="gap:8px" hidden><label for="l-code">6-digit code</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="inp"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="l-back">Use a different email</button></form>
+<p class="muted small" style="text-align:center;margin:14px 0 6px">or sign in with your email</p>
+<form id="l-step1" class="stack" style="gap:8px"><label for="l-mail">Email address</label><input id="l-mail" type="email" required autocomplete="email" placeholder="you@example.com" class="inp"><button class="btn ghost" type="submit">Email me a sign-in link</button></form>
+<form id="l-step2" class="stack" style="gap:8px" hidden><label for="l-code">6-digit code (if your email shows one)</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="inp"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="l-back">Use a different email</button></form>
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p>
 </div>
 <div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p id="l-status" class="small"></p>
