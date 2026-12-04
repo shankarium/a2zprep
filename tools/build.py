@@ -839,6 +839,21 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('upsc-polity-political-system', 'UPSC Polity II: Political System and Government', 'UPSC Prelims', ['upsc_pol2']),
     ('upsc-polity-judiciary-local-government-bodies', 'UPSC Polity III: Judiciary, Local Government and Constitutional Bodies', 'UPSC Prelims', ['upsc_pol3']),
     ('upsc-governance-rights-issues', 'UPSC Polity IV: Governance, Public Policy and Rights Issues', 'UPSC Prelims', ['upsc_pol4']),
+    ('upsc-history-ancient-india', 'UPSC History I: Ancient India', 'UPSC Prelims', ['upsc_his1']),
+    ('upsc-history-medieval-india', 'UPSC History II: Medieval India', 'UPSC Prelims', ['upsc_his2']),
+    ('upsc-history-modern-india-national-movement', 'UPSC History III: Modern India and the National Movement', 'UPSC Prelims', ['upsc_his3']),
+    ('upsc-art-and-culture', 'UPSC History IV: Art and Culture', 'UPSC Prelims', ['upsc_his4']),
+    ('upsc-geography-physical', 'UPSC Geography I: Physical Geography', 'UPSC Prelims', ['upsc_geo1']),
+    ('upsc-geography-of-india', 'UPSC Geography II: Geography of India', 'UPSC Prelims', ['upsc_geo2']),
+    ('upsc-geography-world-economic-social', 'UPSC Geography III: World, Economic and Social Geography', 'UPSC Prelims', ['upsc_geo3']),
+    ('upsc-economy-macro-money-public-finance', 'UPSC Economy I: Macroeconomics, Money and Public Finance', 'UPSC Prelims', ['upsc_eco1']),
+    ('upsc-economy-economic-social-development', 'UPSC Economy II: Economic and Social Development', 'UPSC Prelims', ['upsc_eco2']),
+    ('upsc-environment-ecology-biodiversity', 'UPSC Environment I: Ecology and Biodiversity', 'UPSC Prelims', ['upsc_env1']),
+    ('upsc-environment-climate-pollution-conventions', 'UPSC Environment II: Climate Change, Pollution and Conventions', 'UPSC Prelims', ['upsc_env2']),
+    ('upsc-science-basics', 'UPSC Science I: Physics, Chemistry and Biology Basics', 'UPSC Prelims', ['upsc_sci1']),
+    ('upsc-science-technology-in-news', 'UPSC Science II: Science and Technology in the News', 'UPSC Prelims', ['upsc_sci2']),
+    ('upsc-current-events-international-relations', 'UPSC Current Events I: International Relations and Organisations', 'UPSC Prelims', ['upsc_ir1']),
+    ('upsc-csat-paper-2', 'UPSC CSAT: General Studies Paper II', 'UPSC Prelims', ['upsc_csat1']),
     ('general-science', 'General Science', 'Science and Computers', ['science']),
     ('physics-everyday-devices', 'Physics Behind Everyday Devices', 'Science and Computers', ['physics_plus']),
     ('going-deeper', 'Going Deeper: Concepts Behind the Harder Questions', 'Science and Computers', ['deeper']),
@@ -928,8 +943,16 @@ def _mb():
 
 
 WEB_PARTS = {
-    'upsc-prelims': [('Part 1: Indian Polity and Governance', ['upsc_pol1', 'upsc_pol2', 'upsc_pol3', 'upsc_pol4'])],
+    'upsc-prelims': [('Part 1: Indian Polity and Governance', ['upsc_pol1', 'upsc_pol2', 'upsc_pol3', 'upsc_pol4']),
+                     ('Part 2: History of India, National Movement, Art and Culture', ['upsc_his1', 'upsc_his2', 'upsc_his3', 'upsc_his4']),
+                     ('Part 3: Indian and World Geography', ['upsc_geo1', 'upsc_geo2', 'upsc_geo3']),
+                     ('Part 4: Economic and Social Development', ['upsc_eco1', 'upsc_eco2']),
+                     ('Part 5: Environment, Ecology and Climate Change', ['upsc_env1', 'upsc_env2']),
+                     ('Part 6: General Science and Technology', ['upsc_sci1', 'upsc_sci2']),
+                     ('Part 7: Current Events and International Relations', ['upsc_ir1']),
+                     ('Part 8: CSAT (Paper II)', ['upsc_csat1'])],
 }
+WEB_SCOPE = {'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
 WEB_SECTIONS = {'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
 WEB_COVER = {'UPSC': {
     'Indian Polity and Governance: Constitution, political system, Panchayati Raj, public policy, rights issues': [
@@ -947,6 +970,18 @@ WEB_COVER = {'UPSC': {
         'Elections, Electoral Reforms and the Anti-Defection Law', 'Official Language and Other Provisions', 'Schedules of the Constitution',
         'Landmark Amendments and Judgments', 'Transparency and Accountability', 'Public Policy, Civil Services and Pressure Groups',
         'Rights of Women and Children', 'Rights of SCs, STs, Minorities and Other Groups', 'Criminal Law and Justice Reforms'],
+    'Current events of national and international importance': ['How to Study Current Affairs', 'The United Nations System', 'Regional and Global Groupings', 'India and Its Neighbours', 'India and the Wider World', 'Military Exercises and Security Arrangements', 'Reports, Indices and Places in the News'],
+    'History of India and Indian National Movement': ['Prehistoric India', 'Indus Valley (Harappan) Civilisation', 'The Vedic Age: Early and Later Vedic Society', 'Mahajanapadas, Buddhism and Jainism', "The Mauryan Empire: Administration and Ashoka's Dhamma", 'Post-Mauryan India: Shungas to Satavahanas', 'Sangam Age and South India', 'The Gupta Age', 'Early Medieval India: Harsha to the Rajputs', 'The Delhi Sultanate, 1206–1526', 'Vijayanagara, Bahmani and Regional Kingdoms', 'Bhakti and Sufi Movements', 'The Mughal Empire, 1526–1707', 'The Marathas and the Sikhs', 'Regional Powers of the 18th Century', 'European Arrival and British Expansion', 'Economic Impact of British Rule', 'Revolts before 1857 and the Revolt of 1857', 'Socio-Religious Reform Movements', 'Rise of Nationalism and the Moderates, 1885–1905', 'Extremists, Swadeshi and the Revolutionaries, 1905–1918', 'Gandhian Mass Movements and the Road to Independence', 'Governors-General, Viceroys and Their Measures', 'Education, Press and Commissions under British Rule', 'Integration of States and Post-Independence Consolidation', 'Temple Architecture', 'Sculpture and Painting', 'Music, Dance and Theatre', 'Literature, Languages and Philosophy', 'Festivals, Crafts and Cultural Heritage', 'UNESCO World Heritage and Intangible Heritage'],
+    'Indian and World Geography: physical, social, economic': ["The Universe, Solar System and Earth's Motions", "Earth's Interior and Plate Tectonics", 'Rocks and Landforms', 'The Atmosphere: Layers, Heat and Pressure', 'Moisture, Clouds and Weather Systems', 'Climate Classification', 'Oceans', 'Soils and Biomes', 'Location and Physiography', 'Drainage Systems', 'Climate and the Monsoon', 'Soils and Natural Vegetation', 'Agriculture and Irrigation', 'Minerals and Energy Resources', 'Industries, Transport and Urbanisation', 'Continents at a Glance', 'Straits, Canals and Strategic Locations', 'World Resources and Economic Geography', 'Population, Migration and Settlements', 'Indian Society: Diversity and Social Issues'],
+    'Economic and Social Development: sustainable development, poverty, inclusion, demographics, social sector initiatives': ['National Income and Growth', 'Money Supply and the Banking System', 'Monetary Policy and Inflation', 'Fiscal Policy and the Budget', 'Taxation and GST', 'External Sector', 'Financial Markets and Regulators', 'Planning and Economic Reforms', 'Poverty, Inequality and Inclusion', 'Agriculture and Food Management', 'Industry, Infrastructure and Services', 'Social Sector Initiatives', 'Sustainable Development and Demographics', 'International Economic Organisations'],
+    'Environmental ecology, biodiversity and climate change': ['Ecology: Basic Concepts', 'Biodiversity: Levels, Hotspots and Conservation', 'Protected Areas and Biosphere Reserves', 'Species and IUCN Red List', 'Wetlands, Mangroves and Coral Reefs', 'Agriculture, Forests and Environment', 'Climate Change: Science and Impacts', 'The Climate Regime: UNFCCC to Paris', 'Ozone Layer and Other Atmospheric Agreements', 'Pollution: Air, Water, Soil and Noise', 'Waste Management', 'Environmental Laws, Bodies and Assessment', 'International Conventions and Organisations', 'Energy and the Environment'],
+    'General Science': ['Physics in Everyday Life', 'Chemistry in Everyday Life', 'Cell Biology, Genetics and Evolution', 'Human Body and Health', 'Plants and Microorganisms', 'Space Technology', 'Biotechnology', 'Information and Digital Technology', 'Nuclear Technology', 'Defence Technology', 'Health Technology and Materials', 'Science Awards and Institutions'],
+    'Comprehension': ['Reading Comprehension for CSAT', 'CSAT Structure and Strategy'],
+    'Interpersonal skills including communication skills': ['Interpersonal and Communication Skills'],
+    'Logical reasoning and analytical ability': ['Logical Reasoning and Analytical Ability'],
+    'Decision making and problem solving': ['Decision Making and Problem Solving'],
+    'General mental ability': ['General Mental Ability'],
+    'Basic numeracy (Class 10 level), data interpretation (charts, graphs, tables, data sufficiency)': ['Basic Numeracy', 'Data Interpretation and Data Sufficiency'],
 }}
 # Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
 WEB_PYQ = {'upsc-prelims': dict(
@@ -1096,8 +1131,8 @@ def build_reader():
         n = len(seq[bslug])
         guides = ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
         body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study notes · read online</p><h1>{e(btitle)} Study Notes</h1>" +
-                (f"<p class=\"lead\">Complete theory for every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
-                 f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
+                (f"<p class=\"lead\">Complete theory for every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
+                 f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
                 f"Each topic has the rules, examples and the common traps. Practise each topic on the website the same day.</p>"
                 f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}?b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
                 f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
