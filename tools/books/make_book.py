@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 D = json.load(open(os.path.join(ROOT, 'tools', 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
-OUT = os.path.join(ROOT, 'study-material')
+OUT = os.path.join(ROOT, 'tools', 'books', 'out') if os.path.exists(os.path.join(ROOT, 'tools', 'auth.json')) else os.path.join(ROOT, 'study-material')
 e = lambda s: html.escape(str(s), quote=True)
 
 import importlib.util

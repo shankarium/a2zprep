@@ -324,3 +324,10 @@ tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 .stile span{font-size:.82rem;color:var(--muted)}
 @media (max-width:640px){.cstep{grid-template-columns:1fr}.cnum{display:none}.cres{max-height:none}}
 .psecs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}.psecs .pick{white-space:nowrap;flex:0 0 auto;font-size:.9rem;padding:8px 14px}@media(min-width:760px){.psecs{position:sticky;top:64px;z-index:5;background:var(--bg);flex-wrap:wrap}}.psec h2{margin:28px 0 6px}.ptopic{font-size:1rem;color:var(--muted);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.acct{margin-left:8px;padding:8px 14px;border:1px solid var(--line,#d6d9e6);border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap;text-decoration:none;color:inherit}
+.acct:hover{background:var(--soft,#eef0f8)}
+.inp{width:100%;padding:10px 12px;border:1px solid #c9cde0;border-radius:10px;font:inherit}
+.auth-msg{background:#fff6e0;border:1px solid #e0a100;border-radius:10px;padding:10px 14px;margin:12px auto;max-width:1100px}
+a[aria-busy=true]{opacity:.6;pointer-events:none}
+[hidden]{display:none!important}
+@media(min-width:900px){header.site .bar:has(.acct) .hsearch{width:170px;flex:0 0 170px}header.site .bar:has(.acct) nav.main a{padding-left:7px;padding-right:7px}}

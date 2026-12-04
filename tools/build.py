@@ -65,19 +65,45 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
-BOOKS = {k: f'/study-material/{v}-study-book.pdf' for k, v in SLUG.items() if os.path.exists(os.path.join(ROOT, 'study-material', f'{v}-study-book.pdf'))}
+# Sign-in: when tools/auth.json exists, books live in a private Supabase bucket (local copies in tools/books/out, not published)
+_AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
+AUTH = json.load(open(_AP)) if os.path.exists(_AP) else None
+BOOKDIR = os.path.join(ROOT, 'tools', 'books', 'out') if AUTH else os.path.join(ROOT, 'study-material')
+ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
+AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
+          '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
+os.makedirs(BOOKDIR, exist_ok=True)
+_BU = (lambda f: f'/login/?book={f}') if AUTH else (lambda f: f'/study-material/{f}')
+BOOKS = {k: _BU(f'{v}-study-book.pdf') for k, v in SLUG.items() if os.path.exists(os.path.join(BOOKDIR, f'{v}-study-book.pdf'))}
 # multi-volume books: study-material/<prefix>-study-book-vol-<letter>-<subject>.pdf
 VOLPREFIX = {'NDA': 'nda-cds', 'CDS': 'nda-cds', 'UPSC': 'upsc-prelims', 'NEET': 'neet-ug', 'JEEM': 'jee-main'}
 BOOKVOLS = {}
 for _k, _pre in VOLPREFIX.items():
-    _fs = sorted(f for f in os.listdir(os.path.join(ROOT, 'study-material')) if f.startswith(f'{_pre}-study-book-vol-') and f.endswith('.pdf'))
+    _fs = sorted(f for f in os.listdir(BOOKDIR) if f.startswith(f'{_pre}-study-book-vol-') and f.endswith('.pdf'))
     if _fs:
-        BOOKVOLS[_k] = [(f'Volume {f.split("-vol-")[1][0].upper()}: ' + f.split('-vol-')[1][2:-4].replace('-', ' ').title(), f'/study-material/{f}') for f in _fs]
+        BOOKVOLS[_k] = [(f'Volume {f.split("-vol-")[1][0].upper()}: ' + f.split('-vol-')[1][2:-4].replace('-', ' ').title(), _BU(f)) for f in _fs]
         BOOKS[_k] = f'/study-material/#{_pre}'
 
 
 def dl(k):
-    return '' if '#' in BOOKS.get(k, '') else ' download'
+    """Attributes after href for an exam's book link."""
+    u = BOOKS.get(k, '')
+    if '#' in u:
+        return ''
+    return book_attrs(u)
+
+
+def _bname(url):
+    return url.split('book=')[-1] if 'book=' in url else url.rsplit('/', 1)[-1]
+
+
+def book_attrs(url):
+    f = _bname(url)
+    return f' data-book="{f}" rel="nofollow"' if AUTH else ' download'
+
+
+def book_file(url):
+    return os.path.join(BOOKDIR, _bname(url))
 
 import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS
@@ -276,7 +302,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <nav class="main" aria-label="Main">{navh}</nav>
 <form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
-</div></header>
+{ACCT}</div></header>
 {crumbh}
 <main id="main">
 {body}
@@ -292,7 +318,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
 <script src="/assets/site.js" defer></script>
-</body>
+{AUTHJS}</body>
 </html>
 '''
 
@@ -811,20 +837,20 @@ def build_study():
             name = ' & '.join(SHORT[x] for x in ks)
             links, tot = '', 0
             for title, url in BOOKVOLS[k]:
-                f = os.path.join(ROOT, url.lstrip('/'))
+                f = book_file(url)
                 n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
                 tot += n
-                links += f'<li><a href="{url}" download>{e(title)}</a> <span class="muted small">({n} pages, {mb:.1f} MB)</span></li>'
+                links += f'<li><a href="{url}"{book_attrs(url)}>{e(title)}</a> <span class="muted small">({n} pages, {mb:.1f} MB)</span></li>'
             cards += f'''<article class="card" id="{pre}"><div class="top"><h3>{e(name)} Study Book</h3><span class="badge">{len(BOOKVOLS[k])} volumes · {tot} pages</span></div>
 <p>Readable theory for every point of the official syllabus, in separate volumes so you download only what you need. Each volume maps the syllabus to its pages.</p>
 <ul style="margin:8px 0 0 18px">{links}</ul>
 <div class="links">{''.join(f'<a href="/{SLUG[x]}/">{SHORT[x]} exam guide</a>' for x in ks)}</div></article>'''
         elif k in BOOKS:
-            f = os.path.join(ROOT, BOOKS[k].lstrip('/'))
+            f = book_file(BOOKS[k])
             n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
             cards += f'''<article class="card"><div class="top"><h3>{SHORT[k]} Study Book</h3><span class="badge">{n} pages · PDF</span></div>
 <p>Readable theory for every point of the official syllabus, aligned with recent papers, with a page-by-page syllabus coverage map and links to past papers.</p>
-<div class="links"><a class="pri" href="{BOOKS[k]}" download>Download free ({mb:.1f} MB)</a><a href="/{SLUG[k]}/">Exam guide</a></div></article>'''
+<div class="links"><a class="pri" href="{BOOKS[k]}"{book_attrs(BOOKS[k])}>{'Sign in &amp; download free' if AUTH else 'Download free'} ({mb:.1f} MB)</a><a href="/{SLUG[k]}/">Exam guide</a></div></article>'''
     first = {}
     for u in sorted(UPC, key=lambda u: u['d']):
         first.setdefault(u['code'], u['d'])
@@ -1105,15 +1131,36 @@ def build_search():
     PAGES.remove('/search/')
 
 
+def build_login():
+    if not AUTH:
+        return
+    body = '''<section><div class="wrap" style="max-width:520px"><div class="panel" id="login">
+<h1 style="font-size:1.6rem">Sign in to A2Z Prep</h1>
+<p class="lead" style="font-size:1rem">Free account. Sign in once to download every study book; practice questions stay open to all.</p>
+<div id="l-form">
+<button class="btn" type="button" id="l-google" style="width:100%;margin-top:14px">Continue with Google</button>
+<p class="muted small" style="text-align:center;margin:14px 0 6px">or get a one-time code by email</p>
+<form id="l-step1" class="stack" style="gap:8px"><label for="l-mail">Email address</label><input id="l-mail" type="email" required autocomplete="email" placeholder="you@example.com" class="inp"><button class="btn ghost" type="submit">Send code</button></form>
+<form id="l-step2" class="stack" style="gap:8px" hidden><label for="l-code">6-digit code</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="inp"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="l-back">Use a different email</button></form>
+<p id="l-msg" class="small" role="status" style="margin-top:8px"></p>
+</div>
+<div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p id="l-status" class="small"></p>
+<div class="btns" style="margin-top:10px"><button class="btn" type="button" id="l-continue">Continue</button><button class="btn ghost" type="button" id="l-out">Sign out</button></div></div>
+<p class="muted small" style="margin-top:16px">We use your email only to run your account and, if you agree later, to send exam alerts. We never share it.</p>
+</div></div></section>'''
+    write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to download free A2Z Prep study books.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
+    PAGES.remove('/login/')
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js'):
+    for f in ('site.css', 'site.js') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_search(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')
