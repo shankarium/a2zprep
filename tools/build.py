@@ -104,6 +104,10 @@ HUB_NAME = {'12': 'Entrance exams after 12th', 'pg': 'Exams after graduation'}
 for _k, _v in ENT.items():
     SLUG[_k], SHORT[_k], BODY[_k] = _v['slug'], _v['short'], 'Entrance'
 UPC = UPC + ENT_UPC
+# keep only events that have not started yet and fall within the next ~7 months of the build date
+import datetime as _dt
+_TODAY = _dt.date.fromisoformat(UPDATED_ISO)
+UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
                'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
@@ -466,13 +470,15 @@ def build_upcoming():
     for u in sorted(UPC, key=lambda u: u['d']):
         m = datetime.date.fromisoformat(u['d']).strftime('%B %Y')
         months.setdefault(m, []).append(u)
+    mk = list(months)
+    RANGE = f"{mk[0].split()[0]} {mk[0].split()[1]} to {mk[-1].split()[0]} {mk[-1].split()[1]}" if mk else 'Next Few Months'
     blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u, links=True) for u in us)}</ul></div>' for m, us in months.items())
     aw = ''.join(f'<li class="uprow aw"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a>{uplinks(a["code"])}</div></li>' for a in AWAIT)
     faqs = [('Which government exams are coming up in the next few months?', '; '.join(f'{SHORT[u["code"]]}: {u["event"]} ({u["when"]})' for u in sorted(UPC, key=lambda u: u['d'])[:8]) + '.'),
             ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
     faq_html, faq_ld = faq_block(faqs)
     body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: December 2026 to May 2027</h1>
+<div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: {RANGE}</h1>
 <p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p></div>
@@ -481,8 +487,8 @@ def build_upcoming():
 {faq_html}
 <p class="muted small">Exam bodies often revise dates. Always confirm on the official website before you plan travel or leave.</p>
 </div></section>'''
-    write('/upcoming-exams/', page('/upcoming-exams/', 'Upcoming Govt & Entrance Exams Dec 2026 – May 2027 | A2Z Prep',
-                                   'Upcoming exam dates: CLAT, JEE Main, NEET, CUET, SSC CHSL, GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
+    write('/upcoming-exams/', page('/upcoming-exams/', f'Upcoming Govt & Entrance Exams {mk[0][:3]} {mk[0][-4:]} – {mk[-1][:3]} {mk[-1][-4:]} | A2Z Prep',
+                                   'Upcoming exam dates: CLAT, JEE Main, NEET, CUET, SSC GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
                                    body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 
