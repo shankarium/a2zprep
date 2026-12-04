@@ -79,7 +79,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'
       tot+=c*p-w*m;max+=q*p;lost+=w*m;att+=c+w;cor+=c;g.push([tr.querySelector('.sc-l').value,p,m])});
     var acc=att?cor/att*100:0;
     res.innerHTML=(warn?'<p class="bad small">'+warn+'</p>':'')+'<div class="sc-grid"><div><small>Your score</small><b>'+fmt(tot,2)+'</b><span>out of '+fmt(max,2)+'</span></div><div><small>Marks lost to negative marking</small><b>'+fmt(lost,2)+'</b></div><div><small>Attempted</small><b>'+att+'</b></div><div><small>Accuracy</small><b>'+fmt(acc,1)+'%</b></div></div>'+
-      '<p class="small" style="margin-top:10px"><b>Should you guess?</b> '+(function(){var seen={};return g.filter(function(x){var k=x[1]+'/'+x[2];if(!x[1]||seen[k])return false;seen[k]=1;return true})})().map(function(x){var ev=(x[1]-3*x[2])/4,ev2=(x[1]-x[2])/2;return (g.length>1?esc(x[0])+': ':'')+'a blind guess among 4 options is worth '+fmt(ev,2)+' marks on average; after removing two wrong options it is worth '+fmt(ev2,2)+'.'}).join(' ')+'</p>';}
+      '<p class="small" style="margin-top:10px"><b>Should you guess?</b> '+(function(){var seen={},d=g.filter(function(x){var k=x[1]+'/'+x[2];if(!x[1]||seen[k])return false;seen[k]=1;return true});g=d;return d})().map(function(x){var ev=(x[1]-3*x[2])/4,ev2=(x[1]-x[2])/2;return (g.length>1?esc(x[0])+': ':'')+'a blind guess among 4 options is worth '+fmt(ev,2)+' marks on average; after removing two wrong options it is worth '+fmt(ev2,2)+'.'}).join(' ')+'</p>';}
   sel.addEventListener('change',load);load();
 })();
 
