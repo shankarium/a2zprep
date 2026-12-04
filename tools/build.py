@@ -217,7 +217,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#1d2a6b">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="A2Z Prep">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -230,7 +230,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
-<a class="logo" href="/" aria-label="A2Z Prep home"><span class="mark">A<b>2</b>Z</span>A2Z Prep</a>
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <nav class="main" aria-label="Main">{navh}</nav>
 <span class="free">100% free</span>
 </div></header>
@@ -239,7 +239,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {body}
 </main>
 <footer class="site"><div class="wrap cols">
-<div><a class="logo" href="/"><span class="mark">A<b>2</b>Z</span>A2Z Prep</a>
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam categories</h2><ul>{foot_ex}</ul></div>
@@ -499,7 +499,7 @@ def build_home():
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
 <div class="toc">{subj}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
-          {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/favicon.svg'}]
+          {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}]
     write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Study Material',
                     'Find which government exams you can apply for after 10th, 12th or graduation. Free guides, study material and practice for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.',
                     body, jsonld=ld, nav='/'))
