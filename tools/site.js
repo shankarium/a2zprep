@@ -141,3 +141,27 @@
     bs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
     ss.forEach(function(s){s.hidden=!(v==='all'||s.getAttribute('data-sec')===v)})})});
 })();
+
+/* Online study notes: reading inside an exam's notes (?b=book) */
+(function(){
+  var r=document.querySelector('.reader[data-books]');
+  if(r){
+    var rt=r.querySelector('.rtoc details'); if(rt&&window.innerWidth<900) rt.removeAttribute('open');
+    var b=new URLSearchParams(location.search).get('b'),d={};
+    try{d=JSON.parse(r.getAttribute('data-books'))}catch(e){}
+    var x=b&&d[b];
+    if(x){
+      var esc=function(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML};
+      var bar=r.querySelector('.bookbar');bar.hidden=false;
+      bar.innerHTML='Reading the <a href="/study-material/'+b+'/">'+esc(x[0])+' study notes</a> · topic '+x[5]+' of '+x[6];
+      var h=x[1]?'<a class="pv" href="'+x[1]+'?b='+b+'"><span>Previous</span>'+esc(x[2])+'</a>':'<a class="pv" href="/study-material/'+b+'/"><span>Back to</span>Contents</a>';
+      h+=x[3]?'<a class="nx" href="'+x[3]+'?b='+b+'"><span>Next</span>'+esc(x[4])+'</a>':'<a class="nx" href="/study-material/'+b+'/"><span>Finished</span>Back to contents</a>';
+      r.querySelector('.pn').innerHTML=h;
+      r.querySelectorAll('.rtoc ol a').forEach(function(a){a.setAttribute('href',a.getAttribute('href')+'?b='+b)});
+      try{localStorage.setItem('a2z-last-'+b,location.pathname)}catch(e){}
+    }
+  }
+  var s=document.querySelector('[data-start]');
+  if(s){var bk=s.getAttribute('data-start'),p=null;try{p=localStorage.getItem('a2z-last-'+bk)}catch(e){}
+    if(p){var a=document.createElement('a');a.className='btn';a.href=p+'?b='+bk;a.textContent='Continue where you left off';s.parentNode.insertBefore(a,s);s.className='btn ghost'}}
+})();

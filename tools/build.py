@@ -72,25 +72,14 @@ BOOKDIR = os.path.join(ROOT, 'tools', 'books', 'out') if AUTH else os.path.join(
 ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
-os.makedirs(BOOKDIR, exist_ok=True)
-_BU = (lambda f: f'/login/?book={f}') if AUTH else (lambda f: f'/study-material/{f}')
-BOOKS = {k: _BU(f'{v}-study-book.pdf') for k, v in SLUG.items() if os.path.exists(os.path.join(BOOKDIR, f'{v}-study-book.pdf'))}
-# multi-volume books: study-material/<prefix>-study-book-vol-<letter>-<subject>.pdf
-VOLPREFIX = {'NDA': 'nda-cds', 'CDS': 'nda-cds', 'UPSC': 'upsc-prelims', 'NEET': 'neet-ug', 'JEEM': 'jee-main'}
+# Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
+WEBBOOK_OF = {'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
-for _k, _pre in VOLPREFIX.items():
-    _fs = sorted(f for f in os.listdir(BOOKDIR) if f.startswith(f'{_pre}-study-book-vol-') and f.endswith('.pdf'))
-    if _fs:
-        BOOKVOLS[_k] = [(f'Volume {f.split("-vol-")[1][0].upper()}: ' + f.split('-vol-')[1][2:-4].replace('-', ' ').title(), _BU(f)) for f in _fs]
-        BOOKS[_k] = f'/study-material/#{_pre}'
 
 
 def dl(k):
-    """Attributes after href for an exam's book link."""
-    u = BOOKS.get(k, '')
-    if '#' in u:
-        return ''
-    return book_attrs(u)
+    return ''
 
 
 def _bname(url):
@@ -313,7 +302,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam categories</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
-<div><h2>Study</h2><ul><li><a href="/study-material/">Free study books (PDF)</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Study</h2><ul><li><a href="/study-material/">Free study notes</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -461,7 +450,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study notes</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -506,7 +495,7 @@ def build_updates():
                    + ''.join(f'<tr><td>{e(a)}</td><td class="r num">{e(b)}</td></tr>' for a, b in c['rows'])
                    + f'</tbody></table></div><p class="muted small" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p></div>')
         srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in u['src'])
-        book = f'<a class="btn ghost" href="{BOOKS[k]}"{dl(k)}>Free study material (PDF)</a>' if k in BOOKS else ''
+        book = f'<a class="btn ghost" href="{BOOKS[k]}"{dl(k)}>Free study notes</a>' if k in BOOKS else ''
         faqs = [(f'When will the {SHORT[k]} admit card be released?', next((b for a, b, c in u['stages'] if 'dmit' in a or 'call letter' in a.lower()), 'Check the official website.')),
                 (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
                 (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
@@ -728,7 +717,7 @@ def build_guides():
 <div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
-<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study book (PDF)</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
+<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study notes</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
@@ -747,7 +736,7 @@ def official_html(k):
     if not off:
         return ''
     cols = ''.join(f'<div><h3>{e(sj)}</h3><ul class="clean">' + ''.join(f'<li>{e(it)}</li>' for it in its) + '</ul></div>' for sj, its in off.items())
-    book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}"{dl(k)}>Every point is covered in the free {SHORT[k]} study book (PDF) →</a></p>' if k in BOOKS else ''
+    book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}"{dl(k)}>Every point is covered in the free {SHORT[k]} study notes →</a></p>' if k in BOOKS else ''
     return (f'<div class="panel"><h2>Official {SHORT[k]} syllabus (as in the notification)</h2><div class="grid3" style="margin-top:8px">{cols}</div>{book}'
             f'<p class="muted small" style="margin-top:6px">Source: <a href="{e(S[k]["officialSrc"][1])}" rel="nofollow noopener" target="_blank">{e(S[k]["officialSrc"][0])}</a></p></div>')
 
@@ -807,7 +796,7 @@ def build_syllabus():
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
-        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus {SYEAR.get(k, "2026")}' + (' PDF' if k in BOOKS else '') + ' & Exam Pattern | A2Z Prep',
+        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus {SYEAR.get(k, "2026")} & Exam Pattern | A2Z Prep',
                                          f'{SHORT[k]} syllabus and exam pattern: questions and marks per section, time, negative marking, full topic list and topic-wise weightage from recent papers. Free practice questions.',
                                          body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus'), (f'/{slug}/syllabus/', f'{SHORT[k]} syllabus')],
                                          jsonld=[faq_ld], nav='/syllabus/'))
@@ -823,47 +812,237 @@ def build_syllabus():
 
 
 
-def build_study():
-    from pypdf import PdfReader
+# ---------------------------------------------------------------- STUDY NOTES (read online)
+READER = [  # library chapters: (slug, title, group, source files in tools/books/th)
+    ('mathematics', 'Mathematics: Arithmetic and Elementary Maths', 'Mathematics', ['maths_a', 'maths_b']),
+    ('advanced-mathematics', 'Advanced Mathematics: Geometry, Mensuration and Trigonometry', 'Mathematics', ['maths_c']),
+    ('nda-algebra', 'NDA Mathematics: Algebra', 'Mathematics', ['nda_m1']),
+    ('nda-matrices-trigonometry', 'NDA Mathematics: Matrices and Trigonometry', 'Mathematics', ['nda_m2']),
+    ('nda-coordinate-geometry-vectors', 'NDA Mathematics: Coordinate Geometry and Vectors', 'Mathematics', ['nda_m3']),
+    ('nda-calculus', 'NDA Mathematics: Calculus', 'Mathematics', ['nda_m4']),
+    ('nda-statistics-probability', 'NDA Mathematics: Statistics and Probability', 'Mathematics', ['nda_m5']),
+    ('reasoning', 'General Intelligence and Reasoning', 'Reasoning', ['reasoning']),
+    ('non-verbal-reasoning', 'Non-Verbal and Intelligence Reasoning', 'Reasoning', ['reasoning_nv']),
+    ('english-language', 'English Language', 'English and Hindi', ['english']),
+    ('general-hindi', 'सामान्य हिंदी (General Hindi)', 'English and Hindi', ['hindi']),
+    ('history', 'History of India', 'General Knowledge', ['history']),
+    ('polity', 'Indian Polity and Governance', 'General Knowledge', ['polity']),
+    ('economy', 'Indian Economy', 'General Knowledge', ['economy']),
+    ('geography', 'Geography of India and the World', 'General Knowledge', ['ga1', 'ga5']),
+    ('neighbours', "India's Neighbouring Countries", 'General Knowledge', ['neighbours']),
+    ('static-gk', 'Static GK: Culture, Sports, Awards and Reference', 'General Knowledge', ['ga2', 'ga3', 'ga4', 'ga6']),
+    ('current-affairs', 'Current Affairs: A Framework for the Exam', 'General Knowledge', ['current']),
+    ('defence', 'Defence Awareness and the SSB Interview', 'General Knowledge', ['defence']),
+    ('ssc-gd-special-topics', 'SSC GD Special Topics: Visual Memory and CAPFs', 'General Knowledge', ['gd_extra']),
+    ('general-science', 'General Science', 'Science and Computers', ['science']),
+    ('physics-everyday-devices', 'Physics Behind Everyday Devices', 'Science and Computers', ['physics_plus']),
+    ('going-deeper', 'Going Deeper: Concepts Behind the Harder Questions', 'Science and Computers', ['deeper']),
+    ('computer-knowledge', 'Computer Knowledge', 'Science and Computers', ['computer']),
+]
+HINDI_SLUG = {'संज्ञा, सर्वनाम, विशेषण और क्रिया': 'sangya-sarvanam-visheshan-kriya', 'लिंग और वचन': 'ling-aur-vachan', 'कारक': 'karak',
+              'संधि': 'sandhi', 'समास': 'samas', 'उपसर्ग और प्रत्यय': 'upsarg-aur-pratyay', 'पर्यायवाची शब्द': 'paryayvachi-shabd',
+              'विलोम शब्द': 'vilom-shabd', 'तत्सम और तद्भव': 'tatsam-aur-tadbhav', 'मुहावरे और लोकोक्तियाँ': 'muhavare-aur-lokoktiyan',
+              'वाक्यांश के लिए एक शब्द': 'vakyansh-ke-liye-ek-shabd', 'वर्तनी और वाक्य शुद्धि': 'vartani-aur-vakya-shuddhi',
+              'हिंदी: नियमों का सारांश': 'hindi-niyamon-ka-saransh'}
+WEBBOOKS = [  # (slug, title, exams, make_book key)
+    ('ssc-gd', 'SSC GD Constable', ['GD'], 'GD'),
+    ('nda-cds', 'NDA & CDS', ['NDA', 'CDS'], None),
+    ('ssc-chsl', 'SSC CHSL', ['CHSL'], 'CHSL'),
+    ('rrb-ntpc', 'RRB NTPC', ['NTPC'], 'NTPC'),
+]
+STUDY = {}
+
+
+def _md_split(text):
+    """Markdown -> (h1 title or None, intro html, [(section title, html)])."""
+    import markdown
+    h = markdown.markdown(text, extensions=['tables', 'admonition', 'sane_lists'])
+    h = h.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
+    title = None
+    m = re.match(r'\s*<h1>(.*?)</h1>', h, re.S)
+    if m:
+        title, h = html.unescape(m.group(1)), h[m.end():]
+    parts = re.split(r'<h2>(.*?)</h2>', h)
+    secs = [(html.unescape(re.sub('<.*?>', '', parts[i])), parts[i + 1]) for i in range(1, len(parts), 2)]
+    return title, parts[0].strip(), secs
+
+
+def _plain(h, n=155):
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', h))).strip()
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
+
+
+def load_study():
+    th = os.path.join(TOOLS, 'books', 'th')
+    chapters, by_file, by_head = [], {}, {}
+    for slug, title, group, files in READER:
+        intro, secs, used = '', [], set()
+        for f in files:
+            t, ih, ss = _md_split(open(os.path.join(th, f + '.md'), encoding='utf-8').read())
+            if ih and not intro:
+                intro = ih
+            by_file[f] = []
+            for st, sh in ss:
+                sl = HINDI_SLUG.get(st) or slugify(st) or f's{len(secs) + 1}'
+                while sl in used:
+                    sl += '-2'
+                used.add(sl)
+                rec = dict(title=st, html=sh, url=f'/study/{slug}/{sl}/', chap=slug, file=f)
+                secs.append(rec)
+                by_file[f].append(rec)
+                by_head.setdefault(st, rec['url'])
+            if t:
+                by_head.setdefault(t, f'/study/{slug}/')
+        chapters.append(dict(slug=slug, title=title, group=group, intro=intro, secs=secs, files=files))
+        by_head.setdefault(title, f'/study/{slug}/')
+    STUDY.update(chapters=chapters, by_file=by_file, by_head=by_head)
+
+
+def _mb():
+    import importlib.util as ilu
+    spec = ilu.spec_from_file_location('make_book', os.path.join(TOOLS, 'books', 'make_book.py'))
+    m = ilu.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def book_parts(mb, bslug):
+    if bslug == 'nda-cds':
+        return [('Part A: Mathematics', mb.BOOKS['NDA-A']['chapters']), ('Part B: English', mb.BOOKS['NDA-B']['chapters']),
+                ('Part C: General Knowledge', mb.BOOKS['NDA-C']['chapters'])]
+    key = dict((w[0], w[3]) for w in WEBBOOKS)[bslug]
+    return [(None, mb.BOOKS[key]['chapters'])]
+
+
+def build_reader():
+    load_study()
+    mb = _mb()
+    chap_of = {c['slug']: c for c in STUDY['chapters']}
+    file_chap = {f: c['slug'] for c in STUDY['chapters'] for f in c['files']}
+    seq, toc = {}, {}
+    for bslug, btitle, exams, _ in WEBBOOKS:
+        order, parts = [], []
+        for ptitle, files in book_parts(mb, bslug):
+            groups = []
+            for f in files:
+                c = file_chap[f]
+                if groups and groups[-1][0] == c:
+                    groups[-1][1].extend(STUDY['by_file'][f])
+                else:
+                    groups.append((c, list(STUDY['by_file'][f])))
+            parts.append((ptitle, groups))
+            for c, ss in groups:
+                order += [s['url'] for s in ss]
+        seq[bslug], toc[bslug] = order, parts
+    titles = {s['url']: s['title'] for c in STUDY['chapters'] for s in c['secs']}
+    nbooks = {b[0]: b[1] for b in WEBBOOKS}
+
+    # topic pages
+    for c in STUDY['chapters']:
+        ss = c['secs']
+        for i, s in enumerate(ss):
+            prev = ss[i - 1] if i else None
+            nxt = ss[i + 1] if i + 1 < len(ss) else None
+            pv_url = prev['url'] if prev else f"/study/{c['slug']}/"
+            pv_t = prev['title'] if prev else c['title']
+            nx_url = nxt['url'] if nxt else '/study/'
+            nx_t = nxt['title'] if nxt else 'All study notes'
+            pn = (f'<a class="pv" href="{pv_url}"><span>Previous</span>{e(pv_t)}</a>'
+                  f'<a class="nx" href="{nx_url}"><span>Next</span>{e(nx_t)}</a>')
+            bk = {}
+            for b, order in seq.items():
+                if s['url'] in order:
+                    j = order.index(s['url'])
+                    bk[b] = [nbooks[b], order[j - 1] if j else '', titles.get(order[j - 1], '') if j else '',
+                             order[j + 1] if j + 1 < len(order) else '', titles.get(order[j + 1], '') if j + 1 < len(order) else '', j + 1, len(order)]
+            side = ''.join(f'<li><a href="{x["url"]}"' + (' aria-current="page"' if k == i else '') + f'>{e(x["title"])}</a></li>' for k, x in enumerate(ss))
+            inbooks = ''.join(f'<a href="/study-material/{b}/">{e(nbooks[b])}</a>' for b in bk)
+            inb = f'<p class="small muted inb">These notes are part of the free study material for: {inbooks}</p>' if inbooks else ''
+            body = (f"<section><div class=\"wrap reader\" data-books='{e(json.dumps(bk, ensure_ascii=False))}'>"
+                    f"<aside class=\"rtoc\"><details open><summary>{e(c['title'])}</summary><ol>{side}</ol>"
+                    f"<p class=\"small\"><a href=\"/study/{c['slug']}/\">Chapter overview</a> · <a href=\"/study/\">All notes</a></p></details></aside>"
+                    f"<article class=\"prose\"><p class=\"eyebrow\"><a href=\"/study/{c['slug']}/\">{e(c['title'])}</a> · topic {i + 1} of {len(ss)}</p>"
+                    f"<div class=\"bookbar\" hidden></div><h1>{e(s['title'])}</h1>{s['html']}"
+                    f"<nav class=\"pn\" aria-label=\"Previous and next topic\">{pn}</nav>{inb}</article></div></section>")
+            write(s['url'], page(s['url'], f"{s['title']} | {c['title']} Notes | A2Z Prep", _plain(s['html']), body,
+                                 crumbs=[('/', 'Home'), ('/study/', 'Study notes'), (f"/study/{c['slug']}/", c['title']), (s['url'], s['title'])], nav='/study-material/'))
+        lst = ''.join(f'<li><a href="{x["url"]}">{e(x["title"])}</a></li>' for x in ss)
+        body = (f"<section><div class=\"wrap prose\" style=\"max-width:860px\"><p class=\"eyebrow\">Study notes</p><h1>{e(c['title'])}</h1>{c['intro']}"
+                f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>"
+                f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{ss[0]['url']}\">Start reading</a><a class=\"btn ghost\" href=\"/study/\">All study notes</a></div></div></section>")
+        write(f"/study/{c['slug']}/", page(f"/study/{c['slug']}/", f"{c['title']}: Free Notes for Competitive Exams | A2Z Prep",
+                                           f"Free {c['title']} notes for SSC, Railway, Defence and other exams: {len(ss)} topics explained with rules, examples and common traps.",
+                                           body, crumbs=[('/', 'Home'), ('/study/', 'Study notes'), (f"/study/{c['slug']}/", c['title'])], nav='/study-material/'))
+
+    # library index
+    total = sum(len(c['secs']) for c in STUDY['chapters'])
+    grp = ''
+    for g in dict.fromkeys(c['group'] for c in STUDY['chapters']):
+        grp += f'<h2>{e(g)}</h2><div class="grid3">' + ''.join(
+            f'<a class="card" href="/study/{c["slug"]}/"><h3>{e(c["title"])}</h3><p class="muted small">{len(c["secs"])} topics</p></a>'
+            for c in STUDY['chapters'] if c['group'] == g) + '</div>'
+    body = (f"<section><div class=\"wrap stack\"><div><p class=\"eyebrow\">Free study notes</p><h1>Study Notes for Competitive Exams</h1>"
+            f"<p class=\"lead\">{total} topics in {len(STUDY['chapters'])} chapters, written to the official syllabus and read right here on the website. "
+            f"Pick a chapter, or open the notes for your exam on the <a href=\"/study-material/\">Study material</a> page to read them in the order that suits it.</p></div>{grp}</div></section>")
+    write('/study/', page('/study/', 'Free Study Notes: Maths, Reasoning, English, GK | A2Z Prep',
+                          f'{total} free topic-wise study notes for SSC, Railway, Defence and state exams: maths, reasoning, English, Hindi, GK, science and computers.',
+                          body, crumbs=[('/', 'Home'), ('/study/', 'Study notes')], nav='/study-material/'))
+
+    # exam study-material pages
+    for bslug, btitle, exams, _ in WEBBOOKS:
+        tocs = ''
+        for ptitle, groups in toc[bslug]:
+            inner = ''
+            for c, ss in groups:
+                inner += (f'<details class="bch"><summary><b>{e(chap_of[c]["title"])}</b> <span class="muted small">({len(ss)} topics)</span></summary><ol>'
+                          + ''.join(f'<li><a href="{x["url"]}?b={bslug}">{e(x["title"])}</a></li>' for x in ss) + '</ol></details>')
+            tocs += (f'<h3 style="margin-top:18px">{e(ptitle)}</h3>' if ptitle else '') + inner
+        cov = ''
+        for x in exams:
+            rows = ''
+            for subj, items in S[x].get('official', {}).items():
+                rows += f'<tr class="sub"><th colspan="2">{e(subj)}</th></tr>'
+                for it in items:
+                    hs = mb.COVER.get(x, {}).get(it, [])
+                    links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs if h in STUDY['by_head'])
+                    rows += f'<tr><td>{e(it)}</td><td>{links}</td></tr>'
+            cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>Official syllabus point</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        n = len(seq[bslug])
+        guides = ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
+        body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study notes · read online</p><h1>{e(btitle)} Study Notes</h1>"
+                f"<p class=\"lead\">Complete theory for every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. "
+                f"Each topic has the rules, examples and the common traps. Practise each topic on the website the same day.</p>"
+                f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}?b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
+                f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
+                f"<div class=\"panel\"><h2>Official syllabus: where each point is covered</h2>{cov}</div></div></section>")
+        write(f'/study-material/{bslug}/', page(f'/study-material/{bslug}/', f'{btitle} Study Notes: Free Online Study Material | A2Z Prep',
+                                                f'Free {btitle} study material online: {n} topics covering every point of the official syllabus, with rules, examples and traps. Free, no sign-up.',
+                                                body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f'/study-material/{bslug}/', f'{btitle} notes')], nav='/study-material/'))
+
+    # study material landing
     cards = ''
-    done = set()
-    for k in ALLX:
-        if k in BOOKVOLS:
-            pre = VOLPREFIX[k]
-            if pre in done:
-                continue
-            done.add(pre)
-            ks = [x for x in ALLX if VOLPREFIX.get(x) == pre and x in BOOKVOLS]
-            name = ' & '.join(SHORT[x] for x in ks)
-            links, tot = '', 0
-            for title, url in BOOKVOLS[k]:
-                f = book_file(url)
-                n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
-                tot += n
-                links += f'<li><a href="{url}"{book_attrs(url)}>{e(title)}</a> <span class="muted small">({n} pages, {mb:.1f} MB)</span></li>'
-            cards += f'''<article class="card" id="{pre}"><div class="top"><h3>{e(name)} Study Book</h3><span class="badge">{len(BOOKVOLS[k])} volumes · {tot} pages</span></div>
-<p>Readable theory for every point of the official syllabus, in separate volumes so you download only what you need. Each volume maps the syllabus to its pages.</p>
-<ul style="margin:8px 0 0 18px">{links}</ul>
-<div class="links">{''.join(f'<a href="/{SLUG[x]}/">{SHORT[x]} exam guide</a>' for x in ks)}</div></article>'''
-        elif k in BOOKS:
-            f = book_file(BOOKS[k])
-            n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
-            cards += f'''<article class="card"><div class="top"><h3>{SHORT[k]} Study Book</h3><span class="badge">{n} pages · PDF</span></div>
-<p>Readable theory for every point of the official syllabus, aligned with recent papers, with a page-by-page syllabus coverage map and links to past papers.</p>
-<div class="links"><a class="pri" href="{BOOKS[k]}"{book_attrs(BOOKS[k])}>{'Sign in &amp; download free' if AUTH else 'Download free'} ({mb:.1f} MB)</a><a href="/{SLUG[k]}/">Exam guide</a></div></article>'''
-    first = {}
+    for bslug, btitle, exams, _ in WEBBOOKS:
+        nch = sum(len(gs) for _, gs in toc[bslug])
+        cards += (f'<article class="card"><div class="top"><h3>{e(btitle)} Study Notes</h3><span class="badge">{len(seq[bslug])} topics</span></div>'
+                  f'<p>Every point of the official syllabus, in {nch} chapters. Read online, topic by topic.</p>'
+                  f'<div class="links"><a class="pri" href="/study-material/{bslug}/">Open the notes</a>'
+                  + ''.join(f'<a href="/{SLUG[x]}/">{SHORT[x]} guide</a>' for x in exams) + '</div></article>')
+    have = {x for w in WEBBOOKS for x in w[2]}
+    first_d = {}
     for u in sorted(UPC, key=lambda u: u['d']):
-        first.setdefault(u['code'], u['d'])
-    soon = ', '.join(SHORT[k] for k in sorted((k for k in ORDER if k not in BOOKS), key=lambda k: (first.get(k, '9999'), ORDER.index(k))))
-    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Free study material</p><h1>Free Study Books (PDF) for Government Exams</h1>
-<p class="lead">Complete study material you can download, print and share: clear theory for every point of the official syllabus, aligned with the topics of recent papers and our practice questions. Practise on the website; read and revise from the book. Free, no sign-up.</p>
-<p class="updated">Last updated {UPDATED}</p></div>
-<div class="grid3">{cards}</div>
-<div class="panel"><h2>Coming next</h2><p style="margin-top:6px">Books are being added in order of upcoming exam dates. Next: {e(soon)}.</p><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">See upcoming exam dates →</a></p></div>
-<p class="muted small">The study material is theory only. Practice questions and mock tests are on the website. Exam details change every cycle; confirm with the official notice.</p></div></section>'''
-    write('/study-material/', page('/study-material/', 'Free Study Material PDF for Govt Exams | A2Z Prep',
-                                   'Download free study material (PDF) for government exams: complete theory for every point of the official syllabus, aligned with recent papers. Starting with RRB NTPC.',
-                                   body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material')], nav='/practice/'))
+        first_d.setdefault(u['code'], u['d'])
+    soon = ', '.join(SHORT[k] for k in sorted((k for k in ORDER if k not in have), key=lambda k: (first_d.get(k, '9999'), ORDER.index(k)))[:6])
+    body = (f"<section><div class=\"wrap stack\"><div><p class=\"eyebrow\">Free study material</p><h1>Free Study Material for Government Exams</h1>"
+            f"<p class=\"lead\">Complete study notes you read right here on the website: clear theory for every point of the official syllabus, aligned with recent papers and our practice questions. Free, no sign-up.</p>"
+            f"<p class=\"updated\">Last updated {UPDATED}</p></div><div class=\"grid3\">{cards}</div>"
+            f"<div class=\"panel\"><h2>Browse by subject</h2><p style=\"margin-top:6px\">All {total} topics, grouped by subject: maths, reasoning, English, Hindi, general knowledge, science and computers.</p>"
+            f"<p style=\"margin-top:8px\"><a class=\"btn ghost\" href=\"/study/\">Open all study notes</a></p></div>"
+            f"<div class=\"panel\"><h2>Coming next</h2><p style=\"margin-top:6px\">Notes are being added in order of upcoming exam dates. Next: {e(soon)}.</p>"
+            f"<p class=\"small\" style=\"margin-top:6px\"><a href=\"/upcoming-exams/\">See upcoming exam dates</a></p></div></div></section>")
+    write('/study-material/', page('/study-material/', 'Free Study Material for Govt Exams (Read Online) | A2Z Prep',
+                                   'Free study material for SSC GD, NDA, CDS, SSC CHSL and RRB NTPC, read online topic by topic: complete theory for every point of the official syllabus.',
+                                   body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material')], nav='/study-material/'))
+
 
 # ---------------------------------------------------------------- PRACTICE
 def build_practice():
@@ -1162,5 +1341,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')
