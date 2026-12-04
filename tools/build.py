@@ -596,18 +596,38 @@ def build_home():
     comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
     mx = max(v for _, v in comp)
     bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
-    body = f'''<section class="hero"><div class="wrap hero-grid">
-<div><p class="eyebrow">Every exam. Every topic. Expert-checked.</p>
-<h1>Find the right <em>exam</em> for you. Prepare for free.</h1>
-<p class="lead">{len(ORDER)} government job exams, {len(ENT_ORDER)} entrance exams after 12th and {len(PG_ORDER)} exams after graduation, explained simply: who can apply, what it leads to and how to prepare. Then study the syllabus, read the free study material and practise {len(Q)} questions with step-by-step solutions.</p>
+    jobs_sec = ''.join(f'<a class="pchip" href="/{CAT[c][0]}/">{e(lab)}<span>{sum(BODY[k] == c for k in ORDER)}</span></a>'
+                       for c, lab in [('SSC', 'Central govt (SSC)'), ('Banking', 'Bank jobs'), ('Railways', 'Railway jobs'), ('Defence', 'Defence'),
+                                      ('Civil', 'Civil services (IAS, IPS)'), ('Teaching', 'Teaching'), ('State', 'State govt and police')])
+    jobs_lv = ''.join(f'<a class="pchip lv" href="/{LEVELS[lv][0]}/">{QL[lv] if lv != "12" else "12th pass"}<span>{cnt[lv]}</span></a>' for lv in LEVELS)
+    jobs_notes = ''.join(f'<a class="pchip" href="/study-material/{s}/">{e(t)}</a>' for s, t, _, _ in WEBBOOKS)
+    def echips(groups):
+        return ''.join(f'<div class="pgrp"><b>{e(g)}</b>' + ''.join(f'<a href="/{ENT[k]["slug"]}/">{e(ENT[k]["short"])}</a>' for k in ks if k in ENT) + '</div>' for g, ks in groups)
+    adm12 = echips([('Medical', ['NEET']), ('Engineering', ['JEEM', 'JEEA']), ('Central universities', ['CUET']), ('Law', ['CLAT'])])
+    admpg = echips([('MBA', ['CAT', 'XAT', 'CMAT']), ('M.Tech and PSU jobs', ['GATE']), ('M.Sc and PG courses', ['JAM', 'CUETPG']),
+                    ('Lecturer and research', ['UGCNET', 'CSIRNET']), ('Medical PG', ['NEETPG']), ('Law PG', ['CLATPG'])])
+    paths = f'''<div class="paths" id="paths">
+<div class="route pjob"><p class="ptag">Path 1</p><h2>Studying for a job</h2><p class="pdesc">Government and bank jobs: {len(ORDER)} exams with eligibility, salary, syllabus, study notes and practice.</p>
+<h3>Choose a sector</h3><div class="pchips">{jobs_sec}</div>
+<h3>Or start from what you have passed</h3><div class="pchips">{jobs_lv}</div>
+<h3>Free study notes, read online</h3><div class="pchips">{jobs_notes}</div>
+<a class="pmore" href="/exams/">See all job exams →</a></div>
+<div class="route padm"><p class="ptag">Path 2</p><h2>Studying for an admission</h2><p class="pdesc">Entrance exams for college and higher studies: {len(ENT_ORDER) + len(PG_ORDER)} exams with eligibility, colleges, syllabus and practice.</p>
+<h3><a href="{ENT_HUB}">After 12th (Plus Two)</a> <span>{len(ENT_ORDER)}</span></h3><div class="pgrps">{adm12}</div>
+<h3><a href="{ENT_HUB_PG}">After graduation: professional and PG</a> <span>{len(PG_ORDER)}</span></h3><div class="pgrps">{admpg}</div>
+<a class="pmore" href="{ENT_HUB}">See all admission exams →</a></div>
+</div>'''
+    body = f'''<section class="hero"><div class="wrap">
+<div class="hero-top"><p class="eyebrow">Every exam. Every topic. Free.</p>
+<h1>Preparing for a <em>job</em> or an <em>admission</em>? Start here.</h1>
+<p class="lead">Pick your path below. For each exam: who can apply, what it leads to, the syllabus, free study notes and {len(Q)} practice questions with step-by-step solutions.</p>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
-<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div>
-<div class="btns"><a class="btn" href="#find">Find exams for me</a><a class="btn ghost" href="/study-material/">Free study material</a></div></div>
-<aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
+<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div></div>
+{paths}
 </div></section>
 {chooser_html()}
-<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore exams by category</h2></div><p class="muted">Open a category to see its exams. Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
-<div class="catlist">{cats}{ent_cat()}</div></div></section>
+<section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore exams by category</h2></div><p class="muted">Open a category to see its exams. Job guides cover eligibility, posts, salary and selection; admission guides cover eligibility, colleges and the exam pattern.</p></div>
+<h3 class="cathead">Job exams by sector</h3><div class="catlist">{cats}</div><h3 class="cathead">Admission exams</h3><div class="catlist">{ent_cat()}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
@@ -617,8 +637,8 @@ def build_home():
 <div class="toc">{subj}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}]
-    write('/', page('/', 'A2Z Prep – Free Government Exam Guides & Study Material',
-                    'Find which government exams you can apply for after 10th, 12th or graduation. Free guides, study material and practice for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.',
+    write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
+                    'Free preparation for government and bank job exams (SSC, Railway, Bank, UPSC, Defence, Teaching, State) and admission exams after 12th and graduation (NEET, JEE, CUET, CLAT, CAT, GATE). Guides, study notes and practice.',
                     body, jsonld=ld, nav='/'))
 
 
