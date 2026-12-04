@@ -49,12 +49,15 @@ CAT = OrderedDict([
     ('Defence', ('defence-exams', 'Defence', 'Officer and Agniveer entries into the Army, Navy and Air Force.')),
     ('State', ('state-government-exams', 'State government', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
 ])
-SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy']
+SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy',
+        'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Teaching & Research Aptitude', 'Legal Reasoning', 'Medical Sciences']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
              'General Awareness': 'general-awareness-and-science', 'Computer': 'computer-awareness',
-             'Child Development & Pedagogy': 'child-development-and-pedagogy'}
+             'Child Development & Pedagogy': 'child-development-and-pedagogy', 'Mathematics': 'mathematics', 'Physics': 'physics',
+             'Chemistry': 'chemistry', 'Biology': 'biology', 'Teaching & Research Aptitude': 'teaching-and-research-aptitude',
+             'Legal Reasoning': 'legal-reasoning', 'Medical Sciences': 'medical-sciences'}
 SUBJ_NAME = {'General Awareness': 'General Awareness & Science', 'Computer': 'Computer Awareness'}
-QA, RE, EN, GA, CO, CD = SUBJ
+QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
@@ -72,6 +75,19 @@ HUB_NAME = {'12': 'Entrance exams after 12th', 'pg': 'Exams after graduation'}
 for _k, _v in ENT.items():
     SLUG[_k], SHORT[_k], BODY[_k] = _v['slug'], _v['short'], 'Entrance'
 UPC = UPC + ENT_UPC
+EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
+               'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CMAT': [QA, RE, EN, GA],
+               'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
+               'CSIRNET': [RE, QA, PH, CH, BI, MA], 'JAM': [PH, CH, MA, BI], 'CLATPG': [LR]})
+SYEAR = {}
+for _k, _x in ENT.items():
+    _ex = S.get(_k, {})
+    S[_k] = dict(name=_x['short'], level=_x['stream'] + '. ' + _x['elig'][0][1], note=_x['syl_note'],
+                 stages=[dict(name=n, time=t, neg=m, rows=[list(r) for r in rows if r[0] != 'Total']) for n, t, m, rows in _x['stages']],
+                 weight=_ex.get('weight'), wsrc=_ex.get('wsrc') or _x['pattern_note'], official=_ex.get('official'), officialSrc=_ex.get('officialSrc'))
+    G.setdefault(_k, {})
+    SYEAR[_k] = _x.get('yr', '2027')
+ALLX = ORDER + ENT_ORDER + PG_ORDER
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -391,12 +407,9 @@ def up_row(u, show_exam=True, links=False):
 
 
 def uplinks(k):
-    if k in ENT:
-        sl = ENT[k]['slug']
-        return (f'<div class="uplinks"><a href="/{sl}/">Exam guide</a><a href="/{sl}/#pattern">Pattern &amp; syllabus</a><a href="{HUB[ENT[k]["level"]]}">All {HUB_NAME[ENT[k]["level"]].lower()}</a></div>')
     subj = EXSUBJ[k][0]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -446,18 +459,18 @@ def build_updates():
                 (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
                 (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
         faq_html, faq_ld = faq_block(faqs)
-        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card 2026, Answer Key, Result and Cut-off</h1>
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result and Cut-off</h1>
 <p class="lead">{e(u["intro"])}</p><p class="updated">Last updated {e(u["updated"])}</p>
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(u["official"][1])}" rel="nofollow noopener" target="_blank">Go to {e(u["official"][0])}</a>{book}</div></div>
 <div class="panel"><h2>Status: every stage at a glance</h2><ul class="uplist">{rows}</ul></div>
 {cut}
-<div class="panel"><h2>How to download the admit card</h2><ol class="clean" style="margin-top:8px"><li>Open {e(u["official"][1].replace("https://", ""))} (the official website only).</li><li>Find the admit card or call letter link for {SHORT[k]} 2026.</li><li>Log in with your registration number and password or date of birth.</li><li>Download and print it; check your name, photo, exam centre and reporting time.</li><li>Carry the printed admit card with an original photo ID to the centre.</li></ol></div>
+<div class="panel"><h2>How to download the admit card</h2><ol class="clean" style="margin-top:8px"><li>Open {e(u["official"][1].replace("https://", ""))} (the official website only).</li><li>Find the admit card or call letter link for {SHORT[k]} {u.get("yr", "2026")}.</li><li>Log in with your registration number and password or date of birth.</li><li>Download and print it; check your name, photo, exam centre and reporting time.</li><li>Carry the printed admit card with an original photo ID to the centre.</li></ol></div>
 <div class="panel"><h2>Prepare for {SHORT[k]}</h2><div class="btns" style="margin-top:8px"><a class="btn ghost" href="/{slug}/">Exam guide</a><a class="btn ghost" href="/{slug}/syllabus/">Syllabus and pattern</a><a class="btn ghost" href="/upcoming-exams/">All upcoming exams</a></div></div>
 {faq_html}
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Dates can change. Always confirm on the official website. This page is updated as notices come out.</p></div>
 </div></section>'''
-        write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', f'{SHORT[k]} Admit Card 2026, Answer Key, Result & Cut Off | A2Z Prep',
-                                          f'{SHORT[k]} 2026 admit card date, exam dates, answer key, result and previous cut-off, with official download links. Updated {u["updated"]}.',
+        write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', f'{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result & Cut Off | A2Z Prep',
+                                          f'{SHORT[k]} {u.get("yr", "2026")} admit card date, exam dates, answer key, result and previous cut-off, with official download links. Updated {u["updated"]}.',
                                           body, crumbs=[('/', 'Home'), (f'/{slug}/', SHORT[k]), (f'/{slug}/{UPD_SLUG}/', 'Admit card and result')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 # ---------------------------------------------------------------- HOME
@@ -647,7 +660,7 @@ def papers_html(k):
 
 
 def build_syllabus():
-    for k in ORDER:
+    for k in ALLX:
         x, slug = S[k], SLUG[k]
         stages = ''
         for st in x['stages']:
@@ -684,7 +697,7 @@ def build_syllabus():
         faq_html, faq_ld = faq_block(faqs)
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Syllabus and exam pattern</p><h1>{SHORT[k]} Syllabus and Exam Pattern</h1>
-<p class="lead">Sections, marks, time, negative marking and the full topic list for {SHORT[k]}, with how many questions each topic usually gets. Eligibility: {e(x['level'])}. <a href="/{slug}/">Read the full {SHORT[k]} guide →</a></p>
+<p class="lead">Sections, marks, time, negative marking and the full topic list for {SHORT[k]}, with how many questions each topic usually gets. Eligibility: {e(x['level'])}. <a href="/{slug}/">Read the full {SHORT[k]} guide →</a>{f' · <a href="/{slug}/{UPD_SLUG}/">Admit card, answer key and result →</a>' if k in UPD else ''}</p>
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid2">{stages}</div>
 {weight}
@@ -692,14 +705,18 @@ def build_syllabus():
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
-        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus 2026' + (' PDF' if k in BOOKS else '') + ' & Exam Pattern | A2Z Prep',
+        write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus {SYEAR.get(k, "2026")}' + (' PDF' if k in BOOKS else '') + ' & Exam Pattern | A2Z Prep',
                                          f'{SHORT[k]} syllabus and exam pattern: questions and marks per section, time, negative marking, full topic list and topic-wise weightage from recent papers. Free practice questions.',
                                          body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus'), (f'/{slug}/syllabus/', f'{SHORT[k]} syllabus')],
                                          jsonld=[faq_ld], nav='/syllabus/'))
-    items = ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]} syllabus<span>{sum(len(st["rows"]) for st in S[k]["stages"])} sections</span></a>' for k in ORDER)
-    body = f'<section><div class="wrap"><h1>Syllabus and Exam Pattern for {EXAM_LIST}</h1><p class="lead">Pick an exam to see sections, marks, negative marking, the full topic list and topic weightage.</p><p class="updated">Last updated {UPDATED}</p><div class="toc" style="margin-top:20px">{items}</div></div></section>'
-    write('/syllabus/', page('/syllabus/', 'Syllabus & Exam Pattern for Govt Exams | A2Z Prep',
-                             'Latest syllabus and exam pattern for SSC, RRB, SBI and IBPS exams, CTET, Agniveer, Kerala PSC LDC, TNPSC Group 4 and UP Police Constable.',
+    def _items(ks):
+        return ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]} syllabus<span>{sum(len(st["rows"]) for st in S[k]["stages"])} sections</span></a>' for k in ks)
+    body = (f'<section><div class="wrap"><h1>Syllabus and Exam Pattern for Every Exam</h1><p class="lead">Pick an exam to see sections, marks, negative marking, the official syllabus, topic weightage and previous papers.</p><p class="updated">Last updated {UPDATED}</p>'
+            f'<h2 style="margin-top:24px">Government job exams</h2><div class="toc" style="margin-top:12px">{_items(ORDER)}</div>'
+            f'<h2 style="margin-top:24px">Entrance exams after 12th</h2><div class="toc" style="margin-top:12px">{_items(ENT_ORDER)}</div>'
+            f'<h2 style="margin-top:24px">Exams after graduation</h2><div class="toc" style="margin-top:12px">{_items(PG_ORDER)}</div></div></section>')
+    write('/syllabus/', page('/syllabus/', 'Syllabus & Exam Pattern for All Exams | A2Z Prep',
+                             'Latest syllabus and exam pattern for SSC, RRB, bank, UPSC, CTET, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more.',
                              body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus')], nav='/syllabus/'))
 
 
@@ -745,7 +762,7 @@ def build_practice():
         for t, v in small:
             small_html += f'<h2 id="{slugify(t)}" style="margin:24px 0 12px">{e(t)}</h2><div class="stack">{render_questions(v, n)}</div>'
             n += len(v)
-        exams_for = ', '.join(SHORT[k] for k in ORDER if s in EXSUBJ[k])
+        exams_for = ', '.join(SHORT[k] for k in ALLX if s in EXSUBJ[k])
         body = f'''<section><div class="wrap">
 <h1>{e(SUBJ_NAME.get(s, s))} Practice Questions with Solutions</h1>
 <p class="lead">{len(qs)} free {e(SUBJ_NAME.get(s, s))} questions for {exams_for}, each with a step-by-step solution, a shortcut and the common trap. Pick a topic.</p>
@@ -760,7 +777,7 @@ def build_practice():
                                 body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s))], nav='/practice/'))
         # topic pages
         for t, v in own:
-            exs = [SHORT[k] for k in ORDER if any(k in q['ex'] for q in v)]
+            exs = [SHORT[k] for k in ALLX if any(k in q['ex'] for q in v)]
             others = [(tt, vv) for tt, vv in own if tt != t][:8]
             more = ''.join(f'<a href="{topic_url[(s, tt)]}">{e(tt)}<span>{len(vv)}</span></a>' for tt, vv in others)
             levels = {l: sum(q['l'] == l for q in v) for l in 'EMH'}
@@ -899,7 +916,10 @@ def build_entrance():
 <div class="panel" id="pattern"><h2>Exam pattern</h2>{stages}<p style="margin-top:10px">{e(x["pattern_note"])}</p></div>
 <div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
-<div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul></div>
+<div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
+<div class="btns" style="margin-top:12px"><a class="btn" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
+<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {e(x["short"])}, by subject:</p><div class="chips" style="margin-top:8px">{"".join(f'<a class="chip" href="{subj_url(sj)}">{e(SUBJ_NAME.get(sj, sj))}</a>' for sj in EXSUBJ[k])}</div></div>
+{upbox(k)}{papers_html(k)}
 {faq_html}
 <div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Always confirm dates and rules on the official website, {e(x["site"])}.</p></div>

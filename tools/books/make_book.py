@@ -24,7 +24,7 @@ _argv = sys.argv; sys.argv = ['build.py']
 spec.loader.exec_module(B)  # reuse SLUG, SHORT, EXSUBJ, pay_range, agefull ... (does not build)
 sys.argv = _argv
 
-QA, RE, EN, GA, CO, CD = B.SUBJ
+QA, RE, EN, GA, CO, CD = B.SUBJ[:6]
 SUBJ_TITLE = {QA: 'Mathematics', RE: 'General Intelligence & Reasoning', EN: 'English Language', GA: 'General Awareness & Science',
               CO: 'Computer Knowledge', CD: 'Child Development & Pedagogy'}
 
