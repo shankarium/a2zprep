@@ -243,9 +243,9 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/exams/', 'Jobs'), ('/admission-exams/', 'Admissions'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/upcoming-exams/', 'Exam calendar')]
+       ('/practice/', 'Practice'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Exam calendar')]
 ADM = '/admission-exams/'
-NAV_ALIAS = {'/eligibility-checker/': '/exams/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
+NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
 
 SEARCH_IDX = {}
@@ -263,7 +263,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Exam calendar</span><span class="nsm">Calendar</span>' if n == 'Exam calendar' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Exam calendar</span><span class="nsm">Calendar</span>' if n == 'Exam calendar' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -306,7 +306,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Jobs</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/upcoming-exams/">Exam calendar</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/upcoming-exams/">Exam calendar</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -420,7 +420,7 @@ def exam_card(k):
 def find_json():
     rows = []
     for r in FIND:
-        rows.append(dict(label=r['label'], q=r['q'], min=r['min'], max=r['max'] if r['max'] is not None else 99, nomax=r['max'] is None,
+        rows.append(dict(code=r['code'], label=r['label'], q=r['q'], min=r['min'], max=r['max'] if r['max'] is not None else 99, nomax=r['max'] is None,
                          desc=e(r.get('desc') or first_sentence(G[r['code']]['about'])),
                          pay=pay_range(r['code'], r.get('posts')), url=f'/{SLUG[r["code"]]}/'))
     return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
@@ -429,12 +429,15 @@ def find_json():
 FINDER = '''<div class="panel finder" id="finder">
 <form id="finder-form">
 <label class="f" for="f-qual">Highest qualification<select id="f-qual"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
-<label class="f" for="f-age">Your age (years)<input id="f-age" type="number" min="15" max="50" value="22" inputmode="numeric"></label>
+<label class="f" for="f-dob">Date of birth<input id="f-dob" type="date"></label>
+<label class="f" for="f-on">Age as on (cut-off date)<input id="f-on" type="date"></label>
+<label class="f" for="f-age">Or your age (years)<input id="f-age" type="number" min="15" max="50" step="0.01" value="22" inputmode="decimal"></label>
 <label class="f" for="f-cat">Category<select id="f-cat"><option value="0" selected>General / EWS</option><option value="3">OBC (non-creamy layer) · +3 years</option><option value="5">SC / ST · +5 years</option><option value="10">PwBD (General) · +10 years</option></select></label>
 </form>
+<p class="small" id="f-exact" aria-live="polite"></p>
 <p class="fsum" id="f-sum" aria-live="polite">Choose your qualification and age to see the exams you can apply for.</p>
 <div class="fres" id="f-res"></div>
-<p class="muted small" style="margin-top:10px">Age limits are from the latest notifications and change slightly every year; each exam counts age on its own cut-off date. Ex-servicemen and some states get extra relaxation. Always confirm in the official notification.</p>
+<p class="muted small" style="margin-top:10px">Age limits are from the latest notifications and change slightly every year; each exam counts age on its own cut-off date. Category relaxation applies to the upper age limit only and not to defence entries (Agniveer, NDA, CDS). Ex-servicemen, state domiciles and some departments get extra relaxation. Common cut-off dates: SSC 1 August or 1 January of the exam year; IBPS and SBI 1 August; UPSC 1 August. Always confirm in the official notification.</p>
 <script type="application/json" id="find-data">''' + find_json() + '''</script>
 </div>'''
 
@@ -742,6 +745,7 @@ def build_guides():
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
 <div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
+<p class="small" style="margin-top:12px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a> · <a href="/tools/cgpa-to-percentage/">CGPA to percentage</a></p>
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
@@ -1449,7 +1453,8 @@ def build_entrance():
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
 <div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
 <div class="btns" style="margin-top:12px">{f'<a class="btn" href="{BOOKS[k]}">Free {e(x["short"])} study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
-<p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p></div>
+<p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p>
+<p class="small" style="margin-top:8px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a>{' · <a href="/tools/jee-main-percentile-rank/">JEE Main percentile to rank</a>' if k in ('JEEM', 'JEEA') else ''}</p></div>
 {faq_html}
 <div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Always confirm dates and rules on the official website, {e(x["site"])}.</p></div>
@@ -1590,15 +1595,201 @@ def build_login():
     PAGES.remove('/login/')
 
 
+# ---------------------------------------------------------------- FREE TOOLS
+TOOLS_LIST = [
+    ('/tools/photo-signature-resizer/', 'Photo and Signature Resizer', 'Resize and compress your photo, signature, thumb impression or declaration to the exact pixels and KB that SSC, IBPS, SBI, UPSC and NTA forms ask for.', 'photo'),
+    ('/eligibility-checker/', 'Exam Eligibility and Age Calculator', 'Enter your date of birth, the cut-off date, qualification and category to see your exact age and every government exam you can apply for.', 'age'),
+    ('/tools/cgpa-to-percentage/', 'CGPA to Percentage Converter', 'Convert CGPA to percentage with your university\'s formula (CBSE, DU, AICTE, VTU, Anna, Mumbai and more), and work out CGPA from semester SGPAs.', 'cgpa'),
+    ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
+    ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
+    ('/tools/typing-test/', 'Typing Speed Test (SSC Pattern)', 'Free English and Hindi typing test with speed in words per minute, key depressions per hour and accuracy, checked against SSC standards.', 'typing'),
+]
+
+RS_PRESETS = [
+    dict(n='IBPS / SBI: Photograph (200 × 230 px, 20–50 KB)', w=200, h=230, min=20, max=50, note='IBPS and SBI also capture a live photo during the application; this upload is the passport-size photo.'),
+    dict(n='IBPS / SBI: Signature (140 × 60 px, 10–20 KB)', w=140, h=60, min=10, max=20, note='Sign in black ink on white paper; signatures in capital letters are not accepted.'),
+    dict(n='IBPS / SBI: Left thumb impression (240 × 240 px, 20–50 KB)', w=240, h=240, min=20, max=50, note='Use blue or black ink on white paper.'),
+    dict(n='IBPS / SBI: Handwritten declaration (800 × 400 px, 50–100 KB)', w=800, h=400, min=50, max=100, note='Write the declaration text in English in your own handwriting, not in capital letters.'),
+    dict(n='SSC: Signature (about 6 × 2 cm, 10–20 KB)', w=300, h=100, min=10, max=20, note='SSC captures the photograph live through its application, so only the signature is uploaded.'),
+    dict(n='UPSC: Photograph (20–300 KB, 350–1000 px)', w=550, h=550, min=20, max=300, note='UPSC needs a recent photo with your name and the date of the photo printed below it.'),
+    dict(n='UPSC: Signature (20–300 KB, 350–1000 px)', w=700, h=350, min=20, max=300, note=''),
+    dict(n='NTA (JEE, NEET, CUET): Photograph (10–200 KB)', w=350, h=450, min=10, max=200, note='NTA forms state the exact size and whether a postcard-size photo is also needed; check the information bulletin.'),
+    dict(n='NTA (JEE, NEET, CUET): Signature (4–30 KB)', w=350, h=120, min=4, max=30, note=''),
+    dict(n='Custom size', w=300, h=300, min=10, max=100, note='Enter the width, height and KB range given in your notification.'),
+]
+
+CGPA_UNIS = [
+    dict(n='CBSE (Class 10, Class 12 CGPA)', m=9.5, s=0, f='CGPA × 9.5'),
+    dict(n='Delhi University', m=9.5, s=0, f='CGPA × 9.5'),
+    dict(n='UGC general formula (10-point scale)', m=9.5, s=0, f='CGPA × 9.5'),
+    dict(n='AICTE (engineering, technical courses)', m=10, s=0.75, f='(CGPA − 0.75) × 10'),
+    dict(n='VTU, Belagavi', m=10, s=0.75, f='(CGPA − 0.75) × 10'),
+    dict(n='Anna University', m=10, s=0, f='CGPA × 10'),
+    dict(n='AKTU (Dr A. P. J. Abdul Kalam Technical University)', m=10, s=0, f='CGPA × 10'),
+    dict(n='GTU (Gujarat Technological University)', m=10, s=0.5, f='(CGPA − 0.5) × 10'),
+    dict(n='JNTU Hyderabad', m=10, s=0.5, f='(CGPA − 0.5) × 10'),
+    dict(n='University of Mumbai (10-point CGPI)', m=7.1, s=0, a=11, f='7.1 × CGPI + 11'),
+    dict(n='Plain × 10 (when no formula is given)', m=10, s=0, f='CGPA × 10'),
+    dict(n='Custom formula', c=True, m=10, s=0, f='(CGPA − subtract) × multiply'),
+]
+
+SC_EXAMS = [
+    dict(n='SSC CGL / CHSL Tier 1 (+2, −0.5)', r=[['All sections', 100, 2, 0.5]], note='25 questions in each of four sections.'),
+    dict(n='SSC GD Constable (+2, −0.25)', r=[['All sections', 80, 2, 0.25]]),
+    dict(n='RRB NTPC / Group D CBT (+1, −1/3)', r=[['All sections', 100, 1, 0.3333]], note='RRB normalises marks across shifts; this is your raw score.'),
+    dict(n='IBPS PO Prelims (2025 pattern)', r=[['Reasoning (40 marks)', 35, 1.1429, 0.2857], ['Quantitative Aptitude (30 marks)', 35, 0.8571, 0.2143], ['English (30 marks)', 30, 1, 0.25]], note='One-quarter of the marks of a question is deducted for each wrong answer.'),
+    dict(n='IBPS Clerk / SBI Clerk / SBI PO Prelims (+1, −0.25)', r=[['English', 30, 1, 0.25], ['Numerical / Quantitative Ability', 35, 1, 0.25], ['Reasoning', 35, 1, 0.25]]),
+    dict(n='UPSC Prelims GS Paper I (+2, −0.66)', r=[['GS Paper I', 100, 2, 0.6667]]),
+    dict(n='UPSC Prelims CSAT Paper II (+2.5, −0.83)', r=[['CSAT', 80, 2.5, 0.8333]], note='CSAT is qualifying: you need 66.67 marks (33%).'),
+    dict(n='NEET UG (+4, −1)', r=[['Physics', 45, 4, 1], ['Chemistry', 45, 4, 1], ['Biology', 90, 4, 1]]),
+    dict(n='JEE Main Paper 1 (+4, −1)', r=[['Physics', 25, 4, 1], ['Chemistry', 25, 4, 1], ['Mathematics', 25, 4, 1]]),
+    dict(n='CUET UG, per test (+5, −1)', r=[['Test', 50, 5, 1]], note='Change the number of questions to match your test.'),
+    dict(n='CAT (MCQ −1, TITA no negative)', r=[['MCQ', 50, 3, 1], ['TITA (type in the answer)', 18, 3, 0]], note='Question counts vary each year; edit them.'),
+    dict(n='GATE (1-mark −1/3, 2-mark −2/3)', r=[['1-mark MCQ', 15, 1, 0.3333], ['2-mark MCQ', 20, 2, 0.6667], ['1-mark MSQ / NAT', 15, 1, 0], ['2-mark MSQ / NAT', 15, 2, 0]], note='Edit the counts to match your paper.'),
+    dict(n='NDA (Maths +2.5/−0.83, GAT +4/−1.33)', r=[['Paper I: Mathematics', 120, 2.5, 0.8333], ['Paper II: GAT', 150, 4, 1.3333]]),
+    dict(n='Army Agniveer GD (+2, −0.5)', r=[['All sections', 50, 2, 0.5]]),
+    dict(n='CTET (no negative marking)', r=[['Paper', 150, 1, 0]]),
+    dict(n='UGC NET (no negative marking)', r=[['Paper I', 50, 2, 0], ['Paper II', 100, 2, 0]]),
+    dict(n='Custom', r=[['Section 1', 100, 1, 0.25]], note='Enter your own marking scheme.'),
+]
+
+TY_PASSAGES = {
+    'en': [
+        dict(t='Digital payments in villages', p='Over the last ten years, digital payments have changed the way small shops and farmers handle money. A vegetable seller who once kept only cash can now accept payments through a mobile phone in a few seconds. This has made it easier for people to save small amounts, keep a record of their income and apply for loans from banks. However, many people in rural areas still need help to use these services safely. They must learn to protect their personal identification numbers, avoid sharing one-time passwords and report suspicious calls at once. Banks, post offices and local volunteers can play an important role by holding simple training sessions. When more citizens use digital payments with confidence, the whole economy becomes more transparent and efficient, and government benefits reach the right people without delay.'),
+        dict(t='Water conservation', p='Water is one of the most precious resources on our planet, yet it is often used carelessly. In many cities, the level of groundwater has fallen sharply because more water is pumped out than is returned to the soil. Rainwater harvesting is a simple and effective way to reverse this trend. Water that falls on rooftops can be collected, filtered and stored in tanks or directed into recharge pits. Farmers can save water by using drip irrigation, which delivers small amounts of water directly to the roots of plants. At home, every family can fix leaking taps, reuse water from washing vegetables for plants and avoid keeping the tap running while brushing. If each person saves a few litres every day, the combined effect over a year is enormous. Protecting water today is the best gift we can give to the next generation.'),
+        dict(t='Discipline and success', p='Success in a competitive examination rarely comes from talent alone. It is the result of steady effort, careful planning and the discipline to follow a timetable even on days when motivation is low. A good study plan divides the syllabus into small parts and sets a realistic target for each week. Regular revision is essential, because what is learned once is easily forgotten. Practice tests help a candidate understand the pattern of questions and improve speed and accuracy. Equally important are proper sleep, healthy food and some physical exercise, which keep the mind fresh and alert. Candidates should also learn from their mistakes instead of feeling discouraged by them. Every wrong answer in a practice test is an opportunity to correct a weak area before the real examination.'),
+    ],
+    'hi': [
+        dict(t='स्वच्छता का महत्व', p='स्वच्छता केवल एक आदत नहीं, बल्कि स्वस्थ जीवन की नींव है। जब हमारे घर, गली और गाँव साफ रहते हैं, तब बीमारियाँ कम फैलती हैं और लोग अधिक समय तक स्वस्थ रहते हैं। कचरे को सही स्थान पर डालना, गीले और सूखे कचरे को अलग रखना और खुले में शौच न करना ऐसे छोटे कदम हैं जिनसे बड़ा बदलाव आता है। विद्यालयों में बच्चों को स्वच्छता के बारे में सिखाना बहुत ज़रूरी है, क्योंकि वे ही आगे चलकर समाज को दिशा देंगे। सरकार और नागरिक दोनों के मिलकर काम करने से ही हमारा देश स्वच्छ और सुंदर बन सकता है।'),
+        dict(t='पेड़ों का महत्व', p='पेड़ हमारे जीवन के सच्चे साथी हैं। वे हमें शुद्ध हवा, छाया, फल और लकड़ी देते हैं तथा वर्षा लाने में भी मदद करते हैं। पेड़ों की जड़ें मिट्टी को बाँधकर रखती हैं, जिससे बाढ़ के समय मिट्टी का कटाव कम होता है। शहरों में बढ़ते प्रदूषण को कम करने के लिए अधिक से अधिक पेड़ लगाना आवश्यक है। हर व्यक्ति को अपने जन्मदिन या किसी विशेष अवसर पर कम से कम एक पौधा लगाना चाहिए और उसकी देखभाल करनी चाहिए। यदि हम आज पेड़ों की रक्षा करेंगे, तो आने वाली पीढ़ियाँ भी हरी-भरी धरती का आनंद ले सकेंगी।'),
+    ],
+}
+
+
+def _tool_page(path, title, h1, lead, body, faqs, seo_title, desc):
+    faq_html, faq_ld = faq_block(faqs)
+    others = ''.join(f'<a class="chip" href="{u}">{e(n)}</a>' for u, n, _, _ in TOOLS_LIST if u != path)
+    ld = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': h1, 'url': SITE + path, 'applicationCategory': 'EducationalApplication',
+          'operatingSystem': 'Any (runs in the browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}}
+    html_ = (f'<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Free tool</p><h1>{e(h1)}</h1><p class="lead">{lead}</p>'
+             f'<p class="small muted">Runs entirely in your browser: nothing you enter or upload is sent to any server.</p></div>{body}{faq_html}'
+             f'<div class="panel"><h2>More free tools</h2><div class="chips" style="margin-top:8px">{others}</div></div></div></section>'
+             '<script src="/assets/tools.js" defer></script>')
+    write(path, page(path, seo_title, desc, html_, crumbs=[('/', 'Home'), ('/tools/', 'Tools'), (path, title)], jsonld=[faq_ld, ld], nav='/tools/'))
+
+
+def build_tools():
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    # 1 resizer
+    body = f'''<div class="panel tool" data-tool="resizer">
+<div class="tgrid"><label class="f">Image file<input id="rs-file" type="file" accept="image/*"></label>
+<label class="f">Preset<select id="rs-preset"></select></label>
+<label class="f">Width (px)<input id="rs-w" type="number" min="20" max="3000"></label>
+<label class="f">Height (px)<input id="rs-h" type="number" min="20" max="3000"></label>
+<label class="f">Minimum size (KB)<input id="rs-min" type="number" min="0" step="1"></label>
+<label class="f">Maximum size (KB)<input id="rs-max" type="number" min="1" step="1"></label>
+<label class="f">How to fit<select id="rs-fit"><option value="crop">Crop to fill (centre)</option><option value="fit">Fit inside, white border</option></select></label></div>
+<p class="small muted" id="rs-note"></p><div id="rs-out" aria-live="polite"></div>
+<script type="application/json" id="rs-presets">{js(RS_PRESETS)}</script></div>
+<div class="panel"><h2>Before you upload</h2><ul class="clean" style="margin-top:8px"><li>Use a recent passport-style photo with a light background, face centred and both ears visible; no caps or dark glasses.</li><li>Sign in black ink on plain white paper, then photograph or scan it in good light; crop the paper edges.</li><li>Sizes change between notifications. The presets follow recent notices; always check the size printed in your exam's notification and use Custom size if it differs.</li></ul></div>'''
+    _tool_page('/tools/photo-signature-resizer/', 'Photo and signature resizer', 'Photo and Signature Resizer for Exam Forms',
+               'Resize and compress your photo, signature, thumb impression or handwritten declaration to the exact pixels and file size (KB) that SSC, IBPS, SBI, UPSC and NTA application forms ask for. Download the JPG in one click.', body,
+               [('Why is my photo rejected in the application form?', 'Most rejections are for the wrong file size (KB), wrong dimensions, or the wrong format. This tool outputs a JPG at the exact width and height and inside the KB range you set.'),
+                ('My signature file is too small. What do I do?', 'Very simple images compress below the minimum size. The tool then adds harmless padding to the file so it reaches the minimum, without changing the picture.'),
+                ('Is my photo uploaded anywhere?', 'No. The resizing happens inside your browser; the image never leaves your phone or computer.')],
+               'Photo and Signature Resizer for SSC, IBPS, UPSC, NTA (Free) | A2Z Prep',
+               'Free photo and signature resizer for exam forms: exact pixels and KB for IBPS, SBI, SSC, UPSC, NTA (JEE, NEET, CUET) uploads. Runs in your browser; download the JPG.')
+    # 2 cgpa
+    body = f'''<div class="panel tool" data-tool="cgpa"><div class="tgrid">
+<label class="f">University or board<select id="cg-uni"></select></label>
+<label class="f">Your CGPA (10-point scale)<input id="cg-val" type="number" step="0.01" min="0" max="10" value="7.5" inputmode="decimal"></label></div>
+<div class="tgrid" id="cg-custom" hidden><label class="f">Subtract from CGPA<input id="cg-s" type="number" step="0.01" value="0"></label><label class="f">Then multiply by<input id="cg-m" type="number" step="0.01" value="10"></label></div>
+<div class="tres" id="cg-res" aria-live="polite"></div>
+<script type="application/json" id="cg-data">{js(CGPA_UNIS)}</script></div>
+<div class="panel tool"><h2>SGPA to CGPA</h2><p class="small muted" style="margin-top:4px">Enter each semester's SGPA and, if your university weights by credits, the credits for that semester.</p><div id="sg-rows" class="sg-rows"></div>
+<p style="margin-top:8px"><button type="button" class="btn ghost" id="sg-add">Add a semester</button></p><p class="tres" id="sg-res" aria-live="polite"></p></div>
+<div class="panel"><h2>Which formula should you use on a government form?</h2><ul class="clean" style="margin-top:8px"><li>Use the conversion formula printed on your marksheet or grade card, or in your university's ordinance. That is what the recruiting body will check at document verification.</li><li>SSC, IBPS and most state commissions ask you to enter the percentage as per your university's formula, rounded as the university does it.</li><li>If your university gives no formula, ask the registrar for an equivalence certificate; do not choose a formula just because it gives a higher number.</li></ul></div>'''
+    _tool_page('/tools/cgpa-to-percentage/', 'CGPA to percentage', 'CGPA to Percentage Converter',
+               'Convert CGPA to percentage using your university\'s official formula — CBSE, Delhi University, AICTE, VTU, Anna, AKTU, GTU, JNTU Hyderabad, Mumbai University — or a custom formula, and work out CGPA from semester SGPAs.', body,
+               [('How do I convert CBSE CGPA to percentage?', 'Multiply the CGPA by 9.5. A CGPA of 8.6 equals 81.7%.'),
+                ('What is the AICTE formula?', 'AICTE gives percentage = (CGPA − 0.75) × 10 for its institutions; VTU uses the same formula.'),
+                ('Can I just multiply by 10?', 'Only if your university says so (Anna University and AKTU do). Use the formula your university prescribes, because the number you enter on a form is checked against your documents.')],
+               'CGPA to Percentage Calculator (CBSE, AICTE, VTU, Anna, Mumbai) | A2Z Prep',
+               'Free CGPA to percentage converter with official formulas for CBSE, DU, AICTE, VTU, Anna, AKTU, GTU, JNTUH and Mumbai University, plus an SGPA to CGPA calculator.')
+    # 3 score
+    body = f'''<div class="panel tool" data-tool="score"><label class="f">Exam and marking scheme<select id="sc-exam"></select></label>
+<p class="small muted" id="sc-note"></p>
+<div class="tw"><table class="sc-t"><thead><tr><th>Section</th><th>Questions</th><th>Marks if correct</th><th>Deducted if wrong</th><th>Correct</th><th>Wrong</th></tr></thead><tbody id="sc-body"></tbody></table></div>
+<div class="tres" id="sc-res" aria-live="polite"></div>
+<script type="application/json" id="sc-data">{js(SC_EXAMS)}</script></div>
+<div class="panel"><h2>How to use it with an answer key</h2><ol class="clean" style="margin-top:8px"><li>Open your response sheet and the provisional answer key.</li><li>Count correct and wrong answers in each section (leave unattempted questions out).</li><li>Enter the counts; your raw score updates instantly. Compare it with previous years' cut-offs on the exam's page.</li></ol></div>'''
+    _tool_page('/tools/negative-marking-calculator/', 'Negative marking calculator', 'Negative Marking Score Calculator',
+               'Work out your exact score from the answer key with the marking scheme of your exam: SSC, RRB, IBPS, SBI, UPSC, NEET, JEE Main, CUET, CAT, GATE, NDA, Agniveer and more. See how many marks negative marking cost you, and whether guessing is worth it.', body,
+               [('How is negative marking calculated?', 'Score = (correct × marks per correct answer) − (wrong × marks deducted per wrong answer). Unattempted questions get zero.'),
+                ('Should I guess in an exam with negative marking?', 'With four options and a deduction of one-quarter of the marks or less, a blind guess does not lose marks on average; with one-third, it slightly does. If you can rule out even one option, guessing usually pays. The tool shows the expected value for your exam.'),
+                ('Is this my final score?', 'It is your raw score. Exams held in several shifts (SSC, RRB, NTA) normalise scores, so final marks can differ.')],
+               'Negative Marking Calculator for SSC, IBPS, UPSC, NEET, JEE | A2Z Prep',
+               'Free score calculator with negative marking for SSC CGL, CHSL, GD, RRB NTPC, IBPS, SBI, UPSC Prelims, NEET, JEE Main, CUET, CAT, GATE and NDA. Check your score from the answer key.')
+    # 4 jee rank
+    body = '''<div class="panel tool" data-tool="jeerank"><div class="tgrid">
+<label class="f">Candidates in JEE Main Paper 1<input id="jr-n" type="number" value="1500000" min="1000" step="1000"></label>
+<label class="f">Your percentile (NTA score)<input id="jr-p" type="number" value="95" step="0.0000001" min="0" max="100" inputmode="decimal"></label></div>
+<p class="tres" id="jr-pres" aria-live="polite"></p>
+<div class="tgrid" style="margin-top:12px"><label class="f">Target rank<input id="jr-r" type="number" value="25000" min="1"></label></div>
+<p class="tres" id="jr-rres" aria-live="polite"></p>
+<p class="small muted">About 15.4 lakh candidates appeared in JEE Main 2026 across all papers; Paper 1 (B.E./B.Tech) is slightly fewer. Change the number to match the year you are estimating.</p></div>
+<div class="panel"><h2>How the estimate works</h2><p style="margin-top:6px">NTA's percentile is the percentage of candidates in your session who scored the same as or less than you. So roughly (100 − percentile)% of all candidates are ahead of you:</p>
+<p style="margin-top:6px"><b>Rank ≈ (100 − percentile) × total candidates ÷ 100 + 1</b></p>
+<p style="margin-top:6px">The real Common Rank List also depends on tie-breaking rules and on combining two sessions (your better percentile counts), so treat this as an estimate. Category ranks are much lower numbers than CRL ranks, because they count only candidates in your category.</p></div>'''
+    _tool_page('/tools/jee-main-percentile-rank/', 'JEE Main percentile to rank', 'JEE Main Percentile to Rank Calculator',
+               'Estimate your JEE Main Common Rank List (CRL) rank from your NTA percentile, or the percentile you need for a target rank, using the number of candidates.', body,
+               [('What rank is 99 percentile in JEE Main?', 'About 1% of candidates are ahead of you: with 15 lakh candidates, roughly 15,000.'),
+                ('Is percentile the same as percentage?', 'No. Percentage is your marks out of 300; percentile is your position relative to other candidates in your session.'),
+                ('Which percentile do I need for JEE Advanced?', 'The top 2.5 lakh candidates of Paper 1 (across categories) qualify; the general category cut-off percentile has been around 90–94 in recent years.')],
+               'JEE Main Percentile to Rank Calculator 2027 | A2Z Prep',
+               'Free JEE Main percentile to rank calculator: estimate your CRL rank from your NTA percentile, or the percentile needed for a target rank.')
+    # 5 typing
+    body = f'''<div class="panel tool" data-tool="typing"><div class="tgrid">
+<label class="f">Language<select id="ty-lang"><option value="en">English</option><option value="hi">Hindi (Unicode)</option></select></label>
+<label class="f">Passage<select id="ty-pass"></select></label>
+<label class="f">Time<select id="ty-dur"><option value="2">2 minutes (quick check)</option><option value="5">5 minutes</option><option value="10" selected>10 minutes (SSC typing test)</option><option value="15">15 minutes (SSC data entry test)</option></select></label>
+<div class="f"><span>Time left</span><b id="ty-clock" class="ty-clock">10:00</b></div></div>
+<p class="ty-text" id="ty-text"></p>
+<label class="f">Type the passage here (the timer starts with your first key)<textarea id="ty-in" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+<p class="btns" style="margin-top:8px"><button type="button" class="btn" id="ty-finish">Finish and see result</button><button type="button" class="btn ghost" id="ty-reset">Restart</button></p>
+<div class="tres" id="ty-res" aria-live="polite"></div>
+<script type="application/json" id="ty-data">{js(TY_PASSAGES)}</script></div>
+<div class="panel"><h2>SSC typing standards</h2><div class="tw" style="margin-top:8px"><table><thead><tr><th>Test</th><th>Standard</th><th>Used in</th></tr></thead><tbody>
+<tr><td>Typing test (English)</td><td>35 words per minute (about 10,500 key depressions per hour) in 10 minutes</td><td>CHSL LDC/JSA, some CGL posts</td></tr>
+<tr><td>Typing test (Hindi)</td><td>30 words per minute (about 9,000 key depressions per hour) in 10 minutes</td><td>CHSL LDC/JSA</td></tr>
+<tr><td>Data Entry Skill Test</td><td>8,000 key depressions per hour (about 2,000 in 15 minutes)</td><td>CHSL DEO, CGL Tier 2 (some posts)</td></tr>
+</tbody></table></div><p class="small muted" style="margin-top:8px">SSC also checks the error percentage; candidates with disabilities get extra time as per the notification. Hindi typing here accepts Unicode input from any Hindi keyboard (Inscript or phonetic); the actual test may use a specific layout.</p></div>'''
+    _tool_page('/tools/typing-test/', 'Typing speed test', 'Typing Speed Test: SSC Pattern (English and Hindi)',
+               'Practise for the SSC typing test and data entry skill test: type a passage for 2, 5, 10 or 15 minutes and get your speed in words per minute, key depressions per hour and accuracy, compared with SSC standards.', body,
+               [('What typing speed is needed for SSC CHSL?', 'For LDC/JSA posts, 35 words per minute in English or 30 in Hindi. For DEO posts, 8,000 key depressions per hour in the data entry test.'),
+                ('How is words per minute calculated?', 'Five keystrokes count as one word. Gross speed = keystrokes ÷ 5 ÷ minutes; net speed subtracts wrong words per minute.'),
+                ('Can I paste text?', 'No. Pasting is blocked so the result reflects your real typing speed.')],
+               'Typing Speed Test for SSC CHSL, CGL (English and Hindi) | A2Z Prep',
+               'Free typing speed test in English and Hindi with SSC CHSL and CGL standards: words per minute, key depressions per hour and accuracy.')
+    # index
+    cards = ''.join(f'<a class="card toolcard" href="{u}"><h2>{e(n)}</h2><p class="muted">{e(d)}</p><span class="small">Open the tool →</span></a>' for u, n, d, _ in TOOLS_LIST)
+    body = (f'<section><div class="wrap stack"><div><p class="eyebrow">Free tools</p><h1>Free Tools for Exam Aspirants</h1>'
+            f'<p class="lead">Quick tools for the jobs every aspirant has to do: resize your photo for the form, check your exact age and eligibility, convert CGPA, calculate your score from the answer key, estimate your JEE rank and practise typing. Free, no sign-up, and everything runs in your browser.</p></div>'
+            f'<div class="grid3">{cards}</div></div></section>')
+    write('/tools/', page('/tools/', 'Free Tools for Exam Aspirants: Photo Resizer, Score Calculator | A2Z Prep',
+                          'Free tools for government and entrance exam aspirants: photo and signature resizer, eligibility and age calculator, CGPA to percentage, negative marking calculator, JEE rank and typing test.',
+                          body, crumbs=[('/', 'Home'), ('/tools/', 'Tools')], nav='/tools/'))
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')

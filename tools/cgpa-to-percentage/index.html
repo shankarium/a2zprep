@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CGPA to Percentage Calculator (CBSE, AICTE, VTU, Anna, Mumbai) | A2Z Prep</title>
+<meta name="description" content="Free CGPA to percentage converter with official formulas for CBSE, DU, AICTE, VTU, Anna, AKTU, GTU, JNTUH and Mumbai University, plus an SGPA to CGPA…">
+<link rel="canonical" href="https://www.a2zprep.in/tools/cgpa-to-percentage/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="CGPA to Percentage Calculator (CBSE, AICTE, VTU, Anna, Mumbai) | A2Z Prep">
+<meta property="og:description" content="Free CGPA to percentage converter with official formulas for CBSE, DU, AICTE, VTU, Anna, AKTU, GTU, JNTUH and Mumbai University, plus an SGPA to CGPA…">
+<meta property="og:url" content="https://www.a2zprep.in/tools/cgpa-to-percentage/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert CBSE CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the CGPA by 9.5. A CGPA of 8.6 equals 81.7%."}}, {"@type": "Question", "name": "What is the AICTE formula?", "acceptedAnswer": {"@type": "Answer", "text": "AICTE gives percentage = (CGPA − 0.75) × 10 for its institutions; VTU uses the same formula."}}, {"@type": "Question", "name": "Can I just multiply by 10?", "acceptedAnswer": {"@type": "Answer", "text": "Only if your university says so (Anna University and AKTU do). Use the formula your university prescribes, because the number you enter on a form is checked against your documents."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CGPA to Percentage Converter", "url": "https://www.a2zprep.in/tools/cgpa-to-percentage/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.a2zprep.in/tools/"}, {"@type": "ListItem", "position": 3, "name": "CGPA to percentage", "item": "https://www.a2zprep.in/tools/cgpa-to-percentage/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/">Jobs</a><a href="/admission-exams/">Admissions</a><a href="/study-material/"><span class="nlg">Study material</span><span class="nsm">Study</span></a><a href="/practice/">Practice</a><a href="/tools/" aria-current=page>Tools</a><a href="/upcoming-exams/"><span class="nlg">Exam calendar</span><span class="nsm">Calendar</span></a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+</div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li aria-current="page">CGPA to percentage</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Free tool</p><h1>CGPA to Percentage Converter</h1><p class="lead">Convert CGPA to percentage using your university's official formula — CBSE, Delhi University, AICTE, VTU, Anna, AKTU, GTU, JNTU Hyderabad, Mumbai University — or a custom formula, and work out CGPA from semester SGPAs.</p><p class="small muted">Runs entirely in your browser: nothing you enter or upload is sent to any server.</p></div><div class="panel tool" data-tool="cgpa"><div class="tgrid">
+<label class="f">University or board<select id="cg-uni"></select></label>
+<label class="f">Your CGPA (10-point scale)<input id="cg-val" type="number" step="0.01" min="0" max="10" value="7.5" inputmode="decimal"></label></div>
+<div class="tgrid" id="cg-custom" hidden><label class="f">Subtract from CGPA<input id="cg-s" type="number" step="0.01" value="0"></label><label class="f">Then multiply by<input id="cg-m" type="number" step="0.01" value="10"></label></div>
+<div class="tres" id="cg-res" aria-live="polite"></div>
+<script type="application/json" id="cg-data">[{"n": "CBSE (Class 10, Class 12 CGPA)", "m": 9.5, "s": 0, "f": "CGPA × 9.5"}, {"n": "Delhi University", "m": 9.5, "s": 0, "f": "CGPA × 9.5"}, {"n": "UGC general formula (10-point scale)", "m": 9.5, "s": 0, "f": "CGPA × 9.5"}, {"n": "AICTE (engineering, technical courses)", "m": 10, "s": 0.75, "f": "(CGPA − 0.75) × 10"}, {"n": "VTU, Belagavi", "m": 10, "s": 0.75, "f": "(CGPA − 0.75) × 10"}, {"n": "Anna University", "m": 10, "s": 0, "f": "CGPA × 10"}, {"n": "AKTU (Dr A. P. J. Abdul Kalam Technical University)", "m": 10, "s": 0, "f": "CGPA × 10"}, {"n": "GTU (Gujarat Technological University)", "m": 10, "s": 0.5, "f": "(CGPA − 0.5) × 10"}, {"n": "JNTU Hyderabad", "m": 10, "s": 0.5, "f": "(CGPA − 0.5) × 10"}, {"n": "University of Mumbai (10-point CGPI)", "m": 7.1, "s": 0, "a": 11, "f": "7.1 × CGPI + 11"}, {"n": "Plain × 10 (when no formula is given)", "m": 10, "s": 0, "f": "CGPA × 10"}, {"n": "Custom formula", "c": true, "m": 10, "s": 0, "f": "(CGPA − subtract) × multiply"}]</script></div>
+<div class="panel tool"><h2>SGPA to CGPA</h2><p class="small muted" style="margin-top:4px">Enter each semester's SGPA and, if your university weights by credits, the credits for that semester.</p><div id="sg-rows" class="sg-rows"></div>
+<p style="margin-top:8px"><button type="button" class="btn ghost" id="sg-add">Add a semester</button></p><p class="tres" id="sg-res" aria-live="polite"></p></div>
+<div class="panel"><h2>Which formula should you use on a government form?</h2><ul class="clean" style="margin-top:8px"><li>Use the conversion formula printed on your marksheet or grade card, or in your university's ordinance. That is what the recruiting body will check at document verification.</li><li>SSC, IBPS and most state commissions ask you to enter the percentage as per your university's formula, rounded as the university does it.</li><li>If your university gives no formula, ask the registrar for an equivalence certificate; do not choose a formula just because it gives a higher number.</li></ul></div><div class="panel faq"><h2>Frequently asked questions</h2><details><summary>How do I convert CBSE CGPA to percentage?</summary><p>Multiply the CGPA by 9.5. A CGPA of 8.6 equals 81.7%.</p></details><details><summary>What is the AICTE formula?</summary><p>AICTE gives percentage = (CGPA − 0.75) × 10 for its institutions; VTU uses the same formula.</p></details><details><summary>Can I just multiply by 10?</summary><p>Only if your university says so (Anna University and AKTU do). Use the formula your university prescribes, because the number you enter on a form is checked against your documents.</p></details></div><div class="panel"><h2>More free tools</h2><div class="chips" style="margin-top:8px"><a class="chip" href="/tools/photo-signature-resizer/">Photo and Signature Resizer</a><a class="chip" href="/eligibility-checker/">Exam Eligibility and Age Calculator</a><a class="chip" href="/tools/negative-marking-calculator/">Negative Marking Score Calculator</a><a class="chip" href="/tools/jee-main-percentile-rank/">JEE Main Percentile to Rank Calculator</a><a class="chip" href="/tools/typing-test/">Typing Speed Test (SSC Pattern)</a></div></div></div></section><script src="/assets/tools.js" defer></script>
+</main>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p></div>
+<div><h2>Jobs</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All job exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/upcoming-exams/">Exam calendar</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

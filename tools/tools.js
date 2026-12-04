@@ -1,0 +1,117 @@
+/* A2Z Prep free tools. Everything runs in the browser; no file or number leaves the device. */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var fmt=function(n,d){d=d==null?2:d;return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('en-IN',{maximumFractionDigits:d})};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ---------- 1. Photo and signature resizer ---------- */
+(function(){
+  var box=$('[data-tool="resizer"]');if(!box)return;
+  var P=JSON.parse($('#rs-presets').textContent),img=null,srcName='image';
+  var sel=$('#rs-preset'),W=$('#rs-w'),H=$('#rs-h'),MIN=$('#rs-min'),MAX=$('#rs-max'),FIT=$('#rs-fit'),out=$('#rs-out'),note=$('#rs-note');
+  sel.innerHTML=P.map(function(p,i){return '<option value="'+i+'">'+esc(p.n)+'</option>'}).join('');
+  var apply=function(){var p=P[+sel.value];W.value=p.w;H.value=p.h;MIN.value=p.min;MAX.value=p.max;note.textContent=p.note||''};
+  sel.addEventListener('change',function(){apply();run()});apply();
+  [W,H,MIN,MAX,FIT].forEach(function(x){x.addEventListener('change',run)});
+  $('#rs-file').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;srcName=f.name.replace(/\.[^.]+$/,'');
+    var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){img=i;run()};i.src=r.result};r.readAsDataURL(f);
+  });
+  function toBlob(c,q){return new Promise(function(res){c.toBlob(function(b){res(b)},'image/jpeg',q)})}
+  function pad(blob,target){ /* add a JPEG comment segment so the file reaches the minimum size */
+    return blob.arrayBuffer().then(function(buf){
+      var src=new Uint8Array(buf),need=target-src.length;if(need<=0)return blob;
+      var parts=[src.slice(0,2)];
+      while(need>0){var len=Math.min(65533,Math.max(need,4)-2);var seg=new Uint8Array(len+2+2);seg[0]=0xFF;seg[1]=0xFE;seg[2]=((len+2)>>8)&255;seg[3]=(len+2)&255;for(var k=4;k<seg.length;k++)seg[k]=32;parts.push(seg);need-=seg.length}
+      parts.push(src.slice(2));return new Blob(parts,{type:'image/jpeg'});
+    });
+  }
+  function run(){
+    if(!img){out.innerHTML='<p class="muted">Choose a photo or signature image to start.</p>';return}
+    var w=Math.max(20,+W.value||img.width),h=Math.max(20,+H.value||img.height),mn=(+MIN.value||0)*1024,mx=(+MAX.value||10000)*1024;
+    var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);
+    var sr=img.width/img.height,dr=w/h,sx=0,sy=0,sw=img.width,sh=img.height,dx=0,dy=0,dw=w,dh=h;
+    if(FIT.value==='crop'){if(sr>dr){sw=img.height*dr;sx=(img.width-sw)/2}else{sh=img.width/dr;sy=(img.height-sh)/2}}
+    else{if(sr>dr){dh=w/sr;dy=(h-dh)/2}else{dw=h*sr;dx=(w-dw)/2}}
+    x.imageSmoothingQuality='high';x.drawImage(img,sx,sy,sw,sh,dx,dy,dw,dh);
+    out.innerHTML='<p class="muted">Working…</p>';
+    (async function(){
+      var lo=0.05,hi=0.95,best=await toBlob(c,hi);
+      if(best.size>mx){var b=null;for(var i=0;i<8;i++){var q=(lo+hi)/2,t=await toBlob(c,q);if(t.size<=mx){b=t;lo=q}else hi=q}best=b||await toBlob(c,0.05)}
+      var padded=false;if(best.size<mn){best=await pad(best,mn+200);padded=true}
+      var url=URL.createObjectURL(best),kb=best.size/1024,ok=best.size<=mx&&best.size>=mn;
+      out.innerHTML='<div class="rs-res"><img src="'+url+'" alt="Resized image preview" style="max-width:'+Math.min(w,320)+'px"><div><p><b>'+w+' × '+h+' px · '+fmt(kb,1)+' KB · JPG</b></p><p class="small '+(ok?'ok':'bad')+'">'+(ok?'Within the required size of '+(mn/1024)+'–'+(mx/1024)+' KB.':'Could not reach the size range; change the width and height and try again.')+'</p>'+(padded?'<p class="small muted">The compressed image was below the minimum size, so harmless padding was added to the file. The picture is unchanged.</p>':'')+'<a class="btn" href="'+url+'" download="'+esc(srcName)+'-'+w+'x'+h+'.jpg">Download JPG</a></div></div>';
+    })();
+  }
+  run();
+})();
+
+/* ---------- 2. CGPA to percentage ---------- */
+(function(){
+  var box=$('[data-tool="cgpa"]');if(!box)return;
+  var U=JSON.parse($('#cg-data').textContent),sel=$('#cg-uni'),cg=$('#cg-val'),res=$('#cg-res'),cm=$('#cg-m'),cs=$('#cg-s'),cust=$('#cg-custom');
+  sel.innerHTML=U.map(function(u,i){return '<option value="'+i+'">'+esc(u.n)+'</option>'}).join('');
+  function run(){
+    var u=U[+sel.value],v=parseFloat(cg.value);cust.hidden=u.c!==true;
+    var m=u.c?(+cm.value||10):u.m,s=u.c?(+cs.value||0):u.s,a=u.a||0;
+    if(isNaN(v)||v<0||v>10){res.innerHTML='<p class="muted">Enter a CGPA between 0 and 10.</p>';return}
+    var p=Math.min(100,Math.max(0,(v-s)*m+a));
+    res.innerHTML='<p class="big">'+fmt(p,2)+'%</p><p class="small">Formula used: <b>'+esc(u.f||('('+'CGPA − '+s+') × '+m))+'</b></p>';
+  }
+  [sel,cg,cm,cs].forEach(function(x){x.addEventListener('input',run)});run();
+  /* SGPA to CGPA */
+  var rows=$('#sg-rows');function addRow(){var d=document.createElement('div');d.className='sg-row';d.innerHTML='<input type="number" step="0.01" min="0" max="10" placeholder="SGPA" aria-label="SGPA"><input type="number" step="0.5" min="0" placeholder="Credits" aria-label="Credits">';rows.appendChild(d);d.querySelectorAll('input').forEach(function(i){i.addEventListener('input',sg)})}
+  function sg(){var t=0,c=0;rows.querySelectorAll('.sg-row').forEach(function(r){var a=r.querySelectorAll('input'),s=parseFloat(a[0].value),k=parseFloat(a[1].value);if(!isNaN(s)){k=isNaN(k)?1:k;t+=s*k;c+=k}});$('#sg-res').textContent=c?('CGPA = '+fmt(t/c,2)+' (credit-weighted average of '+rows.querySelectorAll('.sg-row').length+' semesters)'):'Enter the SGPA of each semester (and credits, if your university weights by credits).'}
+  for(var i=0;i<4;i++)addRow();$('#sg-add').addEventListener('click',function(){addRow()});sg();
+})();
+
+/* ---------- 3. Negative marking score calculator ---------- */
+(function(){
+  var box=$('[data-tool="score"]');if(!box)return;
+  var X=JSON.parse($('#sc-data').textContent),sel=$('#sc-exam'),body=$('#sc-body'),res=$('#sc-res');
+  sel.innerHTML=X.map(function(x,i){return '<option value="'+i+'">'+esc(x.n)+'</option>'}).join('');
+  function load(){var x=X[+sel.value];$('#sc-note').textContent=x.note||'';
+    body.innerHTML=x.r.map(function(r,i){return '<tr><td><input class="sc-l" value="'+esc(r[0])+'" aria-label="Section"></td><td><input type="number" class="sc-q" value="'+r[1]+'" min="0" aria-label="Questions"></td><td><input type="number" class="sc-p" value="'+r[2]+'" step="0.01" aria-label="Marks for correct"></td><td><input type="number" class="sc-m" value="'+r[3]+'" step="0.01" aria-label="Marks deducted for wrong"></td><td><input type="number" class="sc-c" value="" min="0" aria-label="Correct answers" placeholder="0"></td><td><input type="number" class="sc-w" value="" min="0" aria-label="Wrong answers" placeholder="0"></td></tr>'}).join('');
+    body.querySelectorAll('input').forEach(function(i){i.addEventListener('input',run)});run()}
+  function run(){var tot=0,max=0,lost=0,att=0,cor=0,warn='',g=[];
+    body.querySelectorAll('tr').forEach(function(tr){var v=function(c){return parseFloat(tr.querySelector(c).value)||0};var q=v('.sc-q'),p=v('.sc-p'),m=Math.abs(v('.sc-m')),c=v('.sc-c'),w=v('.sc-w');
+      if(c+w>q)warn='Correct plus wrong answers cannot be more than the number of questions in a section.';
+      tot+=c*p-w*m;max+=q*p;lost+=w*m;att+=c+w;cor+=c;g.push([tr.querySelector('.sc-l').value,p,m])});
+    var acc=att?cor/att*100:0;
+    res.innerHTML=(warn?'<p class="bad small">'+warn+'</p>':'')+'<div class="sc-grid"><div><small>Your score</small><b>'+fmt(tot,2)+'</b><span>out of '+fmt(max,2)+'</span></div><div><small>Marks lost to negative marking</small><b>'+fmt(lost,2)+'</b></div><div><small>Attempted</small><b>'+att+'</b></div><div><small>Accuracy</small><b>'+fmt(acc,1)+'%</b></div></div>'+
+      '<p class="small" style="margin-top:10px"><b>Should you guess?</b> '+g.filter(function(x){return x[1]}).map(function(x){var ev=(x[1]-3*x[2])/4,ev2=(x[1]-x[2])/2;return esc(x[0])+': a blind guess among 4 options is worth '+fmt(ev,2)+' marks on average; after removing two wrong options it is worth '+fmt(ev2,2)+'.'}).join(' ')+'</p>';}
+  sel.addEventListener('change',load);load();
+})();
+
+/* ---------- 4. JEE Main percentile and rank ---------- */
+(function(){
+  var box=$('[data-tool="jeerank"]');if(!box)return;
+  var N=$('#jr-n'),P=$('#jr-p'),R=$('#jr-r');
+  function fromP(){var n=+N.value,p=parseFloat(P.value);if(!n||isNaN(p)||p<0||p>100){$('#jr-pres').textContent='Enter a percentile between 0 and 100.';return}
+    var r=Math.max(1,Math.round((100-p)*n/100)+1);$('#jr-pres').innerHTML='Estimated Common Rank List (CRL) rank: <b>about '+r.toLocaleString('en-IN')+'</b>. Roughly '+Math.round((100-p)*n/100).toLocaleString('en-IN')+' candidates are ahead of you.'}
+  function fromR(){var n=+N.value,r=parseFloat(R.value);if(!n||!r||r<1||r>n){$('#jr-rres').textContent='Enter a rank between 1 and the number of candidates.';return}
+    var p=100*(n-r)/n;$('#jr-rres').innerHTML='Percentile needed: <b>about '+fmt(p,4)+'</b>.'}
+  [N,P].forEach(function(x){x.addEventListener('input',function(){fromP();fromR()})});R.addEventListener('input',fromR);fromP();fromR();
+})();
+
+/* ---------- 5. Typing speed test ---------- */
+(function(){
+  var box=$('[data-tool="typing"]');if(!box)return;
+  var T=JSON.parse($('#ty-data').textContent),lang=$('#ty-lang'),dur=$('#ty-dur'),pas=$('#ty-pass'),txt=$('#ty-text'),inp=$('#ty-in'),clock=$('#ty-clock'),res=$('#ty-res');
+  var t0=0,timer=null,done=false;
+  function list(){var L=T[lang.value];pas.innerHTML=L.map(function(p,i){return '<option value="'+i+'">'+esc(p.t)+'</option>'}).join('');reset()}
+  function reset(){clearInterval(timer);timer=null;t0=0;done=false;inp.value='';inp.disabled=false;txt.textContent=T[lang.value][+pas.value].p;txt.lang=lang.value==='hi'?'hi':'en';inp.lang=txt.lang;clock.textContent=fmtT(+dur.value*60);res.innerHTML=''}
+  function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function finish(){if(done)return;done=true;clearInterval(timer);inp.disabled=true;
+    var mins=t0?Math.min((Date.now()-t0)/60000,+dur.value):+dur.value;mins=Math.max(mins,1/60);
+    var typed=inp.value,keys=typed.length,tw=typed.trim().split(/\s+/).filter(Boolean),sw=T[lang.value][+pas.value].p.trim().split(/\s+/);
+    var errs=0;for(var i=0;i<tw.length;i++){if(tw[i]!==sw[i])errs++}
+    var gross=keys/5/mins,net=Math.max(0,gross-errs/mins),acc=tw.length?(tw.length-errs)/tw.length*100:0,kdph=keys/mins*60;
+    var need=lang.value==='hi'?30:35;
+    res.innerHTML='<div class="sc-grid"><div><small>Net speed</small><b>'+fmt(net,1)+' wpm</b><span>gross '+fmt(gross,1)+' wpm</span></div><div><small>Key depressions per hour</small><b>'+Math.round(kdph).toLocaleString('en-IN')+'</b><span>SSC data entry test needs 8,000</span></div><div><small>Word accuracy</small><b>'+fmt(acc,1)+'%</b><span>'+errs+' wrong of '+tw.length+' words</span></div><div><small>Time</small><b>'+fmt(mins,1)+' min</b></div></div><p class="small" style="margin-top:10px">'+(net>=need?'You meet the SSC typing-test speed of '+need+' wpm in '+(lang.value==='hi'?'Hindi':'English')+'.':'The SSC typing test for clerk posts needs '+need+' wpm in '+(lang.value==='hi'?'Hindi':'English')+'. Keep practising.')+'</p>'}
+  inp.addEventListener('input',function(){if(done)return;if(!t0){t0=Date.now();timer=setInterval(function(){var left=+dur.value*60-(Date.now()-t0)/1000;clock.textContent=fmtT(left);if(left<=0)finish()},250)}});
+  inp.addEventListener('paste',function(e){e.preventDefault()});
+  $('#ty-finish').addEventListener('click',finish);$('#ty-reset').addEventListener('click',reset);
+  lang.addEventListener('change',list);pas.addEventListener('change',reset);dur.addEventListener('change',reset);list();
+})();
+})();

@@ -47,19 +47,23 @@
   if(fd){
     var D=JSON.parse(fd.textContent),RANK={'10':1,'12':2,grad:3},QL={'10':'10th pass','12':'12th pass',grad:'graduate'};
     var run=function(){
-      var qual=$('#f-qual').value,age=+$('#f-age').value,rel=+$('#f-cat').value;
+      var qual=$('#f-qual').value,rel=+$('#f-cat').value,dob=$('#f-dob').value,on=$('#f-on').value;
+      if(dob){var b=new Date(dob),o=on?new Date(on):new Date();var y=o.getFullYear()-b.getFullYear(),m=o.getMonth()-b.getMonth(),d=o.getDate()-b.getDate();if(d<0){m--;d+=new Date(o.getFullYear(),o.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+        $('#f-age').value=((o-b)/31557600000).toFixed(2);$('#f-exact').innerHTML='Exact age'+(on?' on '+o.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):' today')+': <b>'+y+' years, '+m+' months, '+d+' days</b>.'}
+      else $('#f-exact').textContent='';
+      var age=+$('#f-age').value,NOREL={AGNI:1,NAVY:1,IAF:1,NDA:1,CDS:1};
       var rows=D.map(function(r){
-        var ok=true,why=r.nomax?'No upper age limit':'Age limit '+r.min+'–'+(r.max+rel);
+        var rl=NOREL[r.code]?0:rel,ok=true,why=r.nomax?'No upper age limit':'Age limit '+r.min+'–'+(r.max+rl)+(rel&&NOREL[r.code]?' (no category relaxation)':'');
         if(RANK[qual]<RANK[r.q]){ok=false;why='Needs '+QL[r.q]}
         else if(age<r.min){ok=false;why='Minimum age '+r.min}
-        else if(age>r.max+rel){ok=false}
+        else if(age>r.max+rl){ok=false}
         return {r:r,ok:ok,why:why};
       }).sort(function(a,b){return b.ok-a.ok});
       var n=rows.filter(function(x){return x.ok}).length;
       $('#f-sum').textContent=n?('You can apply for '+n+' of '+D.length+' exam routes as a '+QL[qual]+' aged '+age+'.'):'None of these fit yet. The reasons are shown below; more open up after your next qualification.';
       $('#f-res').innerHTML=rows.map(function(x){var r=x.r;return '<div class="fcard'+(x.ok?'':' no')+'"><div class="top"><b>'+r.label+'</b><span class="st '+(x.ok?'y':'n')+'">'+(x.ok?'You can apply':'Not eligible')+'</span></div><p>'+r.desc+'</p><p class="small">Starting pay <b>'+r.pay+'</b> · '+x.why+'</p><a href="'+r.url+'">Read the exam guide →</a></div>'}).join('');
     };
-    ['#f-qual','#f-age','#f-cat'].forEach(function(s){$(s).addEventListener('input',run)});
+    ['#f-qual','#f-age','#f-cat','#f-dob','#f-on'].forEach(function(s){$(s).addEventListener('input',run)});$('#f-age').addEventListener('input',function(){$('#f-dob').value=''});
     var p=new URLSearchParams(location.search).get('q');if(p&&RANK[p]){$('#f-qual').value=p;if(p!=='grad')$('#f-age').value=p==='10'?18:19}
     $('#finder-form').addEventListener('submit',function(e){e.preventDefault()});
     run();
