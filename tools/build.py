@@ -74,7 +74,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -835,6 +835,10 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('current-affairs', 'Current Affairs: A Framework for the Exam', 'General Knowledge', ['current']),
     ('defence', 'Defence Awareness and the SSB Interview', 'General Knowledge', ['defence']),
     ('ssc-gd-special-topics', 'SSC GD Special Topics: Visual Memory and CAPFs', 'General Knowledge', ['gd_extra']),
+    ('upsc-polity-constitutional-framework', 'UPSC Polity I: Constitutional Framework', 'UPSC Prelims', ['upsc_pol1']),
+    ('upsc-polity-political-system', 'UPSC Polity II: Political System and Government', 'UPSC Prelims', ['upsc_pol2']),
+    ('upsc-polity-judiciary-local-government-bodies', 'UPSC Polity III: Judiciary, Local Government and Constitutional Bodies', 'UPSC Prelims', ['upsc_pol3']),
+    ('upsc-governance-rights-issues', 'UPSC Polity IV: Governance, Public Policy and Rights Issues', 'UPSC Prelims', ['upsc_pol4']),
     ('general-science', 'General Science', 'Science and Computers', ['science']),
     ('physics-everyday-devices', 'Physics Behind Everyday Devices', 'Science and Computers', ['physics_plus']),
     ('going-deeper', 'Going Deeper: Concepts Behind the Harder Questions', 'Science and Computers', ['deeper']),
@@ -846,6 +850,7 @@ HINDI_SLUG = {'संज्ञा, सर्वनाम, विशेषण औ
               'वाक्यांश के लिए एक शब्द': 'vakyansh-ke-liye-ek-shabd', 'वर्तनी और वाक्य शुद्धि': 'vartani-aur-vakya-shuddhi',
               'हिंदी: नियमों का सारांश': 'hindi-niyamon-ka-saransh'}
 WEBBOOKS = [  # (slug, title, exams, make_book key)
+    ('upsc-prelims', 'UPSC Civil Services Prelims', ['UPSC'], None),
     ('ssc-gd', 'SSC GD Constable', ['GD'], 'GD'),
     ('nda-cds', 'NDA & CDS', ['NDA', 'CDS'], None),
     ('ssc-chsl', 'SSC CHSL', ['CHSL'], 'CHSL'),
@@ -922,7 +927,55 @@ def _mb():
     return m
 
 
+WEB_PARTS = {
+    'upsc-prelims': [('Part 1: Indian Polity and Governance', ['upsc_pol1', 'upsc_pol2', 'upsc_pol3', 'upsc_pol4'])],
+}
+WEB_SECTIONS = {'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
+WEB_COVER = {'UPSC': {
+    'Indian Polity and Governance: Constitution, political system, Panchayati Raj, public policy, rights issues': [
+        'Historical Background: Company Rule to 1947', 'Making of the Constitution', 'Salient Features and Sources of the Constitution',
+        'Preamble: Text, Meaning and Judgments', 'Union and Its Territory', 'Citizenship', 'Fundamental Rights: Articles 12–30',
+        'Constitutional Remedies and Writs', 'Directive Principles of State Policy', 'Fundamental Duties',
+        'Amendment of the Constitution and the Basic Structure', 'Parliamentary System and Federalism', 'Centre–State Relations',
+        'Inter-State Relations', 'Emergency Provisions: Articles 352, 356 and 360', 'The President', 'The Vice-President',
+        'Prime Minister and the Council of Ministers', 'Parliament: Composition, Officers and Sessions',
+        'Parliament: Law-Making, Money Bills and the Budget', 'Parliamentary Devices, Committees and Privileges',
+        'Governor, Chief Minister and State Legislature', 'Special Provisions, Scheduled Areas and Tribal Areas',
+        'Union Territories and Jammu and Kashmir', 'Supreme Court: Composition, Jurisdiction and Judicial Review',
+        'High Courts, Subordinate Courts and Tribunals', 'Judicial Activism, PIL and Judicial Restraint', 'Panchayati Raj: 73rd Amendment',
+        'Municipalities: 74th Amendment', 'Constitutional Bodies', 'Non-Constitutional Bodies',
+        'Elections, Electoral Reforms and the Anti-Defection Law', 'Official Language and Other Provisions', 'Schedules of the Constitution',
+        'Landmark Amendments and Judgments', 'Transparency and Accountability', 'Public Policy, Civil Services and Pressure Groups',
+        'Rights of Women and Children', 'Rights of SCs, STs, Minorities and Other Groups', 'Criminal Law and Justice Reforms'],
+}}
+# Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
+WEB_PYQ = {'upsc-prelims': dict(
+    years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+    rows=[('Polity', [14, 5, 22, 15, 13, 15, 18, 11, 15, 19, 14, 11]), ('Economy', [17, 17, 18, 20, 21, 22, 14, 16, 16, 13, 18, 11]),
+          ('Environment & Ecology', [18, 22, 14, 15, 18, 19, 18, 18, 16, 13, 15, 13]), ('Science & Technology', [10, 14, 10, 12, 15, 13, 13, 15, 10, 11, 13, 20]),
+          ('History', [12, 10, 9, 14, 11, 14, 14, 9, 7, 7, 14, 18]), ('Art & Culture', [4, 7, 5, 7, 5, 5, 10, 7, 8, 4, 2, 4]),
+          ('Geography', [14, 4, 7, 6, 8, 9, 9, 10, 15, 20, 13, 8]), ('International Relations', [9, 11, 7, 7, 4, 3, 2, 11, 10, 6, 8, 11]),
+          ('Indian Society', [2, 10, 8, 4, 5, 2, 2, 3, 3, 7, 3, 0])],
+    src=('Legacy IAS: UPSC Prelims trend analysis 2015–2026', 'https://www.legacyias.com/upsc-prelims-trend-analysis-2015-2026/'),
+    papers='https://upsc.gov.in/examinations/previous-question-papers')}
+
+
+def _pyq_panel(bslug):
+    d = WEB_PYQ.get(bslug)
+    if not d:
+        return ''
+    head = ''.join(f'<th class="r">{y}</th>' for y in d['years'])
+    body = ''.join(f'<tr><td>{e(n)}</td>' + ''.join(f'<td class="r">{v}</td>' for v in vals) + '</tr>' for n, vals in d['rows'])
+    return (f'<div class="panel"><h2>Past papers: questions per subject, {d["years"][0]}–{d["years"][-1]}</h2>'
+            f'<p style="margin-top:6px">How many of the 100 GS Paper I questions came from each subject in each year. Use it to decide where to spend your time; the mix changes every year, so cover everything.</p>'
+            f'<div class="tw"><table class="cov"><thead><tr><th>Subject</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="small muted">Source: <a href="{d["src"][1]}">{e(d["src"][0])}</a>. Analysts classify mixed questions differently, so counts can differ by a few. '
+            f'Download the actual papers from the <a href="{d["papers"]}">UPSC official previous question papers page</a>. Every topic page in these notes ends with an "Asked in past papers" box where the topic has been examined.</p></div>')
+
+
 def book_parts(mb, bslug):
+    if bslug in WEB_PARTS:
+        return WEB_PARTS[bslug]
     if bslug == 'nda-cds':
         return [('Part A: Mathematics', mb.BOOKS['NDA-A']['chapters']), ('Part B: English', mb.BOOKS['NDA-B']['chapters']),
                 ('Part C: General Knowledge', mb.BOOKS['NDA-C']['chapters'])]
@@ -1025,24 +1078,30 @@ def build_reader():
                 inner += (f'<details class="bch"><summary><b>{e(chap_of[c]["title"])}</b> <span class="muted small">({len(ss)} topics)</span></summary><ol>'
                           + ''.join(f'<li><a href="{x["url"]}?b={bslug}">{e(x["title"])}</a></li>' for x in ss) + '</ol></details>')
             tocs += (f'<h3 style="margin-top:18px">{e(ptitle)}</h3>' if ptitle else '') + inner
-        cov = ''
+        cov, pending = '', 0
         for x in exams:
             rows = ''
             for subj, items in S[x].get('official', {}).items():
+                if bslug in WEB_SECTIONS and not WEB_SECTIONS[bslug](subj):
+                    continue
                 rows += f'<tr class="sub"><th colspan="2">{e(subj)}</th></tr>'
                 for it in items:
-                    hs = mb.COVER.get(x, {}).get(it, [])
-                    links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs if h in STUDY['by_head'])
-                    rows += f'<tr><td>{e(it)}</td><td>{links}</td></tr>'
+                    hs = WEB_COVER.get(x, {}).get(it) or mb.COVER.get(x, {}).get(it, [])
+                    missing = [h for h in hs if h not in STUDY['by_head']]
+                    assert not missing, ('coverage heading not found', bslug, missing)
+                    links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs)
+                    pending += 0 if links else 1
+                    rows += f'<tr><td>{e(it)}</td><td>{links or "<span class=muted>Being written: coming soon</span>"}</td></tr>'
             cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>Official syllabus point</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
         n = len(seq[bslug])
         guides = ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
-        body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study notes · read online</p><h1>{e(btitle)} Study Notes</h1>"
-                f"<p class=\"lead\">Complete theory for every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. "
+        body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study notes · read online</p><h1>{e(btitle)} Study Notes</h1>" +
+                (f"<p class=\"lead\">Complete theory for every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
+                 f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
                 f"Each topic has the rules, examples and the common traps. Practise each topic on the website the same day.</p>"
                 f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}?b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
                 f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
-                f"<div class=\"panel\"><h2>Official syllabus: where each point is covered</h2>{cov}</div></div></section>")
+                f"<div class=\"panel\"><h2>Official syllabus: where each point is covered</h2>{cov}</div>{_pyq_panel(bslug)}</div></section>")
         write(f'/study-material/{bslug}/', page(f'/study-material/{bslug}/', f'{btitle} Study Notes: Free Online Study Material | A2Z Prep',
                                                 f'Free {btitle} study material online: {n} topics covering every point of the official syllabus, with rules, examples and traps. Free, no sign-up.',
                                                 body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f'/study-material/{bslug}/', f'{btitle} notes')], nav='/study-material/'))
