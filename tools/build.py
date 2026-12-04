@@ -301,6 +301,7 @@ def qcount(code):
     return sum(code in q['ex'] for q in Q)
 
 
+ACTIVE = [s for s in SUBJ if any(q['s'] == s for q in Q)]
 by_topic = OrderedDict()
 for s in SUBJ:
     for q in Q:
@@ -407,9 +408,9 @@ def up_row(u, show_exam=True, links=False):
 
 
 def uplinks(k):
-    subj = EXSUBJ[k][0]
+    act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{subj_url(act[0])}">Practice questions</a>' if act else '') + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -503,7 +504,7 @@ def build_home():
         cats += (f'<details class="catsec" id="{slug}"><summary><div class="cs-l"><span class="cs-ic" style="background:{colors[ci]}">{e(name[0])}</span><div><b>{e(name)} exams</b><small>{e(desc)}</small>'
                  f'<div class="cs-names">{names}</div></div></div><span class="cs-r"><em>{len(ks)} exam{"s" if len(ks) != 1 else ""}</em><i aria-hidden="true"></i></span></summary>'
                  f'<div class="cs-body"><div class="grid3">{"".join(exam_card(k) for k in ks)}</div><p class="small" style="margin-top:12px"><a href="/{slug}/">Open the {e(name)} exams page →</a></p></div></details>')
-    subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in SUBJ)
+    subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in ACTIVE)
     comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
     mx = max(v for _, v in comp)
     bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
@@ -594,7 +595,7 @@ def build_guides():
         srcs = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in g['src'])
         faqs = guide_faqs(k)
         faq_html, faq_ld = faq_block(faqs)
-        subj_links = ''.join(f'<a class="chip" href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a>' for s in EXSUBJ[k])
+        subj_links = ''.join(f'<a class="chip" href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a>' for s in EXSUBJ[k] if s in ACTIVE)
         related = [x for x in ORDER if x != k and (BODY[x] == BODY[k] or G[x]['q'] == g['q'])][:4]
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         body = f'''<section style="padding-bottom:0"><div class="wrap">
@@ -687,7 +688,7 @@ def build_syllabus():
                 label = 'General Science and General Awareness'
             if k in ('KLDC', 'TNG4') and s == 'General Awareness':
                 label = 'General Knowledge and ' + ('Kerala' if k == 'KLDC' else 'Tamil Nadu') + ' GK'
-            subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div><p style="margin-top:8px"><a href="{subj_url(s)}">Practise {e(SUBJ_NAME.get(s, s))} questions ({n} for {SHORT[k]}) →</a></p></div>'
+            subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{subj_url(s)}">Practise {e(SUBJ_NAME.get(s, s))} questions ({n} for {SHORT[k]}) →</a></p>' if s in ACTIVE else '') + '</div>'
         first = x['stages'][0]
         faqs = [
             (f'What is the exam pattern of {SHORT[k]}?', '; '.join(f'{st["name"]}: ' + ', '.join(f'{r[0]} ({r[1]} questions)' if r[1] else r[0] for r in st['rows']) for st in x['stages']) + '.'),
@@ -748,7 +749,7 @@ def build_study():
 # ---------------------------------------------------------------- PRACTICE
 def build_practice():
     sub_blocks = ''
-    for s in SUBJ:
+    for s in ACTIVE:
         qs = [q for q in Q if q['s'] == s]
         tops = [(t, len(v)) for (ss, t), v in by_topic.items() if ss == s]
         links = ''.join(f'<a href="{topic_url.get((s, t), subj_url(s) + "#" + slugify(t))}">{e(t)}<span>{n}</span></a>' for t, n in tops)
@@ -918,7 +919,7 @@ def build_entrance():
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
 <div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
 <div class="btns" style="margin-top:12px"><a class="btn" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
-<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {e(x["short"])}, by subject:</p><div class="chips" style="margin-top:8px">{"".join(f'<a class="chip" href="{subj_url(sj)}">{e(SUBJ_NAME.get(sj, sj))}</a>' for sj in EXSUBJ[k])}</div></div>
+<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {e(x["short"])}, by subject:</p><div class="chips" style="margin-top:8px">{"".join(f'<a class="chip" href="{subj_url(sj)}">{e(SUBJ_NAME.get(sj, sj))}</a>' for sj in EXSUBJ[k] if sj in ACTIVE)}</div></div>
 {upbox(k)}{papers_html(k)}
 {faq_html}
 <div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>
