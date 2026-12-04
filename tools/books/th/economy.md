@@ -51,7 +51,7 @@ India's **Five-Year Plans** ran from 1951 to 2017. The First Plan (1951–56) fo
 
 Schemes are asked with their launch year and purpose. The main ones are listed under Flagship Government Programmes in the Static GK chapter; those focused on the economy are:
 
-- **MGNREGA** (2005 Act): a legal guarantee of 100 days of wage employment a year to rural households.
+- **MGNREGA** (2005 Act): a legal guarantee of 100 days of wage employment a year to rural households. In December 2025 Parliament replaced it with the **Viksit Bharat–Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025 (VB–G RAM G)**, which guarantees **125 days** a year.
 - **Pradhan Mantri Jan Dhan Yojana** (2014): bank accounts for all, with RuPay cards and accident insurance.
 - **Make in India** (2014): manufacturing and investment.
 - **PM Mudra Yojana** (2015): loans up to set limits to small businesses through banks and microfinance (Shishu, Kishor and Tarun categories).
