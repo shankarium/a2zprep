@@ -142,7 +142,7 @@
     ss.forEach(function(s){s.hidden=!(v==='all'||s.getAttribute('data-sec')===v)})})});
 })();
 
-/* Online study notes: reading inside an exam's notes (?b=book) */
+/* Online study material: reading inside an exam's notes (?b=book) */
 (function(){
   var r=document.querySelector('.reader[data-books]');
   if(r){
@@ -153,7 +153,7 @@
     if(x){
       var esc=function(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML};
       var bar=r.querySelector('.bookbar');bar.hidden=false;
-      bar.innerHTML='Reading the <a href="/study-material/'+b+'/">'+esc(x[0])+' study notes</a> · topic '+x[5]+' of '+x[6];
+      bar.innerHTML='Reading the <a href="/study-material/'+b+'/">'+esc(x[0])+' study material</a> · topic '+x[5]+' of '+x[6];
       var h=x[1]?'<a class="pv" href="'+x[1]+'?b='+b+'"><span>Previous</span>'+esc(x[2])+'</a>':'<a class="pv" href="/study-material/'+b+'/"><span>Back to</span>Contents</a>';
       h+=x[3]?'<a class="nx" href="'+x[3]+'?b='+b+'"><span>Next</span>'+esc(x[4])+'</a>':'<a class="nx" href="/study-material/'+b+'/"><span>Finished</span>Back to contents</a>';
       r.querySelector('.pn').innerHTML=h;
