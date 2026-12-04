@@ -225,6 +225,64 @@ COVER['GD'] = {
      'पर्यायवाची शब्द', 'विलोम शब्द', 'मुहावरे और लोकोक्तियाँ', 'वाक्यांश के लिए एक शब्द', 'वर्तनी और वाक्य शुद्धि'],
 }
 
+
+# ---- NDA & CDS: one book in three volumes
+_NC_ABOUT = 'This is one of three volumes of the A2Z Prep NDA &amp; CDS book. The two UPSC defence exams share English and General Knowledge, and CDS Elementary Mathematics is the arithmetic, algebra, geometry and trigonometry part of the NDA mathematics course, so one book serves both.'
+BOOKS['NDA-A'] = dict(exams=['NDA', 'CDS'], title='NDA & CDS', vol='Volume A: Mathematics', file='nda-cds-study-book-vol-a-mathematics',
+    sections={'NDA': ['Paper I: Mathematics'], 'CDS': ['Elementary Mathematics (IMA, INA, AFA only)']},
+    subjects=['Quantitative Aptitude', 'Mathematics'], weight_keys=['Mathematics'],
+    chapters=['maths_a', 'maths_b', 'maths_c', 'nda_m1', 'nda_m2', 'nda_m3', 'nda_m4', 'nda_m5'],
+    about=_NC_ABOUT + ' Volume A covers all the mathematics: CDS Elementary Mathematics (Class 10 level) and NDA Paper I (Class 11–12 level).',
+    howto='<ul><li><b>CDS candidates (IMA, INA, AFA):</b> read the arithmetic, algebra, geometry, mensuration, trigonometry and statistics chapters (the first part of Part 2). The NDA chapters are not needed for CDS, though the sets and quadratic-equations sections help with CDS algebra.</li><li><b>NDA candidates:</b> read everything. The Class 10 chapters are the base that NDA Paper I builds on, and NDA also asks a few arithmetic questions.</li><li>NDA Paper I has 120 questions in 150 minutes with negative marking. Probability and statistics, trigonometry, and vectors with 3-D geometry carry the most marks; start there.</li><li>Practise each chapter on www.a2zprep.in (NDA and CDS practice pages) the same day you read it.</li></ul>')
+BOOKS['NDA-B'] = dict(exams=['NDA', 'CDS'], title='NDA & CDS', vol='Volume B: English', file='nda-cds-study-book-vol-b-english',
+    sections={'NDA': ['Paper II Part A: English'], 'CDS': ['English']},
+    subjects=['English'], weight_keys=['English'], chapters=['english'],
+    about=_NC_ABOUT + ' Volume B covers English for NDA Paper II (Part A, 200 marks) and the CDS English paper (100 marks).',
+    howto='<ul><li>CDS English gives the most weight to vocabulary (about a quarter of the paper), then grammar, comprehension, error spotting, ordering of sentences and cloze tests. NDA English tests the same skills in 50 questions.</li><li>Read the grammar chapters first (parts of speech to conjunctions), then the error-spotting method, then vocabulary. Learn ten new words and two idioms a day.</li><li>For ordering of words and sentences, find the subject and verb first, then attach the rest; for sentence ordering, find the opening sentence (no pronoun or connector) and link by pronouns and time words.</li><li>Practise on www.a2zprep.in (NDA and CDS practice pages).</li></ul>')
+BOOKS['NDA-C'] = dict(exams=['NDA', 'CDS'], title='NDA & CDS', vol='Volume C: General Knowledge', file='nda-cds-study-book-vol-c-general-knowledge',
+    sections={'NDA': ['Paper II Part B: General Knowledge'], 'CDS': ['General Knowledge']},
+    subjects=['General Awareness', 'Physics'], weight_keys=['GK', 'General Knowledge'],
+    chapters=['science', 'physics_plus', 'history', 'polity', 'economy', 'ga1', 'ga5', 'neighbours', 'ga3', 'ga6', 'defence', 'current'],
+    about=_NC_ABOUT + ' Volume C covers General Knowledge for NDA Paper II (Part B, 400 marks) and the CDS General Knowledge paper (100 marks).',
+    howto='<ul><li>In NDA GK, physics carries about 25% of the marks, history and geography about 20% each, chemistry 15%, general science and current events about 10% each. Read the science chapters first.</li><li>In CDS GK, science is the largest share (about 29%), then geography, history, current affairs, polity and economy.</li><li>The Physics for NDA and CDS chapter covers the everyday devices named in the NDA syllabus (siphon, thermos flask, periscope, fuse and others), which are asked almost every year.</li><li>Read the Defence Awareness chapter before the SSB as well; the interviewing officer expects you to know the basics of the service you are joining.</li><li>Follow current affairs for the last 8–10 months from a monthly source, using the framework in the last chapter.</li></ul>')
+
+COVER['NDA'] = {
+ 'Algebra: sets, relations, complex numbers, quadratic equations, binomial theorem, logarithms': ['Sets, Relations and Functions', 'Complex Numbers', 'Quadratic Equations', 'Sequences and Series', 'Permutations and Combinations', 'Binomial Theorem', 'Logarithms', 'Number Systems: Binary and Decimal'],
+ 'Matrices and determinants': ['Matrices', 'Determinants'],
+ 'Trigonometry, inverse trigonometric functions, heights and distances': ['Trigonometric Ratios, Identities and Equations', 'Inverse Trigonometric Functions', 'Properties of Triangles', 'Heights and Distances'],
+ 'Analytical geometry of two and three dimensions': ['Coordinate Geometry: Points and Straight Lines', 'Circles and Conic Sections', 'Three-Dimensional Geometry'],
+ 'Differential calculus and integral calculus, differential equations': ['Limits and Continuity', 'Differentiation', 'Applications of Derivatives', 'Integration', 'Definite Integrals and Area', 'Differential Equations'],
+ 'Vector algebra': ['Vector Algebra'],
+ 'Statistics and probability': ['Statistics: Measures of Central Tendency', 'Measures of Dispersion, Correlation and Regression', 'Probability', 'Random Variables and the Binomial Distribution'],
+ 'Grammar and usage, vocabulary, comprehension and cohesion in extended text': ['Parts of Speech', 'Verbs, Tenses and Their Uses', 'Subject–Verb Agreement', 'Spotting Errors: A Method', 'Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases', 'Reading Comprehension', 'Cloze Passages', 'Sentence Rearrangement'],
+ 'Physics': ['Motion, Force and Laws of Motion', 'Matter, Density and Pressure', 'Forces, Equilibrium and Simple Machines', 'Heat in Everyday Devices', 'Sound, Light and Instruments', 'Magnetism and Electricity in Daily Use', 'Electricity'],
+ 'Chemistry': ['Matter and Its Nature', 'Structure of the Atom and the Periodic Table', 'Chemical Reactions and Equations', 'Acids, Bases and Salts', 'Metals and Non-metals', 'Carbon and Its Compounds'],
+ 'General Science': ['The Cell', 'Life Processes', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief'],
+ 'History, freedom movement': ['Prehistoric India and the Indus Valley Civilisation', 'The Mughal Empire', 'The Revolt of 1857', 'The National Movement, 1885–1919', 'The Gandhian Era, 1915–1947', 'Making of the Constitution'],
+ 'Geography': ['Indian Geography', 'World Geography', 'River Systems', 'Physical Geography of the World'],
+ 'Current events': ['Current Affairs: A Framework for the Exam', 'Gallantry Awards, Wars and Operations', 'Weapons, Platforms and Exercises'],
+}
+COVER['CDS'] = {
+ 'Understanding of English and workmanlike use of words: vocabulary, grammar, spotting errors, sentence arrangement, cloze, comprehension': ['Vocabulary: Synonyms and Antonyms', 'Parts of Speech', 'Spotting Errors: A Method', 'Sentence Rearrangement', 'Cloze Passages', 'Reading Comprehension', 'One-Word Substitution', 'Idioms and Phrases'],
+ 'Current events and everyday scientific observation': ['Current Affairs: A Framework for the Exam', 'Heat in Everyday Devices', 'Everyday Chemistry and the Environment', 'The Armed Forces: Structure, Ranks and Commands'],
+ 'History of India, geography, polity and economy': ['The Mughal Empire', 'The Gandhian Era, 1915–1947', 'Indian Geography', 'Parliament', 'Fundamental Rights (Part III, Articles 12–35)', 'Basic Concepts', 'Money and Banking'],
+ 'General science': ['Motion, Force and Laws of Motion', 'Acids, Bases and Salts', 'Life Processes', 'Health, Disease and Nutrition'],
+ 'Arithmetic: number system, HCF and LCM, ratio and proportion, percentage, interest, profit and loss, time and work, time and distance': ['Number System', 'HCF and LCM', 'Ratio and Proportion', 'Percentage', 'Simple and Compound Interest', 'Profit, Loss and Discount', 'Time and Work', 'Time, Speed and Distance'],
+ 'Algebra: factorisation, linear equations, quadratic equations, set language': ['Elementary Algebra', 'Algebra: Identities, Surds and Graphs of Linear Equations', 'Quadratic Equations', 'Sets, Relations and Functions'],
+ 'Trigonometry, heights and distances': ['Trigonometry', 'Trigonometry: Identities and Complementary Angles', 'Heights and Distances'],
+ 'Geometry: lines, angles, triangles, circles, quadrilaterals': ['Geometry', 'Triangles: Centres, Congruence and Similarity', 'Circles: Chords, Tangents and Angles'],
+ 'Mensuration': ['Mensuration: Plane Figures', 'Mensuration: Solids', 'More Mensuration: Prisms, Pyramids and Frustums'],
+ 'Statistics': ['Elementary Statistics', 'Statistical Charts', 'Statistics: Measures of Central Tendency'],
+}
+TOPIC_MAP.update({
+ 'Analytical geometry': 'Coordinate Geometry: Points and Straight Lines', 'Binomial theorem': 'Binomial Theorem', 'Complex numbers': 'Complex Numbers',
+ 'Differential calculus': 'Differentiation', 'Integral calculus': 'Integration', 'Logarithms': 'Logarithms', 'Sets and relations': 'Sets, Relations and Functions',
+ 'Calculus': 'Differentiation', 'Matrices and determinants': 'Determinants', 'Indices': 'Surds and Indices', 'Simple interest': 'Simple and Compound Interest',
+ 'Prepositions': 'Prepositions', 'Spotting errors': 'Spotting Errors: A Method', 'Idioms': 'Idioms and Phrases', 'Ordering of words': 'Sentence Rearrangement',
+ 'Defence': 'The Armed Forces: Structure, Ranks and Commands', 'Economy': 'Basic Concepts', 'General science': 'Health, Disease and Nutrition',
+ 'Modern Indian history': 'The Gandhian Era, 1915–1947',
+})
+
 # ------------------------------------------------------------------ helpers
 def md(text):
     return markdown.markdown(text, extensions=['tables', 'admonition', 'sane_lists'])
@@ -462,12 +520,36 @@ a{color:#1d2a6b}
 CSS = CSS.replace('file:///home/claude/a2zprep/tools/books/fonts/', 'file://' + os.path.join(HERE, 'fonts') + '/')
 
 
+def vol_part(cfg):
+    """Opening part of a multi-exam volume: patterns, coverage and papers for each exam it serves."""
+    out = f'<section class="chap"><h1 id="exam">Part 1 · About This Volume</h1><p class="lead">{cfg["about"]}</p>'
+    for code in cfg['exams']:
+        g, s = G[code], S[code]
+        stages = ''
+        for st in s['stages']:
+            rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{B.num(r[1])}</td><td class="r">{B.num(r[2])}</td></tr>' for r in st['rows'])
+            stages += f'<h3>{e(st["name"])}</h3><p class="meta">Time: {e(st["time"])} · Negative marking: {e(st["neg"])}</p><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{rows}</tbody></table>'
+        weight = ''
+        for sec, rows in (s.get('weight') or {}).items():
+            if any(w in sec for w in cfg['weight_keys']):
+                weight += f'<h3>{e(sec)}: share in recent papers</h3><table><thead><tr><th>Topic</th><th class="r">Questions / %</th></tr></thead><tbody>' + ''.join(
+                    f'<tr><td>{e(r[0])}</td><td class="r">{r[1] if r[1] == r[2] else f"{r[1]}–{r[2]}"}</td></tr>' for r in rows) + '</tbody></table>'
+        sel = ''.join(f'<li>{e(x)}</li>' for x in g['select'])
+        out += (f'<h2>{e(B.SHORT[code])}: the exam in brief</h2><p>{e(g["full"])}. {e(g["about"])} Eligibility: {e(g["qual"])} Age: {e(B.agefull(g))}.</p>'
+                f'<h3>Selection process</h3><ol>{sel}</ol>{stages}{weight}<p class="small">{e(s.get("wsrc", ""))}</p>'
+                f'<h2>{e(B.SHORT[code])}: official syllabus and where this volume covers it</h2><!--COVER-{code}-->'
+                f'<h2>{e(B.SHORT[code])}: past question papers</h2><!--PAPERS-{code}-->')
+    out += f'<h2>How to use this volume</h2>{cfg["howto"]}</section>'
+    return out
+
+
 def build(code):
     cfg = BOOKS[code]
-    name = B.SHORT[code]
+    vol = 'exams' in cfg
+    exams = cfg['exams'] if vol else [code]
+    name = cfg['title'] if vol else B.SHORT[code]
     used = set()
-    body = exam_part(code, cfg) + notes_part(cfg)
-    # number h2s for TOC anchors
+    body = (vol_part(cfg) if vol else exam_part(code, cfg)) + notes_part(cfg)
     heads = []
     def tag(m):
         lvl, txt = m.group(1), m.group(3)
@@ -478,52 +560,65 @@ def build(code):
     body = re.sub(r'<h([12]) id="(h\d+)" id="[^"]*"', r'<h\1 id="\2"', body)
 
     texts = {t for l, t, i in heads}
-    missing = [(it, x) for it, xs in COVER.get(code, {}).items() for x in xs if x not in texts]
-    assert not missing, missing
-    unmapped = [it for its in S[code].get('official', {}).values() for it in its if it not in COVER.get(code, {})]
-    assert not unmapped, unmapped
+    def secs_of(x):
+        off = S[x].get('official', {})
+        return {k: v for k, v in off.items() if not vol or k in cfg['sections'][x]}
+    for x in exams:
+        cov = COVER.get(x, {})
+        missing = [(it, h) for it, hs in cov.items() for h in hs if h not in texts and any(it in v for v in secs_of(x).values())]
+        assert not missing, missing
+        unmapped = [it for its in secs_of(x).values() for it in its if it not in cov]
+        assert not unmapped, (x, unmapped)
+        subjects = cfg.get('subjects') or B.EXSUBJ[x]
+        qtopics = {q['t'] for q in Q if x in q['ex'] and q['s'] in subjects}
+        nomap = [t for t in qtopics if TOPIC_MAP.get(t) not in texts]
+        assert not nomap, ('question topics not covered', x, nomap)
 
-    qtopics = {q['t'] for q in Q if code in q['ex'] and q['s'] in B.EXSUBJ[code]}
-    nomap = [t for t in qtopics if TOPIC_MAP.get(t) not in texts]
-    assert not nomap, ('question topics not covered', nomap)
-
-    plain = html.unescape(re.sub('<[^>]+>', ' ', body)).lower()
-    plain = re.sub(r'\s+', ' ', plain)
+    plain = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', body)).lower())
     miss = []
     for q in Q:
-        if code in q['ex'] and q['s'] in ('General Awareness', 'Computer'):
+        if any(x in q['ex'] for x in exams) and q['s'] in ('General Awareness', 'Computer') and (not vol or q['s'] in (cfg.get('subjects') or [])):
             ans = re.sub(r'\s+', ' ', q['o'][q['a']].lower()).strip()
             if ans not in plain:
                 miss.append(f"{q['id']}\t{q['t']}\t{q['q'][:90]}\t=> {q['o'][q['a']]}")
     open(os.path.join(HERE, f'gaps-{code}.txt'), 'w').write('\n'.join(miss))
     print(f'GA answers not found verbatim in the notes: {len(miss)}')
 
-    def page_html(pages):
+    def cov_html(x, pages):
         ptext = {t: pages.get(i, '') for l, t, i in heads}
-        off = S[code].get('official', {})
         rows = ''
-        for subj, items in off.items():
+        for subj, items in secs_of(x).items():
             rows += f'<tr class="sub"><th colspan="2">{e(subj)}</th></tr>'
             for it in items:
-                secs = COVER[code][it]
-                rows += f'<tr><td>{e(it)}</td><td>' + '; '.join(f'{e(x)} (p. {ptext.get(x, "")})' for x in secs) + '</td></tr>'
-        cov = (f'<p>Every point of the official syllabus is listed below with the sections of this book that cover it. Source: <a href="{e(S[code]["officialSrc"][1])}">{e(S[code]["officialSrc"][0])}</a>.</p>'
-               f'<table class="cov"><thead><tr><th>Official syllabus point</th><th>Covered in (page)</th></tr></thead><tbody>{rows}</tbody></table>')
-        papers = ('<p>Solve at least 5 full past papers under exam conditions in the last month, and use them to check which topics repeat. These free collections are maintained by other sites (links open in your browser):</p><ul>'
-                  + ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in G[code].get('papers', [])) + '</ul>'
-                  '<p class="small">A2Z Prep does not reproduce past papers. The practice sets and model paper in this book are original questions written to match their topics, style and difficulty.</p>')
-        body_x = body.replace('<!--COVER-->', cov).replace('<!--PAPERS-->', papers)
+                rows += f'<tr><td>{e(it)}</td><td>' + '; '.join(f'{e(h)} (p. {ptext.get(h, "")})' for h in COVER[x][it]) + '</td></tr>'
+        return (f'<p>Every point of the official syllabus{" covered by this volume" if vol else ""} is listed below with the sections that teach it. Source: <a href="{e(S[x]["officialSrc"][1])}">{e(S[x]["officialSrc"][0])}</a>.</p>'
+                f'<table class="cov"><thead><tr><th>Official syllabus point</th><th>Covered in (page)</th></tr></thead><tbody>{rows}</tbody></table>')
+
+    def papers_html(x):
+        return ('<p>Solve at least 5 full past papers under exam conditions in the last month, and use them to check which topics repeat. These free collections are maintained by other sites (links open in your browser):</p><ul>'
+                + ''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in G[x].get('papers', [])) + '</ul>'
+                '<p class="small">A2Z Prep does not reproduce past papers. Practise with original questions on www.a2zprep.in.</p>')
+
+    def page_html(pages):
+        body_x = body
+        if vol:
+            for x in exams:
+                body_x = body_x.replace(f'<!--COVER-{x}-->', cov_html(x, pages)).replace(f'<!--PAPERS-{x}-->', papers_html(x))
+        else:
+            body_x = body_x.replace('<!--COVER-->', cov_html(code, pages)).replace('<!--PAPERS-->', papers_html(code))
         toc = ''.join(f'<li class="l{l}"><span>{html.escape(html.unescape(t))}</span><span class="dots"></span><span>{pages.get(i, "")}</span></li>'
                       for l, t, i in heads if l == '1' or not t.startswith(('Answers and', 'Section:')))
-        cover = f'''<section class="cover"><div class="brand">A<b>2</b>Z PREP</div>
-<div><p class="tag">FREE STUDY MATERIAL · 2026–27</p><h1>{e(name)}</h1><p class="sub">Complete theory for every point of the official syllabus, aligned with recent papers</p></div>
-<div class="fine">www.a2zprep.in · Every exam. Every topic. Expert-checked.<br>Free to read, print and share. Exam details change every cycle; confirm with the official notice.</div></section>'''
+        sub = cfg.get('vol') or 'Complete theory for every point of the official syllabus, aligned with recent papers'
+        cover = f"""<section class="cover"><div class="brand">A<b>2</b>Z PREP</div>
+<div><p class="tag">FREE STUDY MATERIAL · 2026–27</p><h1>{e(name)}</h1><p class="sub">{e(sub)}</p></div>
+<div class="fine">www.a2zprep.in · Every exam. Every topic. Expert-checked.<br>Free to read, print and share. Exam details change every cycle; confirm with the official notice.</div></section>"""
         return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}<section class="chap"><h1>Contents</h1><ul class="toc">{toc}</ul></section>{body_x}</body></html>'
 
     os.makedirs(OUT, exist_ok=True)
-    pdf = os.path.join(OUT, f'{B.SLUG[code]}-study-book.pdf')
+    pdf = os.path.join(OUT, (cfg['file'] if vol else f'{B.SLUG[code]}-study-book') + '.pdf')
     tmp = os.path.join(OUT, '_tmp.html')
-    footer = f'<div style="font-size:7pt;color:#7b82a3;width:100%;padding:0 16mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif"><span>A2Z Prep · {e(name)} Study Book · www.a2zprep.in</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+    label = f'{name} · {cfg["vol"]}' if vol else f'{name} Study Book'
+    footer = f'<div style="font-size:7pt;color:#7b82a3;width:100%;padding:0 16mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif"><span>A2Z Prep · {e(label)} · www.a2zprep.in</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
     pages = {}
     with sync_playwright() as p:
         br = p.chromium.launch()
@@ -534,18 +629,17 @@ def build(code):
             pg.pdf(path=pdf, format='A4', print_background=True, display_header_footer=True,
                    header_template='<span></span>', footer_template=footer,
                    margin=dict(top='18mm', bottom='18mm', left='16mm', right='16mm'))
-            # find the page of each heading
-            texts = [re.sub(r'\s+', ' ', (pg_.extract_text() or '')) for pg_ in PdfReader(pdf).pages]
-            pages, start = {}, 2
+            texts_ = [re.sub(r'\s+', ' ', (pg_.extract_text() or '')) for pg_ in PdfReader(pdf).pages]
+            pages = {}
             for lvl, t, hid in heads:
-                for k in range(len(texts)):
-                    if f'QQ{hid}QQ' in texts[k].replace(' ', ''):
+                for k in range(len(texts_)):
+                    if f'QQ{hid}QQ' in texts_[k].replace(' ', ''):
                         pages[hid] = k + 1
                         break
         br.close()
     os.remove(tmp)
     n = len(PdfReader(pdf).pages)
-    print(f'{code}: {pdf} — {n} pages, {len(used)} questions')
+    print(f'{code}: {pdf} — {n} pages')
     return pdf, n
 
 

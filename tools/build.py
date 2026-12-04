@@ -66,6 +66,19 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 BOOKS = {k: f'/study-material/{v}-study-book.pdf' for k, v in SLUG.items() if os.path.exists(os.path.join(ROOT, 'study-material', f'{v}-study-book.pdf'))}
+# multi-volume books: study-material/<prefix>-study-book-vol-<letter>-<subject>.pdf
+VOLPREFIX = {'NDA': 'nda-cds', 'CDS': 'nda-cds', 'UPSC': 'upsc-prelims', 'NEET': 'neet-ug', 'JEEM': 'jee-main'}
+BOOKVOLS = {}
+for _k, _pre in VOLPREFIX.items():
+    _fs = sorted(f for f in os.listdir(os.path.join(ROOT, 'study-material')) if f.startswith(f'{_pre}-study-book-vol-') and f.endswith('.pdf'))
+    if _fs:
+        BOOKVOLS[_k] = [(f'Volume {f.split("-vol-")[1][0].upper()}: ' + f.split('-vol-')[1][2:-4].replace('-', ' ').title(), f'/study-material/{f}') for f in _fs]
+        BOOKS[_k] = f'/study-material/#{_pre}'
+
+
+def dl(k):
+    return '' if '#' in BOOKS.get(k, '') else ' download'
+
 import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS
 ENT_HUB = '/entrance-exams-after-12th/'
@@ -422,7 +435,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -467,7 +480,7 @@ def build_updates():
                    + ''.join(f'<tr><td>{e(a)}</td><td class="r num">{e(b)}</td></tr>' for a, b in c['rows'])
                    + f'</tbody></table></div><p class="muted small" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p></div>')
         srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in u['src'])
-        book = f'<a class="btn ghost" href="{BOOKS[k]}" download>Free study material (PDF)</a>' if k in BOOKS else ''
+        book = f'<a class="btn ghost" href="{BOOKS[k]}"{dl(k)}>Free study material (PDF)</a>' if k in BOOKS else ''
         faqs = [(f'When will the {SHORT[k]} admit card be released?', next((b for a, b, c in u['stages'] if 'dmit' in a or 'call letter' in a.lower()), 'Check the official website.')),
                 (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
                 (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
@@ -489,7 +502,7 @@ def build_updates():
 # ---------------------------------------------------------------- HOME
 def exam_row(k):
     g = G[k]
-    book = f'<a href="{BOOKS[k]}" download>Study material</a>' if k in BOOKS else ''
+    book = f'<a href="{BOOKS[k]}"{dl(k)}>Study material</a>' if k in BOOKS else ''
     return (f'<li class="xrow"><div class="xmain"><a class="xname" href="/{SLUG[k]}/">{SHORT[k]}</a>'
             f'<span class="xmeta">{e(ex_qual(k))} · Age {agestr(g)} · From {pay_range(k).split("–")[0]}</span></div>'
             f'<div class="xlinks"><a href="/{SLUG[k]}/">Guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus</a>{book}</div></li>')
@@ -689,7 +702,7 @@ def build_guides():
 <div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
-<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
+<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study book (PDF)</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
@@ -708,7 +721,7 @@ def official_html(k):
     if not off:
         return ''
     cols = ''.join(f'<div><h3>{e(sj)}</h3><ul class="clean">' + ''.join(f'<li>{e(it)}</li>' for it in its) + '</ul></div>' for sj, its in off.items())
-    book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}" download>Every point is covered in the free {SHORT[k]} study book (PDF) →</a></p>' if k in BOOKS else ''
+    book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}"{dl(k)}>Every point is covered in the free {SHORT[k]} study book (PDF) →</a></p>' if k in BOOKS else ''
     return (f'<div class="panel"><h2>Official {SHORT[k]} syllabus (as in the notification)</h2><div class="grid3" style="margin-top:8px">{cols}</div>{book}'
             f'<p class="muted small" style="margin-top:6px">Source: <a href="{e(S[k]["officialSrc"][1])}" rel="nofollow noopener" target="_blank">{e(S[k]["officialSrc"][0])}</a></p></div>')
 
@@ -787,8 +800,26 @@ def build_syllabus():
 def build_study():
     from pypdf import PdfReader
     cards = ''
-    for k in ORDER:
-        if k in BOOKS:
+    done = set()
+    for k in ALLX:
+        if k in BOOKVOLS:
+            pre = VOLPREFIX[k]
+            if pre in done:
+                continue
+            done.add(pre)
+            ks = [x for x in ALLX if VOLPREFIX.get(x) == pre and x in BOOKVOLS]
+            name = ' & '.join(SHORT[x] for x in ks)
+            links, tot = '', 0
+            for title, url in BOOKVOLS[k]:
+                f = os.path.join(ROOT, url.lstrip('/'))
+                n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
+                tot += n
+                links += f'<li><a href="{url}" download>{e(title)}</a> <span class="muted small">({n} pages, {mb:.1f} MB)</span></li>'
+            cards += f'''<article class="card" id="{pre}"><div class="top"><h3>{e(name)} Study Book</h3><span class="badge">{len(BOOKVOLS[k])} volumes · {tot} pages</span></div>
+<p>Readable theory for every point of the official syllabus, in separate volumes so you download only what you need. Each volume maps the syllabus to its pages.</p>
+<ul style="margin:8px 0 0 18px">{links}</ul>
+<div class="links">{''.join(f'<a href="/{SLUG[x]}/">{SHORT[x]} exam guide</a>' for x in ks)}</div></article>'''
+        elif k in BOOKS:
             f = os.path.join(ROOT, BOOKS[k].lstrip('/'))
             n, mb = len(PdfReader(f).pages), os.path.getsize(f) / 1e6
             cards += f'''<article class="card"><div class="top"><h3>{SHORT[k]} Study Book</h3><span class="badge">{n} pages · PDF</span></div>

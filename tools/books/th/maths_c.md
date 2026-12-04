@@ -1,4 +1,4 @@
-# Advanced Mathematics for SSC
+# Advanced Mathematics: Geometry, Mensuration and Trigonometry
 
 SSC CHSL papers go further than railway papers in geometry, mensuration, trigonometry and data presentation, and Tier 2 asks harder versions of the same topics. This chapter adds the theorems and formulas those questions use, building on the Mathematics chapter.
 

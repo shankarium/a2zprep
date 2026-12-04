@@ -16,7 +16,7 @@ India's rivers fall into two groups. **Himalayan rivers** are perennial, fed by 
 
 **Lakes.** Wular (Jammu and Kashmir) is India's largest freshwater lake; Chilika (Odisha) the largest brackish-water lagoon; Sambhar (Rajasthan) the largest inland saltwater lake; Loktak (Manipur) has floating islands called phumdis; Vembanad (Kerala) is the longest lake; Dal Lake is in Srinagar; Pulicat lies on the Andhra Pradesh–Tamil Nadu border; Lonar (Maharashtra) was formed by a meteorite impact.
 
-**Mountain passes.** Zoji La links Srinagar and Leh; Khardung La is in Ladakh; Shipki La (Himachal Pradesh), Nathu La (Sikkim) and Bomdi La (Arunachal Pradesh) are passes towards Tibet; Rohtang Pass links Kullu and Lahaul (the Atal Tunnel now bypasses it). In the south, the Palghat Gap (Palakkad Gap) is the main break in the Western Ghats, and the Thal and Bhor ghats carry routes from Mumbai.
+**Mountain passes.** Zoji La links Srinagar and Leh; Khardung La is in Ladakh; Shipki La (Himachal Pradesh), Nathu La (Sikkim) and Bomdi La (Arunachal Pradesh) are passes towards Tibet; Rohtang Pass links Kullu and Lahaul (the Atal Tunnel now bypasses it). In the south, the Palghat Gap (Palakkad Gap), between the Nilgiri Hills and the Anaimalai Hills, is the main break in the Western Ghats, and the Thal and Bhor ghats carry routes from Mumbai.
 
 **Waterfalls.** Kunchikal Falls (Karnataka) is often cited as India's highest; Jog Falls (on the Sharavathi, Karnataka), Dudhsagar (Goa), Athirappilly (Kerala) and Nohkalikai (Meghalaya) are also frequently asked.
 
