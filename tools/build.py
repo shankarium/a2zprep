@@ -247,7 +247,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/exams/', 'Jobs'), ('/admission-exams/', 'Admissions'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Exam calendar')]
+       ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Upcoming exams')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -267,7 +267,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Exam calendar</span><span class="nsm">Calendar</span>' if n == 'Exam calendar' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exams</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mocks</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -310,7 +310,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Jobs</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/upcoming-exams/">Exam calendar</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -461,7 +461,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -750,7 +750,7 @@ def build_guides():
 <div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
 <div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
-<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
+<div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {SHORT[k]} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="small" style="margin-top:12px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a> · <a href="/tools/cgpa-to-percentage/">CGPA to percentage</a></p>
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
@@ -1860,15 +1860,177 @@ def build_tools():
                           body, crumbs=[('/', 'Home'), ('/tools/', 'Tools')], nav='/tools/'))
 
 
+# ---------------------------------------------------------------- mock tests
+# section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
+MOCKS = [
+    dict(slug='ugc-net-paper-1-mock-test-1', code='UGCNET', title='UGC NET Paper I: Full Mock Test 1', mins=60, sectional=False,
+         sections=[('Paper I: Teaching and Research Aptitude', 'ugc_p1', 2, 0, None)],
+         setting='In the real exam, Paper I (50 questions) and Paper II (100 questions) are taken together in one 3-hour session with no break. This mock is Paper I alone, timed at 60 minutes, the time most candidates give it.',
+         qual=None),
+    dict(slug='ctet-paper-1-mock-test-1', code='CTET', title='CTET Paper I (Classes 1–5): Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Child Development and Pedagogy', 'ctet1_cdp', 1, 0, None), ('Language I: English', 'ctet1_eng', 1, 0, None),
+                   ('Language II: Hindi', 'ctet1_hin', 1, 0, None), ('Mathematics', 'ctet1_mat', 1, 0, None), ('Environmental Studies', 'ctet1_evs', 1, 0, None)],
+         setting='As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking, and you can move freely between sections. This mock uses English as Language I and Hindi as Language II, the most common choice.',
+         qual=dict(pct=60, text='CTET qualifying mark is 60% (90 of 150) for General candidates; reserved categories usually get 55% (82 of 150).')),
+    dict(slug='ctet-paper-2-maths-science-mock-test-1', code='CTET', title='CTET Paper II (Classes 6–8), Maths and Science: Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Child Development and Pedagogy', 'ctet2_cdp', 1, 0, None), ('Language I: English', 'ctet2_eng', 1, 0, None),
+                   ('Language II: Hindi', 'ctet2_hin', 1, 0, None), ('Mathematics', 'ctet2_mat', 1, 0, None), ('Science', 'ctet2_sci', 1, 0, None)],
+         setting='As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking. Mathematics and Science together make the 60-question subject section for maths and science teachers.',
+         qual=dict(pct=60, text='CTET qualifying mark is 60% (90 of 150) for General candidates; reserved categories usually get 55% (82 of 150).')),
+    dict(slug='ctet-paper-2-social-studies-mock-test-1', code='CTET', title='CTET Paper II (Classes 6–8), Social Studies: Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Child Development and Pedagogy', 'ctet2_cdp', 1, 0, None), ('Language I: English', 'ctet2_eng', 1, 0, None),
+                   ('Language II: Hindi', 'ctet2_hin', 1, 0, None), ('Social Studies / Social Science', 'ctet2_sst', 1, 0, None)],
+         setting='As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking. The Social Studies section has 60 questions on history, geography, social and political life, and pedagogy.',
+         qual=dict(pct=60, text='CTET qualifying mark is 60% (90 of 150) for General candidates; reserved categories usually get 55% (82 of 150).')),
+    dict(slug='rrb-ntpc-graduate-cbt-1-mock-test-1', code='NTPC', title='RRB NTPC Graduate Level CBT 1: Full Mock Test 1', mins=90, sectional=False,
+         sections=[('General Awareness', 'ntpc_ga', 1, 1 / 3, None), ('Mathematics', 'ntpc_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'ntpc_rsn', 1, 1 / 3, None)],
+         setting='As in the real exam: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections.',
+         qual=None),
+    dict(slug='ibps-clerk-mains-mock-test-1', code='IBPSCL', title='IBPS Clerk Mains: Full Mock Test 1', mins=160, sectional=True,
+         sections=[('General / Financial Awareness', 'bank_mains_ga', 1, 0.25, 35), ('General English', 'bank_mains_eng', 1, 0.25, 35),
+                   ('Reasoning Ability and Computer Aptitude', 'bank_mains_rsn', 1.2, 0.3, 45), ('Quantitative Aptitude', 'bank_mains_qa', 1, 0.25, 45)],
+         setting='As in the real exam: 190 questions for 200 marks in 160 minutes, with a separate time limit for each section (35, 35, 45 and 45 minutes). When a section\'s time ends you move to the next one and cannot go back. A quarter of the marks for a question is deducted for each wrong answer.',
+         qual=None),
+]
+MOCK_OF = {}
+for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
+    MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
+
+
+def _parse_pool(name):
+    path = os.path.join(TOOLS, 'mocks', name + '.txt')
+    blocks = [b.strip('\n') for b in open(path, encoding='utf-8').read().replace('\r', '').split('\n\n') if b.strip()]
+    qs, passages, cur = [], [], None
+    for b in blocks:
+        if b.startswith('#'):
+            continue
+        if b.startswith('P:'):
+            t = b[2:].strip()
+            if t == '-':
+                cur = None
+            else:
+                passages.append(t); cur = len(passages) - 1
+            continue
+        if not b.startswith('Q:') and cur is not None and (not qs or qs[-1].get('p') != cur):
+            passages[cur] += '\n\n' + b
+            continue
+        assert b.startswith('Q:'), (name, b[:80])
+        lines = b.split('\n')
+        q = {'q': [], 'o': [], 'a': None, 'e': '', 'r': None}
+        mode = 'q'
+        for ln in lines:
+            m = re.match(r'^(Q:|[A-E]\)|ANS:|EXP:|REF:)\s?(.*)$', ln)
+            if m:
+                tag, rest = m.groups()
+                if tag == 'Q:': mode = 'q'; q['q'].append(rest)
+                elif tag.endswith(')'): mode = 'o'; q['o'].append(rest)
+                elif tag == 'ANS:': q['a'] = 'ABCDE'.index(rest.strip()); mode = 'x'
+                elif tag == 'EXP:': q['e'] = rest; mode = 'e'
+                elif tag == 'REF:': q['r'] = rest.strip(); mode = 'x'
+            else:
+                if mode == 'q': q['q'].append(ln)
+                elif mode == 'o': q['o'][-1] += ' ' + ln.strip()
+                elif mode == 'e': q['e'] += ' ' + ln.strip()
+        q['q'] = '\n'.join(q['q']).strip()
+        assert len(q['o']) in (4, 5) and q['a'] is not None and q['a'] < len(q['o']) and q['e'], (name, q['q'][:80])
+        if cur is not None:
+            q['p'] = cur
+        qs.append(q)
+    return qs, passages
+
+
+def build_mocks():
+    os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
+    upc_by = {}
+    for u in sorted(UPC, key=lambda u: u['d']):
+        upc_by.setdefault(u['code'], u)
+    cards = {}
+    live = [m for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections'])]
+    for m in MOCKS:
+        if m not in live:
+            print('mock skipped (pools not written yet):', m['slug'])
+    for m in live:
+        passages, secs = [], []
+        for name, pool, marks, neg, smins in m['sections']:
+            qs, ps = _parse_pool(pool)
+            off = len(passages)
+            passages += [e(x) for x in ps]
+            out = []
+            for q in qs:
+                r = None
+                if q['r']:
+                    assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
+                    r = STUDY['by_head'][q['r']]
+                d = {'q': e(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
+                if r: d['r'] = r
+                if 'p' in q: d['p'] = q['p'] + off
+                out.append(d)
+            secs.append({'name': name, 'marks': marks, 'neg': neg, 'mins': smins, 'qs': out})
+        nq = sum(len(x['qs']) for x in secs)
+        maxm = round(sum(len(x['qs']) * x['marks'] for x in secs), 2)
+        if m['sectional']:
+            assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
+        data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
+                'qual': m['qual'], 'book': BOOKS.get(m['code'])}
+        open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+        k = m['code']
+        def mk(v): return ('%g' % round(v, 2))
+        rows = ''.join(f'<tr><td>{e(x["name"])}</td><td>{len(x["qs"])}</td><td>{mk(len(x["qs"]) * x["marks"])}</td>' + (f'<td>{x["mins"]} min</td>' if m['sectional'] else '') + '</tr>' for x in secs)
+        negs = sorted({(x['marks'], x['neg']) for x in secs})
+        marking = '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
+        up = upc_by.get(k)
+        when = f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>' if up else ''
+        body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
+                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed mock test · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
+                f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>{when}</div>'
+                f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
+                f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>Marking:</b> {e(marking)}</p></div>'
+                '<div class="panel"><h2>Instructions</h2><ul>'
+                '<li>The timer starts when you press <b>Start the test</b>. The test submits itself when the time runs out.</li>'
+                + ('<li>Each section has its own time limit. When it ends you move to the next section and cannot return, just as in the real exam.</li>' if m['sectional'] else '<li>You can move between sections and questions in any order using the section tabs and the question palette.</li>') +
+                '<li><b>Save &amp; next</b> saves your answer; <b>Mark for review &amp; next</b> flags a question to revisit. Answered questions that are marked for review are still evaluated.</li>'
+                '<li>Your progress is saved on this device, so you can resume if the page closes. Nothing is sent to a server.</li>'
+                '<li>After you submit you get your score, section-wise accuracy and time, and a full solution for every question with a link to the study material.</li></ul>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
+                f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'
+                '<div id="mk-info" style="margin-top:10px"></div></div>'
+                '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>'
+                '</div></div></section><script src="/assets/mock.js" defer></script>')
+        path = f'/mock-tests/{m["slug"]}/'
+        write(path, page(path, f'{m["title"]} (Free, Timed) | A2Z Prep',
+                         f'Free {m["title"]}: {nq} original questions, {m["mins"]} minutes, real exam marking, instant score, section-wise analysis and full solutions.',
+                         body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/'))
+        cards.setdefault(k, []).append((path, m, nq, maxm))
+    order = sorted(cards, key=lambda k: upc_by[k]['d'] if k in upc_by else '9999')
+    html_ = ''
+    for k in order:
+        up = upc_by.get(k)
+        html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else '') + '<div class="mk-list" style="margin-top:10px">'
+                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
+                  + '</div></div>')
+    soon = ['TNPSC Group 4', 'JEE Main', 'SSC GD', 'Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Group D, ALP and Technician',
+            'SSC CGL, CHSL, MTS and CPO', 'Delhi Police', 'UP Police', 'NEET UG', 'CUET UG', 'UPSC Prelims', 'Bank PO and Clerk prelims', 'CLAT', 'CAT']
+    body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
+            '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
+            'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-up needed.</p></div>'
+            + html_ +
+            '<div class="panel"><h2>Coming next</h2><p class="small muted">Mock tests are being added in order of exam dates.</p><div class="chips" style="margin-top:8px">'
+            + ''.join(f'<span class="chip">{e(x)}</span>' for x in soon) + '</div></div>'
+            '<div class="panel"><h2>Also free</h2><p><a href="/practice/">Topic-wise practice questions</a> · <a href="/study-material/">Study material</a> · <a href="/upcoming-exams/">Upcoming exams</a></p></div></div></section>')
+    write('/mock-tests/', page('/mock-tests/', 'Free Mock Tests 2026–27: Timed, Real Exam Pattern | A2Z Prep',
+                               'Free full-length timed mock tests for UGC NET, CTET, RRB NTPC, IBPS Clerk and more, set to the real exam pattern with negative marking, instant score and solutions.',
+                               body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests')], nav='/mock-tests/'))
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')

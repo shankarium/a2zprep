@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /tools/
+Disallow: /tools/books/
+Disallow: /tools/mocks/
+Disallow: /tools/*.py
+Disallow: /tools/*.json
+Disallow: /tools/*.js
+Disallow: /tools/*.css
+Disallow: /tools/*.txt
 Sitemap: https://www.a2zprep.in/sitemap.xml
