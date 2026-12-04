@@ -10,8 +10,8 @@ from collections import OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
 SITE = 'https://www.a2zprep.in'
-UPDATED_ISO = '2026-12-03'
-UPDATED = '3 December 2026'
+UPDATED_ISO = '2026-12-04'
+UPDATED = '4 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
@@ -63,6 +63,12 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 BOOKS = {k: f'/study-material/{v}-study-book.pdf' for k, v in SLUG.items() if os.path.exists(os.path.join(ROOT, 'study-material', f'{v}-study-book.pdf'))}
+import sys as _sys; _sys.path.insert(0, TOOLS)
+from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC
+ENT_HUB = '/entrance-exams-after-12th/'
+for _k, _v in ENT.items():
+    SLUG[_k], SHORT[_k], BODY[_k] = _v['slug'], _v['short'], 'Entrance'
+UPC = UPC + ENT_UPC
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -189,7 +195,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/upcoming-exams/', 'Upcoming'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/syllabus/', 'Syllabus'), ('/eligibility-checker/', 'Which exam for me?')]
+       ('/practice/', 'Practice'), ('/syllabus/', 'Syllabus'), (ENT_HUB, 'Entrance exams'), ('/eligibility-checker/', 'Which exam for me?')]
 
 
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
@@ -243,7 +249,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam categories</h2><ul>{foot_ex}</ul></div>
-<div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
 <div><h2>Study</h2><ul><li><a href="/study-material/">Free study books (PDF)</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
@@ -382,6 +388,9 @@ def up_row(u, show_exam=True, links=False):
 
 
 def uplinks(k):
+    if k in ENT:
+        sl = ENT[k]['slug']
+        return (f'<div class="uplinks"><a href="/{sl}/">Exam guide</a><a href="/{sl}/#pattern">Pattern &amp; syllabus</a><a href="{ENT_HUB}">All entrance exams after 12th</a></div>')
     subj = EXSUBJ[k][0]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
             + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
@@ -399,8 +408,8 @@ def build_upcoming():
             ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
     faq_html, faq_ld = faq_block(faqs)
     body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government Exams: December 2026 to May 2027</h1>
-<p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep. Each entry links to its source and to our free guide.</p>
+<div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: December 2026 to May 2027</h1>
+<p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p></div>
 {blocks}
@@ -408,8 +417,8 @@ def build_upcoming():
 {faq_html}
 <p class="muted small">Exam bodies often revise dates. Always confirm on the official website before you plan travel or leave.</p>
 </div></section>'''
-    write('/upcoming-exams/', page('/upcoming-exams/', 'Upcoming Govt Exams Dec 2026 – May 2027 | A2Z Prep',
-                                   'Upcoming exam dates and deadlines: SSC CHSL, GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
+    write('/upcoming-exams/', page('/upcoming-exams/', 'Upcoming Govt & Entrance Exams Dec 2026 – May 2027 | A2Z Prep',
+                                   'Upcoming exam dates: CLAT, JEE Main, NEET, CUET, SSC CHSL, GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
                                    body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 
@@ -490,7 +499,7 @@ def build_home():
 <aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
 </div></section>
 <section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore exams by category</h2></div><p class="muted">Open a category to see its exams. Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
-<div class="catlist">{cats}</div></div></section>
+<div class="catlist">{cats}{ent_cat()}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Eligibility checker</p><h2>Which exams can you apply for?</h2></div><p class="muted">Enter your qualification, age and category.</p></div>{FINDER}</div></section>
@@ -795,12 +804,14 @@ def build_levels():
         ]
         faq_html, faq_ld = faq_block(faqs)
         nice = {'10': '10th', '12': '12th', 'grad': 'Graduation'}[lv]
+        ent_panel = f'<div class="panel"><h2>Want to study further instead?</h2><p style="margin-top:6px">After 12th you can also take entrance exams for college: NEET (medicine), JEE (engineering), CUET (central universities) and CLAT (law). <a href="{ENT_HUB}">See all entrance exams after 12th →</a></p></div>'
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Find your exam</p><h1>Government Jobs After {nice}: Exams, Age Limit and Salary</h1>
 <p class="lead">Every major government exam on A2Z Prep that you can apply for after {label}, with what the job is, the age limit and the starting pay. Tap an exam for the full guide.</p>
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="panel"><h2>Exams that need {label}</h2><div style="margin-top:8px">{table(need)}</div></div>
 {lower_html}
+{ent_panel if lv == '12' else ''}
 <div class="panel"><h2>Check with your exact age and category</h2><p style="margin-top:6px">Age limits differ by category. <a href="/eligibility-checker/?q={lv}">Use the eligibility checker →</a></p></div>
 {faq_html}
 </div></section>'''
@@ -814,6 +825,103 @@ def build_levels():
     write('/eligibility-checker/', page('/eligibility-checker/', 'Govt Exam Eligibility Checker | A2Z Prep',
                                         'Free eligibility checker: enter your qualification, age and category to see which SSC, Railway, Bank, Teaching, Defence and State exams you can apply for.',
                                         body, crumbs=[('/', 'Home'), ('/eligibility-checker/', 'Eligibility checker')], nav='/eligibility-checker/'))
+
+
+# ---------------------------------------------------------------- ENTRANCE EXAMS AFTER 12TH
+def ent_next(k):
+    ups = sorted([u for u in ENT_UPC if u['code'] == k], key=lambda u: u['d'])
+    return ups[0]['when'] if ups else ''
+
+
+def ent_card(k):
+    x = ENT[k]
+    return f'''<article class="card"><div class="top"><h3><a href="/{x["slug"]}/">{e(x["short"])}</a></h3><span class="badge t12">{e(x["stream"])}</span></div>
+<p>{e(first_sentence(x['forwhat']))}</p>
+<dl class="kv"><div><dt>Conducted by</dt><dd>{e(x["body"].split(" (")[0].replace("Consortium of National Law Universities", "NLU Consortium"))}</dd></div><div><dt>Mode</dt><dd>{e(x["mode"].split(" (")[0])}</dd></div><div><dt>Next</dt><dd>{e(ent_next(k))}</dd></div></dl>
+<div class="links"><a class="pri" href="/{x["slug"]}/">Exam guide</a><a href="/{x["slug"]}/#pattern">Pattern &amp; syllabus</a></div></article>'''
+
+
+def ent_cat():
+    names = ''.join(f'<span>{e(ENT[k]["short"])}</span>' for k in ENT_ORDER)
+    return (f'<details class="catsec" id="entrance"><summary><div class="cs-l"><span class="cs-ic" style="background:#0e7490">E</span><div><b>Entrance exams after 12th</b>'
+            f'<small>College admission tests for medicine, engineering, central universities and law.</small><div class="cs-names">{names}</div></div></div>'
+            f'<span class="cs-r"><em>{len(ENT_ORDER)} exams</em><i aria-hidden="true"></i></span></summary>'
+            f'<div class="cs-body"><div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div><p class="small" style="margin-top:12px"><a href="{ENT_HUB}">Open the entrance exams page →</a></p></div></details>')
+
+
+def num_or_dash(v):
+    return '—' if v is None else num(v)
+
+
+def build_entrance():
+    for k in ENT_ORDER:
+        x = ENT[k]
+        sl = x['slug']
+        facts = [('Full name', x['full']), ('Conducted by', x['body']), ('For admission to', x['forwhat']), ('Stream needed', x['stream']),
+                 ('How often', x['freq']), ('Mode', x['mode']), ('Candidates', x['cands']), ('Official website', x['site'])]
+        facts_h = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in facts)
+        dates = ''.join(f'<li class="uprow"><div class="upwhen">{e(a)}</div><div class="upwhat">{e(b)} <span class="upst {ST_LABEL[c][1]}">{ST_LABEL[c][0]}</span></div></li>' for a, b, c in x['dates'])
+        elig = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in x['elig'])
+        stages = ''
+        for name, time, mark, rows in x['stages']:
+            has = any(r[1] is not None for r in rows)
+            if has:
+                tr = ''.join(f'<tr><td>{e(r[0])}</td><td class="r num">{num_or_dash(r[1])}</td><td class="r num">{num_or_dash(r[2])}</td></tr>' for r in rows)
+                tot_q = sum(r[1] for r in rows if r[1] is not None and r[0] != 'Total')
+                tot_m = sum(r[2] for r in rows if r[2] is not None and r[0] != 'Total')
+                foot = f'<tr class="tot"><td>Total</td><td class="r num">{tot_q}</td><td class="r num">{tot_m}</td></tr>' if len([r for r in rows if r[1] is not None]) > 1 and not any(r[0] == 'Total' for r in rows) else ''
+                tbl = f'<div class="tscroll"><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{tr}{foot}</tbody></table></div>'
+            else:
+                tbl = '<ul class="clean">' + ''.join(f'<li>{e(r[0])}</li>' for r in rows) + '</ul>'
+            stages += f'<h3 style="margin-top:14px">{e(name)}</h3><p class="muted small">Time: {e(time)} · Marking: {e(mark)}</p>{tbl}'
+        syl = ''.join(f'<h3 style="margin-top:12px">{e(a)}</h3><p>{e(b)}</p>' for a, b in x['syl'])
+        admit = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in x['admit'])
+        tips = ''.join(f'<li>{e(t)}</li>' for t in x['tips'])
+        srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in x['src'])
+        others = ''.join(f'<a class="chip" href="/{ENT[o]["slug"]}/">{e(ENT[o]["short"])}</a>' for o in ENT_ORDER if o != k)
+        faq_html, faq_ld = faq_block(x['faq'])
+        body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">Entrance exam after 12th</p><h1>{e(x["short"])} 2027: Exam Date, Eligibility, Pattern and Syllabus</h1>
+<p class="lead">{e(x["about"])}</p><p class="updated">Last updated {UPDATED}</p>
+<div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{ENT_HUB}">All entrance exams</a></div></div>
+<div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
+<div class="panel"><h2>{e(x["short"])} 2027 important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out.</p></div>
+<div class="panel"><h2>Eligibility</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{elig}</tbody></table></div></div>
+<div class="panel" id="pattern"><h2>Exam pattern</h2>{stages}<p style="margin-top:10px">{e(x["pattern_note"])}</p></div>
+<div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
+<div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
+<div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul></div>
+{faq_html}
+<div class="panel"><h2>Other entrance exams after 12th</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{ENT_HUB}">State CETs and more</a></div></div>
+<div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Always confirm dates and rules on the official website, {e(x["site"])}.</p></div>
+</div></section>'''
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': f'{x["short"]} 2027: Exam Date, Eligibility, Pattern and Syllabus', 'dateModified': UPDATED_ISO,
+              'author': {'@type': 'Organization', 'name': 'A2Z Prep'}, 'publisher': {'@type': 'Organization', 'name': 'A2Z Prep'}}
+        write(f'/{sl}/', page(f'/{sl}/', f'{x["short"]} 2027: Exam Date, Eligibility, Pattern & Syllabus | A2Z Prep',
+                              f'{x["short"]} 2027 guide: exam date, eligibility, exam pattern, marking scheme, syllabus and admission process. {first_sentence(x["forwhat"])}',
+                              body, crumbs=[('/', 'Home'), (ENT_HUB, 'Entrance exams after 12th'), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
+    # hub
+    cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in COURSE_MAP)
+    oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in OTHERS)
+    ups = ''.join(up_row(u) for u in sorted(ENT_UPC, key=lambda u: u['d']))
+    faqs = [('Which entrance exams can I take after 12th?', 'The main all-India ones are NEET UG (medicine), JEE Main and JEE Advanced (engineering), CUET UG (central universities), CLAT (law) and NDA (defence officer). States also hold their own engineering entrance tests, such as KEAM, MHT CET and KCET.'),
+            ('Which entrance exam is for MBBS?', 'NEET UG. Every MBBS and BDS seat in India, including AIIMS and JIPMER, is filled through NEET.'),
+            ('Can I write entrance exams while in Class 12?', 'Yes. NEET, JEE Main, CUET and CLAT all accept students who are appearing in the Class 12 board exams that year.'),
+            ('Which exams can arts or commerce students take?', 'CUET UG and CLAT are open to every stream. NDA (Army wing), IPMAT, NIFT, NID and NCHM JEE are also open to all streams.')]
+    faq_html, faq_ld = faq_block(faqs)
+    body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">After Class 12</p><h1>Entrance Exams After 12th: NEET, JEE, CUET, CLAT and More</h1>
+<p class="lead">Which entrance exam to take for which course, with 2027 dates, eligibility, exam pattern and syllabus. All free, in plain language.</p><p class="updated">Last updated {UPDATED}</p></div>
+<div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div>
+<div class="panel"><h2>Which exam for which course?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You want</th><th>Take this exam</th></tr></thead><tbody>{cmap}</tbody></table></div></div>
+<div class="panel"><h2>Coming up</h2><ul class="uplist">{ups}</ul></div>
+<div class="panel"><h2>Other entrance exams after 12th</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">Full guides for these are coming. Confirm dates on each official website.</p></div>
+<div class="panel"><h2>Prefer a government job after 12th?</h2><p style="margin-top:6px">SSC CHSL, RRB NTPC, NDA, Agniveer, Delhi Police and state police exams are open after 12th. <a href="/govt-jobs-after-12th/">See government jobs after 12th →</a></p></div>
+{faq_html}
+</div></section>'''
+    write(ENT_HUB, page(ENT_HUB, 'Entrance Exams After 12th 2027: NEET, JEE, CUET, CLAT | A2Z Prep',
+                        'Entrance exams after 12th for 2027: NEET UG, JEE Main, JEE Advanced, CUET UG, CLAT, state CETs and more, with dates, eligibility, pattern and syllabus.',
+                        body, crumbs=[('/', 'Home'), (ENT_HUB, 'Entrance exams after 12th')], jsonld=[faq_ld], nav=ENT_HUB))
 
 
 # ---------------------------------------------------------------- ABOUT + 404
@@ -848,5 +956,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_about(); build_study(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_meta()
     print(f'Built {len(PAGES)} pages')

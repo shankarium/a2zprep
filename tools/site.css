@@ -277,3 +277,6 @@ footer.site .cols{grid-template-columns:1.6fr 1.6fr 1fr 1fr}
 .catsec[open]>summary{border-bottom:1px solid var(--line)}
 .cs-body{padding:16px 18px 18px}
 @media (max-width:640px){.cs-r em{display:none}.cs-names{display:none}.catsec>summary{padding:14px}}
+table.kvt th{text-transform:none;letter-spacing:0;font-size:.9rem;width:30%;text-align:left;vertical-align:top;font-weight:700;color:var(--ink)}
+@media (max-width:640px){table.kvt th{width:38%}}
+tr.tot td{font-weight:800;border-top:2px solid var(--line)}
