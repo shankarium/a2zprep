@@ -36,7 +36,7 @@ This part covers financial inclusion schemes, insurance and pensions, financial 
 !!! note "Asked in past papers"
     Regulators and headquarters, FDI limits, PM-JAY cover and eligibility, crop insurance premium rates and the Unified Pension Scheme are frequent.
 
-## Financial Markets and Regulators
+## Financial Markets and Their Regulators for Bank Exams
 
 - **Money market** (up to one year): call money (overnight), notice money (2–14 days), term money, treasury bills (91, 182 and 364 days; issued at a discount), commercial paper (by companies), certificates of deposit (by banks), repo.
 - **Capital market** (over one year): equity and debt; **primary market** (IPOs, FPOs, rights issues) and **secondary market** (stock exchanges).

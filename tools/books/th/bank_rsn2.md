@@ -70,7 +70,7 @@ After puzzles, bank reasoning sections have 10 to 15 short questions from these 
 !!! note "Asked in past papers"
     Coded direction sets of 3 questions are common in IBPS PO and SBI Clerk prelims.
 
-## Order and Ranking
+## Order and Ranking in Bank Exams
 
 - **Total** = rank from top + rank from bottom − 1.
 - **Interchange:** if A and B swap positions and A's rank changes from 10th to 18th from the left, B moves by the same number of places in the other direction.

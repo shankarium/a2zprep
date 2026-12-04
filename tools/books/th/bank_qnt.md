@@ -2,7 +2,7 @@
 
 Bank quantitative aptitude (Numerical Ability in clerk exams) has 35 questions in prelims: usually 10 to 15 on simplification, series and quadratic equations, about 10 on data interpretation, and the rest arithmetic word problems. The arithmetic chapters (percentage, profit and loss, interest, time and work, speed, mixtures, ages, partnership, probability) are in the Arithmetic and Elementary Maths study material; this part covers the bank-specific formats.
 
-## Simplification and Approximation
+## Simplification and Approximation: Bank Speed Methods
 
 - **BODMAS order:** brackets, of, division, multiplication, addition, subtraction.
 - **Learn by heart:** squares to 30, cubes to 15, fraction–percentage equivalents (1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11%, 1/11 = 9.09%, 1/12 = 8.33%, 1/16 = 6.25%), and tables to 20.
