@@ -23,7 +23,7 @@ The Constitution did not start from a blank page. Many of its institutions grew 
 !!! note "Asked in past papers"
     Questions have tested which Act introduced dyarchy, separate electorates, bicameralism, provincial autonomy or a federal court, and which features of the 1935 Act were carried into the Constitution.
 
-## Making of the Constitution
+## Making of the Constitution: The Constituent Assembly
 
 - The idea of a Constituent Assembly was first put forward by **M. N. Roy** (1934); the Congress demanded it officially in 1935. The **Cabinet Mission Plan (1946)** set out how it would be formed.
 - **Composition:** 389 seats in all (296 for British India, 93 for princely states), filled by **indirect election** by the provincial legislative assemblies, roughly one seat per million people. After Partition, membership fell to **299**.
