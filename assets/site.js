@@ -75,3 +75,60 @@
     show(0);
   });
 })();
+
+/* Site search: loads /assets/search.json on first use and filters as you type */
+(function(){
+  var forms=[].slice.call(document.querySelectorAll('form[data-search]'));
+  if(!forms.length)return;
+  var idx=null,loading=null;
+  function load(){if(idx)return Promise.resolve(idx);if(loading)return loading;
+    loading=fetch('/assets/search.json').then(function(r){return r.json()}).then(function(d){idx=d.map(function(x){x._t=x.t.toLowerCase();x._k=x.k.toLowerCase();x._s=(x.t+' '+x.a+' '+x.d+' '+x.k).toLowerCase();return x});return idx}).catch(function(){idx=[];return idx});return loading}
+  var RANK={'Exam guide':0,'Syllabus & pattern':1,'Admit card & result':2,'Practice':3,'Study material':2,'Page':4};
+  function find(q){q=q.toLowerCase().replace(/[^a-z0-9 +]/g,' ').trim();if(!q)return[];var ws=q.split(/\s+/);
+    var out=[];idx.forEach(function(x){var sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(x._s.indexOf(w)<0)return;if(x._t.indexOf(w)>=0)sc+=3;if((' '+x._t).indexOf(' '+w)>=0)sc+=2;if(w.length>2&&x._k.indexOf(w)>=0)sc+=4}
+      out.push([sc-(RANK[x.k]||0)*0.5,x])});
+    out.sort(function(a,b){return b[0]-a[0]});return out.map(function(o){return o[1]})}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  forms.forEach(function(f){
+    var inp=f.querySelector('input'),ul=f.querySelector('.sres'),full=f.hasAttribute('data-full'),sel=-1,res=[];
+    function close(){if(full)return;ul.hidden=true;inp.setAttribute('aria-expanded','false');sel=-1}
+    function draw(){var q=inp.value;res=find(q).slice(0,full?40:8);sel=-1;
+      if(!q.trim()){ul.innerHTML='';close();return}
+      ul.innerHTML=res.length?res.map(function(x,i){return '<li role="option" id="'+ul.id+'-'+i+'"><a href="'+x.u+'"><b>'+esc(x.t)+'</b><span>'+esc(x.k)+'</span></a></li>'}).join('')+(full?'':'<li class="sall"><a href="/search/?q='+encodeURIComponent(q)+'">See all results</a></li>')
+        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET".</li>';
+      ul.hidden=false;inp.setAttribute('aria-expanded','true')}
+    function hi(){[].slice.call(ul.querySelectorAll('li[role=option]')).forEach(function(li,i){li.classList.toggle('on',i===sel);if(i===sel)inp.setAttribute('aria-activedescendant',li.id)})}
+    inp.addEventListener('focus',function(){load().then(function(){if(inp.value)draw()})});
+    inp.addEventListener('input',function(){load().then(draw)});
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,res.length-1);hi()}
+      else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);hi()}
+      else if(e.key==='Enter'){if(sel>=0&&res[sel]){e.preventDefault();location.href=res[sel].u}else if(res[0]&&!full){e.preventDefault();location.href=res[0].u}else if(full)e.preventDefault()}
+      else if(e.key==='Escape'){close();inp.blur()}});
+    document.addEventListener('click',function(e){if(!f.contains(e.target))close()});
+    if(full){var q=new URLSearchParams(location.search).get('q');if(q){inp.value=q;load().then(draw)}inp.focus()}
+  });
+})();
+
+/* Home: "What are you looking for?" chooser */
+(function(){
+  var box=document.querySelector('[data-chooser]');if(!box)return;
+  var data=JSON.parse(document.getElementById('chooser-data').textContent);
+  var LV={'10':1,'12':2,'grad':3,'pg':4,'any':9},q='any',g='all';
+  var out=document.getElementById('cres'),sum=document.getElementById('cres-sum');
+  var QN={'any':'','10':'after 10th','12':'after 12th','grad':'for graduates','pg':'for postgraduates'};
+  var GN={'all':'','job':'government job','bank':'bank job','defence':'defence and police','teach':'teaching and research','college':'college admission','pg':"master's and PG"};
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    var r=data.filter(function(x){return LV[x.q]<=LV[q]&&(g==='all'||x.g.indexOf(g)>=0)});
+    if(q!=='any')r.sort(function(a,b){return (LV[b.q]===LV[q])-(LV[a.q]===LV[q])});
+    out.innerHTML=r.map(function(x){return '<a class="ccard" href="'+x.u+'"><span class="cs">'+esc(x.s)+'</span><b>'+esc(x.n)+'</b><span class="cd">'+esc(x.d)+'</span>'+(x.x?'<span class="cx">Next: '+esc(x.x)+'</span>':'')+'</a>'}).join('')||'<p class="muted">No exam on A2Z Prep matches this combination yet. Try another goal.</p>';
+    var t=[GN[g],QN[q]].filter(Boolean).join(' ');
+    sum.textContent=r.length+' exam'+(r.length===1?'':'s')+(t?' · '+t:' on A2Z Prep');
+  }
+  [].slice.call(box.querySelectorAll('.pick')).forEach(function(b){b.addEventListener('click',function(){
+    var k=b.hasAttribute('data-q')?'q':'g';
+    [].slice.call(box.querySelectorAll('.pick[data-'+k+']')).forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
+    if(k==='q')q=b.getAttribute('data-q');else g=b.getAttribute('data-g');draw()})});
+  draw();
+})();

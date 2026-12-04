@@ -214,11 +214,16 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/', 'Home'), ('/exams/', 'Exams'), ('/upcoming-exams/', 'Upcoming'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/syllabus/', 'Syllabus'), (ENT_HUB, 'Entrance exams'), ('/eligibility-checker/', 'Which exam for me?')]
+       ('/practice/', 'Practice'), ('/syllabus/', 'Syllabus'), (ENT_HUB, 'Entrance exams'), ('/eligibility-checker/', 'Eligibility')]
+
+
+SEARCH_IDX = {}
 
 
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
     url = SITE + path
+    if path not in ('/404.html', '/search/'):
+        SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
     if len(desc) > 158:
         desc = desc[:155].rsplit(' ', 1)[0].rstrip(',;:') + '…'
     ld = list(jsonld or [])
@@ -257,7 +262,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <header class="site"><div class="wrap bar">
 <a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <nav class="main" aria-label="Main">{navh}</nav>
-<span class="free">100% free</span>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
 </div></header>
 {crumbh}
 <main id="main">
@@ -492,6 +497,53 @@ def cat_tabs():
     return f'<div class="cats" data-tabs><div class="ctabs" role="tablist" aria-label="Exam categories">{tabs}</div>{panes}</div>'
 
 
+
+# ---------------------------------------------------------------- HOME: interactive chooser
+SECTOR = {'SSC': 'SSC', 'Railways': 'Railway', 'Banking': 'Bank', 'Civil': 'Civil services', 'Teaching': 'Teaching', 'Defence': 'Defence', 'State': 'State govt'}
+
+
+def chooser_data():
+    rows = []
+    for k in ALLX:
+        if k in ENT:
+            x = ENT[k]; lv = x['level']
+            need = '12' if lv == '12' else ('pg' if k in ('UGCNET', 'CSIRNET') else 'grad')
+            goals = ['college'] if lv == '12' else ['pg']
+            if k in ('UGCNET', 'CSIRNET'): goals = ['teach', 'pg']
+            sector = 'Entrance after 12th' if lv == '12' else 'After graduation'
+            desc = first_sentence(x['forwhat']); nxt = ent_next(k)
+        else:
+            g = G[k]; need = g['q']; sector = SECTOR[BODY[k]]
+            goals = ['job']
+            if BODY[k] == 'Banking': goals.append('bank')
+            if BODY[k] == 'Defence' or k in ('CPO', 'DPC', 'GD', 'UPPC'): goals.append('defence')
+            if BODY[k] == 'Teaching': goals.append('teach')
+            if k == 'NDA': goals.append('college')
+            desc = first_sentence(g['about'])
+            ups = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
+            nxt = ups[0]['when'] if ups else ''
+        rows.append({'n': SHORT[k], 'u': f'/{SLUG[k]}/', 'd': desc, 'q': need, 'g': goals, 's': sector, 'x': nxt})
+    return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+
+
+def chooser_html():
+    sectors = [(f'/{CAT[c][0]}/', CAT[c][1], sum(BODY[k] == c for k in ORDER)) for c in CAT] + [(ENT_HUB, 'Entrance after 12th', len(ENT_ORDER)), (ENT_HUB_PG, 'After graduation', len(PG_ORDER))]
+    tiles = ''.join(f'<a class="stile" href="{u}"><b>{e(n)}</b><span>{c} exam{"s" if c != 1 else ""}</span></a>' for u, n, c in sectors)
+    quals = [('any', 'Any'), ('10', '10th pass'), ('12', '12th pass / appearing'), ('grad', 'Graduate'), ('pg', 'Postgraduate')]
+    goals = [('all', 'Show everything'), ('job', 'Government job'), ('bank', 'Bank job'), ('defence', 'Defence & police'), ('teach', 'Teaching & research'), ('college', 'College after 12th'), ('pg', "Master's, MBA, MD/MS")]
+    qb = ''.join(f'<button type="button" class="pick" data-q="{v}" aria-pressed="{"true" if v == "any" else "false"}">{e(l)}</button>' for v, l in quals)
+    gb = ''.join(f'<button type="button" class="pick" data-g="{v}" aria-pressed="{"true" if v == "all" else "false"}">{e(l)}</button>' for v, l in goals)
+    return ('<section class="chooser-sec" id="find"><div class="wrap">'
+            '<div class="sec-head"><div><p class="eyebrow">Find your path</p><h2>What are you looking for?</h2></div><p class="muted">Tap what you have studied and what you want. The list updates instantly.</p></div>'
+            '<div class="chooser panel" data-chooser>'
+            f'<div class="cstep"><span class="cnum">1</span><div><h3>I have passed</h3><div class="picks" role="group" aria-label="Qualification">{qb}</div></div></div>'
+            f'<div class="cstep"><span class="cnum">2</span><div><h3>I want</h3><div class="picks" role="group" aria-label="Goal">{gb}</div></div></div>'
+            f'<p class="cres-sum" aria-live="polite" id="cres-sum">All {len(ALLX)} exams on A2Z Prep</p><div class="cres" id="cres"></div>'
+            '<noscript><p><a href="/exams/">Browse all exam guides</a></p></noscript>'
+            f'<script type="application/json" id="chooser-data">{chooser_data()}</script></div>'
+            f'<h3 style="margin-top:24px">Or browse by sector</h3><div class="stiles">{tiles}</div></div></section>')
+
+
 def build_home():
     cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
     quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
@@ -510,11 +562,14 @@ def build_home():
     bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
     body = f'''<section class="hero"><div class="wrap hero-grid">
 <div><p class="eyebrow">Every exam. Every topic. Expert-checked.</p>
-<h1>Find the right <em>government exam</em> for you. Prepare for free.</h1>
-<p class="lead">{len(ORDER)} major government exams explained simply: who can apply, what the job is, what it pays and how your career grows. Then study the syllabus, read the free study material and practise {len(Q)} questions with step-by-step solutions.</p>
-<div class="btns"><a class="btn" href="/eligibility-checker/">Check which exams you can apply for</a><a class="btn ghost" href="/study-material/">Free study material</a></div></div>
+<h1>Find the right <em>exam</em> for you. Prepare for free.</h1>
+<p class="lead">{len(ORDER)} government job exams, {len(ENT_ORDER)} entrance exams after 12th and {len(PG_ORDER)} exams after graduation, explained simply: who can apply, what it leads to and how to prepare. Then study the syllabus, read the free study material and practise {len(Q)} questions with step-by-step solutions.</p>
+<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
+<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div>
+<div class="btns"><a class="btn" href="#find">Find exams for me</a><a class="btn ghost" href="/study-material/">Free study material</a></div></div>
 <aside class="quick" aria-label="Exams by qualification"><h2>What have you passed?</h2><p>See every government exam open to you.</p>{quick}</aside>
 </div></section>
+{chooser_html()}
 <section id="exams"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam guides</p><h2>Explore exams by category</h2></div><p class="muted">Open a category to see its exams. Each guide covers eligibility, posts and salary, the job itself, career path and how selection works.</p></div>
 <div class="catlist">{cats}{ent_cat()}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
@@ -998,6 +1053,33 @@ def build_about():
 
 
 # ---------------------------------------------------------------- SITEMAP etc
+def search_kind(p):
+    if p.endswith('/syllabus/'): return 'Syllabus & pattern'
+    if p.endswith(f'/{UPD_SLUG}/'): return 'Admit card & result'
+    if p.startswith('/practice/'): return 'Practice'
+    if p.startswith('/study-material/'): return 'Study material'
+    return 'Exam guide' if p.strip('/') in [SLUG[k] for k in ALLX] else 'Page'
+
+
+def build_search():
+    alias = {}
+    for k in ALLX:
+        full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
+        extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
+                 'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'UPPC': 'uttar pradesh police'}.get(k, '')
+        alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
+    rows = []
+    for pth, (t, dsc) in SEARCH_IDX.items():
+        seg = pth.strip('/').split('/')[0]
+        rows.append({'t': t, 'u': pth, 'k': search_kind(pth), 'd': dsc[:140], 'a': alias.get(seg, '')})
+    open(os.path.join(ROOT, 'assets', 'search.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+    body = '''<section><div class="wrap stack" style="max-width:820px"><div><h1>Search</h1><p class="lead">Search every exam guide, syllabus, admit card and result page, practice topic and study book on A2Z Prep.</p></div>
+<form class="bigsearch" role="search" data-search data-full><label class="vh" for="ps-q">Search</label><input id="ps-q" name="q" type="search" placeholder="Try: NEET syllabus, SSC CGL salary, CLAT result" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ps-list" aria-autocomplete="list"><ul class="sres static" id="ps-list" role="listbox"></ul></form></div></section>'''
+    write('/search/', page('/search/', 'Search | A2Z Prep', 'Search A2Z Prep exam guides, syllabus, admit cards, results and practice questions.', body, crumbs=[('/', 'Home'), ('/search/', 'Search')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
+    PAGES.remove('/search/')
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -1008,5 +1090,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_study(); build_search(); build_meta()
     print(f'Built {len(PAGES)} pages')
