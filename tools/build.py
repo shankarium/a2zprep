@@ -64,8 +64,11 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 BOOKS = {k: f'/study-material/{v}-study-book.pdf' for k, v in SLUG.items() if os.path.exists(os.path.join(ROOT, 'study-material', f'{v}-study-book.pdf'))}
 import sys as _sys; _sys.path.insert(0, TOOLS)
-from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC
+from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS
 ENT_HUB = '/entrance-exams-after-12th/'
+ENT_HUB_PG = '/entrance-exams-after-graduation/'
+HUB = {'12': ENT_HUB, 'pg': ENT_HUB_PG}
+HUB_NAME = {'12': 'Entrance exams after 12th', 'pg': 'Exams after graduation'}
 for _k, _v in ENT.items():
     SLUG[_k], SHORT[_k], BODY[_k] = _v['slug'], _v['short'], 'Entrance'
 UPC = UPC + ENT_UPC
@@ -249,7 +252,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Exam categories</h2><ul>{foot_ex}</ul></div>
-<div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li></ul></div>
 <div><h2>Study</h2><ul><li><a href="/study-material/">Free study books (PDF)</a></li><li><a href="/syllabus/">Syllabus</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
@@ -390,7 +393,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     if k in ENT:
         sl = ENT[k]['slug']
-        return (f'<div class="uplinks"><a href="/{sl}/">Exam guide</a><a href="/{sl}/#pattern">Pattern &amp; syllabus</a><a href="{ENT_HUB}">All entrance exams after 12th</a></div>')
+        return (f'<div class="uplinks"><a href="/{sl}/">Exam guide</a><a href="/{sl}/#pattern">Pattern &amp; syllabus</a><a href="{HUB[ENT[k]["level"]]}">All {HUB_NAME[ENT[k]["level"]].lower()}</a></div>')
     subj = EXSUBJ[k][0]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
             + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + f'<a href="{subj_url(subj)}">Practice questions</a>' + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + '<a href="/eligibility-checker/">Am I eligible?</a></div>')
@@ -804,6 +807,7 @@ def build_levels():
         ]
         faq_html, faq_ld = faq_block(faqs)
         nice = {'10': '10th', '12': '12th', 'grad': 'Graduation'}[lv]
+        pg_panel = f'<div class="panel"><h2>Planning a master\'s, MBA or research?</h2><p style="margin-top:6px">After graduation you can also take CAT (MBA), GATE (M.Tech and PSU jobs), CUET PG, UGC NET and CSIR NET (lecturer and JRF), NEET PG and more. <a href="{ENT_HUB_PG}">See all exams after graduation →</a></p></div>'
         ent_panel = f'<div class="panel"><h2>Want to study further instead?</h2><p style="margin-top:6px">After 12th you can also take entrance exams for college: NEET (medicine), JEE (engineering), CUET (central universities) and CLAT (law). <a href="{ENT_HUB}">See all entrance exams after 12th →</a></p></div>'
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Find your exam</p><h1>Government Jobs After {nice}: Exams, Age Limit and Salary</h1>
@@ -811,7 +815,7 @@ def build_levels():
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="panel"><h2>Exams that need {label}</h2><div style="margin-top:8px">{table(need)}</div></div>
 {lower_html}
-{ent_panel if lv == '12' else ''}
+{ent_panel if lv == '12' else (pg_panel if lv == 'grad' else '')}
 <div class="panel"><h2>Check with your exact age and category</h2><p style="margin-top:6px">Age limits differ by category. <a href="/eligibility-checker/?q={lv}">Use the eligibility checker →</a></p></div>
 {faq_html}
 </div></section>'''
@@ -835,18 +839,22 @@ def ent_next(k):
 
 def ent_card(k):
     x = ENT[k]
-    return f'''<article class="card"><div class="top"><h3><a href="/{x["slug"]}/">{e(x["short"])}</a></h3><span class="badge t12">{e(x["stream"])}</span></div>
+    return f'''<article class="card"><div class="top"><h3><a href="/{x["slug"]}/">{e(x["short"])}</a></h3><span class="badge{' t12' if x['level'] == '12' else ''}">{e(x.get('badge') or x['stream'].split(' (')[0])}</span></div>
 <p>{e(first_sentence(x['forwhat']))}</p>
-<dl class="kv"><div><dt>Conducted by</dt><dd>{e(x["body"].split(" (")[0].replace("Consortium of National Law Universities", "NLU Consortium"))}</dd></div><div><dt>Mode</dt><dd>{e(x["mode"].split(" (")[0])}</dd></div><div><dt>Next</dt><dd>{e(ent_next(k))}</dd></div></dl>
+<dl class="kv"><div><dt>Conducted by</dt><dd>{e(x["body"].split(" (")[0].replace("Consortium of National Law Universities", "NLU Consortium").replace("National Board of Examinations in Medical Sciences", "NBEMS"))}</dd></div><div><dt>Mode</dt><dd>{e(x["mode"].split(" (")[0])}</dd></div><div><dt>Next</dt><dd>{e(ent_next(k))}</dd></div></dl>
 <div class="links"><a class="pri" href="/{x["slug"]}/">Exam guide</a><a href="/{x["slug"]}/#pattern">Pattern &amp; syllabus</a></div></article>'''
 
 
 def ent_cat():
-    names = ''.join(f'<span>{e(ENT[k]["short"])}</span>' for k in ENT_ORDER)
-    return (f'<details class="catsec" id="entrance"><summary><div class="cs-l"><span class="cs-ic" style="background:#0e7490">E</span><div><b>Entrance exams after 12th</b>'
-            f'<small>College admission tests for medicine, engineering, central universities and law.</small><div class="cs-names">{names}</div></div></div>'
-            f'<span class="cs-r"><em>{len(ENT_ORDER)} exams</em><i aria-hidden="true"></i></span></summary>'
-            f'<div class="cs-body"><div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div><p class="small" style="margin-top:12px"><a href="{ENT_HUB}">Open the entrance exams page →</a></p></div></details>')
+    out = ''
+    for lv, order, ic, col, desc in [('12', ENT_ORDER, 'E', '#0e7490', 'College admission tests for medicine, engineering, central universities and law.'),
+                                     ('pg', PG_ORDER, 'P', '#9333ea', 'MBA, M.Tech, M.Sc, MD/MS, LLM, lecturer (NET) and research fellowship exams.')]:
+        names = ''.join(f'<span>{e(ENT[k]["short"])}</span>' for k in order)
+        out += (f'<details class="catsec" id="entrance-{lv}"><summary><div class="cs-l"><span class="cs-ic" style="background:{col}">{ic}</span><div><b>{HUB_NAME[lv]}</b>'
+                f'<small>{desc}</small><div class="cs-names">{names}</div></div></div>'
+                f'<span class="cs-r"><em>{len(order)} exams</em><i aria-hidden="true"></i></span></summary>'
+                f'<div class="cs-body"><div class="grid3">{"".join(ent_card(k) for k in order)}</div><p class="small" style="margin-top:12px"><a href="{HUB[lv]}">Open the {HUB_NAME[lv].lower()} page →</a></p></div></details>')
+    return out
 
 
 def num_or_dash(v):
@@ -854,9 +862,10 @@ def num_or_dash(v):
 
 
 def build_entrance():
-    for k in ENT_ORDER:
+    for k in ENT_ORDER + PG_ORDER:
         x = ENT[k]
         sl = x['slug']
+        lv = x['level']; yr = x.get('yr', '2027'); hub = HUB[lv]
         facts = [('Full name', x['full']), ('Conducted by', x['body']), ('For admission to', x['forwhat']), ('Stream needed', x['stream']),
                  ('How often', x['freq']), ('Mode', x['mode']), ('Candidates', x['cands']), ('Official website', x['site'])]
         facts_h = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in facts)
@@ -878,32 +887,32 @@ def build_entrance():
         admit = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in x['admit'])
         tips = ''.join(f'<li>{e(t)}</li>' for t in x['tips'])
         srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in x['src'])
-        others = ''.join(f'<a class="chip" href="/{ENT[o]["slug"]}/">{e(ENT[o]["short"])}</a>' for o in ENT_ORDER if o != k)
+        others = ''.join(f'<a class="chip" href="/{ENT[o]["slug"]}/">{e(ENT[o]["short"])}</a>' for o in (ENT_ORDER if lv == '12' else PG_ORDER) if o != k)
         faq_html, faq_ld = faq_block(x['faq'])
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">Entrance exam after 12th</p><h1>{e(x["short"])} 2027: Exam Date, Eligibility, Pattern and Syllabus</h1>
+<div><p class="eyebrow">{"Entrance exam after 12th" if lv == "12" else "Exam after graduation"}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
 <p class="lead">{e(x["about"])}</p><p class="updated">Last updated {UPDATED}</p>
-<div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{ENT_HUB}">All entrance exams</a></div></div>
+<div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
-<div class="panel"><h2>{e(x["short"])} 2027 important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out.</p></div>
+<div class="panel"><h2>{e(x["short"])} {yr} important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out.</p></div>
 <div class="panel"><h2>Eligibility</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{elig}</tbody></table></div></div>
 <div class="panel" id="pattern"><h2>Exam pattern</h2>{stages}<p style="margin-top:10px">{e(x["pattern_note"])}</p></div>
 <div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
 <div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul></div>
 {faq_html}
-<div class="panel"><h2>Other entrance exams after 12th</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{ENT_HUB}">State CETs and more</a></div></div>
+<div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Always confirm dates and rules on the official website, {e(x["site"])}.</p></div>
 </div></section>'''
-        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': f'{x["short"]} 2027: Exam Date, Eligibility, Pattern and Syllabus', 'dateModified': UPDATED_ISO,
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': f'{x["short"]} {yr}: Exam Date, Eligibility, Pattern and Syllabus', 'dateModified': UPDATED_ISO,
               'author': {'@type': 'Organization', 'name': 'A2Z Prep'}, 'publisher': {'@type': 'Organization', 'name': 'A2Z Prep'}}
-        write(f'/{sl}/', page(f'/{sl}/', f'{x["short"]} 2027: Exam Date, Eligibility, Pattern & Syllabus | A2Z Prep',
-                              f'{x["short"]} 2027 guide: exam date, eligibility, exam pattern, marking scheme, syllabus and admission process. {first_sentence(x["forwhat"])}',
-                              body, crumbs=[('/', 'Home'), (ENT_HUB, 'Entrance exams after 12th'), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
+        write(f'/{sl}/', page(f'/{sl}/', f'{x["short"]} {yr}: Exam Date, Eligibility, Pattern & Syllabus | A2Z Prep',
+                              f'{x["short"]} {yr} guide: exam date, eligibility, exam pattern, marking scheme, syllabus and admission process. {first_sentence(x["forwhat"])}',
+                              body, crumbs=[('/', 'Home'), (hub, HUB_NAME[lv]), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
     # hub
     cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in COURSE_MAP)
     oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in OTHERS)
-    ups = ''.join(up_row(u) for u in sorted(ENT_UPC, key=lambda u: u['d']))
+    ups = ''.join(up_row(u) for u in sorted([u for u in ENT_UPC if ENT[u['code']]['level'] == '12'], key=lambda u: u['d']))
     faqs = [('Which entrance exams can I take after 12th?', 'The main all-India ones are NEET UG (medicine), JEE Main and JEE Advanced (engineering), CUET UG (central universities), CLAT (law) and NDA (defence officer). States also hold their own engineering entrance tests, such as KEAM, MHT CET and KCET.'),
             ('Which entrance exam is for MBBS?', 'NEET UG. Every MBBS and BDS seat in India, including AIIMS and JIPMER, is filled through NEET.'),
             ('Can I write entrance exams while in Class 12?', 'Yes. NEET, JEE Main, CUET and CLAT all accept students who are appearing in the Class 12 board exams that year.'),
@@ -911,7 +920,7 @@ def build_entrance():
     faq_html, faq_ld = faq_block(faqs)
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">After Class 12</p><h1>Entrance Exams After 12th: NEET, JEE, CUET, CLAT and More</h1>
-<p class="lead">Which entrance exam to take for which course, with 2027 dates, eligibility, exam pattern and syllabus. All free, in plain language.</p><p class="updated">Last updated {UPDATED}</p></div>
+<p class="lead">Which entrance exam to take for which course, with 2027 dates, eligibility, exam pattern and syllabus. All free, in plain language.</p><p class="updated">Last updated {UPDATED}</p><div class="chips" style="margin-top:10px"><a class="chip" href="{ENT_HUB_PG}">Finished graduation? Exams after graduation →</a></div></div>
 <div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div>
 <div class="panel"><h2>Which exam for which course?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You want</th><th>Take this exam</th></tr></thead><tbody>{cmap}</tbody></table></div></div>
 <div class="panel"><h2>Coming up</h2><ul class="uplist">{ups}</ul></div>
@@ -922,6 +931,28 @@ def build_entrance():
     write(ENT_HUB, page(ENT_HUB, 'Entrance Exams After 12th 2027: NEET, JEE, CUET, CLAT | A2Z Prep',
                         'Entrance exams after 12th for 2027: NEET UG, JEE Main, JEE Advanced, CUET UG, CLAT, state CETs and more, with dates, eligibility, pattern and syllabus.',
                         body, crumbs=[('/', 'Home'), (ENT_HUB, 'Entrance exams after 12th')], jsonld=[faq_ld], nav=ENT_HUB))
+    # after-graduation hub
+    cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in PG_COURSE_MAP)
+    oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in PG_OTHERS)
+    ups = ''.join(up_row(u) for u in sorted([u for u in ENT_UPC if ENT[u['code']]['level'] == 'pg'], key=lambda u: u['d']))
+    faqs = [('Which exams can I take after graduation?', 'For higher studies: CAT, XAT and CMAT (MBA), GATE (M.Tech, M.E. and PSU jobs), IIT JAM (M.Sc at IITs), CUET PG (central universities), NEET PG (MD/MS), CLAT PG (LLM), and UGC NET or CSIR NET for lecturer posts and research fellowships. For jobs: SSC CGL, bank PO, UPSC civil services and other government exams.'),
+            ('Which exam after graduation has the most candidates?', 'GATE (over 10 lakh registered in 2026) and UGC NET (7.7 lakh registered in the June 2026 session alone) are the largest, followed by CUET PG and CAT.'),
+            ('Which exam is for becoming a college lecturer?', 'UGC NET for humanities, social sciences, commerce and similar subjects, and CSIR NET for the sciences. State SET exams qualify you for lecturer posts within a state.'),
+            ('Can final-year students apply?', 'Yes. CAT, XAT, CMAT, GATE (from the third year), IIT JAM, CUET PG, UGC NET, CSIR NET and CLAT PG all accept final-year students.')]
+    faq_html, faq_ld = faq_block(faqs)
+    body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">After graduation</p><h1>Exams After Graduation: CAT, GATE, CUET PG, UGC NET, NEET PG and More</h1>
+<p class="lead">The major exams for a master\'s, MBA, M.Tech, MD/MS, LLM, lecturer posts and research fellowships, with 2026–27 dates, eligibility, exam pattern and syllabus.</p><p class="updated">Last updated {UPDATED}</p>
+<div class="chips" style="margin-top:10px"><a class="chip" href="/govt-jobs-after-graduation/">Government jobs after graduation →</a><a class="chip" href="{ENT_HUB}">Entrance exams after 12th →</a></div></div>
+<div class="grid3">{"".join(ent_card(k) for k in PG_ORDER)}</div>
+<div class="panel"><h2>Which exam for which goal?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You want</th><th>Take this exam</th></tr></thead><tbody>{cmap}</tbody></table></div></div>
+<div class="panel"><h2>Coming up</h2><ul class="uplist">{ups}</ul></div>
+<div class="panel"><h2>Other exams after graduation</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">Full guides for these are coming. Confirm dates on each official website.</p></div>
+{faq_html}
+</div></section>'''
+    write(ENT_HUB_PG, page(ENT_HUB_PG, 'Exams After Graduation 2027: CAT, GATE, CUET PG, UGC NET, NEET PG | A2Z Prep',
+                           'Exams after graduation: CAT, XAT, CMAT, GATE, IIT JAM, CUET PG, UGC NET, CSIR NET, NEET PG and CLAT PG, with dates, eligibility, pattern and syllabus.',
+                           body, crumbs=[('/', 'Home'), (ENT_HUB_PG, 'Exams after graduation')], jsonld=[faq_ld], nav=ENT_HUB))
 
 
 # ---------------------------------------------------------------- ABOUT + 404
