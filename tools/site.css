@@ -323,3 +323,4 @@ tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 .stile:hover{border-color:var(--navy)}
 .stile span{font-size:.82rem;color:var(--muted)}
 @media (max-width:640px){.cstep{grid-template-columns:1fr}.cnum{display:none}.cres{max-height:none}}
+.psecs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}.psecs .pick{white-space:nowrap;flex:0 0 auto;font-size:.9rem;padding:8px 14px}@media(min-width:760px){.psecs{position:sticky;top:64px;z-index:5;background:var(--bg);flex-wrap:wrap}}.psec h2{margin:28px 0 6px}.ptopic{font-size:1rem;color:var(--muted);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.05em}

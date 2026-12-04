@@ -132,3 +132,12 @@
     if(k==='q')q=b.getAttribute('data-q');else g=b.getAttribute('data-g');draw()})});
   draw();
 })();
+
+/* Exam practice page: filter by section */
+(function(){
+  var g=document.querySelector('.psecs');if(!g)return;
+  var bs=[].slice.call(g.querySelectorAll('.pick')),ss=[].slice.call(document.querySelectorAll('.psec'));
+  bs.forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-sec');
+    bs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
+    ss.forEach(function(s){s.hidden=!(v==='all'||s.getAttribute('data-sec')===v)})})});
+})();

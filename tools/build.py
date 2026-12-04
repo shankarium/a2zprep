@@ -322,6 +322,14 @@ def subj_url(s):
     return f'/practice/{SUBJ_SLUG[s]}/'
 
 
+def prac_url(k):
+    return f'/{SLUG[k]}/practice/'
+
+
+def prac_sec(q):
+    return q.get('sec') or SUBJ_NAME.get(q['s'], q['s'])
+
+
 def render_questions(qs, start=1):
     """Questions as HTML. Questions sharing a 'set' show their passage once."""
     out, i, n = [], 0, start
@@ -350,11 +358,10 @@ def one_q(q, n, strip_passage=False):
     opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{e(o)}</button></li>'
                    for i, o in enumerate(q['o']))
     lv = {'E': 'Easy', 'M': 'Moderate', 'H': 'Hard'}[q['l']]
-    exs = ', '.join(SHORT[x] for x in ORDER if x in q['ex'])
     sc = f'<div class="blk"><h4>Shortcut / remember</h4><p>{e(q["sc"])}</p></div>' if q.get('sc') else ''
     tr = f'<div class="blk t"><h4>Common trap</h4><p>{e(q["tr"])}</p></div>' if q.get('tr') else ''
     return f'''<article class="q" id="{e(q['id'].lower())}" data-a="{q['a']}">
-<div class="qmeta"><span class="tag">{e(q['t'])}</span><span class="lv">{lv}</span><span class="exs">For: {exs}</span></div>
+<div class="qmeta"><span class="tag">{e(q['t'])}</span><span class="lv">{lv}</span></div>
 <p class="qtext"><span class="qno">Q{n}.</span>{text}</p>
 <ol class="opts">{opts}</ol>
 <details class="sol"><summary>Show answer and solution</summary>
@@ -415,7 +422,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{subj_url(act[0])}">Practice questions</a>' if act else '') + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{BOOKS[k]}" download>Free study book (PDF)</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 def build_upcoming():
@@ -556,7 +563,7 @@ def build_home():
         cats += (f'<details class="catsec" id="{slug}"><summary><div class="cs-l"><span class="cs-ic" style="background:{colors[ci]}">{e(name[0])}</span><div><b>{e(name)} exams</b><small>{e(desc)}</small>'
                  f'<div class="cs-names">{names}</div></div></div><span class="cs-r"><em>{len(ks)} exam{"s" if len(ks) != 1 else ""}</em><i aria-hidden="true"></i></span></summary>'
                  f'<div class="cs-body"><div class="grid3">{"".join(exam_card(k) for k in ks)}</div><p class="small" style="margin-top:12px"><a href="/{slug}/">Open the {e(name)} exams page →</a></p></div></details>')
-    subj = ''.join(f'<a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}<span>{sum(q["s"] == s for q in Q)}</span></a>' for s in ACTIVE)
+    subj = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ALLX if qcount(k))
     comp = [('RRB NTPC', 1053), ('SSC CGL', 193), ('IBPS Clerk', 89)]
     mx = max(v for _, v in comp)
     bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
@@ -650,7 +657,7 @@ def build_guides():
         srcs = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in g['src'])
         faqs = guide_faqs(k)
         faq_html, faq_ld = faq_block(faqs)
-        subj_links = ''.join(f'<a class="chip" href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a>' for s in EXSUBJ[k] if s in ACTIVE)
+        subj_links = f'<a class="chip" href="{prac_url(k)}">{qcount(k)} {SHORT[k]} practice questions</a>' if qcount(k) else ''
         related = [x for x in ORDER if x != k and (BODY[x] == BODY[k] or G[x]['q'] == g['q'])][:4]
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         body = f'''<section style="padding-bottom:0"><div class="wrap">
@@ -743,7 +750,7 @@ def build_syllabus():
                 label = 'General Science and General Awareness'
             if k in ('KLDC', 'TNG4') and s == 'General Awareness':
                 label = 'General Knowledge and ' + ('Kerala' if k == 'KLDC' else 'Tamil Nadu') + ' GK'
-            subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{subj_url(s)}">Practise {e(SUBJ_NAME.get(s, s))} questions ({n} for {SHORT[k]}) →</a></p>' if s in ACTIVE else '') + '</div>'
+            subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{prac_url(k)}">Practise {SHORT[k]} {e(SUBJ_NAME.get(s, s))} questions ({n}) →</a></p>' if n else '') + '</div>'
         first = x['stages'][0]
         faqs = [
             (f'What is the exam pattern of {SHORT[k]}?', '; '.join(f'{st["name"]}: ' + ', '.join(f'{r[0]} ({r[1]} questions)' if r[1] else r[0] for r in st['rows']) for st in x['stages']) + '.'),
@@ -803,60 +810,47 @@ def build_study():
 
 # ---------------------------------------------------------------- PRACTICE
 def build_practice():
-    sub_blocks = ''
-    for s in ACTIVE:
-        qs = [q for q in Q if q['s'] == s]
-        tops = [(t, len(v)) for (ss, t), v in by_topic.items() if ss == s]
-        links = ''.join(f'<a href="{topic_url.get((s, t), subj_url(s) + "#" + slugify(t))}">{e(t)}<span>{n}</span></a>' for t, n in tops)
-        sub_blocks += f'<section><div class="wrap"><div class="sec-head"><h2><a href="{subj_url(s)}" style="color:inherit">{e(SUBJ_NAME.get(s, s))}</a></h2><span class="muted">{len(qs)} questions</span></div><div class="toc">{links}</div></div></section>'
-        # subject page
-        own = [(t, v) for (ss, t), v in by_topic.items() if ss == s and (ss, t) in topic_url]
-        small = [(t, v) for (ss, t), v in by_topic.items() if ss == s and (ss, t) not in topic_url]
-        toc = ''.join(f'<a href="{topic_url[(s, t)]}">{e(t)}<span>{len(v)}</span></a>' for t, v in own)
-        small_html = ''
-        n = 1
-        for t, v in small:
-            small_html += f'<h2 id="{slugify(t)}" style="margin:24px 0 12px">{e(t)}</h2><div class="stack">{render_questions(v, n)}</div>'
-            n += len(v)
-        exams_for = ', '.join(SHORT[k] for k in ALLX if s in EXSUBJ[k])
+    groups = [('Government job exams', ORDER), ('Entrance exams after 12th', ENT_ORDER), ('Exams after graduation', PG_ORDER)]
+    for k in ALLX:
+        qs = [q for q in Q if q.get('x') == k]
+        if not qs:
+            continue
+        secs = OrderedDict()
+        for q in qs:
+            secs.setdefault(prac_sec(q), OrderedDict()).setdefault(q['t'], []).append(q)
+        chips = '<button type="button" class="pick" data-sec="all" aria-pressed="true">All ({})</button>'.format(len(qs)) + ''.join(
+            f'<button type="button" class="pick" data-sec="{slugify(sn)}" aria-pressed="false">{e(sn)} ({sum(len(v) for v in tp.values())})</button>' for sn, tp in secs.items())
+        html, n = '', 1
+        for sn, tp in secs.items():
+            inner = ''
+            for t, v in tp.items():
+                inner += f'<h3 class="ptopic">{e(t)}</h3><div class="stack">{render_questions(v, n)}</div>'
+                n += len(v)
+            html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{inner}</section>'
+        levels = {l: sum(q['l'] == l for q in qs) for l in 'EMH'}
+        yr = SYEAR.get(k, '2026')
         body = f'''<section><div class="wrap">
-<h1>{e(SUBJ_NAME.get(s, s))} Practice Questions with Solutions</h1>
-<p class="lead">{len(qs)} free {e(SUBJ_NAME.get(s, s))} questions for {exams_for}, each with a step-by-step solution, a shortcut and the common trap. Pick a topic.</p>
-<p class="updated">Last updated {UPDATED}</p>
-<div class="toc" style="margin-top:20px">{toc}</div>
-{f'<h2 style="margin-top:30px">More {e(SUBJ_NAME.get(s, s))} topics</h2><p class="muted" style="margin-top:6px">Tap an option to check your answer, or open the solution.</p>' if small else ''}
-{small_html}
-{SCORE if small else ''}
-</div></section>'''
-        write(subj_url(s), page(subj_url(s), f'{SUBJ_NAME.get(s, s)} Questions with Solutions | A2Z Prep',
-                                f'Free {SUBJ_NAME.get(s, s)} practice questions for {exams_for}: {len(qs)} questions across {len(tops)} topics with step-by-step solutions and shortcuts.',
-                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s))], nav='/practice/'))
-        # topic pages
-        for t, v in own:
-            exs = [SHORT[k] for k in ALLX if any(k in q['ex'] for q in v)]
-            others = [(tt, vv) for tt, vv in own if tt != t][:8]
-            more = ''.join(f'<a href="{topic_url[(s, tt)]}">{e(tt)}<span>{len(vv)}</span></a>' for tt, vv in others)
-            levels = {l: sum(q['l'] == l for q in v) for l in 'EMH'}
-            body = f'''<section><div class="wrap">
-<p class="eyebrow">{e(SUBJ_NAME.get(s, s))}</p>
-<h1>{e(t)} Questions with Solutions</h1>
-<p class="lead">{len(v)} {e(t.lower())} questions in the style of {", ".join(exs)}, with step-by-step solutions, shortcuts and common traps. {", ".join(f"{n} {w}" for n, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if n)}.</p>
+<p class="eyebrow">{e(SHORT[k])} practice</p>
+<h1>{e(SHORT[k])} Practice Questions with Solutions</h1>
+<p class="lead">{len(qs)} original questions written only for {e(SHORT[k])}, following its official syllabus and the question types of its previous papers. Each has a step-by-step solution, a shortcut and the common trap. {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
 <p class="updated">Last updated {UPDATED} · Tap an option to check your answer</p>
-<div class="stack" style="margin-top:20px">{render_questions(v)}</div>
+<div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
+<div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>
+{html}
 {SCORE}
-<h2 style="margin:32px 0 12px">More {e(SUBJ_NAME.get(s, s))} topics</h2><div class="toc">{more}</div>
 </div></section>'''
-            url = topic_url[(s, t)]
-            write(url, page(url, f'{t} Questions with Solutions | A2Z Prep',
-                            f'Free {t.lower()} practice questions for {", ".join(exs)} with step-by-step solutions, shortcuts and common traps. {len(v)} questions.',
-                            body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s)), (url, t)], nav='/practice/'))
-    by_exam = ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ORDER)
-    body = f'''<section style="padding-bottom:0"><div class="wrap"><h1>Free Practice Questions with Solutions</h1>
-<p class="lead">{len(Q)} original questions written to match recent papers of {EXAM_LIST}. Every answer is explained: the method, a faster shortcut and the trap most people fall into.</p>
-<p class="updated">Last updated {UPDATED}</p>
-<h2 style="margin-top:24px;font-size:1.1rem">By exam (syllabus with practice links)</h2><div class="toc" style="margin-top:10px">{by_exam}</div></div></section>{sub_blocks}'''
-    write('/practice/', page('/practice/', 'Free Practice Questions with Solutions | A2Z Prep',
-                             f'{len(Q)} free practice questions for SSC, Railway, Bank, CTET, Agniveer and state exams: quant, reasoning, English, GK, computer and pedagogy, with step-by-step solutions.',
+        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
+                                f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
+                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (prac_url(k), SHORT[k])], nav='/practice/'))
+    blocks = ''
+    for name, ks in groups:
+        items = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ks if qcount(k))
+        blocks += f'<h2 style="margin-top:26px">{e(name)}</h2><div class="toc" style="margin-top:12px">{items}</div>'
+    body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
+<p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. No question is shared between exams. Every answer has the method, a shortcut and the common trap.</p>
+<p class="updated">Last updated {UPDATED}</p>{blocks}</div></section>'''
+    write('/practice/', page('/practice/', 'Free Practice Questions for Every Exam | A2Z Prep',
+                             f'{len(Q)} free exam-specific practice questions for SSC, Railway, Bank, UPSC, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more, with solutions.',
                              body, crumbs=[('/', 'Home'), ('/practice/', 'Practice')], nav='/practice/'))
 
 
@@ -974,7 +968,7 @@ def build_entrance():
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
 <div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
 <div class="btns" style="margin-top:12px"><a class="btn" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
-<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {e(x["short"])}, by subject:</p><div class="chips" style="margin-top:8px">{"".join(f'<a class="chip" href="{subj_url(sj)}">{e(SUBJ_NAME.get(sj, sj))}</a>' for sj in EXSUBJ[k] if sj in ACTIVE)}</div></div>
+<p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p></div>
 {upbox(k)}{papers_html(k)}
 {faq_html}
 <div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>

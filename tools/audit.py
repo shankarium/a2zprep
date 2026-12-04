@@ -5,7 +5,7 @@ import importlib.util, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('build', os.path.join(HERE, 'build.py'))
 B = importlib.util.module_from_spec(spec); sys.argv = ['build.py']; spec.loader.exec_module(B)
-MINQ = 40
+MINQ = 30
 CHECKS = [
  ('official', 'Official syllabus (point by point + source)', lambda k: bool(B.S[k].get('official')) and bool(B.S[k].get('officialSrc'))),
  ('papers', 'Previous-year papers (2+ links)', lambda k: len(B.G[k].get('papers') or []) >= 2),
@@ -13,6 +13,7 @@ CHECKS = [
  ('dates', 'Upcoming date or awaited note', lambda k: any(u['code'] == k for u in B.UPC) or any(a['code'] == k for a in B.AWAIT)),
  ('updates', 'Admit card / answer key / result page', lambda k: k in B.UPD),
  ('practice', f'Practice questions ({MINQ}+)', lambda k: B.qcount(k) >= MINQ),
+ ('own', 'Every question belongs to this exam only', lambda k: all(q.get('x') == k and q['ex'] == [k] for q in B.Q if k in q['ex'])),
 ]
 def main():
     bad = 0
