@@ -58,7 +58,10 @@
   });
 
   var onLogin = !!document.getElementById('login');
-  if (onLogin || books.length || hasToken()) user().then(header).catch(function () {}); else header(null);
+  var locked = document.querySelector('[data-locked]');
+  document.querySelectorAll('[data-signin]').forEach(function (a) { a.href = '/login/?next=' + encodeURIComponent(location.pathname + location.search); });
+  function gate(u) { document.documentElement.classList.toggle('a2z-in', !!u); }
+  if (onLogin || books.length || locked || hasToken()) user().then(function (u) { header(u); gate(u); }).catch(function () { gate(null); }); else { header(null); gate(null); }
   if (!onLogin) return;
 
   // ---------------- login page
@@ -70,6 +73,7 @@
       form.hidden = true; signed.hidden = false;
       document.getElementById('l-email').textContent = u.email || '';
       if (book) { document.getElementById('l-status').textContent = 'Starting your download…'; download(book).then(function () {}); }
+      else if (qs('next')) { document.getElementById('l-status').textContent = 'Taking you back…'; location.replace(next); }
     } else { form.hidden = false; signed.hidden = true; }
   }
   sb().then(function (c) {
@@ -87,9 +91,9 @@
     ev.preventDefault();
     email = document.getElementById('l-mail').value.trim();
     msg.textContent = 'Sending code…';
-    sb().then(function (c) { return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }); }).then(function (r) {
+    sb().then(function (c) { var back = location.origin + '/login/?next=' + encodeURIComponent(next) + (book ? '&book=' + encodeURIComponent(book) : ''); return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: back } }); }).then(function (r) {
       if (r.error) { msg.textContent = r.error.message; return; }
-      msg.textContent = 'We sent a 6-digit code to ' + email + '. It may take a minute; check spam too.';
+      msg.textContent = 'Check your email (' + email + '). Tap the sign-in link in it on this device, or type the 6-digit code if the email shows one. It may take a minute; check spam too.';
       step1.hidden = true; step2.hidden = false; document.getElementById('l-code').focus();
     });
   });

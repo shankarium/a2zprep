@@ -70,6 +70,7 @@ _AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
 AUTH = json.load(open(_AP)) if os.path.exists(_AP) else None
 BOOKDIR = os.path.join(ROOT, 'tools', 'books', 'out') if AUTH else os.path.join(ROOT, 'study-material')
 ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
+AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//')[1].split('.')[0] + "-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>") if AUTH else ''
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
@@ -283,7 +284,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">{AUTHHEAD}
 {ld_html}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -867,6 +868,21 @@ def _md_split(text):
     return title, parts[0].strip(), secs
 
 
+def _split_preview(h, words=90):
+    """First top-level blocks (about `words` words) stay open; the rest is for signed-in readers."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(h, 'html.parser')
+    blocks = [str(x) for x in soup.contents if str(x).strip()]
+    pre, n = [], 0
+    for b in blocks:
+        if pre and n >= words:
+            break
+        pre.append(b)
+        n += len(re.sub('<[^>]+>', ' ', b).split())
+    rest = blocks[len(pre):]
+    return ''.join(pre), ''.join(rest)
+
+
 def _plain(h, n=155):
     t = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', h))).strip()
     return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
@@ -956,16 +972,28 @@ def build_reader():
                     bk[b] = [nbooks[b], order[j - 1] if j else '', titles.get(order[j - 1], '') if j else '',
                              order[j + 1] if j + 1 < len(order) else '', titles.get(order[j + 1], '') if j + 1 < len(order) else '', j + 1, len(order)]
             side = ''.join(f'<li><a href="{x["url"]}"' + (' aria-current="page"' if k == i else '') + f'>{e(x["title"])}</a></li>' for k, x in enumerate(ss))
+            ld = None
+            if AUTH:
+                pre, rest = _split_preview(s['html'])
+                lockcard = ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full topic</h2>'
+                            '<p>A2Z Prep notes are free. Sign in once with your Google account to read every topic for every exam.</p>'
+                            f'<a class="btn" href="/login/?next={s["url"]}" data-signin>Continue with Google</a></div>')
+                body_html = pre + (f'<div class="locked" data-locked>{rest}</div>{lockcard}' if rest else '')
+                ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': s['title'], 'isAccessibleForFree': False,
+                       'publisher': {'@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE},
+                       'hasPart': {'@type': 'WebPageElement', 'isAccessibleForFree': False, 'cssSelector': '.locked'}}] if rest else None
+            else:
+                body_html = s['html']
             inbooks = ''.join(f'<a href="/study-material/{b}/">{e(nbooks[b])}</a>' for b in bk)
             inb = f'<p class="small muted inb">These notes are part of the free study material for: {inbooks}</p>' if inbooks else ''
             body = (f"<section><div class=\"wrap reader\" data-books='{e(json.dumps(bk, ensure_ascii=False))}'>"
                     f"<aside class=\"rtoc\"><details open><summary>{e(c['title'])}</summary><ol>{side}</ol>"
                     f"<p class=\"small\"><a href=\"/study/{c['slug']}/\">Chapter overview</a> · <a href=\"/study/\">All notes</a></p></details></aside>"
                     f"<article class=\"prose\"><p class=\"eyebrow\"><a href=\"/study/{c['slug']}/\">{e(c['title'])}</a> · topic {i + 1} of {len(ss)}</p>"
-                    f"<div class=\"bookbar\" hidden></div><h1>{e(s['title'])}</h1>{s['html']}"
+                    f"<div class=\"bookbar\" hidden></div><h1>{e(s['title'])}</h1>{body_html}"
                     f"<nav class=\"pn\" aria-label=\"Previous and next topic\">{pn}</nav>{inb}</article></div></section>")
             write(s['url'], page(s['url'], f"{s['title']} | {c['title']} Notes | A2Z Prep", _plain(s['html']), body,
-                                 crumbs=[('/', 'Home'), ('/study/', 'Study notes'), (f"/study/{c['slug']}/", c['title']), (s['url'], s['title'])], nav='/study-material/'))
+                                 crumbs=[('/', 'Home'), ('/study/', 'Study notes'), (f"/study/{c['slug']}/", c['title']), (s['url'], s['title'])], jsonld=ld, nav='/study-material/'))
         lst = ''.join(f'<li><a href="{x["url"]}">{e(x["title"])}</a></li>' for x in ss)
         body = (f"<section><div class=\"wrap prose\" style=\"max-width:860px\"><p class=\"eyebrow\">Study notes</p><h1>{e(c['title'])}</h1>{c['intro']}"
                 f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>"
@@ -1315,19 +1343,21 @@ def build_login():
         return
     body = '''<section><div class="wrap" style="max-width:520px"><div class="panel" id="login">
 <h1 style="font-size:1.6rem">Sign in to A2Z Prep</h1>
-<p class="lead" style="font-size:1rem">Free account. Sign in once to download every study book; practice questions stay open to all.</p>
+<p class="lead" style="font-size:1rem">Free account. Sign in once to read every study note for every exam; practice questions stay open to all.</p>
 <div id="l-form">
 <button class="btn" type="button" id="l-google" style="width:100%;margin-top:14px">Continue with Google</button>
-<p class="muted small" style="text-align:center;margin:14px 0 6px">or sign in with your email</p>
+<div id="l-emailbox"><p class="muted small" style="text-align:center;margin:14px 0 6px">or sign in with your email</p>
 <form id="l-step1" class="stack" style="gap:8px"><label for="l-mail">Email address</label><input id="l-mail" type="email" required autocomplete="email" placeholder="you@example.com" class="inp"><button class="btn ghost" type="submit">Email me a sign-in link</button></form>
 <form id="l-step2" class="stack" style="gap:8px" hidden><label for="l-code">6-digit code (if your email shows one)</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="inp"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="l-back">Use a different email</button></form>
-<p id="l-msg" class="small" role="status" style="margin-top:8px"></p>
+<p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
 </div>
 <div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p id="l-status" class="small"></p>
 <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="l-continue">Continue</button><button class="btn ghost" type="button" id="l-out">Sign out</button></div></div>
 <p class="muted small" style="margin-top:16px">We use your email only to run your account and, if you agree later, to send exam alerts. We never share it.</p>
 </div></div></section>'''
-    write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to download free A2Z Prep study books.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
+    if not AUTH.get('email'):
+        body = body.replace('<div id="l-emailbox">', '<div id="l-emailbox" hidden>')
+    write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to read free A2Z Prep study notes.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
     PAGES.remove('/login/')
 
 

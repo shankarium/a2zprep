@@ -58,7 +58,10 @@
   });
 
   var onLogin = !!document.getElementById('login');
-  if (onLogin || books.length || hasToken()) user().then(header).catch(function () {}); else header(null);
+  var locked = document.querySelector('[data-locked]');
+  document.querySelectorAll('[data-signin]').forEach(function (a) { a.href = '/login/?next=' + encodeURIComponent(location.pathname + location.search); });
+  function gate(u) { document.documentElement.classList.toggle('a2z-in', !!u); }
+  if (onLogin || books.length || locked || hasToken()) user().then(function (u) { header(u); gate(u); }).catch(function () { gate(null); }); else { header(null); gate(null); }
   if (!onLogin) return;
 
   // ---------------- login page
@@ -70,6 +73,7 @@
       form.hidden = true; signed.hidden = false;
       document.getElementById('l-email').textContent = u.email || '';
       if (book) { document.getElementById('l-status').textContent = 'Starting your download…'; download(book).then(function () {}); }
+      else if (qs('next')) { document.getElementById('l-status').textContent = 'Taking you back…'; location.replace(next); }
     } else { form.hidden = false; signed.hidden = true; }
   }
   sb().then(function (c) {

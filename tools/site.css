@@ -359,3 +359,8 @@ a[aria-busy=true]{opacity:.6;pointer-events:none}
 .chlist{margin-left:1.4em}.chlist li{margin:6px 0}
 table.cov td,table.cov th{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 @media(max-width:900px){.reader{grid-template-columns:1fr;gap:16px}.rtoc{position:static;max-height:none}.pn{flex-direction:column}.pn .nx{text-align:left}}
+/* notes behind free sign-in */
+html:not(.a2z-in) .locked{display:none}
+html.a2z-in .lockcard{display:none}
+.lockcard{position:relative;margin:8px 0 24px;padding:22px 22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:center;box-shadow:0 -40px 40px -10px var(--bg)}
+.lockcard h2{font-size:1.2rem;margin:0 0 6px}.lockcard p{margin:0 0 14px;color:var(--muted)}
