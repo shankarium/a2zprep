@@ -1,6 +1,6 @@
 # Current Affairs: A Framework for the Exam
 
-Current events of national and international importance supply the largest single block of General Awareness questions, often 10 to 12 of 40 in CBT 1. Because the news changes every month, a printed book cannot list the facts you will be asked. What it can give you is the framework: which categories of news are asked, what static background each one needs, and how to keep up without wasting time.
+Current events of national and international importance supply the largest single block of General Awareness questions, often 10 to 12 of 40 in CBT 1. Because the news changes every month, this chapter does two things. It gives the framework: which categories of news are asked, what static background each one needs, and how to keep up without wasting time. It then adds a short, sourced digest for each recent month, newest first, with the facts most likely to be asked.
 
 ## Categories Examiners Use
 
@@ -22,3 +22,44 @@ Current events of national and international importance supply the largest singl
 - Revise each monthly page every week. In the last fortnight before the exam, revise only these pages for current affairs.
 - Concentrate on the six to eight months before the exam; railway papers rarely go further back.
 - Link every new fact to its static anchor in this book. A question on a new RBI Governor can also ask when the RBI was founded; a question on a new satellite can ask about Sriharikota.
+
+## Current Affairs Digest: November 2026
+
+Facts checked against news reports and official releases as of 5 December 2026.
+
+- **Economy:**
+    - **Retail inflation (CPI) for October 2026 rose to 6.09%**, above the RBI's upper tolerance limit of 6% for the first time in about two years; food inflation was 8.94% (MoSPI, 12 November).
+    - **RBI, 4 December 2026:** the Monetary Policy Committee raised the **repo rate by 50 basis points to 6%**, keeping the stance at "calibrated tightening".
+- **Defence:** on **4 November 2026** the Union Cabinet approved a **two-year "second tour of duty" for Agniveers** who are not among the 25% retained after four years. Willing Agniveers who meet the criteria can then be enrolled as regular soldiers, so service can run to six years, with higher pay and a larger Seva Nidhi in the extra years.
+- **Rankings:** **Swachh Survekshan 2025–26** (awards presented by President Droupadi Murmu on 11 November): **Navi Mumbai** was ranked India's cleanest city, followed by **Surat** and **Vijayawada**. Indore, which had topped the survey for eight years in a row, was placed in a separate category.
+- **Awards:** the **Booker Prize 2026** went to **M. John Harrison** (UK) for *The End of Everything*.
+- **International:**
+    - **COP31**, the UN climate conference, opened in **Antalya, Türkiye**, on 9 November 2026; under a hosting deal, **Australia** led the negotiations.
+    - **The Bahamas** became the **116th member of the International Solar Alliance** at the ISA's Ninth Assembly. (The ISA was launched by India and France in 2015; headquarters Gurugram.)
+    - The **Commonwealth Heads of Government Meeting (CHOGM) 2026** was hosted by **Antigua and Barbuda** in St John's; External Affairs Minister S. Jaishankar represented India.
+
+## Current Affairs Digest: October 2026
+
+- **Economy and trade:**
+    - **RBI, October 2026:** the MPC raised the **repo rate by 25 basis points, from 5.25% to 5.50%**, starting a new rate-hike cycle and changing its stance to "calibrated tightening".
+    - **The India–New Zealand Free Trade Agreement came into force on 20 October 2026**, giving Indian exports duty-free access to New Zealand.
+- **Appointments:** **Air Chief Marshal Ashutosh Dixit** took charge as the **29th Chief of the Air Staff** at the end of October 2026, succeeding Air Chief Marshal A. P. Singh.
+- **Nobel Prizes 2026:**
+
+| Field | Laureate(s) | For |
+|---|---|---|
+| Physiology or Medicine | Karl Deisseroth, Peter Hegemann, Georg Nagel | light-gated ion channels and optogenetics |
+| Physics | Francis Halzen | the IceCube Neutrino Observatory and high-energy neutrinos from space |
+| Chemistry | Henri B. Kagan, Kenso Soai | non-linear effects and autocatalysis in asymmetric synthesis |
+| Literature | Anne Carson (Canada) | poetry and prose drawing on classical traditions |
+| Peace | Navi Pillay (South Africa) | work for human rights and international justice |
+| Economic Sciences | Robert E. Hall, Michael Woodford | foundations of macroeconomic stabilisation |
+
+- **Sports:**
+    - **Asian Games 2026, Aichi–Nagoya (Japan)**, ended on 4 October: **India finished 4th with 85 medals (21 gold, 27 silver, 37 bronze)**. Shooter Neeru Dhanda, who won two golds, was India's flag-bearer at the closing ceremony.
+    - **Asian Para Games 2026:** India won a record **114 medals, including 30 gold**, its best ever haul.
+    - **Manisha Bhanwala** became the **first Indian woman to win gold at the senior World Wrestling Championships** (59 kg freestyle).
+
+!!! note "How to use the monthly digests"
+    Learn each fact with its static anchor: the repo rate with what the MPC is, COP31 with the UNFCCC, the ISA with its founding, the Nobel Prizes with their fields. Questions often pair a new fact with an old one. For exams more than six months away, older digests matter less than the latest two or three.
+
