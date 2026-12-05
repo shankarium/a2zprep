@@ -247,7 +247,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Upcoming exams')]
+       ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Upcoming exam prep')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -267,7 +267,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exams</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exams' else '<span class="nlg">Entrance exams</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exam prep</span><span class="nsm">Upcoming exam prep</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance exams</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -310,7 +310,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exam prep</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -489,7 +489,7 @@ def build_upcoming():
 </div></section>'''
     write('/upcoming-exams/', page('/upcoming-exams/', f'Upcoming Govt & Entrance Exams {mk[0][:3]} {mk[0][-4:]} – {mk[-1][:3]} {mk[-1][-4:]} | A2Z Prep',
                                    'Upcoming exam dates: CLAT, JEE Main, NEET, CUET, SSC GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
-                                   body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exams')], jsonld=[faq_ld], nav='/upcoming-exams/'))
+                                   body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exam prep')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 
 # ---------------------------------------------------------------- EXAM UPDATES (admit card, answer key, result)
