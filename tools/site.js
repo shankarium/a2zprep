@@ -308,3 +308,38 @@
       window.open('https://ig.me/m/a2zprep.in','_blank','noopener')};
     try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){out.select();go(false)})}catch(e){out.select();go(false)}});
 })();
+
+/* State filter: on hub pages, show all-India exams plus the chosen state's exams only (choice kept in this browser) */
+(function(){
+  var bars=[].slice.call(document.querySelectorAll('.stbar'));if(!bars.length)return;
+  var M;try{M=JSON.parse(bars[0].getAttribute('data-map'))}catch(e){return}
+  var KEY='a2z-state',cur='';try{cur=localStorage.getItem(KEY)||''}catch(e){}
+  var main=document.getElementById('main')||document.body,busy=false;
+  function stOf(h){for(var s in M.pre)for(var i=0;i<M.pre[s].length;i++)if(h.indexOf(M.pre[s][i])===0)return s;return ''}
+  function seg(h){var m=/^\/([^\/?#]+)\//.exec(h);return m?m[1]:''}
+  function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML}
+  function apply(){
+    busy=true;
+    [].forEach.call(main.querySelectorAll('[data-sthide]'),function(el){el.removeAttribute('data-sthide')});
+    if(cur){
+      [].forEach.call(main.querySelectorAll('a[href^="/"]'),function(a){
+        if(a.closest('.stbar'))return;var h=a.getAttribute('href'),s=stOf(h);if(!s||s===cur)return;
+        var u=a.closest('li,article,.card,.mk-card,tr')||a;
+        if(u!==a&&[].some.call(u.querySelectorAll('a[href^="/"]'),function(b){var hb=b.getAttribute('href');return M.ex.indexOf(seg(hb))>=0&&!stOf(hb)}))u=a;
+        u.setAttribute('data-sthide','1')});
+      [].forEach.call(main.querySelectorAll('h2,h3'),function(h){var n=h.nextElementSibling;
+        if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1')});
+    }
+    var n=cur?(M.n[cur]||0):0,html;
+    if(!cur)html='Pick your state to see all-India exams plus your state\'s exams only.';
+    else if(n)html='Showing all-India exams plus '+esc(cur)+' exams. <button type="button" class="stclr">Show all states</button>';
+    else html='We do not cover any '+esc(cur)+'-only exams yet, so you see all-India exams. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>';
+    bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=html;
+      var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
+    setTimeout(function(){busy=false},0);
+  }
+  function set(v){cur=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}apply()}
+  bars.forEach(function(b){b.querySelector('select').addEventListener('change',function(){set(this.value)})});
+  apply();
+  if(window.MutationObserver){var t;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(apply,60)}).observe(main,{childList:true,subtree:true})}
+})();

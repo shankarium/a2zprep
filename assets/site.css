@@ -592,3 +592,14 @@ details.mk-passage{max-height:none}
 .fbstrip{padding-block:18px;border-top:1px solid var(--line);background:var(--surface);margin-top:28px}
 .fbstrip .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .fbstrip p{margin:0;min-width:0;flex:1 1 260px}
+
+/* State filter bar */
+[data-sthide]{display:none!important}
+.stwrap{padding-top:14px}
+.stbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stbar label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stbar label svg{color:var(--navy)}
+.stbar select{width:auto;max-width:100%;min-width:0;flex:1 1 180px;padding-block:8px}
+.stmsg{flex:1 1 260px;min-width:0;color:var(--muted)}
+.stclr{font:inherit;background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;cursor:pointer}
+.paths-sec .stbar{margin-top:12px}

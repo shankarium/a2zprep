@@ -290,6 +290,33 @@ IG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_ICON}<span>Follow @a2zprep.in</span></a>'
 
 
+# State filter: exams that only people of one state can sit (or that are for one state's jobs).
+STATE_OF = {'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh'}
+STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-']}
+STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
+          'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
+          'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal']
+UTS = ['Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir',
+       'Ladakh', 'Lakshadweep', 'Puducherry']
+
+
+def stbar():
+    pre, n = {}, {}
+    for k, st in STATE_OF.items():
+        sl = SLUG[k]
+        ps = [f'/{sl}/', f'/mock-tests/{sl}-']
+        if WEBBOOK_OF.get(k):
+            ps.append(f'/study-material/{WEBBOOK_OF[k]}/')
+        pre.setdefault(st, []).extend(ps + STATE_EXTRA.get(st, []))
+        n[st] = n.get(st, 0) + 1
+    data = html.escape(json.dumps({'pre': pre, 'n': n, 'ex': sorted(set(SLUG.values()))}), quote=True)
+    opt = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
+    return (f'<div class="stbar" data-map="{data}"><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Your state</label>'
+            f'<select id="st-sel"><option value="">All of India (show every state)</option><optgroup label="States">{opt(STATES)}</optgroup>'
+            f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select><span class="stmsg small" aria-live="polite">Pick your state to see all-India exams plus your state\'s exams only.</span></div>')
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
     url = SITE + path
     if path not in ('/404.html', '/search/'):
@@ -336,6 +363,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {ACCT}</div></header>
 {crumbh}
 <main id="main">
+{('<div class="wrap stwrap">' + stbar() + '</div>') if path in STBAR_PAGES else ''}
 {body}
 </main>
 {'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from={quote(path)}">Request it</a></div></aside>'}
@@ -707,7 +735,7 @@ def build_home():
 </div></section>
 <section class="acts-sec"><div class="wrap"><h2>What do you want to do?</h2><div class="acts">{acts}</div></div></section>
 <section class="igsec"><div class="wrap"><a class="igcard" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span class="igtx"><b>A quiz Reel every evening at 7 pm</b><span>GK, maths tricks, reasoning and English in 20 seconds. Follow @a2zprep.in on Instagram.</span></span><span class="btn">Follow</span></a><p class="small muted" style="margin-top:8px">Need an exam or topic we do not cover yet? <a href="/request/">Request it here</a>.</p></div></section>
-<section class="paths-sec"><div class="wrap">{paths}</div></section>
+<section class="paths-sec"><div class="wrap">{stbar()}{paths}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
 <section><div class="wrap homecta">
@@ -726,6 +754,10 @@ def build_home():
     write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
                     'Free preparation for government and bank job exams (SSC, Railway, Bank, UPSC, Defence, Teaching, State) and admission exams after 12th and graduation (NEET, JEE, CUET, CLAT, CAT, GATE). Guides, study material and practice.',
                     body, jsonld=ld, nav='/'))
+
+
+STBAR_PAGES = {'/exams/', '/upcoming-exams/', '/mock-tests/', '/practice/', '/study-material/', '/syllabus/', '/eligibility-checker/'} \
+    | {f'/{v[0]}/' for v in CAT.values()} | {f'/{v[0]}/' for v in LEVELS.values()}
 
 
 def build_categories():
