@@ -20,23 +20,23 @@ UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
-         'KLDC', 'TNG4', 'UPPC', 'BPSC']
+         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'ESE']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce',
+        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese',
         'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
         'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE',
+         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE',
          'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
          'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State',
+        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil',
         'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
@@ -45,7 +45,7 @@ CAT = OrderedDict([
     ('SSC', ('ssc-exams', 'SSC', 'Central government jobs through the Staff Selection Commission, from 10th-pass to graduate level.')),
     ('Railways', ('railway-exams', 'Railways', 'Indian Railways jobs: clerks, station masters, loco pilots, technicians and engineers.')),
     ('Banking', ('bank-exams', 'Banking', 'Clerk and officer jobs in SBI, public sector banks and regional rural banks.')),
-    ('Civil', ('civil-services-exams', 'Civil services', 'IAS, IPS, IFS and other top services through UPSC.')),
+    ('Civil', ('civil-services-exams', 'Civil services', 'IAS, IPS, IFS, engineering services and other top services through UPSC.')),
     ('Teaching', ('teaching-exams', 'Teaching', 'Teacher eligibility for Kendriya Vidyalayas, Navodaya Vidyalayas and other schools.')),
     ('Defence', ('defence-exams', 'Defence', 'Officer and Agniveer entries into the Army, Navy and Air Force.')),
     ('State', ('state-government-exams', 'State government', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
@@ -62,9 +62,16 @@ QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
-          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE],
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
+# exam-specific topic chips on syllabus pages where the generic subject topics do not fit
+EXTOP = {('CAF', 'Quantitative Aptitude'): 'Ratio and proportion · Indices and logarithms · Equations and inequalities · Mathematics of finance · Permutations and combinations · Sequences and series · Sets, relations and functions · Basics of calculus · Statistical description of data · Central tendency and dispersion · Probability · Theoretical distributions · Correlation and regression · Index numbers',
+         ('CAF', 'General Awareness'): 'Introduction to business economics · Demand and supply · Production and cost · Price determination in markets · National income · Business cycles · Public finance · Money market · International trade · Indian economy',
+         ('ESE', 'General Awareness'): 'Current issues of national and international importance · Design, drawing and safety · Standards and quality practices · Energy and environment · Project management · Material science · Ethics and values in engineering',
+         ('ESE', 'Mathematics'): 'Linear algebra · Calculus · Differential equations · Complex variables · Probability and statistics · Numerical methods',
+         ('ESE', 'Reasoning'): 'Engineering aptitude · Logical reasoning · Analytical ability · Series, coding and arrangements',
+         ('ESE', 'Computer'): 'ICT tools in engineering · Networking and the internet · E-governance and digital services · Data, cloud and cyber security'}
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 # Sign-in: when tools/auth.json exists, books live in a private Supabase bucket (local copies in tools/books/out, not published)
 _AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
@@ -75,7 +82,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -157,6 +164,8 @@ FIND = [
     dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=32),
     dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=25),
     dict(code='BPSC', label='BPSC CCE: Deputy Collector, DSP and other posts (Bihar)', q='grad', min=20, max=37),
+    dict(code='ESE', label='UPSC Engineering Services (ESE)', q='grad', min=21, max=30,
+         desc='Needs a degree in engineering (civil, mechanical, electrical or electronics and telecommunication), or an equivalent.'),
     dict(code='TECH', label='RRB Technician Grade III', q='10', min=18, max=30, posts='Technician Grade III',
          desc='Needs an ITI or apprenticeship in the trade along with Class 10.'),
     dict(code='NAVY', label='Navy Agniveer MR', q='10', min=17.5, max=21, posts='Agniveer MR',
@@ -917,10 +926,12 @@ def build_syllabus():
         subs = ''
         for s in EXSUBJ[k]:
             n = sum(1 for q in Q if q['s'] == s and k in q['ex'])
-            tops = ''.join(f'<span>{e(t)}</span>' for t in TOP[s].split(' · '))
+            tops = ''.join(f'<span>{e(t)}</span>' for t in EXTOP.get((k, s), TOP[s]).split(' · '))
             label = SUBJ_NAME.get(s, s)
             if k in ('GRPD', 'ALP', 'AGNI', 'TECH', 'RRBJE', 'NAVY') and s == 'General Awareness':
                 label = 'General Science and General Awareness'
+            if k == 'ESE':
+                label = {'General Awareness': 'Current issues and engineering topics', 'Mathematics': 'Engineering Mathematics and Numerical Analysis', 'Reasoning': 'Engineering Aptitude and Logical Reasoning', 'Computer': 'ICT tools in engineering'}.get(s, label)
             if k == 'CAF':
                 label = {'General Awareness': 'Paper 4: Business Economics', 'Quantitative Aptitude': 'Paper 3: Business Mathematics and Statistics', 'Reasoning': 'Paper 3: Logical Reasoning'}.get(s, label)
             if k in ('KLDC', 'TNG4', 'BPSC') and s == 'General Awareness':
@@ -1046,6 +1057,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('railway-basic-science-engineering', 'Railway ALP and Technician: Basic Science and Engineering', 'Science and Computers', ['rly_eng']),
     ('delhi-police-ssc-mts-special-topics', 'Delhi Police Constable and SSC MTS: Special Topics', 'General Knowledge', ['delhi_gk']),
     ('tamil-nadu-history-culture', 'Tamil Nadu: History, Culture, Heritage and Socio-Political Movements', 'Tamil Nadu (TNPSC)', ['tn_his']),
+    ('ese-general-studies-engineering-aptitude', 'UPSC ESE Paper I: General Studies and Engineering Aptitude', 'UPSC ESE', ['ese']),
     ('bihar-gk', 'Bihar: History, Geography, Economy and Culture', 'Bihar (BPSC)', ['bihar']),
     ('ca-foundation-quantitative-aptitude', 'CA Foundation Paper 3: Quantitative Aptitude', 'CA Foundation', ['ca_qa']),
     ('ca-foundation-business-economics', 'CA Foundation Paper 4: Business Economics', 'CA Foundation', ['ca_eco']),
@@ -1079,6 +1091,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('jee-main', 'JEE Main', ['JEEM'], None),
     ('tnpsc-group-4', 'TNPSC Group 4', ['TNG4'], None),
     ('bpsc-cce', 'BPSC CCE Prelims', ['BPSC'], None),
+    ('upsc-ese', 'UPSC ESE Prelims Paper I', ['ESE'], None),
     ('ca-foundation', 'CA Foundation (Papers 3 and 4)', ['CAF'], None),
     ('railways-mts-delhi-police', 'RRB Group D, ALP, Technician, SSC MTS and Delhi Police', ['GRPD', 'ALP', 'TECH', 'MTS', 'DPC'], None),
     ('neet-ug', 'NEET UG', ['NEET'], None),
@@ -1222,6 +1235,9 @@ WEB_PARTS = {
     'ca-foundation': [('Part 1: Paper 3, Quantitative Aptitude', ['ca_qa']),
                       ('Part 2: Logical Reasoning (Paper 3)', ['reasoning']),
                       ('Part 3: Paper 4, Business Economics', ['ca_eco'])],
+    'upsc-ese': [('Part 1: Paper I, Engineering Topics, Mathematics and Ethics', ['ese']),
+                 ('Part 2: Logical Reasoning and Analytical Ability', ['reasoning']),
+                 ('Part 3: Current Issues of National and International Importance', ['current'])],
     'bpsc-cce': [('Part 1: Bihar Special (History, Geography, Economy, Polity, Culture)', ['bihar']),
                  ('Part 2: Indian History and the National Movement', ['history']),
                  ('Part 3: Geography of India and the World', ['ga1', 'ga5']),
@@ -1248,9 +1264,20 @@ WEB_PARTS = {
                      ('Part 7: Current Events and International Relations', ['upsc_ir1']),
                      ('Part 8: CSAT (Paper II)', ['upsc_csat1'])],
 }
-WEB_SCOPE = {'ca-foundation': 'CA Foundation Papers 3 and 4 (objective papers)', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
-WEB_SECTIONS = {'ca-foundation': lambda k: not k.startswith('Papers 1 and 2'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
-WEB_COVER = {'CAF': {
+WEB_SCOPE = {'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation Papers 3 and 4 (objective papers)', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
+WEB_SECTIONS = {'upsc-ese': lambda k: k.startswith('Paper I'), 'ca-foundation': lambda k: not k.startswith('Papers 1 and 2'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
+WEB_COVER = {'ESE': {
+    'Current issues of national and international importance relating to social, economic and industrial development': ['Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026', 'Categories Examiners Use'],
+    'Engineering aptitude covering logical reasoning and analytical ability': ['Engineering Aptitude and Analytical Ability', 'Coding and Decoding', 'Seating Arrangement'],
+    'Engineering mathematics and numerical analysis': ['Engineering Mathematics for ESE: Linear Algebra and Calculus', 'Engineering Mathematics for ESE: Differential Equations, Probability and Numerical Methods'],
+    'General principles of design, drawing and the importance of safety': ['Design, Drawing and Safety'],
+    'Standards and quality practices in production, construction, maintenance and services': ['Standards and Quality Practices'],
+    'Basics of energy and environment: conservation, environmental pollution and degradation, climate change, environmental impact assessment': ['Energy and Environment for Engineers'],
+    'Basics of project management': ['Basics of Project Management'],
+    'Basics of material science and engineering': ['Basics of Material Science and Engineering'],
+    'Information and communication technology (ICT) based tools and their applications in engineering, such as networking, e-governance and technology-based education': ['ICT and Its Applications in Engineering'],
+    'Ethics and values in the engineering profession': ['Ethics and Values in the Engineering Profession']},
+ 'CAF': {
     'Business Mathematics (40 marks): ratio and proportion, indices and logarithms, equations, linear inequalities, mathematics of finance, permutations and combinations, sequences and series, sets, functions, relations, basics of calculus': ['Ratio, Proportion, Indices and Logarithms', 'Equations, Inequalities and Mathematics of Finance', 'Permutations, Combinations, Sequences and Basic Calculus'],
     'Logical Reasoning (20 marks): number series, coding and decoding, odd man out, direction tests, seating arrangements, blood relations': ['Series: Numbers, Letters and Mixed', 'Coding and Decoding', 'Classification (Odd One Out)', 'Direction Sense', 'Seating Arrangement', 'Blood Relations'],
     'Statistics (40 marks): statistical description of data, sampling, measures of central tendency and dispersion, probability, theoretical distributions, correlation and regression, index numbers': ['Statistics: Data, Central Tendency and Dispersion', 'Statistics: Probability, Distributions, Correlation and Index Numbers'],
@@ -1821,7 +1848,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'UPPC': 'uttar pradesh police'}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPC': 'uttar pradesh police'}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -2046,6 +2073,9 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='upsc-ese-prelims-paper-1-mock-test-1', code='ESE', title='UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('General Studies and Engineering Aptitude', 'ese_p1', 2, 2/3, None)],
+         setting='As in the real Paper I: 100 objective questions for 200 marks (2 marks each) in 2 hours, with one-third of the marks for a question (0.67) deducted for each wrong answer. All ten syllabus topics are covered, roughly in the proportions of recent papers: engineering mathematics, aptitude, and design, drawing and safety carry the most questions. Paper I is common to all four branches; Paper II (300 marks) tests your own branch.'),
     dict(slug='ca-foundation-paper-3-mock-test-1', code='CAF', title='CA Foundation Paper 3 (Quantitative Aptitude): Full Mock Test 1', mins=120, sectional=False,
          sections=[('Business Mathematics', 'caf3_bm', 1, 0.25, None), ('Logical Reasoning', 'caf3_lr', 1, 0.25, None), ('Statistics', 'caf3_st', 1, 0.25, None)],
          setting='As in the real Paper 3: 100 objective questions for 100 marks in 2 hours, with 0.25 marks deducted for each wrong answer. Business Mathematics has 40 marks, Logical Reasoning 20 and Statistics 40. To pass CA Foundation you need at least 40 marks in each paper and 50% in total across all four papers.'),
