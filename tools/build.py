@@ -5,6 +5,7 @@ Run from anywhere:  python3 tools/build.py
 Every page is plain HTML with its content built in, so search engines can read it.
 """
 import html, json, os, re, shutil
+from urllib.parse import quote
 from collections import OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -337,6 +338,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <main id="main">
 {body}
 </main>
+{'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from={quote(path)}">Request it</a></div></aside>'}
 <footer class="site"><div class="wrap cols">
 <div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
@@ -344,7 +346,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exam prep</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exam prep</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -704,7 +706,7 @@ def build_home():
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div></div>
 </div></section>
 <section class="acts-sec"><div class="wrap"><h2>What do you want to do?</h2><div class="acts">{acts}</div></div></section>
-<section class="igsec"><div class="wrap"><a class="igcard" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span class="igtx"><b>A quiz Reel every evening at 7 pm</b><span>GK, maths tricks, reasoning and English in 20 seconds. Follow @a2zprep.in on Instagram.</span></span><span class="btn">Follow</span></a></div></section>
+<section class="igsec"><div class="wrap"><a class="igcard" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span class="igtx"><b>A quiz Reel every evening at 7 pm</b><span>GK, maths tricks, reasoning and English in 20 seconds. Follow @a2zprep.in on Instagram.</span></span><span class="btn">Follow</span></a><p class="small muted" style="margin-top:8px">Need an exam or topic we do not cover yet? <a href="/request/">Request it here</a>.</p></div></section>
 <section class="paths-sec"><div class="wrap">{paths}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
@@ -1723,6 +1725,30 @@ def search_kind(p):
     return 'Exam guide' if p.strip('/') in [SLUG[k] for k in ALLX] else 'Page'
 
 
+def build_request():
+    opts = ''.join(f'<option>{e(SHORT[k])}</option>' for k in sorted(ALLX, key=lambda k: SHORT[k].lower()))
+    wants = ['Study material', 'More practice questions', 'A mock test', 'Notes in Tamil', 'Notes in Hindi', 'Exam guide or eligibility', 'A correction']
+    chk = ''.join(f'<label class="rq-c"><input type="checkbox" name="w" value="{w}"> {w}</label>' for w in wants)
+    body = f'''<section><div class="wrap" style="max-width:760px">
+<p class="eyebrow">Tell us what you need</p><h1>Request an Exam or Study Material</h1>
+<p class="lead">Missing your exam, a topic, more questions or a mock test? Pick what you need below and send it to us as an Instagram message. We read every one, and requests decide what we build next.</p>
+<form class="panel rq" id="rq">
+<label class="f" for="rq-exam">Exam<select id="rq-exam"><option value="">Choose an exam (or type below)</option>{opts}</select></label>
+<label class="f" for="rq-other">Exam not in the list, or a specific topic<input id="rq-other" type="text" maxlength="80" placeholder="e.g. Bihar Police Constable, or Trigonometry for NDA"></label>
+<fieldset class="rq-w"><legend>What do you need?</legend>{chk}</fieldset>
+<label class="f" for="rq-note">Anything else (optional)<textarea id="rq-note" rows="3" maxlength="400" placeholder="e.g. More Tamil grammar questions with explanations"></textarea></label>
+<input id="rq-page" type="hidden" value="">
+<label class="f" for="rq-msg">Your message<textarea id="rq-msg" rows="5" readonly></textarea></label>
+<button class="btn ig" type="submit">{IG_ICON}<span>Copy message and open Instagram</span></button>
+<p class="small muted" id="rq-st" aria-live="polite">The message is copied for you; Instagram opens the chat with @a2zprep.in, where you paste and send it. You need an Instagram account.</p>
+</form>
+<p class="muted small" style="margin-top:14px">Not on Instagram? Email the same message to <span class="num">hello@a2zprep.in</span>. Found a wrong answer or an outdated date? Tell us the page and we will check it against the official source.</p>
+</div></section>'''
+    write('/request/', page('/request/', 'Request an Exam or Study Material | A2Z Prep',
+                            'Tell A2Z Prep which exam, study material, practice questions or mock test you need next. Send your request as an Instagram message.',
+                            body, crumbs=[('/', 'Home'), ('/request/', 'Request an exam')]))
+
+
 def build_search():
     alias = {}
     for k in ALLX:
@@ -2149,5 +2175,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')

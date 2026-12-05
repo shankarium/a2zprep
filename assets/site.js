@@ -161,7 +161,7 @@
     function draw(){var q=inp.value;res=find(q).slice(0,full?40:8);sel=-1;
       if(!q.trim()){ul.innerHTML='';close();return}
       ul.innerHTML=res.length?res.map(function(x,i){return '<li role="option" id="'+ul.id+'-'+i+'"><a href="'+x.u+'"><b>'+esc(x.t)+'</b><span>'+esc(x.k)+'</span></a></li>'}).join('')+(full?'':'<li class="sall"><a href="/search/?q='+encodeURIComponent(q)+'">See all results</a></li>')
-        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET".</li>';
+        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET". Not on A2Z Prep yet? <a href="/request/?need='+encodeURIComponent(q)+'">Ask us to add it</a></li>';
       ul.hidden=false;inp.setAttribute('aria-expanded','true')}
     function hi(){[].slice.call(ul.querySelectorAll('li[role=option]')).forEach(function(li,i){li.classList.toggle('on',i===sel);if(i===sel)inp.setAttribute('aria-activedescendant',li.id)})}
     inp.addEventListener('focus',function(){load().then(function(){if(inp.value)draw()})});
@@ -284,4 +284,27 @@
     }
     count();
   }).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
+})();
+
+/* Request page: builds a message and opens an Instagram DM (Instagram cannot pre-fill text, so we copy it first) */
+(function(){
+  var f=document.getElementById('rq');if(!f)return;
+  var sp=new URLSearchParams(location.search),need=sp.get('need'),from=sp.get('from');
+  if(need)f.querySelector('#rq-other').value=need.slice(0,80);
+  if(from&&/^\/[\w\-\/]*$/.test(from))f.querySelector('#rq-page').value='https://www.a2zprep.in'+from;
+  var msg=function(){
+    var ex=f.querySelector('#rq-exam').value,ot=f.querySelector('#rq-other').value.trim(),pg=f.querySelector('#rq-page').value.trim(),nt=f.querySelector('#rq-note').value.trim();
+    var wants=[].slice.call(f.querySelectorAll('input[name=w]:checked')).map(function(c){return c.value});
+    var t='Hi A2Z Prep! Request:';
+    if(ex||ot)t+='\nExam: '+(ex||'')+(ex&&ot?' / ':'')+ot;
+    if(wants.length)t+='\nNeed: '+wants.join(', ');
+    if(pg)t+='\nPage: '+pg;
+    if(nt)t+='\nNote: '+nt;
+    return t};
+  var out=f.querySelector('#rq-msg'),st=f.querySelector('#rq-st');
+  var upd=function(){out.value=msg()};f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
+  f.addEventListener('submit',function(ev){ev.preventDefault();var t=msg();
+    var go=function(ok){st.textContent=ok?'Message copied. In Instagram, paste it into the chat and send.':'Copy the message above, then paste it into the Instagram chat.';
+      window.open('https://ig.me/m/a2zprep.in','_blank','noopener')};
+    try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){out.select();go(false)})}catch(e){out.select();go(false)}});
 })();

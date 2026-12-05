@@ -580,3 +580,15 @@ details.mk-passage{max-height:none}
 .igcard .btn{flex:0 0 auto}
 @media (max-width:480px){.igcard .btn{display:none}}
 .igbtn{white-space:nowrap}.igbtn svg{width:20px;height:20px;flex:0 0 auto}
+
+/* Request page + feedback strip */
+.rq{display:grid;gap:14px;margin-top:18px}
+.rq textarea,.rq input[type=text]{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.rq textarea[readonly]{background:var(--surface);color:var(--muted);font-size:.9rem}
+.rq-w{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0}
+.rq-w legend{font-weight:600;padding:0 4px}
+.rq-c{display:inline-flex;align-items:center;gap:6px;font-size:.93rem}
+.btn.ig{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:transparent;color:#fff}
+.fbstrip{padding-block:18px;border-top:1px solid var(--line);background:var(--surface);margin-top:28px}
+.fbstrip .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.fbstrip p{margin:0;min-width:0;flex:1 1 260px}
