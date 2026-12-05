@@ -116,7 +116,8 @@ def checked_line(code):
     d = _dt.date.fromisoformat(CHECKED.get(code, UPDATED_ISO))
     return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> against the official sources listed on this page · '
             f'<a href="/about/#how-we-check">How we check</a></p>')
-UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
+# multi-day events (with an 'end' date) stay listed until their last day
+UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u.get('end') or u['d']) and _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
                'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
