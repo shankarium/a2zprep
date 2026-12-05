@@ -23,13 +23,29 @@ Current events of national and international importance supply the largest singl
 - Concentrate on the six to eight months before the exam; railway papers rarely go further back.
 - Link every new fact to its static anchor in this book. A question on a new RBI Governor can also ask when the RBI was founded; a question on a new satellite can ask about Sriharikota.
 
+## Current Affairs Digest: December 2026
+
+Facts checked against official releases and news reports as of 6 December 2026. This section grows through the month.
+
+- **Economy:** at its meeting of **2–4 December 2026** the RBI's Monetary Policy Committee (Governor **Sanjay Malhotra**) raised the **repo rate by 50 basis points, from 5.50% to 6%**, by a 5–1 vote, and kept the stance at "calibrated tightening". The **SDF is now 5.75%** and the **MSF and Bank Rate 6.25%**. The RBI raised its 2026-27 GDP growth projection to **7.5%** and its CPI inflation projection to **5.3%**. The next meeting is on 3–5 February 2027.
+- **Reports and rankings:** the **UNDP Human Development Report 2026** (released 1 December) put **India's HDI at 0.700**, moving India into the **"High" human development** category for the first time, at rank **127** of 193.
+- **Polity:** Parliament passed the **Constitution (132nd Amendment) Bill, 2026** and the **Delimitation (Second) Bill, 2026** (Lok Sabha 1 December, Rajya Sabha 3 December; 177 votes to 65 on the amendment in the Rajya Sabha). They provide for **33% reservation for women** and raise the maximum strength of the **Lok Sabha from 543 to 850**, from 2029. The amendment also needs ratification by at least half of the State legislatures.
+- **Appointments:**
+    - Olympic medallist shooter **Gagan Narang** was elected **President of the Indian Olympic Association** unopposed on 3 December 2026 for 2026–2030, succeeding **P. T. Usha**.
+    - **Prof. K. VijayRaghavan**, former Principal Scientific Adviser, became the **first Indian to be named Foreign Secretary of the UK's Royal Society** (2 December).
+- **Internal security:** the **61st All India Conference of DGsP/IGsP** was held on 4–6 December 2026 at **IISER Tirupati**, Andhra Pradesh; the Prime Minister presented the President's Police Medals for Distinguished Service there.
+- **Awards:** on the International Day of Persons with Disabilities (**3 December**), President Droupadi Murmu presented the **National Awards for Empowerment of Persons with Disabilities** (32 awards) at Vigyan Bhawan, New Delhi.
+- **Important days:**
+    - **World AIDS Day, 1 December:** the UNAIDS theme for 2026 is **"Ending AIDS starts with access"**.
+    - **Navy Day, 4 December** (marks Operation Trident, 1971): theme **"Surakshit Sagar, Samriddh Bharat"**; the main operational demonstration was held at **Kochi**.
+    - **World Soil Day, 5 December** (FAO): the 2026 theme is **soil compaction**.
+
 ## Current Affairs Digest: November 2026
 
 Facts checked against news reports and official releases as of 5 December 2026.
 
 - **Economy:**
     - **Retail inflation (CPI) for October 2026 rose to 6.09%**, above the RBI's upper tolerance limit of 6% for the first time in about two years; food inflation was 8.94% (MoSPI, 12 November).
-    - **RBI, 4 December 2026:** the Monetary Policy Committee raised the **repo rate by 50 basis points to 6%**, keeping the stance at "calibrated tightening".
 - **Defence:** on **4 November 2026** the Union Cabinet approved a **two-year "second tour of duty" for Agniveers** who are not among the 25% retained after four years. Willing Agniveers who meet the criteria can then be enrolled as regular soldiers, so service can run to six years, with higher pay and a larger Seva Nidhi in the extra years.
 - **Rankings:** **Swachh Survekshan 2025–26** (awards presented by President Droupadi Murmu on 11 November): **Navi Mumbai** was ranked India's cleanest city, followed by **Surat** and **Vijayawada**. Indore, which had topped the survey for eight years in a row, was placed in a separate category.
 - **Awards:** the **Booker Prize 2026** went to **M. John Harrison** (UK) for *The End of Everything*.
