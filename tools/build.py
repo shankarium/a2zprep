@@ -119,7 +119,7 @@ def checked_line(code):
 # multi-day events (with an 'end' date) stay listed until their last day
 UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u.get('end') or u['d']) and _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
-               'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CMAT': [QA, RE, EN, GA],
+               'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'SNAP': [EN, RE, QA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
                'CSIRNET': [RE, QA, PH, CH, BI, MA], 'JAM': [PH, CH, MA, BI], 'CLATPG': [LR]})
 SYEAR = {}
@@ -700,7 +700,7 @@ def build_home():
     def echips(groups):
         return ''.join(f'<div class="pgrp"><b>{e(g)}</b>' + ''.join(f'<a href="/{ENT[k]["slug"]}/">{e(ENT[k]["short"])}</a>' for k in ks if k in ENT) + '</div>' for g, ks in groups)
     adm12 = echips([('Medical', ['NEET']), ('Engineering', ['JEEM', 'JEEA']), ('Central universities', ['CUET']), ('Law', ['CLAT'])])
-    admpg = echips([('MBA', ['CAT', 'XAT', 'CMAT']), ('M.Tech and PSU jobs', ['GATE']), ('M.Sc and PG courses', ['JAM', 'CUETPG']),
+    admpg = echips([('MBA', ['CAT', 'XAT', 'SNAP', 'CMAT']), ('M.Tech and PSU jobs', ['GATE']), ('M.Sc and PG courses', ['JAM', 'CUETPG']),
                     ('Lecturer and research', ['UGCNET', 'CSIRNET']), ('Medical PG', ['NEETPG']), ('Law PG', ['CLATPG'])])
     paths = f'''<div class="paths" id="paths">
 <div class="route pjob"><p class="ptag">Path 1</p><h2>Studying for a job</h2><p class="pdesc">Government and bank jobs: {len(ORDER)} exams with eligibility, salary, syllabus, study material and practice.</p>
@@ -2031,6 +2031,10 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='snap-mock-test-1', code='SNAP', title='SNAP 2026: Full Mock Test 1', mins=60, sectional=False,
+         sections=[('General English', 'snap_en', 1, 0.25, None), ('Analytical and Logical Reasoning', 'snap_lr', 1, 0.25, None),
+                   ('Quantitative, DI and DS', 'snap_qa', 1, 0.25, None), ('Ethics, Morality and Values', 'snap_eth', 1, 0.25, None)],
+         setting='As in SNAP 2026: 60 questions for 60 marks in 60 minutes, with −0.25 for each wrong answer and no sectional time limit, so you can move between sections freely. The four sections follow the 2026 pattern, including the new Ethics, Morality and Values section.'),
     dict(slug='bpsc-cce-prelims-mock-test-1', code='BPSC', title='BPSC CCE Prelims: Full Mock Test 1', mins=120, sectional=False,
          sections=[('General Studies (including general mental ability)', 'bpsc_gs', 1, 1/3, None)],
          setting='As in the real prelims: one General Studies paper of 150 questions for 150 marks in 2 hours, with one-third of a mark deducted for each wrong answer. Bihar topics (history, geography, economy, culture and current affairs) run through the paper, as in BPSC prelims. The real paper is bilingual (Hindi and English); this mock is in English. The prelims only qualifies you for mains: about 10 times the number of vacancies are called, so the cut-off changes every year.'),
@@ -2135,6 +2139,11 @@ def build_daily():
                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), ('/daily-quiz/', 'Daily quiz')], nav='/practice/'))
 
 
+def _mhtml(x):
+    """Escape mock text but keep a few layout tags written in the pool files (line breaks, simple tables, emphasis)."""
+    return re.sub(r'&lt;(/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;', r'<\1>', e(x))
+
+
 def build_mocks():
     os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
     upc_by = {}
@@ -2150,14 +2159,14 @@ def build_mocks():
         for name, pool, marks, neg, smins in m['sections']:
             qs, ps = _parse_pool(pool)
             off = len(passages)
-            passages += [e(x) for x in ps]
+            passages += [_mhtml(x) for x in ps]
             out = []
             for q in qs:
                 r = None
                 if q['r']:
                     assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
                     r = STUDY['by_head'][q['r']]
-                d = {'q': e(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
+                d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
                 if mixable(q['o'], q['e']): d['m'] = 1
                 if r: d['r'] = r
                 if 'p' in q: d['p'] = q['p'] + off

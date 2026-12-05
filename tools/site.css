@@ -603,3 +603,6 @@ details.mk-passage{max-height:none}
 .stmsg{flex:1 1 260px;min-width:0;color:var(--muted)}
 .stclr{font:inherit;background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;cursor:pointer}
 .paths-sec .stbar{margin-top:12px}
+.mk-passage table{border-collapse:collapse;margin:10px 0;font-size:.92rem}
+.mk-passage th,.mk-passage td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.mk-passage th{background:var(--surface)}

@@ -244,7 +244,7 @@ ENT_UPC = [
 # ======================================================================= AFTER GRADUATION
 for _k in ENT: ENT[_k]['level'] = '12'
 
-PG_ORDER = ['CAT', 'GATE', 'UGCNET', 'CUETPG', 'NEETPG', 'CSIRNET', 'JAM', 'XAT', 'CMAT', 'CLATPG']
+PG_ORDER = ['CAT', 'GATE', 'UGCNET', 'CUETPG', 'NEETPG', 'CSIRNET', 'JAM', 'XAT', 'SNAP', 'CMAT', 'CLATPG']
 
 ENT.update({
  'CAT': dict(level='pg',
@@ -480,6 +480,36 @@ ENT.update({
   src=[('JAM 2027 official website', 'https://jam.iitkgp.ac.in/test-schedule.html'),
        ('Careers360: IIT JAM 2027', 'https://university.careers360.com/articles/iit-jam-2027')]),
 
+ 'SNAP': dict(level='pg',
+  slug='snap', short='SNAP', full='Symbiosis National Aptitude Test',
+  body='Symbiosis International (Deemed University)', site='snaptest.org', site_url='https://www.snaptest.org',
+  forwhat='MBA programmes at the Symbiosis institutes of Symbiosis International University (SIU), including SIBM Pune, SCMHRD, SIIB, SIBM Bengaluru and SCIT.',
+  about='SNAP is the common entrance test for MBA admission to Symbiosis institutes. It is short (60 minutes) and speed-based, and you can take it up to three times in one cycle; your best score counts.',
+  stream='Any graduate', freq='Once a year, with three test dates in December', mode='Computer-based test (CBT)',
+  cands='Taken by tens of thousands of MBA aspirants each year',
+  dates=[('SNAP Test 1', 'Saturday, 13 December 2026', 'official'), ('SNAP Test 2', 'Saturday, 19 December 2026', 'official'),
+         ('SNAP Test 3', 'Saturday, 26 December 2026', 'official'), ('Result', 'Expected in mid-January 2027', 'expected')],
+  elig=[('Qualification', "Bachelor's degree with at least 50% marks (45% for SC/ST), or in the final year"), ('Age', 'No age limit')],
+  stages=[('SNAP (each attempt)', '60 minutes, no sectional time limit', '+1 for a correct answer, −0.25 for a wrong answer',
+           [('General English', 10, 10), ('Analytical and Logical Reasoning', 20, 20), ('Quantitative, Data Interpretation and Data Sufficiency', 20, 20),
+            ('Ethics, Morality and Values (new in 2026)', 10, 10)])],
+  pattern_note='From SNAP 2026 the paper has four sections: Ethics, Morality and Values (10 questions) is new, and General English and Analytical Reasoning have fewer questions than before. Total stays 60 questions in 60 minutes. You may take up to three tests; the best score is used, with no normalisation.',
+  syl=[('General English', 'Reading comprehension, verbal reasoning, vocabulary, grammar and sentence correction.'),
+       ('Analytical and Logical Reasoning', 'Series, coding, blood relations, directions, arrangements, syllogisms, critical reasoning.'),
+       ('Quantitative, DI and DS', 'Arithmetic (percentage, profit and loss, ratio, time and work, speed), algebra, geometry, data interpretation and data sufficiency.'),
+       ('Ethics, Morality and Values', 'Situations at work and in public life; choose the most honest, fair and responsible action.')],
+  syl_note='SNAP rewards speed: 60 questions in 60 minutes. Practise easy-to-moderate quant and reasoning quickly, and do not guess wildly because of negative marking.',
+  admit=[('Symbiosis institutes (SIU)', 'Shortlisting on the SNAP score, then each institute\'s GE-PIWAT (group exercise, personal interaction and writing ability test)')],
+  seats='SIBM Pune and SCMHRD Pune are the most sought-after; each institute sets its own SNAP cut-off.',
+  tips=['Take more than one test date: only your best score counts.', 'Keep moving: about a minute per question, with no sectional time limit.',
+        'For ethics questions, choose the option that is lawful, honest and fair to everyone affected, not the one that only looks good.'],
+  faq=[('When is SNAP 2026?', 'Three tests: 13, 19 and 26 December 2026. The result is expected in mid-January 2027.'),
+       ('How many times can I take SNAP?', 'Up to three times in the 2026 cycle; the best score is used.'),
+       ('Does SNAP have negative marking?', 'Yes: −0.25 for each wrong answer.')],
+  src=[('SNAP official website', 'https://www.snaptest.org'),
+       ('Careers360: SNAP 2026 exam dates and pattern', 'https://www.careers360.com/mba/articles/snap-2026-exam-dates-registration-admit-card-result-schedule'),
+       ('Career Launcher: SNAP 2026 pattern changes', 'https://www.careerlauncher.com/blogs/cat-mba/snap-exam-pattern-changed/')]),
+
  'XAT': dict(level='pg',
   slug='xat', short='XAT', full='Xavier Aptitude Test',
   body='XLRI Jamshedpur', site='xatonline.in', site_url='https://xatonline.in',
@@ -584,7 +614,6 @@ PG_OTHERS = [
  ('FMGE', 'Licence screening test for Indians with a foreign medical degree', 'natboard.edu.in'),
  ('MAT', 'MBA and PGDM admission (AIMA), held several times a year', 'mat.aima.in'),
  ('NMAT by GMAC', 'MBA at NMIMS and other B-schools', 'mba.com/nmat'),
- ('SNAP', 'MBA at Symbiosis institutes', 'snaptest.org'),
  ('MAH MBA CET', 'MBA in Maharashtra', 'cetcell.mahacet.org'),
  ('TANCET', 'MBA, MCA, M.E. and M.Tech in Tamil Nadu', 'tancet.annauniv.edu'),
  ('AP ICET and TG ICET', 'MBA and MCA in Andhra Pradesh and Telangana', 'cets.apsche.ap.gov.in · icet.tgche.ac.in'),
@@ -601,6 +630,12 @@ ENT_UPC += [
       src=['NTA: subject-wise schedule, UGC NET December 2026', 'https://ugcnet.nta.nic.in']),
  dict(d='2026-12-19', end='2026-12-27', when='19, 22 & 27 Dec 2026', code='CSIRNET', event='CSIR NET December 2026', st='official',
       src=['NTA: CSIR NET official website', 'https://csirnet.nta.nic.in']),
+ dict(d='2026-12-13', when='Sat 13 Dec 2026', code='SNAP', event='SNAP 2026 Test 1', st='official',
+      src=['SNAP official website', 'https://www.snaptest.org']),
+ dict(d='2026-12-19', when='Sat 19 Dec 2026', code='SNAP', event='SNAP 2026 Test 2', st='official',
+      src=['SNAP official website', 'https://www.snaptest.org']),
+ dict(d='2026-12-26', when='Sat 26 Dec 2026', code='SNAP', event='SNAP 2026 Test 3', st='official',
+      src=['SNAP official website', 'https://www.snaptest.org']),
  dict(d='2027-01-03', when='Sun 3 Jan 2027', code='XAT', event='XAT 2027', st='official',
       src=['XAT official website (XLRI)', 'https://xatonline.in']),
  dict(d='2027-01-05', when='Early Jan 2027', code='CAT', event='CAT 2026 result', st='expected',
