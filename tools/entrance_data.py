@@ -228,17 +228,17 @@ OTHERS = [
 # rows for the Upcoming page (code must be an ENT key)
 ENT_UPC = [
  dict(d='2026-12-06', when='Sun 6 Dec 2026, 2–4 pm', code='CLAT', event='CLAT 2027 (UG), offline', st='official',
-      src=['Careers360: CLAT 2027 on December 6', 'https://news.careers360.com/clat-2027-exam-date-out-december-6-application-starts-august-3-deadline-october-31-consortiumofnlus-ac-in-nlus-law-admission']),
+      src=['Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in']),
  dict(d='2027-01-20', when='20–24 & 28 Jan 2027', code='JEEM', event='JEE Main 2027 session 1', st='official',
-      src=['CollegeDekho: NTA revised calendar 2026-27', 'https://www.collegedekho.com/news/nta-revised-exam-calendar-2026-27-jee-main-ugc-net-cuet-pg-dates-80367/']),
+      src=['NTA: JEE Main official website', 'https://jeemain.nta.nic.in']),
  dict(d='2027-04-02', when='2–7 Apr 2027', code='JEEM', event='JEE Main 2027 session 2', st='official',
-      src=['CollegeDekho: NTA revised calendar 2026-27', 'https://www.collegedekho.com/news/nta-revised-exam-calendar-2026-27-jee-main-ugc-net-cuet-pg-dates-80367/']),
+      src=['NTA: JEE Main official website', 'https://jeemain.nta.nic.in']),
  dict(d='2027-05-02', when='Early May 2027', code='NEET', event='NEET UG 2027 (notice expected Dec–Feb)', st='expected',
       src=['Aakash: NEET 2027 guide', 'https://www.aakash.ac.in/blog/neet-2027-complete-exam-guide-eligibility-pattern-dates/']),
  dict(d='2027-05-10', when='May 2027', code='CUET', event='CUET UG 2027 (registration expected Jan)', st='expected',
       src=['Careers360: CUET 2027', 'https://university.careers360.com/articles/cuet-2027']),
  dict(d='2027-05-23', when='Sun 23 May 2027', code='JEEA', event='JEE Advanced 2027 (IIT Delhi)', st='official',
-      src=['CollegePravesh: JEE Advanced 2027', 'https://www.collegepravesh.com/news/jee-advanced-2027-on-screen-calculator-announced/']),
+      src=['JEE Advanced official website', 'https://jeeadv.ac.in']),
 ]
 
 # ======================================================================= AFTER GRADUATION
@@ -325,7 +325,7 @@ ENT.update({
   about='UGC NET is the qualifying exam to become a college or university lecturer in India, and the main route to a funded research fellowship (JRF) in humanities, social sciences, commerce and many other subjects. It is held twice a year.',
   stream='Master\'s degree in the subject', badge='Postgraduates', freq='Twice a year: June and December sessions', mode='Computer-based test (CBT)',
   cands='7.74 lakh registered and 6.07 lakh appeared in June 2026; 24.3% qualified in some category',
-  dates=[('December 2026 exam', '14–19 December 2026 (20–21 December reserve days)', 'official'),
+  dates=[('December 2026 exam', '14–18 and 21 December 2026 (subject-wise; two shifts a day, 9 am–12 noon and 3–6 pm)', 'official'),
          ('December 2026 result', 'Expected January–February 2027', 'expected'),
          ('June 2027 session', 'Expected June 2027', 'expected')],
   elig=[('Qualification', 'Master\'s degree with at least 55% (50% for SC, ST, OBC-NCL, PwD and transgender); final-year students can apply. A four-year undergraduate degree with 75% is also accepted'),
@@ -348,9 +348,9 @@ ENT.update({
   faq=[('How many times is UGC NET held?', 'Twice a year, in June and December sessions.'),
        ('Is there negative marking in UGC NET?', 'No. Each correct answer gets 2 marks and wrong answers lose nothing.'),
        ('What is the difference between JRF and NET?', 'JRF is a fellowship for research and has an age limit; NET (Assistant Professor) qualification makes you eligible to teach and has no age limit.'),
-       ('When is UGC NET December 2026?', '14 to 19 December 2026, with 20–21 December kept as reserve days.')],
-  src=[('UGC NET official website', 'https://ugcnet.nta.nic.in'),
-       ('PW: UGC NET December 2026 exam dates', 'https://www.pw.live/ugc-net/exams/ugc-net-december-2026-exam-dates'),
+       ('When is UGC NET December 2026?', 'On 14, 15, 16, 17, 18 and 21 December 2026, subject-wise, in two shifts a day (9 am–12 noon and 3–6 pm). Your date is on your city intimation slip and admit card.')],
+  src=[('UGC NET official website: public notices, including the subject-wise schedule for December 2026', 'https://ugcnet.nta.nic.in'),
+       ('National Testing Agency', 'https://nta.ac.in'),
        ('Careers360: UGC NET June 2026 result', 'https://news.careers360.com/ugc-net-june-2026-result-out-pass-percentage-jrf-phd-admission-ugcnet-nta-nic-in')]),
 
  'CUETPG': dict(level='pg',
@@ -596,13 +596,13 @@ PG_OTHERS = [
 
 ENT_UPC += [
  dict(d='2026-12-06', when='Sun 6 Dec 2026, 2–4 pm', code='CLATPG', event='CLAT 2027 PG (LLM), offline', st='official',
-      src=['Careers360: CLAT 2027 on December 6', 'https://news.careers360.com/clat-2027-exam-date-out-december-6-application-starts-august-3-deadline-october-31-consortiumofnlus-ac-in-nlus-law-admission']),
- dict(d='2026-12-14', when='14–19 Dec 2026', code='UGCNET', event='UGC NET December 2026', st='official',
-      src=['PW: UGC NET December 2026 dates', 'https://www.pw.live/ugc-net/exams/ugc-net-december-2026-exam-dates']),
+      src=['Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in']),
+ dict(d='2026-12-14', when='14–18 & 21 Dec 2026', code='UGCNET', event='UGC NET December 2026', st='official',
+      src=['NTA: subject-wise schedule, UGC NET December 2026', 'https://ugcnet.nta.nic.in']),
  dict(d='2026-12-19', when='19, 22 & 27 Dec 2026', code='CSIRNET', event='CSIR NET December 2026', st='official',
-      src=['Careers360: CSIR NET December 2026 schedule', 'https://news.careers360.com/csir-net-december-2026-exams-on-december-19-22-and-27-check-subject-wise-timings']),
+      src=['NTA: CSIR NET official website', 'https://csirnet.nta.nic.in']),
  dict(d='2027-01-03', when='Sun 3 Jan 2027', code='XAT', event='XAT 2027', st='official',
-      src=['Careers360: XAT 2027 on January 3', 'https://news.careers360.com/xat-2027-application-starts-today-xatonline-in-xlri-jamshedpur-mba-pgdm-admission-registration-deadline-fees-eligibility']),
+      src=['XAT official website (XLRI)', 'https://xatonline.in']),
  dict(d='2027-01-05', when='Early Jan 2027', code='CAT', event='CAT 2026 result', st='expected',
       src=['Careers360: CAT 2026', 'https://news.careers360.com/cat-2026-registration-falls-284-lakh-37-down-last-year-exam-on-nov-29-iim-indore-management-b-schools-admissions-institutes-mba']),
  dict(d='2027-02-06', when='6–7, 13–14, 20–21 Feb 2027', code='GATE', event='GATE 2027 (IIT Madras)', st='official',
