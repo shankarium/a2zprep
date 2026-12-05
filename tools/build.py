@@ -1704,9 +1704,9 @@ def build_about():
 <li><b>Syllabus and patterns</b> follow the latest official notification. Topic weightage comes from published analyses of recent papers, and we say so where it is an estimate.</li>
 <li><b>Practice and mock questions</b> ({nq} practice questions and every mock test) are original. We study previous papers only for topics, style and difficulty; we never copy them, and we link to official past papers instead. Every answer key is re-solved in a separate check before it goes live: each calculation is redone, each puzzle is tested to have exactly one answer, and each fact is matched to a source.</li>
 <li><b>Study material</b> is written as plain-language theory notes for the official syllabus, with dated facts marked "as of" the date we checked them.</li></ul></div>
-<div class="panel"><h2>Corrections</h2><p style="margin-top:8px">If you find a mistake, such as a wrong answer, an outdated age limit or a broken link, email <span class="num">hello@a2zprep.in</span> with the page address. We check it against the official source and fix it, usually within 24 hours, and the "Facts last checked" date on that guide changes when we do.</p></div>
+<div class="panel"><h2>Corrections</h2><p style="margin-top:8px">If you find a mistake, such as a wrong answer, an outdated age limit or a broken link, send us a message on Instagram (<a href="/request/">use the request page</a>, tick "A correction" and include the page address). We check it against the official source and fix it as soon as we can, and the "Facts last checked" date on that guide changes when we do.</p></div>
 <div class="panel"><h2>What A2Z Prep is not</h2><p style="margin-top:8px">We are not a government body and are not linked to any exam body. Notifications change every year, so always confirm dates, age limits and vacancies on the official website before applying.</p></div>
-<div class="panel"><h2>Contact</h2><p style="margin-top:8px">Email: <span class="num">hello@a2zprep.in</span></p></div>
+<div class="panel"><h2>Contact</h2><p style="margin-top:8px">Message us on Instagram at <a href="{IG_URL}" target="_blank" rel="noopener">@a2zprep.in</a>, or use the <a href="/request/">request page</a> to ask for an exam, study material or a correction.</p></div>
 </div></section>'''
     write('/about/', page('/about/', 'About A2Z Prep – Free Government Exam Guidance', 'Who we are, how A2Z Prep content is researched and checked, and how to report a correction.',
                           body, crumbs=[('/', 'Home'), ('/about/', 'About')], nav='/about/'))
@@ -1742,7 +1742,7 @@ def build_request():
 <button class="btn ig" type="submit">{IG_ICON}<span>Copy message and open Instagram</span></button>
 <p class="small muted" id="rq-st" aria-live="polite">The message is copied for you; Instagram opens the chat with @a2zprep.in, where you paste and send it. You need an Instagram account.</p>
 </form>
-<p class="muted small" style="margin-top:14px">Not on Instagram? Email the same message to <span class="num">hello@a2zprep.in</span>. Found a wrong answer or an outdated date? Tell us the page and we will check it against the official source.</p>
+<p class="muted small" style="margin-top:14px">Found a wrong answer or an outdated date? Tell us the page and we will check it against the official source.</p>
 </div></section>'''
     write('/request/', page('/request/', 'Request an Exam or Study Material | A2Z Prep',
                             'Tell A2Z Prep which exam, study material, practice questions or mock test you need next. Send your request as an Instagram message.',
