@@ -641,14 +641,30 @@ def build_home():
 <h3><a href="{ENT_HUB_PG}">After graduation: professional and PG</a> <span>{len(PG_ORDER)}</span></h3><div class="pgrps">{admpg}</div>
 <a class="pmore" href="/admission-exams/">See all admission exams →</a></div>
 </div>'''
-    body = f'''<section class="hero"><div class="wrap">
+    nm = sum(all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for m in MOCKS)
+    ic = {'elig': '<path d="M9 4h6v3H9z"/><path d="M15 5h3v15H6V5h3"/><path d="m9 13 2 2 4-4"/>',
+          'daily': '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+          'mock': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+          'prac': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+          'study': '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+          'up': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'}
+    tiles = [('elig', '/eligibility-checker/', 'Check eligibility', f'Which of {len(FIND)} job exam routes can you apply for?', ''),
+             ('daily', '/daily-quiz/', 'Daily quiz', '10 questions, new every day', '<span class="act-x" id="hd-streak"></span>'),
+             ('mock', '/mock-tests/', 'Mock tests', f'{nm} full tests, timed like the real exam', ''),
+             ('prac', '/practice/', 'Practice questions', f'{indian(len(Q))} questions with step-by-step solutions', ''),
+             ('study', '/study-material/', 'Study material', 'Free notes for the syllabus, read online', ''),
+             ('up', '/upcoming-exams/', 'Upcoming exam prep', f'{len(UPC)} exams in the next six months, with dates', '')]
+    acts = ''.join(f'<a class="act act-{k}" href="{u}"><span class="act-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ic[k]}</svg></span><b>{t}</b><span class="act-d">{d}</span>{x}</a>'
+                   for k, u, t, d, x in tiles)
+    body = f'''<section class="hero hband"><div class="wrap">
 <div class="hero-top"><p class="eyebrow">Every exam. Every topic. Free.</p>
 <h1>Preparing for a <em>job</em> or an <em>admission</em>? Start here.</h1>
-<p class="lead">Pick your path below. For each exam: who can apply, what it leads to, the syllabus, free study material and {len(Q)} practice questions with step-by-step solutions.</p>
+<p class="lead">Guides, notes, practice questions and timed mock tests for {len(ALLX)} government job and entrance exams. All free.</p>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div></div>
-{paths}
 </div></section>
+<section class="acts-sec"><div class="wrap"><h2>What do you want to do?</h2><div class="acts">{acts}</div></div></section>
+<section class="paths-sec"><div class="wrap">{paths}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
 <section><div class="wrap homecta">
@@ -657,7 +673,6 @@ def build_home():
 <label class="f" for="h-q">Highest qualification<select id="h-q" name="q"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
 <label class="f" for="h-cat">Category<select id="h-cat" name="cat"><option value="0" selected>General / EWS</option><option value="3">OBC (non-creamy layer)</option><option value="5">SC / ST</option><option value="10">PwBD (General)</option></select></label></div>
 <button class="btn" type="submit">Show my exams</button></form>
-<a class="panel hdaily" href="/daily-quiz/"><p class="eyebrow">Daily quiz</p><h2>10 questions, every day</h2><p class="muted small" style="margin-top:4px">General awareness, maths, reasoning and English. Same quiz for everyone today. Keep your streak going.</p><span class="btn" id="hd-btn">Take today's quiz</span><span class="small" id="hd-streak"></span></a>
 </div></section>
 <section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
 <div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
