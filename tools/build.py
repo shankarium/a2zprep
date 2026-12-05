@@ -107,6 +107,14 @@ UPC = UPC + ENT_UPC
 # keep only events that have not started yet and fall within the next ~7 months of the build date
 import datetime as _dt
 _TODAY = _dt.date.fromisoformat(UPDATED_ISO)
+# date the facts on each guide were last checked against official sources (tools/checked.json)
+CHECKED = json.load(open(os.path.join(TOOLS, 'checked.json')))
+
+
+def checked_line(code):
+    d = _dt.date.fromisoformat(CHECKED.get(code, UPDATED_ISO))
+    return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> against the official sources listed on this page · '
+            f'<a href="/about/#how-we-check">How we check</a></p>')
 UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
                'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CMAT': [QA, RE, EN, GA],
@@ -406,6 +414,10 @@ def one_q(q, n, strip_passage=False):
 </article>'''
 
 
+TIMED = ('<div class="timed" id="timed"><div><b>Timed mode</b><span class="small muted">Answer against the clock. Solutions stay hidden until you finish, like the real exam.</span></div>'
+         '<div class="timed-c"><label class="vh" for="tm-n">Number of questions</label><select id="tm-n"><option value="10">10 questions · 8 min</option><option value="20" selected>20 questions · 15 min</option><option value="30">30 questions · 23 min</option></select>'
+         '<button class="btn" id="tm-go" type="button">Start timed test</button></div></div>')
+
 SCORE = ('<div class="score" id="score" aria-live="polite"><span>Attempted <b id="sc-att">0</b></span>'
          '<span>Correct <b id="sc-cor">0</b></span><span>Accuracy <b id="sc-acc">–</b></span>'
          '<button class="btn ghost" id="sc-reset" type="button" style="padding:2px 10px">Reset</button></div>')
@@ -639,7 +651,14 @@ def build_home():
 </div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
-<section><div class="wrap"><div class="panel tools"><div><h2>Not sure which job exam fits you?</h2><p class="muted" style="margin-top:4px">Enter your qualification, age and category, and see every exam you can apply for.</p></div><div class="btns"><a class="btn" href="/eligibility-checker/">Check my eligibility</a><a class="btn ghost" href="/syllabus/">Syllabus of every exam</a></div></div></div></section>
+<section><div class="wrap homecta">
+<form class="panel helig" action="/eligibility-checker/" method="get"><h2>Which exams can I apply for?</h2><p class="muted small" style="margin-top:4px">Checks the age limit and qualification for {len(FIND)} job exam routes, with category age relaxation.</p>
+<div class="helig-f"><label class="f" for="h-dob">Date of birth<input id="h-dob" name="dob" type="date" required></label>
+<label class="f" for="h-q">Highest qualification<select id="h-q" name="q"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
+<label class="f" for="h-cat">Category<select id="h-cat" name="cat"><option value="0" selected>General / EWS</option><option value="3">OBC (non-creamy layer)</option><option value="5">SC / ST</option><option value="10">PwBD (General)</option></select></label></div>
+<button class="btn" type="submit">Show my exams</button></form>
+<a class="panel hdaily" href="/daily-quiz/"><p class="eyebrow">Daily quiz</p><h2>10 questions, every day</h2><p class="muted small" style="margin-top:4px">General awareness, maths, reasoning and English. Same quiz for everyone today. Keep your streak going.</p><span class="btn" id="hd-btn">Take today's quiz</span><span class="small" id="hd-streak"></span></a>
+</div></section>
 <section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
 <div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
@@ -726,7 +745,7 @@ def build_guides():
 <p class="eyebrow">{e(g['body'])}</p>
 <h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-<p class="updated">Last updated {UPDATED} · Compiled from official notifications</p>
+{checked_line(k)}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
@@ -1400,6 +1419,7 @@ def build_practice():
 <p class="updated">Last updated {UPDATED} · Tap an option to check your answer</p>
 <div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
 <div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>
+{TIMED}
 {html}
 {SCORE}
 </div></section>'''
@@ -1412,7 +1432,8 @@ def build_practice():
         blocks += f'<h2 style="margin-top:26px">{e(name)}</h2><div class="toc" style="margin-top:12px">{items}</div>'
     body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
 <p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. No question is shared between exams. Every answer has the method, a shortcut and the common trap.</p>
-<p class="updated">Last updated {UPDATED}</p>{blocks}</div></section>'''
+<p class="updated">Last updated {UPDATED}</p>
+<a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>{blocks}</div></section>'''
     write('/practice/', page('/practice/', 'Free Practice Questions for Every Exam | A2Z Prep',
                              f'{len(Q)} free exam-specific practice questions for SSC, Railway, Bank, UPSC, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more, with solutions.',
                              body, crumbs=[('/', 'Home'), ('/practice/', 'Practice')], nav='/practice/'))
@@ -1522,7 +1543,7 @@ def build_entrance():
         faq_html, faq_ld = faq_block(x['faq'])
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">{"Entrance exam after 12th" if lv == "12" else "Exam after graduation"}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
-<p class="lead">{e(x["about"])}</p><p class="updated">Last updated {UPDATED}</p>
+<p class="lead">{e(x["about"])}</p>{checked_line(k)}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
 <div class="panel"><h2>{e(x["short"])} {yr} important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out. <a href="/upcoming-exams/">Exam calendar →</a></p></div>
@@ -1604,14 +1625,18 @@ def build_entrance():
 
 # ---------------------------------------------------------------- ABOUT + 404
 def build_about():
+    nq = len(Q)
     body = f'''<section><div class="wrap stack" style="max-width:820px">
-<div><h1>About A2Z Prep</h1><p class="lead">A2Z Prep is a free website that helps anyone who has passed 10th, 12th or a degree find the right government exam and prepare for it, without paying for coaching.</p><p class="updated">Last updated {UPDATED}</p></div>
+<div><h1>About A2Z Prep</h1><p class="lead">A2Z Prep is a free website that helps anyone who has passed 10th, 12th or a degree find the right government job or entrance exam and prepare for it, without paying for coaching.</p><p class="updated">Last updated {UPDATED}</p></div>
 <div class="panel"><h2>Why we built it</h2><p style="margin-top:8px">Every year crores of young Indians apply for government exams, often without knowing which exam suits them, what the job really involves or how the career grows. Good guidance is usually hidden behind paid courses. A2Z Prep puts it in one place, in plain language, for free.</p></div>
-<div class="panel"><h2>How our content is made</h2><ul class="clean" style="margin-top:8px">
-<li><b>Exam guides</b> are compiled from official notifications (SSC, RRB, IBPS, SBI, CBSE, state PSCs and boards) and reputable exam sources, which are listed on every guide.</li>
-<li><b>Syllabus and patterns</b> follow the latest notifications; topic weightage comes from published analyses of recent papers.</li>
-<li><b>Practice questions</b> are original. We study previous-year papers for topics, styles and difficulty, then write new questions in the same style. Every maths answer is re-calculated and every puzzle is checked to have exactly one answer.</li>
-<li><b>Corrections:</b> if you spot a mistake, tell us and we fix it, usually within 24 hours.</li></ul></div>
+<div class="panel"><h2>Who writes it</h2><p style="margin-top:8px">A2Z Prep is written and maintained by a small independent team, the A2Z Prep team. We are not a coaching institute and we do not sell courses. We do not claim to be examiners or officials, and we do not put names of experts on pages they have not worked on.</p></div>
+<div class="panel" id="how-we-check"><h2>How we write and check content</h2><ul class="clean" style="margin-top:8px">
+<li><b>Exam guides</b> are compiled from official notifications and websites (SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, state PSCs and boards). The sources are linked at the bottom of every guide.</li>
+<li><b>"Facts last checked"</b> on each guide is the date we last compared its age limits, qualifications, pay, pattern and dates against those sources. Time-sensitive facts, such as exam dates, age limits, vacancies, RBI rates and current affairs, are re-checked when a new notice comes out, and we review every guide at least once a month.</li>
+<li><b>Syllabus and patterns</b> follow the latest official notification. Topic weightage comes from published analyses of recent papers, and we say so where it is an estimate.</li>
+<li><b>Practice and mock questions</b> ({nq} practice questions and every mock test) are original. We study previous papers only for topics, style and difficulty; we never copy them, and we link to official past papers instead. Every answer key is re-solved in a separate check before it goes live: each calculation is redone, each puzzle is tested to have exactly one answer, and each fact is matched to a source.</li>
+<li><b>Study material</b> is written as plain-language theory notes for the official syllabus, with dated facts marked "as of" the date we checked them.</li></ul></div>
+<div class="panel"><h2>Corrections</h2><p style="margin-top:8px">If you find a mistake, such as a wrong answer, an outdated age limit or a broken link, email <span class="num">hello@a2zprep.in</span> with the page address. We check it against the official source and fix it, usually within 24 hours, and the "Facts last checked" date on that guide changes when we do.</p></div>
 <div class="panel"><h2>What A2Z Prep is not</h2><p style="margin-top:8px">We are not a government body and are not linked to any exam body. Notifications change every year, so always confirm dates, age limits and vacancies on the official website before applying.</p></div>
 <div class="panel"><h2>Contact</h2><p style="margin-top:8px">Email: <span class="num">hello@a2zprep.in</span></p></div>
 </div></section>'''
@@ -1939,6 +1964,26 @@ def _parse_pool(name):
     return qs, passages
 
 
+def build_daily():
+    """Daily quiz: the page picks 10 questions per day (same for everyone) from a fixed pool of job-exam questions."""
+    want = {'General Awareness': 'ga', 'Quantitative Aptitude': 'qa', 'Reasoning': 'rs', 'English': 'en'}
+    pool = sorted((q for q in Q if q.get('x') in ORDER and q['s'] in want and not q.get('set') and '\n\n' not in q['q']), key=lambda q: q['id'])
+    rows = [[want[q['s']], q['q'], q['o'], q['a'], q['m'], SHORT[q['x']], prac_url(q['x']) + '#' + q['id'].lower()] for q in pool]
+    os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
+    with open(os.path.join(ROOT, 'assets', 'daily.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+    body = f'''<section><div class="wrap" style="max-width:820px">
+<p class="eyebrow">Daily quiz</p><h1>Daily Quiz for Government Exams</h1>
+<p class="lead">10 questions every day: 3 general awareness, 3 quantitative aptitude, 2 reasoning and 2 English, from our {len(pool)} original job-exam questions. Everyone gets the same quiz today, and a new one starts at midnight (India time).</p>
+<div class="dq" id="dq" data-src="/assets/daily.json"><p class="muted">Loading today\'s quiz…</p></div>
+<noscript><p>The daily quiz needs JavaScript. You can still use the <a href="/practice/">practice questions</a>.</p></noscript>
+<p class="muted small" style="margin-top:16px">Your streak and scores are saved only in this browser. Want more? <a href="/practice/">Practice by exam</a> or take a <a href="/mock-tests/">full timed mock test</a>.</p>
+</div></section>'''
+    write('/daily-quiz/', page('/daily-quiz/', 'Daily Quiz for SSC, Railway and Bank Exams | A2Z Prep',
+                               'A free 10-question daily quiz for government job exams: general awareness, maths, reasoning and English, with solutions and a daily streak.',
+                               body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), ('/daily-quiz/', 'Daily quiz')], nav='/practice/'))
+
+
 def build_mocks():
     os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
     upc_by = {}
@@ -2032,5 +2077,5 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_search(); build_login(); build_meta()
     print(f'Built {len(PAGES)} pages')

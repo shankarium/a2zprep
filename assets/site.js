@@ -15,7 +15,7 @@
              set:function(v){try{localStorage.setItem('a2z-ans',JSON.stringify(v))}catch(e){}}};
   var qs=$$('.q[data-a]');
   if(qs.length){
-    var ans=store.get();
+    var ans=store.get(),T={on:false};
     var score=$('#score');
     var upd=function(){
       if(!score)return;
@@ -34,12 +34,50 @@
       upd();
     };
     qs.forEach(function(q){
-      $$('.opt',q).forEach(function(b,i){b.addEventListener('click',function(){if(!b.disabled)mark(q,i,true)})});
+      $$('.opt',q).forEach(function(b,i){b.addEventListener('click',function(){if(T.on){T.sel(q,i);return}if(!b.disabled)mark(q,i,true)})});
       if(ans[q.id])mark(q,ans[q.id].pick,false);
     });
     var reset=$('#sc-reset');
     if(reset)reset.addEventListener('click',function(){qs.forEach(function(q){delete ans[q.id]});store.set(ans);location.reload()});
     upd();
+
+    /* Timed mode: n unattempted questions from the chosen section, solutions hidden until submit */
+    var tm=$('#timed');
+    if(tm){
+      var fmt=function(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)};
+      var vis=function(el){return !el.closest('.psec')||!el.closest('.psec').hidden};
+      T.sel=function(q,i){$$('.opt',q).forEach(function(b,j){b.classList.toggle('sel',j===i)});T.picks[q.id]=i;
+        var c=$('#tm-done');if(c)c.textContent=Object.keys(T.picks).length};
+      var finish=function(auto){
+        if(!T.on)return;T.on=false;clearInterval(T.iv);document.body.classList.remove('timing');
+        var cor=0,wr=0,used=Math.min(T.secs,(Date.now()-T.t0)/1000);
+        T.set.forEach(function(q){$$('.opt',q).forEach(function(b){b.classList.remove('sel')});
+          if(q.id in T.picks){var p=T.picks[q.id];if(p===+q.getAttribute('data-a'))cor++;else wr++;mark(q,p,true)}else mark(q,-1,false)});
+        var n=T.set.length,sk=n-cor-wr;
+        tm.className='timed res';
+        tm.innerHTML='<div><b>'+(auto?'Time up. ':'')+'You scored '+cor+' / '+n+'</b><span class="small">'+cor+' correct, '+wr+' wrong, '+sk+' not answered · time used '+fmt(used)+' of '+fmt(T.secs)+'. Every solution is open below.</span></div>'
+          +'<div class="timed-c"><button class="btn" type="button" id="tm-again">Another timed test</button></div>';
+        $('#tm-again').addEventListener('click',function(){location.reload()});
+        var sc=$('#score');if(sc)sc.hidden=false;
+        tm.scrollIntoView({block:'start'});
+      };
+      $('#tm-go').addEventListener('click',function(){
+        var n=+$('#tm-n').value,todo=qs.filter(function(q){return vis(q)&&!ans[q.id]});
+        if(!todo.length){tm.querySelector('.small').textContent='You have answered every question here. Press Reset at the bottom to clear your answers, or pick another section.';return}
+        T.set=todo.slice(0,n);T.picks={};T.on=true;document.body.classList.add('timing');
+        qs.forEach(function(q){q.hidden=T.set.indexOf(q)<0});
+        $$('.ptopic').forEach(function(h){var st=h.nextElementSibling;h.hidden=!st||!$$('.q',st).some(function(q){return !q.hidden})});
+        $$('.psec').forEach(function(sx){sx.hidden=!$$('.q',sx).some(function(q){return !q.hidden})});
+        var pk=$('.psecs');if(pk)pk.hidden=true;var sc=$('#score');if(sc)sc.hidden=true;
+        T.secs=Math.ceil(T.set.length*0.75)*60;T.t0=Date.now();
+        tm.className='timed run';
+        tm.innerHTML='<div><span class="tm-clock" id="tm-clock" aria-live="off">'+fmt(T.secs)+'</span><span class="small"><b id="tm-done">0</b> of '+T.set.length+' answered · change any answer until you submit</span></div>'
+          +'<div class="timed-c"><button class="btn" type="button" id="tm-end">Submit</button></div>';
+        $('#tm-end').addEventListener('click',function(){finish(false)});
+        T.iv=setInterval(function(){var left=T.secs-(Date.now()-T.t0)/1000,c=$('#tm-clock');c.textContent=fmt(left);c.classList.toggle('low',left<60);if(left<=0)finish(true)},500);
+        tm.scrollIntoView({block:'start'});
+      });
+    }
   }
 
   /* Eligibility finder */
@@ -64,7 +102,10 @@
       $('#f-res').innerHTML=rows.map(function(x){var r=x.r;return '<div class="fcard'+(x.ok?'':' no')+'"><div class="top"><b>'+r.label+'</b><span class="st '+(x.ok?'y':'n')+'">'+(x.ok?'You can apply':'Not eligible')+'</span></div><p>'+r.desc+'</p><p class="small">Starting pay <b>'+r.pay+'</b> · '+x.why+'</p><a href="'+r.url+'">Read the exam guide →</a></div>'}).join('');
     };
     ['#f-qual','#f-age','#f-cat','#f-dob','#f-on'].forEach(function(s){$(s).addEventListener('input',run)});$('#f-age').addEventListener('input',function(){$('#f-dob').value=''});
-    var p=new URLSearchParams(location.search).get('q');if(p&&RANK[p]){$('#f-qual').value=p;if(p!=='grad')$('#f-age').value=p==='10'?18:19}
+    var sp=new URLSearchParams(location.search),p=sp.get('q'),pd=sp.get('dob'),pc=sp.get('cat');
+    if(p&&RANK[p]){$('#f-qual').value=p;if(p!=='grad')$('#f-age').value=p==='10'?18:19}
+    if(pc&&$('#f-cat option[value="'+pc.replace(/[^0-9]/g,'')+'"]'))$('#f-cat').value=pc;
+    if(pd&&/^\d{4}-\d{2}-\d{2}$/.test(pd)){$('#f-dob').value=pd;setTimeout(function(){$('#f-sum').scrollIntoView({block:'start'})},50)}
     $('#finder-form').addEventListener('submit',function(e){e.preventDefault()});
     run();
   }
@@ -168,4 +209,58 @@
   var s=document.querySelector('[data-start]');
   if(s){var bk=s.getAttribute('data-start'),p=null;try{p=localStorage.getItem('a2z-last-'+bk)}catch(e){}
     if(p){var a=document.createElement('a');a.className='btn';a.href=p+'?b='+bk;a.textContent='Continue where you left off';s.parentNode.insertBefore(a,s);s.className='btn ghost'}}
+})();
+
+/* Daily quiz: 10 questions a day, same for everyone (India date), streak kept in this browser */
+(function(){
+  var box=document.getElementById('dq'),hd=document.getElementById('hd-streak');
+  if(!box&&!hd)return;
+  var KEY='a2z-daily';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+  function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function day(off){var d=new Date(Date.now()+330*60000+(off||0)*86400000);return d.toISOString().slice(0,10)}
+  var today=day(0),yest=day(-1),st=load();st.hist=st.hist||{};
+  function streak(){return st.last===today||st.last===yest?(st.streak||0):0}
+  if(hd){var c=streak();
+    if(st.hist[today]!=null){hd.textContent='Done today: '+st.hist[today]+'/10 · streak '+c+(c===1?' day':' days');var b=document.getElementById('hd-btn');if(b)b.textContent="See today's result"}
+    else if(c)hd.textContent='Your streak: '+c+(c===1?' day':' days')+'. Keep it going today.'}
+  if(!box)return;
+  function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML.replace(/&lt;(\/?)u&gt;/g,'<$1u>')}
+  function nice(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(box.getAttribute('data-src')).then(function(r){return r.json()}).then(function(rows){
+    var seed=+today.replace(/-/g,'');
+    function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+    var B={ga:[],qa:[],rs:[],en:[]};rows.forEach(function(r,i){if(B[r[0]])B[r[0]].push(i)});
+    var pick=[];[['ga',3],['qa',3],['rs',2],['en',2]].forEach(function(p){var b=B[p[0]].slice();for(var j=0;j<p[1]&&b.length;j++)pick.push(b.splice(Math.floor(rnd()*b.length),1)[0])});
+    var cur=st.day&&st.day.d===today?st.day:{d:today,p:{}};st.day=cur;
+    var L='ABCDE',N=pick.length;
+    box.innerHTML='<div class="dq-top"><span>'+nice(today)+'</span><span>Answered <b id="dq-n">0</b> / '+N+'</span><span>Streak <b id="dq-s">'+streak()+'</b></span></div><div class="stack" id="dq-list"></div><div id="dq-res"></div>';
+    var list=document.getElementById('dq-list');
+    pick.forEach(function(ix,n){var r=rows[ix];
+      var art=document.createElement('article');art.className='q';art.innerHTML='<p class="qtext"><span class="qno">Q'+(n+1)+'.</span>'+esc(r[1])+'</p><ol class="opts">'
+        +r[2].map(function(o,i){return '<li><button class="opt" type="button"><span class="k">'+L[i]+'</span>'+esc(o)+'</button></li>'}).join('')+'</ol>'
+        +'<details class="sol"><summary>Show answer and solution</summary><p class="ans">Answer: '+L[r[3]]+'. '+esc(r[2][r[3]])+'</p><div class="blk s"><h4>Solution</h4><p>'+esc(r[4])+'</p></div><p class="dq-src muted">From the <a href="'+r[6]+'">'+esc(r[5])+' practice questions</a></p></details>';
+      list.appendChild(art);
+      var bs=[].slice.call(art.querySelectorAll('.opt'));
+      function show(p){bs.forEach(function(b,i){b.disabled=true;if(i===r[3])b.classList.add('right');else if(i===p)b.classList.add('wrong')});art.querySelector('details').open=true}
+      bs.forEach(function(b,i){b.addEventListener('click',function(){if(b.disabled)return;cur.p[n]=i;show(i);save(st);count()})});
+      if(cur.p[n]!=null)show(cur.p[n]);
+    });
+    function count(){
+      var done=Object.keys(cur.p).length;document.getElementById('dq-n').textContent=done;
+      if(done<N)return;
+      var sc=0,grid='';pick.forEach(function(ix,n){var ok=cur.p[n]===rows[ix][3];if(ok)sc++;grid+=ok?'🟩':'🟥'});
+      if(st.hist[today]==null){st.streak=st.last===yest?(st.streak||0)+1:1;st.best=Math.max(st.best||0,st.streak);st.last=today;st.hist[today]=sc;
+        var ks=Object.keys(st.hist).sort();while(ks.length>90)delete st.hist[ks.shift()];save(st)}
+      var s=st.streak,txt='A2Z Prep daily quiz, '+nice(today)+': I scored '+st.hist[today]+'/10\n'+grid+'\nStreak: '+s+(s===1?' day':' days')+'\nTry today\'s quiz: https://www.a2zprep.in/daily-quiz/';
+      document.getElementById('dq-s').textContent=s;
+      var res=document.getElementById('dq-res');
+      res.innerHTML='<div class="dq-res"><h2>You scored '+st.hist[today]+' / 10</h2><p class="dq-grid" aria-hidden="true">'+grid+'</p><p>Streak: <b>'+s+(s===1?' day':' days')+'</b> · best '+st.best+'. A new quiz starts at midnight (India time).</p>'
+        +'<div class="btns"><a class="btn" id="dq-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Share on WhatsApp</a><button class="btn ghost" type="button" id="dq-cp">Copy result</button></div><p class="small muted" id="dq-msg" aria-live="polite"></p></div>';
+      document.getElementById('dq-cp').addEventListener('click',function(){var m=document.getElementById('dq-msg');
+        var done=function(){m.textContent='Copied. Paste it anywhere to share.'},fail=function(){m.textContent=txt};
+        try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}});
+    }
+    count();
+  }).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
 })();
