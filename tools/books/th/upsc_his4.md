@@ -75,7 +75,7 @@ Art and culture gave 2 to 10 questions a year between 2015 and 2026, usually on 
 
 ## UNESCO World Heritage and Intangible Heritage
 
-- India has **44 World Heritage Sites** (as of 2025; 36 cultural, 7 natural, 1 mixed: **Khangchendzonga National Park**). The newest include **Santiniketan** and the **Hoysala temples** (2023), the **Moidams** of the Ahom dynasty (Assam, 2024; first cultural site in the North-East) and the **Maratha Military Landscapes** (12 forts, 2025).
+- India has **45 World Heritage Sites** (as of 2026; 37 cultural, 7 natural, 1 mixed: **Khangchendzonga National Park**). The newest include **Santiniketan** and the **Hoysala temples** (2023), the **Moidams** of the Ahom dynasty (Assam, 2024; first cultural site in the North-East), the **Maratha Military Landscapes** (12 forts, 2025) and **Sarnath** (Uttar Pradesh, inscribed in July 2026 at the 48th session in Busan, South Korea; India's 45th).
 - First Indian sites inscribed (1983): **Ajanta, Ellora, Agra Fort, Taj Mahal**.
 - Natural sites: Kaziranga, Keoladeo, Manas, Nanda Devi and Valley of Flowers, Sundarbans, Western Ghats, Great Himalayan National Park.
 - **Intangible Cultural Heritage** (selected, with year): Vedic chanting, **Ramlila**, **Kutiyattam** (2008); **Ramman** (2009); **Chhau**, Kalbelia, Mudiyettu (2010); Buddhist chanting of Ladakh, Sankirtana of Manipur (2013); Thatheras of Jandiala Guru (2014); **Yoga**, Nowruz (2016); **Kumbh Mela** (2017); **Durga Puja in Kolkata** (2021); **Garba** (2023); **Deepavali (2025)**.

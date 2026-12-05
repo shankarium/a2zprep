@@ -21,14 +21,14 @@ General, Economy and Banking Awareness is a mains section (35 to 50 questions) i
 - **Functions:** monetary authority; issuer of currency (all notes except ₹1, which the Finance Ministry issues; coins are minted by the government and distributed by the RBI); **banker to the government** and to banks (lender of last resort); regulator and supervisor of banks and NBFCs; manager of foreign exchange (**FEMA, 1999**); payment-system regulator; developmental role (financial inclusion).
 - **Governance:** a Central Board headed by the Governor, with four Deputy Governors. Currency is issued under the **minimum reserve system** (₹200 crore of gold and foreign assets, ₹115 crore of it gold).
 - **Monetary Policy Committee:** six members (three from the RBI including the Governor, three nominated by the Centre); meets at least four times a year; decides the policy repo rate by majority, the Governor having a casting vote. **Inflation target: 4% CPI with a band of 2–6%.**
-- **Policy rates** (as of the October 2026 MPC meeting, when the repo rate was raised by 25 basis points and the stance changed to "calibrated tightening"):
+- **Policy rates** (as of the MPC meeting of **4 December 2026**, which raised the repo rate by **50 basis points to 6%** and kept the stance at "calibrated tightening"; the October 2026 meeting had raised it by 25 basis points from 5.25% to 5.50%):
 
 | Rate | Level | Meaning |
 |---|---|---|
-| **Repo rate** | 5.50% | rate at which the RBI lends to banks overnight against government securities |
-| **Standing Deposit Facility (SDF)** | 5.25% | rate the RBI pays banks on surplus funds, without collateral; floor of the corridor |
-| **Marginal Standing Facility (MSF)** | 5.75% | emergency borrowing by banks against SLR securities; ceiling of the corridor |
-| **Bank rate** | 5.75% | long-term lending rate; aligned with MSF |
+| **Repo rate** | 6.00% | rate at which the RBI lends to banks overnight against government securities |
+| **Standing Deposit Facility (SDF)** | 5.75% | rate the RBI pays banks on surplus funds, without collateral; floor of the corridor |
+| **Marginal Standing Facility (MSF)** | 6.25% | emergency borrowing by banks against SLR securities; ceiling of the corridor |
+| **Bank rate** | 6.25% | long-term lending rate; aligned with MSF |
 | **CRR** | 3% of net demand and time liabilities | cash kept with the RBI; earns no interest (cut in stages to 3% by November 2025) |
 | **SLR** | 18% | liquid assets (cash, gold, government securities) banks must keep themselves |
 

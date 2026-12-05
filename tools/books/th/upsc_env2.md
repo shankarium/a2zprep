@@ -86,7 +86,7 @@ This part covers climate science, the international climate regime, pollution an
 | **Minamata** | 2013 | mercury |
 | **High Seas Treaty (BBNJ)** | 2023 | biodiversity beyond national jurisdiction; came into force in 2026 |
 
-- **Global Plastics Treaty** negotiations (UNEP's INC) continued without final agreement as of 2025.
+- **Global Plastics Treaty** negotiations (UNEP's Intergovernmental Negotiating Committee, INC) failed to agree a text at INC-5 (Busan, 2024) and INC-5.2 (Geneva, August 2025); talks resumed in 2026 (INC-5.3, February).
 - **Organisations:** **UNEP**, **IUCN** (1948, Gland, Switzerland; publishes the Red List), **WWF** (1961; Living Planet Report), **TRAFFIC** (wildlife trade monitoring), **Global Environment Facility** (1991; financial mechanism for several conventions), **Green Climate Fund** (2010; HQ Songdo, South Korea), **Global Tiger Forum** (1993, New Delhi), **IPBES** (biodiversity science-policy body), **Wetlands International**, BirdLife International.
 - **Days:** World Wetlands Day (2 February), World Wildlife Day (3 March), Earth Day (22 April), **World Environment Day (5 June)**, Ozone Day (16 September), World Biodiversity Day (22 May).
 
