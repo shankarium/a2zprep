@@ -72,6 +72,14 @@ EXTOP = {('CAF', 'Quantitative Aptitude'): 'Ratio and proportion · Indices and 
          ('ESE', 'Mathematics'): 'Linear algebra · Calculus · Differential equations · Complex variables · Probability and statistics · Numerical methods',
          ('ESE', 'Reasoning'): 'Engineering aptitude · Logical reasoning · Analytical ability · Series, coding and arrangements',
          ('ESE', 'Computer'): 'ICT tools in engineering · Networking and the internet · E-governance and digital services · Data, cloud and cyber security'}
+# Google tag (Google Tag Manager container GTM-WDD5PKQQ), placed high in the <head> of every page
+GTAG = """<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
 EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 # Sign-in: when tools/auth.json exists, books live in a private Supabase bucket (local copies in tools/books/out, not published)
 _AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
@@ -355,6 +363,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{GTAG}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
