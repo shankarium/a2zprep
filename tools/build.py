@@ -1947,6 +1947,11 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='tnpsc-group-4-mock-test-1', code='TNG4', title='TNPSC Group 4: Full Mock Test 1', mins=180, sectional=False,
+         sections=[('Part A: Tamil Eligibility-cum-Scoring Test', 'tng4_tam', 1.5, 0, None), ('Part B: General Studies', 'tng4_gs', 1.5, 0, None),
+                   ('Part B: Aptitude and Mental Ability', 'tng4_apt', 1.5, 0, None)],
+         setting='As in the real exam: 200 questions for 300 marks (1.5 marks each) in 3 hours, with no negative marking, and you can move freely between parts. Part A (Tamil, 100 questions) comes first. In the real exam, Part B is printed in both Tamil and English; this mock gives Part B in English.',
+         qual=dict(pct=40, sec=0, text='In the real exam you must score at least 40% in Part A (60 of 150 marks); only then is Part B evaluated. Your Part A score counts towards the rank list too.')),
     dict(slug='ugc-net-paper-1-mock-test-1', code='UGCNET', title='UGC NET Paper I: Full Mock Test 1', mins=60, sectional=False,
          sections=[('Paper I: Teaching and Research Aptitude', 'ugc_p1', 2, 0, None)],
          setting='In the real exam, Paper I (50 questions) and Paper II (100 questions) are taken together in one 3-hour session with no break. This mock is Paper I alone, timed at 60 minutes, the time most candidates give it.',

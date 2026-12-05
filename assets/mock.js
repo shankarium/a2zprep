@@ -216,7 +216,7 @@
   function finish(auto) {
     clearInterval(timerId);
     S.done = true; save();
-    var rows = '', tot = 0, max = 0, ca = 0, wa = 0, ua = 0, tt = 0;
+    var secPct = [], rows = '', tot = 0, max = 0, ca = 0, wa = 0, ua = 0, tt = 0;
     T.sections.forEach(function (sec, si) {
       var c = 0, w = 0, u = 0, t = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) {
@@ -224,12 +224,13 @@
         if (S.ans[i] === null) u++; else if (S.ans[i] === flat[i].q.a) c++; else w++;
       }
       var sc = c * sec.marks - w * sec.neg, mx = sec.qs.length * sec.marks;
+      secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0);
       tot += sc; max += mx; ca += c; wa += w; ua += u; tt += t;
       rows += '<tr><td>' + esc(sec.name) + '</td><td>' + (c + w) + '/' + sec.qs.length + '</td><td>' + c + '</td><td>' + w + '</td><td>' + (c + w ? Math.round(100 * c / (c + w)) + '%' : '–') + '</td><td><b>' + num(sc) + '</b>/' + mx + '</td><td>' + fmt(t) + '</td></tr>';
     });
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds }); ls(HKEY, hs.slice(-10));
-    var pct = max ? Math.max(0, tot) / max * 100 : 0;
+    var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? 'Time over: test submitted automatically' : 'Test submitted') + '</p><h1>Your score: ' + num(tot) + ' / ' + max + '</h1>' +
