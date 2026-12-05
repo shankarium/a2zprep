@@ -99,7 +99,7 @@
 | West Central | Jabalpur |
 | Metro Railway | Kolkata |
 
-Most exam sources list 17 zones including the Kolkata Metro; a South Coast Railway zone with headquarters at Visakhapatnam was announced in 2019, so check the latest count before the exam.
+Indian Railways now has 18 zones: the South Coast Railway zone (headquarters Visakhapatnam), announced in 2019, became operational on 1 June 2026. Older books list 17 zones including the Kolkata Metro.
 
 **Production units.** Chittaranjan Locomotive Works (West Bengal, electric locomotives); Banaras Locomotive Works (Varanasi); Integral Coach Factory (Chennai, coaches including Vande Bharat trains); Rail Coach Factory (Kapurthala); Modern Coach Factory (Raebareli); Rail Wheel Factory (Yelahanka, Bengaluru); Patiala Locomotive Works.
 
