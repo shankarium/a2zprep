@@ -494,3 +494,7 @@ details.mk-passage{max-height:none}
 .mk-pal-btn{color:#fff!important;background:transparent!important}
 .mk-main{scroll-margin-top:70px}
 @media (max-width:820px){.mk-top{gap:8px;padding:8px 10px}.mk-title{font-size:.9rem}.mk-timer{font-size:.85rem;padding:4px 8px}.mk-pal-btn{padding:6px 10px}}
+@media (max-width:560px){nav.main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}nav.main a{text-align:center;padding:6px 2px;font-size:.84rem;letter-spacing:0}}
+@media (max-width:340px){nav.main a{font-size:.76rem}}
+@media (min-width:561px) and (max-width:1180px){.bar{flex-wrap:wrap;gap:6px}nav.main{order:3;width:100%;margin-left:0;justify-content:flex-start;overflow:visible;flex-wrap:wrap}nav.main a{padding:6px 8px;font-size:.88rem}.nsm{display:none}.nlg{display:inline}header.site .hsearch{margin-left:auto}}
+@media (min-width:561px) and (max-width:760px){nav.main{gap:0}nav.main a{padding:6px 5px;font-size:.82rem}}

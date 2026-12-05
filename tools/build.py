@@ -246,7 +246,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Jobs'), ('/admission-exams/', 'Admissions'), ('/study-material/', 'Study material'),
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/study-material/', 'Study material'),
        ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Upcoming exams')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
@@ -267,7 +267,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exams</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mocks</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exams</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exams' else '<span class="nlg">Entrance exams</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -308,7 +308,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Expert-checked.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
-<div><h2>Jobs</h2><ul>{foot_ex}</ul></div>
+<div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
@@ -1542,20 +1542,20 @@ def build_entrance():
               'author': {'@type': 'Organization', 'name': 'A2Z Prep'}, 'publisher': {'@type': 'Organization', 'name': 'A2Z Prep'}}
         write(f'/{sl}/', page(f'/{sl}/', f'{x["short"]} {yr}: Exam Date, Eligibility, Pattern & Syllabus | A2Z Prep',
                               f'{x["short"]} {yr} guide: exam date, eligibility, exam pattern, marking scheme, syllabus and admission process. {first_sentence(x["forwhat"])}',
-                              body, crumbs=[('/', 'Home'), (ADM, 'Admission exams'), (hub, HUB_NAME[lv]), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
+                              body, crumbs=[('/', 'Home'), (ADM, 'Entrance exams'), (hub, HUB_NAME[lv]), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
     # admissions hub (both levels)
     ups_all = ''.join(up_row(u) for u in sorted(ENT_UPC, key=lambda u: u['d'])[:8])
     body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">Studying for an admission</p><h1>Admission Exams: Entrance Tests After 12th and After Graduation</h1>
+<div><p class="eyebrow">Studying for an admission</p><h1>Entrance Exams: Admission Tests After 12th and After Graduation</h1>
 <p class="lead">{len(ENT_ORDER) + len(PG_ORDER)} entrance exams for college and higher studies, each with eligibility, dates, exam pattern, syllabus, past papers and practice. Free.</p><p class="updated">Last updated {UPDATED}</p>
 <div class="chips" style="margin-top:10px"><a class="chip" href="#after-12th">After 12th</a><a class="chip" href="#after-graduation">After graduation</a><a class="chip" href="/exams/">Looking for a job instead? Job exams →</a></div></div>
 <div id="after-12th"><h2>After 12th (Plus Two): medicine, engineering, central universities, law</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB}">Which exam for which course, other state tests and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div></div>
 <div id="after-graduation"><h2>After graduation: MBA, M.Tech, M.Sc, MD/MS, LLM, lecturer and research</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB_PG}">Which exam for which goal, other exams and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in PG_ORDER)}</div></div>
 <div class="panel"><h2>Coming up</h2><ul class="uplist">{ups_all}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">Full exam calendar →</a></p></div>
 </div></section>'''
-    write(ADM, page(ADM, 'Admission Exams 2027: NEET, JEE, CUET, CLAT, CAT, GATE & More | A2Z Prep',
+    write(ADM, page(ADM, 'Entrance Exams 2027: NEET, JEE, CUET, CLAT, CAT, GATE & More | A2Z Prep',
                     'Entrance exams after 12th and after graduation: NEET, JEE Main, JEE Advanced, CUET, CLAT, CAT, XAT, GATE, IIT JAM, CUET PG, UGC NET, NEET PG and more.',
-                    body, crumbs=[('/', 'Home'), (ADM, 'Admission exams')], nav=ADM))
+                    body, crumbs=[('/', 'Home'), (ADM, 'Entrance exams')], nav=ADM))
     # hub
     cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in COURSE_MAP)
     oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in OTHERS)
@@ -1577,7 +1577,7 @@ def build_entrance():
 </div></section>'''
     write(ENT_HUB, page(ENT_HUB, 'Entrance Exams After 12th 2027: NEET, JEE, CUET, CLAT | A2Z Prep',
                         'Entrance exams after 12th for 2027: NEET UG, JEE Main, JEE Advanced, CUET UG, CLAT, state CETs and more, with dates, eligibility, pattern and syllabus.',
-                        body, crumbs=[('/', 'Home'), (ADM, 'Admission exams'), (ENT_HUB, 'Entrance exams after 12th')], jsonld=[faq_ld], nav=ENT_HUB))
+                        body, crumbs=[('/', 'Home'), (ADM, 'Entrance exams'), (ENT_HUB, 'Entrance exams after 12th')], jsonld=[faq_ld], nav=ENT_HUB))
     # after-graduation hub
     cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in PG_COURSE_MAP)
     oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in PG_OTHERS)
@@ -1599,7 +1599,7 @@ def build_entrance():
 </div></section>'''
     write(ENT_HUB_PG, page(ENT_HUB_PG, 'Exams After Graduation 2027: CAT, GATE, CUET PG, UGC NET, NEET PG | A2Z Prep',
                            'Exams after graduation: CAT, XAT, CMAT, GATE, IIT JAM, CUET PG, UGC NET, CSIR NET, NEET PG and CLAT PG, with dates, eligibility, pattern and syllabus.',
-                           body, crumbs=[('/', 'Home'), (ADM, 'Admission exams'), (ENT_HUB_PG, 'Exams after graduation')], jsonld=[faq_ld], nav=ENT_HUB))
+                           body, crumbs=[('/', 'Home'), (ADM, 'Entrance exams'), (ENT_HUB_PG, 'Exams after graduation')], jsonld=[faq_ld], nav=ENT_HUB))
 
 
 # ---------------------------------------------------------------- ABOUT + 404
