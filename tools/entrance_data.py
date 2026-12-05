@@ -1,6 +1,6 @@
 """Entrance exams after Class 12 (data for build.py). Facts checked on 4 Dec 2026; sources listed per exam."""
 
-ENT_ORDER = ['NEET', 'JEEM', 'JEEA', 'CUET', 'CLAT']
+ENT_ORDER = ['NEET', 'JEEM', 'JEEA', 'CUET', 'CLAT', 'CAF']
 
 ENT = {
  'NEET': dict(
@@ -158,6 +158,41 @@ ENT = {
        ('Careers360: CUET UG 2026 result', 'https://news.careers360.com/cuet-ug-2026-result-out-direct-link-nta-nic-in-login-details-download-scorecard-15-lakh-du-jnu-bhu-admission'),
        ('Careers360: CUET 2027', 'https://university.careers360.com/articles/cuet-2027')]),
 
+ 'CAF': dict(
+  slug='ca-foundation', short='CA Foundation', full='Chartered Accountancy Foundation Examination',
+  body='The Institute of Chartered Accountants of India (ICAI)', site='icai.org', site_url='https://www.icai.org',
+  forwhat='The first level of the Chartered Accountancy (CA) course. Passing it lets you move to CA Intermediate, then practical training (articleship) and CA Final.',
+  about='CA Foundation is the entry exam of the CA course, conducted by ICAI three times a year (January, May and September). It has four papers: two written (Accounting, Business Laws) and two objective (Quantitative Aptitude, Business Economics).',
+  stream='Any stream after Class 12 (commerce is most common)', freq='Three times a year: January, May and September', mode='Pen and paper (offline), in English or Hindi',
+  cands='Over a lakh candidates appear in each attempt',
+  dates=[('Paper 1: Accounting', 'Sunday, 3 January 2027, 2–5 pm', 'official'), ('Paper 2: Business Laws', 'Tuesday, 5 January 2027, 2–5 pm', 'official'),
+         ('Paper 3: Quantitative Aptitude', 'Thursday, 7 January 2027, 2–4 pm', 'official'), ('Paper 4: Business Economics', 'Saturday, 9 January 2027, 2–4 pm', 'official'),
+         ('Result', 'Expected in February 2027', 'expected')],
+  elig=[('To register', 'Class 10 pass (provisional registration); you must pass Class 12 before sitting the exam'),
+        ('Registration deadline', 'About four months before the attempt: 1 September 2026 for January 2027'), ('Age', 'No age limit')],
+  stages=[('Papers 1 and 2 (written)', '3 hours each', 'No negative marking', [('Paper 1: Accounting', None, 100), ('Paper 2: Business Laws', None, 100)]),
+          ('Papers 3 and 4 (objective, OMR)', '2 hours each', '−¼ mark for each wrong answer',
+           [('Paper 3: Quantitative Aptitude (Business Mathematics 40, Logical Reasoning 20, Statistics 40)', 100, 100), ('Paper 4: Business Economics', 100, 100)])],
+  pattern_note='To pass, you need at least 40% in each paper and 50% in aggregate (200 of 400). A score of 60% or more in a paper gives an exemption in that paper for the next three attempts if you fail the level.',
+  syl=[('Paper 1: Accounting', 'Theoretical framework, accounting process, final accounts of sole proprietors, partnership and LLP accounts, company accounts.'),
+       ('Paper 2: Business Laws', 'Indian Contract Act, Sale of Goods Act, Partnership Act, LLP Act, Companies Act and Negotiable Instruments Act.'),
+       ('Paper 3: Quantitative Aptitude', 'Business mathematics (ratio, indices, logarithms, equations, finance, permutations, sequences, calculus), logical reasoning, statistics (central tendency, dispersion, probability, distributions, correlation, regression, index numbers).'),
+       ('Paper 4: Business Economics', 'Demand and supply, production and cost, markets, national income, business cycles, public finance, money market, international trade, Indian economy.')],
+  syl_note='This site helps with the two objective papers (3 and 4): theory notes, practice questions and a full mock for each. For Papers 1 and 2, use the ICAI study material and practise writing answers.',
+  admit=[('After CA Foundation', 'CA Intermediate (two groups), then articleship, and CA Final. Graduates with required marks can enter CA Intermediate directly.')],
+  seats='There are no seats or rank lists: everyone who meets the pass marks clears the level.',
+  tips=['In Papers 3 and 4, attempt only what you are fairly sure of: each wrong answer costs a quarter mark.',
+        'Statistics is 40 marks of Paper 3 and mostly formula-based; it is the quickest place to gain marks.',
+        'Use the ICAI study material and mock test papers (MTPs) and revision test papers (RTPs) for the written papers.'],
+  faq=[('When is CA Foundation January 2027?', 'Papers on 3, 5, 7 and 9 January 2027, from 2 pm.'),
+       ('What are the passing marks?', 'At least 40% in each paper and 50% in total.'),
+       ('Is there negative marking?', 'Only in Papers 3 and 4 (objective): −¼ mark per wrong answer.')],
+  src=[('ICAI official website', 'https://www.icai.org'),
+       ('Careers360: CA Foundation January 2027 exam dates', 'https://www.careers360.com/commerce/articles/ca-foundation-jan-2027-exam-date'),
+       ('Careers360: ICAI CA January 2027 schedule', 'https://news.careers360.com/icai-ca-foundation-intermediate-exam-date-january-2027-out-icai-org-schedule-paper-timings/amp'),
+       ('PW: CA Foundation exam pattern', 'https://www.pw.live/ca/exams/ca-foundation-exam-pattern'),
+       ('Taxscan: new scheme CA Foundation syllabus and weightage', 'https://www.taxscan.in/icai-new-scheme-know-the-new-ca-foundation-syllabus-and-section-wise-weightage-here/367402')]),
+
  'CLAT': dict(
   slug='clat', short='CLAT', full='Common Law Admission Test (UG)',
   body='Consortium of National Law Universities', site='consortiumofnlus.ac.in', site_url='https://consortiumofnlus.ac.in',
@@ -205,6 +240,7 @@ COURSE_MAP = [
  ('BA, B.Sc, B.Com at DU, BHU, JNU and central universities', 'CUET UG', '/cuet-ug/'),
  ('BA LLB at National Law Universities', 'CLAT (NLU Delhi: AILET)', '/clat/'),
  ('Army, Navy or Air Force officer', 'NDA', '/nda/'),
+ ('Chartered Accountant (CA)', 'CA Foundation (ICAI)', '/ca-foundation/'),
  ('Engineering in your state', 'State CET (see below)', None),
 ]
 
@@ -636,6 +672,8 @@ ENT_UPC += [
       src=['SNAP official website', 'https://www.snaptest.org']),
  dict(d='2026-12-26', when='Sat 26 Dec 2026', code='SNAP', event='SNAP 2026 Test 3', st='official',
       src=['SNAP official website', 'https://www.snaptest.org']),
+ dict(d='2027-01-03', end='2027-01-09', when='3–9 Jan 2027', code='CAF', event='CA Foundation January 2027 (ICAI)', st='official',
+      src=['ICAI official website', 'https://www.icai.org']),
  dict(d='2027-01-03', when='Sun 3 Jan 2027', code='XAT', event='XAT 2027', st='official',
       src=['XAT official website (XLRI)', 'https://xatonline.in']),
  dict(d='2027-01-05', when='Early Jan 2027', code='CAT', event='CAT 2026 result', st='expected',

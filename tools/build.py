@@ -75,7 +75,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -119,7 +119,7 @@ def checked_line(code):
 # multi-day events (with an 'end' date) stay listed until their last day
 UPC = [u for u in UPC if _TODAY <= _dt.date.fromisoformat(u.get('end') or u['d']) and _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
-               'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'SNAP': [EN, RE, QA], 'CMAT': [QA, RE, EN, GA],
+               'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CAF': [QA, RE, GA], 'SNAP': [EN, RE, QA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
                'CSIRNET': [RE, QA, PH, CH, BI, MA], 'JAM': [PH, CH, MA, BI], 'CLATPG': [LR]})
 SYEAR = {}
@@ -921,6 +921,8 @@ def build_syllabus():
             label = SUBJ_NAME.get(s, s)
             if k in ('GRPD', 'ALP', 'AGNI', 'TECH', 'RRBJE', 'NAVY') and s == 'General Awareness':
                 label = 'General Science and General Awareness'
+            if k == 'CAF':
+                label = {'General Awareness': 'Paper 4: Business Economics', 'Quantitative Aptitude': 'Paper 3: Business Mathematics and Statistics', 'Reasoning': 'Paper 3: Logical Reasoning'}.get(s, label)
             if k in ('KLDC', 'TNG4', 'BPSC') and s == 'General Awareness':
                 label = 'General Knowledge and ' + {'KLDC': 'Kerala', 'TNG4': 'Tamil Nadu', 'BPSC': 'Bihar'}[k] + ' GK'
             subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{prac_url(k)}">Practise {SHORT[k]} {e(SUBJ_NAME.get(s, s))} questions ({n}) →</a></p>' if n else '') + '</div>'
@@ -1045,6 +1047,8 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('delhi-police-ssc-mts-special-topics', 'Delhi Police Constable and SSC MTS: Special Topics', 'General Knowledge', ['delhi_gk']),
     ('tamil-nadu-history-culture', 'Tamil Nadu: History, Culture, Heritage and Socio-Political Movements', 'Tamil Nadu (TNPSC)', ['tn_his']),
     ('bihar-gk', 'Bihar: History, Geography, Economy and Culture', 'Bihar (BPSC)', ['bihar']),
+    ('ca-foundation-quantitative-aptitude', 'CA Foundation Paper 3: Quantitative Aptitude', 'CA Foundation', ['ca_qa']),
+    ('ca-foundation-business-economics', 'CA Foundation Paper 4: Business Economics', 'CA Foundation', ['ca_eco']),
     ('tamil-nadu-geography-economy-administration', 'Tamil Nadu: Geography, Economy and Administration', 'Tamil Nadu (TNPSC)', ['tn_eco']),
     ('tnpsc-tamil-grammar-vocabulary', 'தமிழ்த் தேர்வு I: இலக்கணம், சொல்வளம், கலைச்சொற்கள் (Tamil Test I)', 'Tamil Nadu (TNPSC)', ['tn_tamil1']),
     ('tnpsc-tamil-writing-literature', 'தமிழ்த் தேர்வு II: எழுதும் திறன், புரிதல், இலக்கியம் (Tamil Test II)', 'Tamil Nadu (TNPSC)', ['tn_tamil2']),
@@ -1075,6 +1079,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('jee-main', 'JEE Main', ['JEEM'], None),
     ('tnpsc-group-4', 'TNPSC Group 4', ['TNG4'], None),
     ('bpsc-cce', 'BPSC CCE Prelims', ['BPSC'], None),
+    ('ca-foundation', 'CA Foundation (Papers 3 and 4)', ['CAF'], None),
     ('railways-mts-delhi-police', 'RRB Group D, ALP, Technician, SSC MTS and Delhi Police', ['GRPD', 'ALP', 'TECH', 'MTS', 'DPC'], None),
     ('neet-ug', 'NEET UG', ['NEET'], None),
     ('cuet-ug', 'CUET UG', ['CUET'], None),
@@ -1214,6 +1219,9 @@ WEB_PARTS = {
                                   ('Part 6: Basic Science and Engineering (ALP, Technician)', ['rly_eng']),
                                   ('Part 7: Computers (Technician Grade I, Delhi Police)', ['computer']),
                                   ('Part 8: Delhi Police and SSC MTS Special Topics', ['delhi_gk'])],
+    'ca-foundation': [('Part 1: Paper 3, Quantitative Aptitude', ['ca_qa']),
+                      ('Part 2: Logical Reasoning (Paper 3)', ['reasoning']),
+                      ('Part 3: Paper 4, Business Economics', ['ca_eco'])],
     'bpsc-cce': [('Part 1: Bihar Special (History, Geography, Economy, Polity, Culture)', ['bihar']),
                  ('Part 2: Indian History and the National Movement', ['history']),
                  ('Part 3: Geography of India and the World', ['ga1', 'ga5']),
@@ -1240,9 +1248,16 @@ WEB_PARTS = {
                      ('Part 7: Current Events and International Relations', ['upsc_ir1']),
                      ('Part 8: CSAT (Paper II)', ['upsc_csat1'])],
 }
-WEB_SCOPE = {'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
-WEB_SECTIONS = {'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
-WEB_COVER = {'BPSC': {
+WEB_SCOPE = {'ca-foundation': 'CA Foundation Papers 3 and 4 (objective papers)', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
+WEB_SECTIONS = {'ca-foundation': lambda k: not k.startswith('Papers 1 and 2'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
+WEB_COVER = {'CAF': {
+    'Business Mathematics (40 marks): ratio and proportion, indices and logarithms, equations, linear inequalities, mathematics of finance, permutations and combinations, sequences and series, sets, functions, relations, basics of calculus': ['Ratio, Proportion, Indices and Logarithms', 'Equations, Inequalities and Mathematics of Finance', 'Permutations, Combinations, Sequences and Basic Calculus'],
+    'Logical Reasoning (20 marks): number series, coding and decoding, odd man out, direction tests, seating arrangements, blood relations': ['Series: Numbers, Letters and Mixed', 'Coding and Decoding', 'Classification (Odd One Out)', 'Direction Sense', 'Seating Arrangement', 'Blood Relations'],
+    'Statistics (40 marks): statistical description of data, sampling, measures of central tendency and dispersion, probability, theoretical distributions, correlation and regression, index numbers': ['Statistics: Data, Central Tendency and Dispersion', 'Statistics: Probability, Distributions, Correlation and Index Numbers'],
+    'Introduction to business economics': ['Introduction to Business Economics'], 'Theory of demand and supply': ['Theory of Demand and Supply'], 'Theory of production and cost': ['Theory of Production and Cost'],
+    'Price determination in different markets': ['Price Determination in Different Markets'], 'Determination of national income': ['Determination of National Income'], 'Business cycles': ['Business Cycles'],
+    'Public finance': ['Public Finance'], 'Money market': ['Money Market'], 'International trade': ['International Trade'], 'Indian economy': ['Indian Economy']},
+ 'BPSC': {
     'General Science': ['Motion, Force and Laws of Motion', 'Light: Reflection and Refraction', 'Electricity', 'Acids, Bases and Salts', 'Metals and Non-metals', 'Life Processes', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief', 'Ecology and Environment (Life Science)', 'Scientists and Discoveries'],
     'Current events of national and international importance': ['Categories Examiners Use', 'A Monthly Routine', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'],
     'History of India and salient features of the history of Bihar': ['Ancient Bihar: Magadha, Mauryas and Guptas', 'Medieval and Early Modern Bihar', 'Prehistoric India and the Indus Valley Civilisation', 'The Vedic Age', 'Buddhism, Jainism and the Mahajanapadas', 'The Mauryan Empire', 'The Gupta Empire', 'The Delhi Sultanate', 'The Mughal Empire', 'The Coming of the Europeans and British Rule'],
@@ -1671,7 +1686,7 @@ def build_entrance():
 <div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
 <div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
-<div class="btns" style="margin-top:12px">{f'<a class="btn" href="{BOOKS[k]}">Free {e(x["short"])} study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
+<div class="btns" style="margin-top:12px">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {e(x["short"])} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}">Free {e(x["short"])} study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
 <p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p>
 <p class="small" style="margin-top:8px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a>{' · <a href="/tools/jee-main-percentile-rank/">JEE Main percentile to rank</a>' if k in ('JEEM', 'JEEA') else ''}</p></div>
 {faq_html}
@@ -2031,6 +2046,12 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='ca-foundation-paper-3-mock-test-1', code='CAF', title='CA Foundation Paper 3 (Quantitative Aptitude): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Business Mathematics', 'caf3_bm', 1, 0.25, None), ('Logical Reasoning', 'caf3_lr', 1, 0.25, None), ('Statistics', 'caf3_st', 1, 0.25, None)],
+         setting='As in the real Paper 3: 100 objective questions for 100 marks in 2 hours, with 0.25 marks deducted for each wrong answer. Business Mathematics has 40 marks, Logical Reasoning 20 and Statistics 40. To pass CA Foundation you need at least 40 marks in each paper and 50% in total across all four papers.'),
+    dict(slug='ca-foundation-paper-4-mock-test-1', code='CAF', title='CA Foundation Paper 4 (Business Economics): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Business Economics', 'caf4_eco', 1, 0.25, None)],
+         setting='As in the real Paper 4: 100 objective questions for 100 marks in 2 hours, with 0.25 marks deducted for each wrong answer. The questions cover all chapters of Business Economics, from demand and supply to money, trade and the Indian economy. To pass CA Foundation you need at least 40 marks in each paper and 50% in total across all four papers.'),
     dict(slug='snap-mock-test-1', code='SNAP', title='SNAP 2026: Full Mock Test 1', mins=60, sectional=False,
          sections=[('General English', 'snap_en', 1, 0.25, None), ('Analytical and Logical Reasoning', 'snap_lr', 1, 0.25, None),
                    ('Quantitative, DI and DS', 'snap_qa', 1, 0.25, None), ('Ethics, Morality and Values', 'snap_eth', 1, 0.25, None)],
