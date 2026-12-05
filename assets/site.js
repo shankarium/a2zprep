@@ -30,12 +30,33 @@
       var r=$('.ans',q);if(r&&pick!==a&&pick>=0)r.insertAdjacentHTML('afterbegin','Not quite. ');
       if(r&&pick===a)r.classList.add('ok');
       var d=$('details.sol',q);if(d)d.open=true;
-      if(save){ans[q.id]={pick:pick,ok:pick===a};store.set(ans)}
+      if(save){ans[q.id]={pick:pick<0?pick:orig(q,pick),ok:pick===a};store.set(ans)}
       upd();
     };
+    /* Daily refresh: the order of questions within each topic, and of options where order does not matter,
+       changes every day (India date) and is the same for everyone that day. Saved answers keep the original option index. */
+    var orig=function(q,i){var b=$$('.opt',q)[i];return b?+b.getAttribute('data-o'):i};
+    var posOf=function(q,o){var bs=$$('.opt',q);for(var i=0;i<bs.length;i++)if(+bs[i].getAttribute('data-o')===o)return i;return o};
+    var ds=+new Date(Date.now()+330*60000).toISOString().slice(0,10).replace(/-/g,'');
+    var rnd=function(){ds|=0;ds=ds+0x6D2B79F5|0;var t=Math.imul(ds^ds>>>15,1|ds);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    var shuf=function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+    qs.forEach(function(q){$$('.opt',q).forEach(function(b,i){b.setAttribute('data-o',i)})});
+    var tops=$$('h3.ptopic'),par=[];tops.forEach(function(h){if(par.indexOf(h.parentNode)<0)par.push(h.parentNode)});
+    par.forEach(function(pn){var hs=tops.filter(function(h){return h.parentNode===pn}),last=hs[hs.length-1].nextElementSibling,end=last?last.nextSibling:null;
+      var pairs=hs.map(function(h){return [h,h.nextElementSibling]});shuf(pairs).forEach(function(pr){pn.insertBefore(pr[0],end);if(pr[1])pn.insertBefore(pr[1],end)})});
+    $$('.stack').forEach(function(st){var k=[].slice.call(st.children);if(k.length>1&&k.every(function(c){return c.matches('article.q,.setwrap')}))shuf(k).forEach(function(c){st.appendChild(c)})});
+    qs.forEach(function(q){
+      if(!q.hasAttribute('data-mix'))return;
+      var ol=$('.opts',q),a=+q.getAttribute('data-a');
+      shuf([].slice.call(ol.children)).forEach(function(li,k){ol.appendChild(li);var kk=$('.k',li);if(kk)kk.textContent='ABCDE'[k];if(+$('.opt',li).getAttribute('data-o')===a)q.setAttribute('data-a',k)});
+      var r=$('.ans',q);if(r)r.textContent=r.textContent.replace(/^Answer: [A-E]\./,'Answer: '+'ABCDE'[+q.getAttribute('data-a')]+'.');
+    });
+    var secs=$$('.psec');(secs.length?secs:[document]).forEach(function(sx){$$('.qno',sx).forEach(function(n,k){n.textContent='Q'+(k+1)+'.'})});
+    qs=$$('article.q[data-a]');
+    if(location.hash){var tg=document.getElementById(location.hash.slice(1));if(tg)setTimeout(function(){tg.scrollIntoView()},0)}
     qs.forEach(function(q){
       $$('.opt',q).forEach(function(b,i){b.addEventListener('click',function(){if(T.on){T.sel(q,i);return}if(!b.disabled)mark(q,i,true)})});
-      if(ans[q.id])mark(q,ans[q.id].pick,false);
+      if(ans[q.id])mark(q,ans[q.id].pick<0?-1:posOf(q,ans[q.id].pick),false);
     });
     var reset=$('#sc-reset');
     if(reset)reset.addEventListener('click',function(){qs.forEach(function(q){delete ans[q.id]});store.set(ans);location.reload()});

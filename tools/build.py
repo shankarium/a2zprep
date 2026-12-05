@@ -395,6 +395,19 @@ def render_questions(qs, start=1):
     return ''.join(out)
 
 
+_NOMIX_OPT = re.compile(r"\b(both|neither|either|all of|none of|only|all the|none|all three|all four|not given|can ?not be determined|data inadequate|insufficient)\b|\b(I|II|III|IV)\b|\b[A-E]\s*(and|&|,|or)\s*[A-E]\b|^\(?[A-Ea-e1-5]\)?$|\bno (error|improvement|substitution|correction|change)\b|\b(above|below)\b", re.I)
+_NOMIX_EXP = re.compile(r"\boptions? \(?[A-E]\b|\([A-E]\)|\b[A-E]\)|\b[A-E] is (correct|wrong|incorrect|right)\b|\bstatements? [A-E]\b", re.I)
+
+
+def mixable(opts, expl):
+    """True when the options can be shown in any order without changing the question."""
+    if len(opts) < 3 or any(_NOMIX_OPT.search(o) for o in opts) or _NOMIX_EXP.search(expl or ''):
+        return False
+    if all(re.fullmatch(r"[\s\d₹.,:/%×−\-+()√²³π°]+[a-zA-Z²³ ]{0,8}\.?", o) for o in opts):
+        return False  # numeric answers stay in ascending/original order
+    return True
+
+
 def one_q(q, n, strip_passage=False):
     text = q['q'].split('\n\n')[-1] if strip_passage else q['q']
     text = e(text).replace('&lt;u&gt;', '<u>').replace('&lt;/u&gt;', '</u>')
@@ -404,7 +417,8 @@ def one_q(q, n, strip_passage=False):
     lv = {'E': 'Easy', 'M': 'Moderate', 'H': 'Hard'}[q['l']]
     sc = f'<div class="blk"><h4>Shortcut / remember</h4><p>{e(q["sc"])}</p></div>' if q.get('sc') else ''
     tr = f'<div class="blk t"><h4>Common trap</h4><p>{e(q["tr"])}</p></div>' if q.get('tr') else ''
-    return f'''<article class="q" id="{e(q['id'].lower())}" data-a="{q['a']}">
+    mx = ' data-mix="1"' if mixable(q['o'], q['m']) else ''
+    return f'''<article class="q" id="{e(q['id'].lower())}" data-a="{q['a']}"{mx}>
 <div class="qmeta"><span class="tag">{e(q['t'])}</span><span class="lv">{lv}</span></div>
 <p class="qtext"><span class="qno">Q{n}.</span>{text}</p>
 <ol class="opts">{opts}</ol>
@@ -1431,7 +1445,7 @@ def build_practice():
 <p class="eyebrow">{e(SHORT[k])} practice</p>
 <h1>{e(SHORT[k])} Practice Questions with Solutions</h1>
 <p class="lead">{len(qs)} original questions written only for {e(SHORT[k])}, following its official syllabus and the question types of its previous papers. Each has a step-by-step solution, a shortcut and the common trap. {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
-<p class="updated">Last updated {UPDATED} · Tap an option to check your answer</p>
+<p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
 <div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
 <div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>
 {TIMED}
@@ -2022,6 +2036,7 @@ def build_mocks():
                     assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
                     r = STUDY['by_head'][q['r']]
                 d = {'q': e(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
+                if mixable(q['o'], q['e']): d['m'] = 1
                 if r: d['r'] = r
                 if 'p' in q: d['p'] = q['p'] + off
                 out.append(d)

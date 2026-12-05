@@ -33,7 +33,7 @@
     if (hist.length) h += '<p class="small muted">Your previous scores on this device: ' + hist.slice(-5).map(function (x) { return '<b>' + x.s + '</b>/' + x.t + ' (' + x.d + ')'; }).join(' · ') + '</p>';
     info.innerHTML = h;
     var rb = document.getElementById('mk-resume');
-    if (rb) rb.addEventListener('click', function () { load(function () { S = saved; begin(); }); });
+    if (rb) rb.addEventListener('click', function () { load(function () { S = saved; build(S.ord, S.perm); begin(); }); });
   }
   if (startBtn) startBtn.addEventListener('click', function () {
     startBtn.disabled = true; startBtn.textContent = 'Loading…';
@@ -50,10 +50,37 @@
       if (startBtn) { startBtn.disabled = false; startBtn.textContent = 'Could not load. Tap to try again'; }
     });
   }
+  // Each attempt gets its own question order within every section (passages stay together)
+  // and, where order does not matter, its own option order, as in real computer-based tests.
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function build(ord, perm) {
+    flat = [];
+    T.sections.forEach(function (sec, si) {
+      var idx = ord && ord[si] && ord[si].length === sec.qs.length ? ord[si] : sec.qs.map(function (_, k) { return k; });
+      idx.forEach(function (qi) {
+        var q0 = sec.qs[qi], pm = perm && perm[si + '.' + qi], q = q0;
+        if (pm && pm.length === q0.o.length) {
+          q = {}; for (var k in q0) q[k] = q0[k];
+          q.o = pm.map(function (k) { return q0.o[k]; }); q.a = pm.indexOf(q0.a);
+        }
+        flat.push({ s: si, q: q, n: flat.length });
+      });
+    });
+  }
   function fresh() {
+    var ord = [], perm = {};
+    T.sections.forEach(function (sec, si) {
+      var units = [], byP = {};
+      sec.qs.forEach(function (q, qi) {
+        if (q.p !== undefined) { if (!byP[q.p]) { byP[q.p] = []; units.push(byP[q.p]); } byP[q.p].push(qi); } else units.push([qi]);
+        if (q.m) perm[si + '.' + qi] = shuffle(q.o.map(function (_, k) { return k; }));
+      });
+      ord.push([].concat.apply([], shuffle(units)));
+    });
+    build(ord, perm);
     S = { ans: flat.map(function () { return null; }), mark: flat.map(function () { return false; }), seen: flat.map(function () { return false; }),
       time: flat.map(function () { return 0; }), cur: 0, sec: 0, left: T.sectional ? T.sections.map(function (s) { return s.mins * 60; }) : [T.mins * 60],
-      done: false, started: Date.now() };
+      done: false, started: Date.now(), ord: ord, perm: perm };
   }
   function save() { ls(KEY, S); }
 
