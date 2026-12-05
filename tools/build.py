@@ -284,6 +284,11 @@ def meta_desc(d, n=160):
     return cut.rsplit(' ', 1)[0].rstrip(',;:–( ') + '.'
 
 
+IG_URL = 'https://www.instagram.com/a2zprep.in/'
+IG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_ICON}<span>Follow @a2zprep.in</span></a>'
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
     url = SITE + path
     if path not in ('/404.html', '/search/'):
@@ -335,7 +340,8 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <footer class="site"><div class="wrap cols">
 <div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
-<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p></div>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p>
+<p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exam prep</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
@@ -698,6 +704,7 @@ def build_home():
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div></div>
 </div></section>
 <section class="acts-sec"><div class="wrap"><h2>What do you want to do?</h2><div class="acts">{acts}</div></div></section>
+<section class="igsec"><div class="wrap"><a class="igcard" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span class="igtx"><b>A quiz Reel every evening at 7 pm</b><span>GK, maths tricks, reasoning and English in 20 seconds. Follow @a2zprep.in on Instagram.</span></span><span class="btn">Follow</span></a></div></section>
 <section class="paths-sec"><div class="wrap">{paths}</div></section>
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
 <div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
@@ -713,7 +720,7 @@ def build_home():
 <section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
 <div class="toc">{subj}</div></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
-          {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}]
+          {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
                     'Free preparation for government and bank job exams (SSC, Railway, Bank, UPSC, Defence, Teaching, State) and admission exams after 12th and graduation (NEET, JEE, CUET, CLAT, CAT, GATE). Guides, study material and practice.',
                     body, jsonld=ld, nav='/'))

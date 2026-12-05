@@ -277,7 +277,7 @@
       document.getElementById('dq-s').textContent=s;
       var res=document.getElementById('dq-res');
       res.innerHTML='<div class="dq-res"><h2>You scored '+st.hist[today]+' / 10</h2><p class="dq-grid" aria-hidden="true">'+grid+'</p><p>Streak: <b>'+s+(s===1?' day':' days')+'</b> · best '+st.best+'. A new quiz starts at midnight (India time).</p>'
-        +'<div class="btns"><a class="btn" id="dq-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Share on WhatsApp</a><button class="btn ghost" type="button" id="dq-cp">Copy result</button></div><p class="small muted" id="dq-msg" aria-live="polite"></p></div>';
+        +'<div class="btns"><a class="btn" id="dq-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Share on WhatsApp</a><button class="btn ghost" type="button" id="dq-cp">Copy result</button></div><p class="small muted" id="dq-msg" aria-live="polite"></p><p class="small" style="margin-top:10px">Want one more every evening? <a href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener">Follow @a2zprep.in on Instagram</a> for a daily quiz Reel at 7 pm.</p></div>';
       document.getElementById('dq-cp').addEventListener('click',function(){var m=document.getElementById('dq-msg');
         var done=function(){m.textContent='Copied. Paste it anywhere to share.'},fail=function(){m.textContent=txt};
         try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}});
