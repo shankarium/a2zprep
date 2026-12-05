@@ -45,13 +45,13 @@ ANS: C
 EXP: Each term is (previous × 2) + 1: 95 × 2 + 1 = 191.
 REF: Series: Numbers, Letters and Mixed
 
-Q: Find the next term: B, E, I, N, ?
-A) S
-B) U
-C) R
-D) T
-ANS: D
-EXP: Positions 2, 5, 9, 14: the gaps are +3, +4, +5, so the next gap is +6, giving 20 = T.
+Q: Find the next term: C, F, J, O, ?
+A) T
+B) V
+C) U
+D) S
+ANS: C
+EXP: Positions 3, 6, 10, 15: the gaps are +3, +4, +5, so the next gap is +6, giving 21 = U.
 REF: Series: Numbers, Letters and Mixed
 
 Q: Find the missing term: AZ, BY, CX, DW, ?
@@ -90,13 +90,13 @@ ANS: A
 EXP: After replacing signs: 16 ÷ 4 × 3 − 5 + 2 = 4 × 3 − 5 + 2 = 12 − 5 + 2 = 9.
 REF: Mathematical Operations
 
-Q: Pointing to a man, Rina says, "He is the son of my paternal grandfather's only son." How is the man related to Rina?
-A) Father
-B) Uncle
-C) Brother
+Q: Pointing to a woman, Arun says, "She is the only daughter of my maternal grandfather." How is the woman related to Arun?
+A) Aunt
+B) Sister
+C) Mother
 D) Cousin
 ANS: C
-EXP: Her paternal grandfather's only son is her father. The son of her father is her brother.
+EXP: Arun's maternal grandfather is his mother's father. His only daughter must be Arun's mother.
 REF: Blood Relations
 
 Q: A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?
@@ -126,33 +126,33 @@ ANS: D
 EXP: Distance = √(6² + 8²) = √100 = 10 m.
 REF: Direction Sense
 
-Q: In a row of 40 students, Meena is 15th from the left. What is her position from the right?
-A) 24th
-B) 25th
-C) 26th
-D) 27th
-ANS: C
-EXP: Position from right = total − position from left + 1 = 40 − 15 + 1 = 26.
+Q: In a queue of 35 people, Kiran is 10th from the front. What is her position from the back?
+A) 25th
+B) 27th
+C) 24th
+D) 26th
+ANS: D
+EXP: Position from the back = 35 − 10 + 1 = 26.
 REF: Puzzles
 
-Q: Statements: All pens are books. Some books are bags.
-Conclusions: I. Some pens are bags. II. Some bags are books.
+Q: Statements: Some trains are buses. All buses are cars.
+Conclusions: I. Some trains are cars. II. All cars are buses.
 A) Only I follows
 B) Only II follows
 C) Both I and II follow
 D) Neither I nor II follows
-ANS: B
-EXP: "Some books are bags" converts to "Some bags are books", so II follows. Pens need not be among the books that are bags, so I does not follow.
+ANS: A
+EXP: The trains that are buses are also cars, so I follows. "All buses are cars" does not mean all cars are buses, so II does not follow.
 REF: Syllogism
 
-Q: Statements: No cat is a dog. All dogs are animals.
-Conclusions: I. Some animals are not cats. II. No animal is a cat.
+Q: Statements: No river is a pond. All ponds are lakes.
+Conclusions: I. No pond is a river. II. Some lakes are rivers.
 A) Only I follows
 B) Only II follows
 C) Both follow
 D) Neither follows
 ANS: A
-EXP: The dogs are animals that are not cats, so some animals are not cats (I follows). Other animals may be cats, so II does not follow.
+EXP: "No river is a pond" converts to "No pond is a river", so I follows. Nothing links lakes definitely with rivers, so II does not follow.
 REF: Syllogism
 
 Q: If 1 January 2026 was a Thursday, what day of the week was 1 January 2027?
@@ -164,13 +164,13 @@ ANS: B
 EXP: 2026 is not a leap year, so it has 365 days = 52 weeks + 1 odd day. 1 January 2027 is one day after Thursday: Friday.
 REF: Calendar
 
-Q: What is the angle between the hour hand and the minute hand of a clock at 3:40?
-A) 120°
-B) 130°
-C) 140°
-D) 150°
+Q: What is the angle between the hour hand and the minute hand of a clock at 2:30?
+A) 90°
+B) 105°
+C) 120°
+D) 135°
 ANS: B
-EXP: Angle = |30H − 5.5M| = |90 − 220| = 130°.
+EXP: Angle = |30H − 5.5M| = |60 − 165| = 105°.
 REF: Clock
 
 Q: Arrange the following words in a meaningful sequence: 1. Seed 2. Fruit 3. Plant 4. Flower 5. Sapling
@@ -220,13 +220,13 @@ ANS: C
 EXP: I gives 2, 3, 5 or 7; II alone allows any even number. Together, the only even prime is 2, so both are needed and sufficient.
 REF: Data Sufficiency
 
-Q: Five friends P, Q, R, S and T sit in a row facing north. R is in the middle. P is at the left end. S is to the immediate right of R. Q is not next to S. Who is at the right end?
-A) Q
-B) S
-C) T
-D) P
-ANS: C
-EXP: Seats 1–5 from the left: P at 1, R at 3, S at 4. Q and T take seats 2 and 5. Q cannot be next to S (seat 5 is next to S), so Q is at 2 and T at the right end.
+Q: Six friends A, B, C, D, E and F stand in a row facing north. C is at the right end. B is second to the left of C. E is immediately to the left of B. D is immediately to the right of B. F is not at the left end. Who is at the left end?
+A) F
+B) A
+C) E
+D) D
+ANS: B
+EXP: Positions from the left: C 6th, B 4th, E 3rd, D 5th. F and A take positions 1 and 2; F is not at the left end, so A is 1st and F 2nd.
 REF: Puzzles
 
 Q: Select the number that will replace the question mark: 3, 12, 27, 48, 75, ?
@@ -265,11 +265,11 @@ ANS: B
 EXP: "home" appears in the first two sentences and "la" is the only code common to both.
 REF: Coding and Decoding
 
-Q: Find the next number in the series: 2, 6, 12, 20, 30, ?
-A) 40
-B) 42
-C) 44
-D) 36
+Q: Find the next number in the series: 3, 10, 29, 66, 127, ?
+A) 216
+B) 218
+C) 220
+D) 225
 ANS: B
-EXP: The differences are 4, 6, 8, 10, so the next difference is 12: 30 + 12 = 42. (The terms are n × (n + 1).)
+EXP: The terms are n³ + 2 for n = 1 to 5 (1 + 2, 8 + 2, 27 + 2, 64 + 2, 125 + 2). Next: 6³ + 2 = 218.
 REF: Series: Numbers, Letters and Mixed

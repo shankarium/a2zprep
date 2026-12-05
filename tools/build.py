@@ -143,7 +143,7 @@ FIND = [
     dict(code='SELPOST', label='SSC Selection Post', q='10', min=18, max=30,
          desc='Hundreds of central government posts at 10th, 12th and graduate level; age limit varies by post.'),
     dict(code='AGNI', label='Agniveer (Army)', q='10', min=17.5, max=22),
-    dict(code='KLDC', label='Kerala PSC LDC (Kerala)', q='10', min=18, max=36),
+    dict(code='KLDC', label='Kerala PSC LDC (Kerala)', q='10', min=18, max=40),
     dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=32),
     dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=22),
     dict(code='TECH', label='RRB Technician Grade III', q='10', min=18, max=30, posts='Technician Grade III',
