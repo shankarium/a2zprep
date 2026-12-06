@@ -11,7 +11,7 @@ from collections import OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
 SITE = 'https://www.a2zprep.in'
-UPDATED_ISO = '2026-12-06'
+UPDATED_ISO = '2026-12-07'
 UPDATED = '4 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']

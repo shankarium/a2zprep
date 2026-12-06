@@ -10,29 +10,29 @@ EXP: COP31 opened in Antalya, Türkiye, on 9 November 2026; under a hosting deal
 REF: Current Affairs Digest: November 2026
 
 Q: The International Solar Alliance, which gained its 116th member in November 2026, was launched in 2015 by India and:
-A) France
+A) the United States
 B) Germany
 C) Japan
-D) the United States
-ANS: A
+D) France
+ANS: D
 EXP: India and France launched the ISA at COP21 in Paris in 2015; its headquarters is in Gurugram.
 REF: Current Affairs Digest: November 2026
 
 Q: In October 2026, India's retail (CPI) inflation crossed the upper tolerance limit set for the RBI. That upper limit is:
 A) 4%
 B) 5%
-C) 6%
-D) 8%
-ANS: C
+C) 8%
+D) 6%
+ANS: D
 EXP: The RBI's target is 4% CPI inflation with a tolerance band of 2% to 6%. October 2026 inflation was 6.09%.
 REF: Current Affairs Digest: November 2026
 
 Q: The free trade agreement that came into force on 20 October 2026, giving Indian exports duty-free access, was with:
 A) the United Kingdom
 B) Australia
-C) New Zealand
-D) Oman
-ANS: C
+C) Oman
+D) New Zealand
+ANS: D
 EXP: The India–New Zealand Free Trade Agreement came into force on 20 October 2026.
 REF: Current Affairs Digest: October 2026
 
@@ -87,14 +87,14 @@ D) National Quantum Mission
 ANS: A
 EXP: The India Semiconductor Mission, under the Semicon India programme, supports fabs, display plants and chip assembly and testing units.
 
-Q: Find the next term: 1, 8, 27, 64, ?
-A) 100
-B) 216
-C) 128
-D) 125
-ANS: D
-EXP: The terms are cubes of 1, 2, 3, 4, so the next is 5³ = 125.
-REF: Engineering Aptitude and Analytical Ability
+Q: The Laplace transform of t·e^(2t) is:
+A) 1/(s − 2)
+B) 1/(s − 2)²
+C) 2/(s − 2)²
+D) 1/(s + 2)²
+ANS: B
+EXP: L{t} = 1/s², and multiplying by e^(2t) shifts s to s − 2, giving 1/(s − 2)² for s > 2.
+REF: Engineering Mathematics for ESE: Differential Equations, Probability and Numerical Methods
 
 Q: If in a code ENGINE is written as FOHJOF, then MOTOR is written as:
 A) NPUPS
@@ -114,14 +114,14 @@ ANS: A
 EXP: Speed × teeth is the same for meshing gears: 300 × 20 = N × 60, so N = 100 rpm.
 REF: Engineering Aptitude and Analytical Ability
 
-Q: A machine takes 5 kW of input power and delivers 4 kW of useful output. Its efficiency is:
-A) 75%
-B) 125%
-C) 85%
-D) 80%
-ANS: D
-EXP: Efficiency = output / input = 4 / 5 = 80%.
-REF: Engineering Aptitude and Analytical Ability
+Q: A shaft diameter is specified as 25.00 ± 0.06 mm, and the process producing it has a standard deviation of 0.01 mm. The process capability index Cp is:
+A) 1.0
+B) 1.33
+C) 2.0
+D) 6.0
+ANS: C
+EXP: Cp = (USL − LSL) / 6σ = 0.12 / 0.06 = 2.0; a value above 1.33 is usually taken as a capable process.
+REF: Standards and Quality Practices
 
 Q: A 2 kW heater runs for 3 hours a day for 30 days. The energy used is:
 A) 60 kWh
@@ -177,14 +177,14 @@ ANS: D
 EXP: Net inflow is 40 litres per minute, so 12,000 / 40 = 300 minutes = 5 hours.
 REF: Engineering Aptitude and Analytical Ability
 
-Q: A project's cost rose from ₹80 crore to ₹100 crore. By what percentage did it rise?
-A) 20%
-B) 125%
-C) 80%
-D) 25%
-ANS: D
-EXP: (100 − 80) / 80 × 100 = 25%.
-REF: Engineering Aptitude and Analytical Ability
+Q: In the iron–carbon equilibrium diagram, the eutectoid reaction at about 727 °C and 0.8% carbon changes austenite into:
+A) pearlite
+B) ledeburite
+C) martensite
+D) bainite
+ANS: A
+EXP: Austenite turns into pearlite, a lamellar mixture of ferrite and cementite; ledeburite forms in the eutectic reaction, and martensite and bainite are non-equilibrium products.
+REF: Basics of Material Science and Engineering
 
 Q: Assertion (A): Expansion joints are provided in long concrete roads. Reason (R): Concrete expands and contracts with changes in temperature. Which is correct?
 A) Both A and R are true, and R explains A
@@ -213,14 +213,14 @@ ANS: D
 EXP: For n equal resistors R in parallel, R_eq = R/n = 6/3 = 2 Ω.
 REF: Engineering Aptitude and Analytical Ability
 
-Q: A clock shows 3:00. The angle between the hour and minute hands is:
-A) 60°
-B) 180°
-C) 120°
-D) 90°
-ANS: D
-EXP: At 3:00 the hour hand is at 3 and the minute hand at 12: 3 × 30° = 90°.
-REF: Engineering Aptitude and Analytical Ability
+Q: Activity A (3 days) starts a project. Activities B (5 days) and C (4 days) both follow A, and activity D (2 days) follows both B and C and ends the project. The total float of C is:
+A) 0 days
+B) 2 days
+C) 1 day
+D) 3 days
+ANS: C
+EXP: The critical path A–B–D takes 10 days. C can start on day 3 and finish on day 7, but its latest finish is day 8 (the start of D), so its float is 1 day.
+REF: Basics of Project Management
 
 Q: The trace of a 3 × 3 matrix is 9 and two of its eigenvalues are 2 and 3. The third eigenvalue is:
 A) 3
@@ -798,13 +798,13 @@ ANS: C
 EXP: Software as a Service delivers complete applications; PaaS provides a development platform and IaaS provides computing infrastructure.
 REF: ICT and Its Applications in Engineering
 
-Q: Which platform offers free online engineering and science courses by the IITs and IISc?
-A) DIKSHA
-B) NPTEL
-C) UMANG
-D) DigiLocker
-ANS: B
-EXP: NPTEL offers IIT and IISc courses, many through SWAYAM; DIKSHA serves school education.
+Q: Which protocol finds the MAC (hardware) address of a device on a local network from its IP address?
+A) DNS
+B) DHCP
+C) ICMP
+D) ARP
+ANS: D
+EXP: The Address Resolution Protocol maps IP addresses to MAC addresses; DNS maps names to IP addresses and DHCP assigns IP addresses.
 REF: ICT and Its Applications in Engineering
 
 Q: India's national agency for responding to cyber security incidents is:
