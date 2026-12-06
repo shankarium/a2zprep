@@ -89,6 +89,7 @@ select.pill{appearance:none;padding-right:16px}
 <section class="band" id="home"><div class="wrap">
  <div class="hero"><div class="pipbox"></div><div><h2>Hi! I'm Pip. Let's play maths!</h2><p>Today's mix picks the games you need most, and gets harder as you get better.</p><button class="go" id="mix">Play today's mix</button></div></div>
  <div class="skills" id="skills"></div>
+ <div class="learnrow"><h2>📖 Learn with Pip</h2><p>Not sure how? Pip will show you step by step.</p><div class="chips" id="chips"></div></div>
 </div></section>
 
 <style>
@@ -134,7 +135,7 @@ select.pill{appearance:none;padding-right:16px}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 </style>
 <main class="band" id="play" hidden><div class="wrap board" id="board">
- <div class="ptop"><button class="back" id="back" aria-label="Back to games">← Games</button><div class="dots" id="dots"></div><button class="hint" id="hint">Help me count</button></div>
+ <div class="ptop"><button class="back" id="back" aria-label="Back to games">← Games</button><div class="dots" id="dots"></div><button class="hint" id="teachB">📖 Show me how</button><button class="hint" id="hint">Help me count</button></div>
  <div class="ask"><div class="pipbox" id="pip2"></div><div class="bub"><div><div class="q" id="q"></div><div class="lvl" id="lvl"></div></div><button class="say" id="say" aria-label="Hear the question"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div>
  <div class="scene" id="scene"></div>
  <div class="opts" id="opts"></div>
@@ -152,8 +153,43 @@ select.pill{appearance:none;padding-right:16px}
 .stk span{aspect-ratio:1;border-radius:18px;background:var(--tray);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--line)}.stk svg{width:75%;height:75%}
 </style>
 <div class="ov" id="end" hidden><div class="card"><h2 id="endT">Round complete!</h2><div class="bigstars" id="endS"></div><p id="endP"></p><div class="newstk" id="endK"></div><div class="btns"><button class="go" id="again">Play again</button><button class="pill" id="home2">All games</button></div></div></div>
+<div class="ov" id="learn" hidden><div class="card lesson" role="dialog" aria-labelledby="ltitle">
+ <div class="lhead"><div class="pipbox lpip"></div><div><p class="lauto" id="lauto" hidden>Let me show you how!</p><h2 id="ltitle">Pip shows you how</h2></div><button class="lx" id="lclose" aria-label="Close lesson">✕</button></div>
+ <div class="ldots" id="ldots"></div>
+ <div class="lstage" id="lstage"></div>
+ <p class="ltext" id="ltext"></p>
+ <div class="opts" id="lopts" hidden></div><div class="fb" id="lfb" aria-live="polite"></div>
+ <div class="btns"><button class="pill" id="lback">← Back</button><button class="pill" id="lsay">🔊 Again</button><button class="go" id="lnext">Next →</button></div>
+</div></div>
 <div class="ov" id="books" hidden><div class="card"><h2>Sticker book</h2><p>Finish a round to win a sticker.</p><div class="stk" id="stk"></div><div class="btns"><button class="pill" id="closeB">Close</button></div></div></div>
 
+<style>
+.learnrow{margin-top:22px;background:var(--card);border-radius:24px;padding:16px 18px;box-shadow:0 5px 0 var(--line)}
+.learnrow h2{font-size:24px}.learnrow p{margin:2px 0 10px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:0;border-radius:999px;background:var(--tray);font-weight:700;padding:8px 14px;min-height:44px;box-shadow:0 3px 0 var(--line)}
+.lesson{max-width:640px;text-align:left;display:grid;gap:12px}
+.lhead{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center}.lhead h2{font-size:clamp(22px,4vw,28px);margin:0}
+.lauto{margin:0;color:var(--pink);font-weight:800}
+.lx{border:0;background:var(--tray);border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:800}
+.ldots{display:flex;gap:6px;justify-content:center}.ldots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.ldots i.on{background:var(--leaf)}.ldots i.now{outline:3px solid var(--pink)}
+.lstage{min-height:190px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;background:var(--tray);border-radius:22px;padding:14px;position:relative}
+.ltext{font-size:clamp(19px,3.2vw,23px);font-weight:700;line-height:1.35;margin:0}
+.lcap{width:100%;text-align:center;font-size:26px;font-weight:800;color:var(--pink)}
+.lclock .hh,.lclock .mh{transform-origin:50px 50px;transition:transform 2.2s ease-in-out}
+.glow line{animation:gl 1s infinite alternate}.o.glow{animation:gl2 .8s infinite alternate}
+@keyframes gl{to{stroke:#f59f00;stroke-width:9}}@keyframes gl2{to{transform:scale(1.25)}}
+.lclock .cn.lit{fill:#e0336b;font-size:14px}
+.lnl span{transition:transform .3s,background .3s}.lnl span.here{background:var(--pink);color:#fff;transform:translateY(-10px)}.lnl span.pick{background:#1c7ed6;color:#fff}
+.lnl span{width:clamp(30px,7vw,52px);height:clamp(36px,8vw,56px);font-size:clamp(18px,4vw,28px)}
+.pairs{display:grid;gap:12px}.pairs .grp{grid-template-columns:repeat(5,auto)!important;justify-content:start}.o.pr{outline:3px solid var(--leaf);border-radius:12px}
+.friends{font-size:clamp(22px,4.4vw,32px);font-weight:800;text-align:center;line-height:1.6}
+.spin svg{animation:sp 3s ease-in-out infinite}@keyframes sp{50%{transform:rotate(120deg)}}
+.unit{display:inline-flex;gap:4px;padding:4px;border:3px dashed transparent;border-radius:12px}.unit.lit{border-color:var(--pink)}.unit svg{width:clamp(38px,8vw,56px);height:clamp(38px,8vw,56px)}
+.slot2{opacity:0;transition:opacity .6s;outline:4px dashed var(--pink);border-radius:12px}.slot2.show{opacity:1}
+.lesson .opt{min-height:72px}.lesson .opts.wide .opt{min-height:130px}
+.lpip .pip{width:64px}
+@media(max-width:560px){.lhead{grid-template-columns:48px minmax(0,1fr) auto}.lstage{min-height:160px}}
+</style>
 <style>
 .notes{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
 .notes h2{font-size:22px;margin-bottom:6px}.notes p,.notes li{font-size:16px;margin:0 0 6px}.notes ul{padding-left:20px;margin:0}
@@ -165,7 +201,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </style>
 <section class="band" style="padding-top:0"><div class="wrap notes">
  <div><h2>For parents: progress</h2><table class="stack"><thead><tr><th>Skill</th><th class="r">Level</th><th class="r">First-try right</th></tr></thead><tbody id="prog"></tbody></table><button class="reset" id="reset">Reset all progress</button></div>
- <div><h2>How it adapts</h2><p>Each skill has 3 levels. 4 of the last 5 right on the first try moves up a level. 2 misses in a row moves down, so a child never stays stuck.</p><p>Today's mix gives more turns to the skills with the lowest level and the most misses. Answers after "Help me count" don't change the level.</p></div>
+ <div><h2>How it adapts</h2><p>Each skill has 3 levels. 4 of the last 5 right on the first try moves up a level. 2 misses in a row moves down, so a child never stays stuck.</p><p>Today's mix gives more turns to the skills with the lowest level and the most misses. Answers after "Help me count" or "Show me how" don't change the level.</p><p><b>New (trial): Pip teaches back.</b> If a child misses the same question twice, or drops a level, Pip stops and shows a short step-by-step lesson for that skill, then gives one practice question before the game continues. Children can also tap "Show me how" or pick a lesson under "Learn with Pip". Lessons are in English for now.</p></div>
  <div><h2>What it covers</h2><p>Core first-year maths taught in most countries: counting to 20, more and less, number order, adding and taking away within 20, making 10, shapes, patterns and telling time to the hour and half hour.</p><p>No sign-up, and progress stays on this device. Voice needs the language installed on the tablet. Hindi, Malayalam, Tamil and Spanish wording is a draft for a native speaker to check.</p><p><a href="/kids/">More classes and subjects</a> · <a href="/">A2Z Prep home</a></p></div>
 </div></section>
 
@@ -229,6 +265,82 @@ const G={
   return{q:t('clock'),scene:clockSvg(h,m),opts:shuf([...s]).map(v=>({v,h:v})),ans:fmt(h,m)}}}
 };
 const K=Object.keys(G);
+
+/* ---------- Teach-back: Pip shows how, step by step, then checks with one practice question ---------- */
+const sayEn=(txt,end)=>{let fired=false;const go=()=>{if(!fired&&end){fired=true;end()}};if(!S.snd){if(end)setTimeout(go,300);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(txt).replace(/<[^>]+>/g,' '));u.lang='en-IN';u.rate=.85;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}catch(e){}if(end)setTimeout(go,Math.max(2500,String(txt).split(' ').length*420))};
+let LT=[];const later=(f,ms)=>LT.push(setTimeout(f,ms));const clearLT=()=>{LT.forEach(clearTimeout);LT=[]};
+const LCLK=(h,m,hl='')=>{const nums=Array.from({length:12},(_,i)=>{const a=(i+1)*Math.PI/6;return `<text class="cn n${i+1}" x="${(50+36*Math.sin(a)).toFixed(1)}" y="${(54-36*Math.cos(a)).toFixed(1)}" font-size="11" font-weight="800" text-anchor="middle" fill="#2b2100">${i+1}</text>`}).join('');
+ return `<div class="big1 lclock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#2f9e44" stroke-width="5"/>${nums}<g class="hh${hl==='h'?' glow':''}" style="transform:rotate(${((h%12)+m/60)*30}deg)"><line x1="50" y1="50" x2="50" y2="27" stroke="#2b2100" stroke-width="6" stroke-linecap="round"/></g><g class="mh${hl==='m'?' glow':''}" style="transform:rotate(${m*6}deg)"><line x1="50" y1="50" x2="50" y2="11" stroke="#e0336b" stroke-width="3" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#2b2100"/></svg></div>`};
+const setClk=(st,h,m)=>{const g=st.querySelector('.hh'),k=st.querySelector('.mh');if(g)g.style.transform=`rotate(${((h%12)+m/60)*30}deg)`;if(k)k.style.transform=`rotate(${m*6}deg)`};
+const MG=(n,o='mango',cls='')=>`<div class="grp ${cls}" style="grid-template-columns:repeat(${Math.min(n,5)},auto)">${Array.from({length:n},()=>`<span class="o"><svg viewBox="0 0 60 60"><use href="#${o}"/></svg></span>`).join('')}</div>`;
+const countUp=(st,sel,gap=800,from=0)=>{[...st.querySelectorAll(sel)].forEach((e,i)=>later(()=>{e.dataset.n=from+i+1;e.classList.add('n');sayEn(String(from+i+1));tone(500+i*30,.08)},600+i*gap))};
+const NL=(a,b,mark={})=>`<div class="nl lnl">${Array.from({length:b-a+1},(_,i)=>{const v=a+i;return `<span class="${mark[v]||''}" data-v="${v}">${mark[v]==='m'?'?':v}</span>`}).join('')}</div>`;
+const hop=(st,from,to)=>{const s=st.querySelector(`.lnl [data-v="${from}"]`),d=st.querySelector(`.lnl [data-v="${to}"]`);if(s)s.classList.add('here');later(()=>{if(s)s.classList.remove('here');if(d)d.classList.add('here');tone(700,.12)},1400)};
+
+const LESSON={
+ clock:[
+  {t:'This is a clock. The numbers 1 to 12 go all the way round, like a circle.',h:()=>LCLK(12,0),a:st=>{for(let i=1;i<=12;i++)later(()=>{st.querySelector('.n'+i)?.classList.add('lit');tone(400+i*30,.06)},400+i*250)}},
+  {t:'The SHORT, fat hand is the HOUR hand. It tells us the hour.',h:()=>LCLK(3,0,'h')},
+  {t:'The LONG, thin hand is the MINUTE hand.',h:()=>LCLK(3,0,'m')},
+  {t:"When the long hand points straight up at 12, we say O'CLOCK. Watch the short hand move to 3. It is 3 o'clock. We write 3:00.",h:()=>LCLK(12,0,'h'),a:st=>later(()=>setClk(st,3,0),900),cap:"3 o'clock = 3:00"},
+  {t:'Now the long hand goes half way round, down to 6. That is HALF PAST 3. We write 3:30. See: the short hand is now half way between 3 and 4.',h:()=>LCLK(3,0,'m'),a:st=>later(()=>setClk(st,3,30),900),cap:'half past 3 = 3:30'},
+  {t:'Tip: first look at the SHORT hand for the hour. Then look at the LONG hand: at 12 it is o\'clock, at 6 it is half past.',h:()=>LCLK(8,0)+LCLK(8,30),cap:"8:00 and 8:30"},
+  {t:'Your turn! What time is it?',h:()=>LCLK(7,0),p:{opts:['7:00','12:07','7:30'],ans:'7:00',ok:"Yes! The long hand is at 12 and the short hand is at 7. It is 7 o'clock.",no:'Look at the short hand first. Which number does it point to?'}}],
+ count:[
+  {t:"Let's count mangoes together. Touch each mango once, and say one number for each.",h:()=>MG(5),a:st=>countUp(st,'.o')},
+  {t:'The LAST number you say tells how many there are. There are 5 mangoes!',h:()=>MG(5),a:st=>{countUp(st,'.o',350);later(()=>{const l=[...st.querySelectorAll('.o')].pop();l.classList.add('glow');sayEn('5 mangoes!')},2600)}},
+  {t:'Tip: count from left to right, row by row, so you do not miss one or count one twice.',h:()=>MG(8,'fish'),a:st=>countUp(st,'.o',600)},
+  {t:'Your turn! How many balloons?',h:()=>MG(4,'balloon'),p:{opts:['3','4','5'],ans:'4',ok:'Yes! 1, 2, 3, 4. There are 4 balloons.',no:'Touch each balloon and count again: 1, 2, 3…'}}],
+ more:[
+  {t:'Which side has more? Let us make pairs: one from the top row with one from the bottom row.',h:()=>`<div class="pairs">${MG(5,'ball','top')}${MG(3,'ball','bot')}</div>`,a:st=>{const t=[...st.querySelectorAll('.top .o')],b=[...st.querySelectorAll('.bot .o')];b.forEach((e,i)=>later(()=>{e.classList.add('pr');t[i].classList.add('pr');tone(600,.08)},700+i*700))}},
+  {t:'The row with balls left over, with no partner, has MORE. The top row has 5. The bottom row has 3. 5 is more than 3.',h:()=>`<div class="pairs">${MG(5,'ball','top')}${MG(3,'ball','bot')}</div>`,a:st=>{const t=[...st.querySelectorAll('.top .o')];[0,1,2].forEach(i=>t[i].classList.add('pr'));later(()=>{t[3].classList.add('glow');t[4].classList.add('glow')},800)}},
+  {t:'For numbers, think of a number line. A number further along is BIGGER. 7 is further than 4, so 7 is bigger.',h:()=>NL(1,10,{4:'pick',7:'here'})},
+  {t:'Your turn! Which side has more?',h:()=>'',p:{wide:1,opts:['L','R'],show:{L:MG(4,'fish'),R:MG(6,'fish')},ans:'R',ok:'Yes! 6 fish is more than 4 fish.',no:'Make pairs. Which side has fish left over?'}}],
+ order:[
+  {t:'Numbers go in order, one step at a time, like walking on stepping stones.',h:()=>NL(1,10),a:st=>{[...st.querySelectorAll('.lnl span')].forEach((e,i)=>later(()=>{e.classList.add('here');sayEn(String(i+1));later(()=>e.classList.remove('here'),500)},500+i*600))}},
+  {t:'AFTER means one step forward. What comes after 4? Hop forward: 5!',h:()=>NL(1,10),a:st=>hop(st,4,5)},
+  {t:'BEFORE means one step back. What comes before 4? Hop back: 3!',h:()=>NL(1,10),a:st=>hop(st,4,3)},
+  {t:'To find a MISSING number, count along: 3, 4, … , 6. We skipped 5!',h:()=>NL(3,7,{5:'m'}),a:st=>later(()=>{const m=st.querySelector('.lnl .m');m.textContent='5';m.classList.add('here')},2200)},
+  {t:'Your turn! What comes after 7?',h:()=>NL(5,9,{8:'m'}),p:{opts:['6','8','9'],ans:'8',ok:'Yes! One step forward from 7 is 8.',no:'Put your finger on 7 and hop one step forward.'}}],
+ add:[
+  {t:'ADDING means putting things together. Here are 3 fish and 2 more fish.',h:()=>`<div class="seq">${MG(3,'fish','ga')}<span class="sign">+</span>${MG(2,'fish','gb')}</div>`},
+  {t:'Put them together and count them all: 1, 2, 3, 4, 5. So 3 plus 2 makes 5.',h:()=>`<div class="seq">${MG(3,'fish')}${MG(2,'fish')}</div>`,a:st=>countUp(st,'.o',700),cap:'3 + 2 = 5'},
+  {t:'A quick trick: start from the bigger number and COUNT ON. Say 3 … then 4, 5!',h:()=>NL(1,10,{3:'pick'}),a:st=>{later(()=>hop(st,3,4),300);later(()=>hop(st,4,5),1900)}},
+  {t:'Your turn! 2 plus 2 makes how many?',h:()=>`<div class="seq">${MG(2,'mango')}<span class="sign">+</span>${MG(2,'mango')}</div>`,p:{opts:['3','4','5'],ans:'4',ok:'Yes! 2 and 2 more make 4.',no:'Count all the mangoes together.'}}],
+ sub:[
+  {t:'TAKING AWAY means some things go away. Here are 5 balloons.',h:()=>MG(5,'balloon')},
+  {t:'2 balloons fly away! We cross them out.',h:()=>MG(5,'balloon'),a:st=>{const o=[...st.querySelectorAll('.o')];later(()=>o[4].classList.add('x'),800);later(()=>o[3].classList.add('x'),1500)}},
+  {t:'Now count the balloons left: 1, 2, 3. So 5 take away 2 leaves 3.',h:()=>`<div class="grp" style="grid-template-columns:repeat(5,auto)">${[0,1,2,3,4].map(i=>`<span class="o${i>2?' x':''}"><svg viewBox="0 0 60 60"><use href="#balloon"/></svg></span>`).join('')}</div>`,a:st=>countUp(st,'.o:not(.x)',800),cap:'5 − 2 = 3'},
+  {t:'Your turn! 4 take away 1 leaves how many?',h:()=>`<div class="grp" style="grid-template-columns:repeat(4,auto)">${[0,1,2,3].map(i=>`<span class="o${i>2?' x':''}"><svg viewBox="0 0 60 60"><use href="#fish"/></svg></span>`).join('')}</div>`,p:{opts:['2','3','5'],ans:'3',ok:'Yes! 4 take away 1 leaves 3.',no:'Count only the fish that are NOT crossed out.'}}],
+ ten:[
+  {t:'This is a TEN FRAME. It has 10 boxes: 2 rows of 5.',h:()=>`<div class="frame">${'<span></span>'.repeat(10)}</div>`},
+  {t:'Let us fill 6 boxes with dots.',h:()=>`<div class="frame">${'<span></span>'.repeat(10)}</div>`,a:st=>{[...st.querySelectorAll('.frame span')].slice(0,6).forEach((e,i)=>later(()=>{e.classList.add('f');sayEn(String(i+1))},500+i*600))}},
+  {t:'Now count the EMPTY boxes: 1, 2, 3, 4. So 6 and 4 make 10!',h:()=>`<div class="frame">${'<span class="f"></span>'.repeat(6)}${'<span class="o"></span>'.repeat(4)}</div>`,a:st=>countUp(st,'.frame .o',800),cap:'6 + 4 = 10'},
+  {t:'These pairs are friends of 10. Learn them like a song!',h:()=>`<div class="friends">1 + 9 · 2 + 8 · 3 + 7 · 4 + 6 · 5 + 5</div>`},
+  {t:'Your turn! 7 and how many more make 10?',h:()=>`<div class="frame">${'<span class="f"></span>'.repeat(7)}${'<span></span>'.repeat(3)}</div>`,p:{opts:['2','3','4'],ans:'3',ok:'Yes! 7 and 3 make 10.',no:'Count the empty boxes.'}}],
+ shapes:[
+  {t:'A CIRCLE is round. It has no corners and no straight sides.',h:()=>`<div class="big1">${shp('c',COL[2])}</div>`},
+  {t:'A TRIANGLE has 3 straight sides and 3 corners. Let us count the corners.',h:()=>`<div class="big1 corners">${shp('t',COL[0])}</div>`,a:st=>{const svg=st.querySelector('svg');[[30,8],[50.8,44],[9.2,44]].forEach((p,i)=>later(()=>{svg.insertAdjacentHTML('beforeend',`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#ffd43b" stroke="#2b2100"/>`);sayEn(String(i+1))},700+i*800))}},
+  {t:'A SQUARE has 4 sides, all the SAME length, and 4 corners.',h:()=>`<div class="big1">${shp('q',COL[1])}</div>`},
+  {t:'A RECTANGLE also has 4 sides and 4 corners, but 2 sides are LONG and 2 are SHORT, like a door.',h:()=>`<div class="big1">${shp('r',COL[3])}</div>`},
+  {t:'Turning a shape does not change its name. A turned triangle is still a triangle!',h:()=>`<div class="big1 spin">${shp('t',COL[0])}</div>`},
+  {t:'Your turn! Tap the triangle.',h:()=>'',p:{opts:['c','t','q'],show:{c:shp('c',COL[2]),t:shp('t',COL[0],30),q:shp('q',COL[1])},ans:'t',ok:'Yes! It has 3 sides and 3 corners, so it is a triangle.',no:'Count the corners. A triangle has 3.'}}],
+ pat:[
+  {t:'A PATTERN repeats again and again. Say it aloud: circle, triangle, circle, triangle.',h:()=>`<div class="seq unitbox">${[0,1,2].map(()=>`<span class="unit">${shp('c',COL[0])}${shp('t',COL[1])}</span>`).join('')}</div>`,a:st=>{[...st.querySelectorAll('.unit')].forEach((e,i)=>later(()=>{e.classList.add('lit');sayEn('circle, triangle')},500+i*1500))}},
+  {t:'To find what comes next, say the pattern and keep going: circle, triangle, circle, triangle, circle … TRIANGLE!',h:()=>`<div class="seq">${shp('c',COL[0])}${shp('t',COL[1])}${shp('c',COL[0])}${shp('t',COL[1])}${shp('c',COL[0])}<span class="slot2">${shp('t',COL[1])}</span></div>`,a:st=>later(()=>st.querySelector('.slot2').classList.add('show'),2600)},
+  {t:'Some patterns have 3 parts. Find the part that repeats: circle, circle, square.',h:()=>`<div class="seq unitbox">${[0,1].map(()=>`<span class="unit lit">${shp('c',COL[0])}${shp('c',COL[0])}${shp('q',COL[2])}</span>`).join('')}</div>`},
+  {t:'Your turn! What comes next?',h:()=>`<div class="seq">${shp('q',COL[2])}${shp('s',COL[3])}${shp('q',COL[2])}${shp('s',COL[3])}${shp('q',COL[2])}<div class="nl"><span class="m">?</span></div></div>`,p:{opts:['s','q','c'],show:{s:shp('s',COL[3]),q:shp('q',COL[2]),c:shp('c',COL[0])},ans:'s',ok:'Yes! Square, star, square, star, square … STAR.',no:'Say it aloud: square, star, square, star, square…'}}]
+};
+let L0=null;
+const teach=(k,onDone,auto)=>{if(!LESSON[k])return onDone&&onDone();S.sk[k].tl=(S.sk[k].tl||0)+1;save();L0={k,i:0,done:onDone};$('learn').hidden=false;$('lauto').hidden=!auto;$('ltitle').textContent='Pip shows you: '+G[k].name;drawStep()};
+const drawStep=()=>{clearLT();const st=LESSON[L0.k][L0.i],n=LESSON[L0.k].length;
+ $('lstage').innerHTML=st.h()+(st.cap?`<div class="lcap">${st.cap}</div>`:'');$('ltext').innerHTML=st.t;$('lfb').textContent='';
+ $('ldots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<L0.i?'on':i===L0.i?'now':''}"></i>`).join('');
+ $('lback').disabled=L0.i===0;$('lnext').textContent=L0.i===n-1?"Let's play →":'Next →';$('lnext').hidden=!!st.p;
+ const lo=$('lopts');if(st.p){lo.className='opts'+(st.p.wide?' wide':'');lo.innerHTML=st.p.opts.map(v=>`<button class="opt" data-v="${v}">${st.p.show?st.p.show[v]:v}</button>`).join('');lo.hidden=false}else{lo.hidden=true;lo.innerHTML=''}
+ const my=L0;sayEn(st.t.replace(/O'CLOCK/g,"o'clock"),()=>{if(st.a&&L0===my&&LESSON[my.k][my.i]===st)st.a($('lstage'))})};
+const closeL=()=>{clearLT();$('learn').hidden=true;drawHome();try{speechSynthesis.cancel()}catch(e){}const d=L0&&L0.done;L0=null;if(d)d()};
+
 K.forEach(k=>{S.sk[k]=S.sk[k]||{l:0,h:[],a:0,c:0}});
 
 let AC=null;
@@ -247,13 +359,13 @@ const stkSvg=i=>`<svg viewBox="0 0 60 60" style="filter:hue-rotate(${i>5?150:0}d
 
 const drawHome=()=>{$('skills').innerHTML=K.map(k=>{const s=S.sk[k];return `<button class="tile" data-g="${k}"><span class="ic">${G[k].icon}</span><b>${G[k].name}</b><span class="meter" aria-label="Level ${s.l+1} of 3">${[0,1,2].map(i=>`<i class="${i<=s.l?'on':''}"></i>`).join('')}</span></button>`}).join('');
  $('stars').textContent=S.stars;$('stkN').textContent=S.stk;
- $('prog').innerHTML=K.map(k=>{const s=S.sk[k];return `<tr><td data-l="Skill">${G[k].name}</td><td class="r" data-l="Level">${s.l+1} · ${G[k].lv[s.l]}</td><td class="r" data-l="First try">${s.a?Math.round(100*s.c/s.a)+'% of '+s.a:'Not played'}</td></tr>`}).join('')};
+ $('prog').innerHTML=K.map(k=>{const s=S.sk[k];return `<tr><td data-l="Skill">${G[k].name}</td><td class="r" data-l="Level">${s.l+1} · ${G[k].lv[s.l]}</td><td class="r" data-l="First try">${s.a?Math.round(100*s.c/s.a)+'% of '+s.a:'Not played'}${s.tl?`<br><small>Pip taught ${s.tl}×</small>`:''}</td></tr>`}).join('')};
 
-const N=8;let R=null,Q=null,first=true,busy=false,hinted=false,lastK=null;
+const N=8;let R=null,Q=null,first=true,busy=false,hinted=false,lastK=null,wq=0;const autoT={};
 const pickMix=()=>{let best=null,bs=-1;for(const k of K){if(k===lastK)continue;const s=S.sk[k];const sc=(3-s.l)+(s.a?(1-s.c/s.a)*3:1.5)+Math.random()*1.6;if(sc>bs){bs=sc;best=k}}return best};
 const dots=()=>{$('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<R.n?'on':i===R.n?'now':''}"></i>`).join('')};
 const start=mode=>{R={mode,n:0,ok:0};$('home').hidden=true;$('play').hidden=false;$('end').hidden=true;window.scrollTo(0,0);next()};
-const next=()=>{if(R.n>=N)return finish();const k=R.mode==='mix'?pickMix():R.mode;lastK=k;R.k=k;const l=S.sk[k].l;Q=G[k].make(l);first=true;busy=false;hinted=false;
+const next=()=>{if(R.n>=N)return finish();const k=R.force||(R.mode==='mix'?pickMix():R.mode);R.force=null;wq=0;lastK=k;R.k=k;const l=S.sk[k].l;Q=G[k].make(l);first=true;busy=false;hinted=false;
  $('q').textContent=Q.q;$('lvl').textContent=`${G[k].name} · level ${l+1} of 3 · ${G[k].lv[l]}`;$('scene').innerHTML=Q.scene;$('fb').textContent='';$('fb').className='fb';
  $('opts').className='opts'+(Q.wide?' wide':'');$('opts').innerHTML=Q.opts.map(o=>`<button class="opt" data-v="${o.v}" aria-label="${o.n||o.v}">${o.h}</button>`).join('');
  $('hint').hidden=!$('scene').querySelector('.o');dots();say(Q.q)};
@@ -270,7 +382,9 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b
   if(m==='up'){$('fb').textContent=t('up');$('fb').classList.add('up');sfx.up();burst()}else{$('fb').textContent=pickOne(t('praise'));sfx.ok()}
   say($('fb').textContent);setTimeout(next,m?1700:1100);return}
  b.classList.add('no');sfx.no();pipDo('oops');
- if(first&&!hinted){const m=adapt(false);save();if(m==='down'){busy=true;first=false;$('fb').textContent=t('easier');say(t('easier'));setTimeout(next,1500);return}}
+ wq++;const k0=R.k;const teachNow=()=>{autoT[k0]=1;busy=true;setTimeout(()=>teach(k0,()=>{R.force=k0;next()},true),900)};
+ if(first&&!hinted){const m=adapt(false);save();if(m==='down'){first=false;if(!autoT[k0]&&LESSON[k0]){$('fb').textContent="Let's learn it together!";return teachNow()}busy=true;$('fb').textContent=t('easier');say(t('easier'));setTimeout(next,1500);return}}
+ if(wq>=2&&!autoT[k0]&&LESSON[k0]){first=false;$('fb').textContent="Let's learn it together!";return teachNow()}
  first=false;$('fb').textContent=t('again');say(t('again'))});
 $('hint').addEventListener('click',()=>{if(busy)return;hinted=true;const els=[...$('scene').querySelectorAll('.o:not(.x)')];els.forEach(e=>{e.classList.remove('n')});els.forEach((e,i)=>setTimeout(()=>{e.dataset.n=i+1;e.classList.add('n');say(String(i+1));tone(500+i*30,.08)},i*750))});
 $('skills').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)start(b.dataset.g)});
@@ -285,6 +399,15 @@ $('lang').value=S.lang;$('lang').addEventListener('change',e=>{S.lang=e.target.v
 const sndUI=()=>{$('snd').textContent=S.snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',S.snd)};
 $('snd').addEventListener('click',()=>{S.snd=!S.snd;save();sndUI();if(!S.snd)try{speechSynthesis.cancel()}catch(e){}});
 $('reset').addEventListener('click',()=>{S={v:2,lang:S.lang,snd:S.snd,stars:0,stk:0,sk:{}};K.forEach(k=>S.sk[k]={l:0,h:[],a:0,c:0});save();goHome()});
+$('teachB').addEventListener('click',()=>{if(busy||!R)return;hinted=true;teach(R.k,()=>{try{say(Q.q)}catch(e){}},false)});
+$('chips').innerHTML=K.filter(k=>LESSON[k]).map(k=>`<button data-k="${k}">${G[k].name}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)teach(b.dataset.k,null,false)});
+$('lnext').addEventListener('click',()=>{const n=LESSON[L0.k].length;if(L0.i<n-1){L0.i++;drawStep()}else closeL()});
+$('lback').addEventListener('click',()=>{if(L0.i>0){L0.i--;drawStep()}});
+$('lsay').addEventListener('click',()=>{const st=LESSON[L0.k][L0.i];sayEn(st.t)});
+$('lclose').addEventListener('click',closeL);
+$('lopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('no')||b.classList.contains('ok'))return;const p=LESSON[L0.k][L0.i].p;
+ if(b.dataset.v===p.ans){b.classList.add('ok');sfx.ok();$('lfb').textContent=p.ok;sayEn(p.ok);$('lnext').hidden=false;[...$('lopts').children].forEach(x=>x.disabled=x!==b)}else{b.classList.add('no');sfx.no();$('lfb').textContent=p.no;sayEn(p.no)}});
 sndUI();vnote();drawHome();
 }
 </script>
