@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title>
+<meta name="description" content="{DESC}">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kids/kids.css?v={VER}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe38a"/><stop offset=".55" stop-color="#ffb21a"/><stop offset="1" stop-color="#e8790c"/></radialGradient>
+<symbol id="mango" viewBox="0 0 60 60"><path d="M30 9c14 0 22 13 21 25-1 13-11 20-22 19C17 52 8 43 10 30 12 17 19 9 30 9z" fill="url(#mg)"/><path d="M18 22c3-6 8-9 13-9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/><path d="M30 10c0-4 1-6 3-8" stroke="#6b4a10" stroke-width="2.5" stroke-linecap="round"/><path d="M33 5c7-4 14-2 17 2-6 3-12 3-17-2z" fill="#2f9e44"/></symbol>
+<symbol id="balloon" viewBox="0 0 60 60"><path d="M30 46c-3 4 3 7 0 12" stroke="#999" stroke-width="1.5" fill="none"/><ellipse cx="30" cy="24" rx="16" ry="19" fill="#e0336b"/><path d="M27 42h6l-3 4z" fill="#b0204f"/><ellipse cx="24" cy="17" rx="4" ry="6" fill="#fff" opacity=".45"/></symbol>
+<symbol id="fish" viewBox="0 0 60 60"><path d="M44 30l12-10v20z" fill="#1971c2"/><path d="M6 30c8-13 28-15 38 0-10 15-30 13-38 0z" fill="#339af0"/><circle cx="16" cy="27" r="3.2" fill="#fff"/><circle cx="16" cy="27" r="1.6" fill="#123"/></symbol>
+<symbol id="ball" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#f08c00"/><path d="M8 30h44M30 8c-9 8-9 36 0 44M30 8c9 8 9 36 0 44" stroke="#fff" stroke-width="3" fill="none"/></symbol>
+<symbol id="flower" viewBox="0 0 60 60"><g fill="#f783ac"><circle cx="30" cy="14" r="10"/><circle cx="45" cy="25" r="10"/><circle cx="40" cy="43" r="10"/><circle cx="20" cy="43" r="10"/><circle cx="15" cy="25" r="10"/></g><circle cx="30" cy="30" r="9" fill="#ffd43b"/></symbol>
+<symbol id="sun" viewBox="0 0 60 60"><g stroke="#f59f00" stroke-width="4" stroke-linecap="round"><path d="M30 3v8M30 49v8M3 30h8M49 30h8M11 11l6 6M43 43l6 6M49 11l-6 6M17 43l-6 6"/></g><circle cx="30" cy="30" r="15" fill="#fcc419"/><circle cx="25" cy="28" r="2" fill="#2b2100"/><circle cx="35" cy="28" r="2" fill="#2b2100"/><path d="M24 34q6 5 12 0" stroke="#2b2100" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+
+<header class="band" style="padding-bottom:0"><div class="wrap bar">
+ <div><a class="kback" href="/kids/">← A2Z Prep Kids</a><h1>{H1}</h1><p>{SUB}</p></div>
+ <div class="tools">
+  <button class="pill" id="snd" aria-pressed="true" aria-label="Sound">Sound on</button>
+  <button class="pill" id="book" aria-label="Sticker book"><svg viewBox="0 0 60 60"><use href="#flower"/></svg><span id="stkN">0</span>/12</button>
+  <span class="pill" aria-label="Stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#e0336b"/></svg><span id="stars">0</span></span>
+ </div>
+</div></header>
+
+<section class="band" id="home"><div class="wrap">
+ <div class="hero"><div class="pipbox"></div><div><h2>{HELLO}</h2><p>Today's mix picks the games you need most, and gets harder as you get better.</p><button class="go" id="mix">Play today's mix</button></div></div>
+ <div class="skills" id="skills"></div>
+</div></section>
+
+<main class="band" id="play" hidden><div class="wrap board" id="board">
+ <div class="ptop"><button class="back" id="back" aria-label="Back to games">← Games</button><div class="dots" id="dots"></div><button class="hint" id="hint">Help me count</button></div>
+ <div class="ask"><div class="pipbox" id="pip2"></div><div class="bub"><div><div class="q" id="q"></div><div class="lvl" id="lvl"></div></div><button class="say" id="say" aria-label="Hear the question"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div>
+ <div class="scene" id="scene"></div>
+ <div class="opts" id="opts"></div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <div class="ex" id="ex" aria-live="polite"></div>
+ <div style="text-align:center"><button class="go" id="nextB" hidden>Next →</button></div>
+</div></main>
+
+<div class="ov" id="end" hidden><div class="card"><h2 id="endT">Round complete!</h2><div class="bigstars" id="endS"></div><p id="endP"></p><div class="newstk" id="endK"></div><div class="btns"><button class="go" id="again">Play again</button><button class="pill" id="home2">All games</button></div></div></div>
+<div class="ov" id="books" hidden><div class="card"><h2>Sticker book</h2><p>Finish a round to win a sticker.</p><div class="stk" id="stk"></div><div class="btns"><button class="pill" id="closeB">Close</button></div></div></div>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+ <div><h2>For parents: progress</h2><table class="stack"><thead><tr><th>Skill</th><th class="r">Level</th><th class="r">First-try right</th></tr></thead><tbody id="prog"></tbody></table><button class="reset" id="reset">Reset all progress</button></div>
+ <div><h2>How it adapts</h2><p>Each skill has 3 levels. 4 of the last 5 right on the first try moves up a level. 2 misses in a row moves down, so a child never stays stuck.</p><p>Today's mix gives more turns to the skills with the lowest level and the most misses.</p></div>
+ <div><h2>What it covers</h2>{COVERS}<p>No sign-up, and progress stays on this device. Questions are original, written for A2Z Prep.</p><p>{OTHER}</p></div>
+</div></section>
+
+<script>{SKILLS}</script>
+<script src="/kids/kids.js?v={VER}"></script>
+</body>
+</html>

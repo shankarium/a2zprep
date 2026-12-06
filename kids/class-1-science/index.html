@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Play Class 1: Free NCERT Science Games for Grade 1 | A2Z Prep Kids</title>
+<meta name="description" content="Free Class 1 science games with Pip the chick, matched to the NCERT syllabus. Levels adjust to your child, with stars, stickers and a parents&#x27; progress table. No sign-up.">
+<link rel="canonical" href="https://www.a2zprep.in/kids/class-1-science/">
+<meta property="og:title" content="Science Play Class 1: Free NCERT Science Games for Grade 1 | A2Z Prep Kids">
+<meta property="og:url" content="https://www.a2zprep.in/kids/class-1-science/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png" type="image/png">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kids/kids.css?v=ec7b8a08">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="mg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe38a"/><stop offset=".55" stop-color="#ffb21a"/><stop offset="1" stop-color="#e8790c"/></radialGradient>
+<symbol id="mango" viewBox="0 0 60 60"><path d="M30 9c14 0 22 13 21 25-1 13-11 20-22 19C17 52 8 43 10 30 12 17 19 9 30 9z" fill="url(#mg)"/><path d="M18 22c3-6 8-9 13-9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/><path d="M30 10c0-4 1-6 3-8" stroke="#6b4a10" stroke-width="2.5" stroke-linecap="round"/><path d="M33 5c7-4 14-2 17 2-6 3-12 3-17-2z" fill="#2f9e44"/></symbol>
+<symbol id="balloon" viewBox="0 0 60 60"><path d="M30 46c-3 4 3 7 0 12" stroke="#999" stroke-width="1.5" fill="none"/><ellipse cx="30" cy="24" rx="16" ry="19" fill="#e0336b"/><path d="M27 42h6l-3 4z" fill="#b0204f"/><ellipse cx="24" cy="17" rx="4" ry="6" fill="#fff" opacity=".45"/></symbol>
+<symbol id="fish" viewBox="0 0 60 60"><path d="M44 30l12-10v20z" fill="#1971c2"/><path d="M6 30c8-13 28-15 38 0-10 15-30 13-38 0z" fill="#339af0"/><circle cx="16" cy="27" r="3.2" fill="#fff"/><circle cx="16" cy="27" r="1.6" fill="#123"/></symbol>
+<symbol id="ball" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#f08c00"/><path d="M8 30h44M30 8c-9 8-9 36 0 44M30 8c9 8 9 36 0 44" stroke="#fff" stroke-width="3" fill="none"/></symbol>
+<symbol id="flower" viewBox="0 0 60 60"><g fill="#f783ac"><circle cx="30" cy="14" r="10"/><circle cx="45" cy="25" r="10"/><circle cx="40" cy="43" r="10"/><circle cx="20" cy="43" r="10"/><circle cx="15" cy="25" r="10"/></g><circle cx="30" cy="30" r="9" fill="#ffd43b"/></symbol>
+<symbol id="sun" viewBox="0 0 60 60"><g stroke="#f59f00" stroke-width="4" stroke-linecap="round"><path d="M30 3v8M30 49v8M3 30h8M49 30h8M11 11l6 6M43 43l6 6M49 11l-6 6M17 43l-6 6"/></g><circle cx="30" cy="30" r="15" fill="#fcc419"/><circle cx="25" cy="28" r="2" fill="#2b2100"/><circle cx="35" cy="28" r="2" fill="#2b2100"/><path d="M24 34q6 5 12 0" stroke="#2b2100" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+
+<header class="band" style="padding-bottom:0"><div class="wrap bar">
+ <div><a class="kback" href="/kids/">← A2Z Prep Kids</a><h1>Science Play</h1><p>Grade 1 / Class 1 · the world around me</p></div>
+ <div class="tools">
+  <button class="pill" id="snd" aria-pressed="true" aria-label="Sound">Sound on</button>
+  <button class="pill" id="book" aria-label="Sticker book"><svg viewBox="0 0 60 60"><use href="#flower"/></svg><span id="stkN">0</span>/12</button>
+  <span class="pill" aria-label="Stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#e0336b"/></svg><span id="stars">0</span></span>
+ </div>
+</div></header>
+
+<section class="band" id="home"><div class="wrap">
+ <div class="hero"><div class="pipbox"></div><div><h2>Hi! I'm Pip. Let's play Class 1 science!</h2><p>Today's mix picks the games you need most, and gets harder as you get better.</p><button class="go" id="mix">Play today's mix</button></div></div>
+ <div class="skills" id="skills"></div>
+</div></section>
+
+<main class="band" id="play" hidden><div class="wrap board" id="board">
+ <div class="ptop"><button class="back" id="back" aria-label="Back to games">← Games</button><div class="dots" id="dots"></div><button class="hint" id="hint">Help me count</button></div>
+ <div class="ask"><div class="pipbox" id="pip2"></div><div class="bub"><div><div class="q" id="q"></div><div class="lvl" id="lvl"></div></div><button class="say" id="say" aria-label="Hear the question"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div></div>
+ <div class="scene" id="scene"></div>
+ <div class="opts" id="opts"></div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <div class="ex" id="ex" aria-live="polite"></div>
+ <div style="text-align:center"><button class="go" id="nextB" hidden>Next →</button></div>
+</div></main>
+
+<div class="ov" id="end" hidden><div class="card"><h2 id="endT">Round complete!</h2><div class="bigstars" id="endS"></div><p id="endP"></p><div class="newstk" id="endK"></div><div class="btns"><button class="go" id="again">Play again</button><button class="pill" id="home2">All games</button></div></div></div>
+<div class="ov" id="books" hidden><div class="card"><h2>Sticker book</h2><p>Finish a round to win a sticker.</p><div class="stk" id="stk"></div><div class="btns"><button class="pill" id="closeB">Close</button></div></div></div>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+ <div><h2>For parents: progress</h2><table class="stack"><thead><tr><th>Skill</th><th class="r">Level</th><th class="r">First-try right</th></tr></thead><tbody id="prog"></tbody></table><button class="reset" id="reset">Reset all progress</button></div>
+ <div><h2>How it adapts</h2><p>Each skill has 3 levels. 4 of the last 5 right on the first try moves up a level. 2 misses in a row moves down, so a child never stays stuck.</p><p>Today's mix gives more turns to the skills with the lowest level and the most misses.</p></div>
+ <div><h2>What it covers</h2><p>My body and five senses, keeping clean, animals and their homes and food, plant parts and what plants need, food and water, day and night, weather and the sky. NCERT has no separate Class 1 science book, so these follow the Foundational Stage "world around us" goals.</p><p>No sign-up, and progress stays on this device. Questions are original, written for A2Z Prep.</p><p><a href="/kids/class-1-maths/">Class 1 Maths</a> · <a href="/kids/">All classes</a></p></div>
+</div></section>
+
+<script>window.KH = (() => {
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]] } return a };
+  const pickOne = a => a[rnd(0, a.length - 1)];
+  const COL = ['#e0336b', '#2f9e44', '#1c7ed6', '#f08c00', '#7048e8'];
+  const fmt = n => Number(n).toLocaleString('en-IN');
+  /* number options: the answer plus k-1 near misses built from the given offsets */
+  const near = (ans, offs, k = 3, lo = 0, f = x => x) => { const s = new Set([ans]); let g = 0; while (s.size < k && g++ < 200) { const d = ans + pickOne(offs) * (Math.random() < .5 ? -1 : 1); if (d >= lo) s.add(d) } let x = ans + 1; while (s.size < k) s.add(x++); return shuf([...s]).map(v => ({ v, h: f(v) })) };
+  const nopts = (ans, lo, hi, k = 3) => { const s = new Set([ans]); let g = 0; while (s.size < k && g++ < 80) { const d = ans + rnd(-3, 3); if (d >= lo && d <= hi) s.add(d) } let x = lo; while (s.size < k) s.add(x++); return shuf([...s]).map(v => ({ v, h: v })) };
+  const grp = (n, e, cross = 0, cols = 5) => `<div class="grp" style="grid-template-columns:repeat(${Math.min(n, cols)},auto)">${Array.from({ length: n }, (_, i) => `<span class="o${i >= n - cross ? ' x' : ''}" style="animation-delay:${i * 30}ms"><span class="emo" style="font-size:clamp(34px,7vw,56px)">${e}</span></span>`).join('')}</div>`;
+  const ICO = inner => `<svg viewBox="0 0 60 60">${inner}</svg>`;
+  const EI = e => `<svg viewBox="0 0 60 60"><text x="30" y="44" font-size="40" text-anchor="middle">${e}</text></svg>`;
+  const eq = s => `<div class="eq" style="font-size:clamp(36px,8vw,64px)">${s}</div>`;
+  /* question bank: levels = [[ [question, right, [wrong, wrong], explanation, scene], ... ] x3] */
+  const bank = (levels, opt = {}) => {
+    const seen = [[], [], []];
+    return l => {
+      const L = levels[l]; let i, g = 0;
+      do { i = rnd(0, L.length - 1) } while (seen[l].includes(i) && g++ < 30);
+      seen[l].push(i); if (seen[l].length > Math.min(6, L.length - 1)) seen[l].shift();
+      const [q, a, w, ex, sc] = L[i];
+      const all = shuf([a, ...w]); const short = all.every(x => String(x).length <= 4);
+      return { q, ans: a, ex, scene: sc ? (sc.startsWith('<') ? sc : `<div class="emo">${sc}</div>`) : '', txt: !short, col: !short && all.some(x => String(x).length > 26), opts: all.map(x => ({ v: x, h: x })) }
+    }
+  };
+  const clock = (h, m) => { const ha = ((h % 12) + m / 60) * 30, ma = m * 6; const nums = Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * Math.PI / 6; return `<text x="${(50 + 36 * Math.sin(a)).toFixed(1)}" y="${(54 - 36 * Math.cos(a)).toFixed(1)}" font-size="11" font-weight="800" text-anchor="middle" fill="#2b2100">${i + 1}</text>` }).join(''); const ticks = Array.from({ length: 60 }, (_, i) => i % 5 ? `<line x1="50" y1="5" x2="50" y2="8" stroke="#999" stroke-width="1" transform="rotate(${i * 6} 50 50)"/>` : '').join(''); return `<div class="big1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#2f9e44" stroke-width="5"/>${ticks}${nums}<line x1="50" y1="50" x2="50" y2="27" stroke="#2b2100" stroke-width="5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><line x1="50" y1="50" x2="50" y2="12" stroke="#e0336b" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="4" fill="#2b2100"/></svg></div>` };
+  const tm = (h, m) => h + ':' + String(m).padStart(2, '0');
+  const bars = (rows, unit = 1) => { const mx = Math.max(...rows.map(r => r[1])); return `<div class="bars">${rows.map(r => `<div><span>${r[0]}</span><i style="width:${(100 * r[1] / mx).toFixed(0)}%"></i><b>${r[1] * unit}</b></div>`).join('')}</div>` };
+  const fbar = (n, f) => `<div class="frac">${Array.from({ length: n }, (_, i) => `<i class="${i < f ? 'f' : ''}"></i>`).join('')}</div>`;
+  const grid = (w, h, c = '#2f9e44') => `<svg viewBox="0 0 ${w * 10 + 2} ${h * 10 + 2}" style="width:min(100%,${w * 34}px)">${Array.from({ length: w * h }, (_, i) => `<rect x="${1 + (i % w) * 10}" y="${1 + Math.floor(i / w) * 10}" width="10" height="10" fill="${c}" stroke="#fff" stroke-width="1"/>`).join('')}</svg>`;
+  const tens = (t, o) => `<div class="seq">${Array.from({ length: t }, () => '<svg viewBox="0 0 14 60" style="width:clamp(14px,3vw,20px);height:clamp(60px,12vw,86px)">' + Array.from({ length: 10 }, (_, j) => `<rect x="1" y="${j * 6}" width="12" height="5.5" rx="1" fill="#1c7ed6"/>`).join('') + '</svg>').join('')}<span style="width:12px"></span>${Array.from({ length: o }, () => '<svg viewBox="0 0 14 14" style="width:clamp(14px,3vw,20px)"><rect x="1" y="1" width="12" height="12" rx="2" fill="#f08c00"/></svg>').join('')}</div>`;
+  const hund = (h, t, o) => `<div class="seq">${Array.from({ length: h }, () => '<svg viewBox="0 0 60 60" style="width:clamp(46px,9vw,64px)"><rect width="60" height="60" rx="3" fill="#7048e8"/>' + Array.from({ length: 9 }, (_, j) => `<path d="M${(j + 1) * 6} 0v60M0 ${(j + 1) * 6}h60" stroke="#fff" stroke-width=".6"/>`).join('') + '</svg>').join('')}${tens(t, o).replace('<div class="seq">', '').replace(/<\/div>$/, '')}</div>`;
+  return { clock, tm, bars, fbar, grid, tens, hund, rnd, shuf, pickOne, COL, fmt, near, nopts, grp, ICO, EI, eq, bank };
+})();
+
+(() => {
+const { EI, bank } = KH;
+const T = (name, e, lv, L) => ({ name, icon: EI(e), lv, make: bank(L) });
+window.KIDS = { id: 'c1s', skills: {
+ body: T('My body', '🧒', ['Body parts', 'Five senses', 'Keeping clean'], [
+  [['We see with our…', '👀 eyes', ['👂 ears', '👃 nose'], 'Our eyes help us see colours, shapes and light.'],
+   ['We hear with our…', '👂 ears', ['👀 eyes', '✋ hands'], 'Our ears help us hear sounds and music.'],
+   ['We smell with our…', '👃 nose', ['👄 mouth', '🦶 feet'], 'Our nose helps us smell flowers and food.'],
+   ['We walk with our…', '🦵 legs', ['👂 ears', '✋ hands'], 'Our legs and feet help us walk, run and jump.'],
+   ['How many fingers are on one hand?', '5', ['4', '10'], 'Each hand has 5 fingers, so two hands have 10.', '✋'],
+   ['We chew food with our…', '🦷 teeth', ['👃 nose', '👀 eyes'], 'Teeth bite and chew food into small pieces.']],
+  [['Which sense tells you a mango is sweet?', 'taste', ['sight', 'hearing'], 'Our tongue tastes sweet, sour, salty and bitter.', '🥭'],
+   ['Which sense tells you the ice is cold?', 'touch', ['smell', 'sight'], 'Our skin feels hot, cold, soft and rough.', '🧊'],
+   ['Which sense tells you the bell is ringing?', 'hearing', ['taste', 'touch'], 'We use our ears to hear the bell.', '🔔'],
+   ['Which sense tells you food is burning?', 'smell', ['taste', 'hearing'], 'Our nose can smell smoke before we see it.'],
+   ['How many senses do we have?', '5', ['3', '10'], 'Seeing, hearing, smelling, tasting and touching: 5 senses.'],
+   ['Which part helps us taste?', '👅 tongue', ['👂 ear', '🦵 leg'], 'Our tongue has tiny taste buds.']],
+  [['When should we wash our hands?', 'before eating', ['only at night', 'never'], 'Washing hands with soap before eating removes germs.', '🧼'],
+   ['How many times a day should we brush our teeth?', '2', ['0', '1 every week'], 'Brush in the morning and before bed to keep teeth strong.', '🪥'],
+   ['What keeps our body clean?', 'a bath', ['mud', 'sweets'], 'A bath with soap and water washes away dirt and sweat.', '🛁'],
+   ['We should cut our nails…', 'often', ['never', 'once a year'], 'Dirt hides under long nails, so we keep them short.', '💅'],
+   ['What should you do when you sneeze?', 'cover your mouth', ['sneeze on friends', 'shout'], 'Covering a sneeze stops germs from spreading.', '🤧'],
+   ['Which is good for our body?', 'sleeping early', ['eating only chips', 'never playing'], 'Good sleep helps us grow and feel fresh.', '😴']]]),
+ animals: T('Animals around us', '🐄', ['Name the animal', 'Animal homes', 'What they eat'], [
+  [['Which animal gives us milk?', '🐄 cow', ['🐕 dog', '🐓 hen'], 'Cows, buffaloes and goats give us milk.'],
+   ['Which animal says "meow"?', '🐈 cat', ['🐕 dog', '🐄 cow'], 'Cats say meow. Dogs bark and cows moo.'],
+   ['Which animal can fly?', '🦜 parrot', ['🐘 elephant', '🐟 fish'], 'Birds have wings and feathers to fly.'],
+   ['Which animal lives in water?', '🐟 fish', ['🐈 cat', '🐄 cow'], 'Fish breathe and swim in water.'],
+   ['Which animal has a long trunk?', '🐘 elephant', ['🦒 giraffe', '🐎 horse'], 'An elephant uses its trunk to drink, smell and pick things up.'],
+   ['Which animal gives us eggs?', '🐓 hen', ['🐄 cow', '🐐 goat'], 'Hens lay eggs.']],
+  [['Where does a bird live?', 'nest', ['hole in the ground', 'water'], 'Birds build nests with twigs and grass.', '🪺'],
+   ['Where does a fish live?', 'water', ['tree', 'nest'], 'Fish live in rivers, ponds and the sea.', '🐟'],
+   ['Where does a dog sleep?', 'kennel', ['nest', 'web'], 'A pet dog may sleep in a kennel or at home.', '🐕'],
+   ['What does a spider make?', 'web', ['nest', 'hive'], 'A spider spins a web to catch insects.', '🕷️'],
+   ['Where do bees live?', 'hive', ['den', 'web'], 'Bees live together in a hive and make honey.', '🐝'],
+   ['Where does a lion live?', 'den', ['nest', 'hive'], 'A lion rests in a den in the forest.', '🦁']],
+  [['What does a cow eat?', 'grass', ['meat', 'fish'], 'Cows eat grass and leaves. They are plant eaters.', '🐄'],
+   ['What does a rabbit like to eat?', 'carrots', ['meat', 'stones'], 'Rabbits eat carrots, grass and leaves.', '🐇'],
+   ['What does a monkey eat?', 'bananas', ['stones', 'sand'], 'Monkeys eat fruits like bananas.', '🐒'],
+   ['Which animal eats other animals?', 'lion', ['cow', 'goat'], 'A lion is a meat eater.', '🦁'],
+   ['What does a bee drink from flowers?', 'nectar', ['milk', 'tea'], 'Bees drink sweet nectar from flowers to make honey.', '🐝'],
+   ['What does a hen eat?', 'grains', ['meat', 'grass only'], 'Hens peck at grains, seeds and small insects.', '🐓']]]),
+ plants: T('Plants around us', '🌱', ['Plant parts', 'Big and small', 'What plants need'], [
+  [['Which part of a plant is under the ground?', 'roots', ['flower', 'leaf'], 'Roots hold the plant in the soil and drink water.', '🌱'],
+   ['Which part of a plant is usually green and flat?', 'leaf', ['root', 'seed'], 'Leaves are green and catch sunlight.', '🍃'],
+   ['Which part of a plant is often bright and colourful?', 'flower', ['root', 'stem'], 'Flowers are colourful and attract bees and butterflies.', '🌸'],
+   ['Which part holds the plant up?', 'stem', ['flower', 'fruit'], 'The stem stands up and holds leaves and flowers.'],
+   ['A mango is which part of the plant?', 'fruit', ['leaf', 'root'], 'Fruits grow from flowers and hold seeds.', '🥭'],
+   ['A carrot is which part of the plant?', 'root', ['flower', 'fruit'], 'We eat the root of the carrot plant.', '🥕']],
+  [['Which is a big plant?', '🌳 tree', ['🌿 grass', '🌱 sprout'], 'Trees are big plants with a hard, thick stem called a trunk.'],
+   ['Which is a small plant?', '🌿 grass', ['🌳 banyan tree', '🌴 coconut tree'], 'Grass is a small plant with a soft stem.'],
+   ['Which plant has thorns?', '🌵 cactus', ['🌻 sunflower', '🌾 rice'], 'A cactus has thorns and lives in dry places.'],
+   ['Which plant grows in water?', '🪷 lotus', ['🌵 cactus', '🌳 neem'], 'The lotus grows in ponds.'],
+   ['Rice comes from which plant?', '🌾 paddy', ['🌳 mango tree', '🌵 cactus'], 'Rice grains come from the paddy plant.'],
+   ['Which tree gives us coconuts?', '🌴 coconut palm', ['🌳 neem', '🌲 pine'], 'Coconuts grow at the top of tall coconut palms.']],
+  [['What does a plant need to grow?', 'water and sunlight', ['only toys', 'darkness only'], 'Plants need water, sunlight, air and soil.', '🌱'],
+   ['Where should we keep a plant pot?', 'in sunlight', ['in a dark box', 'in the fridge'], 'Plants need sunlight to make their food.', '🪴'],
+   ['What grows into a new plant?', 'seed', ['stone', 'leaf only'], 'When we sow a seed and water it, a new plant grows.', '🌰'],
+   ['What happens to a plant with no water?', 'it dries up', ['it grows faster', 'it turns blue'], 'Without water, a plant wilts and dries.'],
+   ['Plants give us fresh…', 'air', ['plastic', 'smoke'], 'Plants give out oxygen, the air we breathe.'],
+   ['Is a plant living or non-living?', 'living', ['non-living', 'a toy'], 'Plants grow, need food and water, and make new plants: they are living.']]]),
+ food: T('Food and water', '🍎', ['Food from plants or animals', 'Healthy food', 'Water'], [
+  [['Milk comes from…', 'animals', ['plants', 'stones'], 'Cows, buffaloes and goats give milk.', '🥛'],
+   ['Rice comes from…', 'plants', ['animals', 'rocks'], 'Rice grows on the paddy plant.', '🍚'],
+   ['Honey is made by…', 'bees', ['cows', 'fish'], 'Bees make honey from flower nectar.', '🍯'],
+   ['Apples grow on…', 'trees', ['animals', 'clouds'], 'Apples are fruits that grow on apple trees.', '🍎'],
+   ['Eggs come from…', 'hens', ['trees', 'cows'], 'Hens and ducks lay eggs.', '🥚'],
+   ['Dal comes from…', 'plants', ['animals', 'sea water'], 'Dal is made from pulses, the seeds of plants.', '🫘']],
+  [['Which food is healthy?', '🍎 fruit', ['🍭 lollipop', '🍟 too many chips'], 'Fruits give us vitamins and keep us strong.'],
+   ['Which drink is best when you are thirsty?', '💧 water', ['🥤 cold drink', '☕ coffee'], 'Clean water is the best drink for our body.'],
+   ['Which food helps us grow strong?', '🥛 milk', ['🍬 candy', '🍩 doughnut'], 'Milk helps our bones and teeth grow strong.'],
+   ['We should eat vegetables…', 'every day', ['never', 'only on birthdays'], 'Vegetables keep our body healthy.', '🥦'],
+   ['Before eating fruits we should…', 'wash them', ['throw them', 'paint them'], 'Washing fruits removes dust and germs.', '🍇'],
+   ['Which is a vegetable?', '🥕 carrot', ['🍎 apple', '🍬 toffee'], 'Carrot is a vegetable. Apple is a fruit.']],
+  [['Where does rain water come from?', 'clouds', ['trees', 'taps'], 'Water falls from clouds as rain.', '🌧️'],
+   ['Which water is safe to drink?', 'clean water', ['muddy water', 'pond water'], 'Dirty water can make us sick.'],
+   ['We should close the tap…', 'after use', ['never', 'only on Sunday'], 'Closing the tap saves water.', '🚰'],
+   ['Which animal needs water?', 'all of them', ['only fish', 'none'], 'All living things need water.'],
+   ['Ice is…', 'frozen water', ['hot water', 'sand'], 'When water gets very cold, it becomes ice.', '🧊'],
+   ['Where do fish get water?', 'rivers and sea', ['clouds', 'trees'], 'Fish live in rivers, ponds and the sea.', '🐟']]]),
+ sky: T('Weather and sky', '🌤️', ['Day and night', 'Weather', 'Sun, moon, stars'], [
+  [['When do we see the sun?', 'day', ['night', 'never'], 'The sun lights up the sky in the day.', '☀️'],
+   ['When do we usually see the moon and stars?', 'night', ['noon', 'never'], 'The moon and stars shine in the night sky.', '🌙'],
+   ['When do we go to sleep?', 'night', ['morning', 'afternoon'], 'We sleep at night so our body can rest.', '😴'],
+   ['What do we see in the sky in the day?', 'sun and clouds', ['only stars', 'nothing'], 'In the day we see the sun and clouds.', '🌤️'],
+   ['When does a rooster crow?', 'early morning', ['midnight', 'never'], 'Roosters often crow when the sun rises.', '🐓'],
+   ['Which comes after night?', 'morning', ['evening', 'night again'], 'After night comes a new morning.']],
+  [['What do we need on a rainy day?', '☂️ umbrella', ['🕶️ sunglasses', '🧣 scarf'], 'An umbrella keeps us dry in the rain.'],
+   ['What do we wear on a cold day?', '🧥 sweater', ['🩳 shorts only', '👙 swimsuit'], 'A sweater keeps us warm.'],
+   ['On a hot sunny day we should drink…', 'lots of water', ['no water', 'only tea'], 'Our body loses water when it is hot.', '☀️'],
+   ['What makes a kite fly?', 'wind', ['rain', 'snow'], 'Moving air, called wind, lifts the kite.', '🪁'],
+   ['What do we see after rain sometimes?', '🌈 rainbow', ['⭐ stars in day', '🌙 two moons'], 'Sunlight shining through raindrops makes a rainbow.'],
+   ['Dark clouds often mean…', 'rain', ['snow in summer', 'a sunny day'], 'Dark, heavy clouds carry a lot of water.', '⛈️']],
+  [['Which is the biggest light in our day sky?', 'sun', ['moon', 'a bulb'], 'The sun gives us light and heat.'],
+   ['Does the moon look the same every night?', 'no', ['yes', 'it disappears forever'], 'The moon seems to change shape from night to night.', '🌗'],
+   ['Stars look small because they are…', 'very far away', ['tiny like sand', 'made of paper'], 'Stars are huge, but they are very, very far away.', '⭐'],
+   ['Should we look straight at the sun?', 'no', ['yes', 'yes, for a long time'], 'The sun is so bright that it can hurt our eyes.'],
+   ['Where does the sun rise?', 'east', ['west', 'north'], 'The sun rises in the east and sets in the west.', '🌅'],
+   ['Which gives heat to the Earth?', 'sun', ['moon', 'stars at night'], 'The sun warms the land, water and air.']]])
+}};
+})();
+</script>
+<script src="/kids/kids.js?v=ec7b8a08"></script>
+</body>
+</html>

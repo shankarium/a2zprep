@@ -429,7 +429,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids (Class 1–5 games)</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -2516,16 +2516,35 @@ KIDS = [('/kids/', 'index.html'), ('/kids/class-1-maths/', 'class-1-maths.html')
 
 
 def build_kids():
-    """Kids section: hand-written pages in tools/kids/ with their own playful design; the build adds the Google tag, canonical and social tags."""
-    for path, src in KIDS:
-        h = open(os.path.join(TOOLS, 'kids', src), encoding='utf-8').read()
-        title = re.search(r'<title>(.*?)</title>', h).group(1)
-        head = (f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:title" content="{title}">\n'
+    """Kids section: hand-written pages in tools/kids/ plus game pages generated from tools/kids/shell.html, the shared engine and one skills file each."""
+    import hashlib, importlib.util
+    KD = os.path.join(TOOLS, 'kids')
+    rd = lambda f: open(os.path.join(KD, f), encoding='utf-8').read()
+    def head(path, title):
+        return (f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:title" content="{title}">\n'
                 f'<meta property="og:url" content="{SITE}{path}">\n<meta property="og:type" content="website">\n'
                 f'<link rel="icon" href="/favicon.png" type="image/png">\n{GTAG}')
+    def put(path, h):
         out = os.path.join(ROOT, path.strip('/')); os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h.replace('<!--HEAD-->', head))
-        PAGES.append(path)
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h); PAGES.append(path)
+    os.makedirs(os.path.join(ROOT, 'kids'), exist_ok=True)
+    for f in ('kids.css', 'kids.js'):
+        shutil.copy(os.path.join(KD, f), os.path.join(ROOT, 'kids', f))
+    ver = hashlib.md5((rd('kids.css') + rd('kids.js')).encode()).hexdigest()[:8]
+    for path, src in KIDS:
+        h = rd(src); title = re.search(r'<title>(.*?)</title>', h).group(1)
+        put(path, h.replace('<!--HEAD-->', head(path, title)))
+    spec = importlib.util.spec_from_file_location('kidpages', os.path.join(KD, 'pages.py')); kp = importlib.util.module_from_spec(spec); spec.loader.exec_module(kp)
+    shell, kh = rd('shell.html'), rd('kh.js')
+    for p in kp.PAGES:
+        path = f"/kids/{p['slug']}/"
+        other = [q for q in kp.PAGES if q['cls'] == p['cls'] and q['sub'] != p['sub']] or ([{'slug': 'class-1-maths', 'sub': 'Maths'}] if p['cls'] == 1 else [])
+        links = ''.join(f'<a href="/kids/{q["slug"]}/">Class {p["cls"]} {q["sub"]}</a> · ' for q in other) + '<a href="/kids/">All classes</a>'
+        h = shell
+        for k, v in {'{TITLE}': html.escape(p['title']), '{DESC}': html.escape(p['desc']), '{H1}': p['h1'], '{SUB}': p['subline'], '{HELLO}': p['hello'],
+                     '{COVERS}': f"<p>{p['covers']}</p>", '{OTHER}': links, '{VER}': ver, '{SKILLS}': kh + '\n' + rd('skills/' + p['js'] + '.js')}.items():
+            h = h.replace(k, v)
+        put(path, h.replace('<!--HEAD-->', head(path, html.escape(p['title']))))
 
 
 def build_meta():
