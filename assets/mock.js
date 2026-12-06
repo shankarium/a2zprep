@@ -231,6 +231,12 @@
       tot += sc; max += mx; ca += c; wa += w; ua += u; tt += t;
       rows += '<tr><td>' + esc(sec.name) + '</td><td>' + (c + w) + '/' + sec.qs.length + '</td><td>' + c + '</td><td>' + w + '</td><td>' + (c + w ? Math.round(100 * c / (c + w)) + '%' : '–') + '</td><td><b>' + num(sc) + '</b>/' + mx + '</td><td>' + fmt(t) + '</td></tr>';
     });
+    if (T.skip) {
+      var su = 0;
+      T.skip.secs.forEach(function (si) { for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] === null) su++; });
+      var sp = Math.max(0, su - T.skip.free) * T.skip.pen;
+      if (sp) { tot -= sp; rows += '<tr><td>Penalty for unattempted questions beyond ' + T.skip.free + ' (' + esc(T.skip.label) + ')</td><td colspan="4">' + su + ' left unattempted</td><td><b>−' + num(sp) + '</b></td><td></td></tr>'; }
+    }
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds }); ls(HKEY, hs.slice(-10));
     var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);

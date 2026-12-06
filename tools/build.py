@@ -2234,6 +2234,11 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='xat-2027-mock-test-1', code='XAT', title='XAT 2027: Full Mock Test 1', mins=180, sectional=False,
+         sections=[('Verbal Ability and Logical Reasoning', 'xat_va', 1, 0.25, None), ('Decision Making', 'xat_dm', 1, 0.25, None),
+                   ('Quantitative Ability and Data Interpretation', 'xat_qa', 1, 0.25, None), ('General Knowledge (Part 2, not counted in the percentile)', 'xat_gk', 1, 0, None)],
+         skip=dict(secs=[0, 1, 2], free=8, pen=0.1, label='Part 1'),
+         setting='As in XAT: Part 1 has 75 questions (Verbal Ability and Logical Reasoning 26, Decision Making 21, Quantitative Ability and Data Interpretation 28) and Part 2 has 20 General Knowledge questions, 180 minutes in all. In Part 1 a correct answer earns 1 mark and a wrong answer costs 0.25; if you leave more than 8 Part 1 questions unanswered, each one beyond 8 costs 0.10. General Knowledge has no negative marking and is not counted in the XAT percentile. The real exam gives Part 1 170 minutes and Part 2 10 minutes; this mock uses one 180-minute timer, so keep the last 10 minutes for GK.'),
     dict(slug='ibps-rrb-office-assistant-mains-mock-test-1', code='IBPSRRB', title='IBPS RRB Office Assistant Mains: Full Mock Test 1', mins=120, sectional=False,
          sections=[('Reasoning', 'rrb_rsn', 1.25, 0.3125, None), ('Computer Knowledge', 'rrb_comp', 0.5, 0.125, None), ('General Awareness', 'rrb_ga', 1, 0.25, None),
                    ('English Language', 'rrb_eng', 1, 0.25, None), ('Numerical Ability', 'rrb_qa', 1.25, 0.3125, None)],
@@ -2448,7 +2453,7 @@ def build_mocks():
         if m['sectional']:
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
-                'qual': m.get('qual'), 'book': BOOKS.get(m['code'])}
+                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip')}
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
         def mk(v): return ('%g' % round(v, 2))
