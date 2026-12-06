@@ -49,13 +49,23 @@ POSTS = {
  '07-nda-cds': page('<div class="tag">LAST DATE 22 DEC</div><h1>NDA &amp; CDS (I) 2027<br><em>applications open</em></h1>' + rows([
    ('Exam date', '11 April 2027'), ('Apply on', 'upsconline.gov.in'), ('NDA', '12th pass / appearing'), ('CDS', 'Graduates')])
    + '<div class="sub">Eligibility, syllabus and exam pattern for both on our website.</div>' + FOOT),
+ '08-january-mocks': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">JANUARY 2027 EXAMS</div><h1>Free notes +<br><em>full mock tests</em></h1>' + rows([
+   ('XAT', '3 Jan'), ('RRB NTPC (12th level)', 'from early Jan*'), ('TNPSC Group 4', '10 Jan'), ('Rajasthan CET (Graduate)', '16–18 Jan'),
+   ('BPSC CCE prelims', '17 Jan'), ('JEE Main session 1', '20–28 Jan'), ('Kerala PSC SI mains', '23 Jan'), ('MPSC Group C prelims', '24 Jan'),
+   ('IBPS RRB Office Asst mains', '30 Jan')])
+   + '<div class="sub" style="font-size:28px">Each mock follows the real pattern, timing and negative marking. *Tentative: confirm on the official site.</div>' + FOOT),
+ '09-kerala-psc': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">KERALA PSC · FREE</div><h1>Kerala PSC notes +<br><em>3 full mock tests</em></h1>' + rows([
+   ('Assistant mains (companies, boards)', '19 Dec'), ('SI &amp; Armed Police SI mains', '23 Jan'), ('LD Clerk', 'mock ready')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>Kerala history, renaissance and geography</li><li>Governance, welfare schemes and important Acts</li><li>SI special topics: BNS, BNSS, BSA, IT Act, psychology</li><li>Malayalam grammar, idioms and proverbs</li></ul></div>' + FOOT),
 }
 LOGO = f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>*{{margin:0}}body{{width:1080px;height:1080px;background:#1d2a6b;display:grid;place-items:center;font:700 300px "Space Grotesk","DM Sans",sans-serif;color:#fff;letter-spacing:-6px}}b{{color:#ff7a30}}small{{display:block;font:800 70px Inter;letter-spacing:22px;text-align:center;margin-top:-10px}}</style></head><body><div>A<b>2</b>Z<small>PREP</small></div></body></html>'
 
 if __name__ == '__main__':
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1080, 'height': 1350})
+        only = set(sys.argv[1:])
         for name, h in list(POSTS.items()):
+            if only and name not in only: continue
             pg.set_viewport_size({'width': 1080, 'height': 1080 if name == 'profile' else 1350})
             pg.set_content(h, wait_until='networkidle'); pg.wait_for_timeout(300)
             pg.screenshot(path=os.path.join(OUT, name + '.jpg'), type='jpeg', quality=92)
