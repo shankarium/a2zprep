@@ -306,7 +306,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/upcoming-exams/', 'Upcoming exam prep'),
-       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools')]
+       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/kids/', 'Kids')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -766,80 +766,38 @@ def chooser_html():
 
 
 def build_home():
-    cnt = {lv: sum(RANK[lv] >= RANK[r['q']] for r in FIND) for lv in LEVELS}
-    quick = ''.join(f'<a class="qlink" href="/{LEVELS[lv][0]}/"><div><b>{QL[lv] if lv != "12" else "12th pass (Plus Two)"}</b><br><span>{sub}</span></div><span class="n">{cnt[lv]}</span></a>'
-                    for lv, sub in [('10', 'MTS, GD, Group D, ALP, Agniveer, state clerks'), ('12', 'Adds CHSL, NTPC, NDA, Delhi & UP Police'), ('grad', 'Adds CGL, UPSC, CDS, SBI & IBPS')])
-    cats = ''
-    colors = ['#1d2a6b', '#c2410c', '#0f766e', '#7c3aed', '#be185d', '#15803d', '#b7791f']
-    for ci, (c, (slug, name, desc)) in enumerate(CAT.items()):
-        ks = [k for k in ORDER if BODY[k] == c]
-        names = ''.join(f'<span>{SHORT[k]}</span>' for k in ks)
-        cats += (f'<details class="catsec" id="{slug}"><summary><div class="cs-l"><span class="cs-ic" style="background:{colors[ci]}">{e(name[0])}</span><div><b>{e(name)} exams</b><small>{e(desc)}</small>'
-                 f'<div class="cs-names">{names}</div></div></div><span class="cs-r"><em>{len(ks)} exam{"s" if len(ks) != 1 else ""}</em><i aria-hidden="true"></i></span></summary>'
-                 f'<div class="cs-body"><div class="grid3">{"".join(exam_card(k) for k in ks)}</div><p class="small" style="margin-top:12px"><a href="/{slug}/">Open the {e(name)} exams page →</a></p></div></details>')
-    subj = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ALLX if qcount(k))
-    comp = [('RRB NTPC', round(12100000 / 11558)), ('SSC CGL', round(2820000 / 14582)), ('IBPS Clerk', round(1200000 / 13533))]  # applicants / vacancies, as in the note below
-    mx = max(v for _, v in comp)
-    bars = ''.join(f'<div class="brow{" hi" if i == 0 else ""}"><span>{n}</span><div class="btrack"><div class="bfill" style="width:{v / mx * 100:.1f}%"></div></div><span class="num">{indian(v)}</span></div>' for i, (n, v) in enumerate(comp))
-    jobs_sec = ''.join(f'<a class="pchip" href="/{CAT[c][0]}/">{e(lab)}<span>{sum(BODY[k] == c for k in ORDER)}</span></a>'
-                       for c, lab in [('SSC', 'Central govt (SSC)'), ('Banking', 'Bank jobs'), ('Railways', 'Railway jobs'), ('Defence', 'Defence'),
-                                      ('Civil', 'Civil services (IAS, IPS)'), ('Teaching', 'Teaching'), ('State', 'State govt and police')])
-    jobs_lv = ''.join(f'<a class="pchip lv" href="/{LEVELS[lv][0]}/">{QL[lv] if lv != "12" else "12th pass"}<span>{cnt[lv]}</span></a>' for lv in LEVELS)
-    jobs_notes = ''.join(f'<a class="pchip" href="/study-material/{s}/">{e(t)}</a>' for s, t, _, _ in WEBBOOKS)
-    def echips(groups):
-        return ''.join(f'<div class="pgrp"><b>{e(g)}</b>' + ''.join(f'<a href="/{ENT[k]["slug"]}/">{e(ENT[k]["short"])}</a>' for k in ks if k in ENT) + '</div>' for g, ks in groups)
-    adm12 = echips([('Medical', ['NEET']), ('Engineering', ['JEEM', 'JEEA']), ('Central universities', ['CUET']), ('Law', ['CLAT'])])
-    admpg = echips([('MBA', ['CAT', 'XAT', 'SNAP', 'CMAT']), ('M.Tech and PSU jobs', ['GATE']), ('M.Sc and PG courses', ['JAM', 'CUETPG']),
-                    ('Lecturer and research', ['UGCNET', 'CSIRNET']), ('Medical PG', ['NEETPG']), ('Law PG', ['CLATPG'])])
-    paths = f'''<div class="paths" id="paths">
-<div class="route pjob"><p class="ptag">Path 1</p><h2>Studying for a job</h2><p class="pdesc">Government and bank jobs: {len(ORDER)} exams with eligibility, salary, syllabus, study material and practice.</p>
-<h3>Choose a sector</h3><div class="pchips">{jobs_sec}</div>
-<h3>Or start from what you have passed</h3><div class="pchips">{jobs_lv}</div>
-<h3>Free study material, read online</h3><div class="pchips">{jobs_notes}</div>
-<a class="pmore" href="/exams/">See all job exams →</a></div>
-<div class="route padm"><p class="ptag">Path 2</p><h2>Studying for an admission</h2><p class="pdesc">Entrance exams for college and higher studies: {len(ENT_ORDER) + len(PG_ORDER)} exams with eligibility, colleges, syllabus and practice.</p>
-<h3><a href="{ENT_HUB}">After 12th (Plus Two)</a> <span>{len(ENT_ORDER)}</span></h3><div class="pgrps">{adm12}</div>
-<h3><a href="{ENT_HUB_PG}">After graduation: professional and PG</a> <span>{len(PG_ORDER)}</span></h3><div class="pgrps">{admpg}</div>
-<a class="pmore" href="/admission-exams/">See all admission exams →</a></div>
-</div>'''
     nm = sum(all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for m in MOCKS)
-    ic = {'elig': '<path d="M9 4h6v3H9z"/><path d="M15 5h3v15H6V5h3"/><path d="m9 13 2 2 4-4"/>',
-          'daily': '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
-          'mock': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
-          'prac': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
-          'study': '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
-          'up': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'}
-    tiles = [('elig', '/eligibility-checker/', 'Check eligibility', f'Check {len({f["code"] for f in FIND})} job exams against your age and qualification', ''),
-             ('daily', '/daily-quiz/', 'Daily quiz', '10 questions, new every day', '<span class="act-x" id="hd-streak"></span>'),
-             ('mock', '/mock-tests/', 'Mock tests', f'{nm} full tests, timed like the real exam', ''),
-             ('prac', '/practice/', 'Practice questions', f'{indian(len(Q))} questions with step-by-step solutions', ''),
-             ('study', '/study-material/', 'Study material', 'Free notes for the syllabus, read online', ''),
-             ('up', '/upcoming-exams/', 'Upcoming exam prep', f'{len(UPC)} exam dates in the next six months', '')]
-    acts = ''.join(f'<a class="act act-{k}" href="{u}"><span class="act-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ic[k]}</svg></span><b>{t}</b><span class="act-d">{d}</span>{x}</a>'
-                   for k, u, t, d, x in tiles)
-    body = f'''<section class="hero hband"><div class="wrap">
-<div class="hero-top"><p class="eyebrow">Every exam. Every topic. Free.</p>
-<h1>Preparing for a <em>job</em> or an <em>admission</em>? Start here.</h1>
-<p class="lead">Guides, notes, practice questions and timed mock tests for {len(ORDER)} government job exams and {len(ALLX) - len(ORDER)} entrance exams. All free.</p>
+    nent = len(ENT_ORDER) + len(PG_ORDER)
+    def chips(items):
+        return ''.join(f'<a href="{u}">{e(t)}</a>' for t, u in items)
+    ent_chips = chips([(ENT[k]['short'], f'/{ENT[k]["slug"]}/') for k in ['NEET', 'JEEM', 'CUET', 'CLAT', 'CAT', 'GATE'] if k in ENT])
+    job_chips = chips([(lab, f'/{CAT[c][0]}/') for c, lab in [('SSC', 'SSC'), ('Banking', 'Banks'), ('Railways', 'Railways'), ('Defence', 'Defence'),
+                                                              ('Civil', 'UPSC'), ('Teaching', 'Teaching'), ('State', 'State jobs')]])
+    kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
+    tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day <span class="act-x" id="hd-streak"></span>'),
+             ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/study-material/', 'Study material', 'Free notes, read online'),
+             ('/eligibility-checker/', 'Eligibility checker', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
+    tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
+    doors = f'''<div class="doors">
+<div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
+<p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
+<div class="door d-ent"><p class="dtag"><span aria-hidden="true">🎓</span> For students · after 12th and graduation</p><h2><a href="/admission-exams/">Entrance exams</a></h2>
+<p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
+<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
+<div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers</p><h2><a href="/exams/">Government job exams</a></h2>
+<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div><a class="dgo" href="/exams/">See all job exams →</a></div>
+<div class="door d-tool"><p class="dtag"><span aria-hidden="true">🧰</span> Free for everyone</p><h2>Practice and tools</h2><div class="dtools">{tool_list}</div></div>
+</div>'''
+    body = f'''<section class="hero hband hsmall"><div class="wrap">
+<div class="hero-top"><p class="eyebrow">Free. From Class 1 to your first job.</p>
+<h1>Learn, prepare and <em>get ahead</em>.</h1>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
-<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a><a href="/ugc-net/">UGC NET</a><a href="/ctet/">CTET</a></div></div>
+<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
 </div></section>
-<section class="acts-sec"><div class="wrap"><h2>What do you want to do?</h2><div class="acts">{acts}</div></div></section>
-<section class="igsec"><div class="wrap"><a class="igcard" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span class="igtx"><b>A quiz Reel every evening at 7 pm</b><span>GK, maths tricks, reasoning and English in 20 seconds. Follow @a2zprep.in on Instagram.</span></span><span class="btn">Follow</span></a><p class="small muted" style="margin-top:8px">Need an exam or topic we do not cover yet? <a href="/request/">Request it here</a>.</p></div></section>
-<section class="paths-sec"><div class="wrap">{stbar()}{paths}</div></section>
-<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Exam calendar</p><h2>Coming up next</h2></div><p class="muted"><a href="/upcoming-exams/">See all upcoming exams →</a></p></div>
-<div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:6])}</ul></div></div></section>
-<section><div class="wrap homecta">
-<form class="panel helig" action="/eligibility-checker/" method="get"><h2>Which exams can I apply for?</h2><p class="muted small" style="margin-top:4px">Checks the age limit and qualification for {len({f['code'] for f in FIND})} job exams ({len(FIND)} entry routes, as some exams have separate 10th, 12th and graduate posts), with category age relaxation.</p>
-<div class="helig-f"><label class="f" for="h-dob">Date of birth<input id="h-dob" name="dob" type="date" required></label>
-<label class="f" for="h-q">Highest qualification<select id="h-q" name="q"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
-<label class="f" for="h-cat">Category<select id="h-cat" name="cat"><option value="0" selected>General / EWS</option><option value="3">OBC (non-creamy layer)</option><option value="5">SC / ST</option><option value="10">PwBD (General)</option></select></label></div>
-<button class="btn" type="submit">Show my exams</button></form>
-</div></section>
-<section><div class="wrap grid2" style="align-items:center"><div><p class="eyebrow">Know the competition</p><h2>Applicants for every seat, 2025 cycle</h2><p class="muted" style="margin-top:8px">Real numbers, so you plan with your eyes open.</p></div>
-<div><div class="bars">{bars}</div><p class="muted small" style="margin-top:8px">From 2025 applications and vacancies: SSC CGL (28.2 lakh, 14,582), RRB NTPC (1.21 crore, 11,558 in the earlier notice), IBPS Clerk (12 lakh+, 13,533). Rounded.</p></div></div></section>
-<section><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free practice</p><h2>Every answer explained, not just marked</h2></div><p class="muted">Each solution shows the method, a faster shortcut and the trap most people fall into.</p></div>
-<div class="toc">{subj}</div></div></section>'''
+<section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
+<section class="hnext"><div class="wrap"><div class="sec-head"><h2>Coming up next</h2><p class="muted"><a href="/upcoming-exams/">All upcoming exams →</a></p></div>
+<div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:3])}</ul></div>
+<a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
