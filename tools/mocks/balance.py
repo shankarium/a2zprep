@@ -16,6 +16,8 @@ def run(name):
         lines = blocks[i].split('\n')
         opt = [k for k, l in enumerate(lines) if re.match(r'^[A-E]\) ', l)]
         ans = next(k for k, l in enumerate(lines) if l.startswith('ANS:'))
+        if lines[ans][4:].strip() not in list('ABCDE'):
+            continue
         a = 'ABCDE'.index(lines[ans][4:].strip())
         keep = any(l.strip() == 'KEEP' for l in lines)
         info.append([i, lines, opt, ans, a, keep])

@@ -2234,6 +2234,11 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='jee-main-2027-mock-test-1', code='JEEM', title='JEE Main 2027 Paper 1: Full Mock Test 1', mins=180, sectional=False,
+         sections=[('Mathematics: Section A (MCQ)', 'jee_mat_a', 4, 1, None), ('Mathematics: Section B (numerical value)', 'jee_mat_b', 4, 1, None),
+                   ('Physics: Section A (MCQ)', 'jee_phy_a', 4, 1, None), ('Physics: Section B (numerical value)', 'jee_phy_b', 4, 1, None),
+                   ('Chemistry: Section A (MCQ)', 'jee_che_a', 4, 1, None), ('Chemistry: Section B (numerical value)', 'jee_che_b', 4, 1, None)],
+         setting='As in JEE Main Paper 1 (B.E./B.Tech.): 75 questions for 300 marks in 3 hours. Each subject has 20 multiple-choice questions in Section A and 5 numerical value questions in Section B, all compulsory. Every correct answer earns 4 marks and every wrong answer, including a wrong numerical answer, costs 1 mark. For Section B questions, type a whole number in the answer box, as you would on the NTA keypad.'),
     dict(slug='kerala-psc-ldc-mock-test-1', code='KLDC', title='Kerala PSC LDC: Full Mock Test 1', mins=90, sectional=False,
          sections=[('General Knowledge: History, Geography, Economics and Constitution', 'kl_gk1', 1, 1/3, None), ('General Knowledge: Kerala Governance and Important Laws', 'kl_gov', 1, 1/3, None),
                    ('General Knowledge: Science, Public Health and Computer', 'kl_sci', 1, 1/3, None), ('Current Affairs', 'kl_ca', 1, 1/3, None), ('Current Affairs (continued)', 'si_ca', 1, 1/3, None),
@@ -2350,7 +2355,10 @@ def _parse_pool(name):
                 tag, rest = m.groups()
                 if tag == 'Q:': mode = 'q'; q['q'].append(rest)
                 elif tag.endswith(')'): mode = 'o'; q['o'].append(rest)
-                elif tag == 'ANS:': q['a'] = 'ABCDE'.index(rest.strip()); mode = 'x'
+                elif tag == 'ANS:':
+                    rest = rest.strip(); mode = 'x'
+                    if rest in list('ABCDE'): q['a'] = 'ABCDE'.index(rest)
+                    else: q['n'] = float(rest)
                 elif tag == 'EXP:': q['e'] = rest; mode = 'e'
                 elif tag == 'REF:': q['r'] = rest.strip(); mode = 'x'
             else:
@@ -2358,7 +2366,10 @@ def _parse_pool(name):
                 elif mode == 'o': q['o'][-1] += ' ' + ln.strip()
                 elif mode == 'e': q['e'] += ' ' + ln.strip()
         q['q'] = '\n'.join(q['q']).strip()
-        assert len(q['o']) in (4, 5) and q['a'] is not None and q['a'] < len(q['o']) and q['e'], (name, q['q'][:80])
+        if 'n' in q:
+            assert not q['o'] and q['e'], ('numerical question must have no options', name, q['q'][:80])
+        else:
+            assert len(q['o']) in (4, 5) and q['a'] is not None and q['a'] < len(q['o']) and q['e'], (name, q['q'][:80])
         if cur is not None:
             q['p'] = cur
         qs.append(q)
@@ -2422,7 +2433,8 @@ def build_mocks():
                     assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
                     r = STUDY['by_head'][q['r']]
                 d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
-                if mixable(q['o'], q['e']): d['m'] = 1
+                if 'n' in q: d['n'] = q['n']
+                elif mixable(q['o'], q['e']): d['m'] = 1
                 if r: d['r'] = r
                 if 'p' in q: d['p'] = q['p'] + off
                 out.append(d)

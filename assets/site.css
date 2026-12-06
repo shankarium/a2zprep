@@ -614,3 +614,6 @@ details.mk-passage{max-height:none}
 .upf .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .upf .ufm{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.9rem}
 .upf #uf-sum{margin-top:6px}
+
+.mk-num{display:flex;flex-direction:column;gap:6px;max-width:260px}
+.mk-num input{font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--bg,#fff);color:inherit}

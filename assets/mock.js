@@ -52,6 +52,7 @@
   }
   // Each attempt gets its own question order within every section (passages stay together)
   // and, where order does not matter, its own option order, as in real computer-based tests.
+  function right(q, a) { if (a === null || a === undefined) return false; if (q.n !== undefined) { var v = parseFloat(String(a).replace(/\s/g, '')); return !isNaN(v) && Math.abs(v - q.n) < 1e-6; } return a === q.a; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function build(ord, perm) {
     flat = [];
@@ -153,7 +154,7 @@
     root.querySelectorAll('.mk-tab').forEach(function (b) { b.onclick = function () { show(firstOf(+b.getAttribute('data-sec'))); }; });
     var qno = i - firstOf(it.s) + 1;
     var pas = (q.p !== undefined && T.passages) ? '<div class="mk-passage"><div class="mk-plabel small muted">Read the passage and answer the questions that follow.</div>' + T.passages[q.p] + '</div>' : '';
-    var opts = q.o.map(function (o, k) {
+    var opts = q.n !== undefined ? '<label class="mk-num"><span class="small muted">Type your answer (a number):</span><input type="text" inputmode="decimal" autocomplete="off" id="mk-numin" maxlength="12" value="' + (S.ans[i] === null ? '' : esc(String(S.ans[i]))) + '"></label>' : q.o.map(function (o, k) {
       return '<label class="mk-opt' + (S.ans[i] === k ? ' on' : '') + '"><input type="radio" name="mk-o" value="' + k + '"' + (S.ans[i] === k ? ' checked' : '') + '><span class="mk-ol">' + 'ABCDE'[k] + '</span><span>' + o + '</span></label>';
     }).join('');
     $('#mk-main').innerHTML =
@@ -166,6 +167,8 @@
     root.querySelectorAll('input[name=mk-o]').forEach(function (r) {
       r.onchange = function () { S.ans[i] = +r.value; root.querySelectorAll('.mk-opt').forEach(function (l, k) { l.classList.toggle('on', k === S.ans[i]); }); grid(); save(); };
     });
+    var ni = $('#mk-numin');
+    if (ni) ni.oninput = function () { var v = ni.value.replace(/[^0-9.\-]/g, ''); if (v !== ni.value) ni.value = v; S.ans[i] = v === '' || v === '-' || v === '.' ? null : v; grid(); save(); };
     $('#mk-prev').onclick = function () { show(i - 1); };
     $('#mk-clear').onclick = function () { S.ans[i] = null; show(i); save(); };
     $('#mk-mark').onclick = function () { S.mark[i] = true; next(i); };
@@ -221,7 +224,7 @@
       var c = 0, w = 0, u = 0, t = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) {
         t += S.time[i];
-        if (S.ans[i] === null) u++; else if (S.ans[i] === flat[i].q.a) c++; else w++;
+        if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else w++;
       }
       var sc = c * sec.marks - w * sec.neg, mx = sec.qs.length * sec.marks;
       secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0);
@@ -249,13 +252,13 @@
   function sol(f) {
     var h = '', lastP = -1;
     flat.forEach(function (it, i) {
-      var q = it.q, a = S.ans[i], k = a === null ? 'u' : a === q.a ? 'c' : 'w';
+      var q = it.q, a = S.ans[i], k = a === null ? 'u' : right(q, a) ? 'c' : 'w';
       if (f !== 'all' && f !== k) return;
       if (q.p !== undefined && q.p !== lastP) { h += '<details class="mk-passage"><summary>Passage</summary>' + T.passages[q.p] + '</details>'; }
       lastP = q.p === undefined ? -1 : q.p;
       h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + (k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted') + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
-        q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? ' ✗ (your answer)' : '') + '</li>'; }).join('') +
-        '</ol><p class="mk-e"><b>Explanation:</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">Study this topic →</a></p>' : '') + '</div>';
+        (q.n !== undefined ? '' : q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? ' ✗ (your answer)' : '') + '</li>'; }).join('')) +
+        '</ol>' + (q.n !== undefined ? '<p class="small"><b>Correct answer: ' + num(q.n) + '</b>' + (a === null ? '' : ' · your answer: ' + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>Explanation:</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">Study this topic →</a></p>' : '') + '</div>';
     });
     $('#mk-sol').innerHTML = h || '<p class="muted">Nothing here.</p>';
   }
