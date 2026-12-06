@@ -2516,6 +2516,9 @@ def build_school():
     for f in ('school.js', 'c10m.js', 'c10s.js'):
         shutil.copy(os.path.join(SD, f), os.path.join(ROOT, 'school', f))
     ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in ('school.js', 'c10m.js', 'c10s.js'))).hexdigest()[:8]
+    import sys as _s; _s.path.insert(0, SD)
+    import more10m, more10s, more10x
+    MORE = {k: v + more10x.X.get(k, '') for k, v in {**more10m.M, **more10s.S}.items()}
     SUBJ = {'maths': ('Maths', L10.MATHS, 'c10m', 'SCHM', 'NCERT Mathematics, Class X'), 'science': ('Science', L10.SCIENCE, 'c10s', 'SCHS', 'NCERT Science, Class X')}
     C10 = '/school/class-10/'
     def chlist(sub):
@@ -2547,7 +2550,7 @@ def build_school():
             body = f'''<section><div class="wrap lesson-sec">
 <p class="eyebrow">Class 10 {name} · Chapter {n}</p><h1>{e(t)}</h1><p class="lead">{e(sm)}</p>
 <p class="small"><a href="#practice">Jump to practice ↓</a> · Based on {book}</p>
-{html_}
+{html_.replace('</div>', '</div>' + MORE.get(sl, ''), 1)}
 <h2 id="practice">Practise this chapter</h2>
 <div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>
 <div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>
