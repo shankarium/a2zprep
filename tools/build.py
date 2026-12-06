@@ -359,12 +359,14 @@ def stbar():
             ps.append(f'/study-material/{WEBBOOK_OF[k]}/')
         pre.setdefault(st, []).extend(ps + STATE_EXTRA.get(st, []))
         n[st] = n.get(st, 0) + 1
-    data = html.escape(json.dumps({'pre': pre, 'n': n, 'ex': sorted(set(SLUG.values()))}), quote=True)
+    nat = sorted({f'/mock-tests/{m["slug"]}/' for m in MOCKS if m['code'] not in STATE_OF} |
+                 {f'/study-material/{b}/' for b in set(WEBBOOK_OF.values()) if not any(STATE_OF.get(c) for c, bb in WEBBOOK_OF.items() if bb == b)})
+    data = html.escape(json.dumps({'pre': pre, 'n': n, 'ex': sorted(set(SLUG.values())), 'nat': nat}), quote=True)
     opt = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
     return (f'<div class="stbar" data-map="{data}"><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Your state</label>'
-            f'<select id="st-sel"><option value="">All of India (show every state)</option><optgroup label="States">{opt(STATES)}</optgroup>'
-            f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select><span class="stmsg small" aria-live="polite">Pick your state to see all-India exams plus your state\'s exams only.</span></div>')
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Show exams for</label>'
+            f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="State exams only">{opt(STATES)}</optgroup>'
+            f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select><span class="stmsg small" aria-live="polite">Showing national exams and every state\'s exams. Choose National, or a state, to narrow the list.</span></div>')
 
 
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):

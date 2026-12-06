@@ -309,7 +309,7 @@
     try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){out.select();go(false)})}catch(e){out.select();go(false)}});
 })();
 
-/* State filter: on hub pages, show all-India exams plus the chosen state's exams only (choice kept in this browser) */
+/* State filter on hub pages: All India (everything), National only, or one state's exams only (choice kept in this browser) */
 (function(){
   var bars=[].slice.call(document.querySelectorAll('.stbar'));if(!bars.length)return;
   var M;try{M=JSON.parse(bars[0].getAttribute('data-map'))}catch(e){return}
@@ -317,23 +317,28 @@
   var main=document.getElementById('main')||document.body,busy=false;
   function stOf(h){for(var s in M.pre)for(var i=0;i<M.pre[s].length;i++)if(h.indexOf(M.pre[s][i])===0)return s;return ''}
   function seg(h){var m=/^\/([^\/?#]+)\//.exec(h);return m?m[1]:''}
+  function isNat(h){if(M.ex.indexOf(seg(h))>=0)return true;for(var i=0;i<(M.nat||[]).length;i++)if(h.indexOf(M.nat[i])===0)return true;return false}
+  /* 'st' = belongs to a state, 'nat' = national exam, '' = not an exam link */
+  function kind(h){var s=stOf(h);if(s)return s;return isNat(h)?'nat':''}
+  function hides(k){if(!k||!cur)return false;if(cur==='national')return k!=='nat';if(!(M.n[cur]||0))return k!=='nat';return k!==cur}
   function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML}
   function apply(){
     busy=true;
     [].forEach.call(main.querySelectorAll('[data-sthide]'),function(el){el.removeAttribute('data-sthide')});
     if(cur){
       [].forEach.call(main.querySelectorAll('a[href^="/"]'),function(a){
-        if(a.closest('.stbar'))return;var h=a.getAttribute('href'),s=stOf(h);if(!s||s===cur)return;
+        if(a.closest('.stbar'))return;var h=a.getAttribute('href');if(!hides(kind(h)))return;
         var u=a.closest('li,article,.card,.mk-card,tr')||a;
-        if(u!==a&&[].some.call(u.querySelectorAll('a[href^="/"]'),function(b){var hb=b.getAttribute('href');return M.ex.indexOf(seg(hb))>=0&&!stOf(hb)}))u=a;
+        if(u!==a&&[].some.call(u.querySelectorAll('a[href^="/"]'),function(b){var k=kind(b.getAttribute('href'));return k&&!hides(k)}))u=a;
         u.setAttribute('data-sthide','1')});
       [].forEach.call(main.querySelectorAll('h2,h3'),function(h){var n=h.nextElementSibling;
         if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1')});
     }
-    var n=cur?(M.n[cur]||0):0,html;
-    if(!cur)html='Pick your state to see all-India exams plus your state\'s exams only.';
-    else if(n)html='Showing all-India exams plus '+esc(cur)+' exams. <button type="button" class="stclr">Show all states</button>';
-    else html='We do not cover any '+esc(cur)+'-only exams yet, so you see all-India exams. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>';
+    var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,clr=' <button type="button" class="stclr">Show all India</button>';
+    if(!cur)html='Showing national exams and every state\'s exams. Choose National, or a state, to narrow the list.';
+    else if(cur==='national')html='Showing national (all-India) exams only.'+clr;
+    else if(n)html='Showing '+esc(cur)+' exams only.'+clr;
+    else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
     bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=html;
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
     setTimeout(function(){busy=false},0);
