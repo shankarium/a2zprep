@@ -429,7 +429,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids (Class 1–5 games)</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -2512,6 +2512,22 @@ def build_mocks():
                                body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests')], nav='/mock-tests/'))
 
 
+KIDS = [('/kids/', 'index.html'), ('/kids/class-1-maths/', 'class-1-maths.html')]
+
+
+def build_kids():
+    """Kids section: hand-written pages in tools/kids/ with their own playful design; the build adds the Google tag, canonical and social tags."""
+    for path, src in KIDS:
+        h = open(os.path.join(TOOLS, 'kids', src), encoding='utf-8').read()
+        title = re.search(r'<title>(.*?)</title>', h).group(1)
+        head = (f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:title" content="{title}">\n'
+                f'<meta property="og:url" content="{SITE}{path}">\n<meta property="og:type" content="website">\n'
+                f'<link rel="icon" href="/favicon.png" type="image/png">\n{GTAG}')
+        out = os.path.join(ROOT, path.strip('/')); os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h.replace('<!--HEAD-->', head))
+        PAGES.append(path)
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -2522,5 +2538,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_search(); build_login(); build_meta()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_search(); build_login(); build_kids()
+    build_meta()
     print(f'Built {len(PAGES)} pages')
