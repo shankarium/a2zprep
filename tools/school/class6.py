@@ -47,7 +47,7 @@ MATHS = [
   ['Calling 1 a prime.', 'Mixing up factors and multiples.'])),
  ('perimeter-area', 6, 'Perimeter and Area', 'Distance around a shape and space inside it.', lesson(
   'Perimeter is the length of the boundary; area is how many unit squares cover the inside.',
-  [fig(320, 140, ''.join(f'<rect x="{30 + i * 25}" y="{20 + j * 25}" width="25" height="25" fill="{BL}" fill-opacity=".25" stroke="{BL}"/>' for i in range(6) for j in range(4)) + f'<rect x="30" y="20" width="150" height="100" fill="none" stroke="{OR}" stroke-width="4"/><text x="196" y="60" font-size="12" font-weight="700">area = 6 × 4 = 24 squares</text><text x="196" y="84" font-size="12" font-weight="700" fill="{OR}">perimeter = 6+4+6+4 = 20</text>',
+  [fig(320, 140, ''.join(f'<rect x="{30 + i * 25}" y="{20 + j * 25}" width="25" height="25" fill="{BL}" fill-opacity=".25" stroke="{BL}"/>' for i in range(6) for j in range(4)) + f'<rect x="30" y="20" width="150" height="100" fill="none" stroke="{OR}" stroke-width="4"/><text x="196" y="60" font-size="12" font-weight="700">area = 24 squares</text><text x="196" y="84" font-size="12" font-weight="700" fill="{OR}">perimeter = 20</text>',
     'A 6 by 4 rectangle on a grid', 'Count the squares inside for area; count the unit lengths around for perimeter.'),
    T([['Rectangle', '2 × (length + breadth)', 'length × breadth'], ['Square', '4 × side', 'side × side'], ['Triangle', 'sum of three sides', '½ × base × height']], ['Shape', 'Perimeter', 'Area'])],
   ['Perimeter is in cm or m; area is in cm² or m².', 'Shapes with the same area can have different perimeters.', 'A triangle is half of a rectangle.'],
@@ -55,7 +55,7 @@ MATHS = [
   ['Adding only two sides for perimeter.', 'Giving area in cm instead of cm².'])),
  ('fractions', 7, 'Fractions', 'Parts of a whole, equivalent fractions, and comparing and adding fractions.', lesson(
   'A fraction shows equal parts of a whole: the bottom number says how many parts, the top says how many we take.',
-  [fig(340, 120, ''.join(f'<rect x="{20 + i * 75}" y="20" width="75" height="34" fill="{OR if i < 1 else "none"}" fill-opacity=".55" stroke="currentColor"/>' for i in range(4)) + ''.join(f'<rect x="{20 + i * 37.5}" y="66" width="37.5" height="34" fill="{OR if i < 2 else "none"}" fill-opacity=".55" stroke="currentColor"/>' for i in range(8)) + '<text x="324" y="42" font-weight="700">1/4</text><text x="324" y="88" font-weight="700">2/8</text>',
+  [fig(340, 120, ''.join(f'<rect x="{20 + i * 68}" y="20" width="68" height="34" fill="{OR if i < 1 else "none"}" fill-opacity=".55" stroke="currentColor"/>' for i in range(4)) + ''.join(f'<rect x="{20 + i * 34}" y="66" width="34" height="34" fill="{OR if i < 2 else "none"}" fill-opacity=".55" stroke="currentColor"/>' for i in range(8)) + '<text x="300" y="42" font-weight="700">1/4</text><text x="300" y="88" font-weight="700">2/8</text>',
     'Strips showing one quarter equals two eighths', 'Equivalent fractions: 1/4 = 2/8. Same amount, cut into more pieces.'),
    p('<b>Comparing:</b> with the same denominator, compare tops (3/7 > 2/7). Otherwise, make denominators equal first: 2/3 = 8/12 and 3/4 = 9/12, so 3/4 is bigger.'),
    p('<b>Adding:</b> only add when the pieces are the same size: 1/5 + 2/5 = 3/5. For 1/2 + 1/3, use sixths: 3/6 + 2/6 = 5/6.')],
@@ -64,7 +64,7 @@ MATHS = [
  ('constructions', 8, 'Playing with Constructions', 'Drawing circles, squares and rectangles with ruler and compass.', lesson(
   'With a ruler and compass we can draw exact shapes: the compass keeps every point at the same distance from the centre.',
   [fig(320, 160, f'''<circle cx="90" cy="80" r="60" fill="none" stroke="{BL}" stroke-width="2.5"/><circle cx="90" cy="80" r="3"/><path d="M90 80L150 80" stroke="{OR}" stroke-width="2"/><text x="108" y="74" font-size="12" font-weight="700" fill="{OR}">radius</text>
-<path d="M200 130H300V30H200Z" fill="{GR}" fill-opacity=".15" stroke="{GR}" stroke-width="2.5"/><path d="M200 118h12v12M288 130v-12h12" fill="none" stroke="{GR}"/><text x="220" y="150" font-size="12" font-weight="700">square: 4 equal sides, 4 right angles</text>''',
+<path d="M200 130H300V30H200Z" fill="{GR}" fill-opacity=".15" stroke="{GR}" stroke-width="2.5"/><path d="M200 118h12v12M288 130v-12h12" fill="none" stroke="{GR}"/><text x="250" y="150" font-size="12" font-weight="700" text-anchor="middle">square</text>''',
     'A circle with its radius, and a square', 'Every point on a circle is the same distance (the radius) from the centre.'),
    p('<b>Drawing a rectangle 6 cm × 4 cm:</b> draw a 6 cm base; at each end make a 90° angle; mark 4 cm up each side; join the tops. Check that the diagonals are equal.'),
    p('<b>Designs:</b> overlapping circles of the same radius make flower patterns, rangoli designs and the "seed of life".')],
@@ -117,11 +117,11 @@ SCIENCE = [
   None, None, ['Skipping breakfast.', 'Thinking fats should be avoided completely: we need a little.'])),
  ('magnets', 4, 'Exploring Magnets', 'Magnetic materials, poles, attraction and repulsion, and the compass.', lesson(
   'Every magnet has a north and a south pole; unlike poles attract, like poles repel.',
-  [fig(340, 110, f'''<rect x="20" y="20" width="60" height="26" fill="{PK}"/><rect x="80" y="20" width="60" height="26" fill="{BL}"/><text x="50" y="38" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="110" y="38" text-anchor="middle" fill="#fff" font-weight="700">S</text>
-<rect x="190" y="20" width="60" height="26" fill="{PK}"/><rect x="250" y="20" width="60" height="26" fill="{BL}"/><text x="220" y="38" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="280" y="38" text-anchor="middle" fill="#fff" font-weight="700">S</text>
+  [fig(350, 110, f'''<rect x="20" y="20" width="60" height="26" fill="{PK}"/><rect x="80" y="20" width="60" height="26" fill="{BL}"/><text x="50" y="38" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="110" y="38" text-anchor="middle" fill="#fff" font-weight="700">S</text>
+<rect x="160" y="20" width="60" height="26" fill="{PK}"/><rect x="220" y="20" width="60" height="26" fill="{BL}"/><text x="190" y="38" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="250" y="38" text-anchor="middle" fill="#fff" font-weight="700">S</text>
 <rect x="20" y="64" width="60" height="26" fill="{PK}"/><rect x="80" y="64" width="60" height="26" fill="{BL}"/><text x="50" y="82" text-anchor="middle" fill="#fff" font-weight="700">N</text><text x="110" y="82" text-anchor="middle" fill="#fff" font-weight="700">S</text>
 <rect x="160" y="64" width="60" height="26" fill="{BL}"/><rect x="220" y="64" width="60" height="26" fill="{PK}"/><text x="190" y="82" text-anchor="middle" fill="#fff" font-weight="700">S</text><text x="250" y="82" text-anchor="middle" fill="#fff" font-weight="700">N</text>
-<text x="150" y="40" font-size="11" font-weight="700" fill="{GR}">attract →←</text><text x="290" y="82" font-size="11" font-weight="700" fill="{PK}">←→ repel</text>''',
+<text x="290" y="38" font-size="12" font-weight="700" fill="{GR}">attract</text><text x="290" y="82" font-size="12" font-weight="700" fill="{PK}">repel</text>''',
     'Magnets attracting when unlike poles face and repelling when like poles face', 'S facing N: attract. S facing S: repel.'),
    p('<b>Compass:</b> a freely hanging magnet always points north–south. Travellers and sailors used this to find directions.'),
    p('<b>Magnetic materials:</b> iron, nickel and cobalt are attracted. Plastic, wood, paper, aluminium and copper are not.')],
@@ -129,7 +129,7 @@ SCIENCE = [
   None, None, ['Thinking all metals are magnetic.', 'Saying a magnet has only one pole if you cut it: each piece gets two poles.'])),
  ('length-motion', 5, 'Measurement of Length and Motion', 'Units, measuring correctly, and kinds of motion.', lesson(
   'To measure means to compare with a standard unit; the metre is the standard unit of length.',
-  [fig(340, 90, ''.join(f'<path d="M{20 + i * 30} 30v{20 if i % 5 == 0 else 12}" stroke="currentColor"/>' for i in range(11)) + '<path d="M20 30H320" stroke="currentColor" stroke-width="2"/>' + ''.join(f'<text x="{20 + i * 150}" y="68" font-size="11" text-anchor="middle">{i * 5}</text>' for i in range(3)) + f'<path d="M80 22V10M200 22V10" stroke="{PK}" stroke-width="2"/><text x="96" y="14" font-size="11" font-weight="700" fill="{PK}">length = 6 − 2 = 4 cm</text>',
+  [fig(340, 100, ''.join(f'<path d="M{20 + i * 30} 30v{20 if i % 5 == 0 else 12}" stroke="currentColor"/>' for i in range(11)) + '<path d="M20 30H320" stroke="currentColor" stroke-width="2"/>' + ''.join(f'<text x="{20 + i * 150}" y="68" font-size="11" text-anchor="middle">{i * 5}</text>' for i in range(3)) + f'<path d="M80 30V14M200 30V14M80 18H200" stroke="{PK}" stroke-width="2"/><text x="140" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="{PK}">length = 6 − 2 = 4 cm</text>',
     'Ruler measuring an object from 2 cm to 6 cm', 'If the ruler\'s zero is broken, start at another mark and subtract.'),
    T([['10 mm', '1 cm'], ['100 cm', '1 m'], ['1000 m', '1 km']], ['Small unit', 'Equals']),
    p('<b>Motion:</b> straight-line (a car on a straight road), circular (a fan blade), periodic (a swing that repeats). Hand spans and footsteps differ between people, which is why we need standard units.')],
@@ -143,7 +143,7 @@ SCIENCE = [
   None, None, ['Thinking heavy things always sink (big ships float).', 'Calling every shiny thing a metal.'])),
  ('temperature', 7, 'Temperature and its Measurement', 'Hot and cold, thermometers, and the Celsius scale.', lesson(
   'Temperature tells how hot or cold something is, and we measure it with a thermometer in degrees Celsius (°C).',
-  [fig(200, 230, f'''<rect x="80" y="20" width="24" height="170" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="92" cy="200" r="20" fill="{PK}"/><rect x="88" y="100" width="8" height="100" fill="{PK}"/>
+  [fig(200, 230, f'''<rect x="80" y="20" width="24" height="170" rx="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="92" cy="200" r="20" fill="{PK}"/><rect x="88" y="121" width="8" height="79" fill="{PK}"/>
 {''.join(f'<path d="M104 {180 - i * 16}h12" stroke="currentColor"/><text x="122" y="{184 - i * 16}" font-size="11">{i * 10}</text>' for i in range(11))}<text x="10" y="104" font-size="11" font-weight="700">37 °C</text>''',
     'Thermometer with a red column reaching about 37 degrees', 'Normal body temperature is about 37 °C.'),
    T([['Water freezes', '0 °C'], ['Normal body temperature', 'about 37 °C'], ['Water boils', '100 °C'], ['Hot summer day in India', 'about 40–45 °C']], ['Event', 'Temperature']),
@@ -156,14 +156,14 @@ SCIENCE = [
 <path d="M92 55H126M212 55H246" stroke="{PK}" stroke-width="2"/><path d="M120 50l6 5-6 5M240 50l6 5-6 5" fill="none" stroke="{PK}" stroke-width="2"/><path d="M126 78H92M246 78H212" stroke="{BL}" stroke-width="2"/><path d="M98 73l-6 5 6 5M218 73l-6 5 6 5" fill="none" stroke="{BL}" stroke-width="2"/>
 <g font-size="10" text-anchor="middle"><text x="110" y="34" fill="{PK}">melting</text><text x="230" y="34" fill="{PK}">evaporation</text><text x="110" y="104" fill="{BL}">freezing</text><text x="230" y="104" fill="{BL}">condensation</text></g><text x="10" y="132" font-size="11">red: heating · blue: cooling</text>''',
     'Ice melting to water and evaporating to vapour, and cooling back', 'Heating moves right; cooling moves left.'),
-   flowfig(['sea and|lakes', 'evaporation', 'clouds|(condensation)', 'rain|(precipitation)', 'rivers back|to sea'], [BL, PK, '#868e96', BL, GR], 'The water cycle', 'The Sun powers the water cycle, which keeps fresh water moving around Earth.')],
+   flowfig(['sea and|lakes', 'water|evaporates', 'clouds|form', 'rain|falls', 'rivers|to sea'], [BL, PK, '#868e96', BL, GR], 'The water cycle', 'The Sun powers the water cycle, which keeps fresh water moving around Earth.')],
   ['Evaporation is faster on hot, windy, dry days.', 'Water droplets on a cold glass come from vapour in the air.', 'The total water on Earth stays almost the same.'],
   None, None, ['Saying the droplets on a cold glass leak through it.', 'Thinking clouds are made of vapour (they are tiny droplets).'])),
  ('separation', 9, 'Methods of Separation in Everyday Life', 'Handpicking, sieving, winnowing, filtering and more.', lesson(
   'We separate mixtures to get the useful part or remove unwanted parts, choosing a method by how the parts differ.',
   [T([['Handpicking', 'small stones from rice', 'size, colour'], ['Threshing', 'grain from stalks', 'beating loosens grain'], ['Winnowing', 'husk from grain', 'wind blows lighter husk away'], ['Sieving', 'bran from flour', 'size of particles'], ['Sedimentation and decantation', 'mud from water', 'heavy particles settle'], ['Filtration', 'tea leaves from tea', 'solid does not pass'], ['Evaporation', 'salt from sea water', 'water leaves, salt stays']], ['Method', 'Example', 'Based on']),
    fig(300, 130, f'''<path d="M60 40Q150 10 240 40" stroke="currentColor" stroke-width="3" fill="none"/>{''.join(f'<circle cx="{150 + (i % 4 - 1.5) * 10}" cy="{60 + i * 6}" r="3" fill="#a0522d"/>' for i in range(8))}{''.join(f'<path d="M{180 + i * 18} {54 + i * 4}l8 -2" stroke="#e9c46a" stroke-width="3"/>' for i in range(5))}
-<text x="250" y="60" font-size="11">wind</text><path d="M290 70H246" stroke="currentColor" stroke-width="2"/><path d="M253 65l-7 5 7 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="100" y="124" font-size="11" font-weight="700">grain falls straight down; husk blows away</text>''',
+<text x="250" y="60" font-size="11">wind</text><path d="M290 70H246" stroke="currentColor" stroke-width="2"/><path d="M253 65l-7 5 7 5" fill="none" stroke="currentColor" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-size="11" font-weight="700">grain falls; husk blows away</text>''',
     'Winnowing: grain falls while lighter husk is carried by wind', 'Winnowing uses wind to separate light husk from heavier grain.')],
   ['Sometimes we use two methods one after another.', 'Loading: alum helps mud settle faster in water.', 'Separation helps us get clean water and food.'],
   None, None, ['Trying to filter dissolved salt.', 'Using sieving when particles are the same size.'])),
