@@ -298,8 +298,8 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/study-material/', 'Study material'),
-       ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools'), ('/upcoming-exams/', 'Upcoming exam prep')]
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/upcoming-exams/', 'Upcoming exam prep'),
+       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -371,7 +371,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exam prep</span><span class="nsm">Upcoming exam prep</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance exams</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming exams</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance exams</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study material</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -418,7 +418,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/upcoming-exams/">Upcoming exam prep</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -579,7 +579,7 @@ ST_LABEL = {'official': ('Official date', 'up-o'), 'tentative': ('Announced, ten
 def up_row(u, show_exam=True, links=False):
     lab, cls = ST_LABEL[u['st']]
     ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
-    return (f'<li class="uprow"><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
+    return (f'<li class="uprow"{fattr(u["code"], u)}><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
             f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a>'
             f'{uplinks(u["code"]) if links else ""}</div></li>')
 
@@ -588,6 +588,40 @@ def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
             + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+
+
+UPSEC = [('ssc', 'SSC'), ('rail', 'Railways'), ('bank', 'Banking'), ('civil', 'Civil services'), ('teach', 'Teaching'),
+         ('def', 'Defence'), ('state', 'State govt'), ('ug', 'Entrance after 12th'), ('pg', 'After graduation')]
+_SECK = {'SSC': 'ssc', 'Railways': 'rail', 'Banking': 'bank', 'Civil': 'civil', 'Teaching': 'teach', 'Defence': 'def', 'State': 'state'}
+
+
+def up_sec(k):
+    return ('ug' if ENT[k]['level'] == '12' else 'pg') if k in ENT else _SECK.get(BODY[k], 'state')
+
+
+def up_kind(ev):
+    t = ev.lower()
+    if 'result' in t or 'admit' in t: return 'res'
+    if any(w in t for w in ('application', 'notification', 'registration', 'apply')): return 'app'
+    return 'exam'
+
+
+def fattr(k, u=None):
+    a = f' data-sec="{up_sec(k)}" data-mock="{1 if k in MOCK_OF else 0}"'
+    if u: a += f' data-kind="{up_kind(u["event"])}" data-d="{u["d"]}"'
+    return a
+
+
+def up_filters():
+    def grp(name, key, opts):
+        return (f'<div class="ufg" role="group" aria-label="{name}"><span class="ufl">{name}</span>'
+                + ''.join(f'<button type="button" class="chip" data-f="{key}" data-v="{v}" aria-pressed="{"true" if not v else "false"}">{e(l)}</button>' for v, l in opts) + '</div>')
+    return ('<div class="panel upf" id="upf"><h2 style="font-size:1.1rem">Filter exams</h2>'
+            + grp('Sector', 'sec', [('', 'All')] + UPSEC)
+            + grp('What', 'kind', [('', 'All'), ('exam', 'Exam dates'), ('app', 'Applications and notifications')])
+            + grp('When', 'win', [('', 'Any time'), ('30', 'Next 30 days'), ('90', 'Next 3 months')])
+            + '<label class="ufm"><input type="checkbox" id="uf-mock"> Only exams with a free mock test</label>'
+            + '<p class="small muted" id="uf-sum" aria-live="polite"></p></div>')
 
 
 def build_upcoming():
@@ -599,7 +633,7 @@ def build_upcoming():
     mk = list(months)
     RANGE = f"{mk[0].split()[0]} {mk[0].split()[1]} to {mk[-1].split()[0]} {mk[-1].split()[1]}" if mk else 'Next Few Months'
     blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u, links=True) for u in us)}</ul></div>' for m, us in months.items())
-    aw = ''.join(f'<li class="uprow aw"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a>{uplinks(a["code"])}</div></li>' for a in AWAIT)
+    aw = ''.join(f'<li class="uprow aw"{fattr(a["code"])} data-kind="app"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a>{uplinks(a["code"])}</div></li>' for a in AWAIT)
     faqs = [('Which government exams are coming up in the next few months?', '; '.join(f'{SHORT[u["code"]]}: {u["event"]} ({u["when"]})' for u in sorted(UPC, key=lambda u: u['d'])[:8]) + '.'),
             ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
     faq_html, faq_ld = faq_block(faqs)
@@ -608,6 +642,8 @@ def build_upcoming():
 <p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p></div>
+{up_filters()}
+<div id="upf-none" class="panel" hidden><p>No dates match these filters. <button type="button" class="stclr" id="uf-reset">Clear filters</button></p></div>
 {blocks}
 <div class="panel"><h2>Dates awaited</h2><ul class="uplist">{aw}</ul></div>
 {faq_html}
