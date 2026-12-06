@@ -20,23 +20,23 @@ UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
-         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE']
+         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE', 'UPAUD']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet',
+        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet', 'UPAUD': 'upsssc-auditor-assistant-accountant',
         'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
         'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET',
+         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET', 'UPAUD': 'UPSSSC Auditor',
          'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
          'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State',
+        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State', 'UPAUD': 'State',
         'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
@@ -51,22 +51,24 @@ CAT = OrderedDict([
     ('State', ('state-government-exams', 'State government', 'Clerk, VAO and police jobs in Kerala, Tamil Nadu and Uttar Pradesh.')),
 ])
 SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy',
-        'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Teaching & Research Aptitude', 'Legal Reasoning', 'Medical Sciences']
+        'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Teaching & Research Aptitude', 'Legal Reasoning', 'Medical Sciences', 'Commerce & Accountancy']
 SUBJ_SLUG = {'Quantitative Aptitude': 'quantitative-aptitude', 'Reasoning': 'reasoning', 'English': 'english',
              'General Awareness': 'general-awareness-and-science', 'Computer': 'computer-awareness',
              'Child Development & Pedagogy': 'child-development-and-pedagogy', 'Mathematics': 'mathematics', 'Physics': 'physics',
              'Chemistry': 'chemistry', 'Biology': 'biology', 'Teaching & Research Aptitude': 'teaching-and-research-aptitude',
-             'Legal Reasoning': 'legal-reasoning', 'Medical Sciences': 'medical-sciences'}
+             'Legal Reasoning': 'legal-reasoning', 'Medical Sciences': 'medical-sciences', 'Commerce & Accountancy': 'commerce-and-accountancy'}
 SUBJ_NAME = {'General Awareness': 'General Awareness & Science', 'Computer': 'Computer Awareness'}
-QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS = SUBJ
+QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS, CM = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
-          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'UPPET': [GA, QA, RE, EN],
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'UPPET': [GA, QA, RE, EN], 'UPAUD': [CM, CO, GA],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
-EXTOP = {('CAF', 'Quantitative Aptitude'): 'Ratio and proportion · Indices and logarithms · Equations and inequalities · Mathematics of finance · Permutations and combinations · Sequences and series · Sets, relations and functions · Basics of calculus · Statistical description of data · Central tendency and dispersion · Probability · Theoretical distributions · Correlation and regression · Index numbers',
+EXTOP = {('UPAUD', 'General Awareness'): 'History of UP · Geography of UP · Economy and agriculture · Culture and tourism · Administration and schemes · UP current affairs',
+         ('UPAUD', 'Computer'): 'Computer fundamentals · MS Office · Internet and email · Cyber security · Digital banking · AI, machine learning and IoT',
+         ('CAF', 'Quantitative Aptitude'): 'Ratio and proportion · Indices and logarithms · Equations and inequalities · Mathematics of finance · Permutations and combinations · Sequences and series · Sets, relations and functions · Basics of calculus · Statistical description of data · Central tendency and dispersion · Probability · Theoretical distributions · Correlation and regression · Index numbers',
          ('CAF', 'General Awareness'): 'Introduction to business economics · Demand and supply · Production and cost · Price determination in markets · National income · Business cycles · Public finance · Money market · International trade · Indian economy',
          ('ESE', 'General Awareness'): 'Current issues of national and international importance · Design, drawing and safety · Standards and quality practices · Energy and environment · Project management · Material science · Ethics and values in engineering',
          ('ESE', 'Mathematics'): 'Linear algebra · Calculus · Differential equations · Complex variables · Probability and statistics · Numerical methods',
@@ -90,7 +92,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -172,6 +174,8 @@ FIND = [
     dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=32),
     dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=25),
     dict(code='BPSC', label='BPSC CCE: Deputy Collector, DSP and other posts (Bihar)', q='grad', min=20, max=37),
+    dict(code='UPAUD', label='UPSSSC Auditor and Assistant Accountant (Uttar Pradesh)', q='grad', min=18, max=40,
+         desc='Needs a B.Com and an O Level computer certificate (or equivalent), and a valid UPSSSC PET 2025 score.'),
     dict(code='UPPET', label='UPSSSC PET (Uttar Pradesh): eligibility test for UP Group C jobs', q='10', min=18, max=40,
          desc='A qualifying test: its score (valid for three years) is used to shortlist for UPSSSC Group C mains exams.'),
     dict(code='ESE', label='UPSC Engineering Services (ESE)', q='grad', min=21, max=30,
@@ -314,7 +318,7 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 
 
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
-STATE_OF = {'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh'}
+STATE_OF = {'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-']}
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
@@ -943,6 +947,8 @@ def build_syllabus():
             label = SUBJ_NAME.get(s, s)
             if k in ('GRPD', 'ALP', 'AGNI', 'TECH', 'RRBJE', 'NAVY') and s == 'General Awareness':
                 label = 'General Science and General Awareness'
+            if k == 'UPAUD':
+                label = {'General Awareness': 'Uttar Pradesh General Knowledge', 'Computer': 'Computer and Information Technology'}.get(s, label)
             if k == 'UPPET':
                 label = {'Quantitative Aptitude': 'Elementary Arithmetic, Graph and Table Interpretation', 'Reasoning': 'Logic and Reasoning', 'English': 'General English'}.get(s, label)
             if k == 'ESE':
@@ -1072,6 +1078,8 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('railway-basic-science-engineering', 'Railway ALP and Technician: Basic Science and Engineering', 'Science and Computers', ['rly_eng']),
     ('delhi-police-ssc-mts-special-topics', 'Delhi Police Constable and SSC MTS: Special Topics', 'General Knowledge', ['delhi_gk']),
     ('tamil-nadu-history-culture', 'Tamil Nadu: History, Culture, Heritage and Socio-Political Movements', 'Tamil Nadu (TNPSC)', ['tn_his']),
+    ('accounting-auditing-taxation', 'Accounting, Auditing and Taxation', 'Commerce', ['accounts']),
+    ('uttar-pradesh-gk', 'Uttar Pradesh: History, Geography, Economy and Culture', 'Uttar Pradesh (UPSSSC, UP Police, UPESSC)', ['up']),
     ('upsssc-pet-data-interpretation-hindi-passage', 'UPSSSC PET: Graph and Table Interpretation, Hindi Passage and Hindi Authors', 'UPSSSC PET (Uttar Pradesh)', ['pet']),
     ('ese-general-studies-engineering-aptitude', 'UPSC ESE Paper I: General Studies and Engineering Aptitude', 'UPSC ESE', ['ese']),
     ('bihar-gk', 'Bihar: History, Geography, Economy and Culture', 'Bihar (BPSC)', ['bihar']),
@@ -1109,6 +1117,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('bpsc-cce', 'BPSC CCE Prelims', ['BPSC'], None),
     ('upsc-ese', 'UPSC ESE Prelims Paper I', ['ESE'], None),
     ('upsssc-pet', 'UPSSSC PET (Preliminary Eligibility Test)', ['UPPET'], None),
+    ('upsssc-auditor', 'UPSSSC Auditor and Assistant Accountant Mains', ['UPAUD'], None),
     ('ca-foundation', 'CA Foundation (Papers 3 and 4)', ['CAF'], None),
     ('railways-mts-delhi-police', 'RRB Group D, ALP, Technician, SSC MTS and Delhi Police', ['GRPD', 'ALP', 'TECH', 'MTS', 'DPC'], None),
     ('neet-ug', 'NEET UG', ['NEET'], None),
@@ -1252,6 +1261,7 @@ WEB_PARTS = {
     'ca-foundation': [('Part 1: Paper 3, Quantitative Aptitude', ['ca_qa']),
                       ('Part 2: Logical Reasoning (Paper 3)', ['reasoning']),
                       ('Part 3: Paper 4, Business Economics', ['ca_eco'])],
+    'upsssc-auditor': [('Part 1: Accounting, Auditing, Taxation and Government Accounts', ['accounts']), ('Part 2: Partnership and Company Accounts', ['cuet_acc']), ('Part 3: Computer and Information Technology', ['computer']), ('Part 4: Uttar Pradesh General Knowledge', ['up']), ('Part 5: Current Affairs', ['current'])],
     'upsssc-pet': [('Part 1: Indian History and the National Movement', ['history']),
                    ('Part 2: Geography of India and the World', ['ga1', 'ga5']),
                    ('Part 3: Indian Economy, Constitution and Public Administration', ['economy', 'polity']),
@@ -1261,7 +1271,7 @@ WEB_PARTS = {
                    ('Part 7: General English', ['english']),
                    ('Part 8: Logic and Reasoning', ['reasoning']),
                    ('Part 9: Graph and Table Interpretation, Hindi Passage and Hindi Authors', ['pet']),
-                   ('Part 10: Current Affairs and General Awareness', ['current', 'ga2', 'ga3', 'ga4', 'ga6'])],
+                   ('Part 10: Current Affairs and General Awareness', ['current', 'up', 'ga2', 'ga3', 'ga4', 'ga6'])],
     'upsc-ese': [('Part 1: Paper I, Engineering Topics, Mathematics and Ethics', ['ese']),
                  ('Part 2: Logical Reasoning and Analytical Ability', ['reasoning']),
                  ('Part 3: Current Issues of National and International Importance', ['current'])],
@@ -1293,7 +1303,8 @@ WEB_PARTS = {
 }
 WEB_SCOPE = {'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation Papers 3 and 4 (objective papers)', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
 WEB_SECTIONS = {'upsc-ese': lambda k: k.startswith('Paper I'), 'ca-foundation': lambda k: not k.startswith('Papers 1 and 2'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
-WEB_COVER = {'UPPET': {
+WEB_COVER = {'UPAUD': {'Fundamentals of accounting: concepts, journal, ledger, trial balance and final accounts with adjustments': ['Accounting Concepts and Conventions', 'Journal, Ledger and Trial Balance', 'Final Accounts and Adjustments'], 'Depreciation, provisions and reserves; bank reconciliation statement': ['Depreciation, Provisions and Reserves', 'Bank Reconciliation Statement'], 'Partnership and company accounts; cost accounting basics': ['Partnership Fundamentals: Deed, Capital Accounts and Profit Distribution', 'Accounting for Share Capital', 'Basics of Cost Accounting'], 'Auditing: principles, types, vouching, verification and audit reports': ['Auditing: Principles and Procedures'], 'Taxation: GST and income tax basics': ['GST and Income Tax Basics'], 'Government accounting, UP financial rules and budgeting': ['Government Accounting and Financial Rules'], 'Banking, RTGS, NEFT and e-banking': ['Banking and Digital Payments'], 'Computer fundamentals, MS Office, internet, cyber security and emerging technologies': ['Computer Organisation', 'MS Excel in Detail', 'Internet and Email', 'Networking and Cyber Security'], 'Uttar Pradesh: history, geography, economy, culture, administration and current affairs': ['Uttar Pradesh at a Glance', 'History of Uttar Pradesh', 'Geography of Uttar Pradesh', 'Economy and Agriculture of Uttar Pradesh', 'Culture and Tourism of Uttar Pradesh', 'Administration and Schemes of Uttar Pradesh']},
+ 'UPPET': {
     'Indian History (5 marks)': ['Prehistoric India and the Indus Valley Civilisation', 'The Mauryan Empire', 'The Gupta Empire', 'The Delhi Sultanate', 'The Mughal Empire', 'The Coming of the Europeans and British Rule'],
     'Indian National Movement (5 marks)': ['The Revolt of 1857', 'The National Movement, 1885–1919', 'The Gandhian Era, 1915–1947'],
     'Geography of India and the world (5 marks)': ['Indian Geography', 'World Geography', 'River Systems'],
@@ -1891,7 +1902,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'UPPC': 'uttar pradesh police'}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -2116,6 +2127,9 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='upsssc-auditor-assistant-accountant-mock-test-1', code='UPAUD', title='UPSSSC Auditor and Assistant Accountant Mains: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Accounting, Auditing and Taxation', 'aud_acc', 1, 0.25, None), ('Computer and Information Technology', 'aud_comp', 1, 0.25, None), ('Uttar Pradesh General Knowledge', 'aud_up', 1, 0.25, None)],
+         setting='As in the real mains: 100 objective questions for 100 marks in 2 hours, with a quarter mark deducted for each wrong answer. Accounting, auditing and taxation carry 65 marks, computer and IT 15 and Uttar Pradesh GK 20, the split given in the notification as reported by most sources.'),
     dict(slug='upsssc-pet-mock-test-1', code='UPPET', title='UPSSSC PET: Full Mock Test 1', mins=120, sectional=False,
          sections=[('History, National Movement, Geography, Economy, Constitution and Science', 'pet_gs', 1, 0.25, None), ('Elementary Arithmetic', 'pet_ar', 1, 0.25, None),
                    ('General Hindi and Hindi Passage', 'pet_hin', 1, 0.25, None), ('General English', 'pet_en', 1, 0.25, None), ('Logic and Reasoning', 'pet_rsn', 1, 0.25, None),
