@@ -1,0 +1,29 @@
+window.SCHM7 = (() => { const { g, MX, B, Q, rnd, pick } = ML; const m = (lv, f) => MX(lv, [f, f, f]); const at = (f, k) => () => f.call(g, k);
+const tri = l => { if (l === 0) return g.angles.call(g, 1);
+  if (l === 1) { const a = rnd(30, 70), b = rnd(30, 70); return Q(`In a triangle, two interior angles are ${a}° and ${b}°. Find the exterior angle at the third corner.`, `${a + b}°`, [`${180 - a - b}°`, `${360 - a - b}°`, `${Math.abs(a - b)}°`], [`An exterior angle equals the sum of the two opposite interior angles.`, `${a}° + ${b}°.`, `= <b>${a + b}°</b>.`]) }
+  const s = [rnd(2, 10), rnd(2, 10)]; const ok = Math.random() < .5; const c = ok ? rnd(Math.abs(s[0] - s[1]) + 1, s[0] + s[1] - 1) : s[0] + s[1] + rnd(0, 4); return Q(`Can sticks of ${s[0]} cm, ${s[1]} cm and ${c} cm form a triangle?`, ok ? 'Yes' : 'No', [ok ? 'No' : 'Yes', 'Only if they are equal', 'Only if one is 90°'], [`Triangle rule: any two sides together must be longer than the third.`, `Check the two shortest against the longest.`, `So the answer is <b>${ok ? 'Yes' : 'No'}</b>.`]) };
+const congr = B(['Congruence basics', 'Tests', 'Using CPCT'], [
+ [['Two figures with the same shape and size are…', 'congruent', ['similar only', 'parallel', 'opposite'], 'Congruent figures fit exactly on each other.'], ['Two circles are congruent if they have equal…', 'radii', ['centres', 'colours', 'positions'], 'Same radius means same size.'], ['Two squares are congruent if they have equal…', 'sides', ['diagonal directions', 'positions', 'names'], 'All squares are the same shape; size depends on the side.'], ['Which pair is always congruent?', 'two ₹10 coins of the same design', ['a photo and its enlargement', 'two different trees', 'a map and the city'], 'They match exactly.']],
+ [['Three sides of one triangle equal three sides of another. The test is…', 'SSS', ['AAA', 'SSA', 'AA'], 'Side-Side-Side.'], ['Two sides and the angle between them match. The test is…', 'SAS', ['SSA', 'AAA', 'ASS'], 'The angle must be between the two sides.'], ['Which is NOT a congruence test?', 'AAA', ['SSS', 'SAS', 'ASA'], 'AAA only shows the same shape, not the same size.'], ['Right angle, hypotenuse and one side match. The test is…', 'RHS', ['SSS', 'AAA', 'ASA'], 'Used only for right triangles.']],
+ [['If △ABC ≅ △PQR, then AB equals…', 'PQ', ['QR', 'PR', 'BC'], 'Match letters in order: A–P, B–Q.'], ['If △ABC ≅ △PQR, then ∠C equals…', '∠R', ['∠P', '∠Q', '∠A'], 'C matches R.'], ['CPCT stands for…', 'corresponding parts of congruent triangles', ['circle parts', 'common perpendicular', 'congruent polygons'], 'Once triangles are congruent, all matching parts are equal.'], ['△XYZ ≅ △LMN with YZ = 7 cm. Which side is 7 cm?', 'MN', ['LM', 'LN', 'XY'], 'Y–M and Z–N.']]]);
+const tiles = B(['Tiling', 'Angles at a point', 'Constructions'], [
+ [['Which regular shape tiles a floor with no gaps?', 'hexagon', ['pentagon', 'octagon', 'circle'], 'Three 120° angles make 360°.'], ['Bees build honeycomb cells in the shape of…', 'hexagons', ['circles', 'triangles only', 'pentagons'], 'Hexagons tile with no gaps.'], ['Do circles tile a floor without gaps?', 'no', ['yes', 'only small ones', 'only coloured ones'], 'Gaps always remain between circles.'], ['How many equilateral triangles meet at a point in a tiling?', '6', ['3', '4', '8'], '6 × 60° = 360°.']],
+ [['Angles around a point add up to…', '360°', ['180°', '90°', '270°'], 'A full turn.'], ['Why do regular pentagons not tile?', '108° does not divide 360° exactly', ['they are too big', 'they have 6 sides', 'they are curved'], '3 × 108° = 324° leaves a gap.'], ['How many squares meet at a corner in a square tiling?', '4', ['3', '6', '2'], '4 × 90° = 360°.'], ['Each angle of a regular hexagon is…', '120°', ['108°', '90°', '135°'], '(6 − 2) × 180° ÷ 6.']],
+ [['To draw a 60° angle with ruler and compass, we construct…', 'an equilateral triangle', ['a square', 'a circle only', 'a right triangle'], 'All its angles are 60°.'], ['A line that cuts a segment in half at 90° is the…', 'perpendicular bisector', ['angle bisector', 'diagonal', 'tangent'], 'Draw arcs from both ends.'], ['Bisecting a 60° angle gives…', '30°', ['120°', '45°', '15°'], 'Half of 60°.'], ['Which tool is used to draw arcs?', 'compass', ['protractor', 'set square only', 'eraser'], 'It keeps a fixed radius.']]]);
+return {
+ 'large-numbers': m(['Place value', 'Lakhs and crores', 'Rounding'], g.bignum),
+ 'arithmetic-expressions': m(['× before +', 'Brackets', 'Longer expressions'], g.bodmas),
+ 'beyond-point': MX(['Adding decimals', 'Fractions to decimals', 'Fractions to decimals'], [at(g.decimals, 0), at(g.decimals, 1), at(g.decimals, 1)]),
+ 'letter-numbers': MX(['Values of expressions', 'Like terms', 'Like terms'], [at(g.algebra, 0), at(g.algebra, 1), at(g.algebra, 1)]),
+ 'parallel-lines': MX(['Complements and supplements', 'Parallel line angles', 'Parallel line angles'], [at(g.angles, 0), at(g.angles, 2), at(g.angles, 2)]),
+ 'number-play': m(['Divisibility', 'More rules', 'Digit patterns'], g.divis),
+ 'three-lines': MX(['Angle sum', 'Exterior angles', 'Triangle inequality'], [tri, tri, tri]),
+ 'working-fractions': MX(['Equivalent fractions', 'Multiply and divide', 'Multiply and divide'], [at(g.frac, 0), at(g.frac, 2), at(g.frac, 2)]),
+ 'geometric-twins': congr,
+ 'integers': m(['Adding and subtracting', 'Multiplying', 'Word problems'], g.integers),
+ 'common-ground': MX(['Primes', 'Prime factors', 'HCF and LCM'], [at(g.primes, 0), at(g.primes, 1), at(g.primes, 2)]),
+ 'peek-again': MX(['Adding decimals', 'Fractions to decimals', 'Multiplying by powers of 10'], [at(g.decimals, 0), at(g.decimals, 1), at(g.decimals, 2)]),
+ 'connecting-dots': m(['Mean', 'Range', 'Median'], g.data),
+ 'constructions-tilings': tiles,
+ 'finding-unknown': MX(['Values', 'Simplifying', 'Solving equations'], [at(g.algebra, 0), at(g.algebra, 1), at(g.algebra, 2)])
+}; })();
