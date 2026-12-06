@@ -429,7 +429,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -784,6 +784,8 @@ def build_home():
     def nxt(pred, n=3):
         rows = [u for u in sorted(UPC, key=lambda u: u['d']) if pred(u['code'])][:n]
         return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b></li>' for u in rows) + '</ul>') if rows else ''
+    sch_live = [c for c in range(6, 10) if os.path.exists(os.path.join(TOOLS, 'school', f'class{c}.py'))] + [10]
+    sch_chips = ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live)
     nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
     doors = f'''<div class="doors">
 <div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers · after 10th, 12th or graduation</p><h2><a href="/exams/">Government job exams</a></h2>
@@ -792,7 +794,7 @@ def build_home():
 <p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
 {nxt_ent}<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
 <div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 10</p><h2><a href="/school/">School lessons and practice</a></h2>
-<p>NCERT chapter lessons with practice that adapts to you and step-by-step solutions. Class 10 Maths and Science are live.</p><div class="dchips"><a href="/school/class-10/#maths">Class 10 Maths</a><a href="/school/class-10/#science">Class 10 Science</a></div><a class="dgo" href="/school/">Open school section →</a></div>
+<p>NCERT chapter lessons with diagrams, practice that adapts to you and step-by-step solutions in Maths and Science.</p><div class="dchips">{sch_chips}</div><a class="dgo" href="/school/">Open school section →</a></div>
 <div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
 <p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
 <div class="door d-tool"><p class="dtag"><span aria-hidden="true">🧰</span> Free for everyone</p><h2>Practice and tools</h2><div class="dtools">{tool_list}</div></div>
@@ -2513,58 +2515,73 @@ def build_kids():
 
 
 def build_school():
-    """School section (Class 6–10): chapter lessons with adaptive practice. Pilot: Class 10 Maths and Science (NCERT 2026-27 books)."""
-    import importlib.util, hashlib
-    SD = os.path.join(TOOLS, 'school')
-    spec = importlib.util.spec_from_file_location('lessons10', os.path.join(SD, 'lessons10.py')); L10 = importlib.util.module_from_spec(spec); spec.loader.exec_module(L10)
+    """School section (Class 6–10): NCERT chapter lessons with adaptive practice. Each class: lessons module + maths/science practice JS."""
+    import importlib.util, hashlib, sys as _s
+    SD = os.path.join(TOOLS, 'school'); _s.path.insert(0, SD)
+    def mod(name):
+        spec = importlib.util.spec_from_file_location(name, os.path.join(SD, name + '.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
     os.makedirs(os.path.join(ROOT, 'school'), exist_ok=True)
-    for f in ('school.js', 'c10m.js', 'c10s.js'):
-        shutil.copy(os.path.join(SD, f), os.path.join(ROOT, 'school', f))
-    ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in ('school.js', 'c10m.js', 'c10s.js'))).hexdigest()[:8]
-    import sys as _s; _s.path.insert(0, SD)
-    import more10m, more10s, more10x
+    jsf = [f for f in os.listdir(SD) if f.endswith('.js')]
+    for f in jsf: shutil.copy(os.path.join(SD, f), os.path.join(ROOT, 'school', f))
+    ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in sorted(jsf))).hexdigest()[:8]
+    L10 = mod('lessons10'); import more10m, more10s, more10x
     MORE = {k: v + more10x.X.get(k, '') for k, v in {**more10m.M, **more10s.S}.items()}
-    SUBJ = {'maths': ('Maths', L10.MATHS, 'c10m', 'SCHM', 'NCERT Mathematics, Class X'), 'science': ('Science', L10.SCIENCE, 'c10s', 'SCHS', 'NCERT Science, Class X')}
-    C10 = '/school/class-10/'
-    def chlist(sub):
-        name, chs, pre, _, _ = SUBJ[sub]
-        return '<div class="chlist">' + ''.join(f'<a href="{C10}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
+    CL = {10: dict(maths=[(a, b, c, d, h.replace('</div>', '</div>' + MORE.get(a, ''), 1)) for a, b, c, d, h in L10.MATHS],
+                   science=[(a, b, c, d, h.replace('</div>', '</div>' + MORE.get(a, ''), 1)) for a, b, c, d, h in L10.SCIENCE],
+                   mbook='NCERT Mathematics, Class X', sbook='NCERT Science, Class X', mjs='c10m', mvar='SCHM', sjs='c10s', svar='SCHS', lib=False)}
+    for c in (9, 8, 7, 6):
+        if os.path.exists(os.path.join(SD, f'class{c}.py')):
+            m = mod(f'class{c}')
+            CL[c] = dict(maths=m.MATHS, science=m.SCIENCE, mbook=m.MBOOK, sbook=m.SBOOK, mjs=f'c{c}m', mvar=f'SCHM{c}', sjs=f'c{c}s', svar=f'SCHS{c}', lib=True)
     prog_js = """<script>document.querySelectorAll('[data-sch]').forEach(function(a){try{var v=JSON.parse(localStorage.getItem('a2z-sch-'+a.getAttribute('data-sch'))||'null');if(v&&v.a){var s=document.createElement('span');s.className='pg';s.textContent='Practised: level '+(v.l+1)+' of 3 · '+v.c+'/'+v.a+' right';a.appendChild(s)}}catch(e){}})</script>"""
-    # hub
+    cells = ''
+    for c in range(6, 11):
+        if c in CL:
+            C = f'/school/class-{c}/'
+            cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
+        else:
+            cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
+    live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
-<p class="lead">Short chapter lessons that follow the NCERT book, with practice questions that get harder as you improve and a step-by-step solution for every question. Free, no sign-up.</p></div>
-<div class="clsgrid">{"".join(f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>' for c in range(6, 10))}<div><h3>Class 10</h3><a href="{C10}maths/real-numbers/">Maths →</a><a href="{C10}science/chemical-reactions/">Science →</a><a href="{C10}">All chapters</a></div></div>
-<div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, key ideas, formulas, a worked example and the mistakes students usually make.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full step-by-step solution, so a wrong answer teaches you the method.</li></ol>
-<p class="muted small" style="margin-top:8px">Class 10 follows the NCERT books used for the 2026–27 session (CBSE board exam 2027). Questions are original, written for A2Z Prep. Your progress is saved only in this browser.</p></div>
+<p class="lead">Short chapter lessons with diagrams that follow the new NCERT books, and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
+<div class="clsgrid">{cells}</div>
+<div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
+<p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Part I and Exploration; Class 10 NCERT Mathematics and Science. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
 </div></section>'''
-    write('/school/', page('/school/', 'School: Class 6 to 10 Chapter Lessons and Practice | A2Z Prep', 'Free NCERT chapter lessons with adaptive practice and step-by-step solutions for Class 6 to 10. Class 10 Maths and Science are live now.', body, crumbs=[('/', 'Home'), ('/school/', 'School')], nav='/school/'))
-    # class page
-    body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">School · Class 10</p><h1>Class 10 Maths and Science</h1><p class="lead">Every chapter of the NCERT Class 10 Maths (14 chapters) and Science (13 chapters) books: a short lesson and adaptive practice with solutions.</p></div>
-<div><h2 id="maths">Maths</h2><p class="muted small">NCERT Mathematics, Class X (2026–27)</p>{chlist('maths')}</div>
-<div><h2 id="science">Science</h2><p class="muted small">NCERT Science, Class X (2026–27)</p>{chlist('science')}</div>
+    write('/school/', page('/school/', 'School: Class 6 to 10 Maths and Science Lessons and Practice | A2Z Prep', f'Free NCERT chapter lessons with diagrams, adaptive practice and step-by-step solutions for Class {live[0]} to {live[-1]} Maths and Science.', body, crumbs=[('/', 'Home'), ('/school/', 'School')], nav='/school/'))
+    for c, K in CL.items():
+        C = f'/school/class-{c}/'
+        SUBJ = {'maths': ('Maths', K['maths'], K['mjs'], K['mvar'], K['mbook']), 'science': ('Science', K['science'], K['sjs'], K['svar'], K['sbook'])}
+        def chlist(sub):
+            name, chs, pre, _, _ = SUBJ[sub]
+            return '<div class="chlist">' + ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
+        others = ' · '.join(f'<a href="/school/class-{o}/">Class {o}</a>' for o in sorted(CL) if o != c)
+        body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}</p></div>
+<div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}</div>
+<div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}</div>
 </div></section>{prog_js}'''
-    write(C10, page(C10, 'Class 10 Maths and Science: Chapter Lessons and Practice | A2Z Prep', 'All Class 10 NCERT Maths and Science chapters with short lessons, adaptive practice questions and step-by-step solutions. Free.', body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C10, 'Class 10')], nav='/school/'))
-    # chapter pages
-    for sub, (name, chs, pre, var, book) in SUBJ.items():
-        for i, (sl, n, t, sm, html_) in enumerate(chs):
-            path = f'{C10}{sub}/{sl}/'
-            prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
-            nav_ = '<div class="chnav">' + (f'<a href="{C10}{sub}/{prv[0]}/">← Chapter {prv[1]}: {e(prv[2])}</a>' if prv else '<span></span>') + (f'<a href="{C10}{sub}/{nxt[0]}/">Chapter {nxt[1]}: {e(nxt[2])} →</a>' if nxt else f'<a href="{C10}">All Class 10 chapters →</a>') + '</div>'
-            body = f'''<section><div class="wrap lesson-sec">
-<p class="eyebrow">Class 10 {name} · Chapter {n}</p><h1>{e(t)}</h1><p class="lead">{e(sm)}</p>
+        write(C, page(C, f'Class {c} Maths and Science: Chapter Lessons and Practice | A2Z Prep', f'All Class {c} NCERT Maths and Science chapters with short lessons, diagrams, adaptive practice questions and step-by-step solutions. Free.', body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}')], nav='/school/'))
+        for sub, (name, chs, pre, var, book) in SUBJ.items():
+            for i, (sl, n, t, sm, html_) in enumerate(chs):
+                path = f'{C}{sub}/{sl}/'
+                prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
+                nav_ = '<div class="chnav">' + (f'<a href="{C}{sub}/{prv[0]}/">← Chapter {prv[1]}: {e(prv[2])}</a>' if prv else '<span></span>') + (f'<a href="{C}{sub}/{nxt[0]}/">Chapter {nxt[1]}: {e(nxt[2])} →</a>' if nxt else f'<a href="{C}">All Class {c} chapters →</a>') + '</div>'
+                lib = f'<script src="/school/mlib.js?v={ver}"></script>' if K['lib'] else ''
+                body = f'''<section><div class="wrap lesson-sec">
+<p class="eyebrow">Class {c} {name} · Chapter {n}</p><h1>{e(t)}</h1><p class="lead">{e(sm)}</p>
 <p class="small"><a href="#practice">Jump to practice ↓</a> · Based on {book}</p>
-{html_.replace('</div>', '</div>' + MORE.get(sl, ''), 1)}
+{html_}
 <h2 id="practice">Practise this chapter</h2>
 <div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>
 <div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>
 <div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>
 {nav_}
 </div></section>
-<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:'{pre}-{sl}'}},window.{var}['{sl}']);</script><script src="/school/school.js?v={ver}"></script>'''
-            write(path, page(path, f'{t}: Class 10 {name} Lesson and Practice | A2Z Prep', f'Class 10 {name} Chapter {n}, {t}: {sm} Short NCERT lesson with adaptive practice questions and step-by-step solutions.',
-                             body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C10, 'Class 10'), (path, f'{name}: {t}')], nav='/school/'))
+{lib}<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:'{pre}-{sl}'}},window.{var}['{sl}']);</script><script src="/school/school.js?v={ver}"></script>'''
+                write(path, page(path, f'{t}: Class {c} {name} Lesson and Practice | A2Z Prep', f'Class {c} {name} Chapter {n}, {t}: {sm} Short NCERT lesson with diagrams, adaptive practice questions and step-by-step solutions.',
+                                 body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}'), (path, f'{name}: {t}')], nav='/school/'))
 
 
 def build_meta():
