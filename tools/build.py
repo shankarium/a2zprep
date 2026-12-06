@@ -2234,6 +2234,9 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='rrb-ntpc-undergraduate-cbt-1-mock-test-1', code='NTPC', title='RRB NTPC Undergraduate (12th Level) CBT 1: Full Mock Test 1', mins=90, sectional=False,
+         sections=[('General Awareness', 'ntpcu_ga', 1, 1 / 3, None), ('Mathematics', 'ntpcu_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'ntpcu_rsn', 1, 1 / 3, None)],
+         setting='As in the real Undergraduate (Class 12 level) CBT 1: 100 questions in 90 minutes (General Awareness 40, Mathematics 30, Reasoning 30), one mark each, with one-third of a mark deducted for every wrong answer. You can move freely between sections. The questions are new and do not repeat those in the Graduate Level mock.'),
     dict(slug='xat-2027-mock-test-1', code='XAT', title='XAT 2027: Full Mock Test 1', mins=180, sectional=False,
          sections=[('Verbal Ability and Logical Reasoning', 'xat_va', 1, 0.25, None), ('Decision Making', 'xat_dm', 1, 0.25, None),
                    ('Quantitative Ability and Data Interpretation', 'xat_qa', 1, 0.25, None), ('General Knowledge (Part 2, not counted in the percentile)', 'xat_gk', 1, 0, None)],
