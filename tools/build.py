@@ -305,7 +305,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/kids/', 'Kids'), ('/school/', 'School'), ('/admission-exams/', 'Entrance exams'), ('/exams/', 'Job exams'), ('/upcoming-exams/', 'Upcoming exam prep'),
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/school/', 'School'), ('/kids/', 'Kids'),
        ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
@@ -778,16 +778,23 @@ def build_home():
              ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/study-material/', 'Study material', 'Free notes, read online'),
              ('/eligibility-checker/', 'Eligibility checker', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
     tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
+    def shortwhen(w):
+        w = re.sub(r'\s*\(.*?\)', '', w); w = re.sub(r',\s*[\d.:–-]+\s*(am|pm).*$', '', w); w = re.sub(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+', '', w)
+        return w.strip()
+    def nxt(pred, n=3):
+        rows = [u for u in sorted(UPC, key=lambda u: u['d']) if pred(u['code'])][:n]
+        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b></li>' for u in rows) + '</ul>') if rows else ''
+    nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
     doors = f'''<div class="doors">
-<div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
-<p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
-<div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 10</p><h2><a href="/school/">School lessons and practice</a></h2>
-<p>NCERT chapter lessons with practice that adapts to you and step-by-step solutions. Class 10 Maths and Science are live.</p><div class="dchips"><a href="/school/class-10/#maths">Class 10 Maths</a><a href="/school/class-10/#science">Class 10 Science</a></div><a class="dgo" href="/school/">Open school section →</a></div>
+<div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers · after 10th, 12th or graduation</p><h2><a href="/exams/">Government job exams</a></h2>
+<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div>{nxt_job}<a class="dgo" href="/exams/">See all job exams →</a></div>
 <div class="door d-ent"><p class="dtag"><span aria-hidden="true">🎓</span> For students · after 12th and graduation</p><h2><a href="/admission-exams/">Entrance exams</a></h2>
 <p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
-<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
-<div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers</p><h2><a href="/exams/">Government job exams</a></h2>
-<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div><a class="dgo" href="/exams/">See all job exams →</a></div>
+{nxt_ent}<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
+<div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 10</p><h2><a href="/school/">School lessons and practice</a></h2>
+<p>NCERT chapter lessons with practice that adapts to you and step-by-step solutions. Class 10 Maths and Science are live.</p><div class="dchips"><a href="/school/class-10/#maths">Class 10 Maths</a><a href="/school/class-10/#science">Class 10 Science</a></div><a class="dgo" href="/school/">Open school section →</a></div>
+<div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
+<p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
 <div class="door d-tool"><p class="dtag"><span aria-hidden="true">🧰</span> Free for everyone</p><h2>Practice and tools</h2><div class="dtools">{tool_list}</div></div>
 </div>'''
     body = f'''<section class="hero hband hsmall"><div class="wrap">
@@ -797,9 +804,7 @@ def build_home():
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
 </div></section>
 <section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
-<section class="hnext"><div class="wrap"><div class="sec-head"><h2>Coming up next</h2><p class="muted"><a href="/upcoming-exams/">All upcoming exams →</a></p></div>
-<div class="panel"><ul class="uplist">{"".join(up_row(u) for u in sorted(UPC, key=lambda u: u['d'])[:3])}</ul></div>
-<a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
+<section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',

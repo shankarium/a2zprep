@@ -684,3 +684,8 @@ details.mk-passage{max-height:none}
 .clsgrid h3{margin:0 0 8px}.clsgrid a{display:block;font-weight:700;margin:4px 0}.clsgrid .soon{color:var(--muted);font-size:.9rem}
 @media (max-width:860px){.clsgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .chnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.dnext{list-style:none;margin:2px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--dc) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--dc) 22%,var(--line));display:grid;gap:6px;font-size:.9rem}
+.dnext .dnh{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dc)}
+.dnext li:not(.dnh){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}
+.dnext a{font-weight:700;color:var(--ink)}.dnext span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dnext b{font-size:.82rem;white-space:nowrap}
+@media (max-width:480px){.dnext li:not(.dnh){grid-template-columns:auto minmax(0,1fr)}.dnext b{grid-column:1/-1;font-weight:600;color:var(--muted)}}
