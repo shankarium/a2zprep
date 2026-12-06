@@ -313,7 +313,8 @@
 (function(){
   var bars=[].slice.call(document.querySelectorAll('.stbar'));if(!bars.length)return;
   var M;try{M=JSON.parse(bars[0].getAttribute('data-map'))}catch(e){return}
-  var KEY='a2z-state',cur='';try{cur=localStorage.getItem(KEY)||''}catch(e){}
+  var KEY='a2z-state',cur='national',saved=null,locNote='';try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved!==null)cur=saved==='all'?'':saved;
   var main=document.getElementById('main')||document.body,busy=false;
   function stOf(h){for(var s in M.pre)for(var i=0;i<M.pre[s].length;i++)if(h.indexOf(M.pre[s][i])===0)return s;return ''}
   function seg(h){var m=/^\/([^\/?#]+)\//.exec(h);return m?m[1]:''}
@@ -334,19 +335,44 @@
       [].forEach.call(main.querySelectorAll('h2,h3'),function(h){var n=h.nextElementSibling;
         if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1')});
     }
-    var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,clr=' <button type="button" class="stclr">Show all India</button>';
-    if(!cur)html='Showing national exams and every state\'s exams. Choose National, or a state, to narrow the list.';
-    else if(cur==='national')html='Showing national (all-India) exams only.'+clr;
+    var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,pre=locNote&&locNote===cur?'Your location: <b>'+esc(cur)+'</b>. ':'',clr=' <button type="button" class="stclr">Show all India</button>';
+    if(!cur)html='Showing national exams and every state\'s exams.';
+    else if(cur==='national')html='Showing national exams only. Choose your state, or All India, from the list.';
     else if(n)html='Showing '+esc(cur)+' exams only.'+clr;
     else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
-    bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=html;
+    bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=pre+html;
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
-    setTimeout(function(){busy=false},0);
+    setTimeout(function(){busy=false;try{document.dispatchEvent(new Event('a2z-state'))}catch(e){}},0);
   }
-  function set(v){cur=v;try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}apply()}
+  function set(v){cur=v;try{localStorage.setItem(KEY,v===''?'all':v)}catch(e){}apply()}
   bars.forEach(function(b){b.querySelector('select').addEventListener('change',function(){set(this.value)})});
+  /* Use my location: the position is matched to a state inside this page using a built-in boundary map; it is never sent anywhere */
+  var G=null;
+  function inside(x,y,r){var c=false,n=r.length/2,j=n-1;for(var i=0;i<n;i++){var xi=r[2*i],yi=r[2*i+1],xj=r[2*j],yj=r[2*j+1];
+    if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;j=i}return c}
+  function locate(lat,lon){var nm,b=null,bd=1e9;
+    for(nm in G)if(G[nm].some(function(r){return inside(lon,lat,r)}))return nm==='Jammu and Kashmir'&&lon>=75.95?'Ladakh':nm;
+    for(nm in G)G[nm].forEach(function(r){for(var i=0;i<r.length;i+=2){var d=(r[i]-lon)*(r[i]-lon)+(r[i+1]-lat)*(r[i+1]-lat);if(d<bd){bd=d;b=nm}}});
+    return bd<0.09?b:null}
+  function say(t){bars.forEach(function(b){b.querySelector('.stmsg').textContent=t})}
+  function useLoc(quiet){
+    if(!quiet)say('Finding your location…');
+    navigator.geolocation.getCurrentPosition(function(pos){
+      (G?Promise.resolve(G):fetch('/assets/states-geo.json').then(function(r){return r.json()}).then(function(j){G=j;return j})).then(function(){
+        var st=locate(pos.coords.latitude,pos.coords.longitude);
+        if(st){locNote=st;set(st)}
+        else if(!quiet){set('national');say('Your location looks to be outside India, so national exams are shown. You can still pick a state from the list.')}
+      }).catch(function(){if(!quiet)say('Could not work out your state. Please choose it from the list.')});
+    },function(err){if(!quiet)say(err.code===1?'Location permission was not given. Please choose your state from the list.':'Could not get your location. Please choose your state from the list.')},
+    {enableHighAccuracy:false,timeout:15000,maximumAge:86400000});
+  }
+  if(navigator.geolocation){bars.forEach(function(b){var l=b.querySelector('.stloc');if(l){l.hidden=false;l.addEventListener('click',function(){useLoc(false)})}});
+    /* Visitors who already allowed location for this site, and have not chosen a filter themselves, get their state picked automatically */
+    if(saved===null&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(p){if(p.state==='granted')useLoc(true)}).catch(function(){});}
   apply();
-  if(window.MutationObserver){var t;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(apply,60)}).observe(main,{childList:true,subtree:true})}
+  if(window.MutationObserver){var t;new MutationObserver(function(recs){if(busy)return;
+    if(recs.every(function(r){var n=r.target.nodeType===1?r.target:r.target.parentNode;return n&&n.closest&&n.closest('.stbar')}))return;
+    clearTimeout(t);t=setTimeout(apply,60)}).observe(main,{childList:true,subtree:true})}
 })();
 
 /* Upcoming exams filter: sector, kind, time window and free mock; works together with the state filter */
@@ -380,6 +406,7 @@
   mock.addEventListener('change',run);
   document.getElementById('uf-reset').addEventListener('click',function(){F={sec:'',kind:'',win:''};mock.checked=false;paint();run()});
   [].forEach.call(document.querySelectorAll('.stbar select'),function(s){s.addEventListener('change',function(){setTimeout(run,0)})});
+  document.addEventListener('a2z-state',function(){run()});
   [].forEach.call(document.querySelectorAll('.stbar'),function(b){b.addEventListener('click',function(){setTimeout(run,0)})});
   paint();run();setTimeout(run,0);
 })();

@@ -366,7 +366,9 @@ def stbar():
     return (f'<div class="stbar" data-map="{data}"><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Show exams for</label>'
             f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="State exams only">{opt(STATES)}</optgroup>'
-            f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select><span class="stmsg small" aria-live="polite">Showing national exams and every state\'s exams. Choose National, or a state, to narrow the list.</span></div>')
+            f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select>'
+            f'<button type="button" class="stloc" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>'
+            f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
 
 
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
@@ -1962,6 +1964,7 @@ def build_about():
 <li><b>Study material</b> is written as plain-language theory notes for the official syllabus, with dated facts marked "as of" the date we checked them.</li></ul></div>
 <div class="panel"><h2>Corrections</h2><p style="margin-top:8px">If you find a mistake, such as a wrong answer, an outdated age limit or a broken link, send us a message on Instagram (<a href="/request/">use the request page</a>, tick "A correction" and include the page address). We check it against the official source and fix it as soon as we can, and the "Facts last checked" date on that guide changes when we do.</p></div>
 <div class="panel"><h2>What A2Z Prep is not</h2><p style="margin-top:8px">We are not a government body and are not linked to any exam body. Notifications change every year, so always confirm dates, age limits and vacancies on the official website before applying.</p></div>
+<div class="panel" id="location"><h2>Your location and privacy</h2><p style="margin-top:8px">The "Use my location" button on exam lists asks your browser for your location only when you press it, or automatically if you have already allowed this site to use it. Your position is matched to a state inside your own browser, using a state boundary map stored on this site, and is never sent to us or to anyone else. Only the state you pick is remembered, in your browser, so the list stays filtered on your next visit. State boundaries are adapted from <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (licensed under CC BY 2.5 India) and simplified for this purpose.</p></div>
 <div class="panel"><h2>Contact</h2><p style="margin-top:8px">Message us on Instagram at <a href="{IG_URL}" target="_blank" rel="noopener">@a2zprep.in</a>, or use the <a href="/request/">request page</a> to ask for an exam, study material or a correction.</p></div>
 </div></section>'''
     write('/about/', page('/about/', 'About A2Z Prep – Free Government Exam Guidance', 'Who we are, how A2Z Prep content is researched and checked, and how to report a correction.',
@@ -2514,7 +2517,7 @@ def build_meta():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 

@@ -617,3 +617,6 @@ details.mk-passage{max-height:none}
 
 .mk-num{display:flex;flex-direction:column;gap:6px;max-width:260px}
 .mk-num input{font:inherit;font-size:1.1rem;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--bg,#fff);color:inherit}
+.stbar .stloc{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:600;padding:8px 12px;border:1px solid var(--navy);border-radius:8px;background:transparent;color:var(--navy);cursor:pointer}
+.stbar .stloc[hidden]{display:none}
+.stbar .stloc:hover{background:var(--navy);color:#fff}
