@@ -20,23 +20,23 @@ UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
-         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE', 'UPAUD', 'UPTGT']
+         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE', 'UPAUD', 'UPTGT', 'RPAPO']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
+        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
         'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
         'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
+         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET', 'RPAPO': 'RPSC APO', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
          'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
          'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
+        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State', 'RPAPO': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
         'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
@@ -62,11 +62,12 @@ QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS, CM = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
-          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'UPPET': [GA, QA, RE, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'UPPET': [GA, QA, RE, EN], 'RPAPO': [LR, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
-EXTOP = {('UPTGT', 'General Awareness'): 'Indian history · Geography · Polity and education laws · Economy · Uttar Pradesh GK · Current affairs',
+EXTOP = {('RPAPO', 'Legal Reasoning'): 'Bharatiya Nyaya Sanhita · Bharatiya Nagarik Suraksha Sanhita · Bharatiya Sakshya Adhiniyam · SC/ST Act · POCSO · Juvenile Justice Act · Probation of Offenders Act · Arms Act · Rajasthan Excise Act',
+         ('UPTGT', 'General Awareness'): 'Indian history · Geography · Polity and education laws · Economy · Uttar Pradesh GK · Current affairs',
          ('UPAUD', 'General Awareness'): 'History of UP · Geography of UP · Economy and agriculture · Culture and tourism · Administration and schemes · UP current affairs',
          ('UPAUD', 'Computer'): 'Computer fundamentals · MS Office · Internet and email · Cyber security · Digital banking · AI, machine learning and IoT',
          ('CAF', 'Quantitative Aptitude'): 'Ratio and proportion · Indices and logarithms · Equations and inequalities · Mathematics of finance · Permutations and combinations · Sequences and series · Sets, relations and functions · Basics of calculus · Statistical description of data · Central tendency and dispersion · Probability · Theoretical distributions · Correlation and regression · Index numbers',
@@ -93,7 +94,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -179,6 +180,8 @@ FIND = [
          desc='Needs a B.Com and an O Level computer certificate (or equivalent), and a valid UPSSSC PET 2025 score.'),
     dict(code='UPTGT', label='UPESSC TGT: Assistant Teacher in aided secondary schools (Uttar Pradesh)', q='grad', min=21, max=62,
          desc='Needs a bachelor\'s degree with the relevant subjects and a B.Ed (or equivalent).'),
+    dict(code='RPAPO', label='RPSC Assistant Prosecution Officer (Rajasthan)', q='grad', min=21, max=40,
+         desc='Needs an LLB (law degree) from a recognised university.'),
     dict(code='UPPET', label='UPSSSC PET (Uttar Pradesh): eligibility test for UP Group C jobs', q='10', min=18, max=40,
          desc='A qualifying test: its score (valid for three years) is used to shortlist for UPSSSC Group C mains exams.'),
     dict(code='ESE', label='UPSC Engineering Services (ESE)', q='grad', min=21, max=30,
@@ -321,8 +324,8 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 
 
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
-STATE_OF = {'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
-STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-']}
+STATE_OF = {'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
+STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-']}
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
           'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal']
@@ -954,6 +957,8 @@ def build_syllabus():
                 label = {'General Awareness': 'Uttar Pradesh General Knowledge', 'Computer': 'Computer and Information Technology'}.get(s, label)
             if k == 'UPTGT':
                 label = {'General Awareness': 'General Knowledge and Social Science', 'Physics': 'Science (Physics)', 'Chemistry': 'Science (Chemistry)', 'Biology': 'Biology'}.get(s, label)
+            if k == 'RPAPO':
+                label = {'Legal Reasoning': 'Criminal Law', 'English': 'General English'}.get(s, label)
             if k == 'UPPET':
                 label = {'Quantitative Aptitude': 'Elementary Arithmetic, Graph and Table Interpretation', 'Reasoning': 'Logic and Reasoning', 'English': 'General English'}.get(s, label)
             if k == 'ESE':
@@ -1085,6 +1090,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('tamil-nadu-history-culture', 'Tamil Nadu: History, Culture, Heritage and Socio-Political Movements', 'Tamil Nadu (TNPSC)', ['tn_his']),
     ('accounting-auditing-taxation', 'Accounting, Auditing and Taxation', 'Commerce', ['accounts']),
     ('uttar-pradesh-gk', 'Uttar Pradesh: History, Geography, Economy and Culture', 'Uttar Pradesh (UPSSSC, UP Police, UPESSC)', ['up']),
+    ('criminal-law-bns-bnss-bsa', 'Criminal Law: BNS, BNSS, BSA and Special Acts', 'Law', ['law']),
     ('upsssc-pet-data-interpretation-hindi-passage', 'UPSSSC PET: Graph and Table Interpretation, Hindi Passage and Hindi Authors', 'UPSSSC PET (Uttar Pradesh)', ['pet']),
     ('ese-general-studies-engineering-aptitude', 'UPSC ESE Paper I: General Studies and Engineering Aptitude', 'UPSC ESE', ['ese']),
     ('bihar-gk', 'Bihar: History, Geography, Economy and Culture', 'Bihar (BPSC)', ['bihar']),
@@ -1122,6 +1128,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('bpsc-cce', 'BPSC CCE Prelims', ['BPSC'], None),
     ('upsc-ese', 'UPSC ESE Prelims Paper I', ['ESE'], None),
     ('upsssc-pet', 'UPSSSC PET (Preliminary Eligibility Test)', ['UPPET'], None),
+    ('rpsc-apo', 'RPSC Assistant Prosecution Officer (APO)', ['RPAPO'], None),
     ('upessc-tgt', 'UPESSC TGT (Assistant Teacher)', ['UPTGT'], None),
     ('upsssc-auditor', 'UPSSSC Auditor and Assistant Accountant Mains', ['UPAUD'], None),
     ('ca-foundation', 'CA Foundation (Papers 3 and 4)', ['CAF'], None),
@@ -1214,7 +1221,8 @@ def _mb():
     return m
 
 
-WEB_PARTS = {'upessc-tgt': [('Part 1: General Knowledge and Uttar Pradesh', ['up', 'current', 'ga2', 'ga3', 'ga4', 'ga6']), ('Part 2: Social Science (History, Geography, Polity, Economics)', ['history', 'ga1', 'ga5', 'polity', 'economy']), ('Part 3: Hindi', ['hindi']), ('Part 4: English', ['english']), ('Part 5: Mathematics', ['maths_a', 'maths_b', 'maths_c', 'pcm_mat1', 'pcm_mat2', 'pcm_mat3', 'pcm_mat4']), ('Part 6: Science', ['science', 'physics_plus']), ('Part 7: Biology', ['neet_bio1', 'neet_bio2', 'neet_bio3', 'neet_bio4', 'neet_bio5']), ('Part 8: Commerce', ['accounts', 'cuet_acc', 'cuet_bst'])],
+WEB_PARTS = {'rpsc-apo': [('Part 1: Criminal Law (BNS, BNSS, BSA and special Acts)', ['law']), ('Part 2: General Hindi', ['hindi']), ('Part 3: General English', ['english'])],
+ 'upessc-tgt': [('Part 1: General Knowledge and Uttar Pradesh', ['up', 'current', 'ga2', 'ga3', 'ga4', 'ga6']), ('Part 2: Social Science (History, Geography, Polity, Economics)', ['history', 'ga1', 'ga5', 'polity', 'economy']), ('Part 3: Hindi', ['hindi']), ('Part 4: English', ['english']), ('Part 5: Mathematics', ['maths_a', 'maths_b', 'maths_c', 'pcm_mat1', 'pcm_mat2', 'pcm_mat3', 'pcm_mat4']), ('Part 6: Science', ['science', 'physics_plus']), ('Part 7: Biology', ['neet_bio1', 'neet_bio2', 'neet_bio3', 'neet_bio4', 'neet_bio5']), ('Part 8: Commerce', ['accounts', 'cuet_acc', 'cuet_bst'])],
  
     'ctet': [('Part 1: Child Development and Pedagogy', ['ctet_cdp1', 'ctet_cdp2']),
              ('Part 2: Language I and II (English and Hindi)', ['ctet_lang', 'english', 'hindi']),
@@ -1310,7 +1318,8 @@ WEB_PARTS = {'upessc-tgt': [('Part 1: General Knowledge and Uttar Pradesh', ['up
 }
 WEB_SCOPE = {'upessc-tgt': 'UPESSC TGT: the general knowledge section and the main subject papers', 'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation Papers 3 and 4 (objective papers)', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
 WEB_SECTIONS = {'upessc-tgt': lambda k: not k.startswith('Other'), 'upsc-ese': lambda k: k.startswith('Paper I'), 'ca-foundation': lambda k: not k.startswith('Papers 1 and 2'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
-WEB_COVER = {'UPTGT': {'General knowledge: Indian history, polity, geography, economy, science, current affairs and Uttar Pradesh': ['Uttar Pradesh at a Glance', 'History of Uttar Pradesh', 'Static GK', 'Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026'], 'Hindi': ['संधि', 'समास', 'उपसर्ग और प्रत्यय'], 'English': ['Parts of Speech', 'Articles', 'Subject–Verb Agreement'], 'Mathematics': ['Number System', 'Matrices and Determinants', 'Quadratic Equations: Roots, Signs and Location'], 'Science (physics, chemistry and biology at graduate level)': ['Motion, Force and Laws of Motion', 'Electricity', 'Health, Disease and Nutrition'], 'Social Science (history, geography, civics and economics)': ['Prehistoric India and the Indus Valley Civilisation', 'Indian Geography', 'Fundamental Rights (Part III, Articles 12–35)', 'Basic Concepts'], 'Biology': ['The Living World and Taxonomy', 'Plant Kingdom', 'Animal Kingdom: Chordates'], 'Commerce': ['Accounting Concepts and Conventions', 'Auditing: Principles and Procedures', 'Nature and Significance of Management']},
+WEB_COVER = {'RPAPO': {'Bharatiya Nyaya Sanhita, 2023 and Indian Penal Code, 1860': ['Bharatiya Nyaya Sanhita, 2023: General Principles', 'Bharatiya Nyaya Sanhita, 2023: Key Offences'], 'Bharatiya Nagarik Suraksha Sanhita, 2023 and Code of Criminal Procedure, 1973': ['Bharatiya Nagarik Suraksha Sanhita, 2023: Criminal Procedure'], 'Bharatiya Sakshya Adhiniyam, 2023 and Indian Evidence Act, 1872': ['Bharatiya Sakshya Adhiniyam, 2023: The Law of Evidence'], 'SC and ST (Prevention of Atrocities) Act, 1989': ['Special Criminal Laws'], 'Protection of Children from Sexual Offences Act, 2012': ['Special Criminal Laws'], 'Juvenile Justice (Care and Protection of Children) Act, 2015': ['Special Criminal Laws'], 'Probation of Offenders Act, 1958': ['Special Criminal Laws'], 'Arms Act, 1959': ['Special Criminal Laws'], 'Rajasthan Excise Act, 1950': ['Special Criminal Laws'], 'Rajasthan public examination (unfair means) laws, 1992 and 2022': ['Special Criminal Laws'], 'General Hindi (50 marks): grammar, comprehension, letter and report writing, precis and translation': ['संधि', 'समास', 'मुहावरे और लोकोक्तियाँ'], 'General English (50 marks): grammar, comprehension, letter and report writing, precis and translation': ['Parts of Speech', 'Subject–Verb Agreement', 'Active and Passive Voice']},
+ 'UPTGT': {'General knowledge: Indian history, polity, geography, economy, science, current affairs and Uttar Pradesh': ['Uttar Pradesh at a Glance', 'History of Uttar Pradesh', 'Static GK', 'Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026'], 'Hindi': ['संधि', 'समास', 'उपसर्ग और प्रत्यय'], 'English': ['Parts of Speech', 'Articles', 'Subject–Verb Agreement'], 'Mathematics': ['Number System', 'Matrices and Determinants', 'Quadratic Equations: Roots, Signs and Location'], 'Science (physics, chemistry and biology at graduate level)': ['Motion, Force and Laws of Motion', 'Electricity', 'Health, Disease and Nutrition'], 'Social Science (history, geography, civics and economics)': ['Prehistoric India and the Indus Valley Civilisation', 'Indian Geography', 'Fundamental Rights (Part III, Articles 12–35)', 'Basic Concepts'], 'Biology': ['The Living World and Taxonomy', 'Plant Kingdom', 'Animal Kingdom: Chordates'], 'Commerce': ['Accounting Concepts and Conventions', 'Auditing: Principles and Procedures', 'Nature and Significance of Management']},
  'UPAUD': {'Fundamentals of accounting: concepts, journal, ledger, trial balance and final accounts with adjustments': ['Accounting Concepts and Conventions', 'Journal, Ledger and Trial Balance', 'Final Accounts and Adjustments'], 'Depreciation, provisions and reserves; bank reconciliation statement': ['Depreciation, Provisions and Reserves', 'Bank Reconciliation Statement'], 'Partnership and company accounts; cost accounting basics': ['Partnership Fundamentals: Deed, Capital Accounts and Profit Distribution', 'Accounting for Share Capital', 'Basics of Cost Accounting'], 'Auditing: principles, types, vouching, verification and audit reports': ['Auditing: Principles and Procedures'], 'Taxation: GST and income tax basics': ['GST and Income Tax Basics'], 'Government accounting, UP financial rules and budgeting': ['Government Accounting and Financial Rules'], 'Banking, RTGS, NEFT and e-banking': ['Banking and Digital Payments'], 'Computer fundamentals, MS Office, internet, cyber security and emerging technologies': ['Computer Organisation', 'MS Excel in Detail', 'Internet and Email', 'Networking and Cyber Security'], 'Uttar Pradesh: history, geography, economy, culture, administration and current affairs': ['Uttar Pradesh at a Glance', 'History of Uttar Pradesh', 'Geography of Uttar Pradesh', 'Economy and Agriculture of Uttar Pradesh', 'Culture and Tourism of Uttar Pradesh', 'Administration and Schemes of Uttar Pradesh']},
  'UPPET': {
     'Indian History (5 marks)': ['Prehistoric India and the Indus Valley Civilisation', 'The Mauryan Empire', 'The Gupta Empire', 'The Delhi Sultanate', 'The Mughal Empire', 'The Coming of the Europeans and British Rule'],
@@ -1910,7 +1919,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
