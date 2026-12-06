@@ -2234,6 +2234,10 @@ def build_tools():
 # ---------------------------------------------------------------- mock tests
 # section: (name shown in the test, pool file in tools/mocks, marks per question, negative marks, section minutes or None)
 MOCKS = [
+    dict(slug='ibps-rrb-office-assistant-mains-mock-test-1', code='IBPSRRB', title='IBPS RRB Office Assistant Mains: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Reasoning', 'rrb_rsn', 1.25, 0.3125, None), ('Computer Knowledge', 'rrb_comp', 0.5, 0.125, None), ('General Awareness', 'rrb_ga', 1, 0.25, None),
+                   ('English Language', 'rrb_eng', 1, 0.25, None), ('Numerical Ability', 'rrb_qa', 1.25, 0.3125, None)],
+         setting='As in the real Office Assistant (Clerk) mains: 200 questions for 200 marks in 2 hours, with one common timer. Reasoning (40 questions, 50 marks), Computer Knowledge (40, 20), General Awareness (40, 40), English (40, 40) and Numerical Ability (40, 50). A quarter of the marks for a question is deducted for each wrong answer. In the real exam you may choose Hindi instead of English; this mock has the English paper.'),
     dict(slug='jee-main-2027-mock-test-1', code='JEEM', title='JEE Main 2027 Paper 1: Full Mock Test 1', mins=180, sectional=False,
          sections=[('Mathematics: Section A (MCQ)', 'jee_mat_a', 4, 1, None), ('Mathematics: Section B (numerical value)', 'jee_mat_b', 4, 1, None),
                    ('Physics: Section A (MCQ)', 'jee_phy_a', 4, 1, None), ('Physics: Section B (numerical value)', 'jee_phy_b', 4, 1, None),
