@@ -2569,11 +2569,18 @@ def build_school():
                 prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
                 nav_ = '<div class="chnav">' + (f'<a href="{C}{sub}/{prv[0]}/">← Chapter {prv[1]}: {e(prv[2])}</a>' if prv else '<span></span>') + (f'<a href="{C}{sub}/{nxt[0]}/">Chapter {nxt[1]}: {e(nxt[2])} →</a>' if nxt else f'<a href="{C}">All Class {c} chapters →</a>') + '</div>'
                 lib = f'<script src="/school/mlib.js?v={ver}"></script>' if K['lib'] else ''
-                body = f'''<section><div class="wrap lesson-sec">
-<p class="eyebrow">Class {c} {name} · Chapter {n}</p><h1>{e(t)}</h1><p class="lead">{e(sm)}</p>
-<p class="small"><a href="#practice">Jump to practice ↓</a> · Based on {book}</p>
-{html_}
-<h2 id="practice">Practise this chapter</h2>
+                from beautify import beautify, stats
+                pretty, toc = beautify(html_); mins, nfig = stats(html_)
+                chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc) + '<a href="#practice" class="go">Practise →</a>'
+                body = f'''<section><div class="wrap lesson-sec sub-{sub}">
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t">
+<p class="ch-e">Class {c} · {name}</p><h1>{e(t)}</h1><p class="ch-s">{e(sm)}</p>
+<p class="ch-m"><span>⏱ {mins} min read</span>{f'<span>🖼 {nfig} diagram{"s" if nfig != 1 else ""}</span>' if nfig else ''}<span>🎯 practice with solutions</span></p></div></div>
+<nav class="ctoc" aria-label="On this page">{chips}</nav>
+{pretty}
+<p class="small muted src">Based on {book}. Explanations are written by A2Z Prep.</p>
+<h2 class="sh" id="practice"><span class="si" aria-hidden="true">🎯</span>Practise this chapter</h2>
+<p class="muted sp-intro">Questions get harder when you get 4 of the last 5 right, and easier after 2 misses in a row. Stuck? Tap <b>Show solution</b>.</p>
 <div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>
 <div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>
 <div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>
