@@ -767,3 +767,13 @@ details.mk-passage{max-height:none}
  .ctoc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;padding-left:4px}.ctoc::-webkit-scrollbar{display:none}.ctoc a{flex:none}
 }
 @media (max-width:640px){.sn{display:inline-flex;align-items:center;gap:4px}.sn::before{content:"Step"}}
+/* animation player */
+.anim{border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:12px;box-shadow:0 6px 22px rgba(20,27,52,.08)}
+.an-stage{background:#fffdf7;border-radius:14px;border:1px solid #ece6d6;overflow:hidden}
+.an-stage svg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+.an-bar{height:4px;border-radius:99px;background:var(--line);margin:10px 2px 0;overflow:hidden}.an-prog{height:100%;width:0;background:var(--acc,var(--navy));border-radius:99px}
+.an-cap{margin:10px 4px;min-height:3.2em;font-size:1.04rem;line-height:1.55}.an-cap b{color:var(--acc,var(--navy))}
+.an-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 2px 2px}
+.an-b{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:38px}
+.an-b:hover{border-color:var(--acc,var(--navy))}.an-play{background:var(--acc,var(--navy));border-color:var(--acc,var(--navy));color:#fff;min-width:104px}
+.an-dots{display:flex;gap:6px;margin-left:auto}.an-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.an-dots i.on{background:var(--acc,var(--navy));transform:scale(1.25)}.an-dots i.done{background:color-mix(in srgb,var(--acc,var(--navy)) 45%,var(--line))}

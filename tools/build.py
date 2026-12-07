@@ -2571,6 +2571,10 @@ def build_school():
                 lib = f'<script src="/school/mlib.js?v={ver}"></script>' if K['lib'] else ''
                 from beautify import beautify, stats
                 pretty, toc = beautify(html_); mins, nfig = stats(html_)
+                anim = c == 10
+                if anim:
+                    toc = [('watch', 'Watch')] + list(toc)
+                    pretty = pretty.replace('<h2 class="sh" id="learn"', '<h2 class="sh" id="watch"><span class="si" aria-hidden="true">🎬</span>Watch it happen</h2><div class="anim" data-anim="' + sl + '"><p class="muted">Loading animation…</p></div><h2 class="sh" id="learn"', 1)
                 chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc) + '<a href="#practice" class="go">Practise →</a>'
                 body = f'''<section><div class="wrap lesson-sec sub-{sub}">
 <div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t">
@@ -2586,7 +2590,7 @@ def build_school():
 <div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>
 {nav_}
 </div></section>
-{lib}<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:'{pre}-{sl}'}},window.{var}['{sl}']);</script><script src="/school/school.js?v={ver}"></script>'''
+{lib}<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:'{pre}-{sl}'}},window.{var}['{sl}']);</script><script src="/school/school.js?v={ver}"></script>''' + (f'<script src="/school/anim.js?v={ver}"></script><script src="/school/anim10{"m" if sub == "maths" else "s"}.js?v={ver}"></script>' if anim else '')
                 write(path, page(path, f'{t}: Class {c} {name} Lesson and Practice | A2Z Prep', f'Class {c} {name} Chapter {n}, {t}: {sm} Short NCERT lesson with diagrams, adaptive practice questions and step-by-step solutions.',
                                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}'), (path, f'{name}: {t}')], nav='/school/'))
 
