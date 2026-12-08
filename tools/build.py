@@ -632,11 +632,23 @@ def finder():
 ST_LABEL = {'official': ('Official date', 'up-o'), 'tentative': ('Announced, tentative', 'up-t'), 'expected': ('Expected (past pattern)', 'up-e')}
 
 
+def cal_link(u, cls='remind'):
+    """Google Calendar 'add event' link for an upcoming date (all-day, end exclusive). For applications the reminder is the last date."""
+    from urllib.parse import quote
+    app = up_kind(u['event']) == 'app'
+    d0 = _dt.date.fromisoformat(u.get('end') or u['d']) if app else _dt.date.fromisoformat(u['d'])
+    d1 = d0 + _dt.timedelta(days=1) if app else _dt.date.fromisoformat(u.get('end') or u['d']) + _dt.timedelta(days=1)
+    title = ('Last date: ' if app and u.get('end') else '') + u['event']
+    det = f"{u['when']}. Confirm on the official website. Free notes and mock tests: https://www.a2zprep.in/{SLUG[u['code']]}/"
+    url = f"https://calendar.google.com/calendar/render?action=TEMPLATE&text={quote(title)}&dates={d0:%Y%m%d}/{d1:%Y%m%d}&details={quote(det)}"
+    return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener" title="Add to Google Calendar">🔔 Remind me</a>'
+
+
 def up_row(u, show_exam=True, links=False):
     lab, cls = ST_LABEL[u['st']]
     ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
     return (f'<li class="uprow"{fattr(u["code"], u)}><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
-            f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a>'
+            f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a> {cal_link(u) if (u.get("end") or u["d"]) >= TODAY_ISO else ""}'
             f'{uplinks(u["code"]) if links else prep_links(u["code"])}</div></li>')
 
 
@@ -2843,9 +2855,9 @@ def build_latest():
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
     live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
-    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e') for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e', cal_link(u)) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
     soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
-    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a>' if u['code'] in MOCK_OF else '') for u in sorted(soon, key=lambda u: u['d']))
+    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u)) for u in sorted(soon, key=lambda u: u['d']))
     nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
     aw = ''.join(f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p></li>' for a in AWAIT)
     def sec(id_, h, sub, items):
