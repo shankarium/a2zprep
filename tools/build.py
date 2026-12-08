@@ -19,24 +19,24 @@ UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
 UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
-         'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
+         'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'KTET', 'KSET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
          'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE', 'UPAUD', 'UPTGT', 'RPAPO', 'MPPC', 'RJCET', 'MPSCC', 'KLDEG', 'KLSI']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet', 'KLSI': 'kerala-psc-si', 'KLDEG': 'kerala-psc-degree-level-assistant', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
+        'CTET': 'ctet', 'KTET': 'ktet', 'KSET': 'kerala-set', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'UPPET': 'upsssc-pet', 'KLSI': 'kerala-psc-si', 'KLDEG': 'kerala-psc-degree-level-assistant', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
         'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
         'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET', 'KLSI': 'Kerala PSC SI', 'KLDEG': 'Kerala PSC Degree Level', 'MPSCC': 'MPSC Group C', 'RJCET': 'Rajasthan CET (Graduate)', 'MPPC': 'MP Police Constable', 'RPAPO': 'RPSC APO', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
+         'CTET': 'CTET', 'KTET': 'KTET', 'KSET': 'Kerala SET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'UPPET': 'UPSSSC PET', 'KLSI': 'Kerala PSC SI', 'KLDEG': 'Kerala PSC Degree Level', 'MPSCC': 'MPSC Group C', 'RJCET': 'Rajasthan CET (Graduate)', 'MPPC': 'MP Police Constable', 'RPAPO': 'RPSC APO', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
          'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
          'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State', 'KLSI': 'State', 'KLDEG': 'State', 'MPSCC': 'State', 'RJCET': 'State', 'MPPC': 'State', 'RPAPO': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
+        'CTET': 'Teaching', 'KTET': 'Teaching', 'KSET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'UPPET': 'State', 'KLSI': 'State', 'KLDEG': 'State', 'MPSCC': 'State', 'RJCET': 'State', 'MPPC': 'State', 'RPAPO': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
         'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
@@ -61,7 +61,7 @@ SUBJ_NAME = {'General Awareness': 'General Awareness & Science', 'Computer': 'Co
 QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS, CM = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
-          'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN],
+          'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN], 'KTET': [CD, MA, EN], 'KSET': [TR, GA],
           'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'UPPET': [GA, QA, RE, EN], 'KLSI': [GA, LR, CO, QA, RE, EN], 'KLDEG': [GA, QA, RE, EN, CO], 'MPSCC': [GA, RE, QA], 'RJCET': [GA, RE, QA, EN, CO], 'MPPC': [GA, RE, QA], 'RPAPO': [LR, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
@@ -101,7 +101,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -227,6 +227,10 @@ FIND = [
          desc='Officer entry for graduates; OTA (19–25) is open to women. IMA/INA/AFA limit is 24.'),
     dict(code='CTET', label='CTET Paper I (teacher, Classes 1–5)', q='12', min=18, max=None,
          desc='Teacher eligibility test; needs a D.El.Ed or B.El.Ed along with 12th.'),
+    dict(code='KTET', label='KTET (Kerala school teacher eligibility)', q='12', min=0, max=None,
+         desc='Kerala teacher eligibility in four categories; needs a teacher-training diploma (D.El.Ed/TTC) or B.Ed for the category.'),
+    dict(code='KSET', label='Kerala SET (higher secondary teacher eligibility)', q='grad', min=0, max=None,
+         desc='For Kerala HSST posts; needs a Master’s degree with 50% and a B.Ed.'),
     dict(code='CPO', label='SSC CPO (Sub-Inspector)', q='grad', min=20, max=25),
     dict(code='SBICL', label='SBI Clerk', q='grad', min=20, max=28),
     dict(code='SBIPO', label='SBI PO', q='grad', min=21, max=30),
@@ -296,10 +300,14 @@ def tot(vals):
 
 def agestr(g):
     a, b = g['age']
+    if a is None and b is None:
+        return 'No age limit'
     return f'{num(a)}+' if b is None else f'{num(a)}–{num(b)}'
 
 
 def agefull(g):
+    if g['age'] == [None, None]:
+        return 'No age limit'
     return 'No upper age limit' if g['age'][1] is None else f'{agestr(g)} years'
 
 
@@ -347,7 +355,7 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 
 
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
-STATE_OF = {'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
+STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
@@ -1234,6 +1242,8 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('ctet-language-pedagogy', 'CTET Language I and II: Comprehension and Pedagogy', 'CTET (Teacher Eligibility)', ['ctet_lang']),
     ('ctet-mathematics-pedagogy', 'CTET Mathematics: Content and Pedagogy', 'CTET (Teacher Eligibility)', ['ctet_math']),
     ('ctet-evs-content-pedagogy', 'CTET Environmental Studies (Paper I): Content and Pedagogy', 'CTET (Teacher Eligibility)', ['ctet_evs']),
+    ('ktet-pattern-kerala-pedagogy', 'KTET: Pattern, Categories and Kerala’s Approach to Teaching', 'CTET (Teacher Eligibility)', ['ktet']),
+    ('kerala-set-pattern-paper-1', 'Kerala SET: Pattern, Qualifying Marks and Paper I', 'CTET (Teacher Eligibility)', ['kset']),
     ('ctet-science-social-studies-pedagogy', 'CTET Paper II: Science and Social Studies Content and Pedagogy', 'CTET (Teacher Eligibility)', ['ctet_scisst']),
     ('agniveer-special-topics', 'Agniveer Special Topics', 'General Knowledge', ['agn_extra']),
     ('railway-basic-science-engineering', 'Railway ALP and Technician: Basic Science and Engineering', 'Science and Computers', ['rly_eng']),
@@ -1300,6 +1310,8 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('cuet-ug', 'CUET UG', ['CUET'], None),
     ('ugc-net-paper-1', 'UGC NET Paper I', ['UGCNET'], None),
     ('ctet', 'CTET Paper I and Paper II', ['CTET'], None),
+    ('ktet', 'KTET Categories I to IV', ['KTET'], None),
+    ('kerala-set', 'Kerala SET Paper I', ['KSET'], None),
     ('ssc-cgl', 'SSC CGL (with CPO and Selection Post)', ['CGL', 'CPO', 'SELPOST'], None),
     ('bank-exams', 'Bank Exams: IBPS and SBI', ['IBPSCL', 'IBPSPO', 'SBICL', 'SBIPO', 'IBPSRRB'], None),
 ]
@@ -1392,6 +1404,15 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
  'rpsc-apo': [('Part 1: Criminal Law (BNS, BNSS, BSA and special Acts)', ['law']), ('Part 2: General Hindi', ['hindi']), ('Part 3: General English', ['english'])],
  'upessc-tgt': [('Part 1: General Knowledge and Uttar Pradesh', ['up', 'current', 'ga2', 'ga3', 'ga4', 'ga6']), ('Part 2: Social Science (History, Geography, Polity, Economics)', ['history', 'ga1', 'ga5', 'polity', 'economy']), ('Part 3: Hindi', ['hindi']), ('Part 4: English', ['english']), ('Part 5: Mathematics', ['maths_a', 'maths_b', 'maths_c', 'pcm_mat1', 'pcm_mat2', 'pcm_mat3', 'pcm_mat4']), ('Part 6: Science', ['science', 'physics_plus']), ('Part 7: Biology', ['neet_bio1', 'neet_bio2', 'neet_bio3', 'neet_bio4', 'neet_bio5']), ('Part 8: Commerce', ['accounts', 'cuet_acc', 'cuet_bst'])],
  
+    'ktet': [('Part 1: KTET Pattern and Kerala’s Approach to Teaching', ['ktet']),
+             ('Part 2: Child Development and Pedagogy', ['ctet_cdp1', 'ctet_cdp2']),
+             ('Part 3: Language I Malayalam and Language II English', ['malayalam', 'ctet_lang', 'english']),
+             ('Part 4: Mathematics', ['ctet_math', 'maths_a', 'maths_b']),
+             ('Part 5: Environmental Studies, Science and Social Science', ['ctet_evs', 'ctet_scisst', 'science'])],
+    'kerala-set': [('Part 1: SET Pattern and Paper I Guide', ['kset']),
+                   ('Part 2: Part A General Knowledge: Kerala', ['kerala']),
+                   ('Part 3: Part A General Knowledge: India', ['history', 'polity', 'economy', 'ga1', 'ga5', 'science', 'current']),
+                   ('Part 4: Part B Teaching Aptitude', ['ctet_cdp1', 'ctet_cdp2', 'ugc_p1a'])],
     'ctet': [('Part 1: Child Development and Pedagogy', ['ctet_cdp1', 'ctet_cdp2']),
              ('Part 2: Language I and II (English and Hindi)', ['ctet_lang', 'english', 'hindi']),
              ('Part 3: Mathematics', ['ctet_math', 'maths_a', 'maths_b']),
@@ -1589,6 +1610,32 @@ WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics 
     'General mental ability': ['General Mental Ability'],
     'Basic numeracy (Class 10 level), data interpretation (charts, graphs, tables, data sufficiency)': ['Basic Numeracy', 'Data Interpretation and Data Sufficiency'],
 }}
+WEB_SCOPE['kerala-set'] = 'Kerala SET Paper I (General Knowledge and Teaching Aptitude); Paper II is your postgraduate subject'
+WEB_SECTIONS['kerala-set'] = lambda k: k.startswith('Paper I ')
+WEB_COVER.update({
+ 'KTET': {
+  'Development, heredity and environment, socialisation; Piaget, Vygotsky and Kohlberg': ['KTET: Categories, Pattern and Qualifying Marks', 'Concept and Principles of Development', 'Heredity and Environment', 'Socialisation: Family, Teachers and Peers', "Piaget's Theory of Cognitive Development", "Vygotsky's Socio-cultural Theory", "Kohlberg's Theory of Moral Development"],
+  'Learning theories, motivation, intelligence and individual differences': ['Child-Centred and Progressive Education; Other Learning Theorists', 'Intelligence, Language and Thought, and Gender', 'How Children Think and Learn; Why Children Fail', "Basic Processes of Teaching and Learning; Children's Learning Strategies", 'Cognition, Emotions, Motivation and Factors in Learning'],
+  'Inclusive education and children with special needs': ['Inclusive Education: Concept, Laws and Classroom Practice', 'Children with Learning Difficulties, Impairments and Special Abilities'],
+  'Kerala curriculum approach: constructivism, critical pedagogy, issue-based learning': ["Kerala's Approach to Teaching: Constructivism, Critical Pedagogy and Issue-Based Learning"],
+  'Continuous evaluation, learning outcomes and portfolios': ['Continuous Evaluation, Learning Outcomes and Portfolios in Kerala Schools', 'Assessment for Learning: CCE and School-Based Assessment'],
+  'Language I: Malayalam comprehension, grammar, literature and language pedagogy': ['Teaching Malayalam: Language Pedagogy for KTET', 'Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics'],
+  'Language II: English comprehension, grammar and language pedagogy': ['Language Comprehension in CTET: Unseen Prose, Poems and Discourse', 'Language Acquisition and Language Learning', 'Listening, Speaking, Reading and Writing (LSRW)', 'Teaching Grammar, Methods and Approaches', 'Teaching–Learning Materials, Diverse Classrooms, Evaluation and Remedial Teaching'],
+  'Content up to the relevant classes and mathematics pedagogy': ['CTET Maths Content: Paper I and Paper II Checklists', 'Nature of Mathematics and Mathematical Thinking', 'Place of Mathematics in the Curriculum and the Language of Mathematics', 'Community Mathematics, Teaching Methods and Learning Materials', 'Evaluation, Diagnostic and Remedial Teaching in Mathematics'],
+  'EVS content and pedagogy (Category I); science or social science content and pedagogy (Category II)': ['EVS Content: Family and Friends (Relationships, Work and Play, Animals, Plants)', 'EVS Content: Food, Shelter, Water, Travel and Things We Make and Do', 'EVS Pedagogy: Concept, Scope and Approaches', 'EVS Pedagogy: Activities, Experimentation, CCE, Materials and Problems', 'CTET Science and Social Studies: Content Checklists (Classes 6–8)', 'Science Pedagogy: Nature of Science, Aims and Approaches', 'Social Studies Pedagogy: Concept, Nature and Approaches'],
+  'Adolescent psychology, learning theories and teacher aptitude': ['Adolescent Learners and Teacher Aptitude (Categories III and IV)']},
+ 'KSET': {
+  'History of India and Kerala, including the freedom struggle and the Kerala renaissance': ['Kerala SET: Pattern, Eligibility and Qualifying Marks', 'Paper I Part A: What General Knowledge Covers and How to Prepare', 'Ancient and Medieval Kerala', 'Travancore and Kochi', 'Renaissance and Social Reform Movements', 'Kerala after 1956', 'The Revolt of 1857', 'The National Movement, 1885–1919', 'The Gandhian Era, 1915–1947'],
+  'Geography of India and Kerala': ['Geography of Kerala', 'Indian Geography', 'River Systems', 'Conservation: Parks, Reserves and Wetlands'],
+  'Indian Constitution, governance and local government': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Kerala Governance and System of Administration', 'Schedules and Important Amendments'],
+  'Indian economy': ['Basic Concepts', 'Money and Banking', 'Government Finance and Taxes', 'Planning and Reforms'],
+  'General science': ['Health, Disease and Nutrition', 'The Human Body: Systems in Brief', 'Electricity', 'Scientists and Discoveries'],
+  'Current affairs': ['Categories Examiners Use', 'A Monthly Routine', 'Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'],
+  'The learner (adolescent), educational psychology and learning theories': ['Adolescent Learners and Teacher Aptitude (Categories III and IV)', 'Learner Characteristics and Factors Affecting Teaching', "Piaget's Theory of Cognitive Development", 'Cognition, Emotions, Motivation and Factors in Learning'],
+  'Teaching methods, skills and micro-teaching': ['Paper I Part B: Teaching Aptitude for Kerala SET', 'Teaching: Concept, Objectives and Levels', 'Methods of Teaching in Higher Education and Online Platforms'],
+  'Evaluation: validity, reliability, formative and summative': ['Teaching Support Systems and Evaluation in Higher Education', 'Assessment for Learning: CCE and School-Based Assessment'],
+  'Classroom communication and educational technology': ['Communication: Meaning, Types and Models', 'Effective and Classroom Communication; Barriers'],
+  'Education policy: NEP 2020, RTE Act': ['Inclusive Education: Concept, Laws and Classroom Practice', 'Paper I Part B: Teaching Aptitude for Kerala SET']}})
 # Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
 WEB_PYQ = {'upsc-prelims': dict(
     years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
@@ -1864,7 +1911,7 @@ def build_levels():
                 f'<tr><td><a href="/{SLUG[r["code"]]}/">{e(r["label"])}</a></td><td>{e(r.get("desc") or first_sentence(G[r["code"]]["about"]))}</td><td class="r">{rowage(r)}</td><td class="r">{pay_range(r["code"], r.get("posts"))}</td></tr>'
                 for r in rs) + '</tbody></table></div>'
         lower_html = f'<div class="panel"><h2>Also open to you (need a lower qualification)</h2><div style="margin-top:8px">{table(lower)}</div></div>' if lower else ''
-        best = max(rows, key=lambda r: max(pay_nums(pay_range(r['code'], r.get('posts')))))
+        best = max(rows, key=lambda r: max(pay_nums(pay_range(r['code'], r.get('posts'))) or [0]))
         faqs = [
             (f'Which government jobs can I get after {label}?', 'You can apply for ' + ', '.join(r['label'] for r in rows) + ', subject to age limits.'),
             (f'Which government job after {label} pays the most?', f'Among these exams, {best["label"]} has the highest starting basic pay ({pay_range(best["code"], best.get("posts"))}), before allowances.'),
@@ -2166,7 +2213,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -2608,6 +2655,16 @@ MOCKS = [
                    ('Language II: Hindi', 'ctet2_hin', 1, 0, None), ('Social Studies / Social Science', 'ctet2_sst', 1, 0, None)],
          setting='As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking. The Social Studies section has 60 questions on history, geography, social and political life, and pedagogy.',
          qual=dict(pct=60, text='CTET qualifying mark is 60% (90 of 150) for General candidates; reserved categories usually get 55% (82 of 150).')),
+    dict(slug='ktet-category-1-mock-test-1', code='KTET', title='KTET Category I (Lower Primary): Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Child Development and Pedagogy', 'ktet_cdp', 1, 0, None), ('Mathematics', 'ctet1_mat', 1, 0, None), ('Environmental Studies', 'ctet1_evs', 1, 0, None),
+                   ('Language I: Malayalam', 'ktet_mal', 1, 0, None), ('Language II: English', 'ctet1_eng', 1, 0, None)],
+         setting='As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking, and you can move freely between sections. Language I is Malayalam and Language II is English, the most common choice. The Mathematics, EVS and English sections share questions with the CTET Paper I mock.',
+         qual=dict(pct=60, text='KTET qualifying mark is 60% (90 of 150) for general candidates and 55% (82 of 150) for OBC, SC, ST and differently abled candidates.')),
+    dict(slug='kerala-set-paper-1-mock-test-1', code='KSET', title='Kerala SET Paper I (General Knowledge and Teaching Aptitude): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Part A: General Knowledge (Kerala)', 'kset_gk', 1, 0, None), ('Part A: General Knowledge', 'kl_gk1', 1, 0, None), ('Part A: General Science', 'kl_sci', 1, 0, None),
+                   ('Part B: Teaching Aptitude', 'kset_ta', 1, 0, None), ('Part B: Teaching and Research Aptitude', 'ugc_p1', 1, 0, None)],
+         setting='As in the real Paper I: 120 questions of one mark each in 120 minutes, 60 in Part A (General Knowledge) and 60 in Part B (Teaching Aptitude). Some Part A questions are shared with the Kerala PSC mock, and 50 Part B questions with the UGC NET Paper I mock.',
+         qual=dict(pct=40, text='To pass SET, a general candidate needs 40% in Paper I (48 of 120) and in Paper II, and 48% over both papers. OBC (NCL): 35% each and 45% overall; SC, ST and differently abled: 35% each and 40% overall.')),
     dict(slug='rrb-ntpc-graduate-cbt-1-mock-test-1', code='NTPC', title='RRB NTPC Graduate Level CBT 1: Full Mock Test 1', mins=90, sectional=False,
          sections=[('General Awareness', 'ntpc_ga', 1, 1 / 3, None), ('Mathematics', 'ntpc_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'ntpc_rsn', 1, 1 / 3, None)],
          setting='As in the real exam: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections.',
