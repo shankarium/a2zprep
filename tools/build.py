@@ -3238,6 +3238,7 @@ def build_school():
             cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
         else:
             cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
+    cells += '<div><h3>Kerala SCERT Class 10</h3><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
@@ -3256,7 +3257,7 @@ def build_school():
             return '<div class="chlist">' + ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
         others = ' · '.join(f'<a href="/school/class-{o}/">Class {o}</a>' for o in sorted(CL) if o != c)
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}</p></div>{BOARDCTA if c == 10 else ''}
+<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}{' · <a href="/school/kerala-class-10/">Kerala SCERT Class 10 (SSLC)</a>' if c == 10 else ''}</p></div>{BOARDCTA if c == 10 else ''}
 <div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}</div>
 <div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}</div>
 </div></section>{prog_js}'''
@@ -3294,6 +3295,83 @@ def build_school():
                                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}'), (path, f'{name}: {t}')], nav='/school/'))
 
 
+KER_W = {  # SSLC 2026 unit weightage (scores) published by SCERT Kerala
+    'maths': {'arithmetic-sequences': 7, 'circles-and-angles': 7, 'arithmetic-sequences-and-algebra': 8, 'mathematics-of-chance': 5, 'second-degree-equations': 4, 'trigonometry': 8, 'coordinates': 5, 'tangents': 7, 'polynomials-and-equations': 4, 'circles-and-lines': 5, 'geometry-and-algebra': 8, 'solids': 6, 'statistics': 6},
+    'physics': {'sound-waves': 6, 'lenses': 5, 'world-of-colours-and-vision': 6, 'magnetic-effect-of-electric-current': 6, 'electric-energy': 6, 'electromagnetic-induction': 6, 'mechanical-advantage': 5},
+    'chemistry': {'nomenclature-and-isomerism': 6, 'reactions-of-organic-compounds': 5, 'periodic-table-and-electron-configuration': 6, 'gas-laws-and-mole-concept': 6, 'electrochemistry': 5, 'metals': 5, 'compounds-of-industrial-importance': 7},
+    'biology': {'genetics-of-life': 6, 'paths-of-evolution': 8, 'behind-sensations': 7, 'chemoreception-in-organisms': 7, 'immunity-and-healthcare': 7, 'biology-and-technology': 5}}
+KER_ANIM = {'arithmetic-sequences': 'arithmetic-progressions', 'second-degree-equations': 'quadratic-equations', 'trigonometry': 'trigonometry', 'coordinates': 'coordinate-geometry',
+            'tangents': 'circles', 'solids': 'surface-areas-and-volumes', 'statistics': 'statistics', 'mathematics-of-chance': 'probability', 'polynomials-and-equations': 'polynomials',
+            'lenses': 'light', 'magnetic-effect-of-electric-current': 'magnetic-effects', 
+            'genetics-of-life': 'heredity',}
+KER_WSRC = 'https://xylemlearning.com/news/kerala-sslc-subject-wise-weightage-2026/'
+
+
+def build_kerala():
+    """Kerala SCERT Class 10 (SSLC): Maths, Physics, Chemistry, Biology lessons from the new textbooks, with practice."""
+    import hashlib, sys as _s
+    SD = os.path.join(TOOLS, 'school'); _s.path.insert(0, SD)
+    import kerala10 as KM, kerala10s as KS
+    from beautify import beautify, stats
+    jsf = sorted(f for f in os.listdir(SD) if f.endswith('.js'))
+    for f in jsf: shutil.copy(os.path.join(SD, f), os.path.join(ROOT, 'school', f))
+    ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
+    C = '/school/kerala-class-10/'
+    SUBJ = [('maths', 'Mathematics', KM.MATHS, KM.MBOOK, 'k10m', 'SCHK10M', 80), ('physics', 'Physics', KS.PHYSICS, KM.PBOOK, 'k10s', 'SCHK10S', 40),
+            ('chemistry', 'Chemistry', KS.CHEMISTRY, KM.CBOOK, 'k10s', 'SCHK10S', 40), ('biology', 'Biology', KS.BIOLOGY, KM.BBOOK, 'k10s', 'SCHK10S', 40)]
+    sections = ''
+    for sub, name, chs, book, pre, var, tot in SUBJ:
+        rows = ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)} <span class="kw">SSLC weightage: {KER_W[sub][sl]} of {tot}</span></small></a>' for sl, n, t, sm, _ in chs)
+        sections += f'<div><h2 id="{sub}">{name}</h2><p class="muted small">{e(book)} · {len(chs)} chapters</p><div class="chlist">{rows}</div></div>'
+    prog_js = """<script>document.querySelectorAll('[data-sch]').forEach(function(a){try{var v=JSON.parse(localStorage.getItem('a2z-sch-'+a.getAttribute('data-sch'))||'null');if(v&&v.a){var s=document.createElement('span');s.className='chdone';s.textContent='✓ '+v.a+' practised';a.appendChild(s)}}catch(e){}})</script>"""
+    tabs = ''.join(f'<a href="#{x[0]}">{x[1]}</a>' for x in SUBJ)
+    faqs = [('Does this follow the new Kerala SCERT Class 10 textbooks?', 'Yes. The chapters follow the new SCERT Standard X textbooks introduced from 2025: Mathematics (13 chapters), Physics (7), Chemistry (7) and Biology (6), in the same order and with the same chapter names as Parts 1 and 2 of the books.'),
+            ('What is the SSLC weightage of each chapter?', 'Each chapter shows its score in the SSLC 2026 unit weightage published by SCERT Kerala: Mathematics out of 80, and Physics, Chemistry and Biology out of 40 each. Check SCERT’s weightage for the 2027 exam when it is published.'),
+            ('Is it in Malayalam medium?', 'The lessons are in English. Scientific terms are the same as in the English medium textbook.'),
+            ('Is it free?', 'Yes. Every lesson and practice question is free, with no sign-up. Your practice progress is saved in your browser.')]
+    fq, fld = faq_block(faqs)
+    body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Kerala syllabus · SSLC</p><h1>Kerala SCERT Class 10 Maths and Science</h1>'
+            '<p class="lead">All 33 chapters of the new SCERT Standard X textbooks: Mathematics, Physics, Chemistry and Biology. Each chapter has a short lesson with diagrams, a worked example, common mistakes and practice questions with step-by-step solutions.</p>'
+            f'</div><nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{sections}'
+            '<div class="panel"><h2>How to use this for the SSLC exam</h2><ul class="clean" style="margin-top:8px"><li>Read the lesson alongside your textbook chapter: it explains the ideas in simple steps; it does not replace the textbook activities.</li><li>Practise until you reach level 3 in each chapter. The questions get harder as you get them right.</li><li>Give more time to chapters with higher weightage, but do not skip any: every chapter has questions in the exam.</li></ul>'
+            f'<p class="small muted" style="margin-top:8px">Chapter weightage: SSLC 2026 unit weightage published by SCERT Kerala (<a href="{KER_WSRC}" rel="nofollow noopener" target="_blank">as reproduced here</a>). Lessons and questions are written by A2Z Prep; they are not copied from the textbook.</p></div>'
+            f'{fq}<div data-share="Free Kerala SCERT Class 10 (SSLC) Maths, Physics, Chemistry and Biology lessons with practice: https://www.a2zprep.in{C}" data-lead="Share with your SSLC classmates."></div></div></section>{prog_js}')
+    write(C, page(C, 'Kerala SCERT Class 10 (SSLC) Maths, Physics, Chemistry, Biology: Free Lessons | A2Z Prep',
+                  'Free lessons and practice for all 33 chapters of the new Kerala SCERT Class 10 textbooks: Mathematics, Physics, Chemistry and Biology, with SSLC chapter weightage.',
+                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, 'Kerala Class 10')], jsonld=[fld], nav='/school/'))
+    for sub, name, chs, book, pre, var, tot in SUBJ:
+        for i, (sl, n, t, sm, html_) in enumerate(chs):
+            path = f'{C}{sub}/{sl}/'
+            prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
+            nav_ = '<div class="chnav">' + (f'<a href="{C}{sub}/{prv[0]}/">← Chapter {prv[1]}: {e(prv[2])}</a>' if prv else '<span></span>') + (f'<a href="{C}{sub}/{nxt[0]}/">Chapter {nxt[1]}: {e(nxt[2])} →</a>' if nxt else f'<a href="{C}#{sub}">All {name} chapters →</a>') + '</div>'
+            pretty, toc = beautify(html_); mins, nfig = stats(html_)
+            an = KER_ANIM.get(sl)
+            if an:
+                toc = [('watch', 'Watch')] + list(toc)
+                pretty = pretty.replace('<h2 class="sh" id="learn"', '<h2 class="sh" id="watch"><span class="si" aria-hidden="true">🎬</span>Watch it happen</h2><div class="anim" data-anim="' + an + '"><p class="muted">Loading animation…</p></div><h2 class="sh" id="learn"', 1)
+            chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc) + '<a href="#practice" class="go">Practise →</a>'
+            subcls = 'maths' if sub == 'maths' else 'science'
+            libs = f'<script src="/school/mlib.js?v={ver}"></script>' + (f'<script src="/school/c10m.js?v={ver}"></script>' if sub == 'maths' else '')
+            plural = 's' if nfig != 1 else ''
+            figs = f'<span>🖼 {nfig} diagram{plural}</span>' if nfig else ''
+            body = (f'<section><div class="wrap lesson-sec sub-{subcls}"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t">'
+                    f'<p class="ch-e">Kerala SCERT Class 10 · {name}</p><h1>{e(t)}</h1><p class="ch-s">{e(sm)}</p>'
+                    f'<p class="ch-m"><span>⏱ {mins} min read</span>{figs}<span>📝 SSLC weightage {KER_W[sub][sl]}/{tot}</span><span>🎯 practice with solutions</span></p></div></div>'
+                    f'<nav class="ctoc" aria-label="On this page">{chips}</nav>{pretty}'
+                    f'<p class="small muted src">Follows the chapter “{e(t)}” of the {e(book)}. Explanations and questions are written by A2Z Prep.</p>'
+                    '<h2 class="sh" id="practice"><span class="si" aria-hidden="true">🎯</span>Practise this chapter</h2>'
+                    '<p class="muted sp-intro">Questions get harder when you get 4 of the last 5 right, and easier after 2 misses in a row. Stuck? Tap <b>Show solution</b>.</p>'
+                    '<div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>'
+                    '<div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>'
+                    '<div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>'
+                    f'<div data-share="Free Kerala SCERT Class 10 {name} lesson with practice: {e(t)} https://www.a2zprep.in{path}" data-lead="Share this chapter with your classmates."></div>'
+                    f'{nav_}</div></section>'
+                    f'{libs}<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:\'{pre}-{sl}\'}},window.{var}[\'{sl}\']);</script><script src="/school/school.js?v={ver}"></script>'
+                    + (f'<script src="/school/anim.js?v={ver}"></script><script src="/school/anim10{"m" if sub == "maths" else "s"}.js?v={ver}"></script>' if an else ''))
+            write(path, page(path, f'{t}: Kerala SCERT Class 10 {name} Lesson and Practice | A2Z Prep', f'Kerala SCERT Class 10 {name} Chapter {n}, {t}: {sm} Free lesson with diagrams, practice questions and solutions for SSLC.',
+                             body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, 'Kerala Class 10'), (path, f'{name}: {t}')], nav='/school/'))
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -3304,6 +3382,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala()
     build_meta()
     print(f'Built {len(PAGES)} pages')
