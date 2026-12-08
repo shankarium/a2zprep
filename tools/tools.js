@@ -115,3 +115,22 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'
   lang.addEventListener('change',list);pas.addEventListener('change',reset);dur.addEventListener('change',reset);list();
 })();
 })();
+
+/* in-hand salary calculator */
+(function(){var box=document.querySelector('[data-tool="salary"]');if(!box)return;var D=JSON.parse(document.getElementById('sl-data').textContent),$=function(i){return document.getElementById(i)};
+var lv=$('sl-lv');lv.innerHTML=D.levels.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===6?' selected':'')+'>Level '+l[0]+' (₹'+l[1].toLocaleString('en-IN')+'): '+l[2]+'</option>'}).join('');
+var r=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+function run(){var L=D.levels.find(function(l){return l[0]===+lv.value}),y=Math.max(0,Math.min(35,+$('sl-y').value||0)),b=L[1];for(var i=0;i<y;i++)b=Math.round(b*1.03/100)*100;
+var da=b*D.da/100,hra=b*(+$('sl-c').value)/100,big=$('sl-t').value==='1',lvl=L[0],ta=lvl<=2?(big?1350:900):lvl<=8?(big?3600:1800):(big?7200:3600),tada=ta*D.da/100,gross=b+da+hra+ta+tada,
+nps=(b+da)*(+$('sl-n').value)/100,gis=lvl<=5?30:lvl<=9?60:120,net=gross-nps-gis;
+$('sl-res').innerHTML='<div class="tw"><table><tbody><tr><td>Basic pay</td><td class="r num">'+r(b)+'</td></tr><tr><td>DA ('+D.da+'%)</td><td class="r num">'+r(da)+'</td></tr><tr><td>HRA</td><td class="r num">'+r(hra)+'</td></tr><tr><td>Transport allowance + DA on it</td><td class="r num">'+r(ta+tada)+'</td></tr><tr><th>Gross salary</th><th class="r num">'+r(gross)+'</th></tr><tr><td>Pension deduction (NPS/UPS)</td><td class="r num">− '+r(nps)+'</td></tr><tr><td>Group insurance (CGEGIS)</td><td class="r num">− '+r(gis)+'</td></tr><tr><th>In-hand per month (before income tax)</th><th class="r num">'+r(net)+'</th></tr></tbody></table></div><p class="small muted">About '+r(net*12)+' a year in hand, '+r(gross*12)+' gross. Estimate only; your pay slip may differ slightly.</p>'}
+box.addEventListener('input',run);box.addEventListener('change',run);run()})();
+
+/* marks percentage calculator */
+(function(){var box=document.querySelector('[data-tool="pct"]');if(!box)return;var rows=document.getElementById('pc-rows'),$=function(i){return document.getElementById(i)};
+function add(n){var d=document.createElement('div');d.className='tgrid pc-row';d.innerHTML='<label class="f">Subject or paper<input type="text" placeholder="e.g. Maths" value="'+(n||'')+'"></label><label class="f">Marks obtained<input type="number" min="0" step="0.01" inputmode="decimal"></label><label class="f">Maximum marks<input type="number" min="1" step="0.01" value="100" inputmode="decimal"></label>';rows.appendChild(d)}
+function run(){var o=0,m=0,n=0;rows.querySelectorAll('.pc-row').forEach(function(r){var a=r.querySelectorAll('input'),x=parseFloat(a[1].value),y=parseFloat(a[2].value);if(!isNaN(x)&&y>0){o+=x;m+=y;n++}});
+if(!m){$('pc-res').textContent='Enter the marks you got and the maximum marks.';$('pc-need').textContent='';return}var p=o/m*100;
+$('pc-res').innerHTML='<b>'+p.toFixed(2)+'%</b> ('+o+' out of '+m+(n>1?' across '+n+' subjects':'')+')';var t=parseFloat($('pc-t').value);
+if(!isNaN(t)){var need=Math.ceil(t/100*m*100)/100;$('pc-need').innerHTML=o>=need?'You are above '+t+'% by '+(o-need).toFixed(2).replace(/\.00$/,'')+' marks.':'You need <b>'+need+'</b> marks in total for '+t+'%: '+(need-o).toFixed(2).replace(/\.00$/,'')+' more than now.'}}
+add('Paper 1');$('pc-add').addEventListener('click',function(){add('');run()});box.addEventListener('input',run);run()})();

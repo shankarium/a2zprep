@@ -2065,7 +2065,18 @@ TOOLS_LIST = [
     ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
     ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
     ('/tools/typing-test/', 'Typing Speed Test (SSC Pattern)', 'Free English and Hindi typing test with speed in words per minute, key depressions per hour and accuracy, checked against SSC standards.', 'typing'),
+    ('/tools/in-hand-salary-calculator/', 'Govt Job In-Hand Salary Calculator', 'Gross and in-hand monthly salary for any 7th Pay Commission level (SSC, Railway, Defence and central jobs) with the current DA, HRA by city and transport allowance.', 'salary'),
+    ('/tools/percentage-calculator/', 'Marks Percentage Calculator', 'Turn marks into a percentage for one paper or many subjects, and see the marks you need for a target percentage.', 'pct'),
 ]
+
+# 7th CPC pay matrix: first cell of each level (Rs per month). DA rate checked against Cabinet decision reported 2026 (60% -> 63% from 1 July 2026).
+SAL = dict(da=63, da_from='1 July 2026', da_src=['Union Cabinet decision, reported by Deccan Chronicle', 'https://www.deccanchronicle.com/amp/nation/centre-announces-3-da-hike-for-central-govt-employees-pensioners-ahead-of-diwali-1999615'],
+           levels=[[1, 18000, 'MTS, Group D, Agniveer-level central posts'], [2, 19900, 'LDC/JSA, Railway NTPC 12th-level clerks, ALP'], [3, 21700, 'SSC GD Constable, Railway technician (some grades)'],
+                   [4, 25500, 'DEO, Senior clerk'], [5, 29200, 'NTPC Senior Clerk/Commercial Apprentice, accountant posts'], [6, 35400, 'SSC CGL Assistant, Railway Station Master, Delhi Police SI'],
+                   [7, 44900, 'SSC CGL Inspector (Income Tax, CBIC), Assistant Section Officer'], [8, 47600, 'Assistant Audit Officer, Assistant Section Officer (CSS)'],
+                   [9, 53100, 'Assistant Accounts Officer, DSP-level posts'], [10, 56100, 'Group A entry: UPSC CSE (IAS/IPS/IRS), ESE, CAPF AC'], [11, 67700, 'Senior time scale (Group A, after 4 years)'],
+                   [12, 78800, 'Junior administrative grade'], [13, 123100, 'Selection grade / Director'], [14, 144200, 'Joint Secretary level']],
+           tpta=['Hyderabad', 'Patna', 'Delhi', 'Ahmedabad', 'Surat', 'Bengaluru', 'Kochi', 'Kozhikode', 'Indore', 'Greater Mumbai', 'Nagpur', 'Pune', 'Jaipur', 'Chennai', 'Coimbatore', 'Ghaziabad', 'Kanpur', 'Lucknow', 'Kolkata'])
 
 RS_PRESETS = [
     dict(n='IBPS / SBI: Photograph (200 × 230 px, 20–50 KB)', w=200, h=230, min=20, max=50, note='IBPS and SBI also capture a live photo during the application; this upload is the passport-size photo.'),
@@ -2234,6 +2245,40 @@ def build_tools():
                'Typing Speed Test for SSC CHSL, CGL (English and Hindi) | A2Z Prep',
                'Free typing speed test in English and Hindi with SSC CHSL and CGL standards: words per minute, key depressions per hour and accuracy.')
     # index
+    # 6 salary
+    body = f'''<div class="panel tool" data-tool="salary"><div class="tgrid">
+<label class="f">Pay level<select id="sl-lv"></select></label>
+<label class="f">Years of service (annual 3% increments)<input id="sl-y" type="number" value="0" min="0" max="35"></label>
+<label class="f">City class for HRA<select id="sl-c"><option value="30">X: Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Pune, Ahmedabad (30%)</option><option value="20">Y: other big cities and state capitals (20%)</option><option value="10" selected>Z: all other places (10%)</option><option value="0">No HRA (government quarters provided)</option></select></label>
+<label class="f">Transport allowance city<select id="sl-t"><option value="1">One of the 19 big cities (higher rate)</option><option value="0" selected>Any other place</option></select></label>
+<label class="f">Pension scheme deduction<select id="sl-n"><option value="10">NPS/UPS: 10% of basic + DA</option><option value="0">None</option></select></label></div>
+<div class="tres" id="sl-res" aria-live="polite"></div>
+<script type="application/json" id="sl-data">{js(SAL)}</script></div>
+<div class="panel"><h2>How the salary is worked out</h2><ul class="clean" style="margin-top:8px"><li><b>Basic pay</b>: the first cell of your level in the 7th Pay Commission matrix, plus one 3% increment for each year of service (rounded to the nearest ₹100, as in the matrix).</li>
+<li><b>Dearness allowance (DA)</b>: {SAL["da"]}% of basic pay from {SAL["da_from"]}. It is revised every January and July.</li>
+<li><b>House rent allowance (HRA)</b>: 30%, 20% or 10% of basic pay for X, Y and Z cities (the rates that apply once DA has crossed 50%), and nothing if you live in government quarters.</li>
+<li><b>Transport allowance (TA)</b>: ₹1,350/₹900 a month for levels 1–2, ₹3,600/₹1,800 for levels 3–8 and ₹7,200/₹3,600 for level 9 and above (big cities/other places), plus DA on it.</li>
+<li><b>Deductions</b>: 10% of basic + DA to NPS (or the Unified Pension Scheme), and a small group insurance amount. Income tax and state professional tax depend on your other income and state, so they are not deducted here.</li></ul>
+<p class="small muted" style="margin-top:8px">DA source: <a href="{SAL["da_src"][1]}" rel="nofollow noopener" target="_blank">{SAL["da_src"][0]}</a>. Railway, Defence and some departments pay extra allowances (risk, uniform, overtime, field) that are not included. When the 8th Pay Commission is implemented, every figure here will change.</p></div>'''
+    _tool_page('/tools/in-hand-salary-calculator/', 'In-hand salary calculator', 'Government Job In-Hand Salary Calculator (7th Pay Commission)',
+               f'Pick the pay level of your post (SSC CGL, CHSL, MTS, GD, Railway NTPC, Group D, UPSC and other central government jobs) to see the basic pay, DA at the current {SAL["da"]}%, HRA for your city, transport allowance and the in-hand amount after the pension deduction.', body,
+               [('What is the in-hand salary of SSC CGL?', 'It depends on the post. Assistant posts are at Level 6 (basic ₹35,400) and Inspector posts at Level 7 (basic ₹44,900). Pick the level in the calculator and your city class to see gross and in-hand pay with the current DA.'),
+                ('What is the current DA for central government employees?', f'{SAL["da"]}% of basic pay, effective {SAL["da_from"]}. DA is revised twice a year, from January and from July.'),
+                ('Why is my in-hand pay less than the gross?', 'About 10% of basic pay plus DA goes to the pension scheme (NPS or UPS), and a small amount to group insurance. Income tax and professional tax, where they apply, come on top.')],
+               'In-Hand Salary Calculator: SSC, Railway, Central Govt (7th CPC, DA 63%) | A2Z Prep',
+               f'Free in-hand salary calculator for central government jobs: basic pay by pay level, DA at {SAL["da"]}%, HRA for X/Y/Z cities, transport allowance and NPS deduction for SSC CGL, CHSL, MTS, GD, RRB NTPC and more.')
+    # 7 percentage
+    body = '''<div class="panel tool" data-tool="pct"><div class="pc-rows" id="pc-rows"></div>
+<div class="btns" style="margin-top:8px"><button type="button" class="btn ghost" id="pc-add">Add a subject</button></div>
+<div class="tres" id="pc-res" aria-live="polite"></div>
+<div class="tgrid" style="margin-top:14px"><label class="f">Target percentage<input id="pc-t" type="number" value="60" min="0" max="100" step="0.01"></label></div>
+<p class="tres" id="pc-need" aria-live="polite"></p></div>'''
+    _tool_page('/tools/percentage-calculator/', 'Percentage calculator', 'Marks Percentage Calculator',
+               'Enter your marks for one paper or for each subject to get the percentage, and see how many marks you need for a target such as 60% (common for eligibility) or 33% (pass marks).', body,
+               [('How do I calculate the percentage of marks?', 'Percentage = (marks obtained ÷ maximum marks) × 100. For several subjects, add all marks obtained and divide by the total maximum marks; do not average the subject percentages if the maximum marks differ.'),
+                ('Is percentage the same as percentile?', 'No. A percentage is your marks out of 100. A percentile tells you what share of candidates scored at or below you, so a 90 percentile means you did better than about 90% of candidates.')],
+               'Marks Percentage Calculator (Subject-wise) | A2Z Prep',
+               'Free marks percentage calculator for board exams, degree marks and exam eligibility: subject-wise total, overall percentage and marks needed for a target percentage.')
     cards = ''.join(f'<a class="card toolcard" href="{u}"><h2>{e(n)}</h2><p class="muted">{e(d)}</p><span class="small">Open the tool →</span></a>' for u, n, d, _ in TOOLS_LIST)
     body = (f'<section><div class="wrap stack"><div><p class="eyebrow">Free tools</p><h1>Free Tools for Exam Aspirants</h1>'
             f'<p class="lead">Quick tools for the jobs every aspirant has to do: resize your photo for the form, check your exact age and eligibility, convert CGPA, calculate your score from the answer key, estimate your JEE rank and practise typing. Free, no sign-up, and everything runs in your browser.</p></div>'
