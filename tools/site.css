@@ -827,3 +827,8 @@ details.mk-passage{max-height:none}
 .ch-m .cdown{background:rgba(255,255,255,.18);color:#fff}
 .boardcta{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c2255c,#e8590c);border-radius:18px;padding:14px 18px}
 .boardcta>span:first-child{font-size:1.8rem}.boardcta b{display:block;font-size:1.08rem}.boardcta small{opacity:.92}
+/* mock test + study material links under each exam */
+.plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;width:100%}
+.plinks a{font-size:.82rem;font-weight:600;text-decoration:none;padding:3px 10px;border-radius:99px;background:var(--navy-soft);color:var(--navy);white-space:nowrap}
+.plinks a:hover{background:var(--navy);color:#fff}
+.dnext li .plinks{margin-top:4px}

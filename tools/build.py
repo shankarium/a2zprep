@@ -586,6 +586,12 @@ SCORE = ('<div class="score" id="score" aria-live="polite"><span>Attempted <b id
          '<button class="btn ghost" id="sc-reset" type="button" style="padding:2px 10px">Reset</button></div>')
 
 # ---------------------------------------------------------------- exam card
+def prep_links(k, cls='plinks'):
+    """Mock test and study material links for an exam, shown wherever the exam is listed (only those that exist)."""
+    a = (f'<a href="{MOCK_OF[k]}">📝 Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}">📖 Study material</a>' if k in BOOKS else '')
+    return f'<span class="{cls}">{a}</span>' if a else ''
+
+
 def exam_card(k):
     g = G[k]
     badge = 'badge' if g['q'] == 'grad' else 'badge t12'
@@ -593,7 +599,7 @@ def exam_card(k):
     return f'''<article class="card"><div class="top"><h3><a href="/{SLUG[k]}/">{SHORT[k]}</a></h3><span class="{badge}">{ex_qual(k)}</span></div>
 <p>{e(first_sentence(g['about']))}</p>
 <dl class="kv"><div><dt>Age</dt><dd>{agestr(g)}</dd></div><div><dt>Starting pay</dt><dd>{pay_range(k).split('–')[0]}+</dd></div><div><dt>Vacancies</dt><dd>{e(vac)}</dd></div></dl>
-<div class="links"><a class="pri" href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; practice</a></div></article>'''
+<div class="links"><a class="pri" href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; practice</a>{''.join(re.findall(r'<a [^>]*>.*?</a>', prep_links(k)))}</div></article>'''
 
 
 def find_json():
@@ -601,11 +607,12 @@ def find_json():
     for r in FIND:
         rows.append(dict(code=r['code'], label=r['label'], q=r['q'], min=r['min'], max=r['max'] if r['max'] is not None else 99, nomax=r['max'] is None,
                          desc=e(r.get('desc') or first_sentence(G[r['code']]['about'])),
-                         pay=pay_range(r['code'], r.get('posts')), url=f'/{SLUG[r["code"]]}/'))
+                         pay=pay_range(r['code'], r.get('posts')), url=f'/{SLUG[r["code"]]}/', mock=MOCK_OF.get(r['code'], ''), book=BOOKS.get(r['code'], '')))
     return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
 
 
-FINDER = '''<div class="panel finder" id="finder">
+def finder():
+    return '''<div class="panel finder" id="finder">
 <form id="finder-form">
 <label class="f" for="f-qual">Highest qualification<select id="f-qual"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
 <label class="f" for="f-dob">Date of birth<input id="f-dob" type="date"></label>
@@ -630,7 +637,7 @@ def up_row(u, show_exam=True, links=False):
     ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
     return (f'<li class="uprow"{fattr(u["code"], u)}><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
             f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a>'
-            f'{uplinks(u["code"]) if links else ""}</div></li>')
+            f'{uplinks(u["code"]) if links else prep_links(u["code"])}</div></li>')
 
 
 def uplinks(k):
@@ -821,7 +828,7 @@ def build_home():
         return w.strip()
     def nxt(pred, n=3):
         rows = [u for u in sorted(UPC, key=lambda u: u['d']) if pred(u['code'])][:n]
-        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b></li>' for u in rows) + '</ul>') if rows else ''
+        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b>{prep_links(u["code"])}</li>' for u in rows) + '</ul>') if rows else ''
     sch_live = [c for c in range(6, 10) if os.path.exists(os.path.join(TOOLS, 'school', f'class{c}.py'))] + [10]
     sch_chips = ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live)
     nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
@@ -1812,7 +1819,7 @@ def build_levels():
     links = ''.join(f'<a class="chip" href="/{s}/">Jobs after {dict(zip(LEVELS, ["10th", "12th", "graduation"]))[lv]}</a>' for lv, (s, _) in LEVELS.items())
     body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Eligibility checker</p><h1>Government Exam Eligibility Checker</h1>
 <p class="lead">Enter your qualification, age and category to see which government exams you can apply for, what each job is and what it pays.</p>
-<p class="updated">Last updated {UPDATED}</p></div>{FINDER}<div class="chips">{links}</div></div></section>'''
+<p class="updated">Last updated {UPDATED}</p></div>{finder()}<div class="chips">{links}</div></div></section>'''
     write('/eligibility-checker/', page('/eligibility-checker/', 'Govt Exam Eligibility Checker | A2Z Prep',
                                         'Free eligibility checker: enter your qualification, age and category to see which SSC, Railway, Bank, Teaching, Defence and State exams you can apply for.',
                                         body, crumbs=[('/', 'Home'), ('/eligibility-checker/', 'Eligibility checker')], nav='/eligibility-checker/'))
@@ -1829,7 +1836,7 @@ def ent_card(k):
     return f'''<article class="card"><div class="top"><h3><a href="/{x["slug"]}/">{e(x["short"])}</a></h3><span class="badge{' t12' if x['level'] == '12' else ''}">{e(x.get('badge') or x['stream'].split(' (')[0])}</span></div>
 <p>{e(first_sentence(x['forwhat']))}</p>
 <dl class="kv"><div><dt>Conducted by</dt><dd>{e(x["body"].split(" (")[0].replace("Consortium of National Law Universities", "NLU Consortium").replace("National Board of Examinations in Medical Sciences", "NBEMS"))}</dd></div><div><dt>Mode</dt><dd>{e(x["mode"].split(" (")[0])}</dd></div><div><dt>Next</dt><dd>{e(ent_next(k))}</dd></div></dl>
-<div class="links"><a class="pri" href="/{x["slug"]}/">Exam guide</a><a href="/{x["slug"]}/#pattern">Pattern &amp; syllabus</a></div></article>'''
+<div class="links"><a class="pri" href="/{x["slug"]}/">Exam guide</a><a href="/{x["slug"]}/#pattern">Pattern &amp; syllabus</a>{''.join(re.findall(r'<a [^>]*>.*?</a>', prep_links(k)))}</div></article>'''
 
 
 def ent_cat():
@@ -2620,7 +2627,7 @@ def build_cutoffs():
                   f'<div class="tscroll"><table><thead><tr><th>Category</th><th class="r">Cut-off</th></tr></thead><tbody>{rows}</tbody></table></div>'
                   f'<p class="small muted" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p>'
                   f'<p class="small" style="margin-top:6px"><a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card, answer key and result</a> · <a href="/{SLUG[k]}/syllabus/">Syllabus and pattern</a>'
-                  + (f' · <a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + '</p>'
+                  + (f' · <a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f' · <a href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</p>'
                   + (f'<p class="small" style="margin-top:4px"><b>Previous papers:</b> {ppl}</p>' if ppl else '') + '</div>')
     toc = ''.join(f'<a href="#{SLUG[k]}">{e(SHORT[k])}</a>' for k in ks)
     body = f"""<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Previous year cut-offs</p><h1>Previous Year Cut-Off Marks for SSC, UPSC and Bank Exams</h1>
@@ -2760,7 +2767,8 @@ def build_latest():
         off = UPD.get(k, {}).get('official')
         upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card and result page</a>' if k in UPD else ''
         offl = f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Official site</a>' if off else ''
-        links = ' · '.join(x for x in (upd, offl, extra) if x)
+        pl = re.findall(r'<a [^>]*>.*?</a>', prep_links(k))
+        links = ' · '.join(x for x in [upd, offl] + [x for x in pl if not (extra and 'mock' in x)] + [extra] if x)
         return (f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
                 f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small">{links}</p>' if links else '') + '</li>')
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)

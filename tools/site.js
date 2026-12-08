@@ -120,7 +120,7 @@
       }).sort(function(a,b){return b.ok-a.ok});
       var n=rows.filter(function(x){return x.ok}).length;
       $('#f-sum').textContent=n?('You can apply for '+n+' of '+D.length+' exam routes as a '+QL[qual]+' aged '+age+'.'):'None of these fit yet. The reasons are shown below; more open up after your next qualification.';
-      $('#f-res').innerHTML=rows.map(function(x){var r=x.r;return '<div class="fcard'+(x.ok?'':' no')+'"><div class="top"><b>'+r.label+'</b><span class="st '+(x.ok?'y':'n')+'">'+(x.ok?'You can apply':'Not eligible')+'</span></div><p>'+r.desc+'</p><p class="small">Starting pay <b>'+r.pay+'</b> · '+x.why+'</p><a href="'+r.url+'">Read the exam guide →</a></div>'}).join('');
+      $('#f-res').innerHTML=rows.map(function(x){var r=x.r;return '<div class="fcard'+(x.ok?'':' no')+'"><div class="top"><b>'+r.label+'</b><span class="st '+(x.ok?'y':'n')+'">'+(x.ok?'You can apply':'Not eligible')+'</span></div><p>'+r.desc+'</p><p class="small">Starting pay <b>'+r.pay+'</b> · '+x.why+'</p><p class="plinks"><a href="'+r.url+'">Exam guide →</a>'+(r.mock?'<a href="'+r.mock+'">📝 Free mock test</a>':'')+(r.book?'<a href="'+r.book+'">📖 Study material</a>':'')+'</p></div>'}).join('');
     };
     ['#f-qual','#f-age','#f-cat','#f-dob','#f-on'].forEach(function(s){$(s).addEventListener('input',run)});$('#f-age').addEventListener('input',function(){$('#f-dob').value=''});
     var sp=new URLSearchParams(location.search),p=sp.get('q'),pd=sp.get('dob'),pc=sp.get('cat');
