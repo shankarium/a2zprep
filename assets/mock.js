@@ -237,6 +237,34 @@
       var sp = Math.max(0, su - T.skip.free) * T.skip.pen;
       if (sp) { tot -= sp; rows += '<tr><td>Penalty for unattempted questions beyond ' + T.skip.free + ' (' + esc(T.skip.label) + ')</td><td colspan="4">' + su + ' left unattempted</td><td><b>−' + num(sp) + '</b></td><td></td></tr>'; }
     }
+    // ---- analysis: topics, time, negative marking
+    var tp = {}, order = [], negLost = 0, slowW = 0, slowT = 0, secRes = [];
+    T.sections.forEach(function (sec, si) {
+      var a = 0, tt2 = 0, c2 = 0, w2 = 0;
+      for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] !== null) { a++; tt2 += S.time[i]; }
+      var avg = a ? tt2 / a : 0;
+      for (var i2 = firstOf(si); i2 <= lastOf(si); i2++) {
+        var q = flat[i2].q, an = S.ans[i2], k2 = an === null ? 'u' : right(q, an) ? 'c' : 'w';
+        if (k2 === 'w') { negLost += sec.neg; w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; } }
+        if (k2 === 'c') c2++;
+        if (q.t) { if (!tp[q.t]) { tp[q.t] = { t: q.t, r: q.r, c: 0, w: 0, u: 0 }; order.push(q.t); } tp[q.t][k2]++; }
+      }
+      secRes.push({ n: sec.name, p: secPct[si], at: c2 + w2, acc: c2 + w2 ? c2 / (c2 + w2) : 1 });
+    });
+    var tps = order.map(function (k) { return tp[k]; });
+    var weakT = tps.filter(function (x) { return x.w + x.u > 0; }).sort(function (a, b) { return (b.w + b.u) - (a.w + a.u) || b.w - a.w; });
+    var strongT = tps.filter(function (x) { return x.c >= 2 && !x.w && !x.u; });
+    if (T.code) { var wk = ls('a2z-weak') || {}; wk[T.code] = weakT.slice(0, 20).map(function (x) { return x.t; }); ls('a2z-weak', wk); }
+    var tips = [], accAll = ca + wa ? ca / (ca + wa) : 1, avail = (T.sectional ? T.sections.reduce(function (a, s) { return a + s.mins; }, 0) : T.mins) * 60;
+    if (wa && negLost > 0) tips.push('Negative marking cost you <b>' + num(negLost) + ' marks</b> (' + wa + ' wrong answers).' + (accAll < 0.7 ? ' Your accuracy was ' + Math.round(accAll * 100) + '%: attempt a question only when you can rule out at least two options.' : ''));
+    if (ua > (ca + wa + ua) * 0.2 && tt < avail * 0.85) tips.push('You left ' + ua + ' questions unattempted but had ' + fmt(avail - tt) + ' unused. Make a second pass through the skipped questions before submitting.');
+    else if (ua > (ca + wa + ua) * 0.2) tips.push('You ran out of time with ' + ua + ' questions unattempted. Skip any question that takes more than about twice your average time, and come back to it at the end.');
+    if (slowW) tips.push('You spent <b>' + fmt(slowT) + '</b> on ' + slowW + ' question' + (slowW > 1 ? 's' : '') + ' that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.');
+    if (secRes.length > 1) { var ws = secRes.slice().sort(function (a, b) { return a.p - b.p; })[0]; tips.push('Weakest section: <b>' + esc(ws.n) + '</b> (' + Math.round(ws.p) + '% of its marks' + (ws.at ? ', accuracy ' + Math.round(ws.acc * 100) + '%' : ', nothing attempted') + '). Give it extra time this week.'); }
+    var ana = '<div class="panel mk-ana"><h2>Your analysis</h2>' + (tips.length ? '<ul class="clean">' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>Excellent: no wrong answers and nothing skipped. Try a harder pace next time.</p>') +
+      (weakT.length ? '<h3>Topics to revise first</h3><ul class="mk-tl">' + weakT.slice(0, 8).map(function (x) { return '<li><a href="' + x.r + '">' + esc(x.t) + '</a> <span class="small muted">' + (x.w ? x.w + ' wrong' : '') + (x.w && x.u ? ', ' : '') + (x.u ? x.u + ' skipped' : '') + (x.c ? ', ' + x.c + ' right' : '') + '</span></li>'; }).join('') + '</ul>' : '') +
+      (strongT.length ? '<h3>Strong topics</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
+      (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">Make a study plan with these topics first</a></div>' : '') + '</div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds }); ls(HKEY, hs.slice(-10));
     var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);
@@ -244,7 +272,7 @@
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? 'Time over: test submitted automatically' : 'Test submitted') + '</p><h1>Your score: ' + num(tot) + ' / ' + max + '</h1>' +
       '<p class="lead">' + ca + ' correct, ' + wa + ' wrong, ' + ua + ' not attempted · time used ' + fmt(tt) + ' · accuracy ' + (ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '%</p>' + cut +
-      '<div class="tw"><table class="mk-rt"><thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Score</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="tw"><table class="mk-rt"><thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Score</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
       '<div class="btns"><button class="btn" type="button" id="mk-again">Take the test again</button><a class="btn ghost" href="/mock-tests/">All mock tests</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">Study material</a>' : '') + '</div>' +
       (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], 'Challenge your friends: share your score.') : '') + '<h2 style="margin-top:22px">Solutions</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="w">Wrong (' + wa + ')</button><button type="button" data-f="u">Not attempted (' + ua + ')</button><button type="button" data-f="c">Correct (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');

@@ -859,3 +859,20 @@ a.remind:hover{background:#f59f00;color:#fff}
 .abars b{min-width:3.2em;text-align:right}
 .agrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .acard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}.acard:hover{border-color:#3a4fc4}
+/* study planner + mock analysis */
+.pl-day{border-top:1px solid #e6e8f2;padding:10px 0}.pl-day:first-of-type{border-top:0}
+.pl-dh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.pl-day ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.pl-day label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.93rem}.pl-day input{margin-top:4px;flex:none;width:18px;height:18px}
+.pl-day label span{min-width:0}
+.pl-day input:checked+span{opacity:.55;text-decoration:line-through}
+.pl-sub{display:inline-block;font-size:.72rem;font-weight:700;background:#eef0fb;color:#2d3a8c;border-radius:6px;padding:1px 6px;margin-right:2px}
+.pl-mock .pl-dh b::after{content:" 📝"}.pl-rev .pl-dh b::after{content:" 🔁"}
+.pl-today{background:#fff8e1;border-radius:10px;padding:10px 8px}
+.pl-week summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pl-wp{margin-left:auto}
+.pl-bar{height:10px;background:#eef0f7;border-radius:6px;overflow:hidden;margin-top:12px}.pl-bar i{display:block;height:100%;width:0;background:#1f9d55;transition:width .3s}
+.pl-warn{background:#fff3d6;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.92rem}
+.pl-sum .ljcount span{display:flex;flex-direction:column}
+.mk-ana{margin-top:16px}.mk-ana ul.clean li{margin:6px 0}.mk-ana h3{margin-top:14px;font-size:1rem}
+.mk-tl{padding-left:18px;margin-top:6px}.mk-tl li{margin:4px 0}

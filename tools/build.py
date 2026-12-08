@@ -514,6 +514,7 @@ def write(path, content):
 
 
 PAGES = []
+PLAN = {}
 
 # ---------------------------------------------------------------- practice index structures
 def qcount(code):
@@ -969,6 +970,7 @@ def imp_links(k):
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/?exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
@@ -1753,10 +1755,13 @@ def build_reader():
                     assert not missing, ('coverage heading not found', bslug, missing)
                     links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs)
                     pending += 0 if links else 1
+                    if hs and PLAN.setdefault(x, {'book': bslug, 'subj': {}})['book'] == bslug:
+                        wm = re.findall(r'\((\d+)\)', it)
+                        PLAN[x]['subj'].setdefault(subj, []).append({'t': it, 'w': int(wm[-1]) if wm else 0, 'l': [[h, f'{STUDY["by_head"][h]}?b={bslug}'] for h in hs]})
                     rows += f'<tr><td>{e(it)}</td><td>{links or "<span class=muted>Being written: coming soon</span>"}</td></tr>'
             cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>Official syllabus point</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
         n = len(seq[bslug])
-        guides = ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
+        guides = f'<a class="btn ghost" href="/tools/study-planner/?exam={exams[0]}">Make a study timetable</a>' + ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
         body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study material · read online</p><h1>{e(btitle)} Study Material</h1>" +
                 (f"<p class=\"lead\">Complete theory for every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
                  f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
@@ -2208,6 +2213,7 @@ TOOLS_LIST = [
     ('/tools/image-to-pdf/', 'Image to PDF Converter', 'Turn photos of certificates and mark sheets into one PDF for online applications, with a size limit you choose. Works offline on your phone.', 'pdf'),
     ('/tools/compress-pdf/', 'Compress PDF to 100 KB, 200 KB or Any Size', 'Shrink a scanned PDF below the upload limit of an application form, right in your browser.', 'pdf'),
     ('/tools/document-checker/', 'Application Document Checker', 'Check whether your photo, signature or PDF meets an exam form’s size, pixel and format rules before you upload.', 'check'),
+    ('/tools/study-planner/', 'Free Study Planner: Day-by-Day Timetable', 'Pick your exam, exam date and daily hours to get a day-by-day study timetable with the free notes, practice and mock tests in the right order.', 'plan'),
     ('/tools/score-calculator/', 'Exam Score Calculator with Cut-Off Check', 'Enter your correct and wrong answers section-wise to get your score with the real negative marking, and compare it with the last official cut-off.', 'score'),
     ('/tools/in-hand-salary-calculator/', 'Govt Job In-Hand Salary Calculator', 'Gross and in-hand monthly salary for any 7th Pay Commission level (SSC, Railway, Defence and central jobs) with the current DA, HRA by city and transport allowance.', 'salary'),
     ('/tools/percentage-calculator/', 'Marks Percentage Calculator', 'Turn marks into a percentage for one paper or many subjects, and see the marks you need for a target percentage.', 'pct'),
@@ -2293,6 +2299,50 @@ def _tool_page(path, title, h1, lead, body, faqs, seo_title, desc):
              f'<div class="panel"><h2>More free tools</h2><div class="chips" style="margin-top:8px">{others}</div></div></div></section>'
              '<script src="/assets/tools.js" defer></script>')
     write(path, page(path, seo_title, desc, html_, crumbs=[('/', 'Home'), ('/tools/', 'Tools'), (path, title)], jsonld=[faq_ld, ld], nav='/tools/'))
+
+
+def build_planner():
+    """Study planner: per-exam syllabus -> lesson list (from the study-material coverage tables) for /assets/planner.js."""
+    nxt = {}
+    for u in sorted(UPC, key=lambda u: u['d']):
+        en = u.get('end') or u['d']
+        if up_kind(u['event']) == 'exam' and en > TODAY_ISO:
+            nxt.setdefault(u['code'], [u['d'] if u['d'] > TODAY_ISO else en, u['event'], u['st'], u['when']])
+    assert set(PLAN) == {x for _, _, xs, _ in WEBBOOKS for x in xs}, set(x for _, _, xs, _ in WEBBOOKS for x in xs) ^ set(PLAN)
+    ex = []
+    for k in sorted(PLAN, key=lambda k: (SHORT.get(k) or ENT.get(k, {}).get('short', k)).lower()):
+        name = SHORT.get(k) or ENT[k]['short']
+        subj = [{'n': n, 'items': it} for n, it in PLAN[k]['subj'].items()]
+        ex.append({'c': k, 'n': name, 'book': f"/study-material/{PLAN[k]['book']}/", 'prac': prac_url(k) if qcount(k) else None,
+                   'mock': MOCK_OF.get(k), 'next': nxt.get(k), 'subj': subj})
+    open(os.path.join(ROOT, 'assets', 'planner.json'), 'w', encoding='utf-8').write(json.dumps({'today': TODAY_ISO, 'exams': ex}, ensure_ascii=False, separators=(',', ':')))
+    opts = ''.join(f'<option value="{x["c"]}">{e(x["n"])}</option>' for x in ex)
+    body = f"""<div class="panel tool" id="planner">
+<div class="tgrid"><label class="f">Your exam<select id="pl-ex"><option value="">Choose your exam</option>{opts}</select></label>
+<label class="f">Exam date<input id="pl-date" type="date"></label>
+<label class="f">Study hours a day<select id="pl-hrs"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3" selected>3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option><option value="6">6 hours</option><option value="8">8 hours</option></select></label>
+<label class="f">Days off each week<select id="pl-off"><option value="">None</option><option value="0">Sunday</option></select></label></div>
+<p class="small muted" id="pl-hint" style="margin-top:6px"></p>
+<div class="btns" style="margin-top:10px"><button class="btn" type="button" id="pl-go">Make my study plan</button></div>
+</div>
+<div id="pl-out" aria-live="polite"></div>
+<div class="panel"><h2>How the plan is made</h2><ul class="clean" style="margin-top:8px">
+<li>Every point of the exam's official syllabus is mapped to our free study notes. The planner spreads those lessons over the days you have, mixing subjects so no day is only one subject.</li>
+<li>Each lesson is about 45 minutes: 30 minutes reading and 15 minutes of practice questions on the same topic.</li>
+<li>Topics the syllabus gives more questions to come first. Topics you got wrong in an A2Z Prep mock test on this device move to the front.</li>
+<li>From about one-third of the way through, there is a full mock test every week. The last part of the plan is for revision and mock tests only.</li>
+<li>If the days are too few for every lesson, the plan says so and keeps the highest-weight topics. Tick off each day; your progress is saved in this browser.</li></ul></div>"""
+    faqs = [('Is this study planner free?', 'Yes. It is free, needs no sign-up and runs in your browser. Your plan and ticks are saved only on this device.'),
+            ('How many hours should I study for a government exam?', 'Most candidates who work or attend college manage 2 to 4 focused hours a day. Consistency matters more than long days: the planner fits the syllabus to the hours you choose and tells you if they are too few.'),
+            ('Where do the lessons come from?', 'From A2Z Prep\'s free study material, which maps every point of each exam\'s official syllabus to a short lesson. Practice questions and full mock tests are linked on the right days.'),
+            ('Can I change the plan later?', 'Yes. Change the exam date or the hours and make the plan again. Ticks for lessons you have already done are kept.')]
+    _tool_page('/tools/study-planner/', 'Study planner', 'Free Study Planner: Day-by-Day Timetable for Your Exam',
+               'Choose your exam, the exam date and how many hours you can study each day. You get a day-by-day timetable of free lessons, practice and mock tests that covers the official syllabus before exam day.',
+               body, faqs, 'Free Study Planner and Timetable for SSC, Railway, Bank and Entrance Exams | A2Z Prep',
+               f'Free day-by-day study timetable for {len(ex)} exams including SSC CGL, CHSL, RRB NTPC, IBPS and NEET: pick your exam date and daily hours, get lessons, practice and mocks in order.')
+    PAGES_HTML = os.path.join(ROOT, 'tools', 'study-planner', 'index.html')
+    h = open(PAGES_HTML, encoding='utf-8').read().replace('<script src="/assets/tools.js" defer></script>', '<script src="/assets/planner.js" defer></script>')
+    open(PAGES_HTML, 'w', encoding='utf-8').write(h)
 
 
 def build_tools():
@@ -2712,7 +2762,7 @@ def build_mocks():
                 d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
                 if 'n' in q: d['n'] = q['n']
                 elif mixable(q['o'], q['e']): d['m'] = 1
-                if r: d['r'] = r
+                if r: d['r'] = r; d['t'] = q['r']
                 if 'p' in q: d['p'] = q['p'] + off
                 out.append(d)
             secs.append({'name': name, 'marks': marks, 'neg': neg, 'mins': smins, 'qs': out})
@@ -2723,7 +2773,7 @@ def build_mocks():
         if m['sectional']:
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
-                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip')}
+                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'plan': f"/tools/study-planner/?exam={m['code']}" if m['code'] in PLAN else None}
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
         def mk(v): return ('%g' % round(v, 2))
@@ -3249,11 +3299,11 @@ def build_meta():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')
