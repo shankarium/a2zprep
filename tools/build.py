@@ -924,6 +924,37 @@ def guide_faqs(k):
     ]
 
 
+SCORE_CODES = {'CGL', 'CHSL', 'GD', 'IBPSPO', 'UPSC'}
+
+
+def imp_links(k):
+    """Sarkari-style 'important links' table for a guide: official site, apply, notice, and every A2Z page for the exam."""
+    if k in ENT:
+        x = ENT[k]; site, site_url, short = x['site'], x['site_url'], x['short']; slug = x['slug']
+    else:
+        g = G[k]; site, site_url, short = g['site'], 'https://' + (re.search(r'[a-z0-9.-]+\.[a-z]{2,}', g['site'].lower()).group(0)), SHORT[k]; slug = SLUG[k]
+    ups = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
+    off = UPD.get(k, {}).get('official')
+    notice = next((u for u in reversed(ups) if u['st'] == 'official'), None)
+    rows = [('Official website', f'<a href="{e(site_url)}" rel="nofollow noopener" target="_blank">{e(site)}</a>')]
+    if off and off[1] != site_url:
+        rows.append((e(off[0]), f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Open</a>'))
+    if notice:
+        rows.append(('Latest official notice', f'<a href="{e(notice["src"][1])}" rel="nofollow noopener" target="_blank">{e(notice["event"])}</a>'))
+    rows.append(('Syllabus and exam pattern', f'<a href="/{slug}/syllabus/">Open</a>' if k not in ENT else f'<a href="/{slug}/#pattern">Open</a>'))
+    if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">Open</a>'))
+    if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
+    if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
+    if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
+    if G.get(k, {}).get('papers'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
+    if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
+    if k in HI_KEYS: rows.append(('हिंदी में गाइड', f'<a href="/hi/{slug}/" lang="hi">पढ़ें</a>'))
+    if k not in ENT: rows.append(('Am I eligible?', '<a href="/eligibility-checker/">Eligibility checker</a>'))
+    tr = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in rows)
+    return f'<div class="panel implinks"><h2>{e(short)}: important links</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{tr}</tbody></table></div></div>'
+
+
 def upbox(k):
     us = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
     aw = [a for a in AWAIT if a['code'] == k]
@@ -961,7 +992,7 @@ def build_guides():
 <div class="fact"><small>Starting basic pay</small><b class="num">{pay_range(k)}</b></div>
 <div class="fact"><small>Vacancies</small><b class="num">{e(g['vac'])}</b></div></div>
 <div class="layout"><div class="stack">
-{upbox(k)}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
+{upbox(k)}{imp_links(k)}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
 <p class="muted small" style="margin-top:8px">Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
@@ -1901,7 +1932,7 @@ def build_entrance():
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
 <div class="panel"><h2>{e(x["short"])} {yr} important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out. <a href="/upcoming-exams/">Exam calendar →</a></p></div>
-<div class="panel"><h2>Eligibility</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{elig}</tbody></table></div></div>
+{imp_links(k)}<div class="panel"><h2>Eligibility</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{elig}</tbody></table></div></div>
 <div class="panel" id="pattern"><h2>Exam pattern</h2>{stages}<p style="margin-top:10px">{e(x["pattern_note"])}</p></div>
 <div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
