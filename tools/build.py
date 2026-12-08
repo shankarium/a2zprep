@@ -311,7 +311,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 # ---------------------------------------------------------------- page shell
 NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
-       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools')]
+       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Tools')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -2074,6 +2074,7 @@ TOOLS_LIST = [
     ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
     ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
     ('/tools/typing-test/', 'Typing Speed Test (SSC Pattern)', 'Free English and Hindi typing test with speed in words per minute, key depressions per hour and accuracy, checked against SSC standards.', 'typing'),
+    ('/tools/score-calculator/', 'Exam Score Calculator with Cut-Off Check', 'Enter your correct and wrong answers section-wise to get your score with the real negative marking, and compare it with the last official cut-off.', 'score'),
     ('/tools/in-hand-salary-calculator/', 'Govt Job In-Hand Salary Calculator', 'Gross and in-hand monthly salary for any 7th Pay Commission level (SSC, Railway, Defence and central jobs) with the current DA, HRA by city and transport allowance.', 'salary'),
     ('/tools/percentage-calculator/', 'Marks Percentage Calculator', 'Turn marks into a percentage for one paper or many subjects, and see the marks you need for a target percentage.', 'pct'),
 ]
@@ -2488,6 +2489,38 @@ def _mbars(mo):
     return f'<div class="mk-bars" role="img" aria-label="{mo.group(1)}"><div class="mk-bh">{mo.group(1)}</div>{rows}</div>'
 
 
+def build_score():
+    """Score calculator: correct/wrong per section -> score with the exam's negative marking, compared with the last official cut-off."""
+    S = lambda n, q, m, w: dict(n=n, q=q, m=m, w=w)
+    extra = [dict(code='CGL', name='SSC CGL', title='SSC CGL Tier 1', max=200, secs=[S('General Intelligence and Reasoning', 25, 2, .5), S('General Awareness', 25, 2, .5), S('Quantitative Aptitude', 25, 2, .5), S('English Comprehension', 25, 2, .5)]),
+             dict(code='CHSL', name='SSC CHSL', title='SSC CHSL Tier 1', max=200, secs=[S('English Language', 25, 2, .5), S('General Intelligence', 25, 2, .5), S('Quantitative Aptitude', 25, 2, .5), S('General Awareness', 25, 2, .5)]),
+             dict(code='GD', name='SSC GD', title='SSC GD Constable CBT', max=160, secs=[S('General Intelligence and Reasoning', 20, 2, .25), S('General Knowledge and Awareness', 20, 2, .25), S('Elementary Mathematics', 20, 2, .25), S('English or Hindi', 20, 2, .25)]),
+             dict(code='IBPSPO', name='IBPS PO', title='IBPS PO Prelims', max=100, secs=[S('English Language', 30, 1, .25), S('Quantitative Aptitude', 35, 1, .25), S('Reasoning Ability', 35, 1, .25)]),
+             dict(code='UPSC', name='UPSC CSE', title='UPSC Civil Services Prelims GS Paper I', max=200, secs=[S('General Studies Paper I', 100, 2, .6667)])]
+    seen = {x['title'] for x in SCORE_EX}
+    ex = []
+    for x in sorted(SCORE_EX + [y for y in extra if y['title'] not in seen and y['code'] in SLUG], key=lambda x: x['title']):
+        c = UPD.get(x['code'], {}).get('cutoff')
+        if c:
+            mm = re.search(r'out of (\d+)', c['title'])
+            x = dict(x, cut=dict(t=c['title'], rows=[[a, b.split(' · ')[0]] for a, b in c['rows']], same=bool(mm and abs(float(mm.group(1)) - x['max']) < .01)))
+        ex.append(x)
+    data = json.dumps(ex, ensure_ascii=False).replace('<', '\\u003c')
+    body = f"""<div class="panel tool" data-tool="cutscore"><label class="f">Exam<select id="xs-ex"></select></label><p class="small muted" id="xs-pat"></p>
+<div id="xs-rows"></div><div class="tres" id="xs-res" aria-live="polite"></div><script type="application/json" id="xs-data">{data}</script></div>
+<div class="panel"><h2>How to use it</h2><ol class="clean" style="margin-top:8px"><li>When the official answer key is out, open your response sheet and count your correct and wrong answers in each section.</li><li>Enter them above. The calculator applies the exam's real marking: marks for each correct answer minus the penalty for each wrong one. Unanswered questions score zero.</li><li>Pick your category to compare your score with the last official cut-off, where we have it.</li></ol>
+<p class="small muted" style="margin-top:8px">Exams held in many shifts (SSC, RRB, NTA) normalise scores, so your final marks can differ slightly from this raw score. Cut-offs change every year; treat the comparison as a guide.</p></div>"""
+    _tool_page('/tools/score-calculator/', 'Score calculator', 'Exam Score Calculator with Cut-Off Check',
+               f'Work out your exam score from the answer key, with the real negative marking, for {len(ex)} exams including RRB NTPC, SSC CHSL, SSC GD and IBPS. Then compare it with the last official cut-off for your category.', body,
+               [('How is the RRB NTPC score calculated?', 'Each correct answer gets 1 mark and each wrong answer loses one-third of a mark; unanswered questions get zero. Your raw score is then normalised across shifts.'),
+                ('Will I clear the cut-off?', 'Compare your raw score with the last official cut-off for your category. If you are comfortably above it, your chances are good, but cut-offs change each year with difficulty and vacancies.')],
+               'Exam Score Calculator: RRB NTPC, SSC CHSL, GD, IBPS with Cut-Off | A2Z Prep',
+               'Free score calculator for RRB NTPC, SSC CHSL, SSC GD, IBPS and other exams: enter correct and wrong answers section-wise to get your score with negative marking and compare it with the last cut-off.')
+
+
+SCORE_EX = []
+
+
 def build_mocks():
     os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
     upc_by = {}
@@ -2519,6 +2552,8 @@ def build_mocks():
             secs.append({'name': name, 'marks': marks, 'neg': neg, 'mins': smins, 'qs': out})
         nq = sum(len(x['qs']) for x in secs)
         maxm = round(sum(len(x['qs']) * x['marks'] for x in secs), 2)
+        if m['title'].split(':')[0] not in {x['title'] for x in SCORE_EX}:
+            SCORE_EX.append(dict(code=m['code'], name=SHORT[m['code']], title=m['title'].split(':')[0], max=maxm, secs=[dict(n=x['name'], q=len(x['qs']), m=x['marks'], w=round(x['neg'], 4)) for x in secs]))
         if m['sectional']:
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
@@ -2612,6 +2647,40 @@ def build_kids():
 def _dnice(iso):
     d = _dt.date.fromisoformat(iso)
     return f'{d.day} {d.strftime("%b %Y")}'
+
+
+def build_pyq():
+    """Previous year papers hub: every exam's past-paper links, grouped by sector, with mock/study/practice links."""
+    groups = {}
+    for k in ALLX:
+        if G.get(k, {}).get('papers'):
+            groups.setdefault(up_sec(k), []).append(k)
+    toc, secs = '', ''
+    for key, name in UPSEC:
+        ks = groups.get(key)
+        if not ks:
+            continue
+        toc += f'<a href="#{key}">{e(name)}</a>'
+        cards = ''
+        for k in ks:
+            li = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in G[k]['papers'])
+            extra = (f'<a href="{prac_url(k)}">✍️ Practice questions</a>' if qcount(k) else '') + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">📊 Cut-off and result</a>' if k in UPD else '')
+            pl = prep_links(k)
+            pl = pl.replace('</span>', extra + '</span>') if pl else (f'<span class="plinks">{extra}</span>' if extra else '')
+            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3><ul class="clean">{li}</ul>{pl}</div>'
+        secs += f'<section class="pyqsec" id="{key}"><h2>{e(name)}</h2><div class="pyqgrid">{cards}</div></section>'
+    n = sum(len(v) for v in groups.values())
+    body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Previous Year Question Papers for {n} Government and Entrance Exams</h1>
+<p class="lead">Past papers are the best guide to what an exam really asks. Find the papers for your exam below, solve them under exam timing, then take our free full mock test and check your score against the last cut-off.</p>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
+<nav class="ctoc ljtoc" aria-label="Sectors">{toc}</nav>
+{secs}
+<div class="panel"><h2>How to use previous papers</h2><ol class="clean" style="margin-top:8px"><li>Solve one full paper in the real time limit, without breaks.</li><li>Mark each question by topic and see which topics repeat every year.</li><li>Revise those topics first from the free study material.</li><li>Take a fresh full mock a week later and compare your score with the last cut-off.</li></ol></div>
+<p class="muted small">Papers are hosted by the exam bodies or by other education sites; links open their pages. A2Z Prep does not copy or host past papers.</p>
+</div></section>"""
+    write('/previous-year-papers/', page('/previous-year-papers/', 'Previous Year Question Papers: SSC, Railway, Bank, UPSC, NEET, JEE and More | A2Z Prep',
+                                         f'Previous year question papers for {n} government job and entrance exams, grouped by sector, with free mock tests, study material, practice questions and cut-offs for each exam.',
+                                         body, crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous year papers')], nav='/previous-year-papers/'))
 
 
 def build_cutoffs():
@@ -3005,6 +3074,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_hindi(); build_malayalam(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')

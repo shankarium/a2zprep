@@ -832,3 +832,6 @@ details.mk-passage{max-height:none}
 .plinks a{font-size:.82rem;font-weight:600;text-decoration:none;padding:3px 10px;border-radius:99px;background:var(--navy-soft);color:var(--navy);white-space:nowrap}
 .plinks a:hover{background:var(--navy);color:#fff}
 .dnext li .plinks{margin-top:4px}
+.pyqsec{margin-top:18px}.pyqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.pyq h3{margin:0 0 6px;font-size:1.05rem}.pyq h3 a{text-decoration:none}.pyq ul{margin:0 0 4px}.pyq li{margin:3px 0;font-size:.92rem}
+@media (max-width:560px){.pyqgrid{grid-template-columns:minmax(0,1fr)}}
