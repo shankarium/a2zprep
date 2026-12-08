@@ -158,6 +158,8 @@ for _k, _x in ENT.items():
     G.setdefault(_k, {})
     SYEAR[_k] = _x.get('yr', '2027')
 ALLX = ORDER + ENT_ORDER + PG_ORDER
+import hindi as _hindi
+HI_KEYS = set(_hindi.HI_EXAMS)
 JOB_SLUGS = {SLUG[k] for k in ORDER if k in SLUG}
 ENT_SLUGS = {SLUG[k] for k in ENT_ORDER + PG_ORDER if k in SLUG}
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
@@ -465,7 +467,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -933,7 +935,7 @@ def build_guides():
 <p class="eyebrow">{e(g['body'])}</p>
 <h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-{checked_line(k)}
+{checked_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
@@ -2637,6 +2639,78 @@ def build_cutoffs():
 
 
 
+HI_MON = {'Jan': 'जनवरी', 'Feb': 'फ़रवरी', 'Mar': 'मार्च', 'Apr': 'अप्रैल', 'May': 'मई', 'Jun': 'जून', 'Jul': 'जुलाई', 'Aug': 'अगस्त', 'Sep': 'सितंबर', 'Oct': 'अक्टूबर', 'Nov': 'नवंबर', 'Dec': 'दिसंबर'}
+
+
+def _hi_dates(t):
+    t = re.sub(r'\b(January|February|March|April|June|July|August|September|October|November|December)\b', lambda m: m.group(1)[:3], t)
+    t = re.sub(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b', lambda m: HI_MON[m.group(1)], t)
+    return t.replace('First week of', 'पहला सप्ताह,').replace('tentative', 'अस्थायी').replace('exam days', 'परीक्षा दिवस')
+
+
+def _hi_page(path, title, desc, body, crumbs):
+    return page(path, title, desc, body, crumbs=crumbs, nav='/exams/').replace('<html lang="en">', '<html lang="hi">', 1)
+
+
+def build_hindi():
+    import hindi
+    ex = [k for k in hindi.HI_EXAMS if k in G]
+    cards = ''
+    for k in ex:
+        H = hindi.HI_EXAMS[k]; g = G[k]; sl = SLUG[k]; path = f'/hi/{sl}/'
+        age = f'{num(g["age"][0])}–{num(g["age"][1])} वर्ष' if g['age'][1] else f'न्यूनतम {num(g["age"][0])} वर्ष, ऊपरी सीमा नहीं'
+        posts = ''.join(f'<tr><td>{e(p[0])}</td><td>{e(p[2])}</td><td class="r num">{e(p[3])}</td></tr>' for p in g.get('posts', []))
+        sel = ''.join(f'<li>{e(x)}</li>' for x in H['select'])
+        ups = sorted([u for u in UPC if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO], key=lambda u: u['d'])
+        uph = ''.join(f'<li><b>{e(_hi_dates(u["when"]))}</b><br><span class="small muted">{e(u["event"])}</span></li>' for u in ups)
+        cd = f'<p class="cdwrap"><span class="cdown" data-d="{ups[0]["d"]}" data-end="{ups[0].get("end") or ups[0]["d"]}"></span></p>' if ups else ''
+        links = (f'<a class="btn" href="/{sl}/">अंग्रेज़ी में पूरी गाइड</a>' + (f'<a class="btn ghost" href="{MOCK_OF[k]}">मुफ़्त मॉक टेस्ट</a>' if k in MOCK_OF else '')
+                 + (f'<a class="btn ghost" href="{BOOKS[k]}">मुफ़्त स्टडी मटेरियल</a>' if k in BOOKS else '') + f'<a class="btn ghost" href="/{sl}/syllabus/">सिलेबस (अंग्रेज़ी)</a>')
+        body = f"""<section><div class="wrap stack" lang="hi" style="max-width:880px"><div><p class="eyebrow">हिंदी में परीक्षा गाइड</p><h1>{e(H['title'])}</h1>
+<p class="lead">{e(H['about'])}</p>{cd}<div class="btns" style="margin-top:10px">{links}</div></div>
+<div class="facts"><div class="fact"><small>योग्यता</small><b>{QUAL_HI(k)}</b></div><div class="fact"><small>आयु सीमा (सामान्य)</small><b>{age}</b></div><div class="fact"><small>शुरुआती मूल वेतन</small><b>{pay_range(k)}</b></div><div class="fact"><small>रिक्तियाँ</small><b>{e(H['vac'])}</b></div></div>
+<div class="panel"><h2>आयु सीमा और छूट</h2><p style="margin-top:6px">{e(H['age_note'])}</p><p class="small muted" style="margin-top:6px">आरक्षित वर्गों को ऊपरी आयु सीमा में छूट: OBC 3 वर्ष, SC/ST 5 वर्ष, दिव्यांग (PwBD) 10 वर्ष (आरक्षित PwBD को अधिक), पूर्व सैनिकों को नियमानुसार।</p></div>
+<div class="panel"><h2>किसे आवेदन करना चाहिए</h2><p style="margin-top:6px">{e(H['who'])}</p></div>
+<div class="panel"><h2>चयन प्रक्रिया</h2><ol class="clean" style="margin-top:8px">{sel}</ol></div>
+{f'<div class="panel"><h2>पद, पे लेवल और शुरुआती वेतन</h2><div class="tscroll"><table><thead><tr><th>पद</th><th>पे लेवल</th><th class="r">मूल वेतन</th></tr></thead><tbody>{posts}</tbody></table></div><p class="small muted" style="margin-top:6px">मूल वेतन के ऊपर महंगाई भत्ता (DA), मकान किराया भत्ता (HRA) और यात्रा भत्ता मिलता है। <a href="/tools/in-hand-salary-calculator/">इन-हैंड वेतन कैलकुलेटर</a> से अपनी सैलरी देखें।</p></div>' if posts else ''}
+{f'<div class="panel"><h2>आगामी तिथियाँ</h2><ul class="clean" style="margin-top:8px">{uph}</ul><p class="small muted" style="margin-top:6px">तिथियाँ बदल सकती हैं। आवेदन से पहले हमेशा आधिकारिक वेबसाइट ({e(g["site"])}) पर पुष्टि करें।</p></div>' if uph else ''}
+<div class="panel"><h2>रोज़ अभ्यास करें</h2><p style="margin-top:6px">हर दिन 10 नए प्रश्नों वाला <a href="/hi/daily-quiz/">हिंदी डेली क्विज़</a> दें, और <a href="/latest-jobs/">लेटेस्ट जॉब्स</a> पेज पर एडमिट कार्ड और रिज़ल्ट की जानकारी देखें।</p></div>
+<div data-share="{e(H['title'])} (हिंदी में): https://www.a2zprep.in{path}" data-lead="अपने दोस्तों के साथ शेयर करें।"></div>
+<p class="muted small">A2Z Prep एक स्वतंत्र मुफ़्त वेबसाइट है, किसी सरकारी संस्था से जुड़ी नहीं। जानकारी आधिकारिक अधिसूचनाओं पर आधारित है; अंतिम पुष्टि आधिकारिक वेबसाइट से करें।</p>
+</div></section>"""
+        write(path, _hi_page(path, f'{H["title"]} | A2Z Prep', f'{H["name"]} की पूरी जानकारी हिंदी में: योग्यता, आयु सीमा, वेतन, पद, चयन प्रक्रिया और आगामी परीक्षा तिथियाँ।', body,
+                             [('/', 'Home'), ('/hi/', 'हिंदी'), (path, H['name'])]))
+        cards += f'<a class="card toolcard" href="{path}"><h2>{e(H["name"])}</h2><p class="muted">{e(H["about"][:110])}…</p><span class="small">हिंदी गाइड पढ़ें →</span></a>'
+    # daily quiz
+    pool = json.dumps([dict(s=a, q=b, o=c, a=d, x=x) for a, b, c, d, x in hindi.HI_Q], ensure_ascii=False).replace('<', '\\u003c')
+    body = f"""<section><div class="wrap stack" lang="hi" style="max-width:820px"><div><p class="eyebrow">डेली क्विज़</p><h1>हिंदी डेली क्विज़: सरकारी परीक्षाओं के लिए</h1>
+<p class="lead">हर दिन 10 प्रश्न: सामान्य ज्ञान, इतिहास, भूगोल, राजव्यवस्था, विज्ञान, गणित, तर्कशक्ति और हिंदी। SSC, रेलवे, पुलिस और राज्य परीक्षाओं के पैटर्न पर आधारित मौलिक प्रश्न, हर उत्तर की व्याख्या के साथ।</p></div>
+<div class="caq" id="hq"></div><script type="application/json" id="hq-data">{pool}</script>
+<p class="small muted">प्रश्न आधी रात (भारतीय समय) को बदलते हैं। अंग्रेज़ी में भी: <a href="/daily-quiz/">Daily quiz</a>.</p></div></section>
+<script>(function(){{var P=JSON.parse(document.getElementById('hq-data').textContent),el=document.getElementById('hq'),L='ABCD';
+var now=new Date(Date.now()+330*60000),day=Math.floor(now.getTime()/864e5),seed=day*9301+49297,r=function(){{seed=(seed*16807)%2147483647;return seed/2147483647}};
+var idx=P.map(function(_,i){{return i}});for(var i=idx.length-1;i>0;i--){{var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}}
+var Q=idx.slice(0,10).map(function(i){{return P[i]}}),sc=0,n=0,d=now.toISOString().slice(0,10);
+el.innerHTML='<p class="small muted">'+d+' · 10 प्रश्न</p>'+Q.map(function(q,i){{return '<div class="panel caqq" data-i="'+i+'"><p class="small muted">'+q.s+'</p><p><b>प्रश्न '+(i+1)+'.</b> '+q.q+'</p><div class="caqo">'+q.o.map(function(o,j){{return '<button type="button" class="sp-opt" data-j="'+j+'"><span class="sp-l">'+L[j]+'</span>'+o+'</button>'}}).join('')+'</div><p class="caqx small" hidden></p></div>'}}).join('')+'<div class="caqs" aria-live="polite"></div>';
+el.addEventListener('click',function(ev){{var b=ev.target.closest('.sp-opt');if(!b)return;var box=b.closest('.caqq');if(box.dataset.done)return;box.dataset.done=1;var q=Q[+box.dataset.i],j=+b.dataset.j;n++;if(j===q.a)sc++;
+box.querySelectorAll('.sp-opt').forEach(function(x){{var k=+x.dataset.j;x.disabled=true;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('no')}});var xp=box.querySelector('.caqx');xp.hidden=false;xp.textContent=(j===q.a?'सही! ':'गलत। ')+q.x;
+if(n===Q.length){{el.querySelector('.caqs').innerHTML='<h2>आपका स्कोर: '+sc+' / 10</h2>'+(window.a2zShare?window.a2zShare('मैंने आज A2Z Prep के हिंदी डेली क्विज़ में '+sc+'/10 स्कोर किया। आप भी दें: https://www.a2zprep.in/hi/daily-quiz/','दोस्तों को चुनौती दें:'):'')}}}})}})();</script>"""
+    write('/hi/daily-quiz/', _hi_page('/hi/daily-quiz/', 'हिंदी डेली क्विज़: SSC, रेलवे, पुलिस परीक्षा के लिए 10 प्रश्न रोज़ | A2Z Prep',
+                                      'सरकारी परीक्षाओं के लिए हिंदी में रोज़ 10 नए प्रश्न: सामान्य ज्ञान, इतिहास, भूगोल, राजव्यवस्था, विज्ञान, गणित, तर्कशक्ति और हिंदी, व्याख्या के साथ।',
+                                      body, [('/', 'Home'), ('/hi/', 'हिंदी'), ('/hi/daily-quiz/', 'डेली क्विज़')]))
+    body = f"""<section><div class="wrap stack" lang="hi"><div><p class="eyebrow">हिंदी</p><h1>सरकारी परीक्षाओं की मुफ़्त तैयारी, हिंदी में</h1>
+<p class="lead">लोकप्रिय सरकारी परीक्षाओं की पूरी जानकारी हिंदी में: योग्यता, आयु सीमा, वेतन, चयन प्रक्रिया और आगामी तिथियाँ। साथ में रोज़ 10 नए प्रश्नों वाला हिंदी क्विज़।</p>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/hi/daily-quiz/">आज का हिंदी क्विज़ दें</a><a class="btn ghost" href="/latest-jobs/">लेटेस्ट जॉब्स</a></div></div>
+<div class="grid3">{cards}</div></div></section>"""
+    write('/hi/', _hi_page('/hi/', 'सरकारी परीक्षा गाइड हिंदी में: SSC, रेलवे, पुलिस | A2Z Prep', 'SSC CGL, CHSL, MTS, GD, RRB NTPC, ग्रुप D, ALP, पुलिस और अग्निवीर परीक्षाओं की पूरी जानकारी हिंदी में, और रोज़ का हिंदी क्विज़।', body, [('/', 'Home'), ('/hi/', 'हिंदी')]))
+
+
+def QUAL_HI(k):
+    import hindi
+    return hindi.QUAL_HI.get(G[k]['q'], G[k]['q'])
+
+
+
 def build_latest():
     """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
     def ex_link(k):
@@ -2882,6 +2956,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_hindi(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')

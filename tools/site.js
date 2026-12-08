@@ -445,6 +445,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
   var now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
   document.querySelectorAll('.cdown').forEach(function(el){var a=el.getAttribute('data-d').split('-'),s=Date.UTC(+a[0],a[1]-1,+a[2]),e2=el.getAttribute('data-end');
     var en=e2?(function(b){return Date.UTC(+b[0],b[1]-1,+b[2])})(e2.split('-')):s,n=Math.round((s-today)/864e5),ev=el.getAttribute('data-ev')||'';
-    var txt=n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':(today<=en?'On now':'');
+    var hi=!!el.closest('[lang=hi]'),txt=hi?(n>1?n+' दिन बाकी':n===1?'कल':n===0?'आज':(today<=en?'जारी है':'')):(n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':(today<=en?'On now':''));
     if(!txt){el.remove();return}el.innerHTML='<b>'+txt+'</b>'+(ev?' · '+esc(ev):'');el.classList.add(n<=7?'soon':'later')});
 })();
