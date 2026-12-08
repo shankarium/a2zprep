@@ -160,6 +160,7 @@ for _k, _x in ENT.items():
 ALLX = ORDER + ENT_ORDER + PG_ORDER
 import hindi as _hindi
 HI_KEYS = set(_hindi.HI_EXAMS)
+HI_SLUGS = {SLUG[k] for k in HI_KEYS if k in SLUG}
 JOB_SLUGS = {SLUG[k] for k in ORDER if k in SLUG}
 ENT_SLUGS = {SLUG[k] for k in ENT_ORDER + PG_ORDER if k in SLUG}
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
@@ -376,6 +377,26 @@ def stbar():
             f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
 
 
+def hstats():
+    """Honest numbers, counted from the site's own data at build time."""
+    import glob as _g
+    mocks = sum(1 for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
+    lessons = len(_g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')))
+    items = [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
+    return ''.join(f'<span><b>{n:,}</b> {t}</span>' for n, t in items if n) + '<span><b>Daily</b> fact checks</span>'
+
+
+def lang_switch(path):
+    """EN/हि switch: Hindi pages link back to English; English guides with a Hindi version link to it; elsewhere to the Hindi hub."""
+    if path.startswith('/hi/'):
+        rest = path[4:]
+        en = '/' + rest if rest and rest != 'daily-quiz/' else ('/daily-quiz/' if rest == 'daily-quiz/' else '/')
+        return f'<a class="lswitch" href="{en}" lang="en" title="English">EN</a>'
+    seg = path.strip('/').split('/')[0]
+    hi = f'/hi/{seg}/' if seg and path == f'/{seg}/' and seg in HI_SLUGS else ('/hi/daily-quiz/' if path == '/daily-quiz/' else '/hi/')
+    return f'<a class="lswitch" href="{hi}" lang="hi" title="हिंदी में">हि</a>'
+
+
 def og_key(path):
     """Which section preview image a page gets."""
     pre = [('/school/class-10/board-exam', 'board'), ('/school/', 'school'), ('/kids/', 'kids'), ('/mock-tests/', 'mock'), ('/study-material/', 'study'), ('/study/', 'study'),
@@ -454,7 +475,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <nav class="main" aria-label="Main">{navh}</nav>
 <form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
-{ACCT}</div></header>
+{lang_switch(path)}{ACCT}</div></header>
 {crumbh}
 <main id="main">
 {place_stbar(body) if path in STBAR_PAGES else body}
@@ -861,6 +882,7 @@ def build_home():
 <h1>Learn, prepare and <em>get ahead</em>.</h1>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
+<div class="hstats">{hstats()}</div>
 </div></section>
 <section id="resume" class="resume-sec" hidden></section>
 <section class="today-sec"><div class="wrap"><div class="today"><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Admit cards, results, applications</small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions today</small></a></div></div></section>
@@ -2117,6 +2139,9 @@ TOOLS_LIST = [
     ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
     ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
     ('/tools/typing-test/', 'Typing Speed Test (SSC Pattern)', 'Free English and Hindi typing test with speed in words per minute, key depressions per hour and accuracy, checked against SSC standards.', 'typing'),
+    ('/tools/image-to-pdf/', 'Image to PDF Converter', 'Turn photos of certificates and mark sheets into one PDF for online applications, with a size limit you choose. Works offline on your phone.', 'pdf'),
+    ('/tools/compress-pdf/', 'Compress PDF to 100 KB, 200 KB or Any Size', 'Shrink a scanned PDF below the upload limit of an application form, right in your browser.', 'pdf'),
+    ('/tools/document-checker/', 'Application Document Checker', 'Check whether your photo, signature or PDF meets an exam form’s size, pixel and format rules before you upload.', 'check'),
     ('/tools/score-calculator/', 'Exam Score Calculator with Cut-Off Check', 'Enter your correct and wrong answers section-wise to get your score with the real negative marking, and compare it with the last official cut-off.', 'score'),
     ('/tools/in-hand-salary-calculator/', 'Govt Job In-Hand Salary Calculator', 'Gross and in-hand monthly salary for any 7th Pay Commission level (SSC, Railway, Defence and central jobs) with the current DA, HRA by city and transport allowance.', 'salary'),
     ('/tools/percentage-calculator/', 'Marks Percentage Calculator', 'Turn marks into a percentage for one paper or many subjects, and see the marks you need for a target percentage.', 'pct'),
@@ -2298,6 +2323,38 @@ def build_tools():
                'Typing Speed Test for SSC CHSL, CGL (English and Hindi) | A2Z Prep',
                'Free typing speed test in English and Hindi with SSC CHSL and CGL standards: words per minute, key depressions per hour and accuracy.')
     # index
+    # 8 image to pdf
+    body = '''<div class="panel tool" data-tool="img2pdf"><label class="f">Choose images (JPG or PNG; pick several for a multi-page PDF)<input type="file" id="ip-f" accept="image/*" multiple></label>
+<div class="tgrid"><label class="f">Page size<select id="ip-page"><option value="a4">A4 (best for certificates)</option><option value="fit">Same as the image</option></select></label>
+<label class="f">Keep the PDF under (KB, optional)<input type="number" id="ip-max" min="20" step="10" placeholder="e.g. 200"></label></div>
+<div class="btns"><button type="button" class="btn" id="ip-go" disabled>Make PDF</button></div><div class="tres" id="ip-res" aria-live="polite"></div></div>'''
+    _tool_page('/tools/image-to-pdf/', 'Image to PDF', 'Image to PDF Converter for Application Forms',
+               'Combine photos of your mark sheets, certificates or caste and income certificates into one PDF, page by page, and keep it under the upload limit. Nothing is uploaded: the PDF is made on your device.', body,
+               [('How do I make a PDF under 200 KB?', 'Choose your images, type 200 in the size box and press Make PDF. The tool lowers the image quality step by step until the PDF fits.'),
+                ('Are my documents uploaded anywhere?', 'No. The images are read and the PDF is made inside your browser; nothing leaves your phone or computer.')],
+               'Image to PDF Converter (Under 100 KB, 200 KB) for Govt Job Forms | A2Z Prep',
+               'Free image to PDF converter for government job and exam application forms: combine JPG or PNG certificates into one PDF under any size limit, made on your device.')
+    # 9 compress pdf
+    body = '''<div class="panel tool" data-tool="pdfz"><label class="f">Choose a PDF<input type="file" id="pz-f" accept="application/pdf"></label>
+<div class="tgrid"><label class="f">Target size (KB)<input type="number" id="pz-max" min="20" step="10" value="200"></label><label class="f">Sharpness<select id="pz-dpi"><option value="1.2">Normal (smaller file)</option><option value="1.8" selected>Clear</option><option value="2.4">Very clear (bigger file)</option></select></label></div>
+<div class="btns"><button type="button" class="btn" id="pz-go" disabled>Compress</button></div><div class="tres" id="pz-res" aria-live="polite"></div>
+<p class="small muted">Best for scanned documents. Each page is turned into a picture, so text in the new PDF cannot be selected.</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>'''
+    _tool_page('/tools/compress-pdf/', 'Compress PDF', 'Compress PDF to 100 KB, 200 KB or Any Size',
+               'Shrink a scanned certificate or mark sheet PDF below the upload limit of an exam or job application form. The PDF is compressed in your browser and never uploaded.', body,
+               [('How do I reduce a PDF to 100 KB?', 'Choose the PDF, set the target to 100 and press Compress. The tool re-saves each page at lower quality until the file is under 100 KB, or tells you the smallest size it could reach.'),
+                ('Will the text still be clear?', 'Choose “Clear” or “Very clear” sharpness for documents with small print. If the file is still too big, split it or remove blank pages.')],
+               'Compress PDF to 100 KB, 200 KB Online Free (No Upload) | A2Z Prep',
+               'Free PDF compressor for exam and job application uploads: reduce a scanned PDF to 100 KB, 200 KB or any size, done on your device with no upload.')
+    # 10 document checker
+    body = f'''<div class="panel tool" data-tool="doccheck"><label class="f">Which upload is this?<select id="dc-p"></select></label>
+<label class="f">Choose the file<input type="file" id="dc-f" accept="image/*,application/pdf"></label><div class="tres" id="dc-res" aria-live="polite"></div>
+<script type="application/json" id="dc-presets">{js(RS_PRESETS)}</script></div>'''
+    _tool_page('/tools/document-checker/', 'Document checker', 'Application Document Checker: Photo, Signature and PDF',
+               'Before you upload, check that your photo, signature, thumb impression or PDF meets the form’s rules: file type, size in KB and pixel size. If it fails, fix it in one tap with our resizer or compressor.', body,
+               [('Why does the form reject my photo?', 'Usually the file is outside the allowed KB range or pixel size, or it is not a JPG. This checker shows exactly which rule fails.')],
+               'Exam Form Document Checker: Photo, Signature Size in KB and Pixels | A2Z Prep',
+               'Check if your photo, signature, thumb impression or PDF meets SSC, IBPS, SBI, UPSC and RRB upload rules (file type, KB size, pixels) before uploading.')
     # 6 salary
     body = f'''<div class="panel tool" data-tool="salary"><div class="tgrid">
 <label class="f">Pay level<select id="sl-lv"></select></label>

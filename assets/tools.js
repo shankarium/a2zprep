@@ -149,3 +149,50 @@ var acc=c+w?Math.round(c/(c+w)*100):0,h='<p style="font-size:1.4rem;margin:0"><b
 if(x.cut){var cs=$('xs-cat'),r=x.cut.rows[cs?+cs.value:0],cv=parseFloat(r[1]);h+='<div class="panel" style="margin-top:10px"><p class="small muted" style="margin:0">'+x.cut.t+'</p><p style="margin:6px 0 0">Last cut-off for <b>'+r[0]+'</b>: <b>'+r[1]+'</b></p>'+(x.cut.same&&!isNaN(cv)?(tot>=cv?'<p style="color:var(--good);margin:6px 0 0"><b>You are '+f(tot-cv)+' marks above the last cut-off.</b></p>':'<p style="color:var(--bad);margin:6px 0 0"><b>You are '+f(cv-tot)+' marks below the last cut-off.</b></p>'):'<p class="small muted" style="margin:6px 0 0">That cut-off is for a different stage or total, so compare with care.</p>')+'</div>'}
 $('xs-res').innerHTML=h+(window.a2zShare?window.a2zShare('I worked out my '+x.title+' score on A2Z Prep: '+f(tot)+'/'+f(x.max)+'. Check yours: https://www.a2zprep.in/tools/score-calculator/','Share with friends who wrote the exam:'):'')}
 sel.addEventListener('change',draw);box.addEventListener('input',function(e){if(e.target!==sel)run()});box.addEventListener('change',function(e){if(e.target.id==='xs-cat')run()});draw()})();
+
+/* tiny JPEG-only PDF writer used by image-to-PDF and PDF compressor */
+window.A2ZPDF=function(pages){/* pages: [{jpg:Uint8Array,w,h,pw,ph}] -> Blob */
+  var enc=new TextEncoder(),parts=[],off=0,xref=[],put=function(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);off+=b.length};
+  var obj=function(n,body,stream){xref[n]=off;put(n+' 0 obj\n'+body+(stream?'\nstream\n':'\nendobj\n'));if(stream){put(stream);put('\nendstream\nendobj\n')}};
+  put('%PDF-1.4\n%âã\n');var n=pages.length,kids=[];for(var i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+  pages.forEach(function(p,i){var b=3+i*3,pw=p.pw,ph=p.ph,s=Math.min(pw/p.w,ph/p.h),dw=p.w*s,dh=p.h*s,x=(pw-dw)/2,y=(ph-dh)/2,cs='q '+dw.toFixed(2)+' 0 0 '+dh.toFixed(2)+' '+x.toFixed(2)+' '+y.toFixed(2)+' cm /Im0 Do Q';
+    obj(b,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw.toFixed(2)+' '+ph.toFixed(2)+'] /Resources << /XObject << /Im0 '+(b+1)+' 0 R >> >> /Contents '+(b+2)+' 0 R >>');
+    obj(b+1,'<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>',p.jpg);
+    obj(b+2,'<< /Length '+cs.length+' >>',enc.encode(cs))});
+  var last=3+n*3,xo=off,t='xref\n0 '+last+'\n0000000000 65535 f \n';for(var j=1;j<last;j++)t+=String(xref[j]).padStart(10,'0')+' 00000 n \n';
+  put(t+'trailer\n<< /Size '+last+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})};
+function a2zJpg(canvas,q){return new Promise(function(r){canvas.toBlob(function(b){b.arrayBuffer().then(function(a){r(new Uint8Array(a))})},'image/jpeg',q)})}
+function a2zKB(n){return (n/1024).toFixed(1)+' KB'}
+function a2zDl(blob,name,res,extra){var u=URL.createObjectURL(blob);res.innerHTML='<p><b>Ready: '+a2zKB(blob.size)+'</b>'+(extra||'')+'</p><a class="btn" download="'+name+'" href="'+u+'">Download '+name+'</a>'}
+
+/* image to PDF */
+(function(){var box=document.querySelector('[data-tool="img2pdf"]');if(!box)return;var $=function(i){return document.getElementById(i)},files=[];
+$('ip-f').addEventListener('change',function(){files=[].slice.call(this.files);$('ip-go').disabled=!files.length;$('ip-res').textContent=files.length?files.length+' image(s) chosen.':''});
+function load(f){return new Promise(function(r,j){var im=new Image();im.onload=function(){r(im)};im.onerror=j;im.src=URL.createObjectURL(f)})}
+$('ip-go').addEventListener('click',async function(){var res=$('ip-res');res.textContent='Working…';try{var ims=[];for(var f of files)ims.push(await load(f));var max=+$('ip-max').value*1024||0,a4=$('ip-page').value==='a4',q=.85,sc=1,blob;
+ for(var t=0;t<12;t++){var pages=[];for(var im of ims){var lim=1800*sc,k=Math.min(1,lim/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+   pages.push({jpg:await a2zJpg(c,q),w:c.width,h:c.height,pw:a4?595.28:c.width*0.75,ph:a4?841.89:c.height*0.75})}
+  blob=A2ZPDF(pages);if(!max||blob.size<=max)break;if(q>.45)q-=.1;else sc*=.8}
+ a2zDl(blob,'documents.pdf',res,' · '+ims.length+' page(s)'+(max&&blob.size>max?' · could not get under the limit; try fewer pages':''))}catch(e){res.textContent='Could not read one of the images. Use JPG or PNG files.'}})})();
+
+/* compress PDF */
+(function(){var box=document.querySelector('[data-tool="pdfz"]');if(!box)return;var $=function(i){return document.getElementById(i)},file=null;
+$('pz-f').addEventListener('change',function(){file=this.files[0]||null;$('pz-go').disabled=!file;$('pz-res').textContent=file?'Original size: '+a2zKB(file.size):''});
+$('pz-go').addEventListener('click',async function(){var res=$('pz-res');if(!window.pdfjsLib){res.textContent='The PDF reader is still loading. Try again in a moment (you need to be online the first time).';return}
+ res.textContent='Reading the PDF…';try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';var doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,max=+$('pz-max').value*1024||0,sc=+$('pz-dpi').value,q=.75,blob,canv=[];
+ for(var i=1;i<=doc.numPages;i++){var pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp}).promise;canv.push({c:c,pw:vp.width/sc,ph:vp.height/sc});res.textContent='Rendering page '+i+' of '+doc.numPages+'…'}
+ for(var t=0;t<14;t++){var pages=[];for(var x of canv){var c2=x.c;if(t>5){var f=Math.pow(.85,t-5);c2=document.createElement('canvas');c2.width=Math.max(200,Math.round(x.c.width*f));c2.height=Math.round(x.c.height*c2.width/x.c.width);c2.getContext('2d').drawImage(x.c,0,0,c2.width,c2.height)}
+   pages.push({jpg:await a2zJpg(c2,q),w:c2.width,h:c2.height,pw:x.pw,ph:x.ph})}blob=A2ZPDF(pages);if(!max||blob.size<=max)break;if(q>.35)q-=.08}
+ a2zDl(blob,file.name.replace(/\.pdf$/i,'')+'-compressed.pdf',res,' (was '+a2zKB(file.size)+')'+(max&&blob.size>max?' · this is the smallest it could go; try "Normal" sharpness':''))}catch(e){res.textContent='Could not read this PDF. It may be password-protected or damaged.'}})})();
+
+/* document checker */
+(function(){var box=document.querySelector('[data-tool="doccheck"]');if(!box)return;var $=function(i){return document.getElementById(i)},P=JSON.parse($('dc-presets').textContent),sel=$('dc-p');
+sel.innerHTML=P.map(function(p,i){return '<option value="'+i+'">'+p.n+'</option>'}).join('')+'<option value="pdf">PDF document (enter the limit below the result)</option>';
+function show(rows,fix){$('dc-res').innerHTML='<div class="tw"><table><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(r[2]?'✅':'❌')+'</td></tr>'}).join('')+'</tbody></table></div>'+(rows.every(function(r){return r[2]})?'<p style="color:var(--good)"><b>Looks good to upload.</b></p>':'<p style="color:var(--bad)"><b>Fix the ❌ items before uploading.</b> '+fix+'</p>')}
+function run(){var f=$('dc-f').files[0];if(!f){$('dc-res').textContent='';return}var kb=f.size/1024;
+ if(sel.value==='pdf'){var ok=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name);show([['File type',f.type||f.name.split('.').pop(),ok],['Size',kb.toFixed(1)+' KB (most forms allow 100–300 KB)',kb<=300]],'<a href="/tools/compress-pdf/">Compress the PDF</a> or <a href="/tools/image-to-pdf/">make one from images</a>.');return}
+ var p=P[+sel.value],im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,jpg=/jpe?g$/i.test(f.type),dimOk=Math.abs(w-p.w)/p.w<.12&&Math.abs(h-p.h)/p.h<.12;
+  show([['File type',(f.type||'unknown')+' (JPG needed)',jpg],['Size',kb.toFixed(1)+' KB (allowed '+p.min+'–'+p.max+' KB)',kb>=p.min&&kb<=p.max],['Pixels',w+' × '+h+' (expected about '+p.w+' × '+p.h+')',dimOk]],'<a href="/tools/photo-signature-resizer/">Fix it with the photo and signature resizer</a>.')+'';if(p.note)$('dc-res').insertAdjacentHTML('beforeend','<p class="small muted">'+p.note+'</p>')};
+ im.onerror=function(){show([['File type',f.type||'unknown',false]],'Use a JPG image.')};im.src=URL.createObjectURL(f)}
+$('dc-f').addEventListener('change',run);sel.addEventListener('change',run)})();
