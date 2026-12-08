@@ -467,7 +467,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -935,7 +935,7 @@ def build_guides():
 <p class="eyebrow">{e(g['body'])}</p>
 <h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-{checked_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}
+{checked_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
@@ -2652,6 +2652,53 @@ def _hi_page(path, title, desc, body, crumbs):
     return page(path, title, desc, body, crumbs=crumbs, nav='/exams/').replace('<html lang="en">', '<html lang="hi">', 1)
 
 
+def _lang_quiz(pid, pool, L):
+    """Daily 10-question quiz from a pool, same set for everyone each day (IST). L: dict of labels."""
+    return (f'<div class="caq" id="{pid}"></div><script type="application/json" id="{pid}-data">{pool}</script>'
+            + """<script>(function(){var P=JSON.parse(document.getElementById('""" + pid + """-data').textContent),el=document.getElementById('""" + pid + """'),L='ABCD';
+var now=new Date(Date.now()+330*60000),day=Math.floor(now.getTime()/864e5),seed=day*9301+49297,r=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+var idx=P.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+var Q=idx.slice(0,10).map(function(i){return P[i]}),sc=0,n=0,d=now.toISOString().slice(0,10);
+el.innerHTML='<p class="small muted">'+d+' · """ + L['n'] + """</p>'+Q.map(function(q,i){return '<div class="panel caqq" data-i="'+i+'"><p class="small muted">'+q.s+'</p><p><b>""" + L['q'] + """ '+(i+1)+'.</b> '+q.q+'</p><div class="caqo">'+q.o.map(function(o,j){return '<button type="button" class="sp-opt" data-j="'+j+'"><span class="sp-l">'+L[j]+'</span>'+o+'</button>'}).join('')+'</div><p class="caqx small" hidden></p></div>'}).join('')+'<div class="caqs" aria-live="polite"></div>';
+el.addEventListener('click',function(ev){var b=ev.target.closest('.sp-opt');if(!b)return;var box=b.closest('.caqq');if(box.dataset.done)return;box.dataset.done=1;var q=Q[+box.dataset.i],j=+b.dataset.j;n++;if(j===q.a)sc++;
+box.querySelectorAll('.sp-opt').forEach(function(x){var k=+x.dataset.j;x.disabled=true;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('no')});var xp=box.querySelector('.caqx');xp.hidden=false;xp.textContent=(j===q.a?'""" + L['ok'] + """ ':'""" + L['no'] + """ ')+q.x;
+if(n===Q.length){el.querySelector('.caqs').innerHTML='<h2>""" + L['score'] + """ '+sc+' / 10</h2>'+(window.a2zShare?window.a2zShare(""" + L['share'] + """):'')}})})();</script>""")
+
+
+def build_malayalam():
+    import malayalam as M
+    pool = json.dumps([dict(s=a, q=b, o=c, a=d, x=x) for a, b, c, d, x in M.ML_Q], ensure_ascii=False).replace('<', '\\u003c')
+    MQ = _lang_quiz('mq', pool, dict(n='10 ചോദ്യങ്ങൾ', q='ചോദ്യം', ok='ശരി!', no='തെറ്റ്.', score='നിങ്ങളുടെ സ്കോർ:',
+                                     share="'ഇന്നത്തെ A2Z Prep മലയാളം PSC ക്വിസിൽ എനിക്ക് '+sc+'/10. നിങ്ങളും ശ്രമിക്കൂ: https://www.a2zprep.in/ml/kerala-psc-quiz/','കൂട്ടുകാരെ വെല്ലുവിളിക്കൂ:'"))
+    mpage = lambda path, title, desc, body, crumbs: page(path, title, desc, body, crumbs=crumbs, nav='/exams/').replace('<html lang="en">', '<html lang="ml">', 1)
+    kl = [k for k in ('KLDC', 'KLDEG', 'KLSI') if k in SLUG]
+    klinks = ''.join(f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} (English)</a>' for k in kl) + ''.join(f'<a class="btn ghost" href="{MOCK_OF[k]}">{e(SHORT[k])} mock</a>' for k in kl if k in MOCK_OF)
+    body = f"""<section><div class="wrap stack" lang="ml" style="max-width:820px"><div><p class="eyebrow">കേരള PSC · ഡെയ്‌ലി ക്വിസ്</p><h1>കേരള PSC മലയാളം ഡെയ്‌ലി ക്വിസ്</h1>
+<p class="lead">ദിവസവും 10 ചോദ്യങ്ങൾ: കേരളം, ഭൂമിശാസ്ത്രം, നവോത്ഥാനം, ചരിത്രം, സാഹിത്യം, ഇന്ത്യ, ശാസ്ത്രം, ഗണിതം, മലയാളം. ഓരോ ഉത്തരത്തിനും വിശദീകരണം.</p></div>
+{MQ}
+<p class="small muted">ചോദ്യങ്ങൾ അർദ്ധരാത്രി (ഇന്ത്യൻ സമയം) മാറും. പ്രധാന വസ്തുതകൾ പഠിക്കാൻ: <a href="/ml/kerala-psc-notes/">കേരള PSC കുറിപ്പുകൾ</a>.</p></div></section>"""
+    write('/ml/kerala-psc-quiz/', mpage('/ml/kerala-psc-quiz/', 'കേരള PSC മലയാളം ഡെയ്‌ലി ക്വിസ്: ദിവസവും 10 ചോദ്യങ്ങൾ | A2Z Prep',
+                                        'കേരള PSC പരീക്ഷകൾക്കായി മലയാളത്തിൽ ദിവസവും 10 ചോദ്യങ്ങൾ: കേരളം, നവോത്ഥാനം, ഭൂമിശാസ്ത്രം, സാഹിത്യം, ശാസ്ത്രം, ഗണിതം, വിശദീകരണത്തോടെ.',
+                                        body, [('/', 'Home'), ('/ml/', 'മലയാളം'), ('/ml/kerala-psc-quiz/', 'ഡെയ്‌ലി ക്വിസ്')]))
+    secs = ''.join(f'<div class="panel"><h2>{e(t)}</h2><ul class="clean" style="margin-top:8px">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul></div>' for t, xs in M.ML_NOTES)
+    body = f"""<section><div class="wrap stack" lang="ml" style="max-width:880px"><div><p class="eyebrow">കേരള PSC · പ്രധാന വസ്തുതകൾ</p><h1>കേരള PSC: പ്രധാന വസ്തുതകൾ മലയാളത്തിൽ</h1>
+<p class="lead">LDC, ഡിഗ്രി ലെവൽ, SI, യൂണിവേഴ്സിറ്റി അസിസ്റ്റന്റ് തുടങ്ങിയ പരീക്ഷകളിൽ ആവർത്തിച്ച് ചോദിക്കുന്ന കേരള വസ്തുതകൾ: അടിസ്ഥാന വിവരങ്ങൾ, ഭൂമിശാസ്ത്രം, നവോത്ഥാനം, സമരങ്ങൾ, സാഹിത്യം.</p>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/ml/kerala-psc-quiz/">ഇന്നത്തെ ക്വിസ് ചെയ്യൂ</a><a class="btn ghost" href="/study-material/kerala-psc/">Full Kerala PSC notes (English)</a></div></div>
+{secs}
+<div class="panel"><h2>പരീക്ഷയ്ക്ക് തയ്യാറെടുക്കാം</h2><div class="btns" style="margin-top:8px">{klinks}</div></div>
+<div data-share="കേരള PSC പ്രധാന വസ്തുതകൾ മലയാളത്തിൽ: https://www.a2zprep.in/ml/kerala-psc-notes/" data-lead="കൂട്ടുകാരുമായി പങ്കിടൂ."></div>
+</div></section>"""
+    write('/ml/kerala-psc-notes/', mpage('/ml/kerala-psc-notes/', 'കേരള PSC പ്രധാന വസ്തുതകൾ: നവോത്ഥാനം, ഭൂമിശാസ്ത്രം, സാഹിത്യം | A2Z Prep',
+                                         'കേരള PSC പരീക്ഷകൾക്കുള്ള പ്രധാന വസ്തുതകൾ മലയാളത്തിൽ: കേരളം അടിസ്ഥാന വിവരങ്ങൾ, നദികൾ, നവോത്ഥാന നായകർ, സമരങ്ങൾ, മലയാള സാഹിത്യം.',
+                                         body, [('/', 'Home'), ('/ml/', 'മലയാളം'), ('/ml/kerala-psc-notes/', 'കുറിപ്പുകൾ')]))
+    body = f"""<section><div class="wrap stack" lang="ml"><div><p class="eyebrow">മലയാളം</p><h1>കേരള PSC: സൗജന്യ തയ്യാറെടുപ്പ് മലയാളത്തിൽ</h1>
+<p class="lead">ദിവസവും 10 ചോദ്യങ്ങളുള്ള മലയാളം ക്വിസും പ്രധാന വസ്തുതകളുടെ കുറിപ്പുകളും. സൗജന്യം, സൈൻ-അപ്പ് വേണ്ട.</p></div>
+<div class="grid3"><a class="card toolcard" href="/ml/kerala-psc-quiz/"><h2>ഡെയ്‌ലി ക്വിസ്</h2><p class="muted">ദിവസവും 10 പുതിയ ചോദ്യങ്ങൾ, വിശദീകരണത്തോടെ.</p><span class="small">തുടങ്ങൂ →</span></a>
+<a class="card toolcard" href="/ml/kerala-psc-notes/"><h2>പ്രധാന വസ്തുതകൾ</h2><p class="muted">കേരളം, നവോത്ഥാനം, ഭൂമിശാസ്ത്രം, സാഹിത്യം.</p><span class="small">വായിക്കൂ →</span></a>
+<a class="card toolcard" href="/study-material/kerala-psc/"><h2>Kerala PSC study material</h2><p class="muted">Full notes and 3 mock tests (English).</p><span class="small">Open →</span></a></div></div></section>"""
+    write('/ml/', mpage('/ml/', 'കേരള PSC മലയാളം: ക്വിസും കുറിപ്പുകളും | A2Z Prep', 'കേരള PSC പരീക്ഷകൾക്കായി മലയാളത്തിൽ ഡെയ്‌ലി ക്വിസും പ്രധാന വസ്തുതകളും, സൗജന്യം.', body, [('/', 'Home'), ('/ml/', 'മലയാളം')]))
+
+
 def build_hindi():
     import hindi
     ex = [k for k in hindi.HI_EXAMS if k in G]
@@ -2683,18 +2730,12 @@ def build_hindi():
         cards += f'<a class="card toolcard" href="{path}"><h2>{e(H["name"])}</h2><p class="muted">{e(H["about"][:110])}…</p><span class="small">हिंदी गाइड पढ़ें →</span></a>'
     # daily quiz
     pool = json.dumps([dict(s=a, q=b, o=c, a=d, x=x) for a, b, c, d, x in hindi.HI_Q], ensure_ascii=False).replace('<', '\\u003c')
+    HQ = _lang_quiz('hq', pool, dict(n='10 प्रश्न', q='प्रश्न', ok='सही!', no='गलत।', score='आपका स्कोर:', share="'मैंने आज A2Z Prep के हिंदी डेली क्विज़ में '+sc+'/10 स्कोर किया। आप भी दें: https://www.a2zprep.in/hi/daily-quiz/','दोस्तों को चुनौती दें:'"))
     body = f"""<section><div class="wrap stack" lang="hi" style="max-width:820px"><div><p class="eyebrow">डेली क्विज़</p><h1>हिंदी डेली क्विज़: सरकारी परीक्षाओं के लिए</h1>
 <p class="lead">हर दिन 10 प्रश्न: सामान्य ज्ञान, इतिहास, भूगोल, राजव्यवस्था, विज्ञान, गणित, तर्कशक्ति और हिंदी। SSC, रेलवे, पुलिस और राज्य परीक्षाओं के पैटर्न पर आधारित मौलिक प्रश्न, हर उत्तर की व्याख्या के साथ।</p></div>
-<div class="caq" id="hq"></div><script type="application/json" id="hq-data">{pool}</script>
+{HQ}
 <p class="small muted">प्रश्न आधी रात (भारतीय समय) को बदलते हैं। अंग्रेज़ी में भी: <a href="/daily-quiz/">Daily quiz</a>.</p></div></section>
-<script>(function(){{var P=JSON.parse(document.getElementById('hq-data').textContent),el=document.getElementById('hq'),L='ABCD';
-var now=new Date(Date.now()+330*60000),day=Math.floor(now.getTime()/864e5),seed=day*9301+49297,r=function(){{seed=(seed*16807)%2147483647;return seed/2147483647}};
-var idx=P.map(function(_,i){{return i}});for(var i=idx.length-1;i>0;i--){{var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}}
-var Q=idx.slice(0,10).map(function(i){{return P[i]}}),sc=0,n=0,d=now.toISOString().slice(0,10);
-el.innerHTML='<p class="small muted">'+d+' · 10 प्रश्न</p>'+Q.map(function(q,i){{return '<div class="panel caqq" data-i="'+i+'"><p class="small muted">'+q.s+'</p><p><b>प्रश्न '+(i+1)+'.</b> '+q.q+'</p><div class="caqo">'+q.o.map(function(o,j){{return '<button type="button" class="sp-opt" data-j="'+j+'"><span class="sp-l">'+L[j]+'</span>'+o+'</button>'}}).join('')+'</div><p class="caqx small" hidden></p></div>'}}).join('')+'<div class="caqs" aria-live="polite"></div>';
-el.addEventListener('click',function(ev){{var b=ev.target.closest('.sp-opt');if(!b)return;var box=b.closest('.caqq');if(box.dataset.done)return;box.dataset.done=1;var q=Q[+box.dataset.i],j=+b.dataset.j;n++;if(j===q.a)sc++;
-box.querySelectorAll('.sp-opt').forEach(function(x){{var k=+x.dataset.j;x.disabled=true;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('no')}});var xp=box.querySelector('.caqx');xp.hidden=false;xp.textContent=(j===q.a?'सही! ':'गलत। ')+q.x;
-if(n===Q.length){{el.querySelector('.caqs').innerHTML='<h2>आपका स्कोर: '+sc+' / 10</h2>'+(window.a2zShare?window.a2zShare('मैंने आज A2Z Prep के हिंदी डेली क्विज़ में '+sc+'/10 स्कोर किया। आप भी दें: https://www.a2zprep.in/hi/daily-quiz/','दोस्तों को चुनौती दें:'):'')}}}})}})();</script>"""
+"""
     write('/hi/daily-quiz/', _hi_page('/hi/daily-quiz/', 'हिंदी डेली क्विज़: SSC, रेलवे, पुलिस परीक्षा के लिए 10 प्रश्न रोज़ | A2Z Prep',
                                       'सरकारी परीक्षाओं के लिए हिंदी में रोज़ 10 नए प्रश्न: सामान्य ज्ञान, इतिहास, भूगोल, राजव्यवस्था, विज्ञान, गणित, तर्कशक्ति और हिंदी, व्याख्या के साथ।',
                                       body, [('/', 'Home'), ('/hi/', 'हिंदी'), ('/hi/daily-quiz/', 'डेली क्विज़')]))
@@ -2956,6 +2997,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_hindi(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_hindi(); build_malayalam(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')
