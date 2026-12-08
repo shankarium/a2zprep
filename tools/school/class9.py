@@ -225,3 +225,7 @@ SCIENCE = [
   ['Greenhouse gases (CO₂, methane, water vapour) trap heat; more of them warms the planet.', 'The water cycle: evaporation, condensation, precipitation, collection.', 'Earthquakes and volcanoes show that the lithosphere moves (plate tectonics).'],
   None, None, ['Thinking energy is recycled like matter.', 'Treating the greenhouse effect as always bad: without it Earth would be too cold to live on.'])),
 ]
+
+# Part II (chapters 9–14)
+from class9_p2 import MATHS2
+MATHS = MATHS + MATHS2
