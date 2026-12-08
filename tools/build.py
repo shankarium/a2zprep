@@ -2605,6 +2605,38 @@ def _dnice(iso):
     return f'{d.day} {d.strftime("%b %Y")}'
 
 
+def build_cutoffs():
+    """Hub of previous-year cut-offs (from data.json updates[*].cutoff) with links to past papers and the admit card/result pages."""
+    ks = [k for k, u in UPD.items() if u.get('cutoff')]
+    cards = ''
+    for k in ks:
+        c = UPD[k]['cutoff']
+        rows = ''.join(f'<tr><td>{e(a)}</td><td class="r num">{e(b)}</td></tr>' for a, b in c['rows'])
+        pp = G.get(k, {}).get('papers') or []
+        ppl = ' · '.join(f'<a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a>' for t, u in pp[:3])
+        cards += (f'<div class="panel" id="{SLUG[k]}"><h2>{e(SHORT[k])}</h2><p class="muted small">{e(c["title"])}</p>'
+                  f'<div class="tscroll"><table><thead><tr><th>Category</th><th class="r">Cut-off</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                  f'<p class="small muted" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p>'
+                  f'<p class="small" style="margin-top:6px"><a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card, answer key and result</a> · <a href="/{SLUG[k]}/syllabus/">Syllabus and pattern</a>'
+                  + (f' · <a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + '</p>'
+                  + (f'<p class="small" style="margin-top:4px"><b>Previous papers:</b> {ppl}</p>' if ppl else '') + '</div>')
+    toc = ''.join(f'<a href="#{SLUG[k]}">{e(SHORT[k])}</a>' for k in ks)
+    body = f"""<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Previous year cut-offs</p><h1>Previous Year Cut-Off Marks for SSC, UPSC and Bank Exams</h1>
+<p class="lead">The last official cut-offs for the most-searched government exams, category by category, with links to the official result pages, previous papers and our free mock tests. Use them to set a target score: aim comfortably above the last cut-off for your category.</p></div>
+<nav class="ctoc ljtoc" aria-label="Exams">{toc}</nav>
+{cards}
+<div class="panel"><h2>How cut-offs work</h2><ul class="clean" style="margin-top:8px"><li>A cut-off is the score of the last candidate who qualified in a category. It changes every year with the difficulty of the paper, the number of vacancies and the number of candidates.</li>
+<li>Exams held in many shifts (SSC, RRB, NTA) <b>normalise</b> scores, so cut-offs can have decimals.</li><li>Many exams also have <b>sectional</b> or <b>minimum qualifying</b> marks you must clear separately.</li>
+<li>Use your mock test scores to compare: if you are consistently 10–15 marks above the last cut-off for your category, you are in a good position.</li></ul></div>
+<div data-share="Previous year cut-offs for SSC CGL, CHSL, GD, UPSC and IBPS PO in one place: https://www.a2zprep.in/cut-off/" data-lead="Share with your exam group."></div>
+<p class="muted small">Cut-offs are copied from official result notices as reported by the sources linked. Always check the official PDF on the exam body's website.</p>
+</div></section>"""
+    write('/cut-off/', page('/cut-off/', 'Previous Year Cut-Off Marks: SSC CGL, CHSL, GD, UPSC, IBPS PO | A2Z Prep',
+                            'Previous year cut-off marks for SSC CGL, SSC CHSL, SSC GD, UPSC Civil Services and IBPS PO, category-wise with official sources, past papers and free mock tests.',
+                            body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs'), ('/cut-off/', 'Cut-offs')], nav='/latest-jobs/'))
+
+
+
 def build_latest():
     """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
     def ex_link(k):
@@ -2634,7 +2666,7 @@ def build_latest():
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Checked against official websites every morning.</p>
 <p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
-<nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a></nav>
+<nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a><a href="/cut-off/">Previous cut-offs</a></nav>
 {sec('now', 'Happening now', 'Admit cards out, exams and interviews in progress.', live)}
 {sec('apply', 'Applications open or opening', 'Apply only on the official website. Check age limit and eligibility before you pay the fee.', apps_h)}
 {sec('soon', 'Exams in the next 30 days', 'Take a free full mock test for each one.', soon_h)}
@@ -2850,6 +2882,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')
