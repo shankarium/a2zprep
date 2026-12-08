@@ -134,6 +134,7 @@ UPC = UPC + ENT_UPC
 # keep only events that have not started yet and fall within the next ~7 months of the build date
 import datetime as _dt
 _TODAY = _dt.date.fromisoformat(UPDATED_ISO)
+TODAY_ISO = max(UPDATED_ISO, _dt.date.today().isoformat())
 # date the facts on each guide were last checked against official sources (tools/checked.json)
 CHECKED = json.load(open(os.path.join(TOOLS, 'checked.json')))
 
@@ -840,6 +841,7 @@ def build_home():
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
 </div></section>
+<section id="resume" class="resume-sec" hidden></section>
 <section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
 <section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
@@ -906,8 +908,10 @@ def upbox(k):
     if not us and not aw:
         return ''
     rows = ''.join(up_row(u, False) for u in us) + ''.join(f'<li class="uprow aw"><div class="upwhat">{e(a["note"])}</div></li>' for a in aw)
+    nx = [u for u in us if (u.get('end') or u['d']) >= TODAY_ISO]
+    cd = f'<p class="cdwrap"><span class="cdown" data-d="{nx[0]["d"]}" data-end="{nx[0].get("end") or nx[0]["d"]}" data-ev="{e(nx[0]["event"].split(" (")[0])}"></span></p>' if nx else ''
     upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">{SHORT[k]} admit card, answer key and result →</a> · ' if k in UPD else ''
-    return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2><ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
+    return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2>{cd}<ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
 
 
 def build_guides():
@@ -2623,6 +2627,7 @@ def build_school():
 <div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>
 <div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>
 <div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>
+<div data-share="Free Class {c} {name} lesson with diagrams and practice: {e(t)} https://www.a2zprep.in/school/class-{c}/{sub}/{sl}/" data-lead="Share this chapter with your classmates."></div>
 {nav_}
 </div></section>
 {lib}<script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:'{pre}-{sl}'}},window.{var}['{sl}']);</script><script src="/school/school.js?v={ver}"></script>''' + (f'<script src="/school/anim.js?v={ver}"></script><script src="/school/anim10{"m" if sub == "maths" else "s"}.js?v={ver}"></script>' if anim else '')

@@ -414,3 +414,37 @@
 /* keep the current menu item visible in the sideways-scrolling phone menu; register the service worker so the site can be installed */
 (function(){var n=document.querySelector('nav.main'),a=n&&n.querySelector('a[aria-current]');if(n&&a&&n.scrollWidth>n.clientWidth){n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}})();
+
+/* ---- share/follow block, recently opened pages (continue where you left off), exam countdowns ---- */
+(function(){
+  var IG='https://www.instagram.com/a2zprep.in/',TG=window.A2Z_TG||'';
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  window.a2zShare=function(text,lead){
+    return '<div class="share-box"><p class="sb-h">'+esc(lead||'Found this useful? Share it with your study group.')+'</p><div class="btns">'
+      +'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text)+'">Share on WhatsApp</a>'
+      +'<a class="btn ghost" target="_blank" rel="noopener" href="'+IG+'">Follow @a2zprep.in</a>'
+      +(TG?'<a class="btn ghost" target="_blank" rel="noopener" href="'+TG+'">Join on Telegram</a>':'')
+      +'</div><p class="small muted">A new quiz Reel every evening at 7 pm on Instagram.</p></div>'};
+  document.querySelectorAll('[data-share]').forEach(function(el){el.innerHTML=window.a2zShare(el.getAttribute('data-share'),el.getAttribute('data-lead'))});
+
+  // remember what this visitor opens
+  var K='a2z-recent',p=location.pathname,kind=null;
+  var rules=[[/^\/mock-tests\/[^/]+\/$/,'Mock test'],[/^\/school\/class-\d+\/(maths|science)\/[^/]+\/$/,'Lesson'],[/^\/study\/[^/]+\/$/,'Study notes'],[/^\/study-material\/[^/]+\/$/,'Study material'],
+    [/^\/kids\/[^/]+\/$/,'Kids game'],[/^\/[a-z0-9-]+\/practice\/$/,'Practice'],[/^\/[a-z0-9-]+\/syllabus\/$/,'Syllabus'],[/^\/daily-quiz\/$/,'Daily quiz'],[/^\/current-affairs\/$/,'Current affairs'],[/^\/latest-jobs\/$/,'Latest jobs']];
+  rules.forEach(function(r){if(!kind&&r[0].test(p))kind=r[1]});
+  if(!kind&&document.querySelector('.uphi, .gfacts, [data-guide]'))kind='Exam guide';
+  function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){return []}}
+  if(kind){var t=(document.title||'').replace(/\s*\|\s*A2Z Prep.*$/,'').replace(/^A2Z Prep\s*[–-]\s*/,'');
+    var L=load().filter(function(x){return x.p!==p});L.unshift({p:p,t:t.slice(0,90),k:kind,d:Date.now()});try{localStorage.setItem(K,JSON.stringify(L.slice(0,8)))}catch(e){}}
+  var box=document.getElementById('resume');
+  if(box){var R=load().filter(function(x){return x.p!==p}).slice(0,4);
+    if(R.length){var ago=function(d){var m=Math.round((Date.now()-d)/60000);return m<60?(m<2?'just now':m+' min ago'):m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+      box.innerHTML='<div class="wrap"><div class="resume"><h2>Continue where you left off</h2><ul>'+R.map(function(x){return '<li><a href="'+esc(x.p)+'"><span class="rk">'+esc(x.k)+'</span><span class="rt">'+esc(x.t)+'</span><span class="ra">'+ago(x.d)+'</span></a></li>'}).join('')+'</ul></div></div>';box.hidden=false}}
+
+  // countdowns: <span class="cdown" data-d="YYYY-MM-DD" data-end="YYYY-MM-DD">
+  var now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  document.querySelectorAll('.cdown').forEach(function(el){var a=el.getAttribute('data-d').split('-'),s=Date.UTC(+a[0],a[1]-1,+a[2]),e2=el.getAttribute('data-end');
+    var en=e2?(function(b){return Date.UTC(+b[0],b[1]-1,+b[2])})(e2.split('-')):s,n=Math.round((s-today)/864e5),ev=el.getAttribute('data-ev')||'';
+    var txt=n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':(today<=en?'On now':'');
+    if(!txt){el.remove();return}el.innerHTML='<b>'+txt+'</b>'+(ev?' · '+esc(ev):'');el.classList.add(n<=7?'soon':'later')});
+})();
