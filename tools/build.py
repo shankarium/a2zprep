@@ -2850,18 +2850,22 @@ def build_latest():
         offl = f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Official site</a>' if off else ''
         pl = re.findall(r'<a [^>]*>.*?</a>', prep_links(k))
         links = ' · '.join(x for x in [upd, offl] + [x for x in pl if not (extra and 'mock' in x)] + [extra] if x)
-        return (f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
+        qa = 'ent' if k in ENT else G.get(k, {}).get('q', 'grad')
+        return (f'<li class="lj" data-q="{qa}" data-st="{STATE_OF.get(k, "all")}"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
                 f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small">{links}</p>' if links else '') + '</li>')
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
     live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
     apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e', cal_link(u)) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    wk = (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=7)).isoformat()
+    closing = [u for u in apps if u.get('end') and u['end'] <= wk]
+    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u)) for u in sorted(closing, key=lambda u: u['end']))
     soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
     soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u)) for u in sorted(soon, key=lambda u: u['d']))
     nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
-    aw = ''.join(f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p></li>' for a in AWAIT)
+    aw = ''.join(f'<li class="lj" data-q="{"ent" if a["code"] in ENT else G.get(a["code"], {}).get("q", "grad")}" data-st="{STATE_OF.get(a["code"], "all")}"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p></li>' for a in AWAIT)
     def sec(id_, h, sub, items):
-        li = re.findall(r'<li class="lj">.*?</li>', items, re.S)
+        li = re.findall(r'<li class="lj"[^>]*>.*?</li>', items, re.S)
         if not li:
             return ''
         more = f'<details class="ljmore"><summary>Show all {len(li)}</summary><ul class="ljl">{"".join(li[10:])}</ul></details>' if len(li) > 12 else ''
@@ -2870,15 +2874,25 @@ def build_latest():
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Checked against official websites every morning.</p>
 <p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
+<div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{len(apps)}</b><span>applications open or opening</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
+<div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
+<label class="ljst"><span class="ufl">State</span><select id="ljs"><option value="">All India and all states</option><option value="all">All India (central) only</option>{''.join(f'<option>{e(x)}</option>' for x in sorted(set(STATE_OF.values())))}</select></label><p class="small muted" id="ljn" aria-live="polite"></p></div>
 <nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a><a href="/cut-off/">Previous cut-offs</a></nav>
 {sec('now', 'Happening now', 'Admit cards out, exams and interviews in progress.', live)}
+{sec('closing', 'Closing this week', 'Last dates in the next 7 days. Apply on the official website before the deadline.', closing_h)}
 {sec('apply', 'Applications open or opening', 'Apply only on the official website. Check age limit and eligibility before you pay the fee.', apps_h)}
 {sec('soon', 'Exams in the next 30 days', 'Take a free full mock test for each one.', soon_h)}
 {sec('next', 'Coming up next', 'Answer keys, results and next stages that have been announced.', nxt)}
 {sec('awaited', 'Notifications awaited', 'Exams whose next notification or date has not been announced yet.', aw)}
 <div data-share="Latest govt jobs, admit cards and results, updated every morning: https://www.a2zprep.in/latest-jobs/" data-lead="Share this page with your exam group."></div>
 <p class="muted small">Dates and notices change. Always confirm on the official website before applying. A2Z Prep is not affiliated with any recruiting body.</p>
-</div></section>"""
+</div></section>
+<script>(function(){{var q='',st='',f=document.getElementById('ljf'),sel=document.getElementById('ljs'),n=document.getElementById('ljn');
+function run(){{var shown=0;document.querySelectorAll('.lj').forEach(function(li){{var ok=(!q||li.dataset.q===q)&&(!st||(st==='all'?li.dataset.st==='all':(li.dataset.st===st||li.dataset.st==='all')));li.hidden=!ok;if(ok)shown++}});
+document.querySelectorAll('.ljsec').forEach(function(sc){{var any=[].some.call(sc.querySelectorAll('.lj'),function(li){{return !li.hidden}});sc.hidden=!any;var d=sc.querySelector('.ljmore');if(d&&(q||st))d.open=true}});
+n.textContent=(q||st)?shown+' matching updates':''}}
+f.addEventListener('click',function(ev){{var b=ev.target.closest('.chip');if(!b)return;q=b.dataset.q;f.querySelectorAll('.chip').forEach(function(c){{c.setAttribute('aria-pressed',c===b?'true':'false')}});run()}});
+sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>"""
     write('/latest-jobs/', page('/latest-jobs/', 'Latest Govt Jobs 2026: Admit Cards, Results, Notifications | A2Z Prep',
                                 'Latest government job notifications, admit cards, exam dates, answer keys and results for SSC, Railway, Bank, UPSC, Defence and state exams, checked every morning against official websites.',
                                 body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))

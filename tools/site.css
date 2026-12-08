@@ -837,3 +837,8 @@ details.mk-passage{max-height:none}
 @media (max-width:560px){.pyqgrid{grid-template-columns:minmax(0,1fr)}}
 a.remind{display:inline-block;font-size:.8rem;font-weight:700;text-decoration:none;padding:2px 9px;border-radius:99px;border:1px solid #f59f00;color:#a35200;background:#fff4e0;white-space:nowrap;margin-left:2px}
 a.remind:hover{background:#f59f00;color:#fff}
+.ljcount{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.ljcount a{display:grid;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ljcount b{font-size:1.6rem;color:var(--navy);line-height:1.1}.ljcount span{font-size:.8rem;color:var(--muted)}
+.ljf{display:grid;gap:10px}.ljst{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ljst select{flex:1 1 200px;min-width:0}
+@media (max-width:560px){.ljcount{grid-template-columns:repeat(2,minmax(0,1fr))}}
