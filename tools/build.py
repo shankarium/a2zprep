@@ -308,7 +308,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/school/', 'School'), ('/kids/', 'Kids'),
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
        ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/tools/', 'Tools')]
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
@@ -842,6 +842,7 @@ def build_home():
 <div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
 </div></section>
 <section id="resume" class="resume-sec" hidden></section>
+<section class="today-sec"><div class="wrap"><div class="today"><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Admit cards, results, applications</small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions today</small></a></div></div></section>
 <section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
 <section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
@@ -2553,6 +2554,89 @@ def build_kids():
         put(path, h.replace('<!--HEAD-->', head(path, html.escape(p['title']))))
 
 
+# ---------------------------------------------------------------- LATEST JOBS + CURRENT AFFAIRS
+def _dnice(iso):
+    d = _dt.date.fromisoformat(iso)
+    return f'{d.day} {d.strftime("%b %Y")}'
+
+
+def build_latest():
+    """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
+    def ex_link(k):
+        return f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' if k in SLUG else e(k)
+    def item(k, stage, detail, badge, cls, extra=''):
+        off = UPD.get(k, {}).get('official')
+        upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card and result page</a>' if k in UPD else ''
+        offl = f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Official site</a>' if off else ''
+        links = ' · '.join(x for x in (upd, offl, extra) if x)
+        return (f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
+                f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small">{links}</p>' if links else '') + '</li>')
+    upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
+    live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
+    apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
+    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e') for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
+    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a>' if u['code'] in MOCK_OF else '') for u in sorted(soon, key=lambda u: u['d']))
+    nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
+    aw = ''.join(f'<li class="lj"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p></li>' for a in AWAIT)
+    def sec(id_, h, sub, items):
+        li = re.findall(r'<li class="lj">.*?</li>', items, re.S)
+        if not li:
+            return ''
+        more = f'<details class="ljmore"><summary>Show all {len(li)}</summary><ul class="ljl">{"".join(li[10:])}</ul></details>' if len(li) > 12 else ''
+        shown = li[:10] if more else li
+        return f'<section class="ljsec" id="{id_}"><h2>{h}</h2><p class="muted">{sub}</p><ul class="ljl">{"".join(shown)}</ul>{more}</section>'
+    body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
+<p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Checked against official websites every morning.</p>
+<p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
+<nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a></nav>
+{sec('now', 'Happening now', 'Admit cards out, exams and interviews in progress.', live)}
+{sec('apply', 'Applications open or opening', 'Apply only on the official website. Check age limit and eligibility before you pay the fee.', apps_h)}
+{sec('soon', 'Exams in the next 30 days', 'Take a free full mock test for each one.', soon_h)}
+{sec('next', 'Coming up next', 'Answer keys, results and next stages that have been announced.', nxt)}
+{sec('awaited', 'Notifications awaited', 'Exams whose next notification or date has not been announced yet.', aw)}
+<div data-share="Latest govt jobs, admit cards and results, updated every morning: https://www.a2zprep.in/latest-jobs/" data-lead="Share this page with your exam group."></div>
+<p class="muted small">Dates and notices change. Always confirm on the official website before applying. A2Z Prep is not affiliated with any recruiting body.</p>
+</div></section>"""
+    write('/latest-jobs/', page('/latest-jobs/', 'Latest Govt Jobs 2026: Admit Cards, Results, Notifications | A2Z Prep',
+                                'Latest government job notifications, admit cards, exam dates, answer keys and results for SSC, Railway, Bank, UPSC, Defence and state exams, checked every morning against official websites.',
+                                body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))
+
+
+def build_ca():
+    ca = json.load(open(os.path.join(TOOLS, 'current_affairs.json'), encoding='utf-8'))
+    days = sorted(ca['days'], key=lambda d: d['date'], reverse=True)
+    cats = lambda d: ''.join(f'<li class="ca"><span class="cacat">{e(i["cat"])}</span><p>{e(i["text"])}' + (f' <a class="small" href="{e(i["src"][1])}" rel="nofollow noopener" target="_blank">Source: {e(i["src"][0])}</a>' if i.get('src') else '') + '</p></li>' for i in d['items'])
+    latest = days[0]
+    quiz = json.dumps(latest.get('quiz', []), ensure_ascii=False).replace('<', '\\u003c')
+    older = ''.join(f'<details class="panel"><summary><b>{e(d.get("title") or _dnice(d["date"]))}</b></summary><ul class="cal">{cats(d)}</ul></details>' for d in days[1:15])
+    # monthly digests from the study notes (already source-checked)
+    _, _, secs = _md_split(open(os.path.join(TOOLS, 'books', 'th', 'current.md'), encoding='utf-8').read())
+    months = [(t.replace('Current Affairs Digest: ', ''), h) for t, h in secs if t.startswith('Current Affairs Digest')]
+    mon = ''.join(f'<details class="panel camon"{" open" if i == 0 else ""}><summary><b>{e(t)}</b></summary><div class="prose">{h}</div></details>' for i, (t, h) in enumerate(months))
+    body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs</p><h1>Daily Current Affairs for Government Exams</h1>
+<p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz.</p>
+<p class="updated">Latest: {e(latest.get("title") or _dnice(latest["date"]))}</p>
+<nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#months">Monthly digests</a></nav>
+<h2 id="latest">{e(latest.get("title") or _dnice(latest["date"]))}</h2><ul class="cal">{cats(latest)}</ul>
+<h2 id="quiz">Quick quiz: {len(latest.get("quiz", []))} questions</h2><div class="caq" id="caq"></div>
+<script type="application/json" id="caq-data">{quiz}</script>
+{('<h2>Earlier</h2>' + older) if older else ''}
+<h2 id="months">Monthly digests</h2><p class="muted">Each month's most exam-relevant facts in one place. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a> in the study notes.</p>
+{mon}
+<div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
+</div></section>
+<script>(function(){{var el=document.getElementById('caq'),Q=JSON.parse(document.getElementById('caq-data').textContent||'[]'),L='ABCD',sc=0,n=0;
+el.innerHTML=Q.map(function(q,i){{return '<div class="panel caqq" data-i="'+i+'"><p><b>Q'+(i+1)+'.</b> '+q.q+'</p><div class="caqo">'+q.o.map(function(o,j){{return '<button type="button" class="sp-opt" data-j="'+j+'"><span class="sp-l">'+L[j]+'</span>'+o+'</button>'}}).join('')+'</div><p class="caqx small" hidden></p></div>'}}).join('')+'<p class="caqs" aria-live="polite"></p>';
+el.addEventListener('click',function(ev){{var b=ev.target.closest('.sp-opt');if(!b)return;var box=b.closest('.caqq');if(box.dataset.done)return;box.dataset.done=1;var q=Q[+box.dataset.i],j=+b.dataset.j;n++;if(j===q.a)sc++;
+box.querySelectorAll('.sp-opt').forEach(function(x){{var k=+x.dataset.j;x.disabled=true;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('no')}});var xp=box.querySelector('.caqx');xp.hidden=false;xp.textContent=(j===q.a?'Correct. ':'Not quite. ')+q.x;
+if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+sc+' / '+Q.length+'.</b>'+(window.a2zShare?window.a2zShare('I scored '+sc+'/'+Q.length+' in this week’s current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/','Challenge a friend:'):'')}}}})}})();</script>"""
+    write('/current-affairs/', page('/current-affairs/', 'Daily Current Affairs 2026 for SSC, Railway, Bank Exams, with Quiz | A2Z Prep',
+                                    'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a quiz and monthly digests.',
+                                    body, crumbs=[('/', 'Home'), ('/current-affairs/', 'Current affairs')], nav='/current-affairs/'))
+
+
+
 def build_school():
     """School section (Class 6–10): NCERT chapter lessons with adaptive practice. Each class: lessons module + maths/science practice JS."""
     import importlib.util, hashlib, sys as _s
@@ -2645,6 +2729,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_search(); build_login(); build_kids(); build_school()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_ca(); build_search(); build_login(); build_kids(); build_school()
     build_meta()
     print(f'Built {len(PAGES)} pages')

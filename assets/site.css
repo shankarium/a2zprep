@@ -803,3 +803,17 @@ details.mk-passage{max-height:none}
 .resume .rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.resume .ra{font-size:.8rem;color:var(--muted)}
 .cdwrap{margin:4px 0 10px}.cdown{display:inline-block;padding:5px 12px;border-radius:99px;font-size:.92rem;background:var(--navy-soft)}.cdown.soon{background:#ffe8cc;color:#a33f00}.cdown b{font-size:1rem}
 .cdown{border-radius:12px}
+/* latest jobs + current affairs */
+.ljsec{margin-top:22px}.ljsec h2{margin-bottom:2px}.ljl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.lj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.lj-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ljx{font-weight:800}.ljx a{text-decoration:none}.lj-s{margin:6px 0 4px}.lj .small{margin:0}
+.cal{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.ca{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:10px 14px}
+.ca p{margin:4px 0 0}.cacat{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--navy)}
+.caqq p{margin:0 0 8px}.caqo{display:grid;gap:8px}.caq .sp-opt.ok{border-color:var(--good);background:var(--good-soft)}.caq .sp-opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.caqx{margin:8px 0 0}.camon summary{cursor:pointer}.camon .prose{margin-top:10px}
+.today-sec{padding-top:14px}.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.today a{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.today a:hover{border-color:var(--navy)}.today span{font-size:1.4rem}.today small{color:var(--muted);font-size:.8rem;line-height:1.3}
+@media (max-width:560px){.today{grid-template-columns:minmax(0,1fr)}.today a{grid-template-columns:auto minmax(0,1fr);column-gap:10px}.today span{grid-row:span 2;align-self:center}}
+.ljmore{margin-top:10px}.ljmore summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
+@media (min-width:1181px) and (max-width:1560px){.bar{flex-wrap:wrap;gap:6px}nav.main{order:3;width:100%;margin-left:0;justify-content:flex-start;overflow:visible;flex-wrap:wrap}header.site .hsearch{margin-left:auto}}
