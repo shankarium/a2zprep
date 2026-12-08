@@ -2682,6 +2682,80 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
 
 
 
+BOARDCTA = '<a class="boardcta" href="/school/class-10/board-exam/"><span>🎯</span><span><b>CBSE Class 10 board exam 2027</b><small>Maths on 17 Feb, Science on 22 Feb. Important questions with answers for every chapter →</small></span></a>'
+BOARD = dict(start='2027-02-16', end='2027-03-09', maths='2027-02-17', science='2027-02-22',
+             src=['News On AIR: CBSE releases 2027 board exam date sheet', 'https://newsonair.gov.in/cbse-releases-2027-board-exam-date-sheet-exams-begin-16th-february/'])
+
+
+def build_board():
+    """CBSE Class 10 board revision: hub + one page per chapter with a 2-minute summary and board-style questions."""
+    import sys as _s
+    _s.path.insert(0, os.path.join(TOOLS, 'school'))
+    import board10
+    CL = SCHOOL_CL[10]
+    H = '/school/class-10/board-exam/'
+    kinds = {'MCQ': 'Multiple choice', 'AR': 'Assertion–reason', 'SA': 'Short answer', 'LA': 'Long answer', 'CASE': 'Case-based'}
+    def summary(h):
+        k = re.search(r'<div class="key"><b>In one line:</b>\s*(.*?)</div>', h, re.S)
+        ideas = re.search(r'<h2>Key ideas</h2>\s*(<ul.*?</ul>)', h, re.S)
+        fbs = re.findall(r'<div class="fbox">.*?</div>', h, re.S)
+        return ((f'<div class="bigidea"><span class="bi-ic" aria-hidden="true">💡</span><div><p class="bi-k">The chapter in one line</p><p class="bi-t">{k.group(1).strip()}</p></div></div>' if k else '')
+                + ''.join(f'<div class="rule"><p class="rk">📐 Must-know rules</p><div class="rb">{re.sub(r"</?div[^>]*>", "", f)}</div></div>' for f in fbs[:2])
+                + (f'<h2 class="sh"><span class="si">⭐</span>Points examiners look for</h2><div class="prose">{ideas.group(1)}</div>' if ideas else ''))
+    rows = {'maths': [], 'science': []}
+    for sub in ('maths', 'science'):
+        chs = CL[sub]
+        for i, (sl, n, t, sm, h) in enumerate(chs):
+            qs = board10.BQ.get(sl)
+            if not qs:
+                continue
+            total = sum(q[1] for q in qs)
+            qh = ''
+            for j, (kd, mk, q, opts, ans) in enumerate(qs, 1):
+                oh = ('<ol class="bq-o" type="a">' + ''.join(f'<li>{o}</li>' for o in opts) + '</ol>') if opts else ''
+                qh += (f'<div class="bq"><div class="bq-h"><span class="bq-n">Q{j}</span><span class="bq-k">{kinds[kd]}</span><span class="bq-m">{mk} mark{"s" if mk > 1 else ""}</span></div>'
+                       f'<p class="bq-q">{q}</p>{oh}<details class="bq-a"><summary>Show model answer</summary><div>{ans}</div></details></div>')
+            prev = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
+            nav_ = '<nav class="chnav">' + (f'<a href="{H}{prev[0]}/">← {e(prev[2])}</a>' if prev else '') + (f'<a href="{H}{nxt[0]}/">{e(nxt[2])} →</a>' if nxt else '') + '</nav>'
+            subn = 'Maths' if sub == 'maths' else 'Science'
+            exam_d = BOARD[sub]
+            body = f"""<section><div class="wrap lesson-sec sub-{sub}">
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t"><p class="ch-e">CBSE Class 10 {subn} · Board revision</p><h1>{e(t)}: Important Questions and Quick Revision</h1>
+<p class="ch-s">A 2-minute summary and {len(qs)} board-style questions ({total} marks) with model answers.</p>
+<p class="ch-m"><span class="cdown" data-d="{exam_d}" data-ev="{subn} paper"></span></p></div></div>
+<nav class="ctoc" aria-label="On this page"><a href="#rev">Revise</a><a href="#qs">Questions</a><a href="/school/class-10/{sub}/{sl}/">Full lesson</a></nav>
+<h2 class="sh" id="rev"><span class="si">⚡</span>Revise in 2 minutes</h2>{summary(h)}
+<h2 class="sh" id="qs"><span class="si">📝</span>Board-style questions</h2>
+<p class="muted">Try each question on paper first, then open the model answer. Write steps the way the marking scheme rewards: formula, substitution, working, answer with units.</p>
+{qh}
+<div class="btns" style="margin:18px 0"><a class="btn" href="/school/class-10/{sub}/{sl}/#practice">Practise more on this chapter</a><a class="btn ghost" href="{H}">All chapters</a></div>
+<div data-share="CBSE Class 10 {subn} board revision: {e(t)}, important questions with answers https://www.a2zprep.in{H}{sl}/" data-lead="Share with your classmates."></div>
+{nav_}
+<p class="small muted src">Questions and answers are original, written by A2Z Prep in the CBSE question format; they are not from CBSE papers. Follow your school and the official CBSE sample papers at cbseacademic.nic.in.</p>
+</div></section>"""
+            path = f'{H}{sl}/'
+            write(path, page(path, f'{t} Class 10 Important Questions with Answers (CBSE 2027) | A2Z Prep',
+                             f'CBSE Class 10 {subn} {t}: quick revision summary, key formulas and board-style questions (MCQ, assertion-reason, short and long answer) with model answers for the 2027 board exam.',
+                             body, crumbs=[('/', 'Home'), ('/school/', 'School'), ('/school/class-10/', 'Class 10'), (H, 'Board revision'), (path, t)], nav='/school/'))
+            rows[sub].append(f'<a href="{path}"><span class="n">{n}</span><b>{e(t)}</b><small>{len(qs)} board-style questions with answers</small></a>')
+    d = lambda iso: _dnice(iso)
+    body = f"""<section><div class="wrap lesson-sec sub-maths">
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>CBSE</small>2027</div><div class="ch-t"><p class="ch-e">Class 10 board exam</p><h1>CBSE Class 10 Board Exam 2027: Maths and Science Revision</h1>
+<p class="ch-s">Every chapter: a 2-minute summary, must-know formulas and board-style questions with model answers.</p>
+<p class="ch-m"><span class="cdown" data-d="{BOARD['maths']}" data-ev="Maths, {d(BOARD['maths'])}"></span><span class="cdown" data-d="{BOARD['science']}" data-ev="Science, {d(BOARD['science'])}"></span></p></div></div>
+<div class="panel"><h2>Exam dates</h2><ul class="clean" style="margin-top:8px"><li>Class 10 Phase 1 board exams: <b>{d(BOARD['start'])} to {d(BOARD['end'])}</b>, papers start at 10:30 am.</li><li><b>Mathematics</b> (Standard and Basic): {d(BOARD['maths'])}. <b>Science</b>: {d(BOARD['science'])}.</li><li>Under CBSE's two-exam system, a second (improvement) exam is held later in the year for students who want to improve their scores.</li></ul>
+<p class="small muted" style="margin-top:8px">Source: <a href="{BOARD['src'][1]}" rel="nofollow noopener" target="_blank">{BOARD['src'][0]}</a>. Always confirm dates on cbse.gov.in and with your school.</p></div>
+<h2 class="sh" id="maths"><span class="si">📐</span>Maths chapters</h2><div class="chlist">{''.join(rows['maths'])}</div>
+<h2 class="sh" id="science"><span class="si">🔬</span>Science chapters</h2><div class="chlist">{''.join(rows['science'])}</div>
+<div class="panel"><h2>How to use these pages in the last weeks</h2><ol class="clean" style="margin-top:8px"><li>Read the 2-minute summary and the formulas aloud.</li><li>Write the answers to the questions on paper before opening the model answers.</li><li>For anything you got wrong, open the full lesson and practise that chapter until you reach level 3.</li><li>In the final week, solve the official CBSE sample papers at cbseacademic.nic.in under exam timing.</li></ol></div>
+<div data-share="Free CBSE Class 10 board revision for Maths and Science, every chapter with important questions: https://www.a2zprep.in{H}" data-lead="Share with your class group."></div>
+</div></section>"""
+    write(H, page(H, 'CBSE Class 10 Board Exam 2027: Important Questions, Maths and Science | A2Z Prep',
+                  'Free CBSE Class 10 board exam 2027 revision: chapter-wise important questions with model answers, key formulas and quick summaries for every Maths and Science chapter. Maths on 17 February, Science on 22 February 2027.',
+                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), ('/school/class-10/', 'Class 10'), (H, 'Board revision')], nav='/school/'))
+
+
+
 def build_school():
     """School section (Class 6–10): NCERT chapter lessons with adaptive practice. Each class: lessons module + maths/science practice JS."""
     import importlib.util, hashlib, sys as _s
@@ -2697,6 +2771,7 @@ def build_school():
     CL = {10: dict(maths=[(a, b, c, d, h.replace('</div>', '</div>' + MORE.get(a, ''), 1)) for a, b, c, d, h in L10.MATHS],
                    science=[(a, b, c, d, h.replace('</div>', '</div>' + MORE.get(a, ''), 1)) for a, b, c, d, h in L10.SCIENCE],
                    mbook='NCERT Mathematics, Class X', sbook='NCERT Science, Class X', mjs='c10m', mvar='SCHM', sjs='c10s', svar='SCHS', lib=False)}
+    global SCHOOL_CL; SCHOOL_CL = CL
     for c in (9, 8, 7, 6):
         if os.path.exists(os.path.join(SD, f'class{c}.py')):
             m = mod(f'class{c}')
@@ -2713,6 +2788,7 @@ def build_school():
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
 <p class="lead">Short chapter lessons with diagrams that follow the new NCERT books, and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
+{BOARDCTA}
 <div class="clsgrid">{cells}</div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
 <p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Part I and Exploration; Class 10 NCERT Mathematics and Science. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
@@ -2726,7 +2802,7 @@ def build_school():
             return '<div class="chlist">' + ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
         others = ' · '.join(f'<a href="/school/class-{o}/">Class {o}</a>' for o in sorted(CL) if o != c)
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}</p></div>
+<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}</p></div>{BOARDCTA if c == 10 else ''}
 <div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}</div>
 <div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}</div>
 </div></section>{prog_js}'''
@@ -2743,7 +2819,7 @@ def build_school():
                 if anim:
                     toc = [('watch', 'Watch')] + list(toc)
                     pretty = pretty.replace('<h2 class="sh" id="learn"', '<h2 class="sh" id="watch"><span class="si" aria-hidden="true">🎬</span>Watch it happen</h2><div class="anim" data-anim="' + sl + '"><p class="muted">Loading animation…</p></div><h2 class="sh" id="learn"', 1)
-                chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc) + '<a href="#practice" class="go">Practise →</a>'
+                chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc) + (f'<a href="/school/class-10/board-exam/{sl}/">Board questions</a>' if c == 10 else '') + '<a href="#practice" class="go">Practise →</a>'
                 body = f'''<section><div class="wrap lesson-sec sub-{sub}">
 <div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t">
 <p class="ch-e">Class {c} · {name}</p><h1>{e(t)}</h1><p class="ch-s">{e(sm)}</p>
@@ -2774,6 +2850,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_ca(); build_search(); build_login(); build_kids(); build_school()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_daily(); build_request(); build_latest(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')

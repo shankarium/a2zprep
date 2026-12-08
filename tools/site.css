@@ -817,3 +817,13 @@ details.mk-passage{max-height:none}
 @media (max-width:560px){.today{grid-template-columns:minmax(0,1fr)}.today a{grid-template-columns:auto minmax(0,1fr);column-gap:10px}.today span{grid-row:span 2;align-self:center}}
 .ljmore{margin-top:10px}.ljmore summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0}
 @media (min-width:1181px) and (max-width:1560px){.bar{flex-wrap:wrap;gap:6px}nav.main{order:3;width:100%;margin-left:0;justify-content:flex-start;overflow:visible;flex-wrap:wrap}header.site .hsearch{margin-left:auto}}
+/* board revision questions */
+.bq{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.bq-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bq-n{font-weight:800;color:var(--acc,var(--navy))}
+.bq-k{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--acc-soft,var(--navy-soft));color:var(--acc,var(--navy));padding:2px 9px;border-radius:99px}
+.bq-m{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}.bq-q{margin:10px 0 6px;font-size:1.04rem;line-height:1.65}
+.bq-o{margin:4px 0 8px;padding-left:1.6em}.bq-o li{margin:3px 0}
+.bq-a summary{cursor:pointer;font-weight:700;color:var(--acc,var(--navy));padding:4px 0}.bq-a>div{margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--good-soft);line-height:1.65}
+.ch-m .cdown{background:rgba(255,255,255,.18);color:#fff}
+.boardcta{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#c2255c,#e8590c);border-radius:18px;padding:14px 18px}
+.boardcta>span:first-child{font-size:1.8rem}.boardcta b{display:block;font-size:1.08rem}.boardcta small{opacity:.92}
