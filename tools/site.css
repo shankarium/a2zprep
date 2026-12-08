@@ -777,3 +777,18 @@ details.mk-passage{max-height:none}
 .an-b{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;min-height:38px}
 .an-b:hover{border-color:var(--acc,var(--navy))}.an-play{background:var(--acc,var(--navy));border-color:var(--acc,var(--navy));color:#fff;min-width:104px}
 .an-dots{display:flex;gap:6px;margin-left:auto}.an-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.an-dots i.on{background:var(--acc,var(--navy));transform:scale(1.25)}.an-dots i.done{background:color-mix(in srgb,var(--acc,var(--navy)) 45%,var(--line))}
+/* compact mobile menu: one row that scrolls sideways */
+@media (max-width:560px){
+ nav.main{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;width:calc(100% + 16px);margin:0 -8px;padding:0 8px 2px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ nav.main::-webkit-scrollbar{display:none}
+ nav.main a{flex:none;padding:7px 11px;font-size:.88rem;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+ nav.main a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+ nav.main a[href="/upcoming-exams/"]{grid-column:auto}
+}
+/* state filter sits under the heading, compact */
+.stwrap.stin{padding:4px 0 14px}
+.stin .stbar{padding:8px 12px;gap:6px 10px;font-size:.92rem}
+.stin .stbar select{flex:1 1 150px;padding-block:6px}
+.stin .stbar .stloc{padding:6px 10px;font-size:.85rem}
+.stin .stmsg{flex-basis:100%;font-size:.8rem}
+.stin,.stin .stbar{min-width:0;max-width:100%}.stin .stbar select{width:0;min-width:0;flex:1 1 140px}.stin .stbar label{flex:none}

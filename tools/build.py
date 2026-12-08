@@ -157,6 +157,8 @@ for _k, _x in ENT.items():
     G.setdefault(_k, {})
     SYEAR[_k] = _x.get('yr', '2027')
 ALLX = ORDER + ENT_ORDER + PG_ORDER
+JOB_SLUGS = {SLUG[k] for k in ORDER if k in SLUG}
+ENT_SLUGS = {SLUG[k] for k in ENT_ORDER + PG_ORDER if k in SLUG}
 QL = {'grad': 'Graduate', '12': '12th pass', '10': '10th pass'}
 LEVELS = OrderedDict([('10', ('govt-jobs-after-10th', '10th')), ('12', ('govt-jobs-after-12th', '12th (Plus Two)')),
                       ('grad', ('govt-jobs-after-graduation', 'graduation'))])
@@ -371,6 +373,38 @@ def stbar():
             f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
 
 
+def og_key(path):
+    """Which section preview image a page gets."""
+    pre = [('/school/class-10/board-exam', 'board'), ('/school/', 'school'), ('/kids/', 'kids'), ('/mock-tests/', 'mock'), ('/study-material/', 'study'), ('/study/', 'study'),
+           ('/upcoming-exams/', 'upcoming'), ('/latest-jobs/', 'latest'), ('/current-affairs/', 'current'), ('/tools/', 'tools'), ('/eligibility-checker/', 'tools'),
+           ('/hi/', 'hindi'), ('/ml/', 'malayalam'), ('/admission-exams/', 'entrance'), ('/entrance-exams', 'entrance'), ('/exams/', 'jobs'), ('/govt-jobs', 'jobs')]
+    for pf, k in pre:
+        if path.startswith(pf):
+            return k
+    seg = path.strip('/').split('/')[0]
+    if seg in ENT_SLUGS:
+        return 'entrance'
+    if seg in JOB_SLUGS or seg.endswith('-exams'):
+        return 'jobs'
+    return 'default'
+
+
+def place_stbar(body):
+    """Put the state filter just below the page heading and its lead paragraph, not above the title."""
+    bar = '<div class="stwrap stin">' + stbar() + '</div>'
+    i = body.find('</h1>')
+    if i < 0:
+        return bar + body
+    j = i + 5
+    m = re.match(r'\s*<p class="(?:lead|muted)[^"]*"[^>]*>.*?</p>', body[j:], re.S)
+    if m:
+        j += m.end()
+    m = re.match(r'\s*<p class="(?:small|muted small)[^"]*"[^>]*>.*?</p>', body[j:], re.S)
+    if m:
+        j += m.end()
+    return body[:j] + bar + body[j:]
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
     url = SITE + path
     if path not in ('/404.html', '/search/'):
@@ -406,7 +440,9 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}/assets/og/{og_key(path)}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">{AUTHHEAD}
 {ld_html}</head>
 <body>
@@ -418,8 +454,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {ACCT}</div></header>
 {crumbh}
 <main id="main">
-{('<div class="wrap stwrap">' + stbar() + '</div>') if path in STBAR_PAGES else ''}
-{body}
+{place_stbar(body) if path in STBAR_PAGES else body}
 </main>
 {'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from={quote(path)}">Request it</a></div></aside>'}
 <footer class="site"><div class="wrap cols">

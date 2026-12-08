@@ -410,3 +410,7 @@
   [].forEach.call(document.querySelectorAll('.stbar'),function(b){b.addEventListener('click',function(){setTimeout(run,0)})});
   paint();run();setTimeout(run,0);
 })();
+
+/* keep the current menu item visible in the sideways-scrolling phone menu; register the service worker so the site can be installed */
+(function(){var n=document.querySelector('nav.main'),a=n&&n.querySelector('a[aria-current]');if(n&&a&&n.scrollWidth>n.clientWidth){n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}})();
