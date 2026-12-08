@@ -400,7 +400,7 @@ def lang_switch(path):
 def og_key(path):
     """Which section preview image a page gets."""
     pre = [('/school/class-10/board-exam', 'board'), ('/school/', 'school'), ('/kids/', 'kids'), ('/mock-tests/', 'mock'), ('/study-material/', 'study'), ('/study/', 'study'),
-           ('/upcoming-exams/', 'upcoming'), ('/latest-jobs/', 'latest'), ('/current-affairs/', 'current'), ('/tools/', 'tools'), ('/eligibility-checker/', 'tools'),
+           ('/upcoming-exams/', 'upcoming'), ('/latest-jobs/', 'latest'), ('/exam-analysis/', 'latest'), ('/current-affairs/', 'current'), ('/tools/', 'tools'), ('/eligibility-checker/', 'tools'),
            ('/hi/', 'hindi'), ('/ml/', 'malayalam'), ('/admission-exams/', 'entrance'), ('/entrance-exams', 'entrance'), ('/exams/', 'jobs'), ('/govt-jobs', 'jobs')]
     for pf, k in pre:
         if path.startswith(pf):
@@ -488,7 +488,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -969,6 +969,7 @@ def imp_links(k):
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
     if k in HI_KEYS: rows.append(('हिंदी में गाइड', f'<a href="/hi/{slug}/" lang="hi">पढ़ें</a>'))
@@ -2089,6 +2090,71 @@ def build_request():
                             body, crumbs=[('/', 'Home'), ('/request/', 'Request an exam')]))
 
 
+ANA = json.load(open(os.path.join(TOOLS, 'analysis.json'), encoding='utf-8'))['exams']
+ANA_OF = {x['code']: f"/exam-analysis/{x['id']}/" for x in ANA}
+
+
+def _ana_date(d):
+    return _dt.date.fromisoformat(d).strftime('%-d %B %Y')
+
+
+def build_analysis():
+    """Shift-wise exam analysis pages compiled from public candidate-feedback reports (no questions reproduced)."""
+    dcls = {'Easy': 'dz-e', 'Easy to Moderate': 'dz-em', 'Moderate': 'dz-m', 'Moderate to Difficult': 'dz-md', 'Difficult': 'dz-d'}
+    def chip(d):
+        return f'<span class="dz {dcls.get(d, "dz-m")}">{e(d)}</span>'
+    cards = ''
+    for x in ANA:
+        k, url = x['code'], f"/exam-analysis/{x['id']}/"
+        sh = x['shifts']
+        last = sh[-1]
+        shifts_h = ''
+        for i, s in enumerate(reversed(sh)):
+            sid = f"s-{s['date']}-{s['shift'].lower().replace(' ', '')}"
+            secs = ''.join(f'<tr><td>{e(a)}</td><td>{chip(b)}</td><td class="r num">{e(c)}</td></tr>' for a, b, c in s['sections'])
+            tp = ''
+            for sec, rows in s['topics'].items():
+                mx = max(int(re.findall(r'\d+', n)[-1]) for _, n in rows)
+                bars = ''.join(f'<li><span class="atn">{e(t)}</span><span class="atb"><i style="width:{round(int(re.findall(chr(92) + "d+", n)[-1]) / mx * 100)}%"></i></span><b class="num">{e(n)}</b></li>' for t, n in rows)
+                tp += f'<div class="atopic"><h4>{e(sec)}: questions by topic</h4><ul class="abars">{bars}</ul></div>'
+            src = ' · '.join(f'<a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a>' for t, u in s['src'])
+            note = f'<p class="small muted">{e(s["note"])}</p>' if s.get('note') else ''
+            shifts_h += (f'<details class="panel ashift" id="{sid}"{" open" if i == 0 else ""}><summary><span><b>{_ana_date(s["date"])}, {e(s["shift"])}</b></span>{chip(s["overall"])}<span class="muted small">Good attempts {e(s["attempts"])}</span></summary>'
+                         f'<div class="tscroll" style="margin-top:10px"><table><thead><tr><th>Section</th><th>Difficulty</th><th class="r">Good attempts</th></tr></thead><tbody>{secs}'
+                         f'<tr class="tot"><td><b>Overall</b></td><td>{chip(s["overall"])}</td><td class="r num"><b>{e(s["attempts"])}</b></td></tr></tbody></table></div>'
+                         f'<div class="agrid">{tp}</div>{note}<p class="small muted" style="margin-top:6px">Compiled from: {src}</p></details>')
+        summ = ''.join(f'<li>{e(t)}</li>' for t in x['summary'])
+        prep = prep_links(k)
+        faqs = [(f'How was {x["title"]} so far?', f'Reports for the shifts held so far rate the paper {sh[0]["overall"]} overall in the opening shift. The latest shift covered here ({_ana_date(last["date"])}, {last["shift"]}) was rated {last["overall"]}, with good attempts around {last["attempts"]}.'),
+                ('What are good attempts?', 'Good attempts is the number of questions a well-prepared candidate could answer with high accuracy in that shift, as estimated by coaching institutes from candidate feedback. It is not an official cut-off. Accuracy matters as much as the number attempted because of negative marking.'),
+                ('Is this analysis official?', f'No. {BODY.get(k, "The exam body")} does not publish shift-wise difficulty. These figures are compiled from public reports by coaching institutes based on candidate feedback, with each source linked. Where sources differ, we show the range.')]
+        fq, fld = faq_block(faqs)
+        body = f"""<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Exam analysis · updated {_ana_date(max(s['date'] for s in sh))}</p><h1>{e(x['title'])} Exam Analysis: Shift-wise Difficulty and Good Attempts</h1>
+<p class="lead">Difficulty level, good attempts and the number of questions from each topic, shift by shift, compiled from public candidate-feedback reports. Updated after every shift during the exam window.</p></div>
+<div class="panel"><h2>At a glance</h2><p class="small"><b>Exam dates:</b> {e(x['dates'])}<br><b>Pattern:</b> {e(x['pattern'])}</p><h3 style="margin-top:12px">What the shifts so far tell you</h3><ul class="clean" style="margin-top:6px">{summ}</ul>{prep}</div>
+<h2>Shift-wise analysis ({len(sh)} shift{'s' if len(sh) != 1 else ''} so far)</h2>
+{shifts_h}
+<div class="panel"><h2>Next steps</h2><div class="btns" style="margin-top:8px">{f'<a class="btn" href="{MOCK_OF[k]}">Take the free mock test</a>' if k in MOCK_OF else ''}<a class="btn ghost" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/{SLUG[k]}/{UPD_SLUG}/">Answer key and result</a>{'<a class="btn ghost" href="/cut-off/#' + SLUG[k] + '">Previous cut-offs</a>' if UPD.get(k, {}).get('cutoff') else ''}</div></div>
+{fq}
+<div data-share="{e(x['title'])} shift-wise analysis: difficulty, good attempts and topic-wise questions: {SITE}{url}" data-lead="Share with friends writing the next shift."></div>
+<p class="muted small">A2Z Prep compiles these figures from the public reports linked under each shift; we do not reproduce any exam question. Good attempts are estimates, not official cut-offs. Where two reports differ, we show the range or note it.</p>
+</div></section>"""
+        write(url, page(url, f"{x['title']} Exam Analysis: Shift-wise Difficulty, Good Attempts | A2Z Prep",
+                        f"{x['title']} exam analysis for every shift: difficulty level, good attempts and topic-wise number of questions, compiled from candidate-feedback reports with sources.",
+                        body, crumbs=[('/', 'Home'), ('/exam-analysis/', 'Exam analysis'), (url, x['title'])], jsonld=[fld], nav='/latest-jobs/'))
+        cards += (f'<a class="panel acard" href="{url}"><b>{e(x["title"])}</b><span class="small muted">{e(x["dates"])}</span>'
+                  f'<span class="small">{len(sh)} shift{"s" if len(sh) != 1 else ""} analysed · latest {_ana_date(last["date"])}, {e(last["shift"])}: {chip(last["overall"])}</span></a>')
+    body = f"""<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Exam analysis</p><h1>Exam Analysis: Shift-wise Difficulty, Good Attempts and Topics</h1>
+<p class="lead">For big exams held over many shifts, we compile the difficulty level, good attempts and topic-wise number of questions after every shift, from public candidate-feedback reports, with sources. Writing a later shift? See what came up so far.</p></div>
+<div class="agrid2">{cards}</div>
+<div class="panel"><h2>How to use a shift analysis</h2><ul class="clean" style="margin-top:8px"><li><b>Before your shift:</b> see which topics carry the most questions and revise those first.</li><li><b>After your exam:</b> compare your attempts with the good-attempt range, then check your score with the <a href="/tools/score-calculator/">score calculator</a>.</li><li><b>Remember:</b> difficulty varies by shift, and SSC and RRB normalise marks across shifts, so a tougher shift is not a disadvantage.</li></ul></div>
+<p class="muted small">Figures are compiled from public coaching-institute reports based on candidate feedback; they are estimates, not official data.</p>
+</div></section>"""
+    write('/exam-analysis/', page('/exam-analysis/', 'Exam Analysis 2026: Shift-wise Difficulty and Good Attempts | A2Z Prep',
+                                  'Shift-wise exam analysis for SSC CHSL 2026 and IBPS RRB Office Assistant 2026: difficulty level, good attempts and topic-wise questions, with sources.',
+                                  body, crumbs=[('/', 'Home'), ('/exam-analysis/', 'Exam analysis')], nav='/latest-jobs/'))
+
+
 def build_search():
     alias = {}
     for k in ALLX:
@@ -2772,7 +2838,7 @@ def build_pyq():
     n = sum(len(v) for v in groups.values())
     body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Previous Year Question Papers for {n} Government and Entrance Exams</h1>
 <p class="lead">Past papers are the best guide to what an exam really asks. Find the papers for your exam below, solve them under exam timing, then take our free full mock test and check your score against the last cut-off.</p>
-<div class="btns" style="margin-top:10px"><a class="btn" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a><a class="btn ghost" href="/exam-analysis/">Exam analysis</a></div></div>
 <nav class="ctoc ljtoc" aria-label="Sectors">{toc}</nav>
 {secs}
 <div class="panel"><h2>How to use previous papers</h2><ol class="clean" style="margin-top:8px"><li>Solve one full paper in the real time limit, without breaks.</li><li>Mark each question by topic and see which topics repeat every year.</li><li>Revise those topics first from the free study material.</li><li>Take a fresh full mock a week later and compare your score with the last cut-off.</li></ol></div>
@@ -2965,7 +3031,7 @@ def build_latest():
 <div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{len(apps)}</b><span>applications open or opening</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
 <div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
 <label class="ljst"><span class="ufl">State</span><select id="ljs"><option value="">All India and all states</option><option value="all">All India (central) only</option>{''.join(f'<option>{e(x)}</option>' for x in sorted(set(STATE_OF.values())))}</select></label><p class="small muted" id="ljn" aria-live="polite"></p></div>
-<nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a><a href="/cut-off/">Previous cut-offs</a></nav>
+<nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a><a href="/cut-off/">Previous cut-offs</a><a href="/exam-analysis/">Exam analysis</a></nav>
 {sec('now', 'Happening now', 'Admit cards out, exams and interviews in progress.', live)}
 {sec('closing', 'Closing this week', 'Last dates in the next 7 days. Apply on the official website before the deadline.', closing_h)}
 {sec('apply', 'Applications open or opening', 'Apply only on the official website. Check age limit and eligibility before you pay the fee.', apps_h)}
@@ -3188,6 +3254,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_search(); build_login(); build_kids(); build_school(); build_board()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board()
     build_meta()
     print(f'Built {len(PAGES)} pages')

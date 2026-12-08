@@ -845,3 +845,17 @@ a.remind:hover{background:#f59f00;color:#fff}
 .lswitch{flex:none;display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--navy);font-weight:800;text-decoration:none;font-size:.95rem}
 .lswitch:hover{border-color:var(--navy)}
 .hstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.92rem;opacity:.95}.hstats b{font-size:1.05rem}
+/* exam analysis */
+.dz{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.dz-e{background:#e3f6ea;color:#17663a}.dz-em{background:#eef6d9;color:#4d6b12}.dz-m{background:#fff3d6;color:#8a5a00}.dz-md{background:#ffe6d6;color:#9a3f0a}.dz-d{background:#fde2e2;color:#a11d1d}
+.ashift summary{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;cursor:pointer}
+.ashift tr.tot td{border-top:2px solid var(--line,#dde)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.agrid>*{min-width:0}
+.atopic h4{font-size:.95rem;margin-bottom:6px}
+.abars{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.abars li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.86rem}
+.atb{height:10px;background:#eef0f7;border-radius:6px;overflow:hidden}.atb i{display:block;height:100%;background:#3a4fc4;border-radius:6px}
+.abars b{min-width:3.2em;text-align:right}
+.agrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.acard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}.acard:hover{border-color:#3a4fc4}
