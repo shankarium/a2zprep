@@ -3235,10 +3235,12 @@ def build_school():
     for c in range(6, 11):
         if c in CL:
             C = f'/school/class-{c}/'
-            cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
+            if c == 10:
+                cells += f'<div><h3>Class 10</h3><p class="small" style="margin:6px 0 2px"><b>CBSE (NCERT)</b></p><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><p class="small" style="margin:10px 0 2px"><b>Kerala SCERT (SSLC)</b></p><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
+            else:
+                cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
         else:
             cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
-    cells += '<div><h3>Kerala SCERT Class 10</h3><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
