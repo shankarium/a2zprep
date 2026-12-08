@@ -448,3 +448,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
     var hi=!!el.closest('[lang=hi]'),txt=hi?(n>1?n+' दिन बाकी':n===1?'कल':n===0?'आज':(today<=en?'जारी है':'')):(n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':(today<=en?'On now':''));
     if(!txt){el.remove();return}el.innerHTML='<b>'+txt+'</b>'+(ev?' · '+esc(ev):'');el.classList.add(n<=7?'soon':'later')});
 })();
+
+/* reset saved data + refresh cached files */
+(function(){document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-reset]');if(!b)return;
+if(!confirm('Reset A2Z Prep on this device?\n\nThis clears your saved mock scores, study plan ticks, quiz streaks and recent pages, and reloads the latest version of the site.'))return;
+b.disabled=true;b.textContent='Resetting…';
+try{Object.keys(localStorage).forEach(function(k){if(/^a2z|^mathsplay/.test(k))localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
+var jobs=[];
+if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+['/assets/site.css','/assets/site.js','/assets/tools.js','/assets/mock.js','/assets/planner.js','/assets/search.json','/assets/planner.json',location.pathname].forEach(function(u){jobs.push(fetch(u,{cache:'reload'}).catch(function(){}))});
+Promise.all(jobs.map(function(p){return p.catch(function(){})})).then(function(){location.reload()});
+})})();

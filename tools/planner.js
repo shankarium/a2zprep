@@ -34,6 +34,11 @@
   }
   exSel.addEventListener('change', function () { onExam(false); });
   $('pl-go').addEventListener('click', function () { make(); });
+  $('pl-reset').addEventListener('click', function () {
+    if (!confirm('Delete your study plan and all its ticks on this device?')) return;
+    st = { done: {} }; ls(KEY, null); out.innerHTML = ''; exSel.value = ''; dateIn.value = ''; hint.textContent = '';
+    if (location.search) history.replaceState(null, '', location.pathname);
+  });
 
   function make(quiet) {
     var x = byCode(exSel.value);
