@@ -57,6 +57,15 @@ POSTS = {
  '09-kerala-psc': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">KERALA PSC · FREE</div><h1>Kerala PSC notes +<br><em>3 full mock tests</em></h1>' + rows([
    ('Assistant mains (companies, boards)', '19 Dec'), ('SI &amp; Armed Police SI mains', '23 Jan'), ('LD Clerk', 'mock ready')])
    + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>Kerala history, renaissance and geography</li><li>Governance, welfare schemes and important Acts</li><li>SI special topics: BNS, BNSS, BSA, IT Act, psychology</li><li>Malayalam grammar, idioms and proverbs</li></ul></div>' + FOOT),
+ '10-ntpc-ug': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">RRB NTPC 12TH LEVEL · FREE</div><h1>CBT 1 in early Jan.<br><em>Notes + full mock</em></h1>' + rows([
+   ('Exam', 'first week of Jan 2027*'), ('Posts', '1,688 (CEN 07/2026)'), ('Questions', '100 in 90 minutes'),
+   ('Sections', 'GA 40 · Maths 30 · Reasoning 30'), ('Negative marking', '⅓ mark per wrong answer')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>161 short topics, read online</li><li>Full mock in the real pattern and timing</li><li>Explanation for every answer</li></ul></div>'
+   + '<div class="sub" style="font-size:26px">*Tentative. Always confirm on the official RRB website.</div>' + FOOT),
+ '11-tnpsc-group-4': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">TNPSC GROUP 4 · 10 JAN</div><h1>Free notes +<br><em>full mock test</em></h1>' + rows([
+   ('Exam date', '10 Jan 2027'), ('Posts', '6,574'), ('Paper', '200 Qs · 300 marks · 3 hours'),
+   ('Part A Tamil', '100 Qs · need 40% (60/150)'), ('Negative marking', 'none')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>154 topics: Tamil, TN history and culture</li><li>TN economy, schemes and administration</li><li>Indian history, polity, geography, aptitude</li></ul></div>' + FOOT),
 }
 LOGO = f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>*{{margin:0}}body{{width:1080px;height:1080px;background:#1d2a6b;display:grid;place-items:center;font:700 300px "Space Grotesk","DM Sans",sans-serif;color:#fff;letter-spacing:-6px}}b{{color:#ff7a30}}small{{display:block;font:800 70px Inter;letter-spacing:22px;text-align:center;margin-top:-10px}}</style></head><body><div>A<b>2</b>Z<small>PREP</small></div></body></html>'
 
