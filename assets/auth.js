@@ -1,12 +1,13 @@
-/* A2Z Prep sign-in (Supabase): Google or one-time email code.
-   Study books are in a private storage bucket; signed-in users get a short-lived link. */
+/* A2Z Prep sign-in (Supabase, Google only).
+   - Saves progress (localStorage keys starting "a2z-") to the user's row in the `progress` table and merges it across devices.
+   - Full mock tests need a free sign-in; notes and practice stay open. */
 (function () {
   var C = window.A2Z_AUTH;
   if (!C || !C.url || !C.key) return;
   var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   var ref = C.url.replace(/^https:\/\//, '').split('.')[0];
   var TOKEN = 'sb-' + ref + '-auth-token';
-  var client = null, loading = null;
+  var client = null, loading = null, me = null, lastPushed = '';
 
   function hasToken() { try { return !!localStorage.getItem(TOKEN); } catch (e) { return false; } }
   function sb() {
@@ -21,92 +22,112 @@
   }
   function user() { return sb().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.data.session ? r.data.session.user : null; }); }
   function qs(k) { return new URLSearchParams(location.search).get(k); }
-  function loginUrl(book) { return '/login/?next=' + encodeURIComponent(location.pathname) + (book ? '&book=' + encodeURIComponent(book) : ''); }
+  function loginUrl() { return '/login/?next=' + encodeURIComponent(location.pathname + location.hash); }
 
-  function download(book, btn) {
-    if (btn) { btn.setAttribute('aria-busy', 'true'); }
-    return sb().then(function (c) {
-      return c.storage.from(C.bucket || 'books').createSignedUrl(book, 120, { download: true });
-    }).then(function (r) {
-      if (btn) btn.removeAttribute('aria-busy');
-      if (r.error) { alertBox('Download failed: ' + r.error.message + '. Please try again.'); return; }
-      location.href = r.data.signedUrl;
+  /* ---------- progress sync ---------- */
+  function synced(k) { return k.indexOf('a2z-') === 0 && !(k.indexOf('a2z-mock-') === 0 && k.indexOf('a2z-mock-hist-') !== 0); }
+  function snapshot() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (synced(k)) o[k] = localStorage.getItem(k); } } catch (e) { } return o; }
+  function J(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function merge(k, local, cloud) {
+    var a = J(local), b = J(cloud);
+    if (a == null) return cloud; if (b == null) return local;
+    if (k.indexOf('a2z-mock-hist-') === 0 && Array.isArray(a) && Array.isArray(b)) {
+      var seen = {}, out = [];
+      a.concat(b).forEach(function (x) { var id = JSON.stringify(x); if (!seen[id]) { seen[id] = 1; out.push(x); } });
+      out.sort(function (x, y) { return String(x.d || x.date || '').localeCompare(String(y.d || y.date || '')); });
+      return JSON.stringify(out.slice(-50));
+    }
+    if (k === 'a2z-plan' && a.done && b.done) { a.done = Object.assign({}, b.done, a.done); return JSON.stringify(a); }
+    if (k.indexOf('a2z-sch-') === 0 && typeof a.a === 'number' && typeof b.a === 'number') return a.a >= b.a ? local : cloud;
+    if (typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) return JSON.stringify(Object.assign({}, b, a));
+    return local;
+  }
+  function pull(c) {
+    return c.from('progress').select('data').eq('user_id', me.id).maybeSingle().then(function (r) {
+      var cloud = (r.data && r.data.data) || {}, local = snapshot(), changed = false;
+      Object.keys(cloud).forEach(function (k) {
+        if (!synced(k)) return;
+        var v = k in local ? merge(k, local[k], cloud[k]) : cloud[k];
+        if (v !== local[k]) { try { localStorage.setItem(k, v); changed = true; } catch (e) { } }
+      });
+      return changed;
     });
   }
-  function alertBox(msg) {
-    var d = document.getElementById('auth-msg');
-    if (!d) { d = document.createElement('p'); d.id = 'auth-msg'; d.className = 'auth-msg'; d.setAttribute('role', 'status'); (document.querySelector('main') || document.body).prepend(d); }
-    d.textContent = msg;
+  function push() {
+    if (!me || !client) return;
+    var data = snapshot(), s = JSON.stringify(data);
+    if (s === lastPushed) return;
+    lastPushed = s;
+    client.from('progress').upsert({ user_id: me.id, data: data, updated_at: new Date().toISOString() }).then(function () { });
+  }
+  function startSync() {
+    sb().then(function (c) {
+      return pull(c).then(function (changed) {
+        push();
+        setInterval(push, 30000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') push(); });
+        window.addEventListener('pagehide', push);
+        if (changed && !sessionStorage.getItem('a2z-synced')) { sessionStorage.setItem('a2z-synced', '1'); location.reload(); }
+      });
+    }).catch(function () { });
   }
 
-  // header account link
-  function header(u) {
-    var a = document.querySelector('[data-acct]');
-    if (!a) return;
-    if (u) { a.textContent = 'Account'; a.href = '/login/'; a.title = u.email || ''; }
-    else { a.textContent = 'Sign in'; a.href = loginUrl(); }
+  /* ---------- header account link ---------- */
+  function acct(u) {
+    document.querySelectorAll('[data-acct]').forEach(function (a) {
+      if (u) { a.textContent = (u.user_metadata && (u.user_metadata.given_name || (u.user_metadata.full_name || '').split(' ')[0])) || 'Account'; a.href = '/login/'; a.title = 'Signed in as ' + u.email; a.classList.add('in'); }
+      else { a.textContent = 'Sign in'; a.href = loginUrl(); }
+    });
   }
 
-  // gated download links
-  var books = document.querySelectorAll('a[data-book]');
-  books.forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var b = a.getAttribute('data-book');
-      user().then(function (u) { if (u) download(b, a); else location.href = loginUrl(b); });
-    });
-  });
-
-  var onLogin = !!document.getElementById('login');
-  var locked = document.querySelector('[data-locked]');
-  document.querySelectorAll('[data-signin]').forEach(function (a) { a.href = '/login/?next=' + encodeURIComponent(location.pathname + location.search); });
-  function gate(u) { document.documentElement.classList.toggle('a2z-in', !!u); }
-  if (onLogin || books.length || locked || hasToken()) user().then(function (u) { header(u); gate(u); }).catch(function () { gate(null); }); else { header(null); gate(null); }
-  if (!onLogin) return;
-
-  // ---------------- login page
-  var box = document.getElementById('login');
-  var signed = document.getElementById('l-signed'), form = document.getElementById('l-form');
-  var next = qs('next') || '/study-material/', book = qs('book');
-  function show(u) {
-    if (u) {
-      form.hidden = true; signed.hidden = false;
-      document.getElementById('l-email').textContent = u.email || '';
-      if (book) { document.getElementById('l-status').textContent = 'Starting your download…'; download(book).then(function () {}); }
-      else if (qs('next')) { document.getElementById('l-status').textContent = 'Taking you back…'; location.replace(next); }
-    } else { form.hidden = false; signed.hidden = true; }
+  /* ---------- mock tests need sign-in ---------- */
+  function gateMocks() {
+    var st = document.getElementById('mk-start');
+    if (!st) return;
+    var note = document.createElement('p'); note.className = 'small muted mk-signnote';
+    note.innerHTML = 'Full mock tests need a free sign-in with Google, so your scores are saved to your account. <a href="' + loginUrl() + '">Sign in</a>';
+    if (!me) st.parentNode.insertBefore(note, st.nextSibling);
+    st.addEventListener('click', function (ev) {
+      if (me) return;
+      ev.stopImmediatePropagation(); ev.preventDefault();
+      location.href = loginUrl();
+    }, true);
   }
-  sb().then(function (c) {
-    c.auth.onAuthStateChange(function (_e, s) { show(s ? s.user : null); header(s ? s.user : null); });
-    return c.auth.getSession();
-  }).then(function (r) { show(r.data.session ? r.data.session.user : null); });
 
-  document.getElementById('l-google').addEventListener('click', function () {
-    var back = location.origin + '/login/?next=' + encodeURIComponent(next) + (book ? '&book=' + encodeURIComponent(book) : '');
-    sb().then(function (c) { return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } }); });
-  });
-  var step1 = document.getElementById('l-step1'), step2 = document.getElementById('l-step2'), msg = document.getElementById('l-msg');
-  var email = '';
-  step1.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    email = document.getElementById('l-mail').value.trim();
-    msg.textContent = 'Sending code…';
-    sb().then(function (c) { var back = location.origin + '/login/?next=' + encodeURIComponent(next) + (book ? '&book=' + encodeURIComponent(book) : ''); return c.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: back } }); }).then(function (r) {
-      if (r.error) { msg.textContent = r.error.message; return; }
-      msg.textContent = 'Check your email (' + email + '). Tap the sign-in link in it on this device, or type the 6-digit code if the email shows one. It may take a minute; check spam too.';
-      step1.hidden = true; step2.hidden = false; document.getElementById('l-code').focus();
+  /* ---------- login page ---------- */
+  function loginPage() {
+    var box = document.getElementById('login'); if (!box) return;
+    var next = qs('next') || '/';
+    if (!/^\/[^/]/.test(next) && next !== '/') next = '/';
+    var msg = document.getElementById('l-msg');
+    function show(u) {
+      document.getElementById('l-form').hidden = !!u;
+      document.getElementById('l-signed').hidden = !u;
+      if (u) document.getElementById('l-email').textContent = u.email;
+    }
+    document.getElementById('l-google').addEventListener('click', function () {
+      msg.textContent = 'Opening Google…';
+      sb().then(function (c) { return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/login/?next=' + encodeURIComponent(next) } }); })
+        .then(function (r) { if (r && r.error) msg.textContent = 'Could not start Google sign-in: ' + r.error.message; })
+        .catch(function () { msg.textContent = 'Could not reach the sign-in service. Check your connection and try again.'; });
     });
-  });
-  step2.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var code = document.getElementById('l-code').value.trim();
-    msg.textContent = 'Checking…';
-    sb().then(function (c) { return c.auth.verifyOtp({ email: email, token: code, type: 'email' }); }).then(function (r) {
-      if (r.error) { msg.textContent = 'That code did not work: ' + r.error.message; return; }
-      msg.textContent = '';
+    document.getElementById('l-continue').addEventListener('click', function () { location.href = next; });
+    document.getElementById('l-out').addEventListener('click', function () {
+      push();
+      sb().then(function (c) { return c.auth.signOut(); }).then(function () { document.documentElement.classList.remove('a2z-in'); show(null); acct(null); });
     });
-  });
-  document.getElementById('l-back').addEventListener('click', function () { step2.hidden = true; step1.hidden = false; msg.textContent = ''; });
-  document.getElementById('l-out').addEventListener('click', function () { sb().then(function (c) { return c.auth.signOut(); }).then(function () { show(null); header(null); }); });
-  document.getElementById('l-continue').addEventListener('click', function () { location.href = next; });
+    user().then(function (u) {
+      show(u);
+      if (u && qs('code')) { msg.textContent = ''; setTimeout(function () { location.href = next; }, 1200); }
+    }).catch(function () { show(null); msg.textContent = 'Sign-in is not reachable right now. Please try again later.'; });
+  }
+
+  /* ---------- start ---------- */
+  var needLib = hasToken() || document.getElementById('login') || /[?&]code=/.test(location.search);
+  if (!needLib) { acct(null); gateMocks(); loginPage(); return; }
+  user().then(function (u) {
+    me = u; acct(u);
+    if (u) { document.documentElement.classList.add('a2z-in'); startSync(); }
+    gateMocks(); loginPage();
+  }).catch(function () { acct(null); gateMocks(); loginPage(); });
 })();
