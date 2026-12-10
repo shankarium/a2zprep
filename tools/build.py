@@ -95,10 +95,10 @@ EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 # Sign-in: when tools/auth.json exists, books live in a private Supabase bucket (local copies in tools/books/out, not published)
 _AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
 AUTH = json.load(open(_AP)) if os.path.exists(_AP) else None
-BOOKDIR = os.path.join(ROOT, 'tools', 'books', 'out') if AUTH else os.path.join(ROOT, 'study-material')
+BOOKDIR = os.path.join(ROOT, 'study-material')
 ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
 AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//')[1].split('.')[0] + "-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>") if AUTH else ''
-AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"], "bucket": AUTH.get("bucket", "books")})};</script>\n'
+AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"]})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
 WEBBOOK_OF = {'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
@@ -116,7 +116,7 @@ def _bname(url):
 
 def book_attrs(url):
     f = _bname(url)
-    return f' data-book="{f}" rel="nofollow"' if AUTH else ' download'
+    return ' download'
 
 
 def book_file(url):
@@ -2231,21 +2231,14 @@ def build_login():
         return
     body = '''<section><div class="wrap" style="max-width:520px"><div class="panel" id="login">
 <h1 style="font-size:1.6rem">Sign in to A2Z Prep</h1>
-<p class="lead" style="font-size:1rem">Free account. Sign in once to read every study note for every exam; practice questions stay open to all.</p>
-<div id="l-form">
-<button class="btn" type="button" id="l-google" style="width:100%;margin-top:14px">Continue with Google</button>
-<div id="l-emailbox"><p class="muted small" style="text-align:center;margin:14px 0 6px">or sign in with your email</p>
-<form id="l-step1" class="stack" style="gap:8px"><label for="l-mail">Email address</label><input id="l-mail" type="email" required autocomplete="email" placeholder="you@example.com" class="inp"><button class="btn ghost" type="submit">Email me a sign-in link</button></form>
-<form id="l-step2" class="stack" style="gap:8px" hidden><label for="l-code">6-digit code (if your email shows one)</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="inp"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="l-back">Use a different email</button></form>
+<p class="lead" style="font-size:1rem">A free account saves your mock test scores, practice levels and study plan, so you can continue on any phone or computer. Full mock tests need a sign-in; study notes and practice questions stay open to everyone.</p>
+<div id="l-form"><button class="btn gbtn" type="button" id="l-google" style="width:100%;margin-top:14px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
-</div>
-<div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p id="l-status" class="small"></p>
+<div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p>
 <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="l-continue">Continue</button><button class="btn ghost" type="button" id="l-out">Sign out</button></div></div>
-<p class="muted small" style="margin-top:16px">We use your email only to run your account and, if you agree later, to send exam alerts. We never share it.</p>
+<p class="muted small" style="margin-top:16px">We use your Google name and email only to run your account and save your progress. We never share them or send messages without asking.</p>
 </div></div></section>'''
-    if not AUTH.get('email'):
-        body = body.replace('<div id="l-emailbox">', '<div id="l-emailbox" hidden>')
-    write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to read free A2Z Prep study material.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
+    write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to A2Z Prep with Google to save your progress and take full mock tests.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1))
     PAGES.remove('/login/')
 
 
