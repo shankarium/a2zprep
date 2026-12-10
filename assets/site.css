@@ -879,3 +879,8 @@ a.remind:hover{background:#f59f00;color:#fff}
 .resetbtn{background:none;border:1px solid #c9cde0;color:inherit;border-radius:999px;padding:4px 12px;font-size:.8rem;cursor:pointer;opacity:.85}.resetbtn:hover{opacity:1;border-color:#3a4fc4}
 .chlist .kw{display:block;margin-top:3px;font-size:.74rem;font-weight:700;color:#2d3a8c}
 div.chlist{margin-left:0}
+.ctapair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.ctapair>*{min-width:0}
+.boardcta.kerala{background:linear-gradient(135deg,#0b7285,#2b8a3e)}
+.bpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bpick a{display:block;border:2px solid #d5dbf0;border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;background:#fff}
+.bpick a:hover{border-color:#3a4fc4}.bpick b{display:block;font-size:1.15rem}.bpick small{color:#555}

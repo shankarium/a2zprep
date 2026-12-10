@@ -3301,8 +3301,8 @@ def build_school():
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
-<p class="lead">Short chapter lessons with diagrams that follow the new NCERT books, and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
-{BOARDCTA}
+<p class="lead">Short chapter lessons with diagrams that follow the new NCERT books (and the Kerala SCERT books for Class 10), and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
+<div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
 <div class="clsgrid">{cells}</div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
 <p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
@@ -3316,7 +3316,7 @@ def build_school():
             return '<div class="chlist">' + ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
         others = ' · '.join(f'<a href="/school/class-{o}/">Class {o}</a>' for o in sorted(CL) if o != c)
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}{' · <a href="/school/kerala-class-10/">Kerala SCERT Class 10 (SSLC)</a>' if c == 10 else ''}</p></div>{BOARDCTA if c == 10 else ''}
+<div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}{' · <a href="/school/kerala-class-10/">Kerala SCERT Class 10 (SSLC)</a>' if c == 10 else ''}</p></div>{('<h2 style="margin-top:4px">Choose your board</h2>' + BOARDPICK + '<div class="ctapair">' + BOARDCTA + KBOARDCTA + '</div>') if c == 10 else ''}
 <div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}</div>
 <div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}</div>
 </div></section>{prog_js}'''
@@ -3391,7 +3391,7 @@ def build_kerala():
     fq, fld = faq_block(faqs)
     body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Kerala syllabus · SSLC</p><h1>Kerala SCERT Class 10 Maths and Science</h1>'
             '<p class="lead">All 33 chapters of the new SCERT Standard X textbooks: Mathematics, Physics, Chemistry and Biology. Each chapter has a short lesson with diagrams, a worked example, common mistakes and practice questions with step-by-step solutions.</p>'
-            f'</div><nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{sections}'
+            f'</div>{KBOARDCTA}<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{sections}'
             '<div class="panel"><h2>How to use this for the SSLC exam</h2><ul class="clean" style="margin-top:8px"><li>Read the lesson alongside your textbook chapter: it explains the ideas in simple steps; it does not replace the textbook activities.</li><li>Practise until you reach level 3 in each chapter. The questions get harder as you get them right.</li><li>Give more time to chapters with higher weightage, but do not skip any: every chapter has questions in the exam.</li></ul>'
             f'<p class="small muted" style="margin-top:8px">Chapter weightage: SSLC 2026 unit weightage published by SCERT Kerala (<a href="{KER_WSRC}" rel="nofollow noopener" target="_blank">as reproduced here</a>). Lessons and questions are written by A2Z Prep; they are not copied from the textbook.</p></div>'
             f'{fq}<div data-share="Free Kerala SCERT Class 10 (SSLC) Maths, Physics, Chemistry and Biology lessons with practice: https://www.a2zprep.in{C}" data-lead="Share with your SSLC classmates."></div></div></section>{prog_js}')
@@ -3431,6 +3431,87 @@ def build_kerala():
                              body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, 'Kerala Class 10'), (path, f'{name}: {t}')], nav='/school/'))
 
 
+KBOARD = dict(chemistry='2027-03-08', physics='2027-03-12', biology='2027-03-18', maths='2027-03-30', start='2027-03-01', end='2027-03-30',
+              src=['Sakshi Education: Kerala SSLC time table 2027', 'https://education.sakshi.com/en/class/education-news/kerala-10th-class-exams-time-table-2027-released-check-exam-schedule-202494'])
+KBOARDCTA = '<a class="boardcta kerala" href="/school/kerala-class-10/sslc-exam/"><span>📘</span><span><b>Kerala SSLC exam 2027</b><small>Chemistry 8 Mar, Physics 12 Mar, Biology 18 Mar, Maths 30 Mar. Model papers with answers →</small></span></a>'
+BOARDPICK = ('<div class="bpick"><a href="/school/class-10/#maths"><b>CBSE (NCERT)</b><small>Maths and Science lessons, board revision and model papers</small></a>'
+             '<a href="/school/kerala-class-10/"><b>Kerala SCERT (SSLC)</b><small>Maths, Physics, Chemistry, Biology lessons and SSLC model papers</small></a></div>')
+
+
+def build_papers():
+    """Full board model papers (CBSE Class 10 and Kerala SSLC) with answers, timer and show-all toggle."""
+    import sys as _s
+    _s.path.insert(0, os.path.join(TOOLS, 'school'))
+    import papers10
+    d = lambda iso: _dnice(iso)
+    links = {'cbse': [], 'kerala': []}
+    for P in papers10.PAPERS:
+        if P['board'] == 'cbse':
+            H, hub, crumb = '/school/class-10/board-exam/', 'Board revision', [('/school/class-10/', 'Class 10')]
+            exam_d, ev = BOARD[P['sub']], ('Maths' if P['sub'] == 'maths' else 'Science') + ' paper'
+            past = ('<li><a href="https://cbseacademic.nic.in/" rel="nofollow noopener" target="_blank">CBSE Academic (cbseacademic.nic.in)</a>: official 2026-27 sample question papers and marking schemes.</li>'
+                    '<li><a href="https://www.cbse.gov.in/" rel="nofollow noopener" target="_blank">CBSE (cbse.gov.in)</a>: previous years’ board question papers and marking schemes, under Question Papers.</li>')
+            mins = 180
+        else:
+            H, hub, crumb = '/school/kerala-class-10/sslc-exam/', 'SSLC exam', [('/school/kerala-class-10/', 'Kerala Class 10')]
+            exam_d, ev = KBOARD[P['sub']], P['sub'].capitalize() + ' paper'
+            past = ('<li><a href="https://pareekshabhavan.kerala.gov.in/" rel="nofollow noopener" target="_blank">Kerala Pareeksha Bhavan</a>: SSLC notifications, timetable and results.</li>'
+                    '<li><a href="https://scert.kerala.gov.in/" rel="nofollow noopener" target="_blank">SCERT Kerala</a>: textbooks and teacher resources. Previous SSLC papers are also collected by teachers’ sites such as HSSLive.</li>')
+            mins = 150 if P['sub'] == 'maths' else 90
+        path = f'{H}{P["slug"]}/'
+        qh, n = '', 0
+        for S in P['sections']:
+            qh += f'<h2 class="sh">{e(S["name"])}</h2><p class="muted">{e(S["note"])}</p>'
+            for mk, q, opts, ans in S['qs']:
+                n += 1
+                oh = ('<ol class="bq-o" type="a">' + ''.join(f'<li>{o}</li>' for o in opts) + '</ol>') if opts else ''
+                unit = 'mark' if P['board'] == 'cbse' else 'score'
+                qh += (f'<div class="bq"><div class="bq-h"><span class="bq-n">Q{n}</span><span class="bq-m">{mk} {unit}{"s" if mk > 1 else ""}</span></div>'
+                       f'<p class="bq-q">{q}</p>{oh}<details class="bq-a"><summary>Show answer</summary><div>{ans}</div></details></div>')
+        ins = ''.join(f'<li>{e(x)}</li>' for x in P['instr'])
+        body = f'''<section><div class="wrap lesson-sec sub-{'maths' if P['sub'] == 'maths' else 'science'}">
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>Model</small>1</div><div class="ch-t"><p class="ch-e">{'CBSE Class 10 board exam 2027' if P['board'] == 'cbse' else 'Kerala SSLC exam 2027'} · Model paper</p><h1>{e(P['title'])} with Answers</h1>
+<p class="ch-s">An original full-length paper in the {'CBSE 2026-27' if P['board'] == 'cbse' else 'Kerala SSLC'} pattern, covering the whole syllabus, with step-by-step answers.</p>
+<p class="ch-m"><span>⏱ {e(P['time'])}</span><span>📝 Maximum {P['marks']} {'marks' if P['board'] == 'cbse' else 'scores'}</span><span class="cdown" data-d="{exam_d}" data-ev="{ev}"></span></p></div></div>
+<div class="panel"><h2>Instructions</h2><ul class="clean" style="margin-top:8px">{ins}</ul>
+<div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="{mins}">Start {mins // 60}h{f" {mins % 60}m" if mins % 60 else ""} timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div>
+<p class="small muted" id="pp-left" aria-live="polite"></p>
+<p class="small muted">Write your answers on paper with the timer running, then check them with the answers below. Questions are written by A2Z Prep for practice; they are not taken from any board paper.</p></div>
+{qh}
+<div class="panel"><h2>Official papers and past years</h2><ul class="clean" style="margin-top:8px">{past}</ul></div>
+<div data-share="Free {e(P['title'])} with answers: https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div>
+<nav class="chnav"><a href="{H}">← All {hub.lower()} papers and revision</a></nav>
+</div></section>
+<script>(function(){{var t=document.getElementById('pp-timer'),l=document.getElementById('pp-left'),a=document.getElementById('pp-all'),iv;
+t.addEventListener('click',function(){{if(iv){{clearInterval(iv);iv=null;t.textContent='Restart timer';return}}var end=Date.now()+(+t.dataset.mins)*60000;t.textContent='Stop timer';
+iv=setInterval(function(){{var s=Math.max(0,Math.round((end-Date.now())/1000));l.textContent='Time left: '+Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+(s%60)+'s';if(!s){{clearInterval(iv);iv=null;l.textContent='Time is up. Put your pen down and check your answers.';t.textContent='Restart timer'}}}},1000)}});
+a.addEventListener('click',function(){{var ds=document.querySelectorAll('details.bq-a'),open=a.dataset.o!=='1';ds.forEach(function(x){{x.open=open}});a.dataset.o=open?'1':'0';a.textContent=open?'Hide all answers':'Show all answers'}})}})();</script>'''
+        write(path, page(path, f'{P["title"]} with Answers (2027) | A2Z Prep', f'Free {P["title"]} with answers in the {"CBSE 2026-27" if P["board"] == "cbse" else "Kerala SSLC"} pattern: {P["marks"]} {"marks" if P["board"] == "cbse" else "scores"}, {P["time"]}, with a timer and step-by-step solutions.',
+                         body, crumbs=[('/', 'Home'), ('/school/', 'School')] + crumb + [(H, hub), (path, P['title'])], nav='/school/'))
+        links[P['board']].append(f'<a href="{path}"><span class="n">📝</span><b>{e(P["title"])}</b><small>{P["marks"]} {"marks" if P["board"] == "cbse" else "scores"} · {e(P["time"])} · full answers</small></a>')
+    # CBSE: add papers to the board revision hub
+    hp = os.path.join(ROOT, 'school', 'class-10', 'board-exam', 'index.html'); h = open(hp, encoding='utf-8').read()
+    h = h.replace('<h2 class="sh" id="maths"><span class="si">📐</span>Maths chapters</h2>', '<h2 class="sh" id="papers"><span class="si">📝</span>Full model papers with answers</h2><p class="muted">Original papers in the CBSE 2026-27 pattern. Time yourself for 3 hours, then check every answer.</p><div class="chlist">' + ''.join(links['cbse']) + '</div><h2 class="sh" id="maths"><span class="si">📐</span>Maths chapters</h2>', 1)
+    open(hp, 'w', encoding='utf-8').write(h)
+    # Kerala SSLC hub
+    K = '/school/kerala-class-10/sslc-exam/'
+    rows = ''.join(f'<li><b>{x}</b>: {d(KBOARD[k])}</li>' for x, k in (('Chemistry (afternoon)', 'chemistry'), ('Physics', 'physics'), ('Biology', 'biology'), ('Mathematics', 'maths')))
+    body = f'''<section><div class="wrap lesson-sec sub-maths">
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>SSLC</small>2027</div><div class="ch-t"><p class="ch-e">Kerala Class 10 public exam</p><h1>Kerala SSLC Exam 2027: Model Papers for Maths, Physics, Chemistry and Biology</h1>
+<p class="ch-s">Full model papers in the SSLC pattern with step-by-step answers, and chapter lessons with practice for the new SCERT textbooks.</p>
+<p class="ch-m"><span class="cdown" data-d="{KBOARD['maths']}" data-ev="Maths, {d(KBOARD['maths'])}"></span><span class="cdown" data-d="{KBOARD['physics']}" data-ev="Physics, {d(KBOARD['physics'])}"></span></p></div></div>
+<div class="panel"><h2>Exam dates</h2><ul class="clean" style="margin-top:8px"><li>SSLC exams: <b>{d(KBOARD['start'])} to {d(KBOARD['end'])}</b>, from 9:30 am (Chemistry in the afternoon).</li>{rows}</ul>
+<p class="small muted" style="margin-top:8px">Source: <a href="{KBOARD['src'][1]}" rel="nofollow noopener" target="_blank">{KBOARD['src'][0]}</a>. Always confirm with Kerala Pareeksha Bhavan and your school.</p></div>
+<div class="panel"><h2>Paper pattern</h2><ul class="clean" style="margin-top:8px"><li><b>Mathematics:</b> 80 scores in 2½ hours plus 15 minutes cool-off time; 29 questions, of which you answer 21, with choice in every section. Internal assessment adds 20.</li><li><b>Physics, Chemistry, Biology:</b> 40 scores each in 1½ hours plus cool-off; four sections of 1, 2, 3 and 4 scores with five questions each, of which you answer four. Continuous evaluation adds 10.</li><li>Pass mark: D+ grade (30%) in each subject.</li></ul></div>
+<h2 class="sh" id="papers"><span class="si">📝</span>Model papers with answers</h2><div class="chlist">{''.join(links['kerala'])}</div>
+<h2 class="sh"><span class="si">📚</span>Revise chapter by chapter</h2><p>Every chapter of the new SCERT textbooks has a lesson and practice: <a href="/school/kerala-class-10/">Kerala SCERT Class 10 Maths and Science</a>.</p>
+<div data-share="Free Kerala SSLC 2027 model papers with answers for Maths, Physics, Chemistry and Biology: https://www.a2zprep.in{K}" data-lead="Share with your SSLC classmates."></div>
+</div></section>'''
+    write(K, page(K, 'Kerala SSLC 2027 Model Question Papers with Answers: Maths, Physics, Chemistry, Biology | A2Z Prep',
+                  'Free Kerala SSLC 2027 model question papers with answers for Mathematics, Physics, Chemistry and Biology in the SSLC pattern, with exam dates and chapter-wise revision for the new SCERT textbooks.',
+                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), ('/school/kerala-class-10/', 'Kerala Class 10'), (K, 'SSLC exam')], nav='/school/'))
+
+
 def build_meta():
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
@@ -3441,6 +3522,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')
