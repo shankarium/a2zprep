@@ -1,6 +1,6 @@
 /* A2Z Prep sign-in (Supabase, Google only).
    - Saves progress (localStorage keys starting "a2z-") to the user's row in the `progress` table and merges it across devices.
-   - Full mock tests need a free sign-in; notes and practice stay open. */
+   - Mock tests and practice are open to everyone; signing in saves scores to the account and shows performance on My preparation. */
 (function () {
   var C = window.A2Z_AUTH;
   if (!C || !C.url || !C.key) return;
@@ -80,18 +80,13 @@
     });
   }
 
-  /* ---------- mock tests need sign-in ---------- */
+  /* ---------- mock tests: open to all, sign-in optional ---------- */
   function gateMocks() {
     var st = document.getElementById('mk-start');
     if (!st) return;
     var note = document.createElement('p'); note.className = 'small muted mk-signnote';
-    note.innerHTML = document.documentElement.lang === 'hi' ? '<b>साइन इन मुफ़्त है।</b> फुल मॉक टेस्ट देने के लिए एक बार Google से साइन इन करें, ताकि आपके स्कोर आपके अकाउंट में सेव रहें। <a href="' + loginUrl() + '">मुफ़्त साइन इन करें</a>' : '<b>Sign-in is free.</b> Sign in once with Google to take full mock tests, and your scores are saved to your account. <a href="' + loginUrl() + '">Sign in free</a>';
+    note.innerHTML = document.documentElement.lang === 'hi' ? '<b>साइन इन ज़रूरी नहीं है:</b> टेस्ट अभी शुरू करें। Google से मुफ़्त साइन इन करने पर आपका प्रदर्शन और आपकी परीक्षा के लिए किस पर ध्यान दें, यह "मेरी तैयारी" पेज पर हर डिवाइस पर दिखेगा। <a href="' + loginUrl() + '">मुफ़्त साइन इन करें</a>' : '<b>No sign-in needed:</b> start the test now. Sign in free with Google if you want to see your performance and where to focus for your exam on My preparation, on any device. <a href="' + loginUrl() + '">Sign in free</a>';
     if (!me) st.parentNode.insertBefore(note, st.nextSibling);
-    st.addEventListener('click', function (ev) {
-      if (me) return;
-      ev.stopImmediatePropagation(); ev.preventDefault();
-      location.href = loginUrl();
-    }, true);
   }
 
   /* ---------- login page ---------- */
