@@ -2046,7 +2046,7 @@ def finder():
 </form>
 <div id="xf-out" aria-live="polite"><p class="fsum">Choose your highest qualification to see the exams you can apply for.</p></div>
 <p class="muted small" style="margin-top:12px">Rules for {nv} job exams are checked against the exam body's own notification, which each card links to. Cards marked "not yet confirmed" use the site's earlier figures: check the official notice before you apply. Age is counted on each exam's own cut-off date, and rules change a little every year. Entrance exams are shown with their main conditions only; their information bulletin has the full rules.</p>
-<script type="application/json" id="xf-data" data-stp="{e(json.dumps({st: "/state-government-exams/" + re.sub(r"[^a-z0-9]+", "-", st.lower()).strip("-") + "/" for st in set(STATE_OF.values())}))}">{finder_json()}</script>
+<script type="application/json" id="xf-data" data-stp="{e(json.dumps({st: "/state-government-exams/" + re.sub(r"[^a-z0-9]+", "-", st.lower()).strip("-") + "/" for st in sorted(set(STATE_OF.values()))}))}">{finder_json()}</script>
 <script src="/assets/finder.js" defer></script>
 </div>'''
 
