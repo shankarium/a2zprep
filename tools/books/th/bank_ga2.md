@@ -13,7 +13,7 @@ This part covers financial inclusion schemes, insurance and pensions, financial 
 | **Pradhan Mantri Suraksha Bima Yojana** | 2015 | accident cover ₹2 lakh for ₹20 a year; age 18–70 |
 | **Atal Pension Yojana** | 2015 | guaranteed pension of ₹1,000–5,000 a month from 60; age 18–40; administered by PFRDA |
 | **PM-SVANidhi** | 2020 | working-capital loans to street vendors |
-| **Sukanya Samriddhi Yojana** | 2015 | savings for a girl child under 10; matures at 21 |
+| **Sukanya Samriddhi Yojana** | 2015 | savings for a girl child under 10; matures 21 years after the account is opened |
 | **PM Vishwakarma** | 2023 | credit and skill support for artisans |
 | **Kisan Credit Card** | 1998 | short-term crop credit; interest subvention |
 
@@ -41,7 +41,7 @@ This part covers financial inclusion schemes, insurance and pensions, financial 
 - **Money market** (up to one year): call money (overnight), notice money (2–14 days), term money, treasury bills (91, 182 and 364 days; issued at a discount), commercial paper (by companies), certificates of deposit (by banks), repo.
 - **Capital market** (over one year): equity and debt; **primary market** (IPOs, FPOs, rights issues) and **secondary market** (stock exchanges).
 - **SEBI** (1988; statutory 1992; Mumbai) regulates securities markets, mutual funds, brokers and credit rating agencies. **Stock exchanges:** BSE (1875; Sensex of 30 stocks), NSE (1992; **Nifty 50**), plus commodity exchanges (MCX, NCDEX). **T+1 settlement** since 2023.
-- **Instruments:** shares, bonds and debentures, mutual funds (regulated by SEBI; AMFI is the industry body), ETFs, REITs and InvITs, **masala bonds** (rupee bonds sold abroad), **green bonds**, **sovereign gold bonds** (no new issues since early 2025), **G-secs** (RBI Retail Direct lets individuals buy them).
+- **Instruments:** shares, bonds and debentures, mutual funds (regulated by SEBI; AMFI is the industry body), ETFs, REITs and InvITs, **masala bonds** (rupee bonds sold abroad), **green bonds**, **sovereign gold bonds** (no new issues since the February 2024 tranche), **G-secs** (RBI Retail Direct lets individuals buy them).
 - **Other regulators:** RBI (banks, NBFCs, money market, forex), IRDAI (insurance), PFRDA (pensions), **IFSCA** (International Financial Services Centres, GIFT City, Gandhinagar), **IBBI** (insolvency), and the **Financial Stability and Development Council** (chaired by the Finance Minister).
 - **Credit rating agencies:** CRISIL, ICRA, CARE, India Ratings, Brickwork; global Moody's, S&P, Fitch.
 - **Terms:** bull and bear markets, **short selling**, **circuit breakers**, **insider trading**, **market capitalisation**, **FPI vs FDI** (FPI below 10% of equity), **ADR/GDR**, **P-notes**.

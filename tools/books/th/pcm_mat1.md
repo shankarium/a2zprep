@@ -64,7 +64,7 @@ Algebra carries the largest share of JEE Main mathematics: matrices and determin
 - **Trace** = sum of diagonal elements; tr(AB) = tr(BA).
 
 !!! note "Asked in past papers"
-    The second most-asked JEE Main chapter. Expect |adj(adj A)|, determinant of kA, conditions on parameters for a system to have no or infinitely many solutions, powers of a matrix (finding Aⁿ by pattern or Cayley–Hamilton), counting matrices with entries from {0, 1} that are symmetric or have a given determinant.
+    The second most-asked JEE Main maths chapter. Expect |adj(adj A)|, determinant of kA, conditions on parameters for a system to have no or infinitely many solutions, powers of a matrix (finding Aⁿ by pattern or Cayley–Hamilton), counting matrices with entries from {0, 1} that are symmetric or have a given determinant.
 
 ## Permutations and Combinations: Counting Methods
 
@@ -110,7 +110,7 @@ Algebra carries the largest share of JEE Main mathematics: matrices and determin
 - **Telescoping:** split 1/[n(n + 1)] = 1/n − 1/(n + 1); 1/[n(n + 1)(n + 2)] = ½[1/n(n + 1) − 1/(n + 1)(n + 2)].
 
 !!! note "Asked in past papers"
-    The third most-asked JEE Main chapter. Expect AP and GP conditions mixed with quadratics, sums using the method of differences or telescoping, AM–GM for the minimum of an expression, and sums of the type Σ k/(k⁴ + k² + 1).
+    The third most-asked JEE Main maths chapter. Expect AP and GP conditions mixed with quadratics, sums using the method of differences or telescoping, AM–GM for the minimum of an expression, and sums of the type Σ k/(k⁴ + k² + 1).
 
 ## Logarithms and Mathematical Induction (Basics)
 

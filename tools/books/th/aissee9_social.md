@@ -562,7 +562,7 @@ All items but one share a property; find the one that does not. Check type (frui
 ### Family (blood) relations
 
 - Draw a family tree: use + for male and − for female, horizontal lines for brother/sister or husband/wife, vertical lines for generations.
-- Key words: **father's or mother's brother** = uncle; **father's or mother's sister** = aunt; **brother's or sister's son** = nephew; **daughter** = niece; **father's father** = grandfather; **wife's or husband's father** = father-in-law; **sister's husband** = brother-in-law.
+- Key words: **father's or mother's brother** = uncle; **father's or mother's sister** = aunt; **brother's or sister's son** = nephew; **brother's or sister's daughter** = niece; **father's father** = grandfather; **wife's or husband's father** = father-in-law; **sister's husband** = brother-in-law.
 - **Method example:** "Pointing to a boy, Meena says, 'He is the son of my mother's only brother.'" Meena's mother's only brother is Meena's maternal uncle; his son is Meena's **cousin**.
 - Do not assume gender from a name unless the question states it; look for words such as *he, she, son, daughter*.
 

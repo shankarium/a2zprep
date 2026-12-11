@@ -106,8 +106,8 @@ Other social laws: Female Infanticide Act (1870); **Age of Consent Act (1891)** 
 | Wellesley (1798–1805) | Subsidiary Alliance; Fort William College |
 | Lord Hastings (1813–23) | Third Anglo-Maratha War; Pindari suppression |
 | William Bentinck (1828–35) | abolition of **sati (1829)**; suppression of thuggee; **English Education Act, 1835** (Macaulay's Minute) |
-| Dalhousie (1848–56) | Doctrine of Lapse; first railway (1853), telegraph, postal reform (1854); Wood's Despatch (1854); Widow Remarriage Act (1856) |
-| Canning (1856–62) | 1857 revolt; universities of Calcutta, Bombay and Madras (1857); first Viceroy |
+| Dalhousie (1848–56) | Doctrine of Lapse; first railway (1853), telegraph, postal reform (1854); Wood's Despatch (1854) |
+| Canning (1856–62) | Hindu Widows' Remarriage Act (July 1856, drafted under Dalhousie); 1857 revolt; universities of Calcutta, Bombay and Madras (1857); first Viceroy |
 | Lytton (1876–80) | **Vernacular Press Act**; Arms Act; Delhi Durbar (1877) during famine |
 | Ripon (1880–84) | repealed the Vernacular Press Act; **local self-government resolution (1882)**; **Hunter Commission** on education; first factory act (1881); Ilbert Bill; first regular census (1881) |
 | Dufferin (1884–88) | Congress founded |

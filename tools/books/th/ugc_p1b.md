@@ -218,7 +218,7 @@ This chapter covers units 6 to 10 of UGC NET Paper I: logical reasoning (includi
 ## Natural and Energy Resources
 
 - **Resources:** **renewable** (solar, wind, hydro, biomass, geothermal, tidal) and **non-renewable** (coal, petroleum, natural gas, nuclear fuels).
-- **India's energy facts (as targets):** **500 GW** of non-fossil fuel capacity by **2030** (updated NDC) and **net zero by 2070** (announced at COP26, Glasgow, 2021). India crossed **50% of installed capacity from non-fossil sources in 2025**, five years ahead of its 2030 NDC target.
+- **India's energy facts (as targets):** **500 GW** of non-fossil fuel capacity by **2030** and **net zero by 2070** (both announced at COP26, Glasgow, 2021). India crossed **50% of installed capacity from non-fossil sources in 2025**, five years ahead of its 2030 NDC target.
 - **Solar:** the largest renewable addition; **Bhadla Solar Park** (Rajasthan); **PM-KUSUM**, **PM Surya Ghar** rooftop scheme (2024); **International Solar Alliance** (headquarters **Gurugram**).
 - **Wind:** Tamil Nadu, Gujarat, Karnataka; **Muppandal** (Tamil Nadu) wind farm; offshore wind potential.
 - **Hydro:** large (above 25 MW) and small hydro; **Tehri** dam (highest in India).

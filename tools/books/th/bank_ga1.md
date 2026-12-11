@@ -43,7 +43,7 @@ General, Economy and Banking Awareness is a mains section (35 to 50 questions) i
 
 - **Deposits:** demand deposits (current and savings accounts) and time deposits (fixed and recurring). **CASA ratio** = share of current and savings deposits (low-cost funds).
 - **NEFT** (no minimum, 24×7), **RTGS** (minimum ₹2 lakh, real time, 24×7), **IMPS** (instant, 24×7, NPCI), **UPI** (NPCI, 2016), **NACH** (bulk payments).
-- **Cheque types:** bearer, order, crossed (paid only into an account), post-dated, stale (valid for three months), **Positive Pay System** for cheques of ₹50,000 and above. **CTS** (cheque truncation system).
+- **Cheque types:** bearer, order, crossed (paid only into an account), post-dated, stale (more than three months old; a cheque is valid for three months), **Positive Pay System** for cheques of ₹50,000 and above. **CTS** (cheque truncation system).
 - **Lending terms:** **MCLR** (marginal cost of funds based lending rate, 2016) replaced the base rate; most retail floating loans are now linked to an **external benchmark** (usually the repo rate) since October 2019. **EMI**, collateral, hypothecation (movable goods), pledge, mortgage (immovable property), lien.
 - **Priority sector lending:** 40% of adjusted net bank credit for domestic commercial banks (75% for RRBs; 60% for small finance banks from 2025–26), including agriculture (18%), micro enterprises, weaker sections, housing, education, renewable energy and export credit. **PSLCs** (priority sector lending certificates) can be traded.
 - **Deposit insurance:** DICGC covers up to **₹5 lakh** per depositor per bank (principal and interest).

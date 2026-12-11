@@ -45,7 +45,7 @@ India shares land borders with seven countries: Pakistan, Afghanistan (through t
 
 **Bangladesh** lies largely on the delta of the Ganga (called the Padma there), the Brahmaputra (Jamuna) and the Meghna. The **Sundarbans**, the largest mangrove forest in the world, is shared with West Bengal and is home to the Bengal tiger. Cox's Bazar has one of the world's longest natural sea beaches. The Farakka Barrage and the 1996 Ganga Water Treaty govern sharing of the Ganga's water.
 
-**Myanmar** is crossed by the Irrawaddy (Ayeyarwady) river, which forms its fertile heartland. Its north-east has the Arakan Yoma and Chin Hills bordering India. Myanmar was part of British India until 1937. India is building the **Kaladan Multi-Modal Transit Transport Project** to reach Mizoram through Myanmar's Sittwe port, and the India–Myanmar–Thailand Trilateral Highway.
+**Myanmar** is crossed by the Irrawaddy (Ayeyarwady) river, which forms its fertile heartland. Its west has the Arakan Yoma, and the Chin Hills in the north-west border India. Myanmar was part of British India until 1937. India is building the **Kaladan Multi-Modal Transit Transport Project** to reach Mizoram through Myanmar's Sittwe port, and the India–Myanmar–Thailand Trilateral Highway.
 
 **Sri Lanka** is separated from India by the Palk Strait and the Gulf of Mannar. **Adam's Bridge** (Ram Setu), a chain of limestone shoals, links Rameswaram to Mannar Island. Its longest river is the Mahaweli, and its highest peak Pidurutalagala; Adam's Peak (Sri Pada) is a pilgrimage site for several faiths. Sri Lanka is famous for tea, cinnamon and gems. Kachchatheevu island, in the Palk Strait, was ceded to Sri Lanka by India in 1974.
 
@@ -67,7 +67,7 @@ India shares land borders with seven countries: Pakistan, Afghanistan (through t
 
 **Afghanistan.** Ancient Gandhara and Kamboja were partly in Afghanistan. Mahmud of Ghazni and Muhammad Ghori invaded India from there, and Babur ruled Kabul before founding the Mughal Empire in India. Khan Abdul Ghaffar Khan, the "Frontier Gandhi", worked among the Pashtuns of the north-west. India built the Afghan Parliament building and the Salma Dam (Afghan–India Friendship Dam).
 
-**China.** Buddhism reached China along the **Silk Road**. Chinese pilgrims **Fa-Hien** (visited during Chandragupta II, Gupta period) and **Hiuen Tsang** (Xuanzang, visited during Harsha's reign and studied at Nalanda) left valuable records of India. The **Panchsheel** agreement of 1954 set out five principles of peaceful coexistence; the India–China war followed in 1962. The Dalai Lama has lived in India, at Dharamshala, since 1959.
+**China.** Buddhism reached China along the **Silk Road**. Chinese pilgrims **Fa-Hien** (visited during Chandragupta II, Gupta period) and **Hiuen Tsang** (Xuanzang, visited during Harsha's reign and studied at Nalanda) left valuable records of India. The **Panchsheel** agreement of 1954 set out five principles of peaceful coexistence; the India–China war followed in 1962. The Dalai Lama has lived in India since 1959, based at Dharamshala.
 
 **Maldives** converted to Islam in the 12th century and became independent from British protection in 1965. India's **Operation Cactus** (1988) stopped a coup attempt in Malé.
 

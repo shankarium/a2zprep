@@ -20,7 +20,7 @@ The CUET History test (50 questions, 60 minutes) follows the three NCERT books T
 
 ## Kings, Farmers and Towns: Early States and Economies (600 BCE–600 CE)
 
-- **James Prinsep** deciphered **Brahmi** and **Kharosthi** (1830s); Ashoka's inscriptions refer to him as **devanampiya piyadassi**.
+- **James Prinsep** deciphered **Brahmi** and **Kharosthi** (1830s); Ashoka's inscriptions refer to the king as **devanampiya piyadassi**.
 - **Sixteen mahajanapadas** (6th century BCE): **Magadha** became the most powerful (fertile land, iron mines, elephants, rivers; capitals Rajagaha, then **Pataliputra**). Rulers: Bimbisara, Ajatasattu, Mahapadma Nanda.
 - **Mauryan empire:** **Chandragupta Maurya** (about 321 BCE); sources: **Megasthenes' *Indica*** (Greek ambassador), **Arthashastra** (Kautilya/Chanakya), Jaina and Buddhist texts, Puranas, **Ashokan inscriptions**. Five major political centres: **Pataliputra**, Taxila, Ujjayini, Tosali, Suvarnagiri. Ashoka's **dhamma** and **dhamma mahamattas**.
 - **Post-Mauryan:** chiefs and kings in the south (Cholas, Cheras, Pandyas; **Sangam texts**); **Kushanas** (colossal statues, "devaputra" title, gold coins); **Guptas** (Samudragupta's **Prayaga Prashasti** by **Harishena**).

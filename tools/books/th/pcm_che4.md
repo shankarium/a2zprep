@@ -34,7 +34,7 @@ Organic chemistry is the largest single block of chemistry in JEE Main and NEET:
 - **Reagents:** electrophiles (H⁺, NO₂⁺, carbocations, BF₃) seek electrons; nucleophiles (OH⁻, CN⁻, NH₃, H₂O) donate them. **Reaction types:** substitution, addition, elimination, rearrangement.
 
 !!! note "Asked in past papers"
-    The single most-asked JEE Main chemistry chapter in 2025. Questions order acidity, basicity or carbocation stability, count stereoisomers, name compounds by IUPAC rules, identify chiral centres, and compare resonance-stabilised species.
+    Tied with coordination compounds as the most-asked JEE Main chemistry chapter in 2025. Questions order acidity, basicity or carbocation stability, count stereoisomers, name compounds by IUPAC rules, identify chiral centres, and compare resonance-stabilised species.
 
 ## Hydrocarbons
 

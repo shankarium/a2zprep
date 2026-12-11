@@ -57,7 +57,7 @@ An embedded figure question gives a simple figure X and asks in which of several
 
 ## Word Building and Trends
 
-**Word building.** One long word is given, and the task is to find which option cannot be formed from its letters, each used as many times as it appears. From "EXAMINATION" one can make "NATION", "MAIN" and "TAMIN"; one cannot make "MOTION", because EXAMINATION has only one O. Check the letter that appears most in the option against its count in the given word; that is usually where the answer lies.
+**Word building.** One long word is given, and the task is to find which option cannot be formed from its letters, each used as many times as it appears. From "EXAMINATION" one can make "NATION", "MAIN" and "TEAM"; one cannot make "MOTION", because EXAMINATION has only one O. Check the letter that appears most in the option against its count in the given word; that is usually where the answer lies.
 
 Related questions ask for a meaningful word from jumbled letters, or which letter must be added to complete a word. Look for common endings (-TION, -MENT, -ING, -NESS, -ABLE) and prefixes (UN-, RE-, PRE-, DIS-) first; they fix several letters at once.
 

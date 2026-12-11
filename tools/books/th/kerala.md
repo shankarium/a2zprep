@@ -7,7 +7,7 @@ Kerala PSC papers, from the LD Clerk exam to the degree-level mains and the SI m
 - **Formation:** Kerala was formed on **1 November 1956** (**Kerala Piravi**) under the **States Reorganisation Act, 1956**. It joined Travancore-Cochin (minus four southern taluks that went to Madras as Kanyakumari district) with the **Malabar district** and the **Kasaragod taluk** of South Canara.
 - **Capital:** **Thiruvananthapuram**. The **High Court** sits at **Ernakulam (Kochi)**.
 - **Districts:** **14**. The newest is **Kasaragod (24 May 1984)**.
-  - Largest by area: **Palakkad**; smallest: **Alappuzha**.
+  - Largest by area: **Idukki** (it moved ahead of **Palakkad** when forest land of Kuttampuzha village in Ernakulam was added to it; older books say Palakkad); smallest: **Alappuzha**.
   - Most populous: **Malappuram**; least populous: **Wayanad**.
 - **Census 2011:**
   - Literacy about **94%**, the highest of any state; **Kottayam** has the highest district literacy.

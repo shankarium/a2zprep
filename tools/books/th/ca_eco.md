@@ -26,7 +26,7 @@ Paper 4 is an objective paper of 100 marks in 2 hours, with a quarter mark deduc
 - **Law of variable proportions (short run):** as more units of a variable factor are added to fixed factors, marginal product first rises, then falls, and can become negative. The **three stages**: increasing returns, diminishing returns (rational stage), negative returns. When MP = 0, total product is at its maximum.
 - **Returns to scale (long run):** increasing, constant or decreasing, when all inputs change in the same proportion.
 - **Isoquant:** combinations of two inputs giving the same output; producer's equilibrium where the isoquant is tangent to the isocost line.
-- **Costs:** total cost = fixed cost + variable cost. **Average fixed cost** keeps falling (a rectangular hyperbola). **AVC, ATC and MC are U-shaped**; MC cuts AVC and ATC at their **minimum points**. **Economies of scale** make the long-run average cost curve U-shaped (envelope curve).
+- **Costs:** total cost = fixed cost + variable cost. **Average fixed cost** keeps falling (a rectangular hyperbola). **AVC, ATC and MC are U-shaped**; MC cuts AVC and ATC at their **minimum points**. **Economies and diseconomies of scale** make the long-run average cost curve U-shaped (envelope curve).
 - **Explicit costs** are actual payments; **implicit costs** are the opportunity costs of the owner's own resources. **Economic profit** = revenue − (explicit + implicit costs).
 
 ## Price Determination in Different Markets

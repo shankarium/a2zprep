@@ -16,7 +16,7 @@ When two trains pass each other, use relative speed: opposite directions add, sa
 
 ## Boats and Streams
 
-A boat moving with the current (downstream) gains the stream's speed; against it (upstream) it loses it. With boat speed u and stream speed v in still water, downstream speed is u + v and upstream speed is u − v. Conversely, the boat's speed is half the sum of the downstream and upstream speeds and the stream's speed is half the difference. A boat going 24 km downstream in 2 hours (12 km/h) and 12 km upstream in 2 hours (6 km/h) has a still-water speed of 9 km/h in a 3 km/h stream.
+A boat moving with the current (downstream) gains the stream's speed; against it (upstream) it loses it. With boat speed u in still water and stream speed v, downstream speed is u + v and upstream speed is u − v. Conversely, the boat's speed is half the sum of the downstream and upstream speeds and the stream's speed is half the difference. A boat going 24 km downstream in 2 hours (12 km/h) and 12 km upstream in 2 hours (6 km/h) has a still-water speed of 9 km/h in a 3 km/h stream.
 
 ## Mensuration: Plane Figures
 

@@ -61,7 +61,7 @@ Worked example: Si doped with 10¹⁶ donors per cm³ has n ≈ 10¹⁶ and p = 
 | Diode | Bias | Feature or use |
 |---|---|---|
 | Zener | Reverse | Voltage regulation |
-| LED | Forward | Direct band-gap materials: GaAs (infrared), GaAsP (red, yellow), GaP (green), GaN (blue) |
+| LED | Forward | Compound semiconductors: GaAs (infrared), GaAsP (red, yellow), GaP (green), GaN (blue) |
 | Photodiode | Reverse | Current rises with light |
 | Solar cell | None | Photovoltaic generation |
 | Varactor | Reverse | Voltage-variable capacitance; tuning |

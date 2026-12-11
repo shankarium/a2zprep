@@ -329,7 +329,7 @@ Worked example (grouping): table Emp has rows (A, HR, 30000), (B, HR, 40000), (C
 
 ### Common traps
 
-- Aggregates with WHERE are not allowed; use HAVING.
+- Aggregate functions cannot be used in a WHERE condition; use HAVING.
 - AVG ignores NULLs, so it divides by the count of non-null values.
 - Two-phase locking can still deadlock.
 

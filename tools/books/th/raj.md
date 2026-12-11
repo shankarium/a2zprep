@@ -64,7 +64,7 @@ Rajasthan exams, such as the RSSB Common Eligibility Test (CET), Patwari, police
   - **Desert National Park** (Jaisalmer–Barmer), a home of the great Indian bustard.
 - **Minerals:** Rajasthan leads India in **zinc and lead** (Zawar, Rampura Agucha), **marble** (Makrana), **gypsum**, **wollastonite** and several other minerals. It also has **oil** in the Barmer basin, and copper at **Khetri**.
 - **Energy:**
-  - Rajasthan leads India in installed **solar power**; the **Bhadla Solar Park** is in Jodhpur.
+  - Rajasthan leads India in installed **solar power**; the **Bhadla Solar Park** is in **Phalodi** district (part of Jodhpur district until 2023).
   - The **Rawatbhata (Rajasthan) Atomic Power Station** is near Kota.
 
 ## Polity and Administration of Rajasthan
@@ -97,7 +97,7 @@ Rajasthan exams, such as the RSSB Common Eligibility Test (CET), Patwari, police
   - **Kalbeliya**, which is on UNESCO's intangible heritage list.
   - **Gair**, **chari**, **terah taali**, **kachhi ghodi** and **bhavai**.
 - **Folk deities:** **Ramdevji** (Runicha/Ramdevra), **Pabuji**, **Gogaji**, **Tejaji** and **Devnarayan ji**.
-- **Saints:** **Meera Bai**, Dadu Dayal and **Jambhoji**, founder of the **Bishnoi** sect, known for protecting trees and animals. In the **Khejarli** sacrifice of **1730**, **Amrita Devi** and 363 Bishnois gave their lives to save khejri trees.
+- **Saints:** **Meera Bai**, Dadu Dayal and **Jambhoji**, founder of the **Bishnoi** sect, known for protecting trees and animals. In the **Khejarli** sacrifice of **1730**, **Amrita Devi** led 363 Bishnois who gave their lives to save khejri trees.
 - **Fairs:**
   - **Pushkar fair** (camels; Kartik Purnima).
   - Ramdevra fair, **Teej** and **Gangaur** festivals.
@@ -115,7 +115,7 @@ Rajasthan exams, such as the RSSB Common Eligibility Test (CET), Patwari, police
 
 - **Agriculture:** Rajasthan is India's leading producer of **bajra**, **mustard (rapeseed)**, **guar** and **moth** pulses, and a leading producer of **wool** and **milk**. It has the most **camels** and a large share of India's goats.
 - **Industries:** cement (Chittorgarh and others), marble and stone, textiles (Bhilwara is called the "Manchester of Rajasthan"), zinc smelting (Chanderiya), and tourism.
-- **Infrastructure:** the **Delhi–Mumbai Expressway** and the **Western Dedicated Freight Corridor** pass through Rajasthan. **Barmer** has a refinery project at **Pachpadra**.
+- **Infrastructure:** the **Delhi–Mumbai Expressway** and the **Western Dedicated Freight Corridor** pass through Rajasthan. The **HPCL Rajasthan refinery** is at **Pachpadra**, now in **Balotra** district (part of Barmer until 2023).
 - **Welfare schemes:**
   - Chief Minister health insurance scheme (renamed over time).
   - **Indira Rasoi** and its successor canteen schemes for cheap meals.

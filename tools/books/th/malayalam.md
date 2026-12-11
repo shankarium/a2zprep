@@ -68,7 +68,7 @@ Most Kerala PSC exams carry **10 marks of regional language**, and Malayalam is 
   - **ലോപം** (dropping): കാറ്റ് + അടിച്ചു = കാറ്റടിച്ചു
   - **ആഗമം** (insertion): തിരു + ഓണം = തിരുവോണം
   - **ആദേശം** (substitution): നെൽ + മണി = നെന്മണി
-  - **ദിത്വം** (doubling): ഇ + കാലം = ഇക്കാലം
+  - **ദ്വിത്വം** (doubling): ഇ + കാലം = ഇക്കാലം
 - **Kerala Panineeyam:** **A. R. Raja Raja Varma's** Kerala Panineeyam is the standard grammar of Malayalam.
 
 ## Malayalam: Idioms, Proverbs and Translation

@@ -118,7 +118,7 @@ The syllabus line "Current events of national and international importance" cann
 | **State of the World's Forests** | FAO |
 | **Emissions Gap Report**, Adaptation Gap Report | UNEP |
 | **Global Innovation Index** | WIPO |
-| **World Competitiveness Index** | IMD (Lausanne) |
+| **World Competitiveness Ranking** | IMD (Lausanne) |
 | **Henley Passport Index** | Henley and Partners |
 | **Global Terrorism Index** | Institute for Economics and Peace |
 | **World Migration Report** | IOM |

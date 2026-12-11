@@ -18,7 +18,7 @@ This part covers how power is divided between the Centre and states, and how the
 |---|---|---|
 | Union List | 97 | defence, foreign affairs, banking, currency, atomic energy, railways, census, corporation tax |
 | State List | 66 | public order, police, public health, agriculture, land, local government |
-| Concurrent List | 47 | criminal law, marriage and divorce, education, forests, wildlife, weights and measures, population control |
+| Concurrent List | 47 | criminal law, marriage and divorce, bankruptcy, trade unions, newspapers, electricity (education, forests, wildlife, weights and measures and population control were moved here in 1976) |
 
 Amendments since then have changed the numbers (the Concurrent List now has 52 entries; GST in 2016 removed some tax entries from the Union and State Lists).
 

@@ -84,7 +84,7 @@ MPSC exams, such as the Group B and Group C combined preliminary exams, ask a la
 - **Infrastructure:**
   - **Samruddhi Mahamarg** (Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg) links **Mumbai and Nagpur**.
   - The **Atal Setu** (Mumbai Trans Harbour Link) is India's longest sea bridge.
-  - **JNPT (Nhava Sheva)** is India's largest container port; the **Vadhavan** port is being developed in Palghar.
+  - **JNPT (Nhava Sheva)** is India's largest container port among the major (government) ports; the private Mundra port in Gujarat now handles more containers; the **Vadhavan** port is being developed in Palghar.
 - **Schemes:**
   - **Mukhyamantri Majhi Ladki Bahin Yojana** (monthly help for women).
   - **Jalyukt Shivar Abhiyan** (water conservation).

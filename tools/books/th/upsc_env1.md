@@ -28,7 +28,7 @@ Environment and ecology has been one of the most reliable sources of Prelims que
 | **National park** | Wildlife (Protection) Act, 1972 | no human activity (grazing, private rights) allowed; boundaries changed only by a state legislature resolution |
 | **Wildlife sanctuary** | same | some activities permitted; boundaries altered on the National Board for Wildlife's recommendation |
 | Conservation reserve, community reserve | 2002 amendment | buffer and community-managed areas |
-| **Tiger reserve** | 2006 amendment; **NTCA** | core and buffer zones; **58 tiger reserves** (2025); largest **Nagarjunasagar–Srisailam** (Andhra Pradesh–Telangana) |
+| **Tiger reserve** | 2006 amendment; **NTCA** | core and buffer zones; **58 tiger reserves** (2025); largest **Nagarjunasagar–Srisailam** (Andhra Pradesh) |
 | **Biosphere reserve** | UNESCO **Man and Biosphere (MAB)** programme (1971) | **core** (strictly protected), **buffer** (research, education), **transition** (human settlements); India has **18 biosphere reserves**, **13** in UNESCO's world network (Cold Desert added in 2025) |
 | **Ramsar site** | Ramsar Convention (1971, Iran) | wetlands of international importance; India has **over 90 sites** (Tamil Nadu has the most); first: **Chilika and Keoladeo (1981)** |
 | Eco-sensitive zone | Environment (Protection) Act, 1986 | around protected areas (usually up to 10 km) |
@@ -43,9 +43,9 @@ Environment and ecology has been one of the most reliable sources of Prelims que
 
 | Status | Species (examples) |
 |---|---|
-| Critically Endangered | **Great Indian Bustard**, Jerdon's courser, **gharial**, pygmy hog, Malabar civet, white-backed, long-billed and slender-billed vultures, Sumatran rhino (extinct in India), Kashmir stag (hangul), forest owlet (later downgraded to Endangered), Namdapha flying squirrel |
+| Critically Endangered | **Great Indian Bustard**, Jerdon's courser, **gharial**, pygmy hog (now Endangered), Malabar civet, white-backed, long-billed and slender-billed vultures, Sumatran rhino (extinct in India), Kashmir stag (hangul), forest owlet (later downgraded to Endangered), Namdapha flying squirrel |
 | Endangered | **tiger**, Asian elephant, red panda, **lion-tailed macaque**, Ganges river dolphin, Nilgiri tahr, **snow leopard** (now Vulnerable), **one-horned rhinoceros** (now Vulnerable), dhole, hoolock gibbon |
-| Vulnerable | **Asiatic lion** (changed from Endangered in 2008), sloth bear, gaur, leopard, blackbuck (now Least Concern), olive ridley turtle |
+| Vulnerable | **lion** as a species (the **Asiatic lion** was moved from Critically Endangered to Endangered in 2008), sloth bear, gaur, leopard, blackbuck (now Least Concern), olive ridley turtle |
 
 IUCN statuses change; check the current Red List for recent revisions before the exam.
 

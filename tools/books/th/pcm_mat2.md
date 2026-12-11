@@ -88,7 +88,7 @@ Calculus is about a third of JEE Main mathematics: differential equations (24 qu
 - **Leibniz rule:** d/dx ∫ from g(x) to h(x) of f(t) dt = f(h(x))h′(x) − f(g(x))g′(x).
 - **Limit of a sum:** lim (1/n) Σ f(r/n) = ∫₀¹ f(x) dx.
 - **Area under curves:** area between y = f(x) and the x-axis from a to b = ∫|f(x)| dx; between two curves ∫(upper − lower) dx between their intersection points. Standard areas: ellipse πab; circle πr²; parabola y² = 4ax and its latus rectum 8a²/3.
-- **Walli's and reduction formulas** (∫₀^(π/2) sinⁿx dx) help with powers of sin and cos.
+- **Wallis' and reduction formulas** (∫₀^(π/2) sinⁿx dx) help with powers of sin and cos.
 
 !!! note "Asked in past papers"
     Definite integration is a top-ten JEE Main chapter. Expect King's property integrals (∫₀^(π/2) of f(sin x)/[f(sin x) + f(cos x)] = π/4), integrals with |x| and [x], Leibniz rule, limits of sums, and area enclosed between a parabola and a line or two curves.

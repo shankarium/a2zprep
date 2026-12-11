@@ -23,7 +23,7 @@ Optics is the single most-asked physics chapter in recent JEE Main papers (ray o
 - **Lens maker's formula** 1/f = (n − 1)(1/R₁ − 1/R₂); in another medium, use relative index n_lens/n_medium (a convex glass lens in a denser liquid can act as a diverging lens).
 - **Lens formula** 1/v − 1/u = 1/f; m = v/u. **Power** P = 1/f (metres), in dioptres (D); convex positive, concave negative. Lenses in contact: P = P₁ + P₂.
 - **Displacement method:** f = (D² − d²)/4D; for two sharp images, D ≥ 4f.
-- A lens cut in half lengthwise keeps its f; cut across (along the axis) each half has f doubled. Covering half a lens gives a full but dimmer image.
+- A lens cut in half by a plane containing the principal axis keeps its f; an equiconvex lens cut by a plane perpendicular to the axis gives two plano-convex halves, each with f doubled. Covering half a lens gives a full but dimmer image.
 - **Prism:** deviation δ = (μ − 1)A for a thin prism; minimum deviation μ = sin[(A + δ_m)/2]/sin(A/2), when the ray passes symmetrically.
 - **Dispersion:** violet deviates most (highest n); angular dispersion (n_v − n_r)A; **dispersive power** ω = (n_v − n_r)/(n − 1). **Achromatic combination:** ω₁/f₁ + ω₂/f₂ = 0.
 - **Scattering:** Rayleigh scattering ∝ 1/λ⁴, so the sky is blue and sunsets red; danger signals are red (least scattered). Clouds are white (large drops scatter all colours equally).

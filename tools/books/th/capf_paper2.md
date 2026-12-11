@@ -269,11 +269,11 @@ The following passage has been written for these notes. It contains **194 words*
 
 **Step 3: target length.** One-third of 194 words is about 65 words.
 
-**Final précis (66 words):**
+**Final précis (61 words):**
 
 > **Title: Goodwill as the Border's Best Defence**
 >
-> In remote border villages, the security force is often the only visible arm of government. If people see it merely as a source of checks and restrictions, they stay aloof and vital information is lost. Civic help like medical camps and repairs builds trust, so residents share early warnings. This supplements, not replaces, alert guarding, because security depends on public goodwill as much as on fences.
+> In remote border villages, the security force is often the only visible arm of government. If people see it merely as a source of checks and restrictions, they stay aloof and vital information is lost. Civic help builds trust, so residents share early warnings. This supplements, not replaces, alert guarding, because security depends on public goodwill as much as on fences.
 
 Notice that the précis keeps the logic of the passage (problem, remedy, limit, conclusion), uses fresh wording and adds nothing new.
 

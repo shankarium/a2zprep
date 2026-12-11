@@ -17,7 +17,7 @@ RRB Assistant Loco Pilot CBT 2 Part A and Technician Grade I include a section c
 | Chain thick at ends, thin elsewhere | cutting planes |
 | Continuous thin freehand | limits of partial views, short breaks |
 
-- **Lettering:** single-stroke capital letters; height ratio; vertical or inclined at 75°.
+- **Lettering:** single-stroke capital letters in standard heights (such as 2.5, 3.5, 5, 7 and 10 mm); vertical or inclined at 75°.
 - **Dimensioning:** aligned and unidirectional systems; dimensions in millimetres unless stated; arrowheads with length about three times the width; each feature dimensioned once.
 - **Projections:**
     - **Orthographic projection:** front view (elevation), top view (plan), side view. **First-angle projection** (used in India and Europe; BIS): top view below the front view, left side view on the right of the front view. **Third-angle projection** (USA): top view above, right side view on the right. The symbol is a truncated cone shown in two views.
@@ -64,7 +64,7 @@ RRB Assistant Loco Pilot CBT 2 Part A and Technician Grade I include a section c
 - **AC and DC:** India's supply is 230 V, 50 Hz AC; batteries give DC. **Transformers** change AC voltage; **rectifiers** convert AC to DC.
 - **Electromagnetism:** a current produces a magnetic field (Oersted); **Fleming's left-hand rule** (motors), **right-hand rule** (generators); **electromagnetic induction** (Faraday).
 - **Cells and batteries:** primary (dry cell, 1.5 V; not rechargeable) and secondary (lead–acid, 2 V per cell; rechargeable; used in locomotives and vehicles); cells in series add voltage, in parallel add capacity.
-- **Electrical safety devices:** **fuse** (low melting point wire; tin–lead alloy; in the live wire), **MCB** (miniature circuit breaker), **ELCB/RCCB** (detects leakage to earth), **earthing** (green or green-yellow wire). Wire colours (new standard): live brown or red, neutral blue or black, earth green.
+- **Electrical safety devices:** **fuse** (low melting point wire; tin–lead alloy; in the live wire), **MCB** (miniature circuit breaker), **ELCB/RCCB** (detects leakage to earth), **earthing** (green or green-yellow wire). Wire colours: live brown (old standard red), neutral blue (old standard black), earth green or green-yellow.
 - **Instruments:** **ammeter** in series (low resistance), **voltmeter** in parallel (high resistance), galvanometer, **multimeter**, energy meter, **megger** (insulation resistance).
 
 !!! note "Asked in past papers"

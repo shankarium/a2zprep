@@ -42,7 +42,7 @@ These topics are specific to the Army, Navy and Air Force Agniveer tests: the Ag
 
 **Air Force**
 
-- Founded **8 October 1932** (**Air Force Day**); headed by the **Chief of the Air Staff**; motto "**Nabha Sparsham Deeptam**" (touch the sky with glory, from the Bhagavad Gita). Arjan Singh was the only **Marshal of the Air Force** (five-star).
+- Founded **8 October 1932** (**Air Force Day**); headed by the **Chief of the Air Staff**; motto "**Nabhah Sparsham Deeptam**" (touch the sky with glory, from the Bhagavad Gita). Arjan Singh was the only **Marshal of the Air Force** (five-star).
 - **Commands:** Western (New Delhi), South Western (Gandhinagar), Central (Prayagraj), Eastern (Shillong), Southern (Thiruvananthapuram), Training (Bengaluru), Maintenance (Nagpur).
 - **Ranks (airmen):** Aircraftman, Leading Aircraftman, Corporal, Sergeant, Junior Warrant Officer, Warrant Officer, Master Warrant Officer; officers Flying Officer to Air Chief Marshal.
 - **Aircraft:** Rafale, Su-30MKI, Tejas (indigenous light combat aircraft), Mirage 2000, MiG-29, Jaguar; the **MiG-21 was retired in September 2025**; transport C-17, C-130J, C-295 (built in Vadodara), Il-76; helicopters Apache, Chinook, Prachand (indigenous light combat helicopter); **Surya Kiran** and **Sarang** aerobatic teams.

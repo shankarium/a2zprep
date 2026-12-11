@@ -13,7 +13,7 @@ Medieval India questions in Prelims mostly test administrative terms (iqta, mans
 | Lodi | 1451–1526 | Bahlul, **Sikandar Lodi** (founded **Agra**, 1504; the *gaz-i-Sikandari* measure), Ibrahim Lodi, defeated by Babur at **Panipat (1526)** |
 
 - **Administration:** sultan; wazir (finance), **diwan-i-arz** (military; created by Balban), diwan-i-insha (correspondence), diwan-i-risalat (religious affairs); **iqtadars** collected revenue and kept troops; *kharaj* (land tax), *jizya*, *zakat*, *khams*.
-- **Architecture:** true arch and dome; **Indo-Islamic style**; Qutub Minar, Alai Darwaza (first true arch and dome), Tughlaqabad, Firoz Shah Kotla.
+- **Architecture:** true arch and dome; **Indo-Islamic style**; Qutub Minar, Balban's tomb (first true arch), Alai Darwaza (first true dome), Tughlaqabad, Firoz Shah Kotla.
 - **Literature:** Amir Khusrau (the "parrot of India"; Persian poet; credited with *qawwali* and with developing Hindavi); **Ziauddin Barani** (Tarikh-i-Firoz Shahi); **Minhaj-us-Siraj** (Tabaqat-i-Nasiri).
 
 ## Vijayanagara, Bahmani and Regional Kingdoms
@@ -57,7 +57,7 @@ Medieval India questions in Prelims mostly test administrative terms (iqta, mans
 | Ruler | Years | Key events |
 |---|---|---|
 | **Babur** | 1526–1530 | **First Battle of Panipat (1526)** over Ibrahim Lodi, using artillery and the **tulughma** tactic; **Khanwa (1527)** over Rana Sanga; Ghaghra (1529); memoir **Tuzuk-i-Baburi** (Baburnama) in Turkish |
-| **Humayun** | 1530–1540, 1555–1556 | lost to **Sher Shah Suri** at **Chausa (1539)** and **Kanauj/Bilgram (1540)**; returned in 1555; died falling from his library stairs (Din Panah); tomb in Delhi built by Hamida Banu Begum |
+| **Humayun** | 1530–1540, 1555–1556 | lost to **Sher Shah Suri** at **Chausa (1539)** and **Kanauj/Bilgram (1540)**; returned in 1555; died falling from his library stairs (Din Panah); tomb in Delhi commissioned by his widow Bega Begum (Haji Begum) |
 | **Sher Shah Suri** | 1540–1545 | **Rupiya** silver coin; land survey and revenue (*patta*, *qabuliyat*); **Grand Trunk Road** (Sonargaon–Peshawar) with sarais; postal system; tomb at Sasaram |
 | **Akbar** | 1556–1605 | **Second Battle of Panipat (1556)** over Hemu; Bairam Khan as regent; **mansabdari system** (zat and sawar ranks); **zabt / dahsala** revenue system of **Raja Todar Mal** (1580); abolished pilgrim tax (1563) and **jizya (1564)**; **Ibadat Khana** at Fatehpur Sikri (1575); **Mahzar** (1579); **Din-i-Ilahi / Tauhid-i-Ilahi (1582)**; **sulh-i-kul** (universal peace); **Haldighati (1576)** against Maharana Pratap; **Navaratnas** (traditionally Abul Fazl, Faizi, Birbal, Tansen, Todar Mal, Man Singh, Abdur Rahim Khan-i-Khanan and others; lists vary); **Akbarnama and Ain-i-Akbari** (Abul Fazl); Mahabharata translated into Persian as **Razmnama** |
 | **Jahangir** | 1605–1627 | **chain of justice**; **Nur Jahan**'s influence; executed **Guru Arjan Dev** (1606); **Sir Thomas Roe** (English ambassador, 1615) got trading rights; painting reached its peak (**Ustad Mansur**, animal and bird studies; Abul Hasan) |

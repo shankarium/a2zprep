@@ -56,13 +56,13 @@ Tamil Nadu's welfare model is a frequent source of questions. Schemes are rename
 
 - **History:** communal government orders of the **Justice Party (1921, 1922)**; the **First Constitutional Amendment (1951)** added Article 15(4) after the *Champakam Dorairajan* case in Madras.
 - **Current reservation: 69%** — Backward Classes 26.5%, Backward Class Muslims 3.5%, Most Backward Classes and Denotified Communities 20%, Scheduled Castes 18%, Scheduled Tribes 1%. Protected by the **Tamil Nadu Act 45 of 1994**, placed in the **Ninth Schedule** by the **76th Amendment (1994)**. **Arunthathiyars** have 3% internal reservation within SC (2009).
-- **Women:** 50% reservation in local bodies; **30% (now 40%) reservation for women in state government jobs**; all-women police stations (first in India, **1992**, Chennai).
+- **Women:** 50% reservation in local bodies; **30% (now 40%) reservation for women in state government jobs**; all-women police stations across the state from **1992** (the first was in Chennai; India's first all-women police station was at Kozhikode, Kerala, in 1973).
 - **Transgender welfare:** Tamil Nadu set up the first **Transgender Welfare Board** in India (2008); April 15 is Transgender Day in the state.
 - **Commissions:** Tamil Nadu Backward Classes Commission, State Commission for Women, State Human Rights Commission, Adi Dravidar and Tribal Welfare Department.
 - **Social reform laws:** abolition of the devadasi system (**1947**), the Hindu Religious and Charitable Endowments Act, temple entry, **"all castes can become archakas (priests)"** law (implemented in 2021).
 
 !!! note "Asked in past papers"
-    The 69% split, the Ninth Schedule and the 76th Amendment, Arunthathiyar internal reservation, the first all-women police station and the Transgender Welfare Board are favourite questions.
+    The 69% split, the Ninth Schedule and the 76th Amendment, Arunthathiyar internal reservation, all-women police stations and the Transgender Welfare Board are favourite questions.
 
 ## Administration and Local Government in Tamil Nadu
 
