@@ -10,7 +10,7 @@ CHECKS = [
  ('official', 'Official syllabus (point by point + source)', lambda k: bool(B.S[k].get('official')) and bool(B.S[k].get('officialSrc'))),
  ('papers', 'Previous-year papers (2+ links)', lambda k: len(B.G[k].get('papers') or []) >= 2),
  ('weight', 'Topic weightage from recent papers', lambda k: bool(B.S[k].get('weight'))),
- ('dates', 'Upcoming date or awaited note', lambda k: any(u['code'] == k for u in B.UPC) or any(a['code'] == k for a in B.AWAIT)),
+ ('dates', 'Upcoming date or awaited note', lambda k: any(u['code'] == k and (u.get('end') or u['d']) >= B.UPDATED_ISO for u in B.UPC_ALL) or any(a['code'] == k for a in B.AWAIT)),
  ('updates', 'Admit card / answer key / result page', lambda k: k in B.UPD),
  ('practice', f'Practice questions ({MINQ}+)', lambda k: B.qcount(k) >= MINQ),
  ('own', 'Every question belongs to this exam only', lambda k: all(q.get('x') == k and q['ex'] == [k] for q in B.Q if k in q['ex'])),
