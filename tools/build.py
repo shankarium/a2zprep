@@ -7,7 +7,7 @@ Every page is plain HTML with its content built in, so search engines can read i
 import html
 import urllib.parse, json, os, re, shutil
 from urllib.parse import quote
-from collections import OrderedDict
+from collections import OrderedDict, Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -259,7 +259,6 @@ FIND = [
     dict(code='IBPSRRB', label='IBPS RRB Officer Scale I', q='grad', min=18, max=30, posts='Officer Scale I (',
          desc='Assistant Manager in a Regional Rural Bank.'),
 ]
-MIN_TOPIC = 3  # topics with fewer questions are shown on the subject page instead of their own page
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -652,15 +651,40 @@ def qcount(code):
 
 
 ACTIVE = [s for s in SUBJ if any(q['s'] == s for q in Q)]
-by_topic = OrderedDict()
-for s in SUBJ:
-    for q in Q:
-        if q['s'] == s:
-            by_topic.setdefault((s, q['t']), []).append(q)
-topic_url = {}
-for (s, t), qs in by_topic.items():
-    if len(qs) >= MIN_TOPIC:
-        topic_url[(s, t)] = f'/practice/{SUBJ_SLUG[s]}/{slugify(t)}/'
+
+# ---------------------------------------------------------------- topic-wise practice (tools/topics.py)
+import topics as TP
+_TP_RX = [(t, [(subs, re.compile(rx, re.I)) for subs, rx in t['tags']]) for t in TP.TOPICS]
+
+
+def _topic_match(q):
+    for t, rules in _TP_RX:
+        for subs, rx in rules:
+            if (subs is None or q['s'] in subs) and rx.fullmatch(q['t'].strip()):
+                return t['slug']
+    return None
+
+
+_tp_q = OrderedDict((t['slug'], []) for t in TP.TOPICS)
+_set_tp = {}
+for q in Q:
+    if q.get('set') and q['set'] in _set_tp:
+        sl = _set_tp[q['set']]  # a passage set stays together on the topic of its first question
+    else:
+        sl = _topic_match(q)
+        if q.get('set'):
+            _set_tp[q['set']] = sl
+    if sl:
+        _tp_q[sl].append(q)
+TOPIC = OrderedDict((t['slug'], dict(t, qs=_tp_q[t['slug']], url=f"/practice/{SUBJ_SLUG[t['subj']]}/{t['slug']}/"))
+                    for t in TP.TOPICS if len(_tp_q[t['slug']]) >= TP.MIN_QS)
+TOPIC_OF_Q = {q['id']: sl for sl, t in TOPIC.items() for q in t['qs']}
+
+
+def topics_for_exam(k):
+    """Topic pages that hold this exam's practice questions, most questions first."""
+    c = Counter(TOPIC_OF_Q[q['id']] for q in Q if q.get('x') == k and q['id'] in TOPIC_OF_Q)
+    return [(TOPIC[sl], n) for sl, n in c.most_common()]
 
 
 def subj_url(s):
@@ -675,7 +699,7 @@ def prac_sec(q):
     return q.get('sec') or SUBJ_NAME.get(q['s'], q['s'])
 
 
-def render_questions(qs, start=1):
+def render_questions(qs, start=1, meta=None):
     """Questions as HTML. Questions sharing a 'set' show their passage once."""
     out, i, n = [], 0, start
     while i < len(qs):
@@ -688,11 +712,11 @@ def render_questions(qs, start=1):
             while j < len(qs) and qs[j].get('set') == q['set']:
                 grp.append(qs[j]); j += 1
             passage = q['q'].split('\n\n')[0] if '\n\n' in q['q'] else ''
-            inner = ''.join(one_q(x, n + k, strip_passage=bool(passage)) for k, x in enumerate(grp))
+            inner = ''.join(one_q(x, n + k, strip_passage=bool(passage), meta=meta and meta(x)) for k, x in enumerate(grp))
             out.append(f'<div class="setwrap"><div class="passage">{e(passage)}</div>{inner}</div>')
             n += len(grp); i = j
         else:
-            out.append(one_q(q, n)); n += 1; i += 1
+            out.append(one_q(q, n, meta=meta and meta(q))); n += 1; i += 1
     return ''.join(out)
 
 
@@ -709,7 +733,7 @@ def mixable(opts, expl):
     return True
 
 
-def one_q(q, n, strip_passage=False):
+def one_q(q, n, strip_passage=False, meta=None):
     text = q['q'].split('\n\n')[-1] if strip_passage else q['q']
     text = e(text).replace('&lt;u&gt;', '<u>').replace('&lt;/u&gt;', '</u>')
     letters = 'ABCDE'
@@ -720,7 +744,7 @@ def one_q(q, n, strip_passage=False):
     tr = f'<div class="blk t"><h4>Common trap</h4><p>{e(q["tr"])}</p></div>' if q.get('tr') else ''
     mx = ' data-mix="1"' if mixable(q['o'], q['m']) else ''
     return f'''<article class="q" id="{e(q['id'].lower())}" data-a="{q['a']}"{mx}>
-<div class="qmeta"><span class="tag">{e(q['t'])}</span><span class="lv">{lv}</span></div>
+<div class="qmeta"><span class="tag">{e(meta or q['t'])}</span><span class="lv">{lv}</span></div>
 <p class="qtext"><span class="qno">Q{n}.</span>{text}</p>
 <ol class="opts">{opts}</ol>
 <details class="sol"><summary>Show answer and solution</summary>
@@ -1148,7 +1172,7 @@ def build_guides():
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
 <div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {SHORT[k]} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="small" style="margin-top:12px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a> · <a href="/tools/cgpa-to-percentage/">CGPA to percentage</a></p>
-<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div></div>
+<p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div>{exam_topic_chips(k)}</div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
 <p class="muted small" style="margin-top:10px">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
@@ -1829,6 +1853,7 @@ def level_note(cslug, chap_of):
 
 def build_reader():
     load_study()
+    topic_notes()
     mb = _mb()
     chap_of = {c['slug']: c for c in STUDY['chapters']}
     file_chap = {f: c['slug'] for c in STUDY['chapters'] for f in c['files']}
@@ -1883,6 +1908,9 @@ def build_reader():
                 body_html = s['html']
             inbooks = ''.join(f'<a href="/study-material/{b}/">{e(nbooks[b])}</a>' for b in bk)
             inb = f'<p class="small muted inb">This topic is part of the free study material for: {inbooks}</p>' if inbooks else ''
+            tsl = NOTE_TOPIC.get(s['url'])
+            if tsl:
+                inb += f'<p class="small inb"><a href="{TOPIC[tsl]["url"]}">Practise {len(TOPIC[tsl]["qs"])} {e(TOPIC[tsl]["name"])} questions with solutions →</a></p>'
             body = (f"<section><div class=\"wrap reader\" data-books='{e(json.dumps(bk, ensure_ascii=False))}'>"
                     f"<aside class=\"rtoc\"><details open><summary>{e(c['title'])}</summary><ol>{side}</ol>"
                     f"<p class=\"small\"><a href=\"/study/{c['slug']}/\">Chapter overview</a> · <a href=\"/study-material/#by-subject\">All study material</a></p></details></aside>"
@@ -1999,7 +2027,9 @@ def build_practice():
         for sn, tp in secs.items():
             inner = ''
             for t, v in tp.items():
-                inner += f'<h3 class="ptopic">{e(t)}</h3><div class="stack">{render_questions(v, n)}</div>'
+                tsl = {TOPIC_OF_Q.get(x['id']) for x in v}
+                tl = f' <a class="tlink" href="{TOPIC[next(iter(tsl))]["url"]}">All {e(TOPIC[next(iter(tsl))]["name"])} questions →</a>' if len(tsl) == 1 and None not in tsl else ''
+                inner += f'<h3 class="ptopic">{e(t)}{tl}</h3><div class="stack">{render_questions(v, n)}</div>'
                 n += len(v)
             html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{inner}</section>'
         levels = {l: sum(q['l'] == l for q in qs) for l in 'EMH'}
@@ -2014,6 +2044,7 @@ def build_practice():
 {TIMED}
 {html}
 {SCORE}
+{exam_topic_panel(k)}
 </div></section>'''
         write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
                                 f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
@@ -2025,10 +2056,156 @@ def build_practice():
     body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
 <p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. No question is shared between exams. Every answer has the method, a shortcut and the common trap.</p>
 <p class="updated">Last updated {UPDATED}</p>
-<a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>{blocks}</div></section>'''
+<a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>
+<div class="chips" style="margin-top:16px"><a class="chip" href="#by-exam">By exam</a><a class="chip" href="#by-topic">By topic</a></div>
+<div id="by-exam">{blocks}</div>{topic_index_html()}</div></section>'''
     write('/practice/', page('/practice/', 'Free Practice Questions for Every Exam | A2Z Prep',
                              f'{len(Q)} free exam-specific practice questions for SSC, Railway, Bank, UPSC, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more, with solutions.',
                              body, crumbs=[('/', 'Home'), ('/practice/', 'Practice')], nav='/practice/'))
+
+
+# ---------------------------------------------------------------- TOPIC-WISE PRACTICE
+LVNAME = {'E': 'Easy', 'M': 'Moderate', 'H': 'Hard'}
+TOPIC_NOTES = {}  # topic slug -> [(heading, url)], filled once study notes are loaded
+NOTE_TOPIC = {}   # study section url -> topic slug (for the link back from notes)
+_MOCK_REFS = []   # (mock dict, [REF of each question])
+
+
+def _mock_refs():
+    if not _MOCK_REFS:
+        for m in MOCKS:
+            if m.get('lang') == 'hi' or not all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']):
+                continue
+            refs = [q['r'] for x in m['sections'] for q in _parse_pool(x[1])[0] if q['r']]
+            _MOCK_REFS.append((m, refs))
+    return _MOCK_REFS
+
+
+def topic_notes():
+    """Link each topic to the study-note headings its `ref` pattern matches (most used in mocks first)."""
+    if TOPIC_NOTES:
+        return TOPIC_NOTES
+    freq = Counter(r for _, refs in _mock_refs() for r in refs)
+    for sl, t in TOPIC.items():
+        if not t['ref']:
+            TOPIC_NOTES[sl] = []
+            continue
+        rx = re.compile(t['ref'])
+        hs = sorted({h for h in STUDY['by_head'] if rx.search(h)}, key=lambda h: (-freq[h], h))
+        urls, out = set(), []
+        for h in hs:
+            u = STUDY['by_head'][h]
+            if u not in urls:
+                urls.add(u); out.append((h, u))
+        assert out, ('topic has no study notes', sl, t['ref'])
+        TOPIC_NOTES[sl] = out[:4]
+        for _, u in out[:4]:
+            NOTE_TOPIC.setdefault(u, sl)
+    return TOPIC_NOTES
+
+
+def topic_mocks(t):
+    if not t['ref']:
+        return []
+    rx = re.compile(t['ref'])
+    rows = [(m, sum(1 for r in refs if rx.search(r))) for m, refs in _mock_refs()]
+    return sorted([(m, n) for m, n in rows if n], key=lambda x: -x[1])
+
+
+def exam_topic_chips(k):
+    tps = topics_for_exam(k)
+    if not tps:
+        return ''
+    return ('<p class="muted small" style="margin-top:12px">Practise by topic, with questions from every exam:</p><div class="chips" style="margin-top:8px">'
+            + ''.join(f'<a class="chip" href="{t["url"]}">{e(t["name"])}</a>' for t, _ in tps[:10]) + '</div>')
+
+
+def exam_topic_panel(k):
+    tps = topics_for_exam(k)
+    if not tps:
+        return ''
+    return (f'<div class="panel" style="margin-top:24px"><h2>Practise {e(SHORT[k])} topics with more questions</h2>'
+            f'<p class="muted small" style="margin-top:4px">Each topic page collects the questions on that topic from all our exam practice sets.</p>'
+            '<div class="chips" style="margin-top:10px">' + ''.join(f'<a class="chip" href="{t["url"]}">{e(t["name"])} ({len(t["qs"])})</a>' for t, _ in tps) + '</div></div>')
+
+
+def _subj_topics():
+    out = OrderedDict()
+    for t in TOPIC.values():
+        out.setdefault(t['subj'], []).append(t)
+    return out
+
+
+def topic_index_html():
+    blocks = ''
+    for s, ts in _subj_topics().items():
+        items = ''.join(f'<a href="{t["url"]}">{e(t["name"])}<span>{len(t["qs"])}</span></a>' for t in ts)
+        blocks += f'<h3 style="margin-top:20px"><a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a></h3><div class="toc" style="margin-top:10px">{items}</div>'
+    n = sum(len(t['qs']) for t in TOPIC.values())
+    return (f'<div id="by-topic"><h2 style="margin-top:30px">Practice by topic</h2><p class="muted" style="margin-top:4px">{n} questions in {len(TOPIC)} topics, '
+            f'gathered from every exam\'s practice set. Good for working on one weak area at a time.</p>{blocks}</div>')
+
+
+def build_topics():
+    topic_notes()
+    subj = _subj_topics()
+    for s, ts in subj.items():
+        for t in ts:
+            qs = t['qs']
+            exams = Counter(q['x'] for q in qs)
+            ex_html = ''.join(f'<a class="chip" href="{prac_url(k)}">{e(SHORT[k])} ({n})</a>' for k, n in exams.most_common())
+            top_ex = [SHORT[k] for k, _ in exams.most_common(4)]
+            notes = ''.join(f'<li><a href="{u}">{e(h)}</a></li>' for h, u in TOPIC_NOTES[t['slug']])
+            mks = topic_mocks(t)
+            mk_html = ('<div class="panel"><h2>Full mock tests with these questions</h2><p class="muted small" style="margin-top:4px">'
+                       f'These timed mocks include {e(t["name"])} questions that are not on this page. Sign-in is free.</p><ul class="clean" style="margin-top:8px">'
+                       + ''.join(f'<li><a href="/mock-tests/{m["slug"]}/">{e(m["title"])}</a> <span class="muted small">({n} questions)</span></li>' for m, n in mks[:6])
+                       + '</ul></div>') if mks else ''
+            # sets stay together and keep the level of their first question
+            lvl, groups = {}, OrderedDict((l, []) for l in 'EMH')
+            for q in qs:
+                lv = lvl.setdefault(q['set'], q['l']) if q.get('set') else q['l']
+                groups[lv].append(q)
+            html, n0 = '', 1
+            for lv, v in groups.items():
+                if not v:
+                    continue
+                html += f'<h2 class="plevel" id="{LVNAME[lv].lower()}">{LVNAME[lv]} ({len(v)})</h2><div class="stack">{render_questions(v, n0, meta=lambda q: SHORT[q["x"]])}</div>'
+                n0 += len(v)
+            lvl_txt = ', '.join(f'{len(v)} {LVNAME[l].lower()}' for l, v in groups.items() if v)
+            rel = ''.join(f'<a class="chip" href="{x["url"]}">{e(x["name"])}</a>' for x in ts if x is not t)
+            body = f'''<section><div class="wrap">
+<p class="eyebrow"><a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a> · topic practice</p>
+<h1>{e(t['name'])} Questions with Solutions</h1>
+<p class="lead">{len(qs)} free {e(t['name'])} questions ({lvl_txt}), each with a step-by-step solution and, where useful, a shortcut and the common trap. {e(t['about'])}</p>
+<p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
+{f'<div class="panel" style="margin-top:14px"><h2 style="font-size:1.05rem">Read the topic first</h2><ul class="clean" style="margin-top:6px">{notes}</ul></div>' if notes else ''}
+<p class="muted small" style="margin-top:14px">These questions were written for these exams' practice sets. Tap an exam to practise its full set:</p>
+<div class="chips" style="margin-top:6px">{ex_html}</div>
+{TIMED}
+{html}
+{SCORE}
+<div class="stack" style="margin-top:24px">{mk_html}
+<div class="panel"><h2>More {e(SUBJ_NAME.get(s, s))} topics</h2><div class="chips" style="margin-top:8px">{rel}</div></div></div>
+</div></section>'''
+            desc = f'{len(qs)} free {t["name"]} questions with step-by-step solutions, shortcuts and common traps, for {", ".join(top_ex)} and other exams. {t["about"]}'
+            write(t['url'], page(t['url'], f'{t["name"]} Questions with Solutions | A2Z Prep', desc, body,
+                                 crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s)), (t['url'], t['name'])], nav='/practice/'))
+        # subject hub
+        cards = ''.join(f'<a class="card" href="{t["url"]}"><h3>{e(t["name"])}</h3><p class="muted small">{len(t["qs"])} questions · {e(t["about"])}</p></a>' for t in ts)
+        nq = sum(len(t['qs']) for t in ts)
+        sn = SUBJ_NAME.get(s, s)
+        body = f'''<section><div class="wrap">
+<p class="eyebrow"><a href="/practice/">Practice</a> · by topic</p>
+<h1>{e(sn)} Practice Questions by Topic</h1>
+<p class="lead">{nq} free {e(sn)} questions in {len(ts)} topics, with step-by-step solutions. Pick a topic to work on one area at a time.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<div class="grid3" style="margin-top:18px">{cards}</div>
+<p style="margin-top:20px"><a href="/practice/#by-topic">All topics in every subject →</a> · <a href="/practice/#by-exam">Practice by exam →</a></p>
+</div></section>'''
+        write(subj_url(s), page(subj_url(s), f'{sn} Practice Questions by Topic | A2Z Prep',
+                                f'Free {sn} practice questions by topic: {", ".join(t["name"] for t in ts[:6])} and more, {nq} questions with solutions.',
+                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), sn)], nav='/practice/'))
 
 
 # ---------------------------------------------------------------- JOBS AFTER X + CHECKER
@@ -4011,6 +4188,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')
