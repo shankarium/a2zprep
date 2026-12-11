@@ -448,10 +448,46 @@ def place_stbar(body):
     return body[:j] + bar + body[j:]
 
 
+def fit_title(t, n=70):
+    """Search results cut titles at about 60 characters: drop the middle parts, then the brand, then end at a natural break."""
+    if len(t) <= n:
+        return t
+    parts = t.split(' | ')
+    brand = ' | A2Z Prep' if len(parts) > 1 and parts[-1] == 'A2Z Prep' else ''
+    core = parts[0]
+    if len(parts) > 2 and 'Study Material' in parts[1] and len(core + ' Notes' + brand) <= n:
+        return core + ' Notes' + brand
+    if len(core + brand) <= n:
+        return core + brand
+    if len(core) <= n:
+        return core
+    cuts = [m.start() for m in re.finditer(r': |, | \(| – | and ', core) if 35 <= m.start() <= n]
+    cut = core[:max(cuts)] if cuts else core[:n + 1].rsplit(' ', 1)[0]
+    cut = re.sub(r'\s+(and|or|the|of|in|to|for|with|a|an|&)$', '', cut.rstrip(',;:–-( '), flags=re.I).rstrip(',;:–-( ')
+    return cut
+
+
+def hreflang(path):
+    """English and Hindi versions of the same guide point at each other."""
+    if path.startswith('/hi/'):
+        seg = path[4:].strip('/')
+        if not (seg == 'daily-quiz' or (seg in HI_SLUGS and '/' not in seg)):
+            return ''
+        en, hi = f'/{seg}/', path
+    else:
+        seg = path.strip('/')
+        if not (seg == 'daily-quiz' or (seg in HI_SLUGS and '/' not in seg)):
+            return ''
+        en, hi = path, f'/hi/{seg}/'
+    return (f'<link rel="alternate" hreflang="en-IN" href="{SITE}{en}"><link rel="alternate" hreflang="hi-IN" href="{SITE}{hi}">'
+            f'<link rel="alternate" hreflang="x-default" href="{SITE}{en}">\n')
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
     url = SITE + path
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
+    title = fit_title(title)
     desc = meta_desc(desc)
     ld = list(jsonld or [])
     if crumbs:
@@ -475,7 +511,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#1d2a6b">
+{hreflang(path)}<meta name="theme-color" content="#1d2a6b">
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="A2Z Prep">
 <meta property="og:title" content="{e(title)}">
@@ -530,6 +566,11 @@ def write(path, content):
     open(out, 'w', encoding='utf-8').write(content)
     if not path.endswith('.html'):
         PAGES.append(path)
+        import hashlib
+        PAGE_HASH[path] = hashlib.md5(re.sub(r'<script type="application/ld\+json">.*?</script>', '', content.replace(UPDATED, '').replace(UPDATED_ISO, '').replace(TODAY_ISO, ''), flags=re.S).encode()).hexdigest()[:12]
+
+
+PAGE_HASH = {}
 
 
 PAGES = []
@@ -3818,7 +3859,12 @@ a.addEventListener('click',function(){{var ds=document.querySelectorAll('details
 
 
 def build_meta():
-    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{UPDATED_ISO}</lastmod></url>' for p in PAGES)
+    # lastmod changes only when a page's content changes, so search engines can trust it.
+    lmf = os.path.join(TOOLS, 'lastmod.json')
+    old = json.load(open(lmf)) if os.path.exists(lmf) else {}
+    lm = {p: (old[p] if p in old and old[p][0] == h else [h, UPDATED_ISO]) for p, h in PAGE_HASH.items()}
+    json.dump(dict(sorted(lm.items())), open(lmf, 'w'), separators=(',', ':'))
+    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm.get(p, [0, UPDATED_ISO])[1]}</lastmod></url>' for p in dict.fromkeys(PAGES))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
