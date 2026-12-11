@@ -24,7 +24,7 @@ These are the smaller parts of the bank syllabus: static GK facts that appear in
 - **MS Office shortcuts:** Ctrl+C copy, Ctrl+V paste, Ctrl+X cut, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save, Ctrl+P print, Ctrl+F find, Ctrl+H replace, Ctrl+A select all, Ctrl+B/I/U bold/italic/underline, F7 spelling check (Word), F5 slide show (PowerPoint), F2 edit cell (Excel), Alt+F4 close a window, Ctrl+Shift+Esc Task Manager. **Excel:** cell references (A1 relative, $A$1 absolute), functions SUM, AVERAGE, COUNT, IF, VLOOKUP; a workbook contains worksheets.
 
 !!! note "Asked in past papers"
-    IBPS Clerk, SBI Clerk and IBPS RRB mains carry 20–40 computer questions; networking devices, OSI layers, protocols, malware types, DBMS keys and shortcuts are the most repeated.
+    SBI Clerk and IBPS RRB mains carry 20–40 computer questions (the 2026 IBPS Clerk mains notice lists Reasoning Ability alone, with no computer test); networking devices, OSI layers, protocols, malware types, DBMS keys and shortcuts are the most repeated.
 
 ## Descriptive Writing for Bank PO
 
