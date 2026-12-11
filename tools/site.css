@@ -926,22 +926,48 @@ div.chlist{margin-left:0}
 .mp-sbar{margin:4px 0;min-width:80px}
 .mp-sbar.low span{background:var(--bad)}
 .ptopic .tlink{font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px;white-space:nowrap}.plevel{margin:28px 0 10px;font-size:1.15rem}
-/* grouped top menu: four groups open a short list, two direct links */
-header.site nav.main{overflow:visible;flex-wrap:nowrap;align-items:center;gap:2px}
-nav.main details.ng{position:relative}
-nav.main summary{list-style:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:.9rem;padding:7px 10px;border-radius:8px;white-space:nowrap;user-select:none}
+/* grouped top menu: four groups open a short list, two direct links; every item has the same look */
+header.site nav.main{overflow:visible;flex-wrap:nowrap;align-items:center;gap:2px;-webkit-mask-image:none;mask-image:none}
+nav.main details.ng{position:relative;flex:none}
+nav.main summary{display:flex;align-items:center;list-style:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:.9rem;padding:7px 10px;border-radius:8px;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent}
 nav.main summary::-webkit-details-marker{display:none}
-nav.main summary::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.4em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.15em) rotate(45deg)}
-nav.main details[open]>summary::after{transform:translateY(.05em) rotate(-135deg)}
+nav.main summary::marker{content:""}
+nav.main summary::after{content:"";flex:none;width:5px;height:5px;margin-left:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+nav.main details[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
 nav.main summary:hover,nav.main summary.cur,nav.main details[open]>summary{background:var(--navy-soft);color:var(--ink)}
-nav.main .nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,64,.14);padding:6px;display:flex;flex-direction:column;gap:2px}
-nav.main .nmenu a{display:block;padding:8px 10px;font-size:.92rem;text-align:left;color:var(--ink)}
-nav.main>a{padding:7px 10px}
+header.site nav.main>a{flex:none;padding:7px 10px;border:0;border-radius:8px;background:none}
+nav.main .nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(16,24,64,.16);padding:6px;display:flex;flex-direction:column;gap:2px}
+header.site nav.main .nmenu a{display:block;flex:none;padding:9px 12px;font-size:.93rem;text-align:left;color:var(--ink);border:0;border-radius:8px;background:none}
+header.site nav.main .nmenu a:hover,header.site nav.main .nmenu a[aria-current="page"]{background:var(--navy-soft)}
 @media (max-width:1180px){header.site nav.main{justify-content:flex-start}}
-@media (max-width:760px){header.site nav.main{position:relative;display:flex;justify-content:space-between;gap:0;margin-left:0}
-nav.main details.ng{position:static}
-nav.main summary,nav.main>a{padding:7px 6px;font-size:.86rem;text-align:center}
-nav.main .nmenu{left:0;right:0;min-width:0;flex-direction:row;flex-wrap:wrap;gap:4px}
-nav.main .nmenu a{flex:1 1 auto;text-align:center;background:var(--navy-soft);border-radius:8px;padding:9px 10px;font-size:.88rem}}
-@media (max-width:430px){nav.main summary,nav.main>a{padding:7px 3px;font-size:.8rem;letter-spacing:-.01em}nav.main summary::after{margin-left:.25em}}
-@media (max-width:360px){nav.main summary,nav.main>a{font-size:.74rem;padding:7px 2px}}
+/* phones: one row of six equal chips; the open list drops below the header, full width */
+@media (max-width:760px){
+ header.site .bar{position:relative}
+ header.site nav.main{display:flex;justify-content:space-between;gap:4px;width:calc(100% + 16px);margin:0 -8px;padding:0 8px 2px;overflow-x:auto;scrollbar-width:none}
+ header.site nav.main::-webkit-scrollbar{display:none}
+ nav.main details.ng{position:static}
+ header.site nav.main summary,header.site nav.main>a{flex:none;justify-content:center;padding:7px 9px;font-size:.86rem;letter-spacing:0;border-radius:99px;background:var(--bg);color:var(--ink);border:0}
+ header.site nav.main summary.cur,header.site nav.main>a[aria-current="page"]{background:var(--navy);color:#fff}
+ header.site nav.main details[open]>summary{background:var(--navy-soft);color:var(--ink)}
+ nav.main .nmenu{top:100%;left:8px;right:8px;min-width:0;flex-direction:row;flex-wrap:wrap;gap:6px;padding:8px}
+ header.site nav.main .nmenu a{flex:1 1 auto;text-align:center;background:var(--bg);border-radius:99px;padding:9px 12px;font-size:.9rem}
+ header.site nav.main .nmenu a[aria-current="page"]{background:var(--navy);color:#fff}
+}
+/* small phones: two rows of three equal chips, so every item shows in full */
+@media (max-width:560px){
+ header.site nav.main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin:0;padding:0 0 2px;overflow:visible}
+ header.site nav.main summary,header.site nav.main>a{width:100%;padding:8px 4px;font-size:.88rem;text-align:center}
+ nav.main summary::after{width:4px;height:4px;margin-left:6px}
+}
+@media (max-width:340px){header.site nav.main summary,header.site nav.main>a{font-size:.8rem}}
+/* phones: the header search shrinks to its icon and opens across the header when tapped */
+@media (max-width:560px){
+ header.site .hsearch{flex:0 0 40px;width:40px;margin-left:0}
+ header.site .hsearch input{padding:7px 0 7px 36px;color:transparent;cursor:pointer;background-position:12px 50%}
+ header.site .hsearch input::placeholder{color:transparent}
+ header.site .hsearch:focus-within{position:absolute;left:16px;right:16px;top:10px;z-index:25;width:auto;flex:none}
+ header.site .hsearch:focus-within input{color:var(--ink);padding-right:12px;cursor:text}
+ header.site .hsearch:focus-within input::placeholder{color:var(--muted)}
+ header.site .lswitch{margin-left:auto}
+ header.site .acct{max-width:104px;overflow:hidden;text-overflow:ellipsis;padding:8px 12px;margin-left:6px}
+}

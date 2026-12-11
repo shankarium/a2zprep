@@ -11,6 +11,9 @@ from collections import OrderedDict, Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
+# version tag on the shared stylesheet and script, so a phone never pairs a new page with an old cached file
+import hashlib as _hl
+ASSET_V = _hl.md5(b''.join(open(os.path.join(TOOLS, f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
 SITE = 'https://www.a2zprep.in'
 UPDATED_ISO = '2026-12-11'
 UPDATED = '11 December 2026'
@@ -615,7 +618,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta property="og:image" content="{SITE}/assets/og/{og_key(path)}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css">{AUTHHEAD}
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">{AUTHHEAD}
 {ld_html}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -640,7 +643,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
 {AUTHJS}</body>
 </html>
 '''
@@ -661,7 +664,7 @@ def write(path, content):
     if not path.endswith('.html'):
         PAGES.append(path)
         import hashlib
-        PAGE_HASH[path] = hashlib.md5(re.sub(r'<script type="application/ld\+json">.*?</script>', '', content.replace(UPDATED, '').replace(UPDATED_ISO, '').replace(TODAY_ISO, ''), flags=re.S).encode()).hexdigest()[:12]
+        PAGE_HASH[path] = hashlib.md5(re.sub(r'<script type="application/ld\+json">.*?</script>', '', content.replace('?v=' + ASSET_V, '').replace(UPDATED, '').replace(UPDATED_ISO, '').replace(TODAY_ISO, ''), flags=re.S).encode()).hexdigest()[:12]
 
 
 PAGE_HASH = {}
