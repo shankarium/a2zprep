@@ -186,6 +186,9 @@ label.ck:has(input:checked){border-color:var(--navy);background:var(--navy-soft)
 .mp-day b{display:block;font-size:1.2rem}
 .mp-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 4px}
 .mp-bar span{display:block;height:100%;background:var(--good)}
+.srcok{color:var(--good)}
+.srcrep{color:var(--muted)}
+.ljsrc{margin-top:2px}
 .st{font-size:.72rem;font-weight:800;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .st.y{background:var(--good-soft);color:var(--good)}
 .st.n{background:var(--bad-soft);color:var(--bad)}

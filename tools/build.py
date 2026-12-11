@@ -4,7 +4,8 @@
 Run from anywhere:  python3 tools/build.py
 Every page is plain HTML with its content built in, so search engines can read it.
 """
-import html, json, os, re, shutil
+import html
+import urllib.parse, json, os, re, shutil
 from urllib.parse import quote
 from collections import OrderedDict
 
@@ -3313,30 +3314,54 @@ def QUAL_HI(k):
 
 
 
+OFFICIAL_SUFFIX = ('.gov.in', '.nic.in')
+OFFICIAL_HOSTS = {'ibps.in', 'sbi.bank.in', 'iimcat.ac.in', 'consortiumofnlus.ac.in', 'jeeadv.ac.in', 'iitm.ac.in', 'iitkgp.ac.in', 'icai.org',
+                  'xatonline.in', 'snaptest.org', 'natboard.edu.in', 'keralapsc.gov.in', 'nta.ac.in', 'ktet.kerala.gov.in', 'lbscentre.in'}
+
+
+def is_official(url):
+    h = urllib.parse.urlparse(url or '').netloc.lower().split(':')[0]
+    h = h[4:] if h.startswith('www.') else h
+    return h.endswith(OFFICIAL_SUFFIX) or any(h == d or h.endswith('.' + d) for d in OFFICIAL_HOSTS)
+
+
+def src_line(srcs, off=None):
+    """Where a news item comes from: the official notice when we have one, otherwise who reported it."""
+    srcs = [x for x in (srcs or []) if x and len(x) > 1]
+    o = next((x for x in srcs if is_official(x[1])), None)
+    if o:
+        return f'<span class="srcok">Source: <a href="{e(o[1])}" rel="nofollow noopener" target="_blank">{e(o[0])}</a></span>'
+    if srcs:
+        return (f'<span class="srcrep">Reported by <a href="{e(srcs[0][1])}" rel="nofollow noopener" target="_blank">{e(srcs[0][0].split(":")[0])}</a>, not yet confirmed from an official notice'
+                + (f', so check <a href="{e(off[1])}" rel="nofollow noopener" target="_blank">{e(off[0])}</a>' if off else '') + '</span>')
+    return ''
+
+
 def build_latest():
     """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
     def ex_link(k):
         return f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' if k in SLUG else e(k)
-    def item(k, stage, detail, badge, cls, extra=''):
+    def item(k, stage, detail, badge, cls, extra='', srcs=None):
         off = UPD.get(k, {}).get('official')
         upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card and result page</a>' if k in UPD else ''
         offl = f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Official site</a>' if off else ''
         pl = re.findall(r'<a [^>]*>.*?</a>', prep_links(k))
         links = ' · '.join(x for x in [upd, offl] + [x for x in pl if not (extra and 'mock' in x)] + [extra] if x)
         qa = 'ent' if k in ENT else G.get(k, {}).get('q', 'grad')
+        sl = src_line(srcs if srcs is not None else UPD.get(k, {}).get('src'), off)
         return (f'<li class="lj" data-q="{qa}" data-st="{STATE_OF.get(k, "all")}"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
-                f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small">{links}</p>' if links else '') + '</li>')
+                f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small ljsrc">{sl}</p>' if sl else '') + (f'<p class="small">{links}</p>' if links else '') + '</li>')
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
     live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
-    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e', cal_link(u)) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e', cal_link(u), [u.get('src')]) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
     wk = (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=7)).isoformat()
     closing = [u for u in apps if u.get('end') and u['end'] <= wk]
-    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u)) for u in sorted(closing, key=lambda u: u['end']))
+    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')]) for u in sorted(closing, key=lambda u: u['end']))
     soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
-    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u)) for u in sorted(soon, key=lambda u: u['d']))
+    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u), [u.get('src')]) for u in sorted(soon, key=lambda u: u['d']))
     nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
-    aw = ''.join(f'<li class="lj" data-q="{"ent" if a["code"] in ENT else G.get(a["code"], {}).get("q", "grad")}" data-st="{STATE_OF.get(a["code"], "all")}"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p></li>' for a in AWAIT)
+    aw = ''.join(f'<li class="lj" data-q="{"ent" if a["code"] in ENT else G.get(a["code"], {}).get("q", "grad")}" data-st="{STATE_OF.get(a["code"], "all")}"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p><p class="small ljsrc">{src_line([a.get("src")], UPD.get(a["code"], {}).get("official"))}</p></li>' for a in AWAIT)
     def sec(id_, h, sub, items):
         li = re.findall(r'<li class="lj"[^>]*>.*?</li>', items, re.S)
         if not li:
@@ -3345,7 +3370,7 @@ def build_latest():
         shown = li[:10] if more else li
         return f'<section class="ljsec" id="{id_}"><h2>{h}</h2><p class="muted">{sub}</p><ul class="ljl">{"".join(shown)}</ul>{more}</section>'
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
-<p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Checked against official websites every morning.</p>
+<p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Each item names its source: the official notice where there is one, or the news site that reported it until the official notice is out.</p>
 <p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
 <div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{len(apps)}</b><span>applications open or opening</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
 <div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
@@ -3367,7 +3392,7 @@ n.textContent=(q||st)?shown+' matching updates':''}}
 f.addEventListener('click',function(ev){{var b=ev.target.closest('.chip');if(!b)return;q=b.dataset.q;f.querySelectorAll('.chip').forEach(function(c){{c.setAttribute('aria-pressed',c===b?'true':'false')}});run()}});
 sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>"""
     write('/latest-jobs/', page('/latest-jobs/', 'Latest Govt Jobs 2026: Admit Cards, Results, Notifications | A2Z Prep',
-                                'Latest government job notifications, admit cards, exam dates, answer keys and results for SSC, Railway, Bank, UPSC, Defence and state exams, checked every morning against official websites.',
+                                'Latest government job notifications, admit cards, exam dates, answer keys and results for SSC, Railway, Bank, UPSC, Defence and state exams, each with its official source.',
                                 body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))
 
 
