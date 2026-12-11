@@ -895,6 +895,12 @@ STBAR_PAGES = {'/exams/', '/upcoming-exams/', '/mock-tests/', '/practice/', '/st
     | {f'/{v[0]}/' for v in CAT.values()} | {f'/{v[0]}/' for v in LEVELS.values()}
 
 
+def state_chips(title='Exams by state'):
+    sts = sorted(set(STATE_OF.values()))
+    ch = ''.join(f'<a class="chip" href="/state-government-exams/{re.sub(r"[^a-z0-9]+", "-", st.lower()).strip("-")}/">{e(st)}</a>' for st in sts)
+    return f'<div class="panel"><h2>{e(title)}</h2><div class="chips" style="margin-top:8px">{ch}</div></div>'
+
+
 def build_categories():
     for c, (slug, name, desc) in CAT.items():
         ks = [k for k in ORDER if BODY[k] == c]
@@ -904,7 +910,7 @@ def build_categories():
         body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam category</p><h1>{e(name)} Exams: Eligibility, Salary and Free Preparation</h1>
 <p class="lead">{e(desc)} Pick an exam for its full guide, syllabus and free study material.</p><p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid3">{"".join(exam_card(k) for k in ks)}</div>
-{upc}
+{state_chips() if c == 'State' else ''}{upc}
 <div class="panel"><h2>Other categories</h2><div class="chips" style="margin-top:8px">{others}</div></div>
 </div></section>'''
         write(f'/{slug}/', page(f'/{slug}/', f'{name} Exams: Eligibility, Salary & Syllabus | A2Z Prep',
@@ -1999,7 +2005,7 @@ def finder():
 </form>
 <div id="xf-out" aria-live="polite"><p class="fsum">Choose your highest qualification to see the exams you can apply for.</p></div>
 <p class="muted small" style="margin-top:12px">Rules for {nv} job exams are checked against the exam body's own notification, which each card links to. Cards marked "not yet confirmed" use the site's earlier figures: check the official notice before you apply. Age is counted on each exam's own cut-off date, and rules change a little every year. Entrance exams are shown with their main conditions only; their information bulletin has the full rules.</p>
-<script type="application/json" id="xf-data">{finder_json()}</script>
+<script type="application/json" id="xf-data" data-stp="{e(json.dumps({st: "/state-government-exams/" + re.sub(r"[^a-z0-9]+", "-", st.lower()).strip("-") + "/" for st in set(STATE_OF.values())}))}">{finder_json()}</script>
 <script src="/assets/finder.js" defer></script>
 </div>'''
 
@@ -2058,6 +2064,68 @@ def build_myprep():
     write(MYPREP, page(MYPREP, 'My Exam Preparation Dashboard: Dates, Mock Scores, Progress | A2Z Prep',
                        'Your free exam preparation dashboard: the exams you chose, upcoming dates, mock test scores, practice accuracy by subject and study plan progress.',
                        body, crumbs=[('/', 'Home'), (MYPREP, 'My preparation')], jsonld=[faq_ld], nav=MYPREP))
+
+
+# ---------------------------------------------------------------- STATE LANDING PAGES
+STATE_HUB = '/state-government-exams/'
+STATE_SLUG = lambda st: re.sub(r'[^a-z0-9]+', '-', st.lower()).strip('-')
+STATE_PAGES = {}
+STATE_MORE = {'Kerala': [('/ml/', 'Kerala PSC in Malayalam: quiz and notes'), ('/school/kerala-class-10/', 'Kerala SCERT Class 10 lessons')]}
+STATE_STUDY = {'Kerala': ['malayalam-for-kerala', 'ktet-']}
+CENTRAL = ['CGL', 'CHSL', 'MTS', 'GD', 'CPO', 'SELPOST', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE', 'IBPSPO', 'IBPSCL', 'IBPSRRB', 'SBIPO', 'SBICL']
+
+
+def study_title(d):
+    f = os.path.join(ROOT, 'study', d, 'index.html')
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
+    return html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else None
+
+
+def build_states():
+    """One landing page per state that has its own exams on the site: state exams, their next dates, updates, notes and the central exams open to everyone."""
+    sdirs = sorted(os.listdir(os.path.join(ROOT, 'study'))) if os.path.isdir(os.path.join(ROOT, 'study')) else []
+    for st in sorted({v for v in STATE_OF.values()}):
+        ks = [k for k in ORDER if STATE_OF.get(k) == st] + [k for k in STATE_OF if STATE_OF[k] == st and k not in ORDER and k in SLUG]
+        if not ks:
+            continue
+        sl = STATE_SLUG(st)
+        path = f'{STATE_HUB}{sl}/'
+        STATE_PAGES[st] = path
+        cards = ''.join(exam_card(k) for k in ks if k in G)
+        ups = sorted([u for u in UPC if u['code'] in ks], key=lambda u: u['d'])
+        upc = f'<div class="panel"><h2>Next {e(st)} exam dates</h2><ul class="uplist">{"".join(up_row(u) for u in ups)}</ul></div>' if ups else ''
+        aw = [a for a in AWAIT if a['code'] in ks]
+        awh = ''.join(f'<li><a href="/{SLUG[a["code"]]}/">{e(SHORT[a["code"]])}</a>: {e(a["note"])} <span class="small">{src_line([a.get("src")], UPD.get(a["code"], {}).get("official"))}</span></li>' for a in aw)
+        trk = ''.join(f'<a class="chip" href="/{SLUG[k]}/{UPD_SLUG}/">{e(SHORT[k])} admit card and result</a>' for k in ks if k in UPD)
+        news = (f'<div class="panel"><h2>Latest {e(st)} exam updates</h2>' + (f'<ul class="stack-sm">{awh}</ul>' if awh else '')
+                + (f'<div class="chips" style="margin-top:8px">{trk}</div>' if trk else '') + '</div>') if (awh or trk) else ''
+        pre = [p.split('/study/')[1] for p in STATE_EXTRA.get(st, [])] + [sl + '-'] + STATE_STUDY.get(st, [])
+        notes = [(f'/study/{d}/', study_title(d)) for d in sdirs if any(d.startswith(x) for x in pre)]
+        notes += [(f'/study-material/{b}/', None) for b in dict.fromkeys(WEBBOOK_OF[k] for k in ks if WEBBOOK_OF.get(k))]
+        notes += STATE_MORE.get(st, [])
+        bt = {b: t for b, t, _, _ in WEBBOOKS}
+        nh = ''.join(f'<a class="chip" href="{u}">{e(t or bt.get(u.split("/")[2], u.split("/")[2].replace("-", " ").capitalize()))}</a>' for u, t in notes if t or u.startswith('/study-material/'))
+        noteh = f'<div class="panel"><h2>Free {e(st)} notes and study material</h2><div class="chips" style="margin-top:8px">{nh}</div></div>' if nh else ''
+        mk = ''.join(f'<a class="chip" href="{MOCK_OF[k]}">{e(SHORT[k])} mock test</a>' for k in ks if k in MOCK_OF)
+        mkh = f'<div class="panel"><h2>Free {e(st)} mock tests</h2><div class="chips" style="margin-top:8px">{mk}</div></div>' if mk else ''
+        cen = ''.join(f'<a class="chip" href="/{SLUG[k]}/">{e(SHORT[k])}</a>' for k in CENTRAL if k in SLUG)
+        fq = urllib.parse.quote(st)
+        names = ', '.join(SHORT[k] for k in ks)
+        faqs = [(f'Which {st} government exams can I prepare for on A2Z Prep?', f'{names}. Each has a free exam guide with eligibility, syllabus and pay, plus practice questions' + (' and mock tests' if mk else '') + '.'),
+                (f'Can candidates from other states apply for {st} exams?', 'It depends on the exam. Some are open to every Indian citizen with reserved seats and age relaxation only for the state\'s residents; others need a domicile certificate or the state\'s language. Each exam guide and the Career & Exam Finder say what the official notice states, and say so where we could not confirm a rule.'),
+                (f'Which central government exams can I take from {st}?', 'SSC, Railway (RRB) and bank (IBPS and SBI) exams recruit across India, so candidates from ' + st + ' apply for them like anyone else. The Career & Exam Finder shows which of them fit your qualification, age and category.')]
+        faq_html, faq_ld = faq_block(faqs)
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">State government exams</p><h1>{e(st)} Government Exams 2026–27: Dates, Eligibility and Free Preparation</h1>
+<p class="lead">Every {e(st)} exam on A2Z Prep in one place: {e(names)}. See the next dates, the latest updates with their source, free notes and mock tests, and the central exams you can also take.</p>
+<p class="updated">Last updated {UPDATED}</p>
+<p style="margin-top:10px"><a class="btn" href="{FINDER}?st={fq}">Find the exams I can apply for in {e(st)}</a></p></div>
+<div class="grid3">{cards}</div>
+{upc}{news}{noteh}{mkh}
+<div class="panel"><h2>Central government exams open to {e(st)} candidates</h2><p class="small muted">SSC, Railway and bank exams recruit across India.</p><div class="chips" style="margin-top:8px">{cen}</div></div>
+{faq_html}</div></section>'''
+        desc = f'{st} government exams 2026–27: {names}. Next exam dates, latest updates with sources, eligibility, free notes, practice questions and mock tests.'
+        write(path, page(path, f'{st} Government Exams 2026–27: Dates, Eligibility & Free Prep | A2Z Prep', desc, body,
+                         crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (STATE_HUB, 'State government exams'), (path, st)], jsonld=[faq_ld], nav='/exams/'))
 
 
 # ---------------------------------------------------------------- ENTRANCE EXAMS AFTER 12TH
@@ -3759,6 +3827,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')

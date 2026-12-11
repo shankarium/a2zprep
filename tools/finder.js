@@ -1,6 +1,6 @@
 /* A2Z Prep career and exam finder: matches a student's studies, age, category, state and interests to exam rules in #xf-data. */
 (function(){
-  var el=document.getElementById('xf-data');if(!el)return;
+  var el=document.getElementById('xf-data');if(!el)return;var stp={};try{stp=JSON.parse(el.getAttribute('data-stp')||'{}')}catch(e){}
   var D=JSON.parse(el.textContent),$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var RANK={'5':0,'10':1,'12':2,grad:3,pg:4},QN={'5':'Class 5','10':'Class 10','12':'Class 12',grad:'a degree',pg:'a master\'s degree'};
   var CN={},MY='a2z-myexams';
@@ -80,7 +80,7 @@
     $('#xf-out').innerHTML='<p class="fsum">'+sum+'</p><p class="small"><a href="#" id="xf-share">Copy a link to these results</a> <span id="xf-shmsg" class="muted"></span> · <a href="/my-prep/">My preparation dashboard →</a></p>'
       +group('Matches your interests','',top.sort(byfit),my)
       +group(u.i.length?'Other central government exams you can apply for':'Central government exams you can apply for','',rest.sort(byfit),my)
-      +group('Your state: '+esc(u.st||''),'',home.sort(byfit),my)
+      +group('Your state: '+esc(u.st||''),stp[u.st]?'<a href="'+stp[u.st]+'">All '+esc(u.st)+' exams, next dates and free notes</a>':'',home.sort(byfit),my)
       +group(u.st?'Other states\' exams':'State government exams','Choose your state above to sort these. Reserved seats and relaxation are usually only for that state\'s residents.',away.sort(byfit),my)
       +group('Further study: entrance exams','Admission to college, a master\'s or school. Age limits apply only where shown.',oks.sort(byfit),my)
       +(no.length?'<details class="xno"><summary>Not yet open to you ('+no.length+') and why</summary><div class="fres">'+no.sort(byfit).map(function(x){return card(x,my)}).join('')+'</div></details>':'');
