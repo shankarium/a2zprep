@@ -79,7 +79,7 @@ Cover the answer column and test yourself. Each line is a fact that has appeared
 | 61 | Number of states the Tropic of Cancer crosses | 8 |
 | 62 | Southernmost point of India | Indira Point |
 | 63 | Country with India's longest land border | Bangladesh |
-| 64 | Highest peak in India | Kangchenjunga |
+| 64 | Highest peak in India | K2 (Godwin Austen) as India claims its territory; Kangchenjunga within India's administered area |
 | 65 | Highest peak in South India | Anamudi |
 | 66 | Longest river of India | Ganga |
 | 67 | Longest peninsular river | Godavari |

@@ -8,7 +8,7 @@ General Awareness carries the most marks in railway exams and a quarter of SSC p
 
 **Neighbours.** Longest land border with Bangladesh, then China. Palk Strait separates India and Sri Lanka. The Radcliffe Line marks the India–Pakistan border; the McMahon Line the India–China border in the east; the Durand Line is between Afghanistan and Pakistan.
 
-**Physiography.** Himalayas (Himadri, Himachal, Shivaliks), Northern Plains, Peninsular Plateau, Coastal Plains, Islands, Thar Desert. Highest peak in India: K2 (Godwin-Austen, in Ladakh as India shows it, under Pakistan's control); Kangchenjunga (Sikkim) is the highest peak in the area India administers, and many exam keys give it. Anamudi is the highest peak in South India. The Western Ghats are higher and continuous; the Eastern Ghats are broken.
+**Physiography.** Himalayas (Himadri, Himachal, Shivaliks), Northern Plains, Peninsular Plateau, Coastal Plains, Islands, Thar Desert. K2 (Godwin Austen) is the highest peak in India as India claims its territory; Kangchenjunga is the highest within India's administered area (K2 is in Ladakh as India shows it, under Pakistan's control; Kangchenjunga is in Sikkim, and many exam keys give it). Anamudi is the highest peak in South India. The Western Ghats are higher and continuous; the Eastern Ghats are broken.
 
 **Rivers**
 
