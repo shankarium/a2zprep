@@ -166,6 +166,16 @@ for _k, _x in ENT.items():
                  weight=_ex.get('weight'), wsrc=_ex.get('wsrc') or _x['pattern_note'], official=_ex.get('official'), officialSrc=_ex.get('officialSrc'))
     G.setdefault(_k, {})
     SYEAR[_k] = _x.get('yr', '2027')
+
+
+def _job_year(k):
+    """Year in a job exam's titles: 2027 once the next dated step on the calendar is itself named 2027 (e.g. 'NDA & NA (I) 2027'), else the running 2026 cycle."""
+    us = sorted((u for u in UPC_ALL if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO), key=lambda u: u['d'])
+    return '2027' if us and re.search(r'(?<![/\d])2027', us[0]['event']) else '2026'
+
+
+for _k in ORDER:
+    SYEAR.setdefault(_k, _job_year(_k))
 ALLX = ORDER + ENT_ORDER + PG_ORDER + SCH_ORDER
 import hindi as _hindi
 HI_KEYS = set(_hindi.HI_EXAMS)
@@ -483,7 +493,66 @@ def hreflang(path):
             f'<link rel="alternate" hreflang="x-default" href="{SITE}{en}">\n')
 
 
-def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True):
+# Hindi wording for the header, menu, breadcrumbs, request strip and footer on Hindi pages (the page body is written in Hindi by its own builder).
+HI_CHROME = [
+    ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
+    ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
+    ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
+    ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'),
+    ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
+    ('>Current affairs</a>', '>करंट अफेयर्स</a>'),
+    ('>School</a>', '>स्कूल</a>'), ('>Kids</a>', '>बच्चे</a>'),
+    ('<span class="nlg">Study</span><span class="nsm">Study</span>', '<span class="nlg">स्टडी मटेरियल</span><span class="nsm">स्टडी</span>'),
+    ('>Practice</a>', '>अभ्यास</a>'),
+    ('<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>', '<span class="nlg">मॉक टेस्ट</span><span class="nsm">मॉक टेस्ट</span>'),
+    ('>Previous papers</a>', '>पिछले पेपर</a>'), ('>Tools</a>', '>टूल्स</a>'),
+    ('>Search A2Z Prep</label>', '>A2Z Prep में खोजें</label>'),
+    ('placeholder="Search exams, syllabus, results…"', 'placeholder="परीक्षा, सिलेबस, रिज़ल्ट खोजें…"'),
+    ('data-acct>Sign in</a>', 'data-acct>साइन इन</a>'),
+    ('<li><a href="/">Home</a></li>', '<li><a href="/">होम</a></li>'),
+    ('<li><a href="/mock-tests/">Mock tests</a></li>', '<li><a href="/mock-tests/">मॉक टेस्ट</a></li>'),
+    ('<b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span>', '<b>कोई परीक्षा, टॉपिक या और प्रश्न चाहिए?</b> <span class="muted">हमें बताइए, हम जोड़ देंगे।</span>'),
+    ('>Request it</a>', '>अनुरोध भेजें</a>'),
+    ('Every exam. Every topic. Checked against official sources.', 'हर परीक्षा। हर टॉपिक। आधिकारिक स्रोतों से जाँचा हुआ।'),
+    (f'Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.', 'SSC, रेलवे, बैंक, UPSC, शिक्षक, रक्षा और राज्य परीक्षाओं के लिए मुफ़्त परीक्षा गाइड, पात्रता जाँच, सिलेबस और अभ्यास प्रश्न।'),
+    ('<span>Follow @a2zprep.in</span>', '<span>@a2zprep.in फ़ॉलो करें</span>'),
+    ('On Instagram: a quiz Reel every evening at 7 pm.', 'Instagram पर: हर शाम 7 बजे एक क्विज़ रील।'),
+    ('<h2>Job exams</h2>', '<h2>नौकरी परीक्षाएँ</h2>'),
+    ('>SSC exams</a>', '>SSC परीक्षाएँ</a>'), ('>Railways exams</a>', '>रेलवे परीक्षाएँ</a>'), ('>Banking exams</a>', '>बैंक परीक्षाएँ</a>'),
+    ('>Civil services exams</a>', '>सिविल सेवा परीक्षाएँ</a>'), ('>Teaching exams</a>', '>शिक्षक परीक्षाएँ</a>'), ('>Defence exams</a>', '>रक्षा परीक्षाएँ</a>'),
+    ('>State government exams</a>', '>राज्य सरकार परीक्षाएँ</a>'), ('>All job exams</a>', '>सभी नौकरी परीक्षाएँ</a>'),
+    ('<h2>Find your exam</h2>', '<h2>अपनी परीक्षा खोजें</h2>'),
+    ('>Career &amp; exam finder</a>', '>करियर और परीक्षा फ़ाइंडर</a>'), ('>My preparation</a>', '>मेरी तैयारी</a>'),
+    ('>Jobs after 10th</a>', '>10वीं के बाद सरकारी नौकरी</a>'), ('>Jobs after 12th</a>', '>12वीं के बाद सरकारी नौकरी</a>'),
+    ('>Jobs after graduation</a>', '>स्नातक के बाद सरकारी नौकरी</a>'), ('>All admission exams</a>', '>सभी प्रवेश परीक्षाएँ</a>'),
+    ('>Entrance exams after 12th</a>', '>12वीं के बाद प्रवेश परीक्षाएँ</a>'), ('>Exams after graduation</a>', '>स्नातक के बाद प्रवेश परीक्षाएँ</a>'),
+    ('<h2>Prepare</h2>', '<h2>तैयारी</h2>'),
+    ('>Upcoming exams</a>', '>आगामी परीक्षाएँ</a>'), ('>Latest jobs and results</a>', '>लेटेस्ट जॉब्स और रिज़ल्ट</a>'),
+    ('>Previous cut-offs</a>', '>पिछले कट-ऑफ़</a>'), ('>Exam analysis</a>', '>परीक्षा विश्लेषण</a>'),
+    ('>A2Z Prep Kids: Class 1–5 maths and science games</a>', '>A2Z Prep Kids: कक्षा 1–5 गणित और विज्ञान के खेल</a>'),
+    ('>School: Class 6–10 Maths and Science</a>', '>स्कूल: कक्षा 6–10 गणित और विज्ञान</a>'),
+    ('>Free study material</a>', '>मुफ़्त स्टडी मटेरियल</a>'), ('>Syllabus and exam pattern</a>', '>सिलेबस और परीक्षा पैटर्न</a>'),
+    ('>Practice questions</a>', '>अभ्यास प्रश्न</a>'), ('>Free mock tests</a>', '>मुफ़्त मॉक टेस्ट</a>'), ('>Free tools</a>', '>मुफ़्त टूल्स</a>'),
+    ('>Request an exam</a>', '>परीक्षा जोड़ने का अनुरोध</a>'), ('>Photo and signature resizer</a>', '>फ़ोटो और हस्ताक्षर रिसाइज़र</a>'),
+    ('>About A2Z Prep</a>', '>A2Z Prep के बारे में</a>'),
+    ('title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button>',
+     'title="इस डिवाइस पर सेव की गई प्रगति हटाता है और साइट का नया संस्करण लोड करता है">↻ सेव किया डेटा हटाएँ और रिफ़्रेश करें</button>'),
+    ('A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.',
+     'A2Z Prep एक स्वतंत्र, मुफ़्त संसाधन है। इसका SSC, RRB, IBPS, SBI, CBSE, किसी PSC या किसी सरकारी संस्था से कोई संबंध नहीं है। परीक्षा की जानकारी आधिकारिक अधिसूचनाओं से संक्षेप में ली गई है और बदल सकती है, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर जाँचें। अभ्यास प्रश्न मौलिक हैं और पिछले वर्षों के पैटर्न पर लिखे गए हैं।'),
+]
+
+
+def hindi_chrome(h):
+    """Put the shared page frame (everything outside <main>) into Hindi and mark the page as Hindi."""
+    a, rest = h.split('<main id="main">', 1)
+    mid, b = rest.split('</main>', 1)
+    for en, hi in HI_CHROME:
+        a, b = a.replace(en, hi), b.replace(en, hi)
+    a = a.replace('<html lang="en">', '<html lang="hi">', 1).replace('<meta property="og:locale" content="en_IN">', '<meta property="og:locale" content="hi_IN">', 1)
+    return a + '<main id="main">' + mid + '</main>' + b
+
+
+def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True, lang=None):
     url = SITE + path
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
@@ -502,7 +571,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
                         for i, (p, n) in enumerate(crumbs))
         crumbh = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
     foot_ex = ''.join(f'<li><a href="/{v[0]}/">{e(v[1])} exams</a></li>' for v in CAT.values()) + '<li><a href="/exams/">All job exams</a></li>'
-    return f'''<!doctype html>
+    html_ = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -551,6 +620,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {AUTHJS}</body>
 </html>
 '''
+    return hindi_chrome(html_) if (lang == 'hi' or path.startswith('/hi/')) else html_
 
 
 def faq_block(faqs):
@@ -1028,7 +1098,7 @@ def upbox(k):
     if not us and not aw:
         return ''
     rows = ''.join(up_row(u, False) for u in us) + ''.join(f'<li class="uprow aw"><div class="upwhat">{e(a["note"])}</div></li>' for a in aw)
-    nx = [u for u in us if (u.get('end') or u['d']) >= TODAY_ISO]
+    nx = [u for u in us if (u.get('end') or u['d']) >= TODAY_ISO and firm(u)]
     cd = f'<p class="cdwrap"><span class="cdown" data-d="{nx[0]["d"]}" data-end="{nx[0].get("end") or nx[0]["d"]}" data-ev="{e(nx[0]["event"].split(" (")[0])}"></span></p>' if nx else ''
     upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">{SHORT[k]} admit card, answer key and result →</a> · ' if k in UPD else ''
     return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2>{cd}<ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
@@ -1083,7 +1153,7 @@ def build_guides():
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
 <p class="muted small" style="margin-top:10px">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
 </aside></div></div></section>'''
-        title = f'{SHORT[k]} 2026: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
+        title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
         desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (f'/{slug}/', SHORT[k])],
@@ -2814,6 +2884,11 @@ MOCKS = [
                    ('Life Science, Public Health, Physics, Chemistry and Computer', 'kl_sci', 1, 1/3, None), ('Arts, Sports, Literature and Culture', 'kl_art', 1, 1/3, None),
                    ('Current Affairs', 'kl_ca', 1, 1/3, None), ('Simple Arithmetic and Mental Ability', 'kl_apt', 1, 1/3, None), ('General English', 'kl_en', 1, 1/3, None), ('Malayalam', 'kl_mal', 1, 1/3, None)],
          setting='As in the real main exam: 100 questions for 100 marks in 1 hour 30 minutes, with one-third of a mark deducted for each wrong answer. The section sizes follow the official syllabus for the main exam of Category 382/2025: general knowledge 55 (Kerala governance 10, important Acts 5, history, geography, economics, Constitution and arts 5 each, life science 6, physics, chemistry and computer 3 each), current affairs 15, arithmetic and reasoning 10, English 10 and Malayalam 10. The real paper offers Tamil or Kannada in place of Malayalam.'),
+    dict(slug='kerala-psc-degree-level-assistant-mains-mock-test-2', code='KLDEG', title='Kerala PSC Degree Level Assistant Mains: Full Mock Test 2', mins=90, sectional=False,
+         sections=[('History, Geography, Economics and Constitution', 'kl2_gk1', 1, 1/3, None), ('Kerala Governance and Important Acts', 'kl2_gov', 1, 1/3, None),
+                   ('Life Science, Public Health, Physics, Chemistry and Computer', 'kl2_sci', 1, 1/3, None), ('Arts, Sports, Literature and Culture', 'kl2_art', 1, 1/3, None),
+                   ('Current Affairs', 'kl2_ca', 1, 1/3, None), ('Simple Arithmetic and Mental Ability', 'kl2_apt', 1, 1/3, None), ('General English', 'kl2_en', 1, 1/3, None), ('Malayalam', 'kl2_mal', 1, 1/3, None)],
+         setting='A second full paper with all-new questions, set to the same pattern as the real main exam: 100 questions for 100 marks in 1 hour 30 minutes, with one-third of a mark deducted for each wrong answer. The section sizes follow the official syllabus for the main exam of Category 382/2025. The real paper offers Tamil or Kannada in place of Malayalam.'),
     dict(slug='kerala-psc-si-mains-mock-test-1', code='KLSI', title='Kerala PSC SI Mains: Full Mock Test 1', mins=90, sectional=False,
          sections=[('General Knowledge', 'si_gk', 1, 1/3, None), ('Current Affairs', 'si_ca', 1, 1/3, None), ('Simple Arithmetic, Mental Ability and Reasoning', 'si_apt', 1, 1/3, None),
                    ('General English', 'si_en', 1, 1/3, None), ('Malayalam', 'kl_mal', 1, 1/3, None), ('Special Topic: BNS, BNSS and BSA', 'si_law', 1, 1/3, None),
@@ -2948,16 +3023,20 @@ MOCKS += [
     dict(slug='ssc-gd-constable-mock-test-1-hindi', code='GD', title='SSC GD कांस्टेबल: फुल मॉक टेस्ट 1 (हिंदी माध्यम)', mins=60, sectional=False, lang='hi', alt=True,
          sections=[('भाग A: सामान्य बुद्धि और तर्कशक्ति', 'gdhi_rsn', 2, 0.25, None), ('भाग B: सामान्य ज्ञान और सामान्य जागरूकता', 'gdhi_ga', 2, 0.25, None),
                    ('भाग C: प्रारंभिक गणित', 'gdhi_mat', 2, 0.25, None), ('भाग D: हिंदी', 'gdhi_hin', 2, 0.25, None)],
-         setting='The Hindi-medium paper of the SSC GD 2026 computer-based exam: 80 questions for 160 marks in 60 minutes, 20 in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one. Part D is the Hindi language paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.', qual=None),
+         setting='The Hindi-medium paper of the SSC GD 2026 computer-based exam: 80 questions for 160 marks in 60 minutes, 20 in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one. Part D is the Hindi language paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.', qual=None,
+         setting_hi='SSC GD 2026 कंप्यूटर आधारित परीक्षा का हिंदी माध्यम प्रश्नपत्र: 60 मिनट में 160 अंकों के 80 प्रश्न, चारों भागों में 20-20। सही उत्तर पर 2 अंक मिलते हैं और हर गलत उत्तर पर 0.25 अंक कटते हैं। भाग D हिंदी भाषा का है। SSC GD 2027 की अधिसूचना अभी नहीं आई है, इसलिए पैटर्न में किसी बदलाव के लिए उसे देखें।'),
     dict(slug='rrb-group-d-cbt-mock-test-1-hindi', code='GRPD', title='RRB ग्रुप D CBT: फुल मॉक टेस्ट 1 (हिंदी माध्यम)', mins=90, sectional=False, lang='hi', alt=True,
          sections=[('गणित', 'grpdhi_mat', 1, 1 / 3, None), ('सामान्य बुद्धि और तर्कशक्ति', 'grpdhi_rsn', 1, 1 / 3, None),
                    ('सामान्य विज्ञान', 'grpdhi_sci', 1, 1 / 3, None), ('सामान्य जागरूकता और समसामयिकी', 'grpdhi_ga', 1, 1 / 3, None)],
-         setting='The Hindi-medium paper of the RRB Group D (Level 1) CBT: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections. Science is at Class 10 NCERT level with NCERT Hindi terms.', qual=None),
+         setting='The Hindi-medium paper of the RRB Group D (Level 1) CBT: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections. Science is at Class 10 NCERT level with NCERT Hindi terms.', qual=None,
+         setting_hi='RRB ग्रुप D (लेवल 1) CBT का हिंदी माध्यम प्रश्नपत्र: 90 मिनट में 100 प्रश्न, हर प्रश्न 1 अंक का, हर गलत उत्तर पर एक-तिहाई अंक कटता है, और आप खंडों के बीच कहीं भी जा सकते हैं। विज्ञान कक्षा 10 NCERT स्तर का है और NCERT के हिंदी शब्दों में है।'),
     dict(slug='up-police-constable-mock-test-1', code='UPPC', title='UP पुलिस कांस्टेबल: फुल मॉक टेस्ट 1', mins=120, sectional=False, lang='hi',
          sections=[('सामान्य ज्ञान', 'uppc_gk', 2, 0, None), ('सामान्य हिंदी', 'uppc_hin', 2, 0, None),
                    ('संख्यात्मक एवं मानसिक योग्यता', 'uppc_num', 2, 0, None), ('मानसिक अभिरुचि, बुद्धिलब्धि एवं तार्किक क्षमता', 'uppc_rsn', 2, 0, None)],
          marking='+2 for a correct answer and 0 for a question left unanswered. The board\'s notice does not mention negative marking, so this mock has none; check the admit card and the question booklet for any change.',
-         setting='As in the UP Police Constable Direct Recruitment 2026 notice of the UP Police Recruitment and Promotion Board (10 December 2026): 150 objective questions for 300 marks in 2 hours, 2 marks each, on four subjects: General Knowledge, General Hindi, Numerical and Mental Ability, and Mental Aptitude, IQ and Reasoning. The notice does not give a split by subject, so this mock has 37 or 38 questions in each.', qual=None),
+         setting='As in the UP Police Constable Direct Recruitment 2026 notice of the UP Police Recruitment and Promotion Board (10 December 2026): 150 objective questions for 300 marks in 2 hours, 2 marks each, on four subjects: General Knowledge, General Hindi, Numerical and Mental Ability, and Mental Aptitude, IQ and Reasoning. The notice does not give a split by subject, so this mock has 37 or 38 questions in each.', qual=None,
+         marking_hi='सही उत्तर पर +2 और छोड़े गए प्रश्न पर 0। बोर्ड की अधिसूचना में नेगेटिव मार्किंग का ज़िक्र नहीं है, इसलिए इस मॉक में नहीं है। किसी बदलाव के लिए एडमिट कार्ड और प्रश्न-पुस्तिका देखें।',
+         setting_hi='UP पुलिस भर्ती एवं प्रोन्नति बोर्ड की UP पुलिस कांस्टेबल सीधी भर्ती 2026 अधिसूचना (10 दिसंबर 2026) के अनुसार: 2 घंटे में 300 अंकों के 150 वस्तुनिष्ठ प्रश्न, हर प्रश्न 2 अंक का, चार विषयों पर: सामान्य ज्ञान, सामान्य हिंदी, संख्यात्मक एवं मानसिक योग्यता, और मानसिक अभिरुचि, बुद्धिलब्धि एवं तार्किक क्षमता। अधिसूचना में विषयवार बँटवारा नहीं दिया गया है, इसलिए इस मॉक में हर विषय से 37 या 38 प्रश्न हैं।'),
 ]
 
 MOCKS += [
@@ -3154,15 +3233,22 @@ def build_mocks():
         def mk(v): return ('%g' % round(v, 2))
         rows = ''.join(f'<tr><td>{e(x["name"])}</td><td>{len(x["qs"])}</td><td>{mk(len(x["qs"]) * x["marks"])}</td>' + (f'<td>{x["mins"]} min</td>' if m['sectional'] else '') + '</tr>' for x in secs)
         negs = sorted({(x['marks'], x['neg']) for x in secs})
-        marking = m.get('marking') or '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
+        hi = m.get('lang') == 'hi'
+        def t(en, h): return h if hi else en
+        if hi:
+            rows = rows.replace(' min</td>', ' मिनट</td>')
+            marking = m.get('marking_hi') or '; '.join((f'सही उत्तर पर +{mk(a)}, ' + (f'गलत उत्तर पर −{mk(b)}' if b else 'कोई नेगेटिव मार्किंग नहीं')) for a, b in negs) + '; छोड़े गए प्रश्न पर 0।'
+        else:
+            marking = m.get('marking') or '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
         up = upc_by.get(k)
         twin = [x for x in live if x['code'] == k and x is not m and bool(x.get('lang')) != bool(m.get('lang')) and x['slug'].replace('-hindi', '') == m['slug'].replace('-hindi', '')]
         twin_h = (f'<p class="small"><a href="/mock-tests/{twin[0]["slug"]}/"' + (' lang="hi">यही टेस्ट हिंदी माध्यम में दें →' if twin[0].get('lang') else '>Take this test in English →') + '</a></p>') if twin else ''
-        when = f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>' if up else ''
+        when = (t(f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>', f'<p class="small"><b>अगली {e(SHORT[k])} तिथि:</b> {e(up["when"])}' + (' (अनुमानित)' if not firm(up) else '') + '।</p>')) if up else ''
+        guide = f'/hi/{SLUG[k]}/' if hi and SLUG[k] in HI_SLUGS else f'/{SLUG[k]}/'
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
-                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed mock test · {e(SHORT[k])}</p><h1'+(f' lang="{m["lang"]}"' if m.get("lang") else '')+f'>{e(m["title"])}</h1>'
-                f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>{when}{twin_h}</div>'
-                f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
+                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">' + t('Free timed mock test', 'मुफ़्त टाइम्ड मॉक टेस्ट') + f' · {e(SHORT[k])}</p><h1'+(f' lang="{m["lang"]}"' if m.get("lang") else '')+f'>{e(m["title"])}</h1>'
+                + (f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>' if not hi else f'<p class="lead">{nq} प्रश्न · {mk(maxm)} अंक · {m["mins"]} मिनट। {e(m.get("setting_hi") or m["setting"])}</p>') + f'{when}{twin_h}</div>'
+                + ((f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>Marking:</b> {e(marking)}</p></div>'
                 '<div class="panel"><h2>Instructions</h2><ul>'
                 '<li>The timer starts when you press <b>Start the test</b>. The test submits itself when the time runs out.</li>'
@@ -3173,12 +3259,26 @@ def build_mocks():
                 '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
                 f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'
                 '<div id="mk-info" style="margin-top:10px"></div></div>'
-                '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>'
-                '</div></div></section><script src="/assets/mock.js" defer></script>')
+                '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>') if not hi else (
+                f'<div class="panel"><h2>टेस्ट पैटर्न</h2><div class="tw"><table><thead><tr><th>खंड</th><th>प्रश्न</th><th>अंक</th>' + ('<th>समय</th>' if m['sectional'] else '') +
+                f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>अंक योजना:</b> {e(marking)}</p></div>'
+                '<div class="panel"><h2>निर्देश</h2><ul>'
+                '<li><b>टेस्ट शुरू करें</b> दबाते ही टाइमर चालू हो जाता है। समय खत्म होने पर टेस्ट अपने आप सबमिट हो जाता है।</li>'
+                + ('<li>हर खंड की अपनी समय-सीमा है। समय खत्म होने पर आप अगले खंड में चले जाते हैं और असली परीक्षा की तरह वापस नहीं आ सकते।</li>' if m['sectional'] else '<li>खंड टैब और प्रश्न पैलेट से आप किसी भी क्रम में खंडों और प्रश्नों के बीच जा सकते हैं।</li>') +
+                '<li><b>सेव करें और आगे</b> आपका उत्तर सेव करता है; <b>रिव्यू के लिए चिह्नित करें और आगे</b> प्रश्न को दोबारा देखने के लिए चिह्नित करता है। जिन प्रश्नों का उत्तर दिया गया है और जो चिह्नित हैं, वे भी जाँचे जाते हैं।</li>'
+                '<li>आपकी प्रगति इसी डिवाइस पर सेव रहती है, इसलिए पेज बंद होने पर भी आप वहीं से जारी रख सकते हैं।</li>'
+                '<li>सबमिट करने के बाद आपको स्कोर, खंडवार सटीकता और समय, और हर प्रश्न का पूरा हल स्टडी मटेरियल के लिंक के साथ मिलता है।</li></ul>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">टेस्ट शुरू करें</button>'
+                f'<a class="btn ghost" href="{guide}">{e(SHORT[k])} परीक्षा गाइड</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">स्टडी मटेरियल</a>' if k in BOOKS else '') + '</div>'
+                '<div id="mk-info" style="margin-top:10px"></div></div>'
+                '<p class="small muted">सभी प्रश्न मौलिक हैं, जो A2Z Prep के लिए असली परीक्षा की शैली और स्तर पर लिखे गए हैं। ये पिछले प्रश्नपत्रों से कॉपी नहीं किए गए हैं।</p></div>'))
+                + '</div></div></section><script src="/assets/mock.js" defer></script>')
         path = f'/mock-tests/{m["slug"]}/'
-        write(path, page(path, f'{m["title"]} (Free, Timed) | A2Z Prep',
-                         f'Free {m["title"]}: {nq} original questions, {m["mins"]} minutes, real exam marking, instant score, section-wise analysis and full solutions.',
-                         body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/'))
+        write(path, page(path, f'{m["title"]} (' + t('Free, Timed', 'मुफ़्त, टाइम्ड') + ') | A2Z Prep',
+                         t(f'Free {m["title"]}: {nq} original questions, {m["mins"]} minutes, real exam marking, instant score, section-wise analysis and full solutions.',
+                           f'मुफ़्त {m["title"]}: {nq} मौलिक प्रश्न, {m["mins"]} मिनट, असली परीक्षा जैसी अंक योजना, तुरंत स्कोर, खंडवार विश्लेषण और हर प्रश्न का पूरा हल।'),
+                         body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/', lang=m.get('lang')).replace(
+                  lang_switch(path), (f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="en" title="English">EN</a>' if hi else f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="hi" title="हिंदी में">हि</a>') if twin else ('<a class="lswitch" href="/mock-tests/" lang="en" title="English">EN</a>' if hi else lang_switch(path)), 1))
         cards.setdefault(k, []).append((path, m, nq, maxm))
     order = sorted(cards, key=lambda k: upc_by[k]['d'] if k in upc_by else '9999')
     html_ = ''
@@ -3364,7 +3464,7 @@ def build_malayalam():
 <p class="lead">ദിവസവും 10 ചോദ്യങ്ങളുള്ള മലയാളം ക്വിസും പ്രധാന വസ്തുതകളുടെ കുറിപ്പുകളും. സൗജന്യം, സൈൻ-അപ്പ് വേണ്ട.</p></div>
 <div class="grid3"><a class="card toolcard" href="/ml/kerala-psc-quiz/"><h2>ഡെയ്‌ലി ക്വിസ്</h2><p class="muted">ദിവസവും 10 പുതിയ ചോദ്യങ്ങൾ, വിശദീകരണത്തോടെ.</p><span class="small">തുടങ്ങൂ →</span></a>
 <a class="card toolcard" href="/ml/kerala-psc-notes/"><h2>പ്രധാന വസ്തുതകൾ</h2><p class="muted">കേരളം, നവോത്ഥാനം, ഭൂമിശാസ്ത്രം, സാഹിത്യം.</p><span class="small">വായിക്കൂ →</span></a>
-<a class="card toolcard" href="/study-material/kerala-psc/"><h2>Kerala PSC study material</h2><p class="muted">Full notes and 3 mock tests (English).</p><span class="small">Open →</span></a></div></div></section>"""
+<a class="card toolcard" href="/study-material/kerala-psc/"><h2>Kerala PSC study material</h2><p class="muted">Full notes and {sum(1 for m in MOCKS if m['code'].startswith('KL'))} mock tests (English).</p><span class="small">Open →</span></a></div></div></section>"""
     write('/ml/', mpage('/ml/', 'കേരള PSC മലയാളം: ക്വിസും കുറിപ്പുകളും | A2Z Prep', 'കേരള PSC പരീക്ഷകൾക്കായി മലയാളത്തിൽ ഡെയ്‌ലി ക്വിസും പ്രധാന വസ്തുതകളും, സൗജന്യം.', body, [('/', 'Home'), ('/ml/', 'മലയാളം')]))
 
 
@@ -3374,12 +3474,14 @@ def build_hindi():
     cards = ''
     for k in ex:
         H = hindi.HI_EXAMS[k]; g = G[k]; sl = SLUG[k]; path = f'/hi/{sl}/'
+        if SYEAR.get(k) == '2027': H = dict(H, title=re.sub(r' 2026(?![–-])', ' 2027', H['title'].replace('2026–27', '2027–28'), count=1))
         age = f'{num(g["age"][0])}–{num(g["age"][1])} वर्ष' if g['age'][1] else f'न्यूनतम {num(g["age"][0])} वर्ष, ऊपरी सीमा नहीं'
         posts = ''.join(f'<tr><td>{e(p[0])}</td><td>{e(p[2])}</td><td class="r num">{e(p[3])}</td></tr>' for p in g.get('posts', []))
         sel = ''.join(f'<li>{e(x)}</li>' for x in H['select'])
         ups = sorted([u for u in UPC if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO], key=lambda u: u['d'])
         uph = ''.join(f'<li><b>{e(_hi_dates(u["when"]))}</b><br><span class="small muted">{e(u["event"])}</span></li>' for u in ups)
-        cd = f'<p class="cdwrap"><span class="cdown" data-d="{ups[0]["d"]}" data-end="{ups[0].get("end") or ups[0]["d"]}"></span></p>' if ups else ''
+        fu = [u for u in ups if firm(u)]
+        cd = f'<p class="cdwrap"><span class="cdown" data-d="{fu[0]["d"]}" data-end="{fu[0].get("end") or fu[0]["d"]}"></span></p>' if fu else ''
         links = (f'<a class="btn" href="/{sl}/">अंग्रेज़ी में पूरी गाइड</a>' + (f'<a class="btn ghost" href="{HI_MOCK[k][0]}">मुफ़्त हिंदी मॉक टेस्ट</a>' if k in HI_MOCK else f'<a class="btn ghost" href="{MOCK_OF[k]}">मुफ़्त मॉक टेस्ट</a>' if k in MOCK_OF else '')
                  + (f'<a class="btn ghost" href="{BOOKS[k]}">मुफ़्त स्टडी मटेरियल</a>' if k in BOOKS else '') + f'<a class="btn ghost" href="/{sl}/syllabus/">सिलेबस (अंग्रेज़ी)</a>')
         body = f"""<section><div class="wrap stack" lang="hi" style="max-width:880px"><div><p class="eyebrow">हिंदी में परीक्षा गाइड</p><h1>{e(H['title'])}</h1>
@@ -3446,6 +3548,21 @@ def src_line(srcs, off=None):
     return ''
 
 
+def firm(u):
+    """A date fixed by an official notice, safe to count down to (not an estimate or a reported window)."""
+    return u.get('st', 'official') == 'official'
+
+
+def app_badge(u):
+    """Label for an application item: open now, expected, or opening on a known date."""
+    t = (u.get('event', '') + ' ' + u.get('when', '')).lower()
+    if u['d'] <= TODAY_ISO or 'close' in t or u.get('when', '').startswith('Apply by'):
+        return 'Apply now', 'up-t'
+    if not firm(u):
+        return 'Expected', 'up-e'
+    return 'Opens soon', 'up-e'
+
+
 def build_latest():
     """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
     def ex_link(k):
@@ -3463,7 +3580,8 @@ def build_latest():
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
     live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
-    apps_h = ''.join(item(u['code'], u['event'], u['when'], 'Apply' if u['d'] <= TODAY_ISO else 'Opens soon', 'up-t' if u['d'] <= TODAY_ISO else 'up-e', cal_link(u), [u.get('src')]) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    apps_h = ''.join(item(u['code'], u['event'], u['when'], app_badge(u)[0], app_badge(u)[1], cal_link(u), [u.get('src')]) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    n_open = sum(1 for u in apps if app_badge(u)[0] == 'Apply now')
     wk = (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=7)).isoformat()
     closing = [u for u in apps if u.get('end') and u['end'] <= wk]
     closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')]) for u in sorted(closing, key=lambda u: u['end']))
@@ -3481,7 +3599,7 @@ def build_latest():
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Each item names its source: the official notice where there is one, or the news site that reported it until the official notice is out.</p>
 <p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
-<div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{len(apps)}</b><span>applications open or opening</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
+<div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{n_open}</b><span>applications open now</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
 <div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
 <label class="ljst"><span class="ufl">State</span><select id="ljs"><option value="">All India and all states</option><option value="all">All India (central) only</option>{''.join(f'<option>{e(x)}</option>' for x in sorted(set(STATE_OF.values())))}</select></label><p class="small muted" id="ljn" aria-live="polite"></p></div>
 <nav class="ctoc ljtoc" aria-label="On this page"><a href="#now">Happening now</a><a href="#apply">Apply</a><a href="#soon">Exams in 30 days</a><a href="#next">Coming up</a><a href="#awaited">Awaited</a><a href="/cut-off/">Previous cut-offs</a><a href="/exam-analysis/">Exam analysis</a></nav>

@@ -76,7 +76,7 @@
   function acct(u) {
     document.querySelectorAll('[data-acct]').forEach(function (a) {
       if (u) { a.textContent = (u.user_metadata && (u.user_metadata.given_name || (u.user_metadata.full_name || '').split(' ')[0])) || 'Account'; a.href = '/login/'; a.title = 'Signed in as ' + u.email; a.classList.add('in'); }
-      else { a.textContent = 'Sign in'; a.href = loginUrl(); }
+      else { a.textContent = document.documentElement.lang === 'hi' ? 'साइन इन' : 'Sign in'; a.href = loginUrl(); }
     });
   }
 
@@ -85,7 +85,7 @@
     var st = document.getElementById('mk-start');
     if (!st) return;
     var note = document.createElement('p'); note.className = 'small muted mk-signnote';
-    note.innerHTML = 'Full mock tests need a free sign-in with Google, so your scores are saved to your account. <a href="' + loginUrl() + '">Sign in</a>';
+    note.innerHTML = document.documentElement.lang === 'hi' ? 'फुल मॉक टेस्ट के लिए Google से मुफ़्त साइन इन ज़रूरी है, ताकि आपके स्कोर आपके अकाउंट में सेव रहें। <a href="' + loginUrl() + '">साइन इन करें</a>' : 'Full mock tests need a free sign-in with Google, so your scores are saved to your account. <a href="' + loginUrl() + '">Sign in</a>';
     if (!me) st.parentNode.insertBefore(note, st.nextSibling);
     st.addEventListener('click', function (ev) {
       if (me) return;

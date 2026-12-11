@@ -20,8 +20,18 @@
     var a=parseFloat($('#xf-age').value);return isNaN(a)?null:a;
   }
 
+  var MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
+  /* the exam's age cut-off date rolled forward to its next cycle: '1 August 2026' -> 1 August 2027 once that date has passed */
+  function nextOn(s){
+    var m=/^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(s||'');if(!m)return null;var mi=MON.indexOf(m[2].toLowerCase());if(mi<0)return null;
+    var y=+m[3],t=new Date();t.setHours(0,0,0,0);var d=new Date(y,mi,+m[1]);while(d<t){y++;d=new Date(y,mi,+m[1])}
+    return {d:d,later:y>+m[3]};
+  }
   function check(r,u){
     var why=[],warn=[],up=RANK[u.q],need=RANK[r.q];
+    var ua=u.age,onTxt=r.on,no=(!u.aon&&ua!==null)?nextOn(r.on):null;
+    if(no){ua=u.dob?(no.d-new Date(u.dob))/31557600000:u.age+(no.d-new Date())/31557600000;
+      if(no.later)onTxt=no.d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+' for the next exam (last time: '+r.on+')'}
     if(up<need){
       if(u.fy&&up+1===need){if(r.fy)warn.push('You can apply in your final year, if you have the result by the date in the notice.');else why.push('Needs '+QN[r.q]+' with the result out before you apply')}
       else why.push('Needs '+QN[r.q]);
@@ -30,11 +40,12 @@
     if(r.req.length&&!r.req.some(function(c){return u.c.indexOf(c)>=0}))why.push('Needs '+r.req.map(function(c){return CN[c]||c}).join(' or '));
     var other=r.st&&u.st&&r.st!==u.st,rel=0,lim='';
     if(u.cat!=='gen'){var v=r.rel[u.cat];if(v===null){if(u.cat==='pwd')why.push('Not open to persons with disabilities')}else if(!other)rel=v||0}
-    if(u.age!==null){
-      if(r.min&&u.age<r.min)why.push('Minimum age is '+fmt(r.min));
-      else if(r.max!==null&&u.age>=r.max+rel+1)why.push('Upper age limit is '+fmt(r.max+rel)+(rel?' with your relaxation':''));
+    if(ua!==null){
+      if(r.min&&ua<r.min&&u.age<r.min)why.push('Minimum age is '+fmt(r.min));
+      else if(r.max!==null&&ua>=r.max+rel+1)why.push('Upper age limit is '+fmt(r.max+rel)+(rel?' with your relaxation':'')+(no&&no.later&&u.age<r.max+rel+1?', and you will be over it by the next exam\'s cut-off date':''));
+      else if(r.max!==null&&ua>=r.max+rel+(u.dob?0.5:0))warn.push('You are close to the upper age limit. Check your date of birth against the cut-off date in the new notice.');
     }
-    if(r.max!==null&&r.job)lim='Age '+(r.min?fmt(r.min):'no minimum')+'–'+fmt(r.max)+(rel?' (up to '+fmt(r.max+rel)+' for you)':'')+(r.on?', counted on '+r.on:'');
+    if(r.max!==null&&r.job)lim='Age '+(r.min?fmt(r.min):'no minimum')+'–'+fmt(r.max)+(rel?' (up to '+fmt(r.max+rel)+' for you)':'')+(onTxt?', counted on '+onTxt:'');
     else if(r.job&&r.max===null)lim='No upper age limit';
     if(other)warn.push(r.open?'Open to every Indian citizen, but reserved seats and age relaxation are only for '+r.st+' residents.':'A '+r.st+' exam: check the domicile and language rules in the notice.');
     if(u.cat!=='gen'&&r.job&&!other&&r.rel[u.cat]===0&&r.max!==null)warn.push('No category relaxation in the upper age for this exam.');
@@ -67,7 +78,7 @@
   }
 
   function run(){
-    var u={q:$('#xf-qual').value,fy:$('#xf-fy').checked,c:vals('c'),i:vals('i'),cat:$('#xf-cat').value,st:$('#xf-st').value,age:age()};
+    var u={q:$('#xf-qual').value,fy:$('#xf-fy').checked,c:vals('c'),i:vals('i'),cat:$('#xf-cat').value,st:$('#xf-st').value,age:age(),dob:$('#xf-dob').value,aon:$('#xf-on').value};
     save(u);
     if(!u.q){$('#xf-out').innerHTML='<p class="fsum">Choose your highest qualification to see the exams you can apply for.</p>';return}
     var my=mine(),res=D.map(function(r){return check(r,u)}),jobs=res.filter(function(x){return x.r.job}),study=res.filter(function(x){return !x.r.job});

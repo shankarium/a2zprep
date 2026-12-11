@@ -21,6 +21,42 @@
   }
   function $(sel) { return root.querySelector(sel); }
   function num(x) { return Math.round(x * 100) / 100; }
+  // Hindi wording for Hindi pages; L('text {0}', a) fills {0}, {1}… in either language.
+  var HI = document.documentElement.lang === 'hi';
+  var D = {
+    'You have an unfinished attempt.': 'आपका एक अधूरा प्रयास बाकी है।', 'Resume it': 'वहीं से जारी रखें',
+    'Your previous scores on this device: ': 'इस डिवाइस पर आपके पिछले स्कोर: ', 'Loading…': 'लोड हो रहा है…',
+    'Could not load. Tap to try again': 'लोड नहीं हुआ। फिर से कोशिश करें', 'Questions': 'प्रश्न', 'Question palette': 'प्रश्न पैलेट', 'Close': 'बंद करें',
+    'Answered': 'उत्तर दिया', 'Not answered': 'उत्तर नहीं दिया', 'Not visited': 'नहीं देखा', 'Marked for review': 'रिव्यू के लिए चिह्नित',
+    'Answered and marked (will be evaluated)': 'उत्तर दिया और चिह्नित (जाँचा जाएगा)', 'Submit test': 'टेस्ट सबमिट करें',
+    'Time up for {0}': '{0} का समय समाप्त', 'You have moved to the next section: <b>{0}</b>. You cannot go back to the previous section, as in the real exam.': 'आप अगले खंड में आ गए हैं: <b>{0}</b>। असली परीक्षा की तरह आप पिछले खंड में वापस नहीं जा सकते।',
+    'Continue': 'आगे बढ़ें', 'Section time left ': 'खंड का बचा समय ', 'Time left ': 'बचा समय ',
+    'Read the passage and answer the questions that follow.': 'गद्यांश पढ़ें और नीचे दिए प्रश्नों के उत्तर दें।', 'Type your answer (a number):': 'अपना उत्तर लिखें (एक संख्या):',
+    'Question {0}': 'प्रश्न {0}', 'of {0} in {1}': '{1} के {0} में से', ', no negative marking': ', कोई नेगेटिव मार्किंग नहीं',
+    'Previous': 'पिछला', 'Clear response': 'उत्तर हटाएँ', 'Mark for review &amp; next': 'रिव्यू के लिए चिह्नित करें और आगे', 'Save &amp; next': 'सेव करें और आगे',
+    'End of {0}': '{0} समाप्त', 'You can review this section until its time runs out, or move to the next section now. <b>You cannot come back</b> once you move on.': 'समय खत्म होने तक आप इस खंड को दोबारा देख सकते हैं, या अभी अगले खंड में जा सकते हैं। आगे बढ़ने के बाद <b>आप वापस नहीं आ सकते</b>।',
+    'Stay in this section': 'इसी खंड में रहें', 'Go to next section': 'अगले खंड में जाएँ',
+    'Sections you have not reached yet will be scored as unattempted.': 'जिन खंडों तक आप नहीं पहुँचे, उन्हें बिना प्रयास वाला माना जाएगा।',
+    'Submit the test?': 'टेस्ट सबमिट करें?', 'Marked for review (no answer)': 'रिव्यू के लिए चिह्नित (उत्तर नहीं)', 'Go back': 'वापस जाएँ', 'Submit': 'सबमिट करें',
+    'Negative marking cost you <b>{0} marks</b> ({1} wrong answers).': 'नेगेटिव मार्किंग से आपके <b>{0} अंक</b> कटे ({1} गलत उत्तर)।',
+    ' Your accuracy was {0}%: attempt a question only when you can rule out at least two options.': ' आपकी सटीकता {0}% रही: कोई प्रश्न तभी करें जब आप कम से कम दो विकल्प हटा सकें।',
+    'You left {0} questions unattempted but had {1} unused. Make a second pass through the skipped questions before submitting.': 'आपने {0} प्रश्न छोड़ दिए, जबकि {1} समय बचा था। सबमिट करने से पहले छोड़े गए प्रश्नों को एक बार और देखें।',
+    'You ran out of time with {0} questions unattempted. Skip any question that takes more than about twice your average time, and come back to it at the end.': 'आपका समय खत्म हो गया और {0} प्रश्न बाकी रह गए। जो प्रश्न आपके औसत समय से दोगुना ले, उसे छोड़ें और अंत में लौटें।',
+    'You spent <b>{0}</b> on {1} questions that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.': 'आपने {1} गलत प्रश्नों पर <b>{0}</b> लगाए, हर एक पर औसत से बहुत ज़्यादा। जो प्रश्न लंबा खिंचे, उसे छोड़ने का अभ्यास करें।',
+    'Weakest section: <b>{0}</b> ({1}% of its marks{2}). Give it extra time this week.': 'सबसे कमज़ोर खंड: <b>{0}</b> (उसके {1}% अंक{2})। इस हफ़्ते इसे ज़्यादा समय दें।',
+    ', accuracy {0}%': ', सटीकता {0}%', ', nothing attempted': ', कोई प्रयास नहीं', 'Your analysis': 'आपका विश्लेषण',
+    'Excellent: no wrong answers and nothing skipped. Try a harder pace next time.': 'बहुत बढ़िया: कोई गलत उत्तर नहीं और कुछ छूटा नहीं। अगली बार और तेज़ गति से करें।',
+    'Topics to revise first': 'पहले दोहराने वाले टॉपिक', '{0} wrong': '{0} गलत', '{0} skipped': '{0} छोड़े', '{0} right': '{0} सही', 'Strong topics': 'मज़बूत टॉपिक',
+    'Make a study plan with these topics first': 'इन टॉपिक से शुरू करके स्टडी प्लान बनाएँ', 'Time over: test submitted automatically': 'समय समाप्त: टेस्ट अपने आप सबमिट हो गया',
+    'Test submitted': 'टेस्ट सबमिट हो गया', 'Your score: {0} / {1}': 'आपका स्कोर: {0} / {1}',
+    '{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%': '{0} सही, {1} गलत, {2} बिना प्रयास · लगा समय {3} · सटीकता {4}%',
+    'Section': 'खंड', 'Attempted': 'प्रयास किए', 'Correct': 'सही', 'Wrong': 'गलत', 'Accuracy': 'सटीकता', 'Score': 'स्कोर', 'Time': 'समय',
+    'Take the test again': 'टेस्ट फिर से दें', 'All mock tests': 'सभी मॉक टेस्ट', 'Study material': 'स्टडी मटेरियल',
+    'Challenge your friends: share your score.': 'दोस्तों को चुनौती दें: अपना स्कोर शेयर करें।', 'Solutions': 'हल', 'All': 'सभी', 'Not attempted': 'बिना प्रयास',
+    'Passage': 'गद्यांश', ' ✗ (your answer)': ' ✗ (आपका उत्तर)', 'Correct answer: {0}': 'सही उत्तर: {0}', ' · your answer: ': ' · आपका उत्तर: ',
+    'Explanation:': 'व्याख्या:', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।'
+  };
+  function L(s) { var a = arguments, t = (HI && D[s]) || s; return t.replace(/\{(\d)\}/g, function (_, k) { return a[+k + 1]; }); }
 
   // ---------- start screen extras (history, resume)
   var startBtn = document.getElementById('mk-start');
@@ -29,14 +65,14 @@
   var info = document.getElementById('mk-info');
   if (info) {
     var h = '';
-    if (saved && !saved.done) h += '<p class="mk-resume">You have an unfinished attempt. <button class="btn alt" id="mk-resume" type="button">Resume it</button></p>';
-    if (hist.length) h += '<p class="small muted">Your previous scores on this device: ' + hist.slice(-5).map(function (x) { return '<b>' + x.s + '</b>/' + x.t + ' (' + x.d + ')'; }).join(' · ') + '</p>';
+    if (saved && !saved.done) h += '<p class="mk-resume">' + L('You have an unfinished attempt.') + ' <button class="btn alt" id="mk-resume" type="button">' + L('Resume it') + '</button></p>';
+    if (hist.length) h += '<p class="small muted">' + L('Your previous scores on this device: ') + hist.slice(-5).map(function (x) { return '<b>' + x.s + '</b>/' + x.t + ' (' + x.d + ')'; }).join(' · ') + '</p>';
     info.innerHTML = h;
     var rb = document.getElementById('mk-resume');
     if (rb) rb.addEventListener('click', function () { load(function () { S = saved; build(S.ord, S.perm); begin(); }); });
   }
   if (startBtn) startBtn.addEventListener('click', function () {
-    startBtn.disabled = true; startBtn.textContent = 'Loading…';
+    startBtn.disabled = true; startBtn.textContent = L('Loading…');
     load(function () { fresh(); begin(); });
   });
 
@@ -47,7 +83,7 @@
       T.sections.forEach(function (sec, si) { sec.qs.forEach(function (q, qi) { flat.push({ s: si, q: q, n: flat.length }); }); });
       cb();
     }).catch(function () {
-      if (startBtn) { startBtn.disabled = false; startBtn.textContent = 'Could not load. Tap to try again'; }
+      if (startBtn) { startBtn.disabled = false; startBtn.textContent = L('Could not load. Tap to try again'); }
     });
   }
   // Each attempt gets its own question order within every section (passages stay together)
@@ -91,13 +127,13 @@
     document.body.classList.add('mk-on');
     root.innerHTML =
       '<div class="mk-top"><div class="mk-title">' + esc(T.title) + '</div><div class="mk-timer" id="mk-timer" aria-live="off"></div>' +
-      '<button class="btn ghost mk-pal-btn" type="button" id="mk-pal-open">Questions</button></div>' +
+      '<button class="btn ghost mk-pal-btn" type="button" id="mk-pal-open">' + L('Questions') + '</button></div>' +
       '<div class="mk-tabs" id="mk-tabs" role="tablist"></div>' +
       '<div class="mk-body"><div class="mk-main" id="mk-main"></div>' +
-      '<aside class="mk-pal" id="mk-pal"><div class="mk-pal-head"><b>Question palette</b><button class="btn ghost" type="button" id="mk-pal-close">Close</button></div>' +
+      '<aside class="mk-pal" id="mk-pal"><div class="mk-pal-head"><b>' + L('Question palette') + '</b><button class="btn ghost" type="button" id="mk-pal-close">' + L('Close') + '</button></div>' +
       '<div id="mk-grid" class="mk-grid"></div>' +
-      '<ul class="mk-legend small"><li><i class="st-a"></i>Answered</li><li><i class="st-n"></i>Not answered</li><li><i class="st-u"></i>Not visited</li><li><i class="st-m"></i>Marked for review</li><li><i class="st-am"></i>Answered and marked (will be evaluated)</li></ul>' +
-      '<button class="btn mk-submit" type="button" id="mk-submit">Submit test</button></aside></div>' +
+      '<ul class="mk-legend small"><li><i class="st-a"></i>' + L('Answered') + '</li><li><i class="st-n"></i>' + L('Not answered') + '</li><li><i class="st-u"></i>' + L('Not visited') + '</li><li><i class="st-m"></i>' + L('Marked for review') + '</li><li><i class="st-am"></i>' + L('Answered and marked (will be evaluated)') + '</li></ul>' +
+      '<button class="btn mk-submit" type="button" id="mk-submit">' + L('Submit test') + '</button></aside></div>' +
       '<div class="mk-modal" id="mk-modal" hidden></div>';
     $('#mk-pal-open').onclick = function () { $('#mk-pal').classList.add('open'); };
     $('#mk-pal-close').onclick = function () { $('#mk-pal').classList.remove('open'); };
@@ -120,7 +156,7 @@
     S.left[k] -= dt;
     if (S.left[k] <= 0) {
       S.left[k] = 0;
-      if (T.sectional && S.sec < T.sections.length - 1) { S.sec++; show(firstOf(S.sec)); modal('<h3>Time up for ' + esc(T.sections[S.sec - 1].name) + '</h3><p>You have moved to the next section: <b>' + esc(T.sections[S.sec].name) + '</b>. You cannot go back to the previous section, as in the real exam.</p><div class="btns"><button class="btn" type="button" data-close>Continue</button></div>'); }
+      if (T.sectional && S.sec < T.sections.length - 1) { S.sec++; show(firstOf(S.sec)); modal('<h3>' + L('Time up for {0}', esc(T.sections[S.sec - 1].name)) + '</h3><p>' + L('You have moved to the next section: <b>{0}</b>. You cannot go back to the previous section, as in the real exam.', esc(T.sections[S.sec].name)) + '</p><div class="btns"><button class="btn" type="button" data-close>' + L('Continue') + '</button></div>'); }
       else { finish(true); return; }
     }
     paintTimer();
@@ -129,7 +165,7 @@
   function paintTimer() {
     var k = T.sectional ? S.sec : 0, el = $('#mk-timer');
     if (el) {
-      el.textContent = (window.innerWidth < 500 ? '' : T.sectional ? 'Section time left ' : 'Time left ') + fmt(S.left[k]);
+      el.textContent = (window.innerWidth < 500 ? '' : T.sectional ? L('Section time left ') : L('Time left ')) + fmt(S.left[k]);
       el.classList.toggle('low', S.left[k] < 300);
     }
   }
@@ -153,17 +189,17 @@
     $('#mk-tabs').innerHTML = tabs;
     root.querySelectorAll('.mk-tab').forEach(function (b) { b.onclick = function () { show(firstOf(+b.getAttribute('data-sec'))); }; });
     var qno = i - firstOf(it.s) + 1;
-    var pas = (q.p !== undefined && T.passages) ? '<div class="mk-passage"><div class="mk-plabel small muted">Read the passage and answer the questions that follow.</div>' + T.passages[q.p] + '</div>' : '';
-    var opts = q.n !== undefined ? '<label class="mk-num"><span class="small muted">Type your answer (a number):</span><input type="text" inputmode="decimal" autocomplete="off" id="mk-numin" maxlength="12" value="' + (S.ans[i] === null ? '' : esc(String(S.ans[i]))) + '"></label>' : q.o.map(function (o, k) {
+    var pas = (q.p !== undefined && T.passages) ? '<div class="mk-passage"><div class="mk-plabel small muted">' + L('Read the passage and answer the questions that follow.') + '</div>' + T.passages[q.p] + '</div>' : '';
+    var opts = q.n !== undefined ? '<label class="mk-num"><span class="small muted">' + L('Type your answer (a number):') + '</span><input type="text" inputmode="decimal" autocomplete="off" id="mk-numin" maxlength="12" value="' + (S.ans[i] === null ? '' : esc(String(S.ans[i]))) + '"></label>' : q.o.map(function (o, k) {
       return '<label class="mk-opt' + (S.ans[i] === k ? ' on' : '') + '"><input type="radio" name="mk-o" value="' + k + '"' + (S.ans[i] === k ? ' checked' : '') + '><span class="mk-ol">' + 'ABCDE'[k] + '</span><span>' + o + '</span></label>';
     }).join('');
     $('#mk-main').innerHTML =
-      '<div class="mk-qhead"><b>Question ' + qno + '</b> <span class="small muted">of ' + sec.qs.length + ' in ' + esc(sec.name) + ' · +' + num(sec.marks) + (sec.neg ? ', −' + num(sec.neg) : ', no negative marking') + '</span></div>' +
+      '<div class="mk-qhead"><b>' + L('Question {0}', qno) + '</b> <span class="small muted">' + L('of {0} in {1}', sec.qs.length, esc(sec.name)) + ' · +' + num(sec.marks) + (sec.neg ? ', −' + num(sec.neg) : L(', no negative marking')) + '</span></div>' +
       pas + '<div class="mk-q">' + q.q + '</div><div class="mk-opts" role="radiogroup">' + opts + '</div>' +
-      '<div class="mk-actions"><button type="button" class="btn ghost" id="mk-prev"' + (i === firstOf(T.sectional ? S.sec : 0) ? ' disabled' : '') + '>Previous</button>' +
-      '<button type="button" class="btn ghost" id="mk-clear">Clear response</button>' +
-      '<button type="button" class="btn ghost" id="mk-mark">Mark for review &amp; next</button>' +
-      '<button type="button" class="btn" id="mk-next">Save &amp; next</button></div>';
+      '<div class="mk-actions"><button type="button" class="btn ghost" id="mk-prev"' + (i === firstOf(T.sectional ? S.sec : 0) ? ' disabled' : '') + '>' + L('Previous') + '</button>' +
+      '<button type="button" class="btn ghost" id="mk-clear">' + L('Clear response') + '</button>' +
+      '<button type="button" class="btn ghost" id="mk-mark">' + L('Mark for review &amp; next') + '</button>' +
+      '<button type="button" class="btn" id="mk-next">' + L('Save &amp; next') + '</button></div>';
     if (T.lang) $('#mk-main').querySelectorAll('.mk-q,.mk-opts,.mk-pas,.mk-passage').forEach(function (el) { el.setAttribute('lang', T.lang); });
     root.querySelectorAll('input[name=mk-o]').forEach(function (r) {
       r.onchange = function () { S.ans[i] = +r.value; root.querySelectorAll('.mk-opt').forEach(function (l, k) { l.classList.toggle('on', k === S.ans[i]); }); grid(); save(); };
@@ -183,7 +219,7 @@
     var end = T.sectional ? lastOf(S.sec) : flat.length - 1;
     if (i < end) show(i + 1);
     else if (T.sectional && S.sec < T.sections.length - 1) {
-      modal('<h3>End of ' + esc(T.sections[S.sec].name) + '</h3><p>You can review this section until its time runs out, or move to the next section now. <b>You cannot come back</b> once you move on.</p><div class="btns"><button class="btn ghost" type="button" data-close>Stay in this section</button><button class="btn" type="button" id="mk-nextsec">Go to next section</button></div>');
+      modal('<h3>' + L('End of {0}', esc(T.sections[S.sec].name)) + '</h3><p>' + L('You can review this section until its time runs out, or move to the next section now. <b>You cannot come back</b> once you move on.') + '</p><div class="btns"><button class="btn ghost" type="button" data-close>' + L('Stay in this section') + '</button><button class="btn" type="button" id="mk-nextsec">' + L('Go to next section') + '</button></div>');
       $('#mk-nextsec').onclick = function () { closeModal(); S.sec++; show(firstOf(S.sec)); };
     } else { grid(); $('#mk-pal').classList.add('open'); }
   }
@@ -210,9 +246,9 @@
   function closeModal() { $('#mk-modal').hidden = true; }
   function confirmSubmit() {
     var c = counts(0, flat.length - 1);
-    var note = T.sectional && S.sec < T.sections.length - 1 ? '<p class="small">Sections you have not reached yet will be scored as unattempted.</p>' : '';
-    modal('<h3>Submit the test?</h3><table class="mk-sum"><tr><td>Answered</td><td>' + (c.a + c.am) + '</td></tr><tr><td>Not answered</td><td>' + c.n + '</td></tr><tr><td>Marked for review (no answer)</td><td>' + c.m + '</td></tr><tr><td>Not visited</td><td>' + c.u + '</td></tr></table>' + note +
-      '<div class="btns"><button class="btn ghost" type="button" data-close>Go back</button><button class="btn" type="button" id="mk-yes">Submit</button></div>');
+    var note = T.sectional && S.sec < T.sections.length - 1 ? '<p class="small">' + L('Sections you have not reached yet will be scored as unattempted.') + '</p>' : '';
+    modal('<h3>' + L('Submit the test?') + '</h3><table class="mk-sum"><tr><td>' + L('Answered') + '</td><td>' + (c.a + c.am) + '</td></tr><tr><td>' + L('Not answered') + '</td><td>' + c.n + '</td></tr><tr><td>' + L('Marked for review (no answer)') + '</td><td>' + c.m + '</td></tr><tr><td>' + L('Not visited') + '</td><td>' + c.u + '</td></tr></table>' + note +
+      '<div class="btns"><button class="btn ghost" type="button" data-close>' + L('Go back') + '</button><button class="btn" type="button" id="mk-yes">' + L('Submit') + '</button></div>');
     $('#mk-yes').onclick = function () { closeModal(); finish(false); };
   }
 
@@ -257,25 +293,25 @@
     var strongT = tps.filter(function (x) { return x.c >= 2 && !x.w && !x.u; });
     if (T.code) { var wk = ls('a2z-weak') || {}; wk[T.code] = weakT.slice(0, 20).map(function (x) { return x.t; }); ls('a2z-weak', wk); }
     var tips = [], accAll = ca + wa ? ca / (ca + wa) : 1, avail = (T.sectional ? T.sections.reduce(function (a, s) { return a + s.mins; }, 0) : T.mins) * 60;
-    if (wa && negLost > 0) tips.push('Negative marking cost you <b>' + num(negLost) + ' marks</b> (' + wa + ' wrong answers).' + (accAll < 0.7 ? ' Your accuracy was ' + Math.round(accAll * 100) + '%: attempt a question only when you can rule out at least two options.' : ''));
-    if (ua > (ca + wa + ua) * 0.2 && tt < avail * 0.85) tips.push('You left ' + ua + ' questions unattempted but had ' + fmt(avail - tt) + ' unused. Make a second pass through the skipped questions before submitting.');
-    else if (ua > (ca + wa + ua) * 0.2) tips.push('You ran out of time with ' + ua + ' questions unattempted. Skip any question that takes more than about twice your average time, and come back to it at the end.');
-    if (slowW) tips.push('You spent <b>' + fmt(slowT) + '</b> on ' + slowW + ' question' + (slowW > 1 ? 's' : '') + ' that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.');
-    if (secRes.length > 1) { var ws = secRes.slice().sort(function (a, b) { return a.p - b.p; })[0]; tips.push('Weakest section: <b>' + esc(ws.n) + '</b> (' + Math.round(ws.p) + '% of its marks' + (ws.at ? ', accuracy ' + Math.round(ws.acc * 100) + '%' : ', nothing attempted') + '). Give it extra time this week.'); }
-    var ana = '<div class="panel mk-ana"><h2>Your analysis</h2>' + (tips.length ? '<ul class="clean">' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>Excellent: no wrong answers and nothing skipped. Try a harder pace next time.</p>') +
-      (weakT.length ? '<h3>Topics to revise first</h3><ul class="mk-tl">' + weakT.slice(0, 8).map(function (x) { return '<li><a href="' + x.r + '">' + esc(x.t) + '</a> <span class="small muted">' + (x.w ? x.w + ' wrong' : '') + (x.w && x.u ? ', ' : '') + (x.u ? x.u + ' skipped' : '') + (x.c ? ', ' + x.c + ' right' : '') + '</span></li>'; }).join('') + '</ul>' : '') +
-      (strongT.length ? '<h3>Strong topics</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
-      (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">Make a study plan with these topics first</a></div>' : '') + '</div>';
+    if (wa && negLost > 0) tips.push(L('Negative marking cost you <b>{0} marks</b> ({1} wrong answers).', num(negLost), wa) + (accAll < 0.7 ? L(' Your accuracy was {0}%: attempt a question only when you can rule out at least two options.', Math.round(accAll * 100)) : ''));
+    if (ua > (ca + wa + ua) * 0.2 && tt < avail * 0.85) tips.push(L('You left {0} questions unattempted but had {1} unused. Make a second pass through the skipped questions before submitting.', ua, fmt(avail - tt)));
+    else if (ua > (ca + wa + ua) * 0.2) tips.push(L('You ran out of time with {0} questions unattempted. Skip any question that takes more than about twice your average time, and come back to it at the end.', ua));
+    if (slowW) tips.push(HI ? L('You spent <b>{0}</b> on {1} questions that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.', fmt(slowT), slowW) : 'You spent <b>' + fmt(slowT) + '</b> on ' + slowW + ' question' + (slowW > 1 ? 's' : '') + ' that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.');
+    if (secRes.length > 1) { var ws = secRes.slice().sort(function (a, b) { return a.p - b.p; })[0]; tips.push(L('Weakest section: <b>{0}</b> ({1}% of its marks{2}). Give it extra time this week.', esc(ws.n), Math.round(ws.p), ws.at ? L(', accuracy {0}%', Math.round(ws.acc * 100)) : L(', nothing attempted'))); }
+    var ana = '<div class="panel mk-ana"><h2>' + L('Your analysis') + '</h2>' + (tips.length ? '<ul class="clean">' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + L('Excellent: no wrong answers and nothing skipped. Try a harder pace next time.') + '</p>') +
+      (weakT.length ? '<h3>' + L('Topics to revise first') + '</h3><ul class="mk-tl">' + weakT.slice(0, 8).map(function (x) { return '<li><a href="' + x.r + '">' + esc(x.t) + '</a> <span class="small muted">' + (x.w ? L('{0} wrong', x.w) : '') + (x.w && x.u ? ', ' : '') + (x.u ? L('{0} skipped', x.u) : '') + (x.c ? ', ' + L('{0} right', x.c) : '') + '</span></li>'; }).join('') + '</ul>' : '') +
+      (strongT.length ? '<h3>' + L('Strong topics') + '</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
+      (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a></div>' : '') + '</div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds }); ls(HKEY, hs.slice(-10));
     var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
-      '<div class="mk-res"><p class="eyebrow">' + (auto ? 'Time over: test submitted automatically' : 'Test submitted') + '</p><h1>Your score: ' + num(tot) + ' / ' + max + '</h1>' +
-      '<p class="lead">' + ca + ' correct, ' + wa + ' wrong, ' + ua + ' not attempted · time used ' + fmt(tt) + ' · accuracy ' + (ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '%</p>' + cut +
-      '<div class="tw"><table class="mk-rt"><thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Score</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
-      '<div class="btns"><button class="btn" type="button" id="mk-again">Take the test again</button><a class="btn ghost" href="/mock-tests/">All mock tests</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">Study material</a>' : '') + '</div>' +
-      (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], 'Challenge your friends: share your score.') : '') + '<h2 style="margin-top:22px">Solutions</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="w">Wrong (' + wa + ')</button><button type="button" data-f="u">Not attempted (' + ua + ')</button><button type="button" data-f="c">Correct (' + ca + ')</button></div><div id="mk-sol"></div></div>';
+      '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
+      '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut +
+      '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
+      '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
+      (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], L('Challenge your friends: share your score.')) : '') + '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
     root.querySelectorAll('.mk-filter button').forEach(function (b) {
@@ -289,13 +325,13 @@
     flat.forEach(function (it, i) {
       var q = it.q, a = S.ans[i], k = a === null ? 'u' : right(q, a) ? 'c' : 'w';
       if (f !== 'all' && f !== k) return;
-      if (q.p !== undefined && q.p !== lastP) { h += '<details class="mk-passage"><summary>Passage</summary>' + T.passages[q.p] + '</details>'; }
+      if (q.p !== undefined && q.p !== lastP) { h += '<details class="mk-passage"><summary>' + L('Passage') + '</summary>' + T.passages[q.p] + '</details>'; }
       lastP = q.p === undefined ? -1 : q.p;
-      h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + (k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted') + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
-        (q.n !== undefined ? '' : q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? ' ✗ (your answer)' : '') + '</li>'; }).join('')) +
-        '</ol>' + (q.n !== undefined ? '<p class="small"><b>Correct answer: ' + num(q.n) + '</b>' + (a === null ? '' : ' · your answer: ' + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>Explanation:</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">Study this topic →</a></p>' : '') + '</div>';
+      h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + L(k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted') + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
+        (q.n !== undefined ? '' : q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? L(' ✗ (your answer)') : '') + '</li>'; }).join('')) +
+        '</ol>' + (q.n !== undefined ? '<p class="small"><b>' + L('Correct answer: {0}', num(q.n)) + '</b>' + (a === null ? '' : L(' · your answer: ') + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">' + L('Study this topic →') + '</a></p>' : '') + '</div>';
     });
-    $('#mk-sol').innerHTML = h || '<p class="muted">Nothing here.</p>';
+    $('#mk-sol').innerHTML = h || '<p class="muted">' + L('Nothing here.') + '</p>';
     if (T.lang) $('#mk-sol').querySelectorAll('.mk-q,ol,.mk-e').forEach(function (el) { el.setAttribute('lang', T.lang); });
   }
 })();
