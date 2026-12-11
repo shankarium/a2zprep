@@ -272,10 +272,18 @@
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? 'Time over: test submitted automatically' : 'Test submitted') + '</p><h1>Your score: ' + num(tot) + ' / ' + max + '</h1>' +
-      '<p class="lead">' + ca + ' correct, ' + wa + ' wrong, ' + ua + ' not attempted · time used ' + fmt(tt) + ' · accuracy ' + (ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '%</p>' + cut +
+      '<p class="mk-rank" id="mk-rank" hidden></p>' + '<p class="lead">' + ca + ' correct, ' + wa + ' wrong, ' + ua + ' not attempted · time used ' + fmt(tt) + ' · accuracy ' + (ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '%</p>' + cut +
       '<div class="tw"><table class="mk-rt"><thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th><th>Score</th><th>Time</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
       '<div class="btns"><button class="btn" type="button" id="mk-again">Take the test again</button><a class="btn ghost" href="/mock-tests/">All mock tests</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">Study material</a>' : '') + '</div>' +
       (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], 'Challenge your friends: share your score.') : '') + '<h2 style="margin-top:22px">Solutions</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="w">Wrong (' + wa + ')</button><button type="button" data-f="u">Not attempted (' + ua + ')</button><button type="button" data-f="c">Correct (' + ca + ')</button></div><div id="mk-sol"></div></div>';
+    if (window.A2Z_rank) window.A2Z_rank(T.id, Math.round(tot * 100) / 100, max).then(function (r) {
+      var el = document.getElementById('mk-rank');
+      if (!el || !r || !r.takers) return;
+      var pc = Math.round(1000 * r.below / r.takers) / 10;
+      el.innerHTML = '<b>Rank ' + (r.above + 1) + ' of ' + r.takers + '</b> · <b>percentile ' + pc + '</b>' +
+        '<span class="small muted"> · among everyone who has taken this mock on A2Z Prep (first attempts only).' + (r.takers < 30 ? ' Few people have taken it so far, so this will move as more do.' : '') + '</span>';
+      el.hidden = false;
+    }).catch(function () { });
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
     root.querySelectorAll('.mk-filter button').forEach(function (b) {

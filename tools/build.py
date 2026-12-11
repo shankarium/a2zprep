@@ -2950,7 +2950,7 @@ def build_mocks():
                 '<li>The timer starts when you press <b>Start the test</b>. The test submits itself when the time runs out.</li>'
                 + ('<li>Each section has its own time limit. When it ends you move to the next section and cannot return, just as in the real exam.</li>' if m['sectional'] else '<li>You can move between sections and questions in any order using the section tabs and the question palette.</li>') +
                 '<li><b>Save &amp; next</b> saves your answer; <b>Mark for review &amp; next</b> flags a question to revisit. Answered questions that are marked for review are still evaluated.</li>'
-                '<li>Your progress is saved on this device, so you can resume if the page closes. Nothing is sent to a server.</li>'
+                '<li>Your progress is saved on this device, so you can resume if the page closes. Your first score on each mock is saved to your account to give your rank and percentile; no one else sees it.</li>'
                 '<li>After you submit you get your score, section-wise accuracy and time, and a full solution for every question with a link to the study material.</li></ul>'
                 '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
                 f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'

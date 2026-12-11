@@ -72,6 +72,18 @@
     }).catch(function () { });
   }
 
+  /* ---------- mock rank and percentile ---------- */
+  // Saves the signed-in user's first score on a mock (later attempts are not saved), then returns
+  // { takers, above, below } for this score among all first attempts. Counts only; no one else's data.
+  window.A2Z_rank = function (mock, score, max) {
+    if (!me) return Promise.resolve(null);
+    return sb().then(function (c) {
+      return c.from('mock_scores').insert({ mock_id: mock, user_id: me.id, score: score, max_score: max })
+        .then(function () { return c.rpc('mock_rank', { p_mock: mock, p_score: score }); })
+        .then(function (r) { var x = r && r.data && r.data[0]; return x ? { takers: +x.takers, above: +x.above, below: +x.below } : null; });
+    });
+  };
+
   /* ---------- header account link ---------- */
   function acct(u) {
     document.querySelectorAll('[data-acct]').forEach(function (a) {
