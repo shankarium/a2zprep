@@ -190,7 +190,7 @@ FIND = [
     dict(code='IBPSPO', label='IBPS PO', q='grad', min=20, max=30),
     dict(code='ALP', label='RRB Assistant Loco Pilot', q='10', min=18, max=30,
          desc='Needs an ITI, apprenticeship or engineering diploma along with Class 10.'),
-    dict(code='SELPOST', label='SSC Selection Post', q='10', min=18, max=30,
+    dict(code='SELPOST', label='SSC Selection Post', q='10', min=18, max=35,
          desc='Hundreds of central government posts at 10th, 12th and graduate level; age limit varies by post.'),
     dict(code='AGNI', label='Agniveer (Army)', q='10', min=17.5, max=22),
     dict(code='KLDC', label='Kerala PSC LDC (Kerala)', q='10', min=18, max=40),
@@ -234,9 +234,9 @@ FIND = [
          desc='Needs a B.Sc (Physics, Electronics, CS, IT) or an engineering diploma.'),
     dict(code='UPSC', label='UPSC Civil Services (IAS, IPS)', q='grad', min=21, max=32),
     dict(code='CDS', label='CDS (officer via IMA, OTA, INA, AFA)', q='grad', min=19, max=25,
-         desc='Officer entry for graduates; OTA (19–25) is open to women. IMA/INA/AFA limit is 24.'),
-    dict(code='CTET', label='CTET Paper I (teacher, Classes 1–5)', q='12', min=18, max=None,
-         desc='Teacher eligibility test; needs a D.El.Ed or B.El.Ed along with 12th.'),
+         desc='Officer entry for graduates. IMA, Naval Academy and Air Force Academy are for men (age up to 24); women can apply only for OTA (19–25).'),
+    dict(code='CTET', label='CTET Paper I (teacher, Classes 1–5)', q='12', min=0, max=None,
+         desc='Teacher eligibility test with no age limit; needs a D.El.Ed or B.El.Ed along with 12th.'),
     dict(code='KTET', label='KTET (Kerala school teacher eligibility)', q='12', min=0, max=None,
          desc='Kerala teacher eligibility in four categories; needs a teacher-training diploma (D.El.Ed/TTC) or B.Ed for the category.'),
     dict(code='KSET', label='Kerala SET (higher secondary teacher eligibility)', q='grad', min=0, max=None,
@@ -642,32 +642,6 @@ def exam_card(k):
 <div class="links"><a class="pri" href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; practice</a>{''.join(re.findall(r'<a [^>]*>.*?</a>', prep_links(k)))}</div></article>'''
 
 
-def find_json():
-    rows = []
-    for r in FIND:
-        rows.append(dict(code=r['code'], label=r['label'], q=r['q'], min=r['min'], max=r['max'] if r['max'] is not None else 99, nomax=r['max'] is None,
-                         desc=e(r.get('desc') or first_sentence(G[r['code']]['about'])),
-                         pay=pay_range(r['code'], r.get('posts')), url=f'/{SLUG[r["code"]]}/', mock=MOCK_OF.get(r['code'], ''), book=BOOKS.get(r['code'], '')))
-    return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
-
-
-def finder():
-    return '''<div class="panel finder" id="finder">
-<form id="finder-form">
-<label class="f" for="f-qual">Highest qualification<select id="f-qual"><option value="10">10th pass</option><option value="12">12th pass (Plus Two)</option><option value="grad" selected>Graduate (any degree)</option></select></label>
-<label class="f" for="f-dob">Date of birth<input id="f-dob" type="date"></label>
-<label class="f" for="f-on">Age as on (cut-off date)<input id="f-on" type="date"></label>
-<label class="f" for="f-age">Or your age (years)<input id="f-age" type="number" min="15" max="50" step="0.01" value="22" inputmode="decimal"></label>
-<label class="f" for="f-cat">Category<select id="f-cat"><option value="0" selected>General / EWS</option><option value="3">OBC (non-creamy layer) · +3 years</option><option value="5">SC / ST · +5 years</option><option value="10">PwBD (General) · +10 years</option></select></label>
-</form>
-<p class="small" id="f-exact" aria-live="polite"></p>
-<p class="fsum" id="f-sum" aria-live="polite">Choose your qualification and age to see the exams you can apply for.</p>
-<div class="fres" id="f-res"></div>
-<p class="muted small" style="margin-top:10px">Age limits are from the latest notifications and change slightly every year; each exam counts age on its own cut-off date. Category relaxation applies to the upper age limit only and not to defence entries (Agniveer, NDA, CDS). Ex-servicemen, state domiciles and some departments get extra relaxation. Common cut-off dates: SSC 1 August or 1 January of the exam year; IBPS and SBI 1 August; UPSC 1 August. Always confirm in the official notification.</p>
-<script type="application/json" id="find-data">''' + find_json() + '''</script>
-</div>'''
-
-
 # ---------------------------------------------------------------- UPCOMING
 ST_LABEL = {'official': ('Official date', 'up-o'), 'tentative': ('Announced, tentative', 'up-t'), 'expected': ('Expected (past pattern)', 'up-e')}
 
@@ -875,7 +849,7 @@ def build_home():
     kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
     tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day <span class="act-x" id="hd-streak"></span>'),
              ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/study-material/', 'Study material', 'Free notes, read online'),
-             ('/eligibility-checker/', 'Eligibility checker', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
+             ('/eligibility-checker/', 'Career & exam finder', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
     tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
     def shortwhen(w):
         w = re.sub(r'\s*\(.*?\)', '', w); w = re.sub(r',\s*[\d.:–-]+\s*(am|pm).*$', '', w); w = re.sub(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+', '', w)
@@ -916,7 +890,7 @@ def build_home():
                     body, jsonld=ld, nav='/'))
 
 
-STBAR_PAGES = {'/exams/', '/upcoming-exams/', '/mock-tests/', '/practice/', '/study-material/', '/syllabus/', '/eligibility-checker/'} \
+STBAR_PAGES = {'/exams/', '/upcoming-exams/', '/mock-tests/', '/practice/', '/study-material/', '/syllabus/'} \
     | {f'/{v[0]}/' for v in CAT.values()} | {f'/{v[0]}/' for v in LEVELS.values()}
 
 
@@ -1974,13 +1948,80 @@ def build_levels():
         write(f'/{slug}/', page(f'/{slug}/', f'Government Jobs After {nice}: Exams & Salary | A2Z Prep',
                                 f'Government jobs after {label}: {", ".join(r["label"] for r in need)} and more, with job role, age limit and starting pay.',
                                 body, crumbs=[('/', 'Home'), (f'/{slug}/', f'Jobs after {nice}')], jsonld=[faq_ld], nav='/eligibility-checker/'))
-    links = ''.join(f'<a class="chip" href="/{s}/">Jobs after {dict(zip(LEVELS, ["10th", "12th", "graduation"]))[lv]}</a>' for lv, (s, _) in LEVELS.items())
-    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Eligibility checker</p><h1>Government Exam Eligibility Checker</h1>
-<p class="lead">Enter your qualification, age and category to see which government exams you can apply for, what each job is and what it pays.</p>
-<p class="updated">Last updated {UPDATED}</p></div>{finder()}<div class="chips">{links}</div></div></section>'''
-    write('/eligibility-checker/', page('/eligibility-checker/', 'Govt Exam Eligibility Checker | A2Z Prep',
-                                        'Free eligibility checker: enter your qualification, age and category to see which SSC, Railway, Bank, Teaching, Defence and State exams you can apply for.',
-                                        body, crumbs=[('/', 'Home'), ('/eligibility-checker/', 'Eligibility checker')], nav='/eligibility-checker/'))
+
+
+# ---------------------------------------------------------------- CAREER & EXAM FINDER
+from finder_rules import ROUTES as FR_ROUTES, STUDY as FR_STUDY, INTERESTS as FR_INT, COURSES as FR_COURSES
+FINDER = '/eligibility-checker/'
+
+
+def _next_date(code):
+    ups = sorted([u for u in UPC_ALL if u['code'] == code and u.get('end', u['d']) >= TODAY_ISO], key=lambda u: u['d'])
+    return f"{ups[0]['event']}: {ups[0]['when']}" if ups else ''
+
+
+def finder_json():
+    rows = []
+    for r in FR_ROUTES:
+        k = r['code']
+        rows.append(dict(k=k, n=r['label'], q=r['q'], req=r.get('req', []), min=r['min'], max=r['max'], rel=r['rel'], st=r.get('st', ''), open=r.get('open', False),
+                         t=r['tags'], ok=r['ok'], src=list(r.get('src') or []), note=r['note'], fy=r.get('fy', False), on=r.get('on', ''), lang=r.get('lang', False),
+                         pay=pay_range(k, r.get('posts')), u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''), nx=_next_date(k), job=1))
+    for r in FR_STUDY:
+        k = r['code']
+        rows.append(dict(k=k, n=SHORT[k], q=r['q'], req=r.get('req', []), min=r.get('min', 0), max=r.get('max'),
+                         rel={'obc': 0, 'sc': 0, 'pwd': 0}, st='', open=False, t=r['tags'], ok='bulletin', src=[f"{ENT[k]['site']} (official site)", ENT[k]['site_url']],
+                         note=r['note'], fy=k not in ('NEETPG', 'AISSEE'), on='', lang=False, pay='', u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''),
+                         nx=_next_date(k), job=0, fw=ENT[k].get('forwhat', ''), **({'qx': r['qx']} if 'qx' in r else {})))
+    return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+
+
+def finder():
+    opt = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
+    ints = ''.join(f'<label class="ck"><input type="checkbox" name="i" value="{k}"> {e(n)}</label>' for k, n in FR_INT)
+    crs = ''.join(f'<label class="ck"><input type="checkbox" name="c" value="{k}"> {e(n)}</label>' for k, n, _ in FR_COURSES)
+    nv = sum(1 for r in FR_ROUTES if r['ok'] is True)
+    return f'''<div class="panel finder xf" id="finder">
+<form id="xf-form" autocomplete="off">
+<fieldset><legend>1. Your studies</legend><div class="xgrid">
+<label class="f" for="xf-qual">Highest qualification you have passed<select id="xf-qual"><option value="">Choose…</option><option value="5">Still in school (Class 5 to 9)</option><option value="10">Class 10</option><option value="12">Class 12 (Plus Two)</option><option value="grad">Bachelor's degree</option><option value="pg">Master's degree</option></select></label>
+<label class="ck big"><input type="checkbox" id="xf-fy"> I'm in the final year of my next course, or waiting for its result</label></div>
+<details class="xmore"><summary>Courses and subjects you have done (optional, unlocks more jobs)</summary><div class="cks">{crs}</div></details></fieldset>
+<fieldset><legend>2. Your age and category</legend><div class="xgrid">
+<label class="f" for="xf-dob">Date of birth<input id="xf-dob" type="date"></label>
+<label class="f" for="xf-age">Or your age in years<input id="xf-age" type="number" min="9" max="70" step="0.1" inputmode="decimal" placeholder="e.g. 22"></label>
+<label class="f" for="xf-on">Age as on<input id="xf-on" type="date"></label>
+<label class="f" for="xf-cat">Category<select id="xf-cat"><option value="gen">General or EWS</option><option value="obc">OBC (non-creamy layer)</option><option value="sc">SC or ST</option><option value="pwd">Person with disability (General)</option></select></label>
+<label class="f" for="xf-st">Your state or UT<select id="xf-st"><option value="">Choose…</option><optgroup label="States">{opt(STATES)}</optgroup><optgroup label="Union Territories">{opt(UTS)}</optgroup></select></label>
+</div><p class="small muted" id="xf-exact" aria-live="polite"></p></fieldset>
+<fieldset><legend>3. What interests you (optional)</legend><div class="cks">{ints}</div></fieldset>
+</form>
+<div id="xf-out" aria-live="polite"><p class="fsum">Choose your highest qualification to see the exams you can apply for.</p></div>
+<p class="muted small" style="margin-top:12px">Rules for {nv} job exams are checked against the exam body's own notification, which each card links to. Cards marked "not yet confirmed" use the site's earlier figures: check the official notice before you apply. Age is counted on each exam's own cut-off date, and rules change a little every year. Entrance exams are shown with their main conditions only; their information bulletin has the full rules.</p>
+<script type="application/json" id="xf-data">{finder_json()}</script>
+<script src="/assets/finder.js" defer></script>
+</div>'''
+
+
+def build_finder():
+    faqs = [
+        ('Which government exams can I apply for?', 'It depends on your highest qualification, your age on the exam\'s cut-off date, your category and sometimes your state and subjects. Enter these in the finder above to see every exam on A2Z Prep that fits, with the reason for any that do not.'),
+        ('Can final-year students apply for government exams?', 'Yes for some. SSC CGL, SSC CPO, UPSC Civil Services, UPSC ESE, SBI PO and SBI Clerk allow final-year students who will have their degree by the date in the notice. IBPS PO, IBPS Clerk, IBPS RRB and railway exams need the result to be out by the closing date.'),
+        ('How much age relaxation do OBC and SC/ST candidates get?', 'In most central government exams the upper age limit is relaxed by 3 years for OBC (non-creamy layer), 5 years for SC and ST, and 10 years for persons with disabilities (13 for OBC and 15 for SC and ST). Defence entries such as NDA, CDS and Agniveer give no relaxation, and state exams follow their own rules for their own residents.'),
+        ('Can I write another state\'s government exam?', 'Many state exams, such as Kerala PSC, are open to any Indian citizen, but reserved seats and age relaxation are only for that state\'s residents. Some need a domicile certificate or the state\'s language, such as Tamil for TNPSC Group 4. The finder lists other states\' exams separately so you can check.'),
+        ('How accurate is this exam finder?', 'Each job route says whether its rules were checked against the official notification, with a link to that notice. Where a notice could not be read, the card says so. Always confirm in the latest official notification before you apply.'),
+    ]
+    faq_html, faq_ld = faq_block(faqs)
+    app = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'A2Z Prep Career and Exam Finder', 'url': SITE + FINDER, 'applicationCategory': 'EducationalApplication',
+           'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'},
+           'description': 'Free tool for Indian students: enter your qualification, age, category, state and interests to see the government job exams and entrance exams you can apply for.'}
+    links = ''.join(f'<a class="chip" href="/{s}/">Jobs after {n}</a>' for (s, _), n in zip(LEVELS.values(), ['10th', '12th', 'graduation'])) + f'<a class="chip" href="{ENT_HUB}">Entrance exams after 12th</a><a class="chip" href="/latest-jobs/">Latest jobs</a>'
+    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Career &amp; exam finder</p><h1>Which Government Exams Can I Apply For? Find Yours</h1>
+<p class="lead">Tell us what you have studied, your age, category, state and interests. We show every government job and entrance exam on A2Z Prep that you can apply for, why the others don't fit yet, and the next date for each, with free notes, practice and mock tests.</p>
+<p class="updated">Last updated {UPDATED}</p></div>{finder()}<div class="chips">{links}</div>{faq_html}</div></section>'''
+    desc = 'Free career and exam finder for Indian students: enter your qualification, age, category, state and interests to see which SSC, Railway, Bank, UPSC, defence, teaching, state and entrance exams you can apply for.'
+    write(FINDER, page(FINDER, 'Career & Exam Finder: Which Govt Exams Can I Apply For? | A2Z Prep', desc, body,
+                       crumbs=[('/', 'Home'), (FINDER, 'Career & exam finder')], jsonld=[app, faq_ld], nav=FINDER))
 
 
 # ---------------------------------------------------------------- ENTRANCE EXAMS AFTER 12TH
@@ -2289,7 +2330,7 @@ def build_login():
 # ---------------------------------------------------------------- FREE TOOLS
 TOOLS_LIST = [
     ('/tools/photo-signature-resizer/', 'Photo and Signature Resizer', 'Resize and compress your photo, signature, thumb impression or declaration to the exact pixels and KB that SSC, IBPS, SBI, UPSC and NTA forms ask for.', 'photo'),
-    ('/eligibility-checker/', 'Exam Eligibility and Age Calculator', 'Enter your date of birth, the cut-off date, qualification and category to see your exact age and every government exam you can apply for.', 'age'),
+    ('/eligibility-checker/', 'Career and Exam Finder', 'Enter your studies, age, category, state and interests to see every government job and entrance exam you can apply for, checked against official notices.', 'age'),
     ('/tools/cgpa-to-percentage/', 'CGPA to Percentage Converter', 'Convert CGPA to percentage with your university\'s formula (CBSE, DU, AICTE, VTU, Anna, Mumbai and more), and work out CGPA from semester SGPAs.', 'cgpa'),
     ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
     ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
@@ -3653,11 +3694,11 @@ def build_meta():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')

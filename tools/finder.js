@@ -1,0 +1,118 @@
+/* A2Z Prep career and exam finder: matches a student's studies, age, category, state and interests to exam rules in #xf-data. */
+(function(){
+  var el=document.getElementById('xf-data');if(!el)return;
+  var D=JSON.parse(el.textContent),$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var RANK={'5':0,'10':1,'12':2,grad:3,pg:4},QN={'5':'Class 5','10':'Class 10','12':'Class 12',grad:'a degree',pg:'a master\'s degree'};
+  var CN={},MY='a2z-myexams';
+  $$('#xf-form input[name=c]').forEach(function(x){CN[x.value]=x.parentNode.textContent.trim()});
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var mine=function(){try{return JSON.parse(localStorage.getItem(MY))||[]}catch(e){return []}};
+  var fmt=function(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,'')};
+  var vals=function(n){return $$('#xf-form input[name='+n+']:checked').map(function(x){return x.value})};
+
+  function age(){
+    var dob=$('#xf-dob').value,on=$('#xf-on').value;
+    if(dob){var b=new Date(dob),o=on?new Date(on):new Date();if(isNaN(b))return null;
+      var y=o.getFullYear()-b.getFullYear(),m=o.getMonth()-b.getMonth(),d=o.getDate()-b.getDate();if(d<0){m--;d+=new Date(o.getFullYear(),o.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+      $('#xf-exact').innerHTML='Your age'+(on?' on '+o.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):' today')+': <b>'+y+' years, '+m+' months, '+d+' days</b>. Each exam counts age on its own cut-off date.';
+      return (o-b)/31557600000}
+    $('#xf-exact').textContent='';
+    var a=parseFloat($('#xf-age').value);return isNaN(a)?null:a;
+  }
+
+  function check(r,u){
+    var why=[],warn=[],up=RANK[u.q],need=RANK[r.q];
+    if(up<need){
+      if(u.fy&&up+1===need){if(r.fy)warn.push('You can apply in your final year, if you have the result by the date in the notice.');else why.push('Needs '+QN[r.q]+' with the result out before you apply')}
+      else why.push('Needs '+QN[r.q]);
+    }
+    if(r.qx!==undefined&&up>RANK[r.qx])why.push('Only for school students');
+    if(r.req.length&&!r.req.some(function(c){return u.c.indexOf(c)>=0}))why.push('Needs '+r.req.map(function(c){return CN[c]||c}).join(' or '));
+    var other=r.st&&u.st&&r.st!==u.st,rel=0,lim='';
+    if(u.cat!=='gen'){var v=r.rel[u.cat];if(v===null){if(u.cat==='pwd')why.push('Not open to persons with disabilities')}else if(!other)rel=v||0}
+    if(u.age!==null){
+      if(r.min&&u.age<r.min)why.push('Minimum age is '+fmt(r.min));
+      else if(r.max!==null&&u.age>=r.max+rel+1)why.push('Upper age limit is '+fmt(r.max+rel)+(rel?' with your relaxation':''));
+    }
+    if(r.max!==null&&r.job)lim='Age '+(r.min?fmt(r.min):'no minimum')+'–'+fmt(r.max)+(rel?' (up to '+fmt(r.max+rel)+' for you)':'')+(r.on?', counted on '+r.on:'');
+    else if(r.job&&r.max===null)lim='No upper age limit';
+    if(other)warn.push(r.open?'Open to every Indian citizen, but reserved seats and age relaxation are only for '+r.st+' residents.':'A '+r.st+' exam: check the domicile and language rules in the notice.');
+    if(u.cat!=='gen'&&r.job&&!other&&r.rel[u.cat]===0&&r.max!==null)warn.push('No category relaxation in the upper age for this exam.');
+    return {r:r,ok:!why.length,why:why,warn:warn,lim:lim,fit:r.t.some(function(t){return u.i.indexOf(t)>=0}),other:other};
+  }
+
+  function badge(r){
+    if(r.ok===true)return '<a class="xb ok" href="'+esc(r.src[1])+'" target="_blank" rel="noopener">✓ Checked with '+esc(r.src[0])+'</a>';
+    if(r.ok==='part')return '<a class="xb pt" href="'+esc(r.src[1])+'" target="_blank" rel="noopener">Partly checked with '+esc(r.src[0])+'</a>';
+    if(r.ok==='bulletin')return '<a class="xb pt" href="'+esc(r.src[1])+'" target="_blank" rel="noopener">Check the information bulletin on '+esc(r.src[0])+'</a>';
+    return '<span class="xb no">Not yet confirmed from the official notice</span>';
+  }
+
+  function card(x,my){
+    var r=x.r,key=r.k+'|'+r.n,on=my.indexOf(key)>=0;
+    return '<div class="fcard xc'+(x.ok?'':' no')+'"><div class="top"><b>'+esc(r.n)+'</b><span class="st '+(x.ok?'y':'n')+'">'+(x.ok?(r.job?'You can apply':'You can take it'):'Not yet')+'</span></div>'
+      +(x.ok?'':'<p class="xwhy">'+esc(x.why.join('. '))+'.</p>')
+      +(r.fw?'<p>'+esc(r.fw)+'</p>':'')
+      +(x.lim||r.pay&&r.pay!=='As per post'?'<p class="small">'+[x.lim?esc(x.lim):'',r.pay&&r.pay!=='As per post'?'Starting pay <b>'+esc(r.pay)+'</b>':''].filter(Boolean).join(' · ')+'</p>':'')
+      +'<p class="small">'+esc(r.note)+'</p>'
+      +x.warn.map(function(w){return '<p class="small xw">'+esc(w)+'</p>'}).join('')
+      +(r.nx?'<p class="small"><b>Next:</b> '+esc(r.nx)+'</p>':'')
+      +'<p class="small">'+badge(r)+'</p>'
+      +'<p class="plinks"><a href="'+r.u+'">Exam guide →</a><a href="'+r.p+'">Practice</a>'+(r.m?'<a href="'+r.m+'">Mock test</a>':'')+(r.b?'<a href="'+r.b+'">Notes</a>':'')
+      +(x.ok?'<button type="button" class="xadd'+(on?' on':'')+'" data-k="'+esc(key)+'">'+(on?'✓ In my exams':'+ Add to my exams')+'</button>':'')+'</p></div>';
+  }
+
+  function group(t,sub,xs,my){
+    return xs.length?'<h2 class="xh">'+t+' <span class="muted small">'+xs.length+'</span></h2>'+(sub?'<p class="small muted">'+sub+'</p>':'')+'<div class="fres">'+xs.map(function(x){return card(x,my)}).join('')+'</div>':'';
+  }
+
+  function run(){
+    var u={q:$('#xf-qual').value,fy:$('#xf-fy').checked,c:vals('c'),i:vals('i'),cat:$('#xf-cat').value,st:$('#xf-st').value,age:age()};
+    save(u);
+    if(!u.q){$('#xf-out').innerHTML='<p class="fsum">Choose your highest qualification to see the exams you can apply for.</p>';return}
+    var my=mine(),res=D.map(function(r){return check(r,u)}),jobs=res.filter(function(x){return x.r.job}),study=res.filter(function(x){return !x.r.job});
+    var okj=jobs.filter(function(x){return x.ok}),oks=study.filter(function(x){return x.ok}),no=res.filter(function(x){return !x.ok});
+    var byfit=function(a,b){return (b.fit-a.fit)||((a.r.ok===true?0:1)-(b.r.ok===true?0:1))};
+    var home=okj.filter(function(x){return u.st&&x.r.st===u.st}),away=okj.filter(function(x){return x.r.st&&x.r.st!==u.st}),nat=okj.filter(function(x){return !x.r.st});
+    var top=u.i.length?nat.filter(function(x){return x.fit}):[],rest=u.i.length?nat.filter(function(x){return !x.fit}):nat;
+    var sum=okj.length?'You can apply for '+okj.length+' government job exam'+(okj.length>1?'s':'')+(oks.length?' and take '+oks.length+' entrance exam'+(oks.length>1?'s':''):'')+'.':(oks.length?'No government job exams fit yet, but you can take '+oks.length+' entrance exam'+(oks.length>1?'s':'')+'.':'None of these fit yet. The reasons are below.');
+    if(u.age===null)sum+=' Add your age or date of birth to check age limits.';
+    $('#xf-out').innerHTML='<p class="fsum">'+sum+'</p><p class="small"><a href="#" id="xf-share">Copy a link to these results</a> <span id="xf-shmsg" class="muted"></span></p>'
+      +group('Matches your interests','',top.sort(byfit),my)
+      +group(u.i.length?'Other central government exams you can apply for':'Central government exams you can apply for','',rest.sort(byfit),my)
+      +group('Your state: '+esc(u.st||''),'',home.sort(byfit),my)
+      +group(u.st?'Other states\' exams':'State government exams','Choose your state above to sort these. Reserved seats and relaxation are usually only for that state\'s residents.',away.sort(byfit),my)
+      +group('Further study: entrance exams','Admission to college, a master\'s or school. Age limits apply only where shown.',oks.sort(byfit),my)
+      +(no.length?'<details class="xno"><summary>Not yet open to you ('+no.length+') and why</summary><div class="fres">'+no.sort(byfit).map(function(x){return card(x,my)}).join('')+'</div></details>':'');
+  }
+
+  function save(u){
+    var p=new URLSearchParams();if(u.q)p.set('q',u.q);if(u.fy)p.set('fy','1');if(u.c.length)p.set('c',u.c.join('.'));if(u.i.length)p.set('i',u.i.join('.'));
+    if(u.cat!=='gen')p.set('cat',u.cat);if(u.st)p.set('st',u.st);if($('#xf-dob').value)p.set('dob',$('#xf-dob').value);else if($('#xf-age').value)p.set('age',$('#xf-age').value);
+    try{history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''));localStorage.setItem('a2z-finder',p.toString())}catch(e){}
+  }
+
+  function load(){
+    var sp=new URLSearchParams(location.search);
+    if(!location.search){try{var s=localStorage.getItem('a2z-finder');if(s)sp=new URLSearchParams(s)}catch(e){}}
+    var q=sp.get('q');if(q==='10'||q==='12'||q==='grad'||q==='pg'||q==='5')$('#xf-qual').value=q;
+    if(sp.get('fy'))$('#xf-fy').checked=true;
+    (sp.get('c')||'').split('.').concat((sp.get('i')||'').split('.')).forEach(function(v){if(/^[a-z]+$/.test(v))$$('#xf-form input[value='+v+']').forEach(function(x){x.checked=true})});
+    if((sp.get('c')||'')!=='')$('.xmore').open=true;
+    var c=sp.get('cat');if(c&&/^(obc|sc|pwd)$/.test(c))$('#xf-cat').value=c;
+    var st=sp.get('st');if(st&&$$('#xf-st option').some(function(o){return o.value===st}))$('#xf-st').value=st;
+    var d=sp.get('dob');if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))$('#xf-dob').value=d;else{var a=sp.get('age');if(a&&/^\d{1,2}(\.\d+)?$/.test(a))$('#xf-age').value=a}
+  }
+
+  $('#xf-form').addEventListener('input',run);$('#xf-form').addEventListener('change',run);
+  $('#xf-form').addEventListener('submit',function(e){e.preventDefault()});
+  $('#xf-age').addEventListener('input',function(){$('#xf-dob').value=''});
+  $('#xf-out').addEventListener('click',function(e){
+    var b=e.target.closest('.xadd');
+    if(b){var k=b.getAttribute('data-k'),m=mine(),i=m.indexOf(k);if(i>=0)m.splice(i,1);else m.push(k);try{localStorage.setItem(MY,JSON.stringify(m))}catch(er){}
+      b.classList.toggle('on',i<0);b.textContent=i<0?'✓ In my exams':'+ Add to my exams';return}
+    if(e.target.id==='xf-share'){e.preventDefault();var t=location.href;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#xf-shmsg').textContent='Link copied.'},function(){$('#xf-shmsg').textContent=t})}
+  });
+  load();run();
+})();
