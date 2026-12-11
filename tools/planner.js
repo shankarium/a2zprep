@@ -143,6 +143,7 @@
       (window.a2zShare ? window.a2zShare('I made a free day-by-day study plan for ' + x.n + ' on A2Z Prep. Make yours: https://www.a2zprep.in/tools/study-planner/?exam=' + x.c, 'Share with friends preparing for the same exam.') : '');
     function prog() {
       var dn = keys.filter(function (k) { return st.done[k]; }).length;
+      st.pg = [dn, keys.length]; ls(KEY, st);
       $('pl-bar').style.width = (keys.length ? Math.round(dn / keys.length * 100) : 0) + '%';
       $('pl-prog').textContent = dn + ' of ' + keys.length + ' tasks done (' + (keys.length ? Math.round(dn / keys.length * 100) : 0) + '%)';
       out.querySelectorAll('.pl-wp').forEach(function (el) {

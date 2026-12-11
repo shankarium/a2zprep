@@ -505,7 +505,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p>
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
-<div><h2>Find your exam</h2><ul><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/eligibility-checker/">Eligibility checker</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
@@ -2022,6 +2022,41 @@ def build_finder():
     desc = 'Free career and exam finder for Indian students: enter your qualification, age, category, state and interests to see which SSC, Railway, Bank, UPSC, defence, teaching, state and entrance exams you can apply for.'
     write(FINDER, page(FINDER, 'Career & Exam Finder: Which Govt Exams Can I Apply For? | A2Z Prep', desc, body,
                        crumbs=[('/', 'Home'), (FINDER, 'Career & exam finder')], jsonld=[app, faq_ld], nav=FINDER))
+
+
+# ---------------------------------------------------------------- MY PREP DASHBOARD
+MYPREP = '/my-prep/'
+
+
+def build_myprep():
+    plan_codes = {x for _, _, xs, _ in WEBBOOKS for x in xs}
+    ex = {}
+    for k in sorted(SLUG, key=lambda c: SHORT[c]):
+        if k not in G and k not in ENT:
+            continue
+        ds = sorted([u for u in UPC_ALL if u['code'] == k and u.get('end', u['d']) >= TODAY_ISO], key=lambda u: u['d'])[:4]
+        ex[k] = [SHORT[k], f'/{SLUG[k]}/', prac_url(k), MOCK_OF.get(k, ''), BOOKS.get(k, ''), int(k in plan_codes),
+                 [[u['d'], u.get('end', u['d']), u['when'], u['event'], u['st'], up_kind(u['event'])] for u in ds]]
+    mk = {m['slug']: [m['title'], m['code']] for m in MOCKS}
+    sj = sorted({q['s'] for q in Q})
+    qs = {q['id'].lower(): sj.index(q['s']) for q in Q}
+    os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
+    open(os.path.join(ROOT, 'assets', 'my-prep.json'), 'w', encoding='utf-8').write(
+        json.dumps({'today': TODAY_ISO, 'ex': ex, 'mk': mk, 'sj': sj, 'qs': qs}, ensure_ascii=False, separators=(',', ':')))
+    faqs = [
+        ('Where is my progress saved?', 'On this phone or computer, in your browser. If you sign in with Google, your exams, mock scores, practice answers and study plan are also saved to your free A2Z Prep account, so they appear on any device where you sign in.'),
+        ('How do I add exams to my dashboard?', 'Use the career and exam finder and tap "Add to my exams" on any exam you can apply for, or pick an exam from the list on this page.'),
+        ('How is syllabus completion counted?', 'It is the share of tasks you have ticked in your day-by-day study plan. Make a plan with the free study planner, tick each task as you finish it, and the dashboard shows how far you have got.'),
+    ]
+    faq_html, faq_ld = faq_block(faqs)
+    body = f'''<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">My preparation</p><h1>My Exam Preparation Dashboard</h1>
+<p class="lead">Your exams, their next dates, your mock test scores, practice accuracy and study plan progress, all in one place.</p>
+<p class="small muted" data-mp-acct>Saved on this device. <a href="/login/">Sign in with Google</a> to keep it on every phone and computer.</p></div>
+<div id="myprep" class="mp" aria-live="polite"><p class="panel">Loading your dashboard…</p></div>
+{faq_html}</div></section><script src="/assets/myprep.js" defer></script>'''
+    write(MYPREP, page(MYPREP, 'My Exam Preparation Dashboard: Dates, Mock Scores, Progress | A2Z Prep',
+                       'Your free exam preparation dashboard: the exams you chose, upcoming dates, mock test scores, practice accuracy by subject and study plan progress.',
+                       body, crumbs=[('/', 'Home'), (MYPREP, 'My preparation')], jsonld=[faq_ld], nav=MYPREP))
 
 
 # ---------------------------------------------------------------- ENTRANCE EXAMS AFTER 12TH
@@ -3694,11 +3729,11 @@ def build_meta():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')

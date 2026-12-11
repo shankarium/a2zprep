@@ -77,7 +77,7 @@
     var top=u.i.length?nat.filter(function(x){return x.fit}):[],rest=u.i.length?nat.filter(function(x){return !x.fit}):nat;
     var sum=okj.length?'You can apply for '+okj.length+' government job exam'+(okj.length>1?'s':'')+(oks.length?' and take '+oks.length+' entrance exam'+(oks.length>1?'s':''):'')+'.':(oks.length?'No government job exams fit yet, but you can take '+oks.length+' entrance exam'+(oks.length>1?'s':'')+'.':'None of these fit yet. The reasons are below.');
     if(u.age===null)sum+=' Add your age or date of birth to check age limits.';
-    $('#xf-out').innerHTML='<p class="fsum">'+sum+'</p><p class="small"><a href="#" id="xf-share">Copy a link to these results</a> <span id="xf-shmsg" class="muted"></span></p>'
+    $('#xf-out').innerHTML='<p class="fsum">'+sum+'</p><p class="small"><a href="#" id="xf-share">Copy a link to these results</a> <span id="xf-shmsg" class="muted"></span> · <a href="/my-prep/">My preparation dashboard →</a></p>'
       +group('Matches your interests','',top.sort(byfit),my)
       +group(u.i.length?'Other central government exams you can apply for':'Central government exams you can apply for','',rest.sort(byfit),my)
       +group('Your state: '+esc(u.st||''),'',home.sort(byfit),my)
