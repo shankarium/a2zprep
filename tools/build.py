@@ -2777,6 +2777,7 @@ MOCKS += [
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
+HI_MOCK = {_m['code']: (f'/mock-tests/{_m["slug"]}/', _m['title']) for _m in MOCKS if _m.get('lang') == 'hi' and all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _m['sections'])}
 
 
 def _parse_pool(name):
@@ -2937,10 +2938,12 @@ def build_mocks():
         negs = sorted({(x['marks'], x['neg']) for x in secs})
         marking = m.get('marking') or '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
         up = upc_by.get(k)
+        twin = [x for x in live if x['code'] == k and x is not m and bool(x.get('lang')) != bool(m.get('lang')) and x['slug'].replace('-hindi', '') == m['slug'].replace('-hindi', '')]
+        twin_h = (f'<p class="small"><a href="/mock-tests/{twin[0]["slug"]}/"' + (' lang="hi">यही टेस्ट हिंदी माध्यम में दें →' if twin[0].get('lang') else '>Take this test in English →') + '</a></p>') if twin else ''
         when = f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>' if up else ''
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
                 f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed mock test · {e(SHORT[k])}</p><h1'+(f' lang="{m["lang"]}"' if m.get("lang") else '')+f'>{e(m["title"])}</h1>'
-                f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>{when}</div>'
+                f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>{when}{twin_h}</div>'
                 f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>Marking:</b> {e(marking)}</p></div>'
                 '<div class="panel"><h2>Instructions</h2><ul>'
@@ -3160,7 +3163,7 @@ def build_hindi():
         ups = sorted([u for u in UPC if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO], key=lambda u: u['d'])
         uph = ''.join(f'<li><b>{e(_hi_dates(u["when"]))}</b><br><span class="small muted">{e(u["event"])}</span></li>' for u in ups)
         cd = f'<p class="cdwrap"><span class="cdown" data-d="{ups[0]["d"]}" data-end="{ups[0].get("end") or ups[0]["d"]}"></span></p>' if ups else ''
-        links = (f'<a class="btn" href="/{sl}/">अंग्रेज़ी में पूरी गाइड</a>' + (f'<a class="btn ghost" href="{MOCK_OF[k]}">मुफ़्त मॉक टेस्ट</a>' if k in MOCK_OF else '')
+        links = (f'<a class="btn" href="/{sl}/">अंग्रेज़ी में पूरी गाइड</a>' + (f'<a class="btn ghost" href="{HI_MOCK[k][0]}">मुफ़्त हिंदी मॉक टेस्ट</a>' if k in HI_MOCK else f'<a class="btn ghost" href="{MOCK_OF[k]}">मुफ़्त मॉक टेस्ट</a>' if k in MOCK_OF else '')
                  + (f'<a class="btn ghost" href="{BOOKS[k]}">मुफ़्त स्टडी मटेरियल</a>' if k in BOOKS else '') + f'<a class="btn ghost" href="/{sl}/syllabus/">सिलेबस (अंग्रेज़ी)</a>')
         body = f"""<section><div class="wrap stack" lang="hi" style="max-width:880px"><div><p class="eyebrow">हिंदी में परीक्षा गाइड</p><h1>{e(H['title'])}</h1>
 <p class="lead">{e(H['about'])}</p>{cd}<div class="btns" style="margin-top:10px">{links}</div></div>
@@ -3191,7 +3194,9 @@ def build_hindi():
     body = f"""<section><div class="wrap stack" lang="hi"><div><p class="eyebrow">हिंदी</p><h1>सरकारी परीक्षाओं की मुफ़्त तैयारी, हिंदी में</h1>
 <p class="lead">लोकप्रिय सरकारी परीक्षाओं की पूरी जानकारी हिंदी में: योग्यता, आयु सीमा, वेतन, चयन प्रक्रिया और आगामी तिथियाँ। साथ में रोज़ 10 नए प्रश्नों वाला हिंदी क्विज़।</p>
 <div class="btns" style="margin-top:10px"><a class="btn" href="/hi/daily-quiz/">आज का हिंदी क्विज़ दें</a><a class="btn ghost" href="/latest-jobs/">लेटेस्ट जॉब्स</a></div></div>
-<div class="grid3">{cards}</div></div></section>"""
+<div class="grid3">{cards}</div>
+<div class="panel"><h2>हिंदी माध्यम फुल मॉक टेस्ट</h2><p style="margin-top:6px">असली परीक्षा के पैटर्न पर पूरे समय वाले मुफ़्त मॉक टेस्ट, पूरी तरह हिंदी में। हर प्रश्न मौलिक है और हर उत्तर की व्याख्या दी गई है।</p>
+<ul class="clean" style="margin-top:8px">{''.join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in HI_MOCK.values())}</ul></div></div></section>"""
     write('/hi/', _hi_page('/hi/', 'सरकारी परीक्षा गाइड हिंदी में: SSC, रेलवे, पुलिस | A2Z Prep', 'SSC CGL, CHSL, MTS, GD, RRB NTPC, ग्रुप D, ALP, पुलिस और अग्निवीर परीक्षाओं की पूरी जानकारी हिंदी में, और रोज़ का हिंदी क्विज़।', body, [('/', 'Home'), ('/hi/', 'हिंदी')]))
 
 
