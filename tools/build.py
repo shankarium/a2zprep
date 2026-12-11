@@ -2746,6 +2746,28 @@ MOCKS += [
          setting='As in NEET UG 2026: 180 compulsory questions for 720 marks in 3 hours, +4 for a correct answer and −1 for a wrong one. Physics and Chemistry have 45 questions each and Biology 90. Questions follow the current NCERT Class 11 and 12 books.', qual=None),
 ]
 
+MOCKS += [
+    dict(slug='sbi-po-prelims-mock-test-1', code='SBIPO', title='SBI PO Prelims: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('English Language', 'sbipo_en', 1, 0.25, 20), ('Quantitative Aptitude', 'sbipo_qa', 1, 0.25, 20), ('Reasoning Ability', 'sbipo_rsn', 1, 0.25, 20)],
+         setting='As in SBI PO 2025 Prelims: 100 questions for 100 marks in 60 minutes, 40 in English and 30 each in Quantitative Aptitude and Reasoning, with 20 minutes for each section. A quarter of a mark is deducted for each wrong answer, and every question has five options.', qual=None),
+    dict(slug='sbi-clerk-prelims-mock-test-1', code='SBICL', title='SBI Clerk (Junior Associates) Prelims: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('English Language', 'sbicl_en', 1, 0.25, 20), ('Numerical Ability', 'sbicl_qa', 1, 0.25, 20), ('Reasoning Ability', 'sbicl_rsn', 1, 0.25, 20)],
+         setting='As in the real SBI Clerk Prelims: 100 questions for 100 marks in 60 minutes, 30 in English and 35 each in Numerical Ability and Reasoning, with 20 minutes for each section. A quarter of a mark is deducted for each wrong answer, and every question has five options.', qual=None),
+    dict(slug='ssc-gd-constable-mock-test-1-hindi', code='GD', title='SSC GD कांस्टेबल: फुल मॉक टेस्ट 1 (हिंदी माध्यम)', mins=60, sectional=False, lang='hi', alt=True,
+         sections=[('भाग A: सामान्य बुद्धि और तर्कशक्ति', 'gdhi_rsn', 2, 0.25, None), ('भाग B: सामान्य ज्ञान और सामान्य जागरूकता', 'gdhi_ga', 2, 0.25, None),
+                   ('भाग C: प्रारंभिक गणित', 'gdhi_mat', 2, 0.25, None), ('भाग D: हिंदी', 'gdhi_hin', 2, 0.25, None)],
+         setting='The Hindi-medium paper of the SSC GD 2026 computer-based exam: 80 questions for 160 marks in 60 minutes, 20 in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one. Part D is the Hindi language paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.', qual=None),
+    dict(slug='rrb-group-d-cbt-mock-test-1-hindi', code='GRPD', title='RRB ग्रुप D CBT: फुल मॉक टेस्ट 1 (हिंदी माध्यम)', mins=90, sectional=False, lang='hi', alt=True,
+         sections=[('गणित', 'grpdhi_mat', 1, 1 / 3, None), ('सामान्य बुद्धि और तर्कशक्ति', 'grpdhi_rsn', 1, 1 / 3, None),
+                   ('सामान्य विज्ञान', 'grpdhi_sci', 1, 1 / 3, None), ('सामान्य जागरूकता और समसामयिकी', 'grpdhi_ga', 1, 1 / 3, None)],
+         setting='The Hindi-medium paper of the RRB Group D (Level 1) CBT: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections. Science is at Class 10 NCERT level with NCERT Hindi terms.', qual=None),
+    dict(slug='up-police-constable-mock-test-1', code='UPPC', title='UP पुलिस कांस्टेबल: फुल मॉक टेस्ट 1', mins=120, sectional=False, lang='hi',
+         sections=[('सामान्य ज्ञान', 'uppc_gk', 2, 0, None), ('सामान्य हिंदी', 'uppc_hin', 2, 0, None),
+                   ('संख्यात्मक एवं मानसिक योग्यता', 'uppc_num', 2, 0, None), ('मानसिक अभिरुचि, बुद्धिलब्धि एवं तार्किक क्षमता', 'uppc_rsn', 2, 0, None)],
+         marking='+2 for a correct answer and 0 for a question left unanswered. The board\'s notice does not mention negative marking, so this mock has none; check the admit card and the question booklet for any change.',
+         setting='As in the UP Police Constable Direct Recruitment 2026 notice of the UP Police Recruitment and Promotion Board (10 December 2026): 150 objective questions for 300 marks in 2 hours, 2 marks each, on four subjects: General Knowledge, General Hindi, Numerical and Mental Ability, and Mental Aptitude, IQ and Reasoning. The notice does not give a split by subject, so this mock has 37 or 38 questions in each.', qual=None),
+]
+
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
@@ -2896,12 +2918,12 @@ def build_mocks():
             secs.append({'name': name, 'marks': marks, 'neg': neg, 'mins': smins, 'qs': out})
         nq = sum(len(x['qs']) for x in secs)
         maxm = round(sum(len(x['qs']) * x['marks'] for x in secs), 2)
-        if m['title'].split(':')[0] not in {x['title'] for x in SCORE_EX}:
+        if not m.get('alt') and m['title'].split(':')[0] not in {x['title'] for x in SCORE_EX}:
             SCORE_EX.append(dict(code=m['code'], name=SHORT[m['code']], title=m['title'].split(':')[0], max=maxm, secs=[dict(n=x['name'], q=len(x['qs']), m=x['marks'], w=round(x['neg'], 4)) for x in secs]))
         if m['sectional']:
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
-                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'plan': f"/tools/study-planner/?exam={m['code']}" if m['code'] in PLAN else None}
+                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'lang': m.get('lang'), 'plan': f"/tools/study-planner/?exam={m['code']}" if m['code'] in PLAN else None}
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
         def mk(v): return ('%g' % round(v, 2))
@@ -2911,7 +2933,7 @@ def build_mocks():
         up = upc_by.get(k)
         when = f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>' if up else ''
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
-                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed mock test · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
+                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed mock test · {e(SHORT[k])}</p><h1'+(f' lang="{m["lang"]}"' if m.get("lang") else '')+f'>{e(m["title"])}</h1>'
                 f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>{when}</div>'
                 f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>Marking:</b> {e(marking)}</p></div>'
@@ -2939,7 +2961,7 @@ def build_mocks():
                   + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
     soon = ['Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB ALP and Technician',
-            'SSC MTS and CPO', 'Delhi Police', 'UP Police', 'CUET UG', 'UPSC CSAT', 'SBI PO and Clerk prelims', 'CLAT', 'CAT']
+            'SSC MTS and CPO', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-up needed.</p></div>'

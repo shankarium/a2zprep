@@ -164,6 +164,7 @@
       '<button type="button" class="btn ghost" id="mk-clear">Clear response</button>' +
       '<button type="button" class="btn ghost" id="mk-mark">Mark for review &amp; next</button>' +
       '<button type="button" class="btn" id="mk-next">Save &amp; next</button></div>';
+    if (T.lang) $('#mk-main').querySelectorAll('.mk-q,.mk-opts,.mk-pas,.mk-passage').forEach(function (el) { el.setAttribute('lang', T.lang); });
     root.querySelectorAll('input[name=mk-o]').forEach(function (r) {
       r.onchange = function () { S.ans[i] = +r.value; root.querySelectorAll('.mk-opt').forEach(function (l, k) { l.classList.toggle('on', k === S.ans[i]); }); grid(); save(); };
     });
@@ -295,5 +296,6 @@
         '</ol>' + (q.n !== undefined ? '<p class="small"><b>Correct answer: ' + num(q.n) + '</b>' + (a === null ? '' : ' · your answer: ' + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>Explanation:</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">Study this topic →</a></p>' : '') + '</div>';
     });
     $('#mk-sol').innerHTML = h || '<p class="muted">Nothing here.</p>';
+    if (T.lang) $('#mk-sol').querySelectorAll('.mk-q,ol,.mk-e').forEach(function (el) { el.setAttribute('lang', T.lang); });
   }
 })();
