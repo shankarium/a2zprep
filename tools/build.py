@@ -2774,6 +2774,38 @@ MOCKS += [
          setting='As in the UP Police Constable Direct Recruitment 2026 notice of the UP Police Recruitment and Promotion Board (10 December 2026): 150 objective questions for 300 marks in 2 hours, 2 marks each, on four subjects: General Knowledge, General Hindi, Numerical and Mental Ability, and Mental Aptitude, IQ and Reasoning. The notice does not give a split by subject, so this mock has 37 or 38 questions in each.', qual=None),
 ]
 
+MOCKS += [
+    dict(slug='ssc-mts-mock-test-1', code='MTS', title='SSC MTS and Havaldar: Full Mock Test 1', mins=90, sectional=False,
+         sections=[('Numerical and Mathematical Ability', 'mts_num', 3, 0, None), ('Reasoning Ability and Problem Solving', 'mts_rsn', 3, 0, None),
+                   ('General Awareness', 'mts_ga', 3, 1, None), ('English Language and Comprehension', 'mts_en', 3, 1, None)],
+         marking='+3 for a correct answer. Session I (Numerical Ability and Reasoning) has no negative marking; in Session II (General Awareness and English) 1 mark is deducted for each wrong answer. 0 for a question left unanswered.',
+         setting='As in the SSC MTS and Havaldar 2025 notice: 90 questions for 270 marks. Session I has 20 Numerical Ability and 20 Reasoning questions with no negative marking; Session II has 25 General Awareness and 25 English questions with 1 mark deducted for each wrong answer. In the real exam each session has its own 45-minute timer; here you get 90 minutes for both together. The 2026 notice has not come out yet, so check it for any change to the pattern.', qual=None),
+    dict(slug='ssc-cpo-paper-1-mock-test-1', code='CPO', title='SSC CPO (Sub-Inspector) Paper 1: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('General Intelligence and Reasoning', 'cpo_rsn', 1, 0.25, 15), ('General Knowledge and General Awareness', 'cpo_ga', 1, 0.25, 15),
+                   ('Quantitative Aptitude', 'cpo_qa', 1, 0.25, 15), ('English Comprehension', 'cpo_en', 1, 0.25, 15)],
+         setting='As in the revised SSC CPO 2026 Paper 1 pattern: 100 questions for 100 marks in 60 minutes, 25 in each of the four sections, with 15 minutes for each section. One mark for a correct answer and 0.25 deducted for each wrong one. The old pattern had 200 questions in 2 hours; this mock follows the new one.', qual=None),
+    dict(slug='rrb-alp-cbt-1-mock-test-1', code='ALP', title='RRB ALP (Assistant Loco Pilot) CBT 1: Full Mock Test 1', mins=60, sectional=False,
+         sections=[('Mathematics', 'alp_mat', 1, 1 / 3, None), ('Mental Ability', 'alp_rsn', 1, 1 / 3, None), ('General Science', 'alp_sci', 1, 1 / 3, None)],
+         setting='As in the RRB ALP notice CEN 01/2026: 75 questions for 75 marks in 60 minutes on Mathematics, Mental Ability and General Science at Class 10 level, with one-third of a mark deducted for each wrong answer. There is no general awareness section. The notice does not give a split by subject, so this mock has 25 questions in each.', qual=None),
+    dict(slug='nda-mathematics-paper-1-mock-test-1', code='NDA', title='NDA Paper I (Mathematics): Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Mathematics', 'nda_mat', 2.5, 2.5 / 3, None)],
+         setting='As in the UPSC NDA and NA (I) 2027 notice: Paper I is Mathematics, 300 marks in 2 hours 30 minutes. This mock has the usual 120 questions of 2.5 marks each, with one-third of a question\'s marks deducted for each wrong answer. Questions cover algebra, matrices, trigonometry, analytical geometry, calculus, vectors, and statistics and probability at Class 11 and 12 level.', qual=None),
+    dict(slug='nda-gat-paper-2-mock-test-1', code='NDA', title='NDA Paper II (General Ability Test): Full Mock Test 1', mins=150, sectional=False,
+         sections=[('Part A: English', 'nda_en', 4, 4 / 3, None), ('Part B: General Knowledge', 'nda_gk', 4, 4 / 3, None)],
+         setting='As in the UPSC NDA and NA (I) 2027 notice: Paper II, the General Ability Test, is 600 marks in 2 hours 30 minutes, with English for 200 marks and General Knowledge for 400. This mock has the usual 50 English and 100 General Knowledge questions of 4 marks each, with one-third of a question\'s marks deducted for each wrong answer.', qual=None),
+    dict(slug='cds-english-mock-test-1', code='CDS', title='CDS English: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('English', 'cds_en', 100 / 120, 100 / 360, None)],
+         marking='Each question carries 0.83 marks (100 marks for 120 questions); one-third of a question\'s marks is deducted for each wrong answer, and 0 for a question left unanswered.',
+         setting='As in the UPSC CDS (I) 2027 notice: the English paper carries 100 marks in 2 hours, with one-third of a question\'s marks deducted for each wrong answer. This mock has the usual 120 questions, with reading passages, error spotting, sentence improvement, vocabulary and ordering. English is taken by every CDS candidate, IMA, INA, AFA and OTA alike.', qual=None),
+    dict(slug='cds-general-knowledge-mock-test-1', code='CDS', title='CDS General Knowledge: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('General Knowledge', 'cds_gk', 100 / 120, 100 / 360, None)],
+         marking='Each question carries 0.83 marks (100 marks for 120 questions); one-third of a question\'s marks is deducted for each wrong answer, and 0 for a question left unanswered.',
+         setting='As in the UPSC CDS (I) 2027 notice: the General Knowledge paper carries 100 marks in 2 hours, with one-third of a question\'s marks deducted for each wrong answer. This mock has the usual 120 questions on history, polity, geography, economy, science, defence and current affairs. General Knowledge is taken by every CDS candidate.', qual=None),
+    dict(slug='cds-elementary-mathematics-mock-test-1', code='CDS', title='CDS Elementary Mathematics: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Elementary Mathematics', 'cds_mat', 1, 1 / 3, None)],
+         setting='As in the UPSC CDS (I) 2027 notice: Elementary Mathematics carries 100 marks in 2 hours, with one-third of a question\'s marks deducted for each wrong answer. This mock has the usual 100 questions of one mark each, at Class 10 level: arithmetic, algebra, trigonometry, geometry, mensuration and statistics. Candidates for OTA (Officers Training Academy) do not take this paper.', qual=None),
+]
+
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
@@ -2969,8 +3001,7 @@ def build_mocks():
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else '') + '<div class="mk-list" style="margin-top:10px">'
                   + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
-    soon = ['Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB ALP and Technician',
-            'SSC MTS and CPO', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
+    soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-up needed.</p></div>'
