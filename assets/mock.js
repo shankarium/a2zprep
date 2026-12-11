@@ -51,7 +51,7 @@
     'Test submitted': 'टेस्ट सबमिट हो गया', 'Your score: {0} / {1}': 'आपका स्कोर: {0} / {1}',
     '{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%': '{0} सही, {1} गलत, {2} बिना प्रयास · लगा समय {3} · सटीकता {4}%',
     'Section': 'खंड', 'Attempted': 'प्रयास किए', 'Correct': 'सही', 'Wrong': 'गलत', 'Accuracy': 'सटीकता', 'Score': 'स्कोर', 'Time': 'समय',
-    'Take the test again': 'टेस्ट फिर से दें', 'All mock tests': 'सभी मॉक टेस्ट', 'Study material': 'स्टडी मटेरियल',
+    'Take the test again': 'टेस्ट फिर से दें', 'All mock tests': 'सभी मॉक टेस्ट', 'See all my progress': 'मेरी पूरी प्रगति देखें', 'Study material': 'स्टडी मटेरियल',
     'Challenge your friends: share your score.': 'दोस्तों को चुनौती दें: अपना स्कोर शेयर करें।', 'Solutions': 'हल', 'All': 'सभी', 'Not attempted': 'बिना प्रयास',
     'Passage': 'गद्यांश', ' ✗ (your answer)': ' ✗ (आपका उत्तर)', 'Correct answer: {0}': 'सही उत्तर: {0}', ' · your answer: ': ' · आपका उत्तर: ',
     'Explanation:': 'व्याख्या:', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।'
@@ -256,7 +256,7 @@
   function finish(auto) {
     clearInterval(timerId);
     S.done = true; save();
-    var secPct = [], rows = '', tot = 0, max = 0, ca = 0, wa = 0, ua = 0, tt = 0;
+    var secPct = [], secArr = [], rows = '', tot = 0, max = 0, ca = 0, wa = 0, ua = 0, tt = 0;
     T.sections.forEach(function (sec, si) {
       var c = 0, w = 0, u = 0, t = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) {
@@ -264,7 +264,7 @@
         if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else w++;
       }
       var sc = c * sec.marks - w * sec.neg, mx = sec.qs.length * sec.marks;
-      secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0);
+      secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0); secArr.push([c, w, u, num(sc), mx, t]);
       tot += sc; max += mx; ca += c; wa += w; ua += u; tt += t;
       rows += '<tr><td>' + esc(sec.name) + '</td><td>' + (c + w) + '/' + sec.qs.length + '</td><td>' + c + '</td><td>' + w + '</td><td>' + (c + w ? Math.round(100 * c / (c + w)) + '%' : '–') + '</td><td><b>' + num(sc) + '</b>/' + mx + '</td><td>' + fmt(t) + '</td></tr>';
     });
@@ -291,7 +291,10 @@
     var tps = order.map(function (k) { return tp[k]; });
     var weakT = tps.filter(function (x) { return x.w + x.u > 0; }).sort(function (a, b) { return (b.w + b.u) - (a.w + a.u) || b.w - a.w; });
     var strongT = tps.filter(function (x) { return x.c >= 2 && !x.w && !x.u; });
-    if (T.code) { var wk = ls('a2z-weak') || {}; wk[T.code] = weakT.slice(0, 20).map(function (x) { return x.t; }); ls('a2z-weak', wk); }
+    if (T.code) { var wk = ls('a2z-weak') || {}; wk[T.code] = weakT.slice(0, 20).map(function (x) { return x.t; }); ls('a2z-weak', wk);
+      var ts = ls('a2z-tstat') || {}, tc = ts[T.code] || {};
+      tps.forEach(function (x) { var o = tc[x.t] || [0, 0, 0, '']; o[0] += x.c; o[1] += x.w; o[2] += x.u; if (x.r) o[3] = x.r; tc[x.t] = o; });
+      ts[T.code] = tc; ls('a2z-tstat', ts); }
     var tips = [], accAll = ca + wa ? ca / (ca + wa) : 1, avail = (T.sectional ? T.sections.reduce(function (a, s) { return a + s.mins; }, 0) : T.mins) * 60;
     if (wa && negLost > 0) tips.push(L('Negative marking cost you <b>{0} marks</b> ({1} wrong answers).', num(negLost), wa) + (accAll < 0.7 ? L(' Your accuracy was {0}%: attempt a question only when you can rule out at least two options.', Math.round(accAll * 100)) : ''));
     if (ua > (ca + wa + ua) * 0.2 && tt < avail * 0.85) tips.push(L('You left {0} questions unattempted but had {1} unused. Make a second pass through the skipped questions before submitting.', ua, fmt(avail - tt)));
@@ -303,14 +306,14 @@
       (strongT.length ? '<h3>' + L('Strong topics') + '</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
       (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a></div>' : '') + '</div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
-    var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds }); ls(HKEY, hs.slice(-10));
+    var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds, sec: secArr, ng: num(negLost), w: wa, u: ua, tm: tt, at: Date.now() }); ls(HKEY, hs.slice(-10));
     var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
       '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut +
       '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
-      '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
+      '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
       (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], L('Challenge your friends: share your score.')) : '') + '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };

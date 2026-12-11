@@ -2155,20 +2155,24 @@ def build_myprep():
         ds = sorted([u for u in UPC_ALL if u['code'] == k and u.get('end', u['d']) >= TODAY_ISO], key=lambda u: u['d'])[:4]
         ex[k] = [SHORT[k], f'/{SLUG[k]}/', prac_url(k), MOCK_OF.get(k, ''), BOOKS.get(k, ''), int(k in plan_codes),
                  [[u['d'], u.get('end', u['d']), u['when'], u['event'], u['st'], up_kind(u['event'])] for u in ds]]
-    mk = {m['slug']: [m['title'], m['code']] for m in MOCKS}
+    mk = {m['slug']: [m['title'], m['code'], [x[0] for x in m['sections']]] for m in MOCKS}
     sj = sorted({q['s'] for q in Q})
-    qs = {q['id'].lower(): sj.index(q['s']) for q in Q}
+    tl = sorted({q['t'] for q in Q})
+    ec = sorted({c for q in Q for c in q['ex']})
+    si, ti, ei = {v: i for i, v in enumerate(sj)}, {v: i for i, v in enumerate(tl)}, {v: i for i, v in enumerate(ec)}
+    qs = {q['id'].lower(): [si[q['s']], ti[q['t']], ei[q['ex'][0]]] for q in Q}
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     open(os.path.join(ROOT, 'assets', 'my-prep.json'), 'w', encoding='utf-8').write(
-        json.dumps({'today': TODAY_ISO, 'ex': ex, 'mk': mk, 'sj': sj, 'qs': qs}, ensure_ascii=False, separators=(',', ':')))
+        json.dumps({'today': TODAY_ISO, 'ex': ex, 'mk': mk, 'sj': sj, 'tl': tl, 'ec': ec, 'qs': qs}, ensure_ascii=False, separators=(',', ':')))
     faqs = [
         ('Where is my progress saved?', 'On this phone or computer, in your browser. If you sign in with Google, your exams, mock scores, practice answers and study plan are also saved to your free A2Z Prep account, so they appear on any device where you sign in.'),
         ('How do I add exams to my dashboard?', 'Use the career and exam finder and tap "Add to my exams" on any exam you can apply for, or pick an exam from the list on this page.'),
         ('How is syllabus completion counted?', 'It is the share of tasks you have ticked in your day-by-day study plan. Make a plan with the free study planner, tick each task as you finish it, and the dashboard shows how far you have got.'),
+        ('How is "where to focus" worked out?', 'From your own answers. For each exam you are aiming for, it looks at your last few mock tests of that exam and ranks the sections by the marks you are still losing there, so a section that carries more of the paper counts for more. It also lists topics where you got fewer than 60% right across at least three mock or practice questions, and marks lost to wrong answers or skipped questions. Take more mock tests and practice questions and the advice gets sharper.'),
     ]
     faq_html, faq_ld = faq_block(faqs)
     body = f'''<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">My preparation</p><h1>My Exam Preparation Dashboard</h1>
-<p class="lead">Your exams, their next dates, your mock test scores, practice accuracy and study plan progress, all in one place.</p>
+<p class="lead">How you are doing in mock tests and practice, where to focus for each exam you are aiming for, your exam dates and study plan progress, all in one place.</p>
 <p class="small muted" data-mp-acct>Saved on this device. <a href="/login/">Sign in with Google</a> to keep it on every phone and computer.</p></div>
 <div id="myprep" class="mp" aria-live="polite"><p class="panel">Loading your dashboard…</p></div>
 {faq_html}</div></section><script src="/assets/myprep.js" defer></script>'''
@@ -2534,7 +2538,7 @@ def build_login():
 <p class="lead" style="font-size:1rem">Sign-in is free. A free account saves your mock test scores, practice levels and study plan, so you can continue on any phone or computer. Full mock tests and full study topics need a sign-in; practice questions stay open to everyone.</p>
 <div id="l-form"><button class="btn gbtn" type="button" id="l-google" style="width:100%;margin-top:14px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
-<div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p>
+<div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p><p><a class="btn" href="/my-prep/">See my performance and where to focus</a></p>
 <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="l-continue">Continue</button><button class="btn ghost" type="button" id="l-out">Sign out</button></div></div>
 <p class="muted small" style="margin-top:16px">We use your Google name and email only to run your account and save your progress. We never share them or send messages without asking.</p>
 </div></div></section>'''

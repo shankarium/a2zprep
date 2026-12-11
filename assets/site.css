@@ -919,3 +919,9 @@ div.chlist{margin-left:0}
 .gbtn{display:flex;gap:10px;align-items:center;justify-content:center;background:#fff;color:#222;border:1px solid #c9cde0}
 .acct.in{font-weight:700}
 .mk-signnote{margin-top:8px}
+.mp-kv{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+.mp-focus ol{margin:10px 0 0;padding-left:1.3em}
+.mp-focus li{margin:6px 0}
+.mp-focus h3{font-size:1rem;margin-top:14px}
+.mp-sbar{margin:4px 0;min-width:80px}
+.mp-sbar.low span{background:var(--bad)}
