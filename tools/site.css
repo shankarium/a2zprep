@@ -926,3 +926,22 @@ div.chlist{margin-left:0}
 .mp-sbar{margin:4px 0;min-width:80px}
 .mp-sbar.low span{background:var(--bad)}
 .ptopic .tlink{font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px;white-space:nowrap}.plevel{margin:28px 0 10px;font-size:1.15rem}
+/* grouped top menu: four groups open a short list, two direct links */
+header.site nav.main{overflow:visible;flex-wrap:nowrap;align-items:center;gap:2px}
+nav.main details.ng{position:relative}
+nav.main summary{list-style:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:.9rem;padding:7px 10px;border-radius:8px;white-space:nowrap;user-select:none}
+nav.main summary::-webkit-details-marker{display:none}
+nav.main summary::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.4em;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-.15em) rotate(45deg)}
+nav.main details[open]>summary::after{transform:translateY(.05em) rotate(-135deg)}
+nav.main summary:hover,nav.main summary.cur,nav.main details[open]>summary{background:var(--navy-soft);color:var(--ink)}
+nav.main .nmenu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,64,.14);padding:6px;display:flex;flex-direction:column;gap:2px}
+nav.main .nmenu a{display:block;padding:8px 10px;font-size:.92rem;text-align:left;color:var(--ink)}
+nav.main>a{padding:7px 10px}
+@media (max-width:1180px){header.site nav.main{justify-content:flex-start}}
+@media (max-width:760px){header.site nav.main{position:relative;display:flex;justify-content:space-between;gap:0;margin-left:0}
+nav.main details.ng{position:static}
+nav.main summary,nav.main>a{padding:7px 6px;font-size:.86rem;text-align:center}
+nav.main .nmenu{left:0;right:0;min-width:0;flex-direction:row;flex-wrap:wrap;gap:4px}
+nav.main .nmenu a{flex:1 1 auto;text-align:center;background:var(--navy-soft);border-radius:8px;padding:9px 10px;font-size:.88rem}}
+@media (max-width:430px){nav.main summary,nav.main>a{padding:7px 3px;font-size:.8rem;letter-spacing:-.01em}nav.main summary::after{margin-left:.25em}}
+@media (max-width:360px){nav.main summary,nav.main>a{font-size:.74rem;padding:7px 2px}}

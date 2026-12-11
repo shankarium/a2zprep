@@ -412,6 +412,13 @@
 })();
 
 /* keep the current menu item visible in the sideways-scrolling phone menu; register the service worker so the site can be installed */
+/* grouped top menu: one group open at a time, close on outside tap or Escape, open on hover where a mouse is used */
+(function(){var gs=[].slice.call(document.querySelectorAll('nav.main details.ng'));if(!gs.length)return;
+function shut(x){gs.forEach(function(g){if(g!==x)g.open=false})}
+gs.forEach(function(g){g.addEventListener('toggle',function(){if(g.open)shut(g)});
+if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){var t,h=0;g.addEventListener('mouseenter',function(){clearTimeout(t);if(!g.open){g.open=true;h=Date.now()}});g.querySelector('summary').addEventListener('click',function(ev){if(g.open&&Date.now()-h<1500)ev.preventDefault()});g.addEventListener('mouseleave',function(){t=setTimeout(function(){g.open=false},180)})}});
+document.addEventListener('click',function(ev){if(!ev.target.closest||!ev.target.closest('nav.main details.ng'))shut(null)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var o=gs.filter(function(g){return g.open})[0];shut(null);if(o)o.querySelector('summary').focus()}});})();
 (function(){var n=document.querySelector('nav.main'),a=n&&n.querySelector('a[aria-current]');if(n&&a&&n.scrollWidth>n.clientWidth){n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}})();
 

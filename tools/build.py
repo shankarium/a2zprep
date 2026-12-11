@@ -339,8 +339,28 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
-       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Tools')]
+# Top menu: four groups that open a short list, plus two direct links. The footer keeps every link.
+NAV_GROUPS = [('Exams', [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams')]),
+              ('Updates', [('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exams'), ('/current-affairs/', 'Current affairs')]),
+              ('Prepare', [('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/previous-year-papers/', 'Previous papers')]),
+              ('/mock-tests/', 'Mock tests'),
+              ('School', [('/school/', 'School: Class 6–10'), ('/kids/', 'Kids: Class 1–5')]),
+              ('/tools/', 'Tools')]
+NAV = [x for g in NAV_GROUPS for x in (g[1] if isinstance(g[1], list) else [g])]
+
+
+def nav_html(cur):
+    out = []
+    for g in NAV_GROUPS:
+        if isinstance(g[1], list):
+            here = any(p == cur for p, _ in g[1])
+            links = ''.join(f'<a href="{p}"{" aria-current=page" if p == cur else ""}>{e(n)}</a>' for p, n in g[1])
+            out.append(f'<details class="ng"><summary{" class=cur" if here else ""}>{e(g[0])}</summary><div class="nmenu">{links}</div></details>')
+        else:
+            out.append(f'<a href="{g[0]}"{" aria-current=page" if g[0] == cur else ""}>{e(g[1])}</a>')
+    return ''.join(out)
+
+
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
@@ -495,6 +515,11 @@ def hreflang(path):
 # Hindi wording for the header, menu, breadcrumbs, request strip and footer on Hindi pages (the page body is written in Hindi by its own builder).
 HI_CHROME = [
     ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
+    ('>Exams</summary>', '>परीक्षाएँ</summary>'), ('>Updates</summary>', '>अपडेट</summary>'),
+    ('>Prepare</summary>', '>तैयारी</summary>'), ('>School</summary>', '>स्कूल</summary>'),
+    ('>Entrance exams</a>', '>प्रवेश परीक्षाएँ</a>'), ('>Study material</a>', '>स्टडी मटेरियल</a>'),
+    ('>Mock tests</a>', '>मॉक टेस्ट</a>'),
+    ('>School: Class 6–10</a>', '>स्कूल: कक्षा 6–10</a>'), ('>Kids: Class 1–5</a>', '>बच्चे: कक्षा 1–5</a>'),
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'),
@@ -531,7 +556,7 @@ HI_CHROME = [
     ('>A2Z Prep Kids: Class 1–5 maths and science games</a>', '>A2Z Prep Kids: कक्षा 1–5 गणित और विज्ञान के खेल</a>'),
     ('>School: Class 6–10 Maths and Science</a>', '>स्कूल: कक्षा 6–10 गणित और विज्ञान</a>'),
     ('>Free study material</a>', '>मुफ़्त स्टडी मटेरियल</a>'), ('>Syllabus and exam pattern</a>', '>सिलेबस और परीक्षा पैटर्न</a>'),
-    ('>Practice questions</a>', '>अभ्यास प्रश्न</a>'), ('>Free mock tests</a>', '>मुफ़्त मॉक टेस्ट</a>'), ('>Free tools</a>', '>मुफ़्त टूल्स</a>'),
+    ('>Practice questions</a>', '>अभ्यास प्रश्न</a>'), ('>Previous year papers</a>', '>पिछले वर्ष के पेपर</a>'), ('>Free mock tests</a>', '>मुफ़्त मॉक टेस्ट</a>'), ('>Free tools</a>', '>मुफ़्त टूल्स</a>'),
     ('>Request an exam</a>', '>परीक्षा जोड़ने का अनुरोध</a>'), ('>Photo and signature resizer</a>', '>फ़ोटो और हस्ताक्षर रिसाइज़र</a>'),
     ('>About A2Z Prep</a>', '>A2Z Prep के बारे में</a>'),
     ('title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button>',
@@ -563,7 +588,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = nav_html(nav)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -611,7 +636,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
