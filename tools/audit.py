@@ -8,7 +8,7 @@ B = importlib.util.module_from_spec(spec); sys.argv = ['build.py']; spec.loader.
 MINQ = 30
 CHECKS = [
  ('official', 'Official syllabus (point by point + source)', lambda k: bool(B.S[k].get('official')) and bool(B.S[k].get('officialSrc'))),
- ('papers', 'Previous-year papers (2+ links)', lambda k: len(B.G[k].get('papers') or []) >= 2),
+    ('papers', 'Previous-year papers: official links, or a note that the body publishes none', lambda k: bool(B.G[k].get('papers')) or bool(B.G[k].get('papersNote'))),
  ('weight', 'Topic weightage from recent papers', lambda k: bool(B.S[k].get('weight'))),
  ('dates', 'Upcoming date or awaited note', lambda k: any(u['code'] == k and (u.get('end') or u['d']) >= B.UPDATED_ISO for u in B.UPC_ALL) or any(a['code'] == k for a in B.AWAIT)),
  ('updates', 'Admit card / answer key / result page', lambda k: k in B.UPD),

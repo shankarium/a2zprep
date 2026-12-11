@@ -126,6 +126,9 @@ def book_file(url):
 
 import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS, SCH_ORDER
+from papers_official import PAPERS as _PAPERS
+for _k, (_l, _n) in _PAPERS.items():
+    if _k in G: G[_k]['papers'], G[_k]['papersNote'] = list(_l), _n
 ENT_HUB = '/entrance-exams-after-12th/'
 ENT_HUB_PG = '/entrance-exams-after-graduation/'
 HUB = {'12': ENT_HUB, 'pg': ENT_HUB_PG, 'sch': '/admission-exams/#school-entrance'}
@@ -986,7 +989,7 @@ def imp_links(k):
     if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
-    if G.get(k, {}).get('papers'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if G.get(k, {}).get('papers'): rows.append(('Official previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/?exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
@@ -1077,12 +1080,15 @@ def official_html(k):
 
 
 def papers_html(k):
-    ps = G[k].get('papers')
-    if not ps:
+    ps, note = G[k].get('papers') or [], G[k].get('papersNote')
+    if not ps and not note:
         return ''
     li = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in ps)
-    return (f'<div class="panel"><h2>{SHORT[k]} previous year question papers</h2><p style="margin-top:6px">Free past papers hosted by other sites. Solve them under exam conditions to learn which topics repeat.</p>'
-            f'<ul class="clean" style="margin-top:8px">{li}</ul></div>')
+    return (f'<div class="panel"><h2>{SHORT[k]} previous year question papers</h2>'
+            + (f'<p style="margin-top:6px">Official past papers from the exam body. Solve them under exam conditions to learn which topics repeat.</p><ul class="clean" style="margin-top:8px">{li}</ul>' if ps else '')
+            + (f'<p class="small{" muted" if ps else ""}" style="margin-top:6px">{e(note)}</p>' if note else '')
+            + ('' if ps else (f'<p class="small" style="margin-top:6px">Practise with the <a href="{MOCK_OF[k]}">free {e(SHORT[k])} mock test</a> instead, set to the real pattern.</p>' if k in MOCK_OF else ''))
+            + '</div>')
 
 
 def build_syllabus():
@@ -3019,7 +3025,7 @@ def build_pyq():
     """Previous year papers hub: every exam's past-paper links, grouped by sector, with mock/study/practice links."""
     groups = {}
     for k in ALLX:
-        if G.get(k, {}).get('papers'):
+        if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'):
             groups.setdefault(up_sec(k), []).append(k)
     toc, secs = '', ''
     for key, name in UPSEC:
@@ -3033,16 +3039,17 @@ def build_pyq():
             extra = (f'<a href="{prac_url(k)}">✍️ Practice questions</a>' if qcount(k) else '') + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">📊 Cut-off and result</a>' if k in UPD else '')
             pl = prep_links(k)
             pl = pl.replace('</span>', extra + '</span>') if pl else (f'<span class="plinks">{extra}</span>' if extra else '')
-            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3><ul class="clean">{li}</ul>{pl}</div>'
+            nt = G[k].get('papersNote')
+            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3>' + (f'<ul class="clean">{li}</ul>' if li else '') + (f'<p class="small muted">{e(nt)}</p>' if nt else '') + f'{pl}</div>'
         secs += f'<section class="pyqsec" id="{key}"><h2>{e(name)}</h2><div class="pyqgrid">{cards}</div></section>'
     n = sum(len(v) for v in groups.values())
-    body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Previous Year Question Papers for {n} Government and Entrance Exams</h1>
-<p class="lead">Past papers are the best guide to what an exam really asks. Find the papers for your exam below, solve them under exam timing, then take our free full mock test and check your score against the last cut-off.</p>
+    body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Official Previous Year Question Papers: Where to Find Them for {n} Exams</h1>
+<p class="lead">Past papers are the best guide to what an exam really asks. Every link below goes to the exam body's own website. Where an exam body does not publish its papers, we say so, and our free full mock test set to the real pattern is the next best practice.</p>
 <div class="btns" style="margin-top:10px"><a class="btn" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a><a class="btn ghost" href="/exam-analysis/">Exam analysis</a></div></div>
 <nav class="ctoc ljtoc" aria-label="Sectors">{toc}</nav>
 {secs}
 <div class="panel"><h2>How to use previous papers</h2><ol class="clean" style="margin-top:8px"><li>Solve one full paper in the real time limit, without breaks.</li><li>Mark each question by topic and see which topics repeat every year.</li><li>Revise those topics first from the free study material.</li><li>Take a fresh full mock a week later and compare your score with the last cut-off.</li></ol></div>
-<p class="muted small">Papers are hosted by the exam bodies or by other education sites; links open their pages. A2Z Prep does not copy or host past papers.</p>
+<p class="muted small">Links open the exam bodies' official pages. Papers that coaching sites post for exams such as SSC, RRB, IBPS and SBI are rebuilt from memory, so they are not listed here.</p>
 </div></section>"""
     write('/previous-year-papers/', page('/previous-year-papers/', 'Previous Year Question Papers: SSC, Railway, Bank, UPSC, NEET, JEE and More | A2Z Prep',
                                          f'Previous year question papers for {n} government job and entrance exams, grouped by sector, with free mock tests, study material, practice questions and cut-offs for each exam.',
