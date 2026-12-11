@@ -1297,6 +1297,19 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('sainik-school-class-9-mathematics', 'Sainik School Entrance (AISSEE) Class 9: Mathematics', 'Sainik School Entrance (AISSEE), Class 6 and Class 9', ['aissee9_maths']),
     ('sainik-school-class-9-science', 'Sainik School Entrance (AISSEE) Class 9: General Science', 'Sainik School Entrance (AISSEE), Class 6 and Class 9', ['aissee9_science']),
     ('sainik-school-class-9-social-science-english-intelligence', 'Sainik School Entrance (AISSEE) Class 9: Social Science, English and Intelligence', 'Sainik School Entrance (AISSEE), Class 6 and Class 9', ['aissee9_social']),
+    ('rrb-ntpc-past-papers-2027', 'RRB NTPC CBT 1: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['ntpc_pyq']),
+    ('ssc-gd-past-papers-2027', 'SSC GD Constable: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['gd_pyq']),
+    ('tnpsc-group-4-past-papers-2027', 'TNPSC Group 4: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['tng4_pyq']),
+    ('rajasthan-cet-past-papers-2027', 'Rajasthan CET Graduation Level: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['rjcet_pyq']),
+    ('bpsc-prelims-past-papers-2027', 'BPSC CCE Prelims: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['bpsc_pyq']),
+    ('jee-main-past-papers-2027', 'JEE Main: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['jeem_pyq']),
+    ('kerala-psc-si-past-papers-2027', 'Kerala PSC SI Main: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['klsi_pyq']),
+    ('mpsc-group-c-past-papers-2027', 'MPSC Group C Prelims: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['mpscc_pyq']),
+    ('ibps-rrb-clerk-mains-past-papers-2027', 'IBPS RRB Office Assistant Mains: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['ibpsrrb_pyq']),
+    ('upsc-ese-prelims-past-papers-2027', 'UPSC ESE Prelims: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['ese_pyq']),
+    ('xat-past-papers-2027', 'XAT: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['xat_pyq']),
+    ('cmat-past-papers-2027', 'CMAT: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['cmat_pyq']),
+    ('ca-foundation-past-papers-2027', 'CA Foundation: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['caf_pyq']),
 ]
 HINDI_SLUG = {'रस: नौ रस, स्थायी भाव और रस के अंग': 'ras-nau-ras-aur-sthayi-bhav', 'छंद: मात्रिक और वर्णिक छंद, दोहा से सवैया तक': 'chhand-matrik-aur-varnik', 'अलंकार: शब्दालंकार और अर्थालंकार के मानक उदाहरण': 'alankar-shabdalankar-arthalankar', 'हिंदी साहित्य का इतिहास: आदिकाल से आधुनिक काल तक': 'hindi-sahitya-ka-itihas', 'प्रमुख हिंदी रचनाएँ और उनके रचनाकार': 'pramukh-hindi-rachnayen-aur-rachnakar', 'अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण': 'apathit-gadyansh-hal-karne-ki-vidhi',
               'संज्ञा, सर्वनाम, विशेषण और क्रिया': 'sangya-sarvanam-visheshan-kriya', 'लिंग और वचन': 'ling-aur-vachan', 'कारक': 'karak',
@@ -1673,20 +1686,47 @@ WEB_PYQ = {'upsc-prelims': dict(
     papers='https://upsc.gov.in/examinations/previous-question-papers')}
 
 
+PYQ_PARTS = {'rrb-ntpc': ['ntpc_pyq'], 'ssc-gd': ['gd_pyq'], 'tnpsc-group-4': ['tng4_pyq'], 'rajasthan-cet-graduation-level': ['rjcet_pyq'],
+             'bpsc-cce': ['bpsc_pyq'], 'jee-main': ['jeem_pyq'], 'kerala-psc': ['klsi_pyq'], 'mpsc-group-c': ['mpscc_pyq'], 'bank-exams': ['ibpsrrb_pyq'],
+             'upsc-ese': ['ese_pyq'], 'mba-entrance': ['xat_pyq', 'cmat_pyq'], 'ca-foundation': ['caf_pyq']}  # Jan-Feb 2027 exam packs, added as the last part of each book
+PYQ_TRENDS = json.load(open(os.path.join(TOOLS, 'pyq_trends.json'), encoding='utf-8'))  # per book: past-paper topic counts per exam
+
+
+def _pyq_table(years, rows):
+    head = ''.join(f'<th class="r">{e(str(y))}</th>' for y in years)
+    cell = lambda v: '–' if v is None else (str(int(v)) if isinstance(v, float) and v == int(v) else str(v))
+    body = ''.join(f'<tr><td>{e(n)}</td>' + ''.join(f'<td class="r">{cell(v)}</td>' for v in vals) + '</tr>' for n, vals in rows)
+    return f'<div class="tw"><table class="cov"><thead><tr><th>Topic</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
 def _pyq_panel(bslug):
+    out = ''
     d = WEB_PYQ.get(bslug)
-    if not d:
-        return ''
-    head = ''.join(f'<th class="r">{y}</th>' for y in d['years'])
-    body = ''.join(f'<tr><td>{e(n)}</td>' + ''.join(f'<td class="r">{v}</td>' for v in vals) + '</tr>' for n, vals in d['rows'])
-    return (f'<div class="panel"><h2>Past papers: questions per subject, {d["years"][0]}–{d["years"][-1]}</h2>'
-            f'<p style="margin-top:6px">How many of the 100 GS Paper I questions came from each subject in each year. Use it to decide where to spend your time; the mix changes every year, so cover everything.</p>'
-            f'<div class="tw"><table class="cov"><thead><tr><th>Subject</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
-            f'<p class="small muted">Source: <a href="{d["src"][1]}">{e(d["src"][0])}</a>. Analysts classify mixed questions differently, so counts can differ by a few. '
-            f'Download the actual papers from the <a href="{d["papers"]}">UPSC official previous question papers page</a>. Every topic page in this study material ends with an "Asked in past papers" box where the topic has been examined.</p></div>')
+    if d:
+        head = ''.join(f'<th class="r">{y}</th>' for y in d['years'])
+        body = ''.join(f'<tr><td>{e(n)}</td>' + ''.join(f'<td class="r">{v}</td>' for v in vals) + '</tr>' for n, vals in d['rows'])
+        out += (f'<div class="panel"><h2>Past papers: questions per subject, {d["years"][0]}–{d["years"][-1]}</h2>'
+                f'<p style="margin-top:6px">How many of the 100 GS Paper I questions came from each subject in each year. Use it to decide where to spend your time; the mix changes every year, so cover everything.</p>'
+                f'<div class="tw"><table class="cov"><thead><tr><th>Subject</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+                f'<p class="small muted">Source: <a href="{d["src"][1]}">{e(d["src"][0])}</a>. Analysts classify mixed questions differently, so counts can differ by a few. '
+                f'Download the actual papers from the <a href="{d["papers"]}">UPSC official previous question papers page</a>. Every topic page in this study material ends with an "Asked in past papers" box where the topic has been examined.</p></div>')
+    for p in PYQ_TRENDS.get(bslug, []):
+        host = lambda u: re.sub(r'^https?://(www\.)?', '', u).split('/')[0]
+        srcs = '; '.join(e(t) + ': ' + ', '.join(f'<a href="{e(u)}">{e(host(u))}</a>' for u in us) for t, us in p['src'])
+        out += (f'<div class="panel"><h2>Past papers: {e(p["label"])}, questions per topic</h2>'
+                f'<p style="margin-top:6px">How many questions came from each topic in each past paper. Use it to decide where to spend your time; the mix changes every year, so cover everything. '
+                f'A dash means the source did not count that topic separately.</p>{_pyq_table(p["years"], p["rows"])}'
+                f'<details class="small muted"><summary>How these counts were made</summary><p>{e(p["note"])}</p></details>'
+                f'<p class="small muted">Sources: {srcs}. These are coaching and A2Z Prep counts of past papers, not official figures.</p></div>')
+    return out
 
 
 def book_parts(mb, bslug):
+    extra = [('Exam countdown 2027: past-paper trends, likely questions and revision plan', PYQ_PARTS[bslug])] if bslug in PYQ_PARTS else []
+    return _book_parts(mb, bslug) + extra
+
+
+def _book_parts(mb, bslug):
     if bslug in WEB_PARTS:
         return WEB_PARTS[bslug]
     if bslug == 'nda-cds':
