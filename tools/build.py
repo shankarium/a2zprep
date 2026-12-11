@@ -428,13 +428,35 @@ def stbar():
             f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
 
 
-def hstats():
+def site_counts():
     """Honest numbers, counted from the site's own data at build time."""
     import glob as _g
     mocks = sum(1 for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
     lessons = len(_g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')))
-    items = [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
-    return ''.join(f'<span><b>{n:,}</b> {t}</span>' for n, t in items if n) + '<span><b>Daily</b> fact checks</span>'
+    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
+
+
+def hstats():
+    return ''.join(f'<span><b>{n:,}</b> {t}</span>' for n, t in site_counts() if n) + '<span><b>Daily</b> fact checks</span>'
+
+
+def home_share():
+    """Home page: how much is free here, with buttons to pass the site on."""
+    c = dict((t, n) for n, t in site_counts())
+    li = ''.join(f'<li><b>{indian(n)}</b> {t}</li>' for n, t in site_counts() if n) + '<li><b>Daily</b> quiz and current affairs</li>'
+    text = (f"Free preparation for government jobs and entrance exams: {c['exam guides']} exam guides, {c['free full mock tests']} full mock tests, "
+            f"{indian(c['practice questions'])} practice questions with solutions, study notes and a daily quiz. All free on A2Z Prep: {SITE}/")
+    return (f'<section class="hshare"><div class="wrap"><div class="share-box"><h2 class="sb-h">All of this is free. Pass it on.</h2>'
+            f'<ul class="hsn">{li}</ul><p class="hsl">Everything on A2Z Prep is free to use, from Class 1 lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
+            f'<div data-share="{e(text)}" data-lead="" data-shc="home"></div></div></div></section>')
+
+
+def guide_share(name, url, mock):
+    """Exam page: a share box that asks visitors to pass the page to a friend preparing for the same exam."""
+    what = 'eligibility, syllabus, a full mock test and practice questions with solutions' if mock else 'eligibility, syllabus and practice questions with solutions'
+    text = f'Preparing for {name}? This free guide has {what}: {SITE}{url}'
+    lead = f'Share with a friend preparing for {name}'
+    return f'<div data-share="{e(text)}" data-lead="{e(lead)}" data-shc="exam-page"></div>'
 
 
 def lang_switch(path):
@@ -1046,6 +1068,7 @@ def build_home():
 <section id="resume" class="resume-sec" hidden></section>
 <section class="today-sec"><div class="wrap"><div class="today"><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Admit cards, results, applications</small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions today</small></a></div></div></section>
 <section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
+{home_share()}
 <section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
@@ -1188,6 +1211,7 @@ def build_guides():
 <div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}<p style="margin-top:10px"><a href="/{slug}/syllabus/">{SHORT[k]} syllabus, exam pattern and previous year papers →</a></p></div>
+{guide_share(SHORT[k], f'/{slug}/', k in MOCK_OF)}
 {faq_html}
 <div class="panel"><h2>Related exams</h2><ul class="clean" style="margin-top:8px">{rel}</ul></div>
 </div>
@@ -2523,6 +2547,7 @@ def build_entrance():
 <div class="btns" style="margin-top:12px">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {e(x["short"])} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}">Free {e(x["short"])} study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
 <p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p>
 <p class="small" style="margin-top:8px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a>{' · <a href="/tools/jee-main-percentile-rank/">JEE Main percentile to rank</a>' if k in ('JEEM', 'JEEA') else ''}</p></div>
+{guide_share(x["short"], f"/{sl}/", k in MOCK_OF)}
 {faq_html}
 <div class="panel"><h2>Other {HUB_NAME[lv].lower()}</h2><div class="chips" style="margin-top:8px">{others}<a class="chip" href="{hub}">More exams</a></div></div>
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Always confirm dates and rules on the official website, {e(x["site"])}.</p></div>
@@ -3740,7 +3765,8 @@ def build_hindi():
 <div class="btns" style="margin-top:10px"><a class="btn" href="/hi/daily-quiz/">आज का हिंदी क्विज़ दें</a><a class="btn ghost" href="/latest-jobs/">लेटेस्ट जॉब्स</a></div></div>
 <div class="grid3">{cards}</div>
 <div class="panel"><h2>हिंदी माध्यम फुल मॉक टेस्ट</h2><p style="margin-top:6px">असली परीक्षा के पैटर्न पर पूरे समय वाले मुफ़्त मॉक टेस्ट, पूरी तरह हिंदी में। हर प्रश्न मौलिक है और हर उत्तर की व्याख्या दी गई है।</p>
-<ul class="clean" style="margin-top:8px">{''.join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in HI_MOCK.values())}</ul></div></div></section>"""
+<ul class="clean" style="margin-top:8px">{''.join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in HI_MOCK.values())}</ul></div>
+<div data-share="SSC, रेलवे, पुलिस और अग्निवीर परीक्षाओं की मुफ़्त तैयारी हिंदी में: पूरी गाइड, हिंदी माध्यम फुल मॉक टेस्ट और रोज़ का हिंदी क्विज़। आप भी देखें: https://www.a2zprep.in/hi/" data-lead="सब कुछ मुफ़्त है। जो दोस्त सरकारी नौकरी की तैयारी कर रहे हैं, उन्हें भेजें।" data-shc="hi-home"></div></div></section>"""
     write('/hi/', _hi_page('/hi/', 'सरकारी परीक्षा गाइड हिंदी में: SSC, रेलवे, पुलिस | A2Z Prep', 'SSC CGL, CHSL, MTS, GD, RRB NTPC, ग्रुप D, ALP, पुलिस और अग्निवीर परीक्षाओं की पूरी जानकारी हिंदी में, और रोज़ का हिंदी क्विज़।', body, [('/', 'Home'), ('/hi/', 'हिंदी')]))
 
 
@@ -3792,6 +3818,14 @@ def build_latest():
     """One page with what is happening now across every exam: live stages, open applications, next steps, awaited notices."""
     def ex_link(k):
         return f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' if k in SLUG else e(k)
+    def shx(k, what):
+        """One-line share row for a job alert: the exam's own page is the link, since it stays up to date."""
+        name, url = (SHORT[k], f'/{SLUG[k]}/') if k in SLUG else ((ENT[k]['short'], f'/{ENT[k]["slug"]}/') if k in ENT else (k, '/latest-jobs/'))
+        what = re.split(r';\s', what.strip())[0].rstrip('.')
+        if len(what) > 110:
+            what = what[:110].rsplit(' ', 1)[0].rstrip(',') + '…'
+        text = f'{name}: {what}. Details and free preparation on A2Z Prep: {SITE}{url}'
+        return f'<p class="small shx" data-shx="{e(text)}" data-shc="job-alert"></p>'
     def item(k, stage, detail, badge, cls, extra='', srcs=None):
         off = UPD.get(k, {}).get('official')
         upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card and result page</a>' if k in UPD else ''
@@ -3801,7 +3835,7 @@ def build_latest():
         qa = 'ent' if k in ENT else G.get(k, {}).get('q', 'grad')
         sl = src_line(srcs if srcs is not None else UPD.get(k, {}).get('src'), off)
         return (f'<li class="lj" data-q="{qa}" data-st="{STATE_OF.get(k, "all")}"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
-                f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small ljsrc">{sl}</p>' if sl else '') + (f'<p class="small">{links}</p>' if links else '') + '</li>')
+                f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small ljsrc">{sl}</p>' if sl else '') + (f'<p class="small">{links}</p>' if links else '') + shx(k, f'{stage}. {detail}') + '</li>')
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
     live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]

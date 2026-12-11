@@ -277,10 +277,7 @@
       document.getElementById('dq-s').textContent=s;
       var res=document.getElementById('dq-res');
       res.innerHTML='<div class="dq-res"><h2>You scored '+st.hist[today]+' / 10</h2><p class="dq-grid" aria-hidden="true">'+grid+'</p><p>Streak: <b>'+s+(s===1?' day':' days')+'</b> · best '+st.best+'. A new quiz starts at midnight (India time).</p>'
-        +'<div class="btns"><a class="btn" id="dq-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Share on WhatsApp</a><button class="btn ghost" type="button" id="dq-cp">Copy result</button></div><p class="small muted" id="dq-msg" aria-live="polite"></p><p class="small" style="margin-top:10px">Want one more every evening? <a href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener">Follow @a2zprep.in on Instagram</a> for a daily quiz Reel at 7 pm.</p></div>';
-      document.getElementById('dq-cp').addEventListener('click',function(){var m=document.getElementById('dq-msg');
-        var done=function(){m.textContent='Copied. Paste it anywhere to share.'},fail=function(){m.textContent=txt};
-        try{navigator.clipboard.writeText(txt).then(done,fail)}catch(e){fail()}});
+        +(window.a2zShare?window.a2zShare(txt,'Challenge your friends with today\'s quiz.','daily-quiz'):'')+'</div>';
     }
     count();
   }).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
@@ -426,13 +423,43 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 (function(){
   var IG='https://www.instagram.com/a2zprep.in/',TG=window.A2Z_TG||'';
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  window.a2zShare=function(text,lead){
-    return '<div class="share-box"><p class="sb-h">'+esc(lead||'Found this useful? Share it with your study group.')+'</p><div class="btns">'
-      +'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text)+'">Share on WhatsApp</a>'
-      +'<a class="btn ghost" target="_blank" rel="noopener" href="'+IG+'">Follow @a2zprep.in</a>'
-      +(TG?'<a class="btn ghost" target="_blank" rel="noopener" href="'+TG+'">Join on Telegram</a>':'')
-      +'</div><p class="small muted">A new quiz Reel every evening at 7 pm on Instagram.</p></div>'};
-  document.querySelectorAll('[data-share]').forEach(function(el){el.innerHTML=window.a2zShare(el.getAttribute('data-share'),el.getAttribute('data-lead'))});
+  // labels by page language; the share text itself comes from the page
+  var LB={en:{cp:'Copy link',more:'More apps',done:'Copied. Paste it in any app.',fail:'Copy this: ',lead:'Found this useful? Share it with your study group.',ig:'A new quiz Reel every evening at 7 pm.',fol:'Follow @a2zprep.in',row:'Share with a friend:'},
+    hi:{cp:'लिंक कॉपी करें',more:'और ऐप्स',done:'कॉपी हो गया। किसी भी ऐप में पेस्ट करें।',fail:'यह कॉपी करें: ',lead:'काम का लगा? अपने स्टडी ग्रुप में शेयर करें।',ig:'हर शाम 7 बजे Instagram पर नई क्विज़ रील।',fol:'@a2zprep.in को फ़ॉलो करें',row:'दोस्त को भेजें:'},
+    ml:{cp:'ലിങ്ക് പകർത്തുക',more:'മറ്റ് ആപ്പുകൾ',done:'പകർത്തി. ഏത് ആപ്പിലും പേസ്റ്റ് ചെയ്യാം.',fail:'ഇത് പകർത്തുക: ',lead:'ഉപകാരപ്പെട്ടോ? കൂട്ടുകാരുമായി പങ്കിടൂ.',ig:'എല്ലാ വൈകുന്നേരവും 7 മണിക്ക് Instagram-ൽ പുതിയ ക്വിസ് റീൽ.',fol:'@a2zprep.in ഫോളോ ചെയ്യൂ',row:'കൂട്ടുകാർക്ക് അയയ്ക്കൂ:'}};
+  function lb(el){var l=((el&&el.closest&&el.closest('[lang]'))||document.documentElement).getAttribute('lang')||'en';return LB[l.slice(0,2)]||LB.en}
+  // every shared link says where it was shared from (utm_source) and what was shared (utm_campaign), so visits from shares can be counted
+  var RX=/https:\/\/www\.a2zprep\.in[^\s]*/g;
+  function camp(){var s=location.pathname.split('/').filter(Boolean);return s[0]==='hi'||s[0]==='ml'?(s[0]+'-'+(s[1]||'home')):(s[0]||'home')}
+  function tag(u,src,c){var h=u.indexOf('#'),b=h<0?u:u.slice(0,h),a=h<0?'':u.slice(h);return b+(b.indexOf('?')<0?'?':'&')+'utm_source='+src+'&utm_medium=share&utm_campaign='+encodeURIComponent(c)+a}
+  function parts(text){text=String(text);var m=text.match(RX),u=m?m[m.length-1]:'https://www.a2zprep.in'+location.pathname;if(!m)text=text+' '+u;return {all:text,u:u,t:text.replace(u,'').replace(/[\s:–-]+$/,'').trim()}}
+  function msg(text,src,c){var p=parts(text);return p.all.replace(p.u,tag(p.u,src,c))}
+  function links(text,c){var p=parts(text);return {wa:'https://wa.me/?text='+encodeURIComponent(msg(text,'whatsapp',c)),tg:'https://t.me/share/url?url='+encodeURIComponent(tag(p.u,'telegram',c))+'&text='+encodeURIComponent(p.t)}}
+  var NS=!!navigator.share;
+  window.a2zShare=function(text,lead,c){
+    c=c||camp();var k=links(text,c),L=lb(null);
+    return '<div class="share-box" data-sht="'+esc(text)+'" data-shc="'+esc(c)+'">'+(lead===''?'':'<p class="sb-h">'+esc(lead||L.lead)+'</p>')+'<div class="btns">'
+      +'<a class="btn wa" target="_blank" rel="noopener" data-shm="whatsapp" href="'+k.wa+'">WhatsApp</a>'
+      +'<a class="btn tg" target="_blank" rel="noopener" data-shm="telegram" href="'+k.tg+'">Telegram</a>'
+      +(NS?'<button class="btn ghost" type="button" data-sh="more">'+L.more+'</button>':'')
+      +'<button class="btn ghost" type="button" data-sh="cp">'+L.cp+'</button>'
+      +'</div><p class="small sb-msg" aria-live="polite"></p><p class="small muted">'+L.ig+' <a target="_blank" rel="noopener" href="'+IG+'">'+L.fol+'</a>'+(TG?' · <a target="_blank" rel="noopener" href="'+TG+'">Telegram</a>':'')+'</p></div>'};
+  // a one-line version for lists, such as each item on the latest jobs page
+  function row(el){var text=el.getAttribute('data-shx'),c=el.getAttribute('data-shc')||camp(),k=links(text,c),L=lb(el);
+    el.setAttribute('data-sht',text);el.setAttribute('data-shc',c);
+    el.innerHTML='<span class="muted">'+L.row+'</span> <a target="_blank" rel="noopener" data-shm="whatsapp" href="'+k.wa+'">WhatsApp</a> · <a target="_blank" rel="noopener" data-shm="telegram" href="'+k.tg+'">Telegram</a> · '
+      +(NS?'<button type="button" class="linkbtn" data-sh="more">'+L.more+'</button>':'<button type="button" class="linkbtn" data-sh="cp">'+L.cp+'</button>')+' <span class="sb-msg" aria-live="polite"></span>'}
+  document.querySelectorAll('[data-share]').forEach(function(el){var L=lb(el);el.innerHTML=window.a2zShare(el.getAttribute('data-share'),el.hasAttribute('data-lead')?el.getAttribute('data-lead'):L.lead,el.getAttribute('data-shc'))});
+  document.querySelectorAll('[data-shx]').forEach(row);
+  function track(m,c){try{(window.dataLayer=window.dataLayer||[]).push({event:'share',method:m,content_type:c,item_id:location.pathname})}catch(e){}}
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-sh],[data-shm]');if(!t)return;var box=t.closest('[data-sht]');if(!box)return;
+    var text=box.getAttribute('data-sht'),c=box.getAttribute('data-shc')||camp(),L=lb(box),out=box.querySelector('.sb-msg'),how=t.getAttribute('data-sh');
+    if(!how){track(t.getAttribute('data-shm'),c);return}
+    if(how==='more'){var p=parts(text);track('native',c);navigator.share({text:p.t,url:tag(p.u,'native',c)}).catch(function(){});return}
+    var m=msg(text,'copy',c);track('copy',c);
+    var ok=function(){if(out)out.textContent=L.done},no=function(){if(out)out.textContent=L.fail+m};
+    var old=function(){try{var a=document.createElement('textarea');a.value=m;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():no()}catch(e){no()}};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(ok,old);else old()});
 
   // remember what this visitor opens
   var K='a2z-recent',p=location.pathname,kind=null;

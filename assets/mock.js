@@ -57,6 +57,14 @@
     'Explanation:': 'व्याख्या:', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।'
   };
   function L(s) { var a = arguments, t = (HI && D[s]) || s; return t.replace(/\{(\d)\}/g, function (_, k) { return a[+k + 1]; }); }
+  // share the score right under it: people share most just after they see a score. The link carries utm tags (added in site.js).
+  function shareBox(sc, mx) {
+    if (!window.a2zShare) return '';
+    var name = document.title.replace(/\s*\|\s*A2Z Prep.*$/, '').replace(/\s*\((Free, Timed|मुफ़्त, टाइम्ड)\)/, '').replace(/:\s*/, ' '), url = 'https://www.a2zprep.in' + location.pathname;
+    var text = HI ? 'मैंने A2Z Prep पर मुफ़्त ' + name + ' में ' + sc + '/' + mx + ' अंक पाए। क्या आप मुझसे ज़्यादा ला सकते हैं? ' + url
+      : 'I scored ' + sc + '/' + mx + ' in the free ' + name + ' on A2Z Prep. Can you beat my score? ' + url;
+    return window.a2zShare(text, L('Challenge your friends: share your score.'), 'mock-score');
+  }
 
   // ---------- start screen extras (history, resume)
   var startBtn = document.getElementById('mk-start');
@@ -311,10 +319,10 @@
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
-      '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/?next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') +
+      '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/?next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') + shareBox(num(tot), max) +
       '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
       '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
-      (window.a2zShare ? window.a2zShare('I scored ' + num(tot) + '/' + max + ' in the free ' + document.title.replace(/\s*\|\s*A2Z Prep.*$/, '') + ' on A2Z Prep. Try it: ' + location.href.split('#')[0], L('Challenge your friends: share your score.')) : '') + '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
+      '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
     root.querySelectorAll('.mk-filter button').forEach(function (b) {
