@@ -85,7 +85,7 @@
     var st = document.getElementById('mk-start');
     if (!st) return;
     var note = document.createElement('p'); note.className = 'small muted mk-signnote';
-    note.innerHTML = document.documentElement.lang === 'hi' ? 'फुल मॉक टेस्ट के लिए Google से मुफ़्त साइन इन ज़रूरी है, ताकि आपके स्कोर आपके अकाउंट में सेव रहें। <a href="' + loginUrl() + '">साइन इन करें</a>' : 'Full mock tests need a free sign-in with Google, so your scores are saved to your account. <a href="' + loginUrl() + '">Sign in</a>';
+    note.innerHTML = document.documentElement.lang === 'hi' ? '<b>साइन इन मुफ़्त है।</b> फुल मॉक टेस्ट देने के लिए एक बार Google से साइन इन करें, ताकि आपके स्कोर आपके अकाउंट में सेव रहें। <a href="' + loginUrl() + '">मुफ़्त साइन इन करें</a>' : '<b>Sign-in is free.</b> Sign in once with Google to take full mock tests, and your scores are saved to your account. <a href="' + loginUrl() + '">Sign in free</a>';
     if (!me) st.parentNode.insertBefore(note, st.nextSibling);
     st.addEventListener('click', function (ev) {
       if (me) return;
