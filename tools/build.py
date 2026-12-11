@@ -581,7 +581,7 @@ def render_questions(qs, start=1):
     return ''.join(out)
 
 
-_NOMIX_OPT = re.compile(r"\b(both|neither|either|all of|none of|only|all the|none|all three|all four|not given|can ?not be determined|data inadequate|insufficient)\b|\b(I|II|III|IV)\b|\b[A-E]\s*(and|&|,|or)\s*[A-E]\b|^\(?[A-Ea-e1-5]\)?$|\bno (error|improvement|substitution|correction|change)\b|\b(above|below)\b", re.I)
+_NOMIX_OPT = re.compile(r"\b(both|neither|either|all of|none of|only|all the|none|all three|all four|not given|can ?not be determined|data inadequate|insufficient)\b|\b(I|II|III|IV)\b|\b[A-E]\s*(and|&|,|or)\s*[A-E]\b|^\(?[A-Ea-e1-5]\)?$|\bno (error|improvement|substitution|correction|change|article)\b|\b(above|below)\b", re.I)
 _NOMIX_EXP = re.compile(r"\boptions? \(?[A-E]\b|\([A-E]\)|\b[A-E]\)|\b[A-E] is (correct|wrong|incorrect|right)\b|\bstatements? [A-E]\b", re.I)
 
 
@@ -2709,6 +2709,18 @@ MOCKS = [
          setting='As in the real exam: 190 questions for 200 marks in 160 minutes, with a separate time limit for each section (35, 35, 45 and 45 minutes). When a section\'s time ends you move to the next one and cannot go back. A quarter of the marks for a question is deducted for each wrong answer.',
          qual=None),
 ]
+MOCKS += [
+    dict(slug='ssc-chsl-tier-1-mock-test-1', code='CHSL', title='SSC CHSL Tier 1: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('English Language', 'chsl_en', 2, 0.5, 15), ('General Intelligence', 'chsl_rsn', 2, 0.5, 15),
+                   ('Quantitative Aptitude', 'chsl_qa', 2, 0.5, 15), ('General Awareness', 'chsl_ga', 2, 0.5, 15)],
+         setting='As in the real Tier 1 of SSC CHSL 2026: 100 questions for 200 marks in 60 minutes, 25 questions in each of the four sections, 2 marks for a correct answer and 0.50 deducted for each wrong one. Each section has its own 15-minute timer, as SSC introduced in 2026: when it ends you move to the next section and cannot go back. The real exam is offered in English and Hindi (the English section is always in English); this mock is in English.',
+         qual=None),
+    dict(slug='ssc-gd-constable-mock-test-1', code='GD', title='SSC GD Constable CBT: Full Mock Test 1', mins=60, sectional=False,
+         sections=[('Part A: General Intelligence and Reasoning', 'gd_rsn', 2, 0.25, None), ('Part B: General Knowledge and General Awareness', 'gd_ga', 2, 0.25, None),
+                   ('Part C: Elementary Mathematics', 'gd_mat', 2, 0.25, None), ('Part D: English', 'gd_en', 2, 0.25, None)],
+         setting='As in the computer-based exam of SSC GD 2026: 80 questions for 160 marks in 60 minutes, 20 questions in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one, with one timer for the whole paper. In the real exam you choose English or Hindi for Part D; this mock has the English paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.',
+         qual=None),
+]
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
@@ -2901,8 +2913,8 @@ def build_mocks():
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else '') + '<div class="mk-list" style="margin-top:10px">'
                   + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
-    soon = ['TNPSC Group 4', 'JEE Main', 'SSC GD', 'Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Group D, ALP and Technician',
-            'SSC CGL, CHSL, MTS and CPO', 'Delhi Police', 'UP Police', 'NEET UG', 'CUET UG', 'UPSC Prelims', 'Bank PO and Clerk prelims', 'CLAT', 'CAT']
+    soon = ['Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Group D, ALP and Technician',
+            'SSC CGL, MTS and CPO', 'Delhi Police', 'UP Police', 'NEET UG', 'CUET UG', 'UPSC Prelims', 'Bank PO and Clerk prelims', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-up needed.</p></div>'
