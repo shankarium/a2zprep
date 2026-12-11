@@ -2721,6 +2721,31 @@ MOCKS += [
          setting='As in the computer-based exam of SSC GD 2026: 80 questions for 160 marks in 60 minutes, 20 questions in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one, with one timer for the whole paper. In the real exam you choose English or Hindi for Part D; this mock has the English paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.',
          qual=None),
 ]
+MOCKS += [
+    dict(slug='ssc-cgl-tier-1-mock-test-1', code='CGL', title='SSC CGL Tier 1: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('General Intelligence and Reasoning', 'cgl_rsn', 2, 0.5, 15), ('General Awareness', 'cgl_ga', 2, 0.5, 15),
+                   ('Quantitative Aptitude', 'cgl_qa', 2, 0.5, 15), ('English Comprehension', 'cgl_en', 2, 0.5, 15)],
+         setting='As in Tier 1 of SSC CGL 2026: 100 questions for 200 marks in 60 minutes, 2 marks for a correct answer and 0.50 deducted for a wrong one. Each section has its own 15-minute timer, as in the 2026 exam: when a section\'s time ends you move to the next one and cannot go back. Tier 1 is qualifying; Tier 2 decides the merit list.', qual=None),
+    dict(slug='ibps-po-prelims-mock-test-1', code='IBPSPO', title='IBPS PO Prelims: Full Mock Test 1', mins=60, sectional=True,
+         marking='English: +1 for a correct answer, −0.25 for a wrong one. Quantitative Aptitude: 30 marks over 35 questions (+0.86, −0.21). Reasoning: 40 marks over 35 questions (+1.14, −0.29). 0 for a question left unanswered.',
+         sections=[('English Language', 'ibpspo_en', 1, 0.25, 20), ('Quantitative Aptitude', 'ibpspo_qa', 30 / 35, 30 / 35 / 4, 20),
+                   ('Reasoning Ability', 'ibpspo_rsn', 40 / 35, 40 / 35 / 4, 20)],
+         setting='As in the IBPS PO prelims since the 2025 revision: 100 questions for 100 marks in 60 minutes, with a separate 20-minute timer for each section. English has 30 questions for 30 marks, Quantitative Aptitude 35 questions for 30 marks and Reasoning 35 questions for 40 marks. A quarter of a question\'s marks is deducted for each wrong answer. You also need to clear each section\'s cut-off, which IBPS sets after the exam.', qual=None),
+    dict(slug='ibps-clerk-prelims-mock-test-1', code='IBPSCL', title='IBPS Clerk Prelims: Full Mock Test 1', mins=60, sectional=True,
+         sections=[('English Language', 'ibpscl_en', 1, 0.25, 20), ('Numerical Ability', 'ibpscl_qa', 1, 0.25, 20), ('Reasoning Ability', 'ibpscl_rsn', 1, 0.25, 20)],
+         setting='As in the real IBPS Clerk prelims: 100 questions for 100 marks in 60 minutes, with a separate 20-minute timer for English (30), Numerical Ability (35) and Reasoning (35). 0.25 marks are deducted for each wrong answer, and you need to clear each section\'s cut-off as well as the overall cut-off.', qual=None),
+    dict(slug='rrb-group-d-cbt-mock-test-1', code='GRPD', title='RRB Group D CBT: Full Mock Test 1', mins=90, sectional=False,
+         sections=[('Mathematics', 'grpd_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'grpd_rsn', 1, 1 / 3, None),
+                   ('General Science', 'grpd_sci', 1, 1 / 3, None), ('General Awareness and Current Affairs', 'grpd_ga', 1, 1 / 3, None)],
+         setting='As in the real RRB Group D (Level 1) CBT: 100 questions in 90 minutes, one mark each, one-third of a mark deducted for every wrong answer, and you can move freely between sections. Science is at Class 10 level.', qual=None),
+    dict(slug='upsc-prelims-gs-paper-1-mock-test-1', code='UPSC', title='UPSC Civil Services Prelims GS Paper I: Full Mock Test 1', mins=120, sectional=False,
+         sections=[('General Studies Paper I', 'upsc_gs1', 2, 2 / 3, None)],
+         setting='As in the real GS Paper I: 100 questions for 200 marks in 2 hours, with one-third of a question\'s marks (0.66) deducted for each wrong answer. The mix of history, science, polity, economy, geography, international relations and environment follows the 2026 paper. GS Paper I decides who clears the prelims; CSAT (Paper II) is only qualifying and is not part of this test.', qual=None),
+    dict(slug='neet-ug-mock-test-1', code='NEET', title='NEET UG: Full Mock Test 1', mins=180, sectional=False,
+         sections=[('Physics', 'neet_phy', 4, 1, None), ('Chemistry', 'neet_che', 4, 1, None), ('Biology: Botany', 'neet_bot', 4, 1, None), ('Biology: Zoology', 'neet_zoo', 4, 1, None)],
+         setting='As in NEET UG 2026: 180 compulsory questions for 720 marks in 3 hours, +4 for a correct answer and −1 for a wrong one. Physics and Chemistry have 45 questions each and Biology 90. Questions follow the current NCERT Class 11 and 12 books.', qual=None),
+]
+
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
@@ -2882,7 +2907,7 @@ def build_mocks():
         def mk(v): return ('%g' % round(v, 2))
         rows = ''.join(f'<tr><td>{e(x["name"])}</td><td>{len(x["qs"])}</td><td>{mk(len(x["qs"]) * x["marks"])}</td>' + (f'<td>{x["mins"]} min</td>' if m['sectional'] else '') + '</tr>' for x in secs)
         negs = sorted({(x['marks'], x['neg']) for x in secs})
-        marking = '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
+        marking = m.get('marking') or '; '.join((f'+{mk(a)} for a correct answer, ' + (f'−{mk(b)} for a wrong answer' if b else 'no negative marking')) for a, b in negs) + '; 0 for a question left unanswered.'
         up = upc_by.get(k)
         when = f'<p class="small"><b>Next {e(SHORT[k])} date:</b> {e(up["event"])}, {e(up["when"])}.</p>' if up else ''
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
@@ -2913,8 +2938,8 @@ def build_mocks():
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else '') + '<div class="mk-list" style="margin-top:10px">'
                   + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
-    soon = ['Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Group D, ALP and Technician',
-            'SSC CGL, MTS and CPO', 'Delhi Police', 'UP Police', 'NEET UG', 'CUET UG', 'UPSC Prelims', 'Bank PO and Clerk prelims', 'CLAT', 'CAT']
+    soon = ['Air Force Agniveer', 'NDA', 'CDS', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB ALP and Technician',
+            'SSC MTS and CPO', 'Delhi Police', 'UP Police', 'CUET UG', 'UPSC CSAT', 'SBI PO and Clerk prelims', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-up needed.</p></div>'
