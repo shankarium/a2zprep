@@ -3988,37 +3988,107 @@ sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>""
 
 
 def build_ca():
+    """Current affairs: hub (latest day + quiz), one page per day, one round-up page per month. Data: tools/current_affairs.json."""
     ca = json.load(open(os.path.join(TOOLS, 'current_affairs.json'), encoding='utf-8'))
     days = sorted(ca['days'], key=lambda d: d['date'], reverse=True)
-    cats = lambda d: ''.join(f'<li class="ca"><span class="cacat">{e(i["cat"])}</span><p>{e(i["text"])}' + (f' <a class="small" href="{e(i["src"][1])}" rel="nofollow noopener" target="_blank">Source: {e(i["src"][0])}</a>' if i.get('src') else '') + '</p></li>' for i in d['items'])
-    latest = days[0]
-    quiz = json.dumps(latest.get('quiz', []), ensure_ascii=False).replace('<', '\\u003c')
-    older = ''.join(f'<details class="panel"><summary><b>{e(d.get("title") or _dnice(d["date"]))}</b></summary><ul class="cal">{cats(d)}</ul></details>' for d in days[1:15])
-    # monthly digests from the study notes (already source-checked)
-    _, _, secs = _md_split(open(os.path.join(TOOLS, 'books', 'th', 'current.md'), encoding='utf-8').read())
-    months = [(t.replace('Current Affairs Digest: ', ''), h) for t, h in secs if t.startswith('Current Affairs Digest')]
-    mon = ''.join(f'<details class="panel camon"{" open" if i == 0 else ""}><summary><b>{e(t)}</b></summary><div class="prose">{h}</div></details>' for i, (t, h) in enumerate(months))
-    body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs</p><h1>Daily Current Affairs for Government Exams</h1>
-<p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz.</p>
-<p class="updated">Latest: {e(latest.get("title") or _dnice(latest["date"]))}</p>
-<nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#months">Monthly digests</a></nav>
-<h2 id="latest">{e(latest.get("title") or _dnice(latest["date"]))}</h2><ul class="cal">{cats(latest)}</ul>
-<h2 id="quiz">Quick quiz: {len(latest.get("quiz", []))} questions</h2><div class="caq" id="caq"></div>
-<script type="application/json" id="caq-data">{quiz}</script>
-{('<h2>Earlier</h2>' + older) if older else ''}
-<h2 id="months">Monthly digests</h2><p class="muted">Each month's most exam-relevant facts in one place. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a> in the study notes.</p>
-{mon}
-<div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
-</div></section>
-<script>(function(){{var el=document.getElementById('caq'),Q=JSON.parse(document.getElementById('caq-data').textContent||'[]'),L='ABCD',sc=0,n=0;
+    H = '/current-affairs/'
+    MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    dlong = lambda iso: f'{int(iso[8:])} {MN[int(iso[5:7]) - 1]} {iso[:4]}'
+    dpath = lambda iso: f'{H}{iso}/'
+    mkey = lambda iso: iso[:7]
+    mname = lambda k: f'{MN[int(k[5:]) - 1]} {k[:4]}'
+    mpath = lambda k: f'{H}{MN[int(k[5:]) - 1].lower()}-{k[:4]}/'
+    src = lambda i: (f' <a class="small" href="{e(i["src"][1])}" rel="nofollow noopener" target="_blank">Source: {e(i["src"][0])}</a>' if i.get('src') else '')
+    cats = lambda d: ''.join(f'<li class="ca"><span class="cacat">{e(i["cat"])}</span><p>{e(i["text"])}{src(i)}</p></li>' for i in d['items'])
+    def quiz(qs, eid, share):
+        data = json.dumps(qs, ensure_ascii=False).replace('<', '\\u003c')
+        return (f'<div class="caq" id="{eid}"></div><script type="application/json" id="{eid}-data">{data}</script>'
+                f"""<script>(function(){{var el=document.getElementById('{eid}'),Q=JSON.parse(document.getElementById('{eid}-data').textContent||'[]'),L='ABCD',sc=0,n=0;
 el.innerHTML=Q.map(function(q,i){{return '<div class="panel caqq" data-i="'+i+'"><p><b>Q'+(i+1)+'.</b> '+q.q+'</p><div class="caqo">'+q.o.map(function(o,j){{return '<button type="button" class="sp-opt" data-j="'+j+'"><span class="sp-l">'+L[j]+'</span>'+o+'</button>'}}).join('')+'</div><p class="caqx small" hidden></p></div>'}}).join('')+'<p class="caqs" aria-live="polite"></p>';
 el.addEventListener('click',function(ev){{var b=ev.target.closest('.sp-opt');if(!b)return;var box=b.closest('.caqq');if(box.dataset.done)return;box.dataset.done=1;var q=Q[+box.dataset.i],j=+b.dataset.j;n++;if(j===q.a)sc++;
 box.querySelectorAll('.sp-opt').forEach(function(x){{var k=+x.dataset.j;x.disabled=true;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('no')}});var xp=box.querySelector('.caqx');xp.hidden=false;xp.textContent=(j===q.a?'Correct. ':'Not quite. ')+q.x;
-if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+sc+' / '+Q.length+'.</b>'+(window.a2zShare?window.a2zShare('I scored '+sc+'/'+Q.length+' in this week’s current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/','Challenge a friend:'):'')}}}})}})();</script>"""
-    write('/current-affairs/', page('/current-affairs/', 'Daily Current Affairs 2026 for SSC, Railway, Bank Exams, with Quiz | A2Z Prep',
-                                    'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a quiz and monthly digests.',
-                                    body, crumbs=[('/', 'Home'), ('/current-affairs/', 'Current affairs')], nav='/current-affairs/'))
-
+if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+sc+' / '+Q.length+'.</b>'+(window.a2zShare?window.a2zShare('I scored '+sc+'/'+Q.length+' {share}','Challenge a friend:'):'')}}}})}})();</script>""")
+    months = {}
+    for d in days:
+        months.setdefault(mkey(d['date']), []).append(d)
+    # one page per day
+    for i, d in enumerate(days):
+        iso, p = d['date'], dpath(d['date'])
+        newer, older = (days[i - 1] if i else None), (days[i + 1] if i + 1 < len(days) else None)
+        nav_ = ('<nav class="chnav">' + (f'<a href="{dpath(older["date"])}">← {e(dlong(older["date"]))}</a>' if older else '')
+                + (f'<a href="{dpath(newer["date"])}">{e(dlong(newer["date"]))} →</a>' if newer else '') + '</nav>')
+        qn = len(d.get('quiz', []))
+        body = f"""<section><div class="wrap"><p class="eyebrow">Daily current affairs</p><h1>Current Affairs {e(dlong(iso))}</h1>
+<p class="lead">{len(d['items'])} news items from {e(dlong(iso))} most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams, each with its source{f', and a {qn}-question quiz' if qn else ''}.</p>
+<nav class="ctoc" aria-label="On this page"><a href="#news">News</a>{'<a href="#quiz">Quiz</a>' if qn else ''}<a href="{mpath(mkey(iso))}">{e(mname(mkey(iso)))} round-up</a><a href="{H}">Latest</a></nav>
+<h2 id="news">News of the day</h2><ul class="cal">{cats(d)}</ul>
+{f'<h2 id="quiz">Quiz: {qn} questions</h2>' + quiz(d['quiz'], 'caq', f'in the {dlong(iso)} current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in{p}') if qn else ''}
+{nav_}
+<div data-share="Current affairs {e(dlong(iso))} for govt exams, with a quiz: https://www.a2zprep.in{p}" data-lead="Share with your study group."></div>
+<p class="muted small">Facts are checked against the source named under each item. Always confirm exam-critical details on the official website.</p>
+</div></section>"""
+        write(p, page(p, f'Current Affairs {dlong(iso)} with Quiz for Govt Exams | A2Z Prep',
+                      f'Current affairs for {dlong(iso)}: ' + '; '.join(x['cat'] for x in d['items'][:4]) + ' and more, checked against official sources, with a quiz for govt exams.',
+                      body, crumbs=[('/', 'Home'), (H, 'Current affairs'), (mpath(mkey(iso)), mname(mkey(iso))), (p, dlong(iso))], nav=H))
+    # one round-up page per month
+    mkeys = sorted(months, reverse=True)
+    for k in mkeys:
+        ds = sorted(months[k], key=lambda d: d['date'])
+        p = mpath(k)
+        bycat = {}
+        for d in ds:
+            for it in d['items']:
+                bycat.setdefault(it['cat'], []).append((d['date'], it))
+        order = sorted(bycat, key=lambda c: (-len(bycat[c]), c))
+        secs = ''.join(f'<h3 id="c-{re.sub(r"[^a-z]+", "-", c.lower()).strip("-")}">{e(c)} <span class="muted small">({len(bycat[c])})</span></h3><ul class="cal">'
+                       + ''.join(f'<li class="ca"><span class="cacat">{e(dlong(iso))}</span><p>{e(it["text"])}{src(it)}</p></li>' for iso, it in bycat[c]) + '</ul>' for c in order)
+        toc = ''.join(f'<a href="#c-{re.sub(r"[^a-z]+", "-", c.lower()).strip("-")}">{e(c)}</a>' for c in order)
+        dlinks = ''.join(f'<a class="chip" href="{dpath(d["date"])}">{int(d["date"][8:])} {MN[int(k[5:]) - 1][:3]}</a>' for d in ds)
+        # month quiz: up to 25 questions, spread across the days
+        qs, r = [], 0
+        while len(qs) < 25 and any(r < len(d.get('quiz', [])) for d in ds):
+            qs += [d['quiz'][r] for d in ds if r < len(d.get('quiz', []))]
+            r += 1
+        qs = qs[:25]
+        n_items = sum(len(d['items']) for d in ds)
+        last = ds[-1]['date']
+        sib = ''.join(f'<a href="{mpath(o)}">{e(mname(o))}</a>' for o in mkeys if o != k)
+        body = f"""<section><div class="wrap"><p class="eyebrow">Monthly current affairs</p><h1>Current Affairs {e(mname(k))}: Monthly Round-up</h1>
+<p class="lead">All {n_items} exam-relevant news items of {e(mname(k))} in one place, grouped by topic, each with its source, and a {len(qs)}-question revision quiz.</p>
+<p class="updated">Covers {len(ds)} days, up to {e(dlong(last))}{'. This page grows through the month.' if k == mkey(days[0]['date']) else '.'}</p>
+<div class="panel"><h2>Day by day</h2><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{dlinks}</div></div>
+<nav class="ctoc" aria-label="Topics">{toc}<a href="#quiz">Quiz</a></nav>
+<h2>By topic</h2>{secs}
+<h2 id="quiz">Revision quiz: {len(qs)} questions</h2>{quiz(qs, 'caq', f'in the {mname(k)} current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in{p}')}
+<p class="muted">For which news gets asked and the static GK behind it, read the <a href="/study/current-affairs/">current affairs chapter</a> in the study notes.{(' Other months: <span class="ctoc" style="display:inline-flex;gap:8px">' + sib + '</span>') if sib else ''}</p>
+<div data-share="Current affairs {e(mname(k))} monthly round-up for govt exams, with a quiz: https://www.a2zprep.in{p}" data-lead="Share with your study group."></div>
+</div></section>"""
+        write(p, page(p, f'Current Affairs {mname(k)}: Monthly Round-up with Quiz | A2Z Prep',
+                      f'Monthly current affairs for {mname(k)}: all exam-relevant news on appointments, awards, sports, economy, schemes, reports and important days, grouped by topic, with sources and a revision quiz.',
+                      body, crumbs=[('/', 'Home'), (H, 'Current affairs'), (p, mname(k))], nav=H))
+    # hub
+    latest = days[0]
+    lq = latest.get('quiz', [])
+    recent = ''.join(f'<details class="panel"><summary><b>{e(dlong(d["date"]))}</b> <span class="muted small">{len(d["items"])} items</span></summary><ul class="cal">{cats(d)}</ul><p><a href="{dpath(d["date"])}">Open {e(dlong(d["date"]))} with its quiz →</a></p></details>' for d in days[1:15])
+    mlinks = ''.join(f'<a href="{mpath(k)}"><span class="n" aria-hidden="true">📅</span><b>{e(mname(k))}</b><small>{sum(len(d["items"]) for d in months[k])} news items, {len(months[k])} days, with a quiz</small></a>' for k in mkeys)
+    _, _, secs = _md_split(open(os.path.join(TOOLS, 'books', 'th', 'current.md'), encoding='utf-8').read())
+    dig = [(t.replace('Current Affairs Digest: ', ''), h) for t, h in secs if t.startswith('Current Affairs Digest')]
+    mon = ''.join(f'<details class="panel camon"><summary><b>{e(t)}</b></summary><div class="prose">{h}</div></details>' for t, h in dig)
+    body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs</p><h1>Daily Current Affairs for Government Exams</h1>
+<p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
+<p class="updated">Latest: {e(dlong(latest["date"]))}</p>
+<nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Earlier days</a><a href="#months">Monthly round-ups</a></nav>
+<h2 id="latest">{e(dlong(latest["date"]))}</h2><ul class="cal">{cats(latest)}</ul>
+<p><a href="{dpath(latest["date"])}">Open {e(dlong(latest["date"]))} as its own page →</a></p>
+{f'<h2 id="quiz">Quick quiz: {len(lq)} questions</h2>' + quiz(lq, 'caq', 'in today’s current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/') if lq else ''}
+{('<h2 id="earlier">Earlier days</h2>' + recent) if recent else ''}
+<h2 id="months">Monthly round-ups</h2><p class="muted">Every news item of the month, grouped by topic, with a revision quiz.</p><div class="chlist">{mlinks}</div>
+{('<h2>Monthly digests from the study notes</h2><p class="muted">The most exam-relevant facts of each month, in short. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a>.</p>' + mon) if mon else ''}
+<div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
+</div></section>"""
+    write(H, page(H, 'Daily Current Affairs 2026 for SSC, Railway, Bank Exams, with Quiz | A2Z Prep',
+                  'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a daily quiz and monthly round-ups.',
+                  body, crumbs=[('/', 'Home'), (H, 'Current affairs')], nav=H))
 
 
 BOARDCTA = '<a class="boardcta" href="/school/class-10/board-exam/"><span>🎯</span><span><b>CBSE Class 10 board exam 2027</b><small>Maths on 17 Feb, Science on 22 Feb. Important questions with answers for every chapter →</small></span></a>'
