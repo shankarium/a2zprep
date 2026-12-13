@@ -72,6 +72,27 @@
     }).catch(function () { });
   }
 
+  /* ---------- activity log (signed-in users only; see admin-setup.sql) ----------
+     One "visit" row per page per browser session, plus a row when a mock test or the daily quiz is finished.
+     Other scripts report a finish with: document.dispatchEvent(new CustomEvent('a2z:act', { detail: { kind: 'mock', ... } })) */
+  var actQ = [];
+  function act(kind, detail) {
+    if (!me || !client) { if (actQ.length < 20) actQ.push([kind, detail]); return; }
+    var row = { user_id: me.id, kind: String(kind).slice(0, 20), path: location.pathname.slice(0, 300) };
+    if (detail) row.detail = detail;
+    client.from('activity').insert(row).then(function () { }, function () { });
+  }
+  function startActivity() {
+    var k = 'a2z-v:' + location.pathname, seen = null;
+    try { seen = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) { }
+    if (!seen && !document.getElementById('admin')) act('visit');
+    actQ.splice(0).forEach(function (a) { act(a[0], a[1]); });
+  }
+  document.addEventListener('a2z:act', function (ev) { var d = ev.detail || {}; var o = {}; Object.keys(d).forEach(function (x) { if (x !== 'kind') o[x] = d[x]; }); act(d.kind || 'event', Object.keys(o).length ? o : null); });
+
+  /* For other scripts on the site (the admin page): the shared Supabase client and the signed-in user. */
+  window.A2Z = { sb: sb, user: user, loginUrl: loginUrl };
+
   /* ---------- header account link ---------- */
   function acct(u) {
     document.querySelectorAll('[data-acct]').forEach(function (a) {
@@ -118,11 +139,11 @@
   }
 
   /* ---------- start ---------- */
-  var needLib = hasToken() || document.getElementById('login') || /[?&]code=/.test(location.search);
+  var needLib = hasToken() || document.getElementById('login') || document.getElementById('admin') || /[?&]code=/.test(location.search);
   if (!needLib) { acct(null); gateMocks(); loginPage(); return; }
   user().then(function (u) {
     me = u; acct(u);
-    if (u) { document.documentElement.classList.add('a2z-in'); startSync(); }
+    if (u) { document.documentElement.classList.add('a2z-in'); startSync(); startActivity(); }
     gateMocks(); loginPage();
   }).catch(function () { acct(null); gateMocks(); loginPage(); });
 })();

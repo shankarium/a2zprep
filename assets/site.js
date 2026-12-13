@@ -271,7 +271,7 @@
       var done=Object.keys(cur.p).length;document.getElementById('dq-n').textContent=done;
       if(done<N)return;
       var sc=0,grid='';pick.forEach(function(ix,n){var ok=cur.p[n]===rows[ix][3];if(ok)sc++;grid+=ok?'🟩':'🟥'});
-      if(st.hist[today]==null){st.streak=st.last===yest?(st.streak||0)+1:1;st.best=Math.max(st.best||0,st.streak);st.last=today;st.hist[today]=sc;
+      if(st.hist[today]==null){st.streak=st.last===yest?(st.streak||0)+1:1;st.best=Math.max(st.best||0,st.streak);st.last=today;st.hist[today]=sc;try{document.dispatchEvent(new CustomEvent('a2z:act',{detail:{kind:'daily',score:sc,of:N,date:today}}))}catch(e){}
         var ks=Object.keys(st.hist).sort();while(ks.length>90)delete st.hist[ks.shift()];save(st)}
       var s=st.streak,txt='A2Z Prep daily quiz, '+nice(today)+': I scored '+st.hist[today]+'/10\n'+grid+'\nStreak: '+s+(s===1?' day':' days')+'\nTry today\'s quiz: https://www.a2zprep.in/daily-quiz/';
       document.getElementById('dq-s').textContent=s;

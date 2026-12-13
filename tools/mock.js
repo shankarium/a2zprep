@@ -315,6 +315,7 @@
       (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a></div>' : '') + '</div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds, sec: secArr, ng: num(negLost), w: wa, u: ua, tm: tt, at: Date.now() }); ls(HKEY, hs.slice(-10));
+    try { document.dispatchEvent(new CustomEvent('a2z:act', { detail: { kind: 'mock', id: ID, title: String((T && T.title) || document.title).slice(0, 120), score: num(tot), max: max, secs: Math.round(tt) } })); } catch (e) { }
     var pct = T.qual && T.qual.sec !== undefined ? secPct[T.qual.sec] : (max ? Math.max(0, tot) / max * 100 : 0);
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =

@@ -2883,10 +2883,37 @@ def build_login():
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
 <div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p><p><a class="btn" href="/my-prep/">See my performance and where to focus</a></p>
 <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="l-continue">Continue</button><button class="btn ghost" type="button" id="l-out">Sign out</button></div></div>
-<p class="muted small" style="margin-top:16px">We use your Google name and email only to run your account and save your progress. We never share them or send messages without asking.</p>
+<p class="muted small" style="margin-top:16px">We use your Google name and email only to run your account and save your progress. While you are signed in, we also note which pages you open and the tests and quizzes you finish, to understand how A2Z Prep is used and improve it. We never share any of this or send messages without asking.</p>
 </div></div></section>'''
     write('/login/', page('/login/', 'Sign in | A2Z Prep', 'Sign in to A2Z Prep free with Google to save your progress and see your performance on any device.', body, crumbs=[('/', 'Home'), ('/login/', 'Sign in')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1))
     PAGES.remove('/login/')
+
+
+def build_admin():
+    # Private admin page for the site owner. The page itself holds no data: the Supabase functions in
+    # tools/admin-setup.sql return users and activity only to an account listed in public.admins.
+    if not AUTH:
+        return
+    body = '''<style>
+.adm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.adm-tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.adm-tile b{display:block;font-size:1.5rem}.adm-tile span{font-size:.85rem;color:var(--muted,#666)}
+.adm-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.adm-sp{flex:1}
+.adm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.adm-bar input,.adm-bar select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.adm-bar input{flex:1;min-width:200px}
+.adm-t tbody tr[data-u]{cursor:pointer}.adm-t tbody tr[data-u]:hover,.adm-t tr.on{background:var(--marigold-soft)}
+.adm-det>td{background:var(--surface)}.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.adm-t td,.adm-t th{padding:7px 10px;vertical-align:top}
+</style>
+<section><div class="wrap"><h1>Users</h1><p class="lead" style="font-size:1rem">Who has signed up to A2Z Prep, how to reach them and what they use. Only the site owner's account can load this data.</p>
+<div id="admin"><div class="panel"><p>Loading…</p></div></div>
+<script src="/assets/admin.js" defer></script></div></section>'''
+    html = page('/admin/', 'Admin | A2Z Prep', 'A2Z Prep admin page.', body, crumbs=[('/', 'Home'), ('/admin/', 'Admin')])
+    html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex,nofollow"><link rel="canonical"', 1)
+    write('/admin/', html)
+    PAGES.remove('/admin/')
+    SEARCH_IDX.pop('/admin/', None)
 
 
 # ---------------------------------------------------------------- FREE TOOLS
@@ -4538,13 +4565,13 @@ def build_meta():
     json.dump(dict(sorted(lm.items())), open(lmf, 'w'), separators=(',', ':'))
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm.get(p, [0, UPDATED_ISO])[1]}</lastmod></url>' for p in dict.fromkeys(PAGES))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'states-geo.json') + (('auth.js',) if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')
