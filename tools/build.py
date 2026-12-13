@@ -352,27 +352,8 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-# Top menu: four groups that open a short list, plus two direct links. The footer keeps every link.
-NAV_GROUPS = [('Exams', [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams')]),
-              ('Updates', [('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exams'), ('/current-affairs/', 'Current affairs')]),
-              ('Prepare', [('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/previous-year-papers/', 'Previous papers')]),
-              ('/mock-tests/', 'Mock tests'),
-              ('School', [('/school/', 'School: Class 6–10'), ('/kids/', 'Kids: Class 1–5')]),
-              ('/tools/', 'Tools')]
-NAV = [x for g in NAV_GROUPS for x in (g[1] if isinstance(g[1], list) else [g])]
-
-
-def nav_html(cur):
-    out = []
-    for g in NAV_GROUPS:
-        if isinstance(g[1], list):
-            here = any(p == cur for p, _ in g[1])
-            links = ''.join(f'<a href="{p}"{" aria-current=page" if p == cur else ""}>{e(n)}</a>' for p, n in g[1])
-            out.append(f'<details class="ng"><summary{" class=cur" if here else ""}>{e(g[0])}</summary><div class="nmenu">{links}</div></details>')
-        else:
-            out.append(f'<a href="{g[0]}"{" aria-current=page" if g[0] == cur else ""}>{e(g[1])}</a>')
-    return ''.join(out)
-
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
+       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Tools')]
 
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
@@ -557,11 +538,6 @@ def hreflang(path):
 # Hindi wording for the header, menu, breadcrumbs, request strip and footer on Hindi pages (the page body is written in Hindi by its own builder).
 HI_CHROME = [
     ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
-    ('>Exams</summary>', '>परीक्षाएँ</summary>'), ('>Updates</summary>', '>अपडेट</summary>'),
-    ('>Prepare</summary>', '>तैयारी</summary>'), ('>School</summary>', '>स्कूल</summary>'),
-    ('>Entrance exams</a>', '>प्रवेश परीक्षाएँ</a>'), ('>Study material</a>', '>स्टडी मटेरियल</a>'),
-    ('>Mock tests</a>', '>मॉक टेस्ट</a>'),
-    ('>School: Class 6–10</a>', '>स्कूल: कक्षा 6–10</a>'), ('>Kids: Class 1–5</a>', '>बच्चे: कक्षा 1–5</a>'),
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'),
@@ -630,7 +606,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = nav_html(nav)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
