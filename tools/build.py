@@ -52,7 +52,7 @@ CAT = OrderedDict([
     ('Civil', ('civil-services-exams', 'Civil services', 'IAS, IPS, IFS, engineering services and other top services through UPSC.')),
     ('Teaching', ('teaching-exams', 'Teaching', 'Teacher eligibility for Kendriya Vidyalayas, Navodaya Vidyalayas and other schools.')),
     ('Defence', ('defence-exams', 'Defence', 'Officer and Agniveer entries into the Army, Navy and Air Force.')),
-    ('State', ('state-government-exams', 'State government', 'Clerk, police, prosecution and eligibility-test jobs in Uttar Pradesh, Maharashtra, Rajasthan, Madhya Pradesh, Bihar, Tamil Nadu and Kerala.')),
+    ('State', ('state-government-exams', 'State government', 'State civil services, clerk, police, prosecution and eligibility-test jobs in Uttar Pradesh, Maharashtra, Rajasthan, Madhya Pradesh, Bihar, Tamil Nadu, Kerala, Karnataka, West Bengal and Andhra Pradesh.')),
 ])
 SUBJ = ['Quantitative Aptitude', 'Reasoning', 'English', 'General Awareness', 'Computer', 'Child Development & Pedagogy',
         'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Teaching & Research Aptitude', 'Legal Reasoning', 'Medical Sciences', 'Commerce & Accountancy']
@@ -69,6 +69,10 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
           'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'CAPF': [GA, QA, RE, EN], 'UPPET': [GA, QA, RE, EN], 'KLSI': [GA, LR, CO, QA, RE, EN], 'KLDEG': [GA, QA, RE, EN, CO], 'MPSCC': [GA, RE, QA], 'RJCET': [GA, RE, QA, EN, CO], 'MPPC': [GA, RE, QA], 'RPAPO': [LR, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
+# State civil services exams from the December 2026 content release (see tools/state_psc.py)
+from state_psc import NEW as PSC_NEW, SEARCH as PSC_SEARCH
+for _k, _v in PSC_NEW.items():
+    ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = [GA, QA, RE]
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
 EXTOP = {('KLSI', 'General Awareness'): 'Human psychology · Indian Constitution · RTI Act · Kerala GK',
          ('KLSI', 'Legal Reasoning'): 'Bharatiya Nyaya Sanhita · Bharatiya Nagarik Suraksha Sanhita · Bharatiya Sakshya Adhiniyam · IT Act 2000',
@@ -262,6 +266,7 @@ FIND = [
     dict(code='IBPSRRB', label='IBPS RRB Officer Scale I', q='grad', min=18, max=30, posts='Officer Scale I (',
          desc='Assistant Manager in a Regional Rural Bank.'),
 ]
+FIND += [dict(code=_k, label=_v[4], q='grad', min=_v[5], max=_v[6], desc=_v[7]) for _k, _v in PSC_NEW.items()]
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -399,6 +404,7 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
 STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
+STATE_OF.update({_k: _v[2] for _k, _v in PSC_NEW.items()})
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
@@ -717,6 +723,7 @@ def _topic_match(q):
 
 _tp_q = OrderedDict((t['slug'], []) for t in TP.TOPICS)
 _set_tp = {}
+_tp_seen = set()  # a topic page shows each question once, even when several exam sets carry the same question
 for q in Q:
     if q.get('set') and q['set'] in _set_tp:
         sl = _set_tp[q['set']]  # a passage set stays together on the topic of its first question
@@ -725,6 +732,11 @@ for q in Q:
         if q.get('set'):
             _set_tp[q['set']] = sl
     if sl:
+        _k = None if q.get('set') else (sl, q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o']), q['a'])
+        if _k in _tp_seen:
+            continue
+        if _k:
+            _tp_seen.add(_k)
         _tp_q[sl].append(q)
 TOPIC = OrderedDict((t['slug'], dict(t, qs=_tp_q[t['slug']], url=f"/practice/{SUBJ_SLUG[t['subj']]}/{t['slug']}/"))
                     for t in TP.TOPICS if len(_tp_q[t['slug']]) >= TP.MIN_QS)
@@ -1311,6 +1323,8 @@ def build_syllabus():
                 label = {'General Awareness': 'Paper 4: Business Economics', 'Quantitative Aptitude': 'Paper 3: Business Mathematics and Statistics', 'Reasoning': 'Paper 3: Logical Reasoning'}.get(s, label)
             if k in ('KLDC', 'TNG4', 'BPSC') and s == 'General Awareness':
                 label = 'General Knowledge and ' + {'KLDC': 'Kerala', 'TNG4': 'Tamil Nadu', 'BPSC': 'Bihar'}[k] + ' GK'
+            if k in PSC_NEW and s == 'General Awareness':
+                label = 'General Studies and ' + PSC_NEW[k][3]
             subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{prac_url(k)}">Practise {SHORT[k]} {e(SUBJ_NAME.get(s, s))} questions ({n}) →</a></p>' if n else '') + '</div>'
         first = x['stages'][0]
         faqs = [
@@ -2787,7 +2801,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'CAPF': 'assistant commandant central armed police forces bsf crpf cisf itbp ssb', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police'}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', **PSC_SEARCH}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -3419,6 +3433,9 @@ def build_daily():
     """Daily quiz: the page picks 10 questions per day (same for everyone) from a fixed pool of job-exam questions."""
     want = {'General Awareness': 'ga', 'Quantitative Aptitude': 'qa', 'Reasoning': 'rs', 'English': 'en'}
     pool = sorted((q for q in Q if q.get('x') in ORDER and q['s'] in want and not q.get('set') and '\n\n' not in q['q']), key=lambda q: q['id'])
+    seen = set()  # one copy of a question that several exam sets share
+    pool = [q for q in pool if not ((q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o'])) in seen
+                                    or seen.add((q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o']))))]
     rows = [[want[q['s']], q['q'], q['o'], q['a'], q['m'], SHORT[q['x']], prac_url(q['x']) + '#' + q['id'].lower()] for q in pool]
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     with open(os.path.join(ROOT, 'assets', 'daily.json'), 'w', encoding='utf-8') as f:

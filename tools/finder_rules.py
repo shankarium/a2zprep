@@ -153,6 +153,11 @@ ROUTES = [
          note='Not yet confirmed from the ESB rule book.'),
 ]
 
+# State civil services exams from the December 2026 content release: not yet checked against each notification.
+from state_psc import NEW as _PSC, REL as _PSC_REL
+ROUTES += [dict(code=_k, label=_v[4].split(':')[0].rsplit(' (' + _v[2] + ')', 1)[0] + ' (' + _v[2] + ')', q='grad', min=_v[5], max=_v[6], rel=_PSC_REL[_k],
+                tags=['state', 'upsc'], ok=False, st=_v[2], note=_v[7]) for _k, _v in _PSC.items()]
+
 # Further-study routes (entrance exams): qualification and courses only. Ages where the exam sets one.
 STUDY = [
     dict(code='NEET', q='12', req=['pcb'], tags=['medical'], min=17, note='Class 12 (or appearing) with Physics, Chemistry and Biology, 50% in PCB for General. At least 17 by 31 December of the admission year.'),
