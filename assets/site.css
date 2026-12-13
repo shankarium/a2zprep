@@ -934,3 +934,14 @@ div.chlist{margin-left:0}
 .mp-sbar{margin:4px 0;min-width:80px}
 .mp-sbar.low span{background:var(--bad)}
 .ptopic .tlink{font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:500;margin-left:8px;white-space:nowrap}.plevel{margin:28px 0 10px;font-size:1.15rem}
+/* phones: the menu wraps onto rows of equal chips (no dropdowns, no sideways scrolling): 6 a row on larger phones (2 rows), 4 a row on small phones (3 rows) */
+@media (max-width:760px){
+ header.site nav.main{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;margin:0;padding:0 0 4px;overflow:visible;flex-wrap:nowrap;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none}
+ header.site nav.main a{display:flex;align-items:center;justify-content:center;grid-column:auto;min-width:0;min-height:38px;padding:6px 4px;font-size:.84rem;line-height:1.2;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+ header.site nav.main a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+}
+@media (max-width:560px){
+ header.site nav.main{grid-template-columns:repeat(4,minmax(0,1fr))}
+ header.site nav.main a{padding:5px 3px;font-size:.8rem}
+}
+@media (max-width:340px){header.site nav.main a{font-size:.74rem}}
