@@ -420,7 +420,7 @@ def stbar():
     opt = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
     return (f'<div class="stbar" data-map="{data}"><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Show exams for</label>'
-            f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="State exams only">{opt(STATES)}</optgroup>'
+            f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="Your state first, then national">{opt(STATES)}</optgroup>'
             f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select>'
             f'<button type="button" class="stloc" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>'
             f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')

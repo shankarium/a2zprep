@@ -306,7 +306,7 @@
     try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){out.select();go(false)})}catch(e){out.select();go(false)}});
 })();
 
-/* State filter on hub pages: All India (everything), National only, or one state's exams only (choice kept in this browser) */
+/* State filter on hub pages: All India (everything), National only, or one state's exams first and then national exams (choice kept in this browser) */
 (function(){
   var bars=[].slice.call(document.querySelectorAll('.stbar'));if(!bars.length)return;
   var M;try{M=JSON.parse(bars[0].getAttribute('data-map'))}catch(e){return}
@@ -321,10 +321,46 @@
   /* 'here' = the chosen state has at least one exam on this page; if not, national exams are shown instead of an empty page */
   var here=true;
   function onPage(s){return [].some.call(main.querySelectorAll('a[href^="/"]'),function(a){return !a.closest('.stbar')&&stOf(a.getAttribute('href'))===s})}
-  function hides(k){if(!k||!cur)return false;if(cur==='national')return k!=='nat';if(!(M.n[cur]||0)||!here)return k!=='nat';return k!==cur}
+  function hides(k){if(!k||!cur)return false;if(cur==='national')return k!=='nat';if(!(M.n[cur]||0)||!here)return k!=='nat';return k!=='nat'&&k!==cur}
+  /* The chosen state's exams are moved into a block at the top of the page, with national exams after them.
+     Each moved item leaves a hidden placeholder, so every change of the filter first puts things back where they were. */
+  var moved=[],box=null;
+  function restore(){for(var i=moved.length-1;i>=0;i--){var m=moved[i];if(m.ph.parentNode){m.ph.parentNode.insertBefore(m.el,m.ph);m.ph.parentNode.removeChild(m.ph)}}
+    moved=[];if(box&&box.parentNode)box.parentNode.removeChild(box);box=null}
+  function stop(el){return !el||el===main||el===document.body||/^(SECTION|MAIN|BODY)$/.test(el.tagName)||el.classList.contains('wrap')||!!el.querySelector('.stbar')}
+  function exLinks(el){var ls=[].slice.call(el.querySelectorAll('a[href^="/"]'));if(el.matches('a[href^="/"]'))ls.unshift(el);return ls.filter(function(a){return !a.closest('.stbar')&&!a.closest('[data-sthide]')&&kind(a.getAttribute('href'))})}
+  function mine(el){var ls=exLinks(el);return ls.length&&ls.every(function(a){return kind(a.getAttribute('href'))===cur})}
+  function lift(){
+    var picked=[];
+    [].forEach.call(main.querySelectorAll('a[href^="/"]'),function(a){
+      if(a.closest('.stbar')||a.closest('[data-sthide]')||kind(a.getAttribute('href'))!==cur)return;
+      var u=a.closest('li,article,.card,.mk-card,tr')||a;if(!main.contains(u)||!mine(u))return;
+      while(!stop(u.parentNode)&&mine(u.parentNode))u=u.parentNode;
+      picked.push(u)});
+    picked=picked.filter(function(u,i){return picked.indexOf(u)===i&&!picked.some(function(v){return v!==u&&v.contains(u)})});
+    if(!picked.length)return;
+    /* the block goes just before the first exam list below the filter, without leaving the filter's page band */
+    var bar=main.querySelector('.stwrap')||main.querySelector('.stbar'),c=bar,x=null,host=null;
+    while(c&&c.parentNode){var p=c.parentNode;
+      for(var s=c.nextElementSibling;s;s=s.nextElementSibling)if(s.tagName!=='SCRIPT'&&[].some.call(s.querySelectorAll('a[href^="/"]'),function(a){return kind(a.getAttribute('href'))})){x=s;break}
+      if(x||p===main||p.classList.contains('wrap')){host=p;break}c=p}
+    if(x&&x.previousElementSibling&&/^H[23]$/.test(x.previousElementSibling.tagName))x=x.previousElementSibling;
+    box=document.createElement('div');box.className='stmine';
+    var h=document.createElement('h2');h.className='sthead';h.textContent=cur+' exams';box.appendChild(h);
+    if(x)x.parentNode.insertBefore(box,x);else if(host)host.appendChild(box);else bar.parentNode.insertBefore(box,bar.nextSibling);
+    var shells={};
+    picked.forEach(function(u){
+      var chain=[],p=u.parentNode;while(!stop(p)){chain.unshift(p);p=p.parentNode}
+      var key=chain.map(function(e){return e.tagName+'.'+e.className}).join('>'),inner=shells[key];
+      if(!inner){inner=box;chain.forEach(function(e){var k=e.cloneNode(false);['id','data-sthide','data-fhide','style'].forEach(function(a){k.removeAttribute(a)});
+        if(e.tagName==='TABLE'){var th=[].filter.call(e.children,function(t){return t.tagName==='THEAD'})[0];if(th)k.appendChild(th.cloneNode(true))}
+        inner.appendChild(k);inner=k});shells[key]=inner}
+      var ph=document.createElement('template');ph.setAttribute('data-sthide','1');
+      u.parentNode.insertBefore(ph,u);inner.appendChild(u);moved.push({el:u,ph:ph})});
+  }
   function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML}
   function apply(){
-    busy=true;
+    busy=true;restore();
     here=!cur||cur==='national'||onPage(cur);
     [].forEach.call(main.querySelectorAll('[data-sthide]'),function(el){el.removeAttribute('data-sthide')});
     if(cur){
@@ -333,19 +369,24 @@
         var u=a.closest('li,article,.card,.mk-card,tr')||a;
         if(u!==a&&[].some.call(u.querySelectorAll('a[href^="/"]'),function(b){var k=kind(b.getAttribute('href'));return k&&!hides(k)}))u=a;
         u.setAttribute('data-sthide','1')});
+      if(cur!=='national'&&here&&(M.n[cur]||0))lift();
       [].forEach.call(main.querySelectorAll('h2,h3'),function(h){var n=h.nextElementSibling;
-        if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1')});
+        if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1');
+        /* a heading whose whole list was moved up into the state's block */
+        else if(n&&n.tagName==='TEMPLATE'){for(;n&&!/^H[23]$/.test(n.tagName);n=n.nextElementSibling)if(!n.hasAttribute('data-sthide'))return;h.setAttribute('data-sthide','1')}});
       /* a panel or section whose exam links are all hidden would otherwise leave its heading and "Next:" line behind: hide the whole block */
       [].forEach.call(main.querySelectorAll('.panel,section,article'),function(b){
         if(b.hasAttribute('data-sthide')||b.querySelector('.stbar'))return;
         var ls=b.querySelectorAll('a[href^="/"]'),ex=0;
         for(var i=0;i<ls.length;i++){if(!ls[i].closest('[data-sthide]'))return;if(kind(ls[i].getAttribute('href')))ex++}
-        if(ex)b.setAttribute('data-sthide','1')});
+        if(ex||b.querySelector('template[data-sthide]'))b.setAttribute('data-sthide','1')});
     }
+    var natOn=box&&exLinks(main).some(function(a){return !box.contains(a)&&kind(a.getAttribute('href'))==='nat'});
+    if(natOn){var nh=document.createElement('h2');nh.className='sthead stnat';nh.textContent='National exams';box.appendChild(nh)}
     var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,pre=locNote&&locNote===cur?'Your location: <b>'+esc(cur)+'</b>. ':'',clr=' <button type="button" class="stclr">Show all India</button>';
     if(!cur)html='Showing national exams and every state\'s exams.';
     else if(cur==='national')html='Showing national exams only. Choose your state, or All India, from the list.';
-    else if(n&&here)html='Showing '+esc(cur)+' exams only.'+clr;
+    else if(n&&here)html='Showing '+esc(cur)+(box&&!natOn?' exams.':' exams first, then national exams.')+clr;
     else if(n)html='There are no '+esc(cur)+' exams on this page yet, so national exams are shown.'+clr;
     else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
     bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=pre+html;
@@ -403,6 +444,9 @@
     [].forEach.call(document.querySelectorAll('ul.uplist'),function(u){var p=u.closest('.panel');if(!p)return;
       var vis=[].some.call(u.children,function(c){return !c.hasAttribute('data-fhide')&&!c.hasAttribute('data-sthide')});
       if(vis)p.removeAttribute('data-fhide');else p.setAttribute('data-fhide','1')});
+    /* the chosen state's block at the top keeps its heading only while one of its dates is shown */
+    var mb=document.querySelector('.stmine'),mh=mb&&mb.querySelector('.sthead:not(.stnat)');
+    if(mh){if([].some.call(mb.querySelectorAll('li.uprow'),function(r){return !r.hasAttribute('data-fhide')&&!r.hasAttribute('data-sthide')}))mh.removeAttribute('data-fhide');else mh.setAttribute('data-fhide','1')}
     var any=F.sec||F.kind||F.win||mock.checked;
     sum.textContent=any?('Showing '+shown+' of '+dated+' dates.'):'';
     none.hidden=!(any&&!shown&&!rows.some(function(r){return !r.hasAttribute('data-fhide')&&!r.hasAttribute('data-sthide')}));

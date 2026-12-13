@@ -628,6 +628,7 @@ details.mk-passage{max-height:none}
 /* State filter bar */
 [data-sthide]{display:none!important}
 .stwrap{padding-top:14px}
+.stmine{display:grid;gap:16px;margin:6px 0 16px;min-width:0}.stmine>.sthead{margin:0}.stmine>.stnat{margin-top:12px}
 .stbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .stbar label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .stbar label svg{color:var(--navy)}
