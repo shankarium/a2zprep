@@ -24,23 +24,23 @@ UPD = D.get('updates', {})
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'KTET', 'KSET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
-         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'UPPET', 'ESE', 'CAPF', 'UPAUD', 'UPTGT', 'RPAPO', 'MPPC', 'RJCET', 'MPSCC', 'KLDEG', 'KLSI']
+         'KLDC', 'TNG4', 'UPPC', 'BPSC', 'MPPSC', 'UPPET', 'ESE', 'CAPF', 'UPAUD', 'UPTGT', 'RPAPO', 'MPPC', 'RJCET', 'MPSCC', 'KLDEG', 'KLSI']
 SLUG = {'CGL': 'ssc-cgl', 'CHSL': 'ssc-chsl', 'MTS': 'ssc-mts', 'GD': 'ssc-gd', 'NTPC': 'rrb-ntpc',
         'GRPD': 'rrb-group-d', 'IBPSCL': 'ibps-clerk', 'IBPSPO': 'ibps-po', 'SELPOST': 'ssc-selection-post',
         'CPO': 'ssc-cpo', 'ALP': 'rrb-alp', 'SBIPO': 'sbi-po', 'SBICL': 'sbi-clerk', 'IBPSRRB': 'ibps-rrb',
-        'CTET': 'ctet', 'KTET': 'ktet', 'KSET': 'kerala-set', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'ESE': 'upsc-ese', 'CAPF': 'upsc-capf', 'UPPET': 'upsssc-pet', 'KLSI': 'kerala-psc-si', 'KLDEG': 'kerala-psc-degree-level-assistant', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
+        'CTET': 'ctet', 'KTET': 'ktet', 'KSET': 'kerala-set', 'AGNI': 'agniveer', 'KLDC': 'kerala-psc-ldc', 'TNG4': 'tnpsc-group-4', 'UPPC': 'up-police-constable', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'ESE': 'upsc-ese', 'CAPF': 'upsc-capf', 'UPPET': 'upsssc-pet', 'KLSI': 'kerala-psc-si', 'KLDEG': 'kerala-psc-degree-level-assistant', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor-assistant-accountant',
         'RRBJE': 'rrb-je', 'TECH': 'rrb-technician', 'UPSC': 'upsc-civil-services', 'NDA': 'nda', 'CDS': 'cds',
         'DPC': 'delhi-police-constable', 'NAVY': 'navy-agniveer', 'IAF': 'air-force-agniveer'}
 SHORT = {'CGL': 'SSC CGL', 'CHSL': 'SSC CHSL', 'MTS': 'SSC MTS', 'GD': 'SSC GD', 'NTPC': 'RRB NTPC',
          'GRPD': 'RRB Group D', 'IBPSCL': 'IBPS Clerk', 'IBPSPO': 'IBPS PO', 'SELPOST': 'SSC Selection Post',
          'CPO': 'SSC CPO', 'ALP': 'RRB ALP', 'SBIPO': 'SBI PO', 'SBICL': 'SBI Clerk', 'IBPSRRB': 'IBPS RRB',
-         'CTET': 'CTET', 'KTET': 'KTET', 'KSET': 'Kerala SET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'ESE': 'UPSC ESE', 'CAPF': 'UPSC CAPF AC', 'UPPET': 'UPSSSC PET', 'KLSI': 'Kerala PSC SI', 'KLDEG': 'Kerala PSC Degree Level', 'MPSCC': 'MPSC Group C', 'RJCET': 'Rajasthan CET (Graduate)', 'MPPC': 'MP Police Constable', 'RPAPO': 'RPSC APO', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
+         'CTET': 'CTET', 'KTET': 'KTET', 'KSET': 'Kerala SET', 'AGNI': 'Army Agniveer', 'KLDC': 'Kerala PSC LDC', 'TNG4': 'TNPSC Group 4', 'UPPC': 'UP Police Constable', 'BPSC': 'BPSC CCE', 'MPPSC': 'MPPSC State Service', 'ESE': 'UPSC ESE', 'CAPF': 'UPSC CAPF AC', 'UPPET': 'UPSSSC PET', 'KLSI': 'Kerala PSC SI', 'KLDEG': 'Kerala PSC Degree Level', 'MPSCC': 'MPSC Group C', 'RJCET': 'Rajasthan CET (Graduate)', 'MPPC': 'MP Police Constable', 'RPAPO': 'RPSC APO', 'UPTGT': 'UPESSC TGT', 'UPAUD': 'UPSSSC Auditor',
          'RRBJE': 'RRB JE', 'TECH': 'RRB Technician', 'UPSC': 'UPSC Civil Services', 'NDA': 'NDA', 'CDS': 'CDS',
          'DPC': 'Delhi Police Constable', 'NAVY': 'Navy Agniveer', 'IAF': 'Air Force Agniveer'}
 BODY = {'CGL': 'SSC', 'CHSL': 'SSC', 'MTS': 'SSC', 'GD': 'SSC', 'SELPOST': 'SSC', 'CPO': 'SSC',
         'NTPC': 'Railways', 'GRPD': 'Railways', 'ALP': 'Railways',
         'IBPSCL': 'Banking', 'IBPSPO': 'Banking', 'SBIPO': 'Banking', 'SBICL': 'Banking', 'IBPSRRB': 'Banking',
-        'CTET': 'Teaching', 'KTET': 'Teaching', 'KSET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'ESE': 'Civil', 'CAPF': 'Civil', 'UPPET': 'State', 'KLSI': 'State', 'KLDEG': 'State', 'MPSCC': 'State', 'RJCET': 'State', 'MPPC': 'State', 'RPAPO': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
+        'CTET': 'Teaching', 'KTET': 'Teaching', 'KSET': 'Teaching', 'AGNI': 'Defence', 'KLDC': 'State', 'TNG4': 'State', 'UPPC': 'State', 'BPSC': 'State', 'MPPSC': 'State', 'ESE': 'Civil', 'CAPF': 'Civil', 'UPPET': 'State', 'KLSI': 'State', 'KLDEG': 'State', 'MPSCC': 'State', 'RJCET': 'State', 'MPPC': 'State', 'RPAPO': 'State', 'UPTGT': 'Teaching', 'UPAUD': 'State',
         'RRBJE': 'Railways', 'TECH': 'Railways', 'UPSC': 'Civil', 'NDA': 'Defence', 'CDS': 'Defence', 'DPC': 'SSC',
         'NAVY': 'Defence', 'IAF': 'Defence'}
 GROUP_NAME = {'SSC': 'SSC exams', 'Railways': 'Railway exams', 'Banking': 'Bank exams', 'Civil': 'Civil services', 'Teaching': 'Teaching exams',
@@ -66,7 +66,7 @@ QA, RE, EN, GA, CO, CD, MA, PH, CH, BI, TR, LR, MS, CM = SUBJ
 EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'NTPC': [QA, RE, GA],
           'GRPD': [QA, RE, GA], 'IBPSCL': SUBJ[:5], 'IBPSPO': SUBJ[:4], 'SELPOST': SUBJ[:4], 'CPO': SUBJ[:4],
           'ALP': [QA, RE, GA], 'SBIPO': SUBJ[:5], 'SBICL': SUBJ[:5], 'IBPSRRB': SUBJ[:5], 'CTET': [CD, QA, EN], 'KTET': [CD, MA, EN], 'KSET': [TR, GA],
-          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'ESE': [GA, MA, RE, CO], 'CAPF': [GA, QA, RE, EN], 'UPPET': [GA, QA, RE, EN], 'KLSI': [GA, LR, CO, QA, RE, EN], 'KLDEG': [GA, QA, RE, EN, CO], 'MPSCC': [GA, RE, QA], 'RJCET': [GA, RE, QA, EN, CO], 'MPPC': [GA, RE, QA], 'RPAPO': [LR, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
+          'AGNI': [QA, RE, GA], 'KLDC': SUBJ[:4], 'TNG4': [QA, RE, GA], 'UPPC': [QA, RE, GA], 'BPSC': [GA, QA, RE], 'MPPSC': [GA, RE, QA, EN], 'ESE': [GA, MA, RE, CO], 'CAPF': [GA, QA, RE, EN], 'UPPET': [GA, QA, RE, EN], 'KLSI': [GA, LR, CO, QA, RE, EN], 'KLDEG': [GA, QA, RE, EN, CO], 'MPSCC': [GA, RE, QA], 'RJCET': [GA, RE, QA, EN, CO], 'MPPC': [GA, RE, QA], 'RPAPO': [LR, EN], 'UPTGT': [GA, EN, MA, PH, CH, BI], 'UPAUD': [CM, CO, GA],
           'RRBJE': [QA, RE, GA], 'TECH': [QA, RE, GA], 'UPSC': [GA, QA, RE, EN], 'NDA': [QA, EN, GA], 'CDS': [EN, GA, QA],
           'DPC': [GA, RE, QA, CO], 'NAVY': [EN, QA, GA], 'IAF': [EN, QA, RE, GA]}
 # State civil services exams from the December 2026 content release (see tools/state_psc.py)
@@ -80,6 +80,10 @@ EXTOP = {('KLSI', 'General Awareness'): 'Human psychology · Indian Constitution
          ('MPSCC', 'General Awareness'): 'History of India and Maharashtra · Geography of Maharashtra and India · Constitution and administration · Economics · General science · Current affairs',
          ('RJCET', 'Computer'): 'Computer basics · Operating systems · MS Office · Internet and email · Cyber security · E-services and AI',
          ('RJCET', 'General Awareness'): 'Rajasthan history, art and culture · Geography of India and Rajasthan · Polity · Economy · Science and technology · Public health · Current affairs',
+         ('MPPSC', 'General Awareness'): 'Indian history · Madhya Pradesh history, culture and literature · Indian geography · Madhya Pradesh geography · Indian and MP polity · Indian and MP economy · Science, environment and health · Current events (international, national, MP) · Information and communication technology · Tribes and folk heritage of MP',
+         ('MPPSC', 'Reasoning'): 'Logical reasoning and analytical ability · Decision making and problem solving · Communication and interpersonal skills · General mental ability',
+         ('MPPSC', 'Quantitative Aptitude'): 'Basic numeracy (Class 10 level) · Data interpretation: tables and charts',
+         ('MPPSC', 'English'): 'Comprehension (English passages) · Hindi language comprehension (Class 10 level, Hindi passages only)',
          ('MPPC', 'General Awareness'): 'Madhya Pradesh GK · Indian history · Geography · Polity · Current affairs · General science',
          ('RPAPO', 'Legal Reasoning'): 'Bharatiya Nyaya Sanhita · Bharatiya Nagarik Suraksha Sanhita · Bharatiya Sakshya Adhiniyam · SC/ST Act · POCSO · Juvenile Justice Act · Probation of Offenders Act · Arms Act · Rajasthan Excise Act',
          ('UPTGT', 'General Awareness'): 'Indian history · Geography · Polity and education laws · Economy · Uttar Pradesh GK · Current affairs',
@@ -111,7 +115,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"]})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -215,6 +219,7 @@ FIND = [
     dict(code='TNG4', label='TNPSC Group 4 (Tamil Nadu)', q='10', min=18, max=37),
     dict(code='UPPC', label='UP Police Constable (Uttar Pradesh)', q='12', min=18, max=25),
     dict(code='BPSC', label='BPSC CCE: Deputy Collector, DSP and other posts (Bihar)', q='grad', min=20, max=37),
+    dict(code='MPPSC', label='MPPSC State Service: Deputy Collector, DSP and other posts (Madhya Pradesh)', q='grad', min=21, max=40),
     dict(code='UPAUD', label='UPSSSC Auditor and Assistant Accountant (Uttar Pradesh)', q='grad', min=18, max=40,
          desc='Needs a B.Com and an O Level computer certificate (or equivalent), and a valid UPSSSC PET 2025 score.'),
     dict(code='UPTGT', label='UPESSC TGT: Assistant Teacher in aided secondary schools (Uttar Pradesh)', q='grad', min=21, max=62,
@@ -403,7 +408,7 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 
 
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
-STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
+STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'MPPSC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
 STATE_OF.update({_k: _v[2] for _k, _v in PSC_NEW.items()})
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
@@ -1305,6 +1310,8 @@ def build_syllabus():
                 label = {'Legal Reasoning': 'Criminal Law', 'English': 'General English'}.get(s, label)
             if k == 'MPPC':
                 label = {'General Awareness': 'General Knowledge and Science', 'Reasoning': 'Reasoning and Mental Ability', 'Quantitative Aptitude': 'Simple Arithmetic'}.get(s, label)
+            if k == 'MPPSC':
+                label = {'General Awareness': 'Paper 1: General Studies (India and Madhya Pradesh)', 'Reasoning': 'Paper 2 (GAT): Reasoning, Decision Making and Communication', 'Quantitative Aptitude': 'Paper 2 (GAT): Basic Numeracy and Data Interpretation', 'English': 'Paper 2 (GAT): Comprehension, English and Hindi'}.get(s, label)
             if k == 'RJCET':
                 label = {'General Awareness': 'General Knowledge, Rajasthan and Science', 'Reasoning': 'Logical Reasoning', 'Quantitative Aptitude': 'Mathematics', 'English': 'General English', 'Computer': 'Computer Knowledge'}.get(s, label)
             if k == 'MPSCC':
@@ -1453,6 +1460,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('uttar-pradesh-gk', 'Uttar Pradesh: History, Geography, Economy and Culture', 'Uttar Pradesh (UPSSSC, UP Police, UPESSC)', ['up']),
     ('criminal-law-bns-bnss-bsa', 'Criminal Law: BNS, BNSS, BSA and Special Acts', 'Law', ['law']),
     ('madhya-pradesh-gk', 'Madhya Pradesh: History, Geography, Economy and Culture', 'Madhya Pradesh (MP Police, MPESB, MPPSC)', ['mp']),
+    ('madhya-pradesh-for-mppsc', 'Madhya Pradesh for MPPSC: History, Geography, Polity, Economy, Tribes and Culture', 'Madhya Pradesh (MP Police, MPESB, MPPSC)', ['mp_psc']),
     ('rajasthan-gk', 'Rajasthan: History, Geography, Polity and Culture', 'Rajasthan (RSSB, RPSC)', ['raj']),
     ('maharashtra-gk', 'Maharashtra: History, Geography, Polity and Economy', 'Maharashtra (MPSC)', ['maha']),
     ('mba-entrance-verbal-reasoning-decision-making', 'MBA Entrance: Verbal Ability, Reasoning Sets, Decision Making and Entrepreneurship', 'MBA Entrance (CAT, XAT, SNAP, CMAT)', ['mba']),
@@ -1524,6 +1532,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('jee-main', 'JEE Main', ['JEEM'], None),
     ('tnpsc-group-4', 'TNPSC Group 4', ['TNG4'], None),
     ('bpsc-cce', 'BPSC CCE Prelims', ['BPSC'], None),
+    ('mppsc-state-service', 'MPPSC State Service Prelims', ['MPPSC'], None),
     ('upsc-ese', 'UPSC ESE Prelims Paper I', ['ESE'], None),
     ('upsc-capf', 'UPSC CAPF Assistant Commandants (Paper I and Paper II)', ['CAPF'], None),
     ('up-police-constable', 'UP Police Constable', ['UPPC'], None),
@@ -1712,6 +1721,14 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
     'upsc-ese': [('Part 1: Paper I, Engineering Topics, Mathematics and Ethics', ['ese']),
                  ('Part 2: Logical Reasoning and Analytical Ability', ['reasoning']),
                  ('Part 3: Current Issues of National and International Importance', ['current'])],
+    'mppsc-state-service': [('Part 1: Madhya Pradesh Special (History, Geography, Polity, Economy, Tribes, Culture)', ['mp_psc', 'mp']),
+                 ('Part 2: Indian History and the National Movement', ['history']),
+                 ('Part 3: Geography of India and the World', ['ga1', 'ga5']),
+                 ('Part 4: Indian Polity and Economy', ['polity', 'economy']),
+                 ('Part 5: Science, Environment and Health', ['science']),
+                 ('Part 6: Information and Communication Technology', ['computer']),
+                 ('Part 7: Current Affairs', ['current']),
+                 ('Part 8: Paper 2, General Aptitude Test', ['upsc_csat1', 'reasoning', 'maths_a'])],
     'bpsc-cce': [('Part 1: Bihar Special (History, Geography, Economy, Polity, Culture)', ['bihar']),
                  ('Part 2: Indian History and the National Movement', ['history']),
                  ('Part 3: Geography of India and the World', ['ga1', 'ga5']),
@@ -1788,6 +1805,22 @@ WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics 
     'Introduction to business economics': ['Introduction to Business Economics'], 'Theory of demand and supply': ['Theory of Demand and Supply'], 'Theory of production and cost': ['Theory of Production and Cost'],
     'Price determination in different markets': ['Price Determination in Different Markets'], 'Determination of national income': ['Determination of National Income'], 'Business cycles': ['Business Cycles'],
     'Public finance': ['Public Finance'], 'Money market': ['Money Market'], 'International trade': ['International Trade'], 'Indian economy': ['Indian Economy']},
+ 'MPPSC': {
+    'Unit 1: History of India (ancient knowledge traditions, administration and society, cultural heritage, reform movements, freedom struggle, integration after independence)': ['Prehistoric India and the Indus Valley Civilisation', 'The Vedic Age', 'Buddhism, Jainism and the Mahajanapadas', 'The Mauryan Empire', 'The Gupta Empire', 'The Delhi Sultanate', 'The Mughal Empire', 'The Coming of the Europeans and British Rule', 'The Revolt of 1857', 'The National Movement, 1885–1919', 'The Gandhian Era, 1915–1947'],
+    'Unit 2: History, culture and literature of Madhya Pradesh': ['Ancient Madhya Pradesh: Rock Art, Avanti, Mauryas and Guptas', 'Medieval Madhya Pradesh: From the Paramaras to the Marathas', 'Madhya Pradesh in 1857 and the Freedom Struggle', 'Art, Culture, Literature and Personalities of Madhya Pradesh'],
+    'Unit 3: Geography of India (physical features, climate, resources, agriculture, energy, disasters, population)': ['Indian Geography', 'River Systems', 'World Geography', 'Multipurpose Projects and Dams'],
+    'Unit 4: Geography of Madhya Pradesh (forests, rivers, climate, soils, minerals, crops, irrigation, energy, industry, population)': ['Geography of Madhya Pradesh: Regions, Soils and Climate', 'Rivers, Lakes, Dams and Projects of Madhya Pradesh', 'Forests, National Parks and Tiger Reserves of Madhya Pradesh', 'Agriculture, Minerals, Energy and Industry of Madhya Pradesh'],
+    'Unit 5: Constitution, government and administration of India and Madhya Pradesh': ['Making of the Constitution', 'Fundamental Rights (Part III, Articles 12–35)', 'Parliament', 'State Government', 'Local Government', 'Formation and Administration of Madhya Pradesh'],
+    'Unit 6: Economy of India and Madhya Pradesh (schemes, human development, SDGs, institutions, trade)': ['Basic Concepts', 'Money and Banking', 'Government Finance and Taxes', 'Planning and Reforms', 'Economy and Welfare Schemes of Madhya Pradesh'],
+    'Unit 7: Science, environment and health': ['Electricity', 'Light: Reflection and Refraction', 'Acids, Bases and Salts', 'Life Processes', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief', 'Ecology and Environment (Life Science)', 'Conservation: Parks, Reserves and Wetlands'],
+    'Unit 8: International, national and Madhya Pradesh current events': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'],
+    'Unit 9: Information and communication technology (computers, emerging technology, cyber security, e-governance)': ['Computer Organisation', 'Software and Operating Systems', 'Internet and Email', 'Networking and Cyber Security'],
+    'Unit 10: Tribes of Madhya Pradesh: heritage, culture and folk literature': ['Tribes of Madhya Pradesh', 'Art, Culture, Literature and Personalities of Madhya Pradesh'],
+    'Paper 2 (GAT): comprehension and communication skills': ['Reading Comprehension for CSAT', 'Interpersonal and Communication Skills'],
+    'Paper 2 (GAT): logical reasoning, analytical ability and general mental ability': ['Logical Reasoning and Analytical Ability', 'General Mental Ability'],
+    'Paper 2 (GAT): decision making and problem solving': ['Decision Making and Problem Solving'],
+    'Paper 2 (GAT): basic numeracy and data interpretation (Class 10 level)': ['Basic Numeracy', 'Data Interpretation and Data Sufficiency'],
+    'Paper 2 (GAT): Hindi language comprehension (Class 10 level)': ['अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण']},
  'BPSC': {
     'General Science': ['Motion, Force and Laws of Motion', 'Light: Reflection and Refraction', 'Electricity', 'Acids, Bases and Salts', 'Metals and Non-metals', 'Life Processes', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief', 'Ecology and Environment (Life Science)', 'Scientists and Discoveries'],
     'Current events of national and international importance': ['Categories Examiners Use', 'A Monthly Routine', 'Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'],
@@ -2801,7 +2834,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'CAPF': 'assistant commandant central armed police forces bsf crpf cisf itbp ssb', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', **PSC_SEARCH}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -2891,6 +2924,7 @@ SC_EXAMS = [
     dict(n='IBPS PO Prelims (2025 pattern)', r=[['Reasoning (40 marks)', 35, 1.1429, 0.2857], ['Quantitative Aptitude (30 marks)', 35, 0.8571, 0.2143], ['English (30 marks)', 30, 1, 0.25]], note='One-quarter of the marks of a question is deducted for each wrong answer.'),
     dict(n='IBPS Clerk / SBI Clerk / SBI PO Prelims (+1, −0.25)', r=[['English', 30, 1, 0.25], ['Numerical / Quantitative Ability', 35, 1, 0.25], ['Reasoning', 35, 1, 0.25]]),
     dict(n='UPSC Prelims GS Paper I (+2, −0.66)', r=[['GS Paper I', 100, 2, 0.6667]]),
+    dict(n='MPPSC State Service Prelims (+3, −1)', r=[['Paper 1: General Studies', 100, 3, 1], ['Paper 2: General Aptitude Test', 100, 3, 1]], note='You need at least 40% in each paper (30% for SC, ST, OBC, EWS and PwD). Paper 2 is qualifying: only Paper 1 marks count for the mains list.'),
     dict(n='UPSC Prelims CSAT Paper II (+2.5, −0.83)', r=[['CSAT', 80, 2.5, 0.8333]], note='CSAT is qualifying: you need 66.67 marks (33%).'),
     dict(n='NEET UG (+4, −1)', r=[['Physics', 45, 4, 1], ['Chemistry', 45, 4, 1], ['Biology', 90, 4, 1]]),
     dict(n='JEE Main Paper 1 (+4, −1)', r=[['Physics', 25, 4, 1], ['Chemistry', 25, 4, 1], ['Mathematics', 25, 4, 1]]),
@@ -3217,6 +3251,14 @@ MOCKS = [
          sections=[('General English', 'snap_en', 1, 0.25, None), ('Analytical and Logical Reasoning', 'snap_lr', 1, 0.25, None),
                    ('Quantitative, DI and DS', 'snap_qa', 1, 0.25, None), ('Ethics, Morality and Values', 'snap_eth', 1, 0.25, None)],
          setting='As in SNAP 2026: 60 questions for 60 marks in 60 minutes, with −0.25 for each wrong answer and no sectional time limit, so you can move between sections freely. The four sections follow the 2026 pattern, including the new Ethics, Morality and Values section.'),
+    dict(slug='mppsc-state-service-prelims-paper-1-mock-test-1', code='MPPSC', title='MPPSC State Service Prelims Paper 1 (General Studies): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Madhya Pradesh: History, Geography, Polity, Economy, Tribes and Culture', 'mppsc_mp', 3, 1, None), ('History of India', 'mppsc_his', 3, 1, None), ('Geography of India and the World', 'mppsc_geo', 3, 1, None), ('Polity and Economy', 'mppsc_pol', 3, 1, None), ('Science, Environment and Health', 'mppsc_sci', 3, 1, None), ('Information and Communication Technology', 'mppsc_ict', 3, 1, None), ('Current Events', 'mppsc_ca', 3, 1, None)],
+         setting='As in the real prelims: Paper 1 (General Studies) has 100 questions for 300 marks in 2 hours, with 3 marks for each right answer and 1 mark deducted for each wrong one. Madhya Pradesh topics run through the paper, as in MPPSC prelims. Only Paper 1 marks decide who is called to mains. The real paper is in Hindi and English, and the Hindi version is final if they differ; this mock is in English.',
+         qual=dict(pct=40, text='You need at least 40% in Paper 1 (120 of 300 marks), or 30% (90 of 300) if you are an SC, ST, OBC, EWS or PwD candidate. Above that, your Paper 1 marks decide whether you reach the mains.')),
+    dict(slug='mppsc-state-service-prelims-paper-2-gat-mock-test-1', code='MPPSC', title='MPPSC State Service Prelims Paper 2 (General Aptitude Test): Full Mock Test 1', mins=120, sectional=False,
+         sections=[('Comprehension (English)', 'mppsc_rc', 3, 1, None), ('हिंदी भाषा बोध (Hindi Comprehension)', 'mppsc_hin', 3, 1, None), ('Logical Reasoning and Analytical Ability', 'mppsc_lr', 3, 1, None), ('Basic Numeracy and Data Interpretation', 'mppsc_num', 3, 1, None), ('Decision Making, Problem Solving and Communication', 'mppsc_dm', 3, 1, None)],
+         setting='As in the real prelims: Paper 2 (General Aptitude Test) has 100 questions for 300 marks in 2 hours, with 3 marks for each right answer and 1 mark deducted for each wrong one. It is qualifying: you need 40% (30% for MP-domicile SC, ST, OBC and PwD candidates), and its marks do not count for merit. Hindi comprehension questions are asked in Hindi only, as in the real exam.',
+         qual=dict(pct=40, text='Paper 2 is qualifying: you need at least 40% (120 of 300 marks), or 30% (90 of 300) if you are an SC, ST, OBC, EWS or PwD candidate. Its marks do not count in the merit list.')),
     dict(slug='bpsc-cce-prelims-mock-test-1', code='BPSC', title='BPSC CCE Prelims: Full Mock Test 1', mins=120, sectional=False,
          sections=[('General Studies (including general mental ability)', 'bpsc_gs', 1, 1/3, None)],
          setting='As in the real prelims: one General Studies paper of 150 questions for 150 marks in 2 hours, with one-third of a mark deducted for each wrong answer. Bihar topics (history, geography, economy, culture and current affairs) run through the paper, as in BPSC prelims. The real paper is bilingual (Hindi and English); this mock is in English. The prelims only qualifies you for mains: about 10 times the number of vacancies are called, so the cut-off changes every year.'),

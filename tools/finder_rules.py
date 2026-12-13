@@ -149,6 +149,8 @@ ROUTES = [
          note='A qualifying test for Rajasthan Group C jobs. Not yet confirmed from the RSSB advertisement.'),
     dict(code='MPSCC', label='MPSC Group C Prelims (Maharashtra)', q='grad', min=18, max=38, rel={'obc': 5, 'sc': 5, 'pwd': 0}, tags=['state'], ok=False, st='Maharashtra',
          note='Not yet confirmed: the MPSC website could not be read.'),
+    dict(code='MPPSC', label='MPPSC State Service (Madhya Pradesh)', q='grad', min=21, max=40, rel={'obc': 5, 'sc': 5, 'pwd': 5}, tags=['state', 'upsc'], ok=False, st='Madhya Pradesh', fy=True,
+         note='Not yet confirmed from the MPPSC notification: figures are from the State Service Exam 2026 notice as reported by coaching sites. Age is counted on 1 January of the exam year; uniformed posts such as DSP have an upper limit of 33. MP-domicile women and government employees also get 5 more years. Candidates from other states are treated as unreserved.'),
     dict(code='MPPC', label='MP Police Constable (Madhya Pradesh)', q='10', min=18, max=33, rel={'obc': 5, 'sc': 5, 'pwd': None}, tags=['state', 'police'], ok=False, st='Madhya Pradesh',
          note='Not yet confirmed from the ESB rule book.'),
 ]
