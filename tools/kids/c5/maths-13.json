@@ -1,0 +1,873 @@
+{
+ "subject": "maths",
+ "chapter": 13,
+ "slug": "animal-jumps",
+ "title": "Animal Jumps",
+ "title_en": "Animal Jumps",
+ "about": "Jump along with Mowgli and his animal friends to discover multiples and factors!",
+ "learn": [
+  "Jumping by a number from 0 lands on its multiples: jumps of 4 land on 4, 8, 12, 16…",
+  "A factor divides a number exactly, with nothing left over.",
+  "1 and the number itself are always factors of a number.",
+  "Common multiples are shared: 12 and 24 are multiples of both 4 and 6.",
+  "Common factors divide both numbers: 1, 2 and 4 divide both 12 and 16.",
+  "Numbers ending in 0 can be divided exactly by 2, 5 and 10."
+ ],
+ "sources": [
+  "https://www.ncert.nic.in/textbook/pdf/eemm113.pdf",
+  "https://www.vedantu.com/ncert-solutions/ncert-solutions-class-5-maths-mela-chapter-13-animal-jumps"
+ ],
+ "levels": {
+  "easy": {
+   "mcq": [
+    {
+     "q": "A rabbit jumps 4 steps at a time, starting at 0. Where does it land after 3 jumps?",
+     "a": "12",
+     "w": [
+      "7",
+      "10",
+      "16"
+     ],
+     "ex": "4, 8, 12. Three jumps of 4 make 3 × 4 = 12."
+    },
+    {
+     "q": "Which number is a multiple of 5?",
+     "a": "35",
+     "w": [
+      "32",
+      "27",
+      "18"
+     ],
+     "ex": "5 × 7 = 35. Multiples of 5 end in 0 or 5."
+    },
+    {
+     "q": "Which number is a factor of 10?",
+     "a": "5",
+     "w": [
+      "3",
+      "4",
+      "20"
+     ],
+     "ex": "5 divides 10 exactly: 10 ÷ 5 = 2."
+    },
+    {
+     "q": "Which number is a factor of every number?",
+     "a": "1",
+     "w": [
+      "0",
+      "2",
+      "10"
+     ],
+     "ex": "Every number can be divided by 1 with nothing left over."
+    },
+    {
+     "q": "A frog jumps 3 steps at a time, starting at 0. Which number will it land on?",
+     "a": "15",
+     "w": [
+      "16",
+      "20",
+      "11"
+     ],
+     "ex": "3, 6, 9, 12, 15… 15 is 5 × 3."
+    },
+    {
+     "q": "What are all the factors of 6?",
+     "a": "1, 2, 3, 6",
+     "w": [
+      "1, 6",
+      "2, 3",
+      "1, 2, 3, 4, 6"
+     ],
+     "ex": "1 × 6 = 6 and 2 × 3 = 6, so the factors are 1, 2, 3 and 6."
+    },
+    {
+     "q": "Which number can be divided exactly by 2?",
+     "a": "48",
+     "w": [
+      "35",
+      "21",
+      "57"
+     ],
+     "ex": "48 is even, so 48 ÷ 2 = 24 with nothing left."
+    },
+    {
+     "q": "An array has 3 rows with 4 dots in each row. Which number does it show?",
+     "a": "12",
+     "w": [
+      "7",
+      "9",
+      "10"
+     ],
+     "ex": "3 rows × 4 dots = 12 dots."
+    },
+    {
+     "q": "Which number is a multiple of 10?",
+     "a": "70",
+     "w": [
+      "75",
+      "17",
+      "105"
+     ],
+     "ex": "10 × 7 = 70. Multiples of 10 end in 0."
+    },
+    {
+     "q": "Jumping 2 at a time and 3 at a time from 0, which number do both land on first?",
+     "a": "6",
+     "w": [
+      "5",
+      "12",
+      "9"
+     ],
+     "ex": "Jumps of 2: 2, 4, 6. Jumps of 3: 3, 6. They first meet at 6."
+    }
+   ],
+   "tf": [
+    {
+     "s": "Every number is a multiple of itself.",
+     "t": true,
+     "ex": "Any number × 1 is itself, so it is its own multiple."
+    },
+    {
+     "s": "4 is a factor of 18.",
+     "t": false,
+     "ex": "18 ÷ 4 leaves 2 over, so 4 is not a factor of 18."
+    },
+    {
+     "s": "20 is a multiple of 5.",
+     "t": true,
+     "ex": "5 × 4 = 20."
+    },
+    {
+     "s": "A deer jumping 6 steps at a time from 0 lands on 20.",
+     "t": false,
+     "ex": "It lands on 6, 12, 18, 24… It skips 20."
+    },
+    {
+     "s": "7 is a factor of 21.",
+     "t": true,
+     "ex": "7 × 3 = 21."
+    },
+    {
+     "s": "27 can be divided exactly by 2.",
+     "t": false,
+     "ex": "27 is odd, so dividing by 2 leaves 1 over."
+    },
+    {
+     "s": "8 jumps of 2 steps from 0 take you to 16.",
+     "t": true,
+     "ex": "8 × 2 = 16."
+    },
+    {
+     "s": "9 is a multiple of 2.",
+     "t": false,
+     "ex": "9 is odd. Multiples of 2 are even numbers."
+    }
+   ],
+   "pairs": [
+    [
+     "Multiples of 2",
+     "2, 4, 6, 8"
+    ],
+    [
+     "Multiples of 5",
+     "5, 10, 15, 20"
+    ],
+    [
+     "Factors of 4",
+     "1, 2, 4"
+    ],
+    [
+     "Factors of 9",
+     "1, 3, 9"
+    ],
+    [
+     "Multiples of 3",
+     "3, 6, 9, 12"
+    ],
+    [
+     "Factors of 5",
+     "1, 5"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "Jumping 5 steps at a time from 0, you land on 5, 10, 15, ___.",
+     "a": "20",
+     "alt": [
+      "twenty"
+     ],
+     "ex": "Add 5 each time: 15 + 5 = 20."
+    },
+    {
+     "q": "The factors of 8 are 1, 2, 4 and ___.",
+     "a": "8",
+     "alt": [
+      "eight"
+     ],
+     "ex": "A number is always a factor of itself."
+    },
+    {
+     "q": "A number that divides another number exactly is called its ___.",
+     "a": "factor",
+     "alt": [
+      "Factor"
+     ],
+     "ex": "For example, 3 is a factor of 12 because 12 ÷ 3 = 4."
+    },
+    {
+     "q": "6 × 4 = 24, so 24 is a ___ of 6.",
+     "a": "multiple",
+     "alt": [
+      "Multiple"
+     ],
+     "ex": "When we multiply 6 by a number, we get a multiple of 6."
+    },
+    {
+     "q": "2 rows of 7 dots make an array of ___ dots.",
+     "a": "14",
+     "alt": [
+      "fourteen"
+     ],
+     "ex": "2 × 7 = 14."
+    },
+    {
+     "q": "The first common multiple of 2 and 5 is ___.",
+     "a": "10",
+     "alt": [
+      "ten"
+     ],
+     "ex": "Jumps of 2 and jumps of 5 both land on 10 first."
+    }
+   ],
+   "sort": {
+    "q": "Sort these numbers: is it a multiple of 3 or not?",
+    "groups": [
+     "Multiple of 3",
+     "Not a multiple of 3"
+    ],
+    "items": [
+     [
+      "9",
+      0
+     ],
+     [
+      "18",
+      0
+     ],
+     [
+      "24",
+      0
+     ],
+     [
+      "30",
+      0
+     ],
+     [
+      "10",
+      1
+     ],
+     [
+      "14",
+      1
+     ],
+     [
+      "20",
+      1
+     ],
+     [
+      "25",
+      1
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "A frog jumps 3 steps at a time from 0. Put its landing spots in order.",
+     "items": [
+      "3",
+      "6",
+      "9",
+      "12"
+     ]
+    },
+    {
+     "q": "Put these multiples of 5 in order: smallest to biggest",
+     "items": [
+      "15",
+      "25",
+      "40",
+      "55"
+     ]
+    }
+   ]
+  },
+  "medium": {
+   "mcq": [
+    {
+     "q": "Which number is a common multiple of 3 and 5?",
+     "a": "30",
+     "w": [
+      "25",
+      "18",
+      "35"
+     ],
+     "ex": "30 = 3 × 10 and 30 = 5 × 6, so it is a multiple of both."
+    },
+    {
+     "q": "What are the common factors of 12 and 16?",
+     "a": "1, 2, 4",
+     "w": [
+      "1, 2, 3, 4",
+      "2, 4, 8",
+      "1, 4, 12"
+     ],
+     "ex": "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 16: 1, 2, 4, 8, 16. Shared: 1, 2, 4."
+    },
+    {
+     "q": "Which number has only two factors?",
+     "a": "13",
+     "w": [
+      "15",
+      "21",
+      "9"
+     ],
+     "ex": "13 can only be divided by 1 and 13."
+    },
+    {
+     "q": "How many factors does 20 have?",
+     "a": "6",
+     "w": [
+      "4",
+      "5",
+      "8"
+     ],
+     "ex": "The factors of 20 are 1, 2, 4, 5, 10 and 20."
+    },
+    {
+     "q": "Robby the rabbit jumps 4 steps and Deeku the deer jumps 6 steps from 0. Where do they first land on the same spot?",
+     "a": "12",
+     "w": [
+      "10",
+      "24",
+      "18"
+     ],
+     "ex": "Robby: 4, 8, 12. Deeku: 6, 12. They first meet at 12."
+    },
+    {
+     "q": "Sher Khan hunts every 3rd day and Bagheera every 5th day. On which day do they first hunt on the same day?",
+     "a": "Day 15",
+     "w": [
+      "Day 8",
+      "Day 10",
+      "Day 30"
+     ],
+     "ex": "15 is the first number that is a multiple of both 3 and 5."
+    },
+    {
+     "q": "Which number can be divided exactly by 2, 5 and 10?",
+     "a": "60",
+     "w": [
+      "25",
+      "52",
+      "45"
+     ],
+     "ex": "60 ends in 0, so it divides exactly by 2, 5 and 10."
+    },
+    {
+     "q": "Which number is NOT a factor of 24?",
+     "a": "9",
+     "w": [
+      "6",
+      "8",
+      "12"
+     ],
+     "ex": "24 ÷ 9 leaves 6 over. 6, 8 and 12 all divide 24 exactly."
+    },
+    {
+     "q": "Mowgli jumps 7 steps at a time from 0. Which house can he land on?",
+     "a": "House at 35",
+     "w": [
+      "House at 25",
+      "House at 30",
+      "House at 45"
+     ],
+     "ex": "7 × 5 = 35. 25, 30 and 45 are not multiples of 7."
+    },
+    {
+     "q": "What is the biggest common factor of 18 and 24?",
+     "a": "6",
+     "w": [
+      "3",
+      "12",
+      "9"
+     ],
+     "ex": "6 divides both 18 and 24. 12 and 9 do not divide both."
+    }
+   ],
+   "tf": [
+    {
+     "s": "Every factor of 10 is an even number.",
+     "t": false,
+     "ex": "1 and 5 are factors of 10, and they are odd."
+    },
+    {
+     "s": "20 is a common multiple of 4 and 5.",
+     "t": true,
+     "ex": "4 × 5 = 20, so 20 is a multiple of both."
+    },
+    {
+     "s": "The only common factor of 8 and 9 is 1.",
+     "t": true,
+     "ex": "8 has factors 1, 2, 4, 8 and 9 has 1, 3, 9. Only 1 is shared."
+    },
+    {
+     "s": "15 is a common multiple of 3 and 6.",
+     "t": false,
+     "ex": "15 is a multiple of 3, but not of 6."
+    },
+    {
+     "s": "37 has exactly two factors.",
+     "t": true,
+     "ex": "37 can only be divided by 1 and 37."
+    },
+    {
+     "s": "A frog jumping 4 steps at a time from 0 will land on 30.",
+     "t": false,
+     "ex": "30 ÷ 4 leaves 2 over, so the frog jumps past 30."
+    },
+    {
+     "s": "Any number that ends in 5 can be divided exactly by 5.",
+     "t": true,
+     "ex": "Numbers ending in 0 or 5 are multiples of 5."
+    },
+    {
+     "s": "3 is a common factor of 12 and 20.",
+     "t": false,
+     "ex": "3 divides 12, but 20 ÷ 3 leaves 2 over."
+    }
+   ],
+   "pairs": [
+    [
+     "Common factors of 9 and 12",
+     "1, 3"
+    ],
+    [
+     "Common factors of 10 and 15",
+     "1, 5"
+    ],
+    [
+     "First common multiple of 6 and 8",
+     "24"
+    ],
+    [
+     "First common multiple of 2 and 7",
+     "14"
+    ],
+    [
+     "Factors of 14",
+     "1, 2, 7, 14"
+    ],
+    [
+     "Factors of 25",
+     "1, 5, 25"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "The factors of 18 are 1, 2, 3, 6, 9 and ___.",
+     "a": "18",
+     "alt": [
+      "eighteen"
+     ],
+     "ex": "Every number is a factor of itself."
+    },
+    {
+     "q": "The common factors of 8 and 12 are 1, 2 and ___.",
+     "a": "4",
+     "alt": [
+      "four"
+     ],
+     "ex": "4 divides both 8 and 12 exactly."
+    },
+    {
+     "q": "A spider jumps 3 steps and a grasshopper 6 steps from 0. After 6 and 12, they both land on ___.",
+     "a": "18",
+     "alt": [
+      "eighteen"
+     ],
+     "ex": "18 is the next number that is a multiple of both 3 and 6."
+    },
+    {
+     "q": "A number with exactly two factors, 1 and itself, is called a ___ number.",
+     "a": "prime",
+     "alt": [
+      "Prime"
+     ],
+     "ex": "13 and 37 are examples of prime numbers."
+    },
+    {
+     "q": "The smallest common multiple of 9 and 12 is ___.",
+     "a": "36",
+     "alt": [
+      "thirty-six"
+     ],
+     "ex": "Multiples of 12: 12, 24, 36. 36 is also 9 × 4."
+    },
+    {
+     "q": "7 × ___ = 56, so 7 is a factor of 56.",
+     "a": "8",
+     "alt": [
+      "eight"
+     ],
+     "ex": "7 × 8 = 56."
+    }
+   ],
+   "sort": {
+    "q": "Sort these numbers by what divides them exactly.",
+    "groups": [
+     "By 2 but not by 5",
+     "By 5 but not by 2",
+     "By 2, 5 and 10"
+    ],
+    "items": [
+     [
+      "34",
+      0
+     ],
+     [
+      "58",
+      0
+     ],
+     [
+      "76",
+      0
+     ],
+     [
+      "25",
+      1
+     ],
+     [
+      "65",
+      1
+     ],
+     [
+      "85",
+      1
+     ],
+     [
+      "50",
+      2
+     ],
+     [
+      "80",
+      2
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "Put these common multiples of 4 and 6 in order: smallest to biggest",
+     "items": [
+      "12",
+      "24",
+      "36",
+      "48"
+     ]
+    },
+    {
+     "q": "Put these numbers in order: fewest factors to most factors",
+     "items": [
+      "7",
+      "9",
+      "8",
+      "12"
+     ]
+    }
+   ]
+  },
+  "hard": {
+   "mcq": [
+    {
+     "q": "Robby jumps 4 steps and Deeku jumps 6 steps from 0. Food is at step 64. Who lands exactly on the food?",
+     "a": "Only Robby",
+     "w": [
+      "Only Deeku",
+      "Both of them",
+      "Neither of them"
+     ],
+     "ex": "64 = 4 × 16, but 64 is not a multiple of 6 (6 × 10 = 60, 6 × 11 = 66)."
+    },
+    {
+     "q": "Mowgli must land on 40 but must NOT land on 30. Which jump size works?",
+     "a": "4",
+     "w": [
+      "5",
+      "10",
+      "2"
+     ],
+     "ex": "4 divides 40 but not 30. Jumps of 5, 10 or 2 would land on 30."
+    },
+    {
+     "q": "Friends live at 24 and 40. Which jump size lets Mowgli land on both houses?",
+     "a": "8",
+     "w": [
+      "6",
+      "5",
+      "3"
+     ],
+     "ex": "8 is a common factor: 24 = 8 × 3 and 40 = 8 × 5."
+    },
+    {
+     "q": "Two bells ring every 4 minutes and every 10 minutes. They ring together now. After how many minutes will they ring together again?",
+     "a": "20",
+     "w": [
+      "14",
+      "40",
+      "10"
+     ],
+     "ex": "Multiples of 10: 10, 20. 20 is the first that is also a multiple of 4."
+    },
+    {
+     "q": "Anu shares 18 laddoos and 24 barfis equally among as many children as possible, with none left. How many children?",
+     "a": "6",
+     "w": [
+      "3",
+      "12",
+      "8"
+     ],
+     "ex": "6 is the biggest number that divides both 18 and 24."
+    },
+    {
+     "q": "Which number is a common multiple of 6, 8 and 12?",
+     "a": "48",
+     "w": [
+      "36",
+      "32",
+      "60"
+     ],
+     "ex": "48 = 6 × 8 = 8 × 6 = 12 × 4. 36 and 60 are not multiples of 8."
+    },
+    {
+     "q": "How many numbers from 1 to 50 are multiples of both 2 and 3?",
+     "a": "8",
+     "w": [
+      "6",
+      "9",
+      "16"
+     ],
+     "ex": "They are the multiples of 6: 6, 12, 18, 24, 30, 36, 42, 48."
+    },
+    {
+     "q": "Which number has exactly 3 factors?",
+     "a": "49",
+     "w": [
+      "15",
+      "21",
+      "18"
+     ],
+     "ex": "The factors of 49 are 1, 7 and 49."
+    },
+    {
+     "q": "Joseph waters plants every 6th day and Fatima every 9th day. Both water on day 18. On which day will they next both water?",
+     "a": "Day 36",
+     "w": [
+      "Day 27",
+      "Day 54",
+      "Day 24"
+     ],
+     "ex": "Common multiples of 6 and 9 are 18, 36, 54… The next after 18 is 36."
+    },
+    {
+     "q": "The common factors of two numbers are 1, 2, 3 and 6. Which pair could they be?",
+     "a": "12 and 18",
+     "w": [
+      "12 and 16",
+      "6 and 9",
+      "24 and 36"
+     ],
+     "ex": "12 and 18 share exactly 1, 2, 3 and 6. 24 and 36 also share 4 and 12."
+    }
+   ],
+   "tf": [
+    {
+     "s": "Multiplying 7 by 8 gives a common multiple of 7 and 8.",
+     "t": true,
+     "ex": "56 = 7 × 8, so it is a multiple of 7 and of 8."
+    },
+    {
+     "s": "16 and 24 have 8 as a common factor.",
+     "t": true,
+     "ex": "16 = 8 × 2 and 24 = 8 × 3."
+    },
+    {
+     "s": "Every multiple of 10 is also a multiple of 5.",
+     "t": true,
+     "ex": "10 = 5 × 2, so any jump of 10 is two jumps of 5."
+    },
+    {
+     "s": "Every multiple of 5 is also a multiple of 10.",
+     "t": false,
+     "ex": "15 is a multiple of 5 but not of 10."
+    },
+    {
+     "s": "Jumping 9 steps at a time from 0, you land on 84.",
+     "t": false,
+     "ex": "9 × 9 = 81 and 9 × 10 = 90, so 84 is skipped."
+    },
+    {
+     "s": "The smallest common multiple of 6 and 10 is 60.",
+     "t": false,
+     "ex": "30 is smaller and is a multiple of both 6 and 10."
+    },
+    {
+     "s": "If 6 is a factor of a number, then 2 and 3 are also factors of it.",
+     "t": true,
+     "ex": "6 = 2 × 3, so whatever 6 divides, 2 and 3 divide too."
+    },
+    {
+     "s": "The number 1 has exactly two factors.",
+     "t": false,
+     "ex": "1 has only one factor, which is 1 itself."
+    }
+   ],
+   "pairs": [
+    [
+     "Smallest common multiple of 8 and 12",
+     "24"
+    ],
+    [
+     "Smallest common multiple of 10 and 15",
+     "30"
+    ],
+    [
+     "Biggest common factor of 16 and 40",
+     "8"
+    ],
+    [
+     "Biggest common factor of 27 and 36",
+     "9"
+    ],
+    [
+     "Number of factors of 16",
+     "5"
+    ],
+    [
+     "Smallest number divisible by 3, 4, 5",
+     "60"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "The smallest number that is a multiple of 4, 6 and 9 is ___.",
+     "a": "36",
+     "alt": [
+      "thirty-six"
+     ],
+     "ex": "36 = 4 × 9 = 6 × 6 = 9 × 4, and no smaller number works."
+    },
+    {
+     "q": "Two lights blink every 6 seconds and every 15 seconds. They blink together every ___ seconds.",
+     "a": "30",
+     "alt": [
+      "30 seconds",
+      "thirty"
+     ],
+     "ex": "30 is the smallest common multiple of 6 and 15."
+    },
+    {
+     "q": "The biggest common factor of 45 and 60 is ___.",
+     "a": "15",
+     "alt": [
+      "fifteen"
+     ],
+     "ex": "45 = 15 × 3 and 60 = 15 × 4."
+    },
+    {
+     "q": "Ravi has 36 red and 48 blue beads. He makes as many bracelets as possible, all alike, using every bead. He makes ___ bracelets.",
+     "a": "12",
+     "alt": [
+      "twelve"
+     ],
+     "ex": "12 is the biggest number that divides both 36 and 48."
+    },
+    {
+     "q": "From 1 to 40, there are ___ numbers that are multiples of both 4 and 6.",
+     "a": "3",
+     "alt": [
+      "three"
+     ],
+     "ex": "They are the multiples of 12: 12, 24 and 36."
+    },
+    {
+     "q": "Jumping 8 steps at a time from 0, the 12th landing spot is ___.",
+     "a": "96",
+     "alt": [
+      "ninety-six"
+     ],
+     "ex": "12 × 8 = 96."
+    }
+   ],
+   "sort": {
+    "q": "Sort these numbers by how many factors they have.",
+    "groups": [
+     "Exactly 2 factors",
+     "More than 2 factors"
+    ],
+    "items": [
+     [
+      "11",
+      0
+     ],
+     [
+      "17",
+      0
+     ],
+     [
+      "23",
+      0
+     ],
+     [
+      "29",
+      0
+     ],
+     [
+      "21",
+      1
+     ],
+     [
+      "27",
+      1
+     ],
+     [
+      "33",
+      1
+     ],
+     [
+      "39",
+      1
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "Put these pairs in order by their smallest common multiple: smallest to biggest",
+     "items": [
+      "2 and 3",
+      "4 and 5",
+      "6 and 8",
+      "5 and 7"
+     ]
+    },
+    {
+     "q": "Put these pairs in order by their biggest common factor: smallest to biggest",
+     "items": [
+      "8 and 9",
+      "10 and 15",
+      "12 and 18",
+      "16 and 32"
+     ]
+    }
+   ]
+  }
+ }
+}

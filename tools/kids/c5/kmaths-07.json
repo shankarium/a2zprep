@@ -1,0 +1,890 @@
+{
+ "subject": "kmaths",
+ "chapter": 7,
+ "slug": "measure-math",
+ "title": "Measure Math",
+ "title_en": "Measure Math",
+ "about": "Write measures like 7 cm 3 mm as fractions and decimals, and change metres, kilograms and litres into smaller units.",
+ "learn": [
+  "1 cm = 10 mm, 1 m = 100 cm and 1 km = 1000 m.",
+  "1 kg = 1000 g and 1 litre = 1000 ml.",
+  "7 cm 3 mm = 7 3/10 cm = 7.3 cm.",
+  "5 m 42 cm = 5 42/100 m = 5.42 m, and 6 kg 875 g = 6.875 kg.",
+  "Less than one whole unit gets a 0 in front: 6 mm = 0.6 cm.",
+  "To change to the smaller unit, multiply: 1.25 m = 1.25 × 100 = 125 cm."
+ ],
+ "sources": [
+  "https://www.textbooksall.co.in/2025/05/scert-kerala-std-v-mathematics-new.html",
+  "https://www.textbooksall.co.in/2025/10/scert-kerala-textbooks-solutions-study_30.html",
+  "https://www.hsslive.guru/kerala-syllabus-5th-standard-maths-solutions/",
+  "https://www.hsslive.guru/kerala-syllabus-class-5-maths-chapter-7-solutions/"
+ ],
+ "ncert_note": "NCERT Maths Mela Class 5: Far and Near (ch 5) and Weight and Capacity (ch 8).",
+ "levels": {
+  "easy": {
+   "mcq": [
+    {
+     "q": "How many millimetres make 1 centimetre?",
+     "a": "10",
+     "w": [
+      "100",
+      "1000",
+      "5"
+     ],
+     "ex": "A centimetre is split into 10 small parts, and each part is 1 mm."
+    },
+    {
+     "q": "How many grams make 1 kilogram?",
+     "a": "1000",
+     "w": [
+      "100",
+      "10",
+      "500"
+     ],
+     "ex": "Kilo means thousand, so 1 kg = 1000 g."
+    },
+    {
+     "q": "How many millilitres make 1 litre?",
+     "a": "1000",
+     "w": [
+      "100",
+      "10",
+      "10000"
+     ],
+     "ex": "1 litre = 1000 ml, so 1 ml is 1/1000 of a litre."
+    },
+    {
+     "q": "How many centimetres make 1 metre?",
+     "a": "100",
+     "w": [
+      "10",
+      "1000",
+      "50"
+     ],
+     "ex": "1 m = 100 cm, so 1 cm is 1/100 of a metre."
+    },
+    {
+     "q": "Anu's pencil is 7 cm 3 mm long. How is this written as a decimal?",
+     "a": "7.3 cm",
+     "w": [
+      "73 cm",
+      "7.03 cm",
+      "0.73 cm"
+     ],
+     "ex": "3 mm is 3/10 cm, so 7 cm 3 mm = 7 3/10 cm = 7.3 cm."
+    },
+    {
+     "q": "Which decimal shows 6 mm in centimetres?",
+     "a": "0.6 cm",
+     "w": [
+      "6.0 cm",
+      "0.06 cm",
+      "60 cm"
+     ],
+     "ex": "6 mm is less than 1 cm. It is 6/10 cm, written 0.6 cm."
+    },
+    {
+     "q": "What is 3 kg 500 g in grams?",
+     "a": "3500 g",
+     "w": [
+      "350 g",
+      "3005 g",
+      "35000 g"
+     ],
+     "ex": "3 kg = 3000 g, and 3000 g + 500 g = 3500 g."
+    },
+    {
+     "q": "What is 2 litres in millilitres?",
+     "a": "2000 ml",
+     "w": [
+      "200 ml",
+      "20 ml",
+      "20000 ml"
+     ],
+     "ex": "Each litre is 1000 ml, so 2 litres = 2000 ml."
+    },
+    {
+     "q": "How is 4 m 25 cm written as a decimal?",
+     "a": "4.25 m",
+     "w": [
+      "42.5 m",
+      "4.025 m",
+      "0.425 m"
+     ],
+     "ex": "25 cm is 25/100 m, so 4 m 25 cm = 4 25/100 m = 4.25 m."
+    },
+    {
+     "q": "1 mm is what part of a centimetre?",
+     "a": "1/10 cm",
+     "w": [
+      "1/100 cm",
+      "1/1000 cm",
+      "10 cm"
+     ],
+     "ex": "10 mm make 1 cm, so 1 mm is one tenth of a centimetre."
+    }
+   ],
+   "tf": [
+    {
+     "s": "1 km is the same as 1000 m.",
+     "t": true,
+     "ex": "Kilo means thousand, so 1 km = 1000 m."
+    },
+    {
+     "s": "1 litre is the same as 100 ml.",
+     "t": false,
+     "ex": "1 litre is 1000 ml, not 100 ml."
+    },
+    {
+     "s": "8 cm can be written as 8.0 cm.",
+     "t": true,
+     "ex": "There are no millimetres left over, so we write 0 after the point."
+    },
+    {
+     "s": "5 cm 2 mm is the same as 52 mm.",
+     "t": true,
+     "ex": "5 cm = 50 mm, and 50 mm + 2 mm = 52 mm."
+    },
+    {
+     "s": "1 kg is lighter than 900 g.",
+     "t": false,
+     "ex": "1 kg = 1000 g, which is more than 900 g."
+    },
+    {
+     "s": "3 kg is the same as 300 g.",
+     "t": false,
+     "ex": "3 kg = 3000 g, because each kilogram is 1000 g."
+    },
+    {
+     "s": "2 m is the same as 20 cm.",
+     "t": false,
+     "ex": "2 m = 200 cm, because each metre is 100 cm."
+    },
+    {
+     "s": "1 g is 1/1000 of a kilogram.",
+     "t": true,
+     "ex": "1000 g make 1 kg, so 1 g is one thousandth of a kilogram."
+    }
+   ],
+   "pairs": [
+    [
+     "1 cm",
+     "10 mm"
+    ],
+    [
+     "1 m",
+     "100 cm"
+    ],
+    [
+     "1 km",
+     "1000 m"
+    ],
+    [
+     "1 kg",
+     "1000 g"
+    ],
+    [
+     "1 litre",
+     "1000 ml"
+    ],
+    [
+     "1 mm",
+     "1/10 cm"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "1 metre = ___ centimetres.",
+     "a": "100",
+     "alt": [
+      "100 cm",
+      "hundred"
+     ],
+     "ex": "A metre is 100 centimetres long."
+    },
+    {
+     "q": "1 kilogram = ___ grams.",
+     "a": "1000",
+     "alt": [
+      "1,000",
+      "1000 g"
+     ],
+     "ex": "Kilo means thousand, so 1 kg = 1000 g."
+    },
+    {
+     "q": "9 cm 4 mm = ___ cm",
+     "a": "9.4",
+     "alt": [
+      "9.4 cm"
+     ],
+     "ex": "4 mm is 4/10 cm, so 9 cm 4 mm = 9.4 cm."
+    },
+    {
+     "q": "5 litres = ___ ml",
+     "a": "5000",
+     "alt": [
+      "5,000",
+      "5000 ml"
+     ],
+     "ex": "Each litre is 1000 ml, so 5 litres = 5000 ml."
+    },
+    {
+     "q": "3 mm written as a decimal of a centimetre is ___ cm.",
+     "a": "0.3",
+     "alt": [
+      ".3",
+      "0.3 cm"
+     ],
+     "ex": "3 mm is 3/10 cm, written 0.3 cm."
+    },
+    {
+     "q": "2 km = ___ m",
+     "a": "2000",
+     "alt": [
+      "2,000",
+      "2000 m"
+     ],
+     "ex": "Each kilometre is 1000 m, so 2 km = 2000 m."
+    }
+   ],
+   "sort": {
+    "q": "Sort these into the right basket",
+    "groups": [
+     "Length",
+     "Weight",
+     "Volume"
+    ],
+    "items": [
+     [
+      "millimetre",
+      0
+     ],
+     [
+      "kilometre",
+      0
+     ],
+     [
+      "centimetre",
+      0
+     ],
+     [
+      "metre",
+      0
+     ],
+     [
+      "gram",
+      1
+     ],
+     [
+      "kilogram",
+      1
+     ],
+     [
+      "litre",
+      2
+     ],
+     [
+      "millilitre",
+      2
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "Put these in order: shortest to longest",
+     "items": [
+      "1 mm",
+      "1 cm",
+      "1 m",
+      "1 km"
+     ]
+    },
+    {
+     "q": "Put these in order: lightest to heaviest",
+     "items": [
+      "50 g",
+      "500 g",
+      "1 kg",
+      "5 kg"
+     ]
+    }
+   ]
+  },
+  "medium": {
+   "mcq": [
+    {
+     "q": "What is 2.65 m in centimetres?",
+     "a": "265 cm",
+     "w": [
+      "26.5 cm",
+      "2065 cm",
+      "2650 cm"
+     ],
+     "ex": "2.65 m = 2 m 65 cm, and 200 cm + 65 cm = 265 cm."
+    },
+    {
+     "q": "Which fraction form is the same as 3.18 m?",
+     "a": "3 18/100 m",
+     "w": [
+      "3 18/10 m",
+      "3 18/1000 m",
+      "318/10 m"
+     ],
+     "ex": "Two digits after the point are hundredths, so 3.18 m = 3 18/100 m."
+    },
+    {
+     "q": "Joseph bought 2 kg 350 g of rice. How much is this in kilograms?",
+     "a": "2.35 kg",
+     "w": [
+      "2.035 kg",
+      "23.5 kg",
+      "2.5 kg"
+     ],
+     "ex": "350 g = 350/1000 kg, so 2 kg 350 g = 2.350 kg, which is 2.35 kg."
+    },
+    {
+     "q": "A bottle holds 0.75 litre of water. How many millilitres is that?",
+     "a": "750 ml",
+     "w": [
+      "75 ml",
+      "7500 ml",
+      "7.5 ml"
+     ],
+     "ex": "0.75 litre = 0.750 litre = 750/1000 litre = 750 ml."
+    },
+    {
+     "q": "Which is the decimal form of 9 kg 45 g?",
+     "a": "9.045 kg",
+     "w": [
+      "9.45 kg",
+      "9.405 kg",
+      "94.5 kg"
+     ],
+     "ex": "45 g = 45/1000 kg = 0.045 kg, so 9 kg 45 g = 9.045 kg."
+    },
+    {
+     "q": "Which of these is the same as 1 m 5 cm?",
+     "a": "1.05 m",
+     "w": [
+      "1.5 m",
+      "1.005 m",
+      "15 m"
+     ],
+     "ex": "5 cm = 5/100 m = 0.05 m, so 1 m 5 cm = 1.05 m."
+    },
+    {
+     "q": "What is 650 ml written in litres?",
+     "a": "0.65 litre",
+     "w": [
+      "6.5 litres",
+      "0.065 litre",
+      "65 litres"
+     ],
+     "ex": "650 ml = 650/1000 litre = 0.650 litre, which is 0.65 litre."
+    },
+    {
+     "q": "Appu's school is 2.4 km from home. How many metres is that?",
+     "a": "2400 m",
+     "w": [
+      "240 m",
+      "24 m",
+      "2004 m"
+     ],
+     "ex": "2.4 km = 2 km 400 m, and 2000 m + 400 m = 2400 m."
+    },
+    {
+     "q": "Which measure is the longest?",
+     "a": "1.5 m",
+     "w": [
+      "105 cm",
+      "1 m 9 cm",
+      "148 cm"
+     ],
+     "ex": "1.5 m = 150 cm, which is more than 105 cm, 109 cm and 148 cm."
+    },
+    {
+     "q": "Fathima has 1 kg 200 g of sugar. She uses 700 g. How much is left?",
+     "a": "500 g",
+     "w": [
+      "300 g",
+      "900 g",
+      "1 kg 900 g"
+     ],
+     "ex": "1 kg 200 g = 1200 g, and 1200 g - 700 g = 500 g."
+    }
+   ],
+   "tf": [
+    {
+     "s": "7.5 cm is the same as 75 mm.",
+     "t": true,
+     "ex": "7 cm = 70 mm and 0.5 cm = 5 mm, so 7.5 cm = 75 mm."
+    },
+    {
+     "s": "3.2 kg is the same as 3 kg 20 g.",
+     "t": false,
+     "ex": "0.2 kg = 200 g, so 3.2 kg = 3 kg 200 g."
+    },
+    {
+     "s": "0.5 litre is the same as 500 ml.",
+     "t": true,
+     "ex": "0.5 litre = 5/10 litre = 500/1000 litre = 500 ml."
+    },
+    {
+     "s": "4 m 7 cm is written as 4.7 m.",
+     "t": false,
+     "ex": "7 cm = 7/100 m = 0.07 m, so 4 m 7 cm = 4.07 m."
+    },
+    {
+     "s": "2 3/10 cm is the same as 2.3 cm.",
+     "t": true,
+     "ex": "3/10 is written as .3 after the point, so 2 3/10 cm = 2.3 cm."
+    },
+    {
+     "s": "1250 g is more than 1 kg.",
+     "t": true,
+     "ex": "1 kg = 1000 g, and 1250 g is 250 g more than that."
+    },
+    {
+     "s": "0.09 m is the same as 9 mm.",
+     "t": false,
+     "ex": "0.09 m = 9/100 m = 9 cm, not 9 mm."
+    },
+    {
+     "s": "8.06 litres is the same as 8 litres 600 ml.",
+     "t": false,
+     "ex": "0.06 litre = 60/1000 litre = 60 ml, so 8.06 litres = 8 litres 60 ml."
+    }
+   ],
+   "pairs": [
+    [
+     "3.5 cm",
+     "35 mm"
+    ],
+    [
+     "1.2 m",
+     "120 cm"
+    ],
+    [
+     "2.5 kg",
+     "2500 g"
+    ],
+    [
+     "0.4 litre",
+     "400 ml"
+    ],
+    [
+     "4.75 m",
+     "475 cm"
+    ],
+    [
+     "1.008 kg",
+     "1008 g"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "8 m 6 cm = ___ m",
+     "a": "8.06",
+     "alt": [
+      "8.06 m"
+     ],
+     "ex": "6 cm = 6/100 m = 0.06 m, so 8 m 6 cm = 8.06 m."
+    },
+    {
+     "q": "4.5 litres = ___ ml",
+     "a": "4500",
+     "alt": [
+      "4,500",
+      "4500 ml"
+     ],
+     "ex": "4 litres = 4000 ml and 0.5 litre = 500 ml, so the total is 4500 ml."
+    },
+    {
+     "q": "720 g = ___ kg",
+     "a": "0.72",
+     "alt": [
+      "0.720",
+      ".72",
+      "0.72 kg"
+     ],
+     "ex": "720 g = 720/1000 kg = 0.720 kg, which is 0.72 kg."
+    },
+    {
+     "q": "12 cm 7 mm = ___ mm",
+     "a": "127",
+     "alt": [
+      "127 mm"
+     ],
+     "ex": "12 cm = 120 mm, and 120 mm + 7 mm = 127 mm."
+    },
+    {
+     "q": "3 kg 75 g written as a decimal is ___ kg.",
+     "a": "3.075",
+     "alt": [
+      "3.075 kg"
+     ],
+     "ex": "75 g = 75/1000 kg = 0.075 kg, so the answer is 3.075 kg."
+    },
+    {
+     "q": "In fraction form, 6.25 m is 6 and ___ hundredths of a metre.",
+     "a": "25",
+     "alt": [
+      "twenty-five",
+      "twenty five"
+     ],
+     "ex": "6.25 m = 6 25/100 m, so it is 6 and 25 hundredths."
+    }
+   ],
+   "sort": {
+    "q": "Sort these into the right basket",
+    "groups": [
+     "Same as 1.5 kg",
+     "Same as 1.05 kg"
+    ],
+    "items": [
+     [
+      "1500 g",
+      0
+     ],
+     [
+      "1 kg 500 g",
+      0
+     ],
+     [
+      "1 500/1000 kg",
+      0
+     ],
+     [
+      "1.500 kg",
+      0
+     ],
+     [
+      "1050 g",
+      1
+     ],
+     [
+      "1 kg 50 g",
+      1
+     ],
+     [
+      "1 50/1000 kg",
+      1
+     ],
+     [
+      "1.050 kg",
+      1
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "Put these in order: shortest to longest",
+     "items": [
+      "0.5 m",
+      "75 cm",
+      "1 m 2 cm",
+      "1.2 m"
+     ]
+    },
+    {
+     "q": "Put these in order: least water to most water",
+     "items": [
+      "250 ml",
+      "0.3 litre",
+      "1/2 litre",
+      "0.75 litre"
+     ]
+    }
+   ]
+  },
+  "hard": {
+   "mcq": [
+    {
+     "q": "A ribbon 2.5 m long is cut into 5 equal pieces. How long is each piece?",
+     "a": "50 cm",
+     "w": [
+      "5 cm",
+      "500 cm",
+      "25 cm"
+     ],
+     "ex": "2.5 m = 250 cm, and 250 cm ÷ 5 = 50 cm."
+    },
+    {
+     "q": "Meena has 1.25 kg of beans and 750 g of peas. What is the total weight?",
+     "a": "2 kg",
+     "w": [
+      "8.75 kg",
+      "1.95 kg",
+      "2.5 kg"
+     ],
+     "ex": "1.25 kg = 1250 g. 1250 g + 750 g = 2000 g = 2 kg."
+    },
+    {
+     "q": "A can holds 3.5 litres of milk. Anu pours out 1 litre 750 ml. How much is left?",
+     "a": "1.75 litres",
+     "w": [
+      "2.25 litres",
+      "1.25 litres",
+      "2.75 litres"
+     ],
+     "ex": "3500 ml - 1750 ml = 1750 ml, which is 1.75 litres."
+    },
+    {
+     "q": "Manu walks 1.2 km to school and 1.2 km back each day. How far does Manu walk in 5 days?",
+     "a": "12 km",
+     "w": [
+      "6 km",
+      "2.4 km",
+      "24 km"
+     ],
+     "ex": "Each day Manu walks 2.4 km (2400 m). In 5 days: 2400 m × 5 = 12000 m = 12 km."
+    },
+    {
+     "q": "Which is the decimal form of 25 km 36 m?",
+     "a": "25.036 km",
+     "w": [
+      "25.36 km",
+      "25.306 km",
+      "2.536 km"
+     ],
+     "ex": "36 m = 36/1000 km = 0.036 km, so the answer is 25.036 km."
+    },
+    {
+     "q": "A tailor has 10 m of cloth and cuts 4 pieces of 1.5 m each. How much cloth is left?",
+     "a": "4 m",
+     "w": [
+      "6 m",
+      "8.5 m",
+      "5.5 m"
+     ],
+     "ex": "4 pieces of 1.5 m use 6 m. 10 m - 6 m = 4 m."
+    },
+    {
+     "q": "Joseph is 1.42 m tall. Joseph's sister is 18 cm shorter. How tall is the sister?",
+     "a": "1.24 m",
+     "w": [
+      "1.60 m",
+      "1.34 m",
+      "1.22 m"
+     ],
+     "ex": "1.42 m = 142 cm. 142 cm - 18 cm = 124 cm = 1.24 m."
+    },
+    {
+     "q": "A jug holds 1.5 litres. How many 250 ml glasses can it fill?",
+     "a": "6 glasses",
+     "w": [
+      "5 glasses",
+      "15 glasses",
+      "60 glasses"
+     ],
+     "ex": "1.5 litres = 1500 ml, and 1500 ÷ 250 = 6."
+    },
+    {
+     "q": "A packet of tea weighs 250 g. How much do 6 such packets weigh?",
+     "a": "1.5 kg",
+     "w": [
+      "1.25 kg",
+      "15 kg",
+      "0.15 kg"
+     ],
+     "ex": "250 g × 6 = 1500 g, and 1500 g = 1.5 kg."
+    },
+    {
+     "q": "Which measure is NOT equal to the other three?",
+     "a": "2.05 kg",
+     "w": [
+      "2 kg 500 g",
+      "2500 g",
+      "2 500/1000 kg"
+     ],
+     "ex": "The other three are all 2500 g. But 2.05 kg = 2050 g."
+    }
+   ],
+   "tf": [
+    {
+     "s": "2.5 m and 50 cm together make 3 m.",
+     "t": true,
+     "ex": "2.5 m = 250 cm, and 250 cm + 50 cm = 300 cm = 3 m."
+    },
+    {
+     "s": "Half a kilogram is 0.05 kg.",
+     "t": false,
+     "ex": "Half a kilogram is 500 g, which is 0.5 kg."
+    },
+    {
+     "s": "1 km 5 m written as a decimal is 1.005 km.",
+     "t": true,
+     "ex": "5 m = 5/1000 km = 0.005 km, so 1 km 5 m = 1.005 km."
+    },
+    {
+     "s": "Four packets of 250 g weigh 1 kg together.",
+     "t": true,
+     "ex": "250 g × 4 = 1000 g = 1 kg."
+    },
+    {
+     "s": "0.8 litre is more than 850 ml.",
+     "t": false,
+     "ex": "0.8 litre = 800 ml, which is less than 850 ml."
+    },
+    {
+     "s": "12.3 cm is longer than 125 mm.",
+     "t": false,
+     "ex": "12.3 cm = 123 mm, which is shorter than 125 mm."
+    },
+    {
+     "s": "3 bottles of 750 ml hold more than 2 litres altogether.",
+     "t": true,
+     "ex": "750 ml × 3 = 2250 ml, which is more than 2000 ml."
+    },
+    {
+     "s": "2 kg 8 g is written as 2.8 kg.",
+     "t": false,
+     "ex": "8 g = 8/1000 kg = 0.008 kg, so 2 kg 8 g = 2.008 kg."
+    }
+   ],
+   "pairs": [
+    [
+     "2 km 45 m",
+     "2.045 km"
+    ],
+    [
+     "2 km 450 m",
+     "2.45 km"
+    ],
+    [
+     "7 litres 5 ml",
+     "7.005 litres"
+    ],
+    [
+     "7 litres 50 ml",
+     "7.05 litres"
+    ],
+    [
+     "13 cm 9 mm",
+     "13.9 cm"
+    ],
+    [
+     "4 m 9 cm",
+     "4.09 m"
+    ]
+   ],
+   "fill": [
+    {
+     "q": "4 bottles of 1.25 litres each hold ___ litres in all.",
+     "a": "5",
+     "alt": [
+      "5 litres",
+      "5.0"
+     ],
+     "ex": "1.25 litres = 1250 ml. 1250 ml × 4 = 5000 ml = 5 litres."
+    },
+    {
+     "q": "A 3 m rope is cut into 4 equal pieces. Each piece is ___ cm long.",
+     "a": "75",
+     "alt": [
+      "75 cm"
+     ],
+     "ex": "3 m = 300 cm, and 300 cm ÷ 4 = 75 cm."
+    },
+    {
+     "q": "Ravi weighs 32.5 kg and Ravi's bag weighs 3.5 kg. Together they weigh ___ kg.",
+     "a": "36",
+     "alt": [
+      "36 kg",
+      "36.0"
+     ],
+     "ex": "32.5 kg + 3.5 kg = 36 kg (32500 g + 3500 g = 36000 g)."
+    },
+    {
+     "q": "1.2 km is ___ m more than 950 m.",
+     "a": "250",
+     "alt": [
+      "250 m"
+     ],
+     "ex": "1.2 km = 1200 m, and 1200 m - 950 m = 250 m."
+    },
+    {
+     "q": "2 litres - 650 ml = ___ ml",
+     "a": "1350",
+     "alt": [
+      "1,350",
+      "1350 ml"
+     ],
+     "ex": "2 litres = 2000 ml, and 2000 ml - 650 ml = 1350 ml."
+    },
+    {
+     "q": "Ten 100 g packets of biscuits weigh ___ kg.",
+     "a": "1",
+     "alt": [
+      "1 kg",
+      "one",
+      "1.0"
+     ],
+     "ex": "100 g × 10 = 1000 g, which is 1 kg."
+    }
+   ],
+   "sort": {
+    "q": "Sort these into the right basket",
+    "groups": [
+     "More than 1 kg",
+     "Less than 1 kg"
+    ],
+    "items": [
+     [
+      "1.05 kg",
+      0
+     ],
+     [
+      "1010 g",
+      0
+     ],
+     [
+      "1 kg 1 g",
+      0
+     ],
+     [
+      "1.5 kg",
+      0
+     ],
+     [
+      "0.95 kg",
+      1
+     ],
+     [
+      "999 g",
+      1
+     ],
+     [
+      "0.105 kg",
+      1
+     ],
+     [
+      "850 g",
+      1
+     ]
+    ]
+   },
+   "order": [
+    {
+     "q": "Put these in order: lightest to heaviest",
+     "items": [
+      "0.305 kg",
+      "350 g",
+      "0.53 kg",
+      "3.05 kg"
+     ]
+    },
+    {
+     "q": "Put these in order: shortest to longest",
+     "items": [
+      "2.09 m",
+      "2 m 19 cm",
+      "2.2 m",
+      "2 m 25 cm",
+      "2.5 m"
+     ]
+    }
+   ]
+  }
+ }
+}

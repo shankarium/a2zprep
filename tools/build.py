@@ -3708,6 +3708,13 @@ def build_kids():
                      '{COVERS}': f"<p>{p['covers']}</p>", '{OTHER}': links, '{VER}': ver, '{SKILLS}': kh + '\n' + rd('skills/' + p['js'] + '.js')}.items():
             h = h.replace(k, v)
         put(path, h.replace('<!--HEAD-->', head(path, html.escape(p['title']))))
+    # Class 5 learning games for every NCERT and Kerala SCERT chapter: tools/kids/k5pages.py, data in tools/kids/c5/
+    for f in ('k5.css', 'k5.js'):
+        shutil.copy(os.path.join(KD, f), os.path.join(ROOT, 'kids', f))
+    k5v = hashlib.md5((rd('kids.css') + rd('k5.css') + rd('k5.js')).encode()).hexdigest()[:8]
+    spec = importlib.util.spec_from_file_location('k5pages', os.path.join(KD, 'k5pages.py')); k5 = importlib.util.module_from_spec(spec); spec.loader.exec_module(k5)
+    for path, h in k5.pages(os.path.join(KD, 'c5'), k5v):
+        put(path, h.replace('<!--HEAD-->', head(path, re.search(r'<title>(.*?)</title>', h).group(1))))
 
 
 # ---------------------------------------------------------------- LATEST JOBS + CURRENT AFFAIRS
