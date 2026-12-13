@@ -1,0 +1,1971 @@
+{
+ "class": "11",
+ "subject": "phy",
+ "meta": {
+  "study": {
+   "class": "Class 11 (Kerala Plus One)",
+   "stream": "Science",
+   "subject": "Physics",
+   "boards": [
+    "Kerala DHSE (SCERT)",
+    "NCERT / CBSE"
+   ],
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "kerala_dhse": {
+     "theory_te": 60,
+     "continuous_evaluation_ce": 20,
+     "practical": 20,
+     "total": 100,
+     "duration_hours": 2,
+     "cool_off_time_minutes": 15,
+     "question_sections": {
+      "1_mark": "Attempt 5 out of 7",
+      "2_mark": "Attempt 5 out of 7",
+      "3_mark": "Attempt 6 out of 7",
+      "4_mark": "Attempt 3 out of 4",
+      "5_mark": "Attempt 3 out of 4"
+     }
+    },
+    "ncert_cbse": {
+     "theory": 70,
+     "practical": 30,
+     "total": 100,
+     "duration_hours": 3
+    }
+   }
+  },
+  "bank": {
+   "class": "Class 11 (Kerala Plus One)",
+   "subject": "Physics",
+   "purpose": "Comprehensive Exam Question Bank with Elaborate Solutions (6 Exam Patterns per Chapter)",
+   "boards": [
+    "Kerala DHSE (Annual, Model, Improvement, Christmas)",
+    "CBSE / NCERT (Annual, SQP)"
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "Units and Measurement",
+   "titles": {
+    "study": "Units and Measurement",
+    "bank": "Units and Measurement"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Physical Quantities and SI Units",
+     "explanation": "A physical quantity is any property of a material or system that can be measured and expressed as a number and a unit (Q = n * u). The International System of Units (SI) defines seven base quantities: Length (metre, m), Mass (kilogram, kg), Time (second, s), Electric Current (ampere, A), Thermodynamic Temperature (kelvin, K), Amount of Substance (mole, mol), and Luminous Intensity (candela, cd), along with two additional dimensionless units (formerly called supplementary units): plane angle (radian, rad) and solid angle (steradian, sr).",
+     "key_points": [
+      "Derived units are formed by combining base units (e.g., force in N = kg·m·s^-2).",
+      "SI is coherent, rational, and metric (decimal multiples)."
+     ]
+    },
+    {
+     "topic": "Significant Figures",
+     "explanation": "Significant figures indicate the precision of a measurement, consisting of all reliably known digits plus the first uncertain digit.",
+     "key_points": [
+      "All non-zero digits are significant.",
+      "Zeros between two non-zero digits are significant (e.g., 2005 has 4 SF).",
+      "Leading zeros to the left of the first non-zero digit are not significant (e.g., 0.0045 has 2 SF).",
+      "Trailing zeros in a number with a decimal point are significant (e.g., 2.500 has 4 SF).",
+      "In addition/subtraction, retain as many decimal places as the number with the least decimal places; in multiplication/division, retain as many significant figures as the number with the least significant figures."
+     ]
+    },
+    {
+     "topic": "Dimensional Analysis and Principle of Homogeneity",
+     "explanation": "Dimensions of a physical quantity are the powers to which the base quantities (M, L, T, A, K, mol, cd) are raised to represent that quantity. According to the Principle of Homogeneity, only quantities with identical dimensions can be added, subtracted, or equated.",
+     "key_points": [
+      "Applications: (1) Checking dimensional correctness of equations, (2) Deducing relations among physical quantities, (3) Converting units from one system to another.",
+      "Limitations: Cannot determine dimensionless constants, cannot handle trigonometric/logarithmic/exponential functions, and cannot distinguish between quantities having the same dimensions (e.g., work and torque)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Plane angle",
+     "formula": "theta = ds / r",
+     "si_unit": "radian (rad)"
+    },
+    {
+     "name": "Solid angle",
+     "formula": "Omega = dA / r^2",
+     "si_unit": "steradian (sr)"
+    },
+    {
+     "name": "Unit conversion",
+     "formula": "n2 = n1 * (M1/M2)^a * (L1/L2)^b * (T1/T2)^c",
+     "si_unit": "dimensionless"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the expression for time period T of a simple pendulum using dimensional analysis",
+     "steps": [
+      "Assume T depends on mass m, length l, and acceleration due to gravity g: T = k * m^a * l^b * g^c.",
+      "Write dimensions on both sides: [M^0 L^0 T^1] = [M]^a [L]^b [L T^-2]^c = [M^a L^(b+c) T^(-2c)].",
+      "Equate exponents: a = 0; b + c = 0; -2c = 1 => c = -1/2, b = 1/2.",
+      "Substitute back: T = k * sqrt(l / g). Experimentally k = 2*pi, so T = 2*pi*sqrt(l/g)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE / NCERT",
+     "question": "Write the dimensional formula of Universal Gravitational Constant (G).",
+     "answer": "From F = G*m1*m2/r^2, G = F*r^2/(m1*m2). [G] = [M L T^-2][L^2]/[M^2] = [M^-1 L^3 T^-2].",
+     "id": "c11_phy-1-S1"
+    },
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "State the number of significant figures in: (a) 0.007 m^2 (b) 2.64 x 10^24 kg (c) 0.2370 g/cm^3 (d) 6.320 J.",
+     "answer": "(a) 1 (leading zeros are not significant); (b) 3 (powers of 10 are not counted); (c) 4 (trailing zero after decimal is significant); (d) 4.",
+     "id": "c11_phy-1-S2"
+    },
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Check the dimensional correctness of the equation (1/2)mv^2 = mgh.",
+     "answer": "LHS: [m v^2] = [M] [L T^-1]^2 = [M L^2 T^-2] (1/2 is dimensionless). RHS: [m g h] = [M] [L T^-2] [L] = [M L^2 T^-2]. Since [LHS] = [RHS], the equation is dimensionally correct.",
+     "id": "c11_phy-1-S3"
+    },
+    {
+     "marks": 4,
+     "source": "Kerala DHSE / NCERT",
+     "question": "In van der Waals equation (P + a/V^2)(V - b) = RT, find the dimensions of constants a and b.",
+     "answer": "By the principle of homogeneity, a/V^2 must have the same dimensions as pressure P. [P] = [M L^-1 T^-2] and [V] = [L^3]. Thus [a] = [P][V^2] = [M L^-1 T^-2][L^6] = [M L^5 T^-2]. Similarly, b is subtracted from volume V, so [b] = [V] = [L^3].",
+     "id": "c11_phy-1-S4"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "SI Units & Dimensions",
+     "question": "Write two physical quantities that have no dimensions but have units.",
+     "detailed_answer": "Plane angle (radian, rad) and solid angle (steradian, sr) are dimensionless quantities because they are ratios of like dimensions (arc/radius and area/radius^2), yet they have SI units (radian and steradian, formerly called supplementary units).",
+     "id": "c11_phy-1-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Significant Figures",
+     "question": "The length and breadth of a rectangular sheet are 16.2 cm and 10.1 cm respectively. Find its area to the correct number of significant figures.",
+     "detailed_answer": "Area = 16.2 * 10.1 = 163.62 cm^2. Since both measurements have 3 significant figures, the result must be rounded to 3 significant figures: 164 cm^2.",
+     "id": "c11_phy-1-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Dimensional Analysis",
+     "question": "Check whether the equation T = 2*pi*sqrt(l/g) is dimensionally correct.",
+     "detailed_answer": "LHS: [T] = [M^0 L^0 T^1]. RHS: 2*pi is dimensionless; [l/g]^(1/2) = ([L]/[L T^-2])^(1/2) = [T^2]^(1/2) = [T^1]. Since [LHS] = [RHS], the equation is dimensionally correct.",
+     "id": "c11_phy-1-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Unit Conversion",
+     "question": "Convert 1 Joule into ergs using dimensional analysis.",
+     "detailed_answer": "Energy has dimensions [M L^2 T^-2]. Using n2 = n1 * (M1/M2)^1 * (L1/L2)^2 * (T1/T2)^-2: n2 = 1 * (1000 g / 1 g)^1 * (100 cm / 1 cm)^2 * (1 s / 1 s)^-2 = 10^3 * 10^4 = 10^7 ergs.",
+     "id": "c11_phy-1-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "Deducing Relations",
+     "question": "The centripetal force F acting on a particle moving uniformly in a circle depends on its mass m, velocity v, and radius r. Derive the expression for F using dimensional analysis.",
+     "detailed_answer": "Let F = k * m^a * v^b * r^c. Writing dimensions: [M^1 L^1 T^-2] = [M]^a [L T^-1]^b [L]^c = [M^a L^(b+c) T^-b]. Equating powers: a = 1; -b = -2 => b = 2; b + c = 1 => 2 + c = 1 => c = -1. Thus F = k * m * v^2 / r. Experimentally k = 1, so F = mv^2/r.",
+     "id": "c11_phy-1-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Principle of Homogeneity",
+     "question": "If velocity v = A*t + B/(t + C), where t is time, find the dimensions of A, B, and C.",
+     "detailed_answer": "C is added to time t, so [C] = [T]. Each term equals velocity [L T^-1]. Thus [A*t] = [L T^-1] => [A] = [L T^-2]. Also [B/(t+C)] = [L T^-1] => [B]/[T] = [L T^-1] => [B] = [L].",
+     "id": "c11_phy-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Motion in a Straight Line",
+   "titles": {
+    "study": "Motion in a Straight Line",
+    "bank": "Motion in a Straight Line"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Position, Path Length, and Displacement",
+     "explanation": "Path length (distance) is the total length of the actual path traversed by an object (scalar, always >= 0). Displacement is the shortest directed distance between initial and final positions (vector, can be positive, negative, or zero).",
+     "key_points": [
+      "|Displacement| <= Distance.",
+      "Equality holds only when motion is along a straight line without reversal."
+     ]
+    },
+    {
+     "topic": "Velocity and Acceleration",
+     "explanation": "Average velocity is displacement divided by time interval (v_avg = Delta x / Delta t = (x2 - x1)/(t2 - t1)). Instantaneous velocity is v = dx/dt (slope of position-time graph). Acceleration is the rate of change of velocity: a = dv/dt = d^2x/dt^2 (slope of velocity-time graph).",
+     "key_points": [
+      "Area under the v-t graph gives displacement.",
+      "Area under the a-t graph gives change in velocity."
+     ]
+    },
+    {
+     "topic": "Kinematic Equations for Uniformly Accelerated Motion",
+     "explanation": "When acceleration 'a' is constant, motion is governed by three primary kinematic equations plus the equation for distance in the nth second.",
+     "key_points": [
+      "Valid only when acceleration is constant in both magnitude and direction."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "First equation of motion",
+     "formula": "v = u + a*t",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Second equation of motion",
+     "formula": "s = u*t + (1/2)*a*t^2",
+     "si_unit": "m"
+    },
+    {
+     "name": "Third equation of motion",
+     "formula": "v^2 = u^2 + 2*a*s",
+     "si_unit": "m^2/s^2"
+    },
+    {
+     "name": "Distance in nth second",
+     "formula": "s_n = u + (a/2)*(2n - 1)",
+     "si_unit": "m"
+    },
+    {
+     "name": "Stopping distance",
+     "formula": "d_s = u^2 / (2*a)",
+     "si_unit": "m"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the three kinematic equations using velocity-time graph (and calculus)",
+     "steps": [
+      "Graphical: Consider a body with initial velocity u at t=0 and final velocity v at time t moving with uniform acceleration a.",
+      "Slope of v-t line: a = (v - u)/t => v = u + at.",
+      "Displacement s = Area under v-t trapezium = (1/2)*(u + v)*t. Substitute v = u + at => s = ut + (1/2)at^2.",
+      "Substitute t = (v - u)/a into s = (1/2)*(u + v)*t => s = (v^2 - u^2)/(2a) => v^2 = u^2 + 2as."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "Can a body have zero velocity and still be accelerating? Give an example.",
+     "answer": "Yes. At the highest point of a body thrown vertically upward, instantaneous velocity is zero, but acceleration is g (9.8 m/s^2) downward.",
+     "id": "c11_phy-2-S1"
+    },
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "A car moves first half of a distance with speed 40 km/h and second half with 60 km/h. Find its average speed.",
+     "answer": "For equal distances, v_avg = 2*v1*v2 / (v1 + v2) = (2 * 40 * 60) / (40 + 60) = 4800 / 100 = 48 km/h.",
+     "id": "c11_phy-2-S2"
+    },
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Draw the position-time and velocity-time graphs for a body thrown vertically upward and returning to the thrower's hand.",
+     "answer": "x-t graph is a downward-opening parabola starting at (0,0), peaking at t = u/g, and returning to x=0 at t = 2u/g. v-t graph is a straight line with negative slope (-g), starting at +u, crossing zero at t = u/g, and ending at -u at t = 2u/g.",
+     "id": "c11_phy-2-S3"
+    },
+    {
+     "marks": 5,
+     "source": "NCERT",
+     "question": "A ball is thrown vertically upwards with a velocity of 20 m/s from the top of a multistorey building of height 25 m. (a) How high will the ball rise? (b) How long will it be before the ball hits the ground? (Take g = 10 m/s^2).",
+     "answer": "(a) Taking upward as positive: u = +20 m/s, a = -10 m/s^2, v = 0 at max height. Using v^2 = u^2 + 2as: 0 = 400 - 20*h => h = 20 m above the building top. (b) Net displacement s = -25 m. Using s = ut + (1/2)at^2: -25 = 20t - 5t^2 => t^2 - 4t - 5 = 0 => (t - 5)(t + 1) = 0. Since t > 0, t = 5 s.",
+     "id": "c11_phy-2-S4"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "v-t Graph",
+     "question": "What does the area under a velocity-time graph represent?",
+     "detailed_answer": "The area under a velocity-time graph over a given time interval represents the net displacement of the object during that interval.",
+     "id": "c11_phy-2-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Average Velocity",
+     "question": "A car travels from A to B at 40 km/h and returns from B to A at 60 km/h. Calculate its average speed and average velocity.",
+     "detailed_answer": "Let distance AB = d. Total distance = 2d; total time = d/40 + d/60 = 5d/120 = d/24 h. Average speed = 2d / (d/24) = 48 km/h. Since the car returns to A, net displacement = 0, so average velocity = 0.",
+     "id": "c11_phy-2-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Kinematic Equations",
+     "question": "Derive v^2 = u^2 + 2as using calculus.",
+     "detailed_answer": "Acceleration a = dv/dt = (dv/dx)*(dx/dt) = v*(dv/dx). Separating variables: v dv = a dx. Integrating from u to v and 0 to s: [v^2/2]_u^v = a*[x]_0^s => (v^2 - u^2)/2 = a*s => v^2 = u^2 + 2as.",
+     "id": "c11_phy-2-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Free Fall",
+     "question": "A stone is dropped from a balloon rising with a constant velocity of 10 m/s at a height of 75 m. Find the time taken by the stone to reach the ground (g = 10 m/s^2).",
+     "detailed_answer": "Taking upward as positive: u = +10 m/s, a = -10 m/s^2, s = -75 m. Using s = ut + (1/2)at^2: -75 = 10t - 5t^2 => t^2 - 2t - 15 = 0 => (t - 5)(t + 3) = 0. Since t > 0, t = 5 s.",
+     "id": "c11_phy-2-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 5,
+     "topic": "Relative Motion & Graphs",
+     "question": "A jet airplane travelling at 500 km/h ejects its products of combustion at 1500 km/h relative to the jet plane. What is the speed of the products of combustion with respect to an observer on the ground?",
+     "detailed_answer": "Let v_J = +500 km/h (forward). Velocity of exhaust relative to jet: v_EJ = v_E - v_J = -1500 km/h (backward). Therefore v_E = v_J + v_EJ = 500 + (-1500) = -1000 km/h. Speed w.r.t. ground observer is 1000 km/h in the direction opposite to the jet's motion.",
+     "id": "c11_phy-2-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Case-Based",
+     "marks": 3,
+     "topic": "Stopping Distance",
+     "question": "A car moving at 72 km/h is brought to rest in 40 m by applying brakes. Calculate the retardation and the time taken to stop.",
+     "detailed_answer": "u = 72 * (5/18) = 20 m/s, v = 0, s = 40 m. Using v^2 = u^2 + 2as: 0 = 400 + 80a => a = -5 m/s^2 (retardation = 5 m/s^2). Using v = u + at: 0 = 20 - 5t => t = 4 s.",
+     "id": "c11_phy-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Motion in a Plane",
+   "titles": {
+    "study": "Motion in a Plane",
+    "bank": "Motion in a Plane"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 5,
+   "concepts": [
+    {
+     "topic": "Scalars and Vectors",
+     "explanation": "Scalars have magnitude only (mass, time, speed). Vectors have both magnitude and direction and obey the triangle/parallelogram law of vector addition (displacement, velocity, force).",
+     "key_points": [
+      "Unit vector: A_hat = A / |A|.",
+      "Parallelogram law resultant: R = sqrt(A^2 + B^2 + 2AB cos(theta)), direction tan(alpha) = (B sin(theta)) / (A + B cos(theta))."
+     ]
+    },
+    {
+     "topic": "Projectile Motion",
+     "explanation": "An object thrown into space with an initial velocity u at angle theta to the horizontal moves under gravity alone. Horizontal motion has zero acceleration (vx = u cos(theta) = constant), while vertical motion has uniform downward acceleration g.",
+     "key_points": [
+      "Path of a projectile is a parabola: y = x tan(theta) - (g x^2)/(2 u^2 cos^2(theta)).",
+      "Maximum horizontal range occurs at theta = 45 degrees.",
+      "Same horizontal range is obtained for complementary angles theta and (90 - theta)."
+     ]
+    },
+    {
+     "topic": "Uniform Circular Motion",
+     "explanation": "Motion of an object in a circular path at constant speed. Though speed is constant, velocity direction changes continuously, producing centripetal acceleration directed toward the centre.",
+     "key_points": [
+      "v = r * omega",
+      "Centripetal acceleration a_c = v^2 / r = r * omega^2."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Time of flight (projectile)",
+     "formula": "T = 2*u*sin(theta) / g",
+     "si_unit": "s"
+    },
+    {
+     "name": "Maximum height",
+     "formula": "H = u^2*sin^2(theta) / (2*g)",
+     "si_unit": "m"
+    },
+    {
+     "name": "Horizontal range",
+     "formula": "R = u^2*sin(2*theta) / g",
+     "si_unit": "m"
+    },
+    {
+     "name": "Centripetal acceleration",
+     "formula": "a_c = v^2 / r = omega^2 * r",
+     "si_unit": "m/s^2"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Show that the path of a projectile is a parabola",
+     "steps": [
+      "Along x-axis: x = (u cos theta) * t => t = x / (u cos theta).",
+      "Along y-axis: y = (u sin theta) * t - (1/2) * g * t^2.",
+      "Substitute t: y = x tan theta - [g / (2 u^2 cos^2 theta)] * x^2.",
+      "This is of the form y = ax - bx^2, which is the equation of a parabola."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "At what angle of projection is the horizontal range equal to maximum height?",
+     "answer": "R = H => (u^2 * 2 sin theta cos theta)/g = (u^2 sin^2 theta)/(2g) => tan theta = 4 => theta = tan^-1(4) ≈ 76 degrees.",
+     "id": "c11_phy-3-S1"
+    },
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "Rain is falling vertically with a speed of 30 m/s. A woman rides a bicycle with a speed of 10 m/s in the north to south direction. In which direction should she hold her umbrella?",
+     "answer": "Relative velocity of rain w.r.t. woman: v_rw = v_r - v_w. tan(theta) = v_w / v_r = 10 / 30 = 1/3 => theta = tan^-1(1/3) ≈ 18.4 degrees with the vertical towards the south (direction of motion).",
+     "id": "c11_phy-3-S2"
+    },
+    {
+     "marks": 4,
+     "source": "Kerala DHSE",
+     "question": "A cricket ball is thrown at a speed of 28 m/s in a direction 30 degrees above the horizontal. Calculate (a) maximum height, (b) time taken to return to the same level, and (c) horizontal range. (g = 9.8 m/s^2).",
+     "answer": "(a) H = (28^2 * sin^2 30) / (2 * 9.8) = (784 * 0.25) / 19.6 = 10 m. (b) T = (2 * 28 * sin 30) / 9.8 = 28 / 9.8 = 2.86 s. (c) R = (28^2 * sin 60) / 9.8 = (784 * 0.866) / 9.8 = 69.28 m.",
+     "id": "c11_phy-3-S3"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Projectile Motion",
+     "question": "What is the velocity and acceleration of a projectile at its highest point?",
+     "detailed_answer": "At the highest point, vertical velocity is zero, so total velocity is u cos(theta) horizontally; acceleration remains g (9.8 m/s^2) vertically downward.",
+     "id": "c11_phy-3-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Vector Addition",
+     "question": "Find the angle between two vectors A and B if |A + B| = |A - B|.",
+     "detailed_answer": "Squaring both sides: A^2 + B^2 + 2AB cos(theta) = A^2 + B^2 - 2AB cos(theta) => 4AB cos(theta) = 0 => cos(theta) = 0 => theta = 90 degrees.",
+     "id": "c11_phy-3-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Time of Flight & Range",
+     "question": "Derive expressions for time of flight and horizontal range of a projectile fired at angle theta with velocity u.",
+     "detailed_answer": "Vertical motion: y = (u sin theta)t - (1/2)gt^2. At t = T, y = 0 => T = 2u sin(theta)/g. Horizontal range R = (u cos theta)*T = (u^2 * 2 sin theta cos theta)/g = u^2 sin(2*theta)/g.",
+     "id": "c11_phy-3-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Projectile Numerical",
+     "question": "A projectile is fired with speed 40 m/s at 30 degrees above horizontal. Find its maximum height and horizontal range (g = 10 m/s^2).",
+     "detailed_answer": "H = u^2 sin^2(30) / (2g) = (1600 * 0.25) / 20 = 20 m. R = u^2 sin(60) / g = (1600 * 0.866) / 10 = 138.56 m.",
+     "id": "c11_phy-3-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "Uniform Circular Motion",
+     "question": "Derive the expression for centripetal acceleration a_c = v^2 / r for a particle in uniform circular motion.",
+     "detailed_answer": "Consider a particle moving on a circle of radius r with constant speed v. In small time dt, it moves through angle dtheta = ds/r. The velocity vector rotates by dtheta, so |dv| = v * dtheta. Thus a_c = |dv|/dt = v*(dtheta/dt) = v*omega. Since omega = v/r, a_c = v^2/r, directed radially inward.",
+     "id": "c11_phy-3-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Relative Velocity in 2D",
+     "question": "A swimmer can swim at 4 km/h in still water. He wants to cross a 1 km wide river flowing at 3 km/h directly to the opposite point. In what direction must he swim?",
+     "detailed_answer": "To reach directly opposite, horizontal component of swimmer's velocity must cancel river flow: v_s sin(theta) = v_r => 4 sin(theta) = 3 => sin(theta) = 3/4 = 0.75 => theta = sin^-1(0.75) ≈ 48.6 degrees upstream with the normal to the bank.",
+     "id": "c11_phy-3-B6"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Laws of Motion",
+   "titles": {
+    "study": "Laws of Motion",
+    "bank": "Laws of Motion"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 6,
+   "concepts": [
+    {
+     "topic": "Newton's Three Laws of Motion",
+     "explanation": "First Law (Law of Inertia): A body remains at rest or in uniform motion unless acted upon by an external unbalanced force. Second Law: Rate of change of linear momentum is directly proportional to the applied force (F = dp/dt = ma). Third Law: To every action, there is an equal and opposite reaction (F_AB = -F_BA).",
+     "key_points": [
+      "Mass is a measure of inertia.",
+      "Impulse J = F * dt = dp (change in momentum)."
+     ]
+    },
+    {
+     "topic": "Conservation of Linear Momentum",
+     "explanation": "If no external net force acts on an isolated system, the total linear momentum of the system remains constant (p_initial = p_final).",
+     "key_points": [
+      "Explains recoil of a gun: M*V + m*v = 0 => V = -m*v/M.",
+      "Explains rocket propulsion and collisions."
+     ]
+    },
+    {
+     "topic": "Friction and Circular Motion on Roads",
+     "explanation": "Friction opposes relative motion between surfaces in contact. Static friction f_s <= mu_s * N (self-adjusting up to limiting friction); kinetic friction f_k = mu_k * N (mu_k < mu_s). Banking of roads raises the outer edge by angle theta so a component of normal reaction provides centripetal force.",
+     "key_points": [
+      "Angle of friction = angle of repose: mu_s = tan(theta).",
+      "Maximum safe speed on level circular road: v_max = sqrt(mu_s * r * g)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Newton's Second Law",
+     "formula": "F = dp/dt = m*a",
+     "si_unit": "N"
+    },
+    {
+     "name": "Impulse",
+     "formula": "J = F_avg * dt = m*(v - u)",
+     "si_unit": "N·s or kg·m/s"
+    },
+    {
+     "name": "Limiting static friction",
+     "formula": "f_max = mu_s * N",
+     "si_unit": "N"
+    },
+    {
+     "name": "Max speed on banked road (with friction)",
+     "formula": "v_max = sqrt(r*g*(mu_s + tan(theta)) / (1 - mu_s*tan(theta)))",
+     "si_unit": "m/s"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the expression for maximum safe speed of a car on a banked curved road",
+     "steps": [
+      "Resolve Normal reaction N and friction f along vertical and horizontal (radial) axes.",
+      "Vertical equilibrium: N cos(theta) = mg + f sin(theta) => N(cos theta - mu_s sin theta) = mg.",
+      "Horizontal centripetal force: N sin(theta) + f cos(theta) = m v_max^2 / r => N(sin theta + mu_s cos theta) = m v_max^2 / r.",
+      "Divide the two equations to eliminate N and m: v_max = sqrt(r*g*(mu_s + tan theta)/(1 - mu_s tan theta)). Without friction (optimum speed), v_0 = sqrt(r*g*tan theta)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "Why does a cricketer lower his hands while catching a fast-moving ball?",
+     "answer": "By increasing the time interval (dt) over which the ball's momentum drops to zero, the impulsive force F = dp/dt on the hands is reduced, preventing injury.",
+     "id": "c11_phy-4-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A bullet of mass 0.04 kg moving with a speed of 90 m/s enters a heavy wooden block and is stopped after a distance of 60 cm. What is the average resistive force exerted by the block on the bullet?",
+     "answer": "u = 90 m/s, v = 0, s = 0.6 m, m = 0.04 kg. Using v^2 = u^2 + 2as: 0 = 8100 + 2*a*(0.6) => a = -6750 m/s^2. Resistive force F = m*|a| = 0.04 * 6750 = 270 N.",
+     "id": "c11_phy-4-S2"
+    },
+    {
+     "marks": 5,
+     "source": "Kerala DHSE",
+     "question": "State the law of conservation of linear momentum and prove it using Newton's second and third laws. A shell of mass 0.02 kg is fired by a gun of mass 100 kg. If the muzzle speed of the shell is 80 m/s, what is the recoil speed of the gun?",
+     "answer": "Proof: For two colliding bodies A and B, F_AB = -F_BA (3rd law). Thus dp_A/dt = -dp_B/dt => d(p_A + p_B)/dt = 0 => p_A + p_B = constant. Numerical: m*v + M*V = 0 => V = -(0.02 * 80) / 100 = -0.016 m/s (opposite to shell).",
+     "id": "c11_phy-4-S3"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Impulse",
+     "question": "Define impulse and state its SI unit.",
+     "detailed_answer": "Impulse is the product of large force and the short time interval for which it acts, equal to change in momentum: J = F*dt = dp. SI unit: N·s (or kg·m/s).",
+     "id": "c11_phy-4-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Friction",
+     "question": "Why is pulling a lawn roller easier than pushing it?",
+     "detailed_answer": "While pulling at angle theta, the vertical component F sin(theta) acts upward, reducing normal reaction (N = mg - F sin theta) and hence reducing friction. While pushing, F sin(theta) acts downward, increasing N and friction.",
+     "id": "c11_phy-4-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Conservation of Momentum",
+     "question": "State and prove the law of conservation of linear momentum using Newton's laws.",
+     "detailed_answer": "Statement: Total linear momentum of an isolated system remains constant if net external force is zero. Proof: For two interacting bodies A and B, F_AB = -F_BA (3rd law). By 2nd law, dp_A/dt = -dp_B/dt => d(p_A + p_B)/dt = 0 => p_A + p_B = constant.",
+     "id": "c11_phy-4-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Recoil of Gun",
+     "question": "A 4 kg rifle fires a 50 g bullet with a velocity of 400 m/s. Calculate the recoil velocity of the rifle.",
+     "detailed_answer": "By conservation of momentum: M*V + m*v = 0 => 4*V + 0.05*400 = 0 => 4V = -20 => V = -5 m/s (5 m/s backward).",
+     "id": "c11_phy-4-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 5,
+     "topic": "Banked Road",
+     "question": "Obtain the expression for maximum safe speed of a vehicle on a banked circular road of radius r and banking angle theta, with coefficient of friction mu_s.",
+     "detailed_answer": "Resolving normal force N and friction f: N cos(theta) = mg + f sin(theta) and N sin(theta) + f cos(theta) = mv^2/r. Substituting f = mu_s * N at maximum speed and dividing gives v_max = sqrt(r*g*(mu_s + tan theta)/(1 - mu_s tan theta)).",
+     "id": "c11_phy-4-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Connected Bodies",
+     "question": "Two masses 8 kg and 12 kg are connected at the two ends of a light inextensible string passing over a frictionless pulley. Find the acceleration of the masses and tension in the string (g = 10 m/s^2).",
+     "detailed_answer": "a = (m2 - m1)*g / (m1 + m2) = (12 - 8)*10 / (8 + 12) = 40 / 20 = 2 m/s^2. Tension T = 2*m1*m2*g / (m1 + m2) = 2*8*12*10 / 20 = 96 N.",
+     "id": "c11_phy-4-B6"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Work, Energy and Power",
+   "titles": {
+    "study": "Work, Energy and Power",
+    "bank": "Work, Energy and Power"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Work and Work-Energy Theorem",
+     "explanation": "Work done by a constant force is W = F · d = F d cos(theta). For a variable force, W = integral(F · dx). The Work-Energy Theorem states that the change in kinetic energy of a particle equals the work done on it by the net force: dK = W_net.",
+     "key_points": [
+      "Work is zero when force is perpendicular to displacement (theta = 90 deg), e.g., centripetal force.",
+      "1 kWh = 3.6 x 10^6 J."
+     ]
+    },
+    {
+     "topic": "Conservative Forces and Potential Energy",
+     "explanation": "A force is conservative if work done by it depends only on initial and final positions (zero in a closed loop), e.g., gravity and spring force. Potential energy U is defined for conservative forces as F = -dU/dx. Total mechanical energy E = K + U is conserved under conservative forces.",
+     "key_points": [
+      "Spring potential energy U = (1/2) k x^2.",
+      "Non-conservative forces (e.g., friction) dissipate mechanical energy as heat."
+     ]
+    },
+    {
+     "topic": "Collisions",
+     "explanation": "In all collisions, total linear momentum is conserved. In elastic collisions, kinetic energy is also conserved (e = 1). In inelastic collisions, some kinetic energy is lost (0 <= e < 1). In perfectly inelastic collisions, colliding bodies stick together (e = 0).",
+     "key_points": [
+      "In 1D elastic collision of equal masses, velocities are exchanged."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Kinetic Energy",
+     "formula": "K = (1/2)*m*v^2 = p^2 / (2*m)",
+     "si_unit": "J"
+    },
+    {
+     "name": "Spring Potential Energy",
+     "formula": "U_s = (1/2)*k*x^2",
+     "si_unit": "J"
+    },
+    {
+     "name": "Instantaneous Power",
+     "formula": "P = dW/dt = F · v",
+     "si_unit": "Watt (W)"
+    },
+    {
+     "name": "1D Elastic Collision final velocities",
+     "formula": "v1 = [(m1-m2)u1 + 2*m2*u2]/(m1+m2)",
+     "si_unit": "m/s"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Prove conservation of mechanical energy for a freely falling body",
+     "steps": [
+      "At height H (point A, v=0): K_A = 0, U_A = mgH => E_A = mgH.",
+      "At point B after falling distance x: v^2 = 2gx => K_B = (1/2)m(2gx) = mgx; U_B = mg(H-x) => E_B = mgx + mg(H-x) = mgH.",
+      "At ground (point C, x=H): v^2 = 2gH => K_C = mgH, U_C = 0 => E_C = mgH. Thus E_A = E_B = E_C."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "If the linear momentum of a body increases by 20%, what is the percentage increase in its kinetic energy?",
+     "answer": "K = p^2/(2m). New p' = 1.2p => K' = (1.2)^2 K = 1.44 K. Percentage increase = 44%.",
+     "id": "c11_phy-5-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A pump on the ground floor of a building can pump up water to fill a tank of volume 30 m^3 in 15 min. If the tank is 40 m above the ground, and the efficiency of the pump is 30%, how much electric power is consumed by the pump? (g = 9.8 m/s^2, density = 1000 kg/m^3).",
+     "answer": "Mass m = 30 * 1000 = 30,000 kg. Time t = 15 * 60 = 900 s. Output power P_out = mgh/t = (30000 * 9.8 * 40) / 900 = 13,066.7 W. Efficiency = P_out / P_in = 0.30 => P_in = 13,066.7 / 0.30 = 43,555.6 W ≈ 43.6 kW.",
+     "id": "c11_phy-5-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Zero Work",
+     "question": "Give an example where work done by a force on a moving body is zero.",
+     "detailed_answer": "Work done by centripetal force on a body in uniform circular motion is zero because force is always perpendicular to displacement (cos 90 = 0).",
+     "id": "c11_phy-5-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Work-Energy Theorem",
+     "question": "State and prove the work-energy theorem for a constant force.",
+     "detailed_answer": "The work done by the net force equals the change in kinetic energy. From v^2 - u^2 = 2as, multiply by m/2: (1/2)mv^2 - (1/2)mu^2 = m*a*s = F*s = W.",
+     "id": "c11_phy-5-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Spring Potential Energy",
+     "question": "Derive an expression for the potential energy of a stretched spring.",
+     "detailed_answer": "Restoring force F = -kx. External force F_ext = +kx. Work done in stretching by x: W = integral_0^x kx dx = (1/2)kx^2. This is stored as elastic potential energy U = (1/2)kx^2.",
+     "id": "c11_phy-5-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Power",
+     "question": "An elevator of mass 1800 kg moves up with constant speed 2 m/s against a frictional force of 4000 N. Find the minimum power delivered by the motor (g = 10 m/s^2).",
+     "detailed_answer": "Downward force = mg + f = 1800*10 + 4000 = 22,000 N. Power P = F * v = 22000 * 2 = 44,000 W = 44 kW.",
+     "id": "c11_phy-5-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 5,
+     "topic": "Elastic Collision",
+     "question": "Show that in a one-dimensional elastic collision of two bodies of equal mass, they exchange their velocities.",
+     "detailed_answer": "Conservation of momentum: m u1 + m u2 = m v1 + m v2 => u1 + u2 = v1 + v2. Conservation of KE: u1^2 + u2^2 = v1^2 + v2^2. Using relative velocity of approach = separation: u1 - u2 = v2 - v1. Adding gives v2 = u1, and subtracting gives v1 = u2.",
+     "id": "c11_phy-5-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Conservation of Energy",
+     "question": "A block of mass 2 kg moving at 4 m/s collides with a spring of spring constant k = 200 N/m. Find the maximum compression of the spring.",
+     "detailed_answer": "By conservation of energy: (1/2)mv^2 = (1/2)kx^2 => 2 * 16 = 200 * x^2 => x^2 = 32/200 = 0.16 => x = 0.4 m.",
+     "id": "c11_phy-5-B6"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "System of Particles and Rotational Motion",
+   "titles": {
+    "study": "System of Particles and Rotational Motion",
+    "bank": "System of Particles and Rotational Motion"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 5,
+   "concepts": [
+    {
+     "topic": "Centre of Mass (COM)",
+     "explanation": "The point where the entire mass of a system can be assumed to be concentrated for translational motion: R_com = sum(m_i * r_i) / M. If no external force acts, COM moves with constant velocity.",
+     "key_points": [
+      "COM of a uniform rod lies at its geometric midpoint."
+     ]
+    },
+    {
+     "topic": "Torque and Angular Momentum",
+     "explanation": "Torque (moment of force) tau = r x F = I * alpha. Angular momentum L = r x p = I * omega. Newton's second law for rotation: tau_ext = dL/dt. If tau_ext = 0, angular momentum L is conserved (I_1 * omega_1 = I_2 * omega_2).",
+     "key_points": [
+      "Right-hand rule gives the direction of tau and L."
+     ]
+    },
+    {
+     "topic": "Moment of Inertia and Theorems",
+     "explanation": "Moment of inertia I = sum(m_i * r_i^2) is the rotational analogue of mass. Radius of gyration k satisfies I = M * k^2.",
+     "key_points": [
+      "Perpendicular Axes Theorem (planar lamina): I_z = I_x + I_y.",
+      "Parallel Axes Theorem (any body): I = I_com + M * d^2.",
+      "Ring (about centre): MR^2; Disc: (1/2)MR^2; Solid sphere: (2/5)MR^2; Hollow sphere: (2/3)MR^2; Rod (about centre): ML^2/12."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Torque",
+     "formula": "tau = r * F * sin(theta) = I * alpha",
+     "si_unit": "N·m"
+    },
+    {
+     "name": "Angular momentum",
+     "formula": "L = I * omega = m * v * r * sin(theta)",
+     "si_unit": "kg·m^2/s"
+    },
+    {
+     "name": "Rotational Kinetic Energy",
+     "formula": "K_rot = (1/2) * I * omega^2",
+     "si_unit": "J"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Establish the relation between torque and angular momentum",
+     "steps": [
+      "L = r x p.",
+      "Differentiate w.r.t. time: dL/dt = (dr/dt x p) + (r x dp/dt).",
+      "Since dr/dt = v and p = mv, v x mv = 0.",
+      "By Newton's second law, dp/dt = F_ext. Therefore, dL/dt = r x F_ext = tau_ext."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "Why are door handles placed near the outer edge away from the hinges?",
+     "answer": "To maximize the perpendicular distance r from the axis of rotation, so a smaller force F produces the required torque (tau = r*F).",
+     "id": "c11_phy-6-S1"
+    },
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Find the moment of inertia of a uniform disc of mass M and radius R about a tangent in its plane.",
+     "answer": "Moment of inertia about a diameter I_d = (1/4)MR^2. Using the parallel axes theorem for a tangent parallel to the diameter at distance R: I = I_d + MR^2 = (1/4)MR^2 + MR^2 = (5/4)MR^2.",
+     "id": "c11_phy-6-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Moment of Inertia",
+     "question": "Write the SI unit and dimensional formula of Moment of Inertia.",
+     "detailed_answer": "SI unit: kg·m^2. Dimensional formula: [M L^2 T^0].",
+     "id": "c11_phy-6-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Angular Momentum Conservation",
+     "question": "Why does a ballet dancer spin faster when she folds her arms?",
+     "detailed_answer": "Folding arms decreases her moment of inertia I. Since no external torque acts, angular momentum L = I*omega remains conserved, so angular speed omega increases.",
+     "id": "c11_phy-6-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Theorems of Moment of Inertia",
+     "question": "State the parallel axes theorem and perpendicular axes theorem.",
+     "detailed_answer": "Parallel axes theorem: I = I_com + M*d^2 (valid for any body). Perpendicular axes theorem: I_z = I_x + I_y (valid only for planar laminas).",
+     "id": "c11_phy-6-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Centre of Mass",
+     "question": "Two particles of masses 2 kg and 4 kg are placed at x = 1 m and x = 4 m respectively. Find the position of their centre of mass.",
+     "detailed_answer": "X_com = (m1*x1 + m2*x2) / (m1 + m2) = (2*1 + 4*4) / (2 + 4) = 18 / 6 = 3 m.",
+     "id": "c11_phy-6-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 5,
+     "topic": "Torque & Angular Momentum",
+     "question": "Define torque and angular momentum. Derive the relation tau = dL/dt and state the law of conservation of angular momentum.",
+     "detailed_answer": "Torque tau = r x F; Angular momentum L = r x p. Differentiating L w.r.t. t: dL/dt = (dr/dt x p) + (r x dp/dt) = (v x mv) + (r x F) = 0 + tau = tau. If tau_ext = 0, dL/dt = 0 => L = constant.",
+     "id": "c11_phy-6-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Rotational Dynamics",
+     "question": "A solid cylinder of mass 20 kg rotates about its axis with angular speed 100 rad/s. Radius is 0.25 m. Find its rotational kinetic energy.",
+     "detailed_answer": "I = (1/2)MR^2 = 0.5 * 20 * (0.25)^2 = 0.625 kg·m^2. K_rot = (1/2)I*omega^2 = 0.5 * 0.625 * (100)^2 = 3125 J.",
+     "id": "c11_phy-6-B6"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Gravitation",
+   "titles": {
+    "study": "Gravitation",
+    "bank": "Gravitation"
+   },
+   "part": "Part I",
+   "kerala_dhse_marks_weightage": 5,
+   "concepts": [
+    {
+     "topic": "Kepler's Laws and Newton's Universal Law of Gravitation",
+     "explanation": "Kepler's Laws: (1) Law of Orbits (elliptical with Sun at one focus), (2) Law of Areas (dA/dt = L/(2m) = constant, consequence of angular momentum conservation), (3) Law of Periods (T^2 proportional to a^3). Newton's Law: F = G*m1*m2 / r^2, where G = 6.67 x 10^-11 N·m^2/kg^2.",
+     "key_points": [
+      "g at surface: g = GM/R^2 ≈ 9.8 m/s^2."
+     ]
+    },
+    {
+     "topic": "Variation of g with Altitude and Depth",
+     "explanation": "Acceleration due to gravity decreases both with height h above the surface and depth d below the surface, reaching zero at the centre of the Earth.",
+     "key_points": [
+      "At height h << R: g(h) = g*(1 - 2h/R).",
+      "At depth d: g(d) = g*(1 - d/R)."
+     ]
+    },
+    {
+     "topic": "Escape Speed and Orbital Speed",
+     "explanation": "Escape speed is the minimum speed required to project a body from Earth's surface so it escapes Earth's gravitational field (v_e = sqrt(2gR) ≈ 11.2 km/s). Orbital speed of a satellite very close to Earth is v_o = sqrt(gR) ≈ 7.92 km/s.",
+     "key_points": [
+      "v_e = sqrt(2) * v_o.",
+      "Total energy of an orbiting satellite: E = -GMm / (2r)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Universal Gravitational Constant",
+     "formula": "G = 6.67 x 10^-11",
+     "si_unit": "N·m^2/kg^2"
+    },
+    {
+     "name": "Gravitational Potential Energy",
+     "formula": "U = -G*M*m / r",
+     "si_unit": "J"
+    },
+    {
+     "name": "Escape speed",
+     "formula": "v_e = sqrt(2*G*M / R) = sqrt(2*g*R)",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Orbital speed",
+     "formula": "v_o = sqrt(G*M / (R + h))",
+     "si_unit": "m/s"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the expression for escape speed from Earth's surface",
+     "steps": [
+      "Total mechanical energy on Earth's surface: E_i = (1/2) m v_e^2 - GMm/R.",
+      "At infinity, minimum kinetic energy and potential energy are both zero: E_f = 0.",
+      "By conservation of energy: (1/2) m v_e^2 - GMm/R = 0 => v_e = sqrt(2GM/R) = sqrt(2gR)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "Does escape velocity depend on the mass of the projected body?",
+     "answer": "No. v_e = sqrt(2GM/R) depends only on the mass and radius of the planet, not the mass of the projected body.",
+     "id": "c11_phy-7-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "At what height above the Earth's surface does the value of g reduce to 1/4th of its value on the surface?",
+     "answer": "g(h) = g * R^2 / (R + h)^2. Given g(h) = g/4 => R^2 / (R + h)^2 = 1/4 => R / (R + h) = 1/2 => R + h = 2R => h = R (≈ 6400 km).",
+     "id": "c11_phy-7-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Kepler's Laws",
+     "question": "Which physical quantity is conserved in Kepler's second law of planetary motion?",
+     "detailed_answer": "Angular momentum (L) of the planet about the Sun is conserved, because gravitational force is central (zero torque).",
+     "id": "c11_phy-7-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Variation of g",
+     "question": "Where does a body weigh more: at the poles or at the equator? Why?",
+     "detailed_answer": "At the poles, because Earth's polar radius is smaller than equatorial radius (g = GM/R^2) and there is no centrifugal reduction due to Earth's rotation at the poles.",
+     "id": "c11_phy-7-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Variation of g with Depth",
+     "question": "Derive an expression for acceleration due to gravity at a depth d below Earth's surface.",
+     "detailed_answer": "At depth d, only the inner sphere of radius (R - d) attracts the mass: M' = (4/3)*pi*(R-d)^3*rho. Thus g(d) = G*M'/(R-d)^2 = (4/3)*pi*G*rho*(R-d) = g*(1 - d/R).",
+     "id": "c11_phy-7-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Escape Speed",
+     "question": "Derive the expression for escape velocity from Earth's surface and calculate its value.",
+     "detailed_answer": "Setting total energy on surface equal to zero at infinity: (1/2)mv_e^2 - GMm/R = 0 => v_e = sqrt(2GM/R) = sqrt(2gR) = sqrt(2 * 9.8 * 6.4e6) ≈ 11.2 km/s.",
+     "id": "c11_phy-7-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Long Answer",
+     "marks": 5,
+     "topic": "Orbital Speed & Energy",
+     "question": "Derive expressions for orbital velocity and total energy of a satellite orbiting at height h above Earth.",
+     "detailed_answer": "Equating gravitational force to centripetal force: GMm/(R+h)^2 = mv_o^2/(R+h) => v_o = sqrt(GM/(R+h)). Kinetic energy K = GMm/(2(R+h)); Potential energy U = -GMm/(R+h). Total energy E = K + U = -GMm/(2(R+h)).",
+     "id": "c11_phy-7-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Kepler's Third Law",
+     "question": "A Saturn year is 29.5 times the Earth year. How far is Saturn from the Sun if Earth is 1.5 x 10^8 km away from the Sun?",
+     "detailed_answer": "By Kepler's 3rd law, (T_s / T_e)^2 = (r_s / r_e)^3 => r_s = r_e * (29.5)^(2/3) = 1.5e8 * 9.54 = 1.43 x 10^9 km.",
+     "id": "c11_phy-7-B6"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Mechanical Properties of Solids",
+   "titles": {
+    "study": "Mechanical Properties of Solids",
+    "bank": "Mechanical Properties of Solids"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 2,
+   "concepts": [
+    {
+     "topic": "Stress, Strain, and Hooke's Law",
+     "explanation": "Stress = Restoring Force / Area (F/A, unit N/m^2 or Pa). Strain = Change in dimension / Original dimension (dimensionless). Within the proportional limit, Hooke's Law states Stress is directly proportional to Strain: Stress / Strain = E (Modulus of Elasticity).",
+     "key_points": [
+      "Three moduli: Young's modulus (Y) for tensile/compressive, Shear modulus (G) for shape, Bulk modulus (B) for volume.",
+      "Compressibility k = 1/B."
+     ]
+    },
+    {
+     "topic": "Elastic Potential Energy in a Stretched Wire",
+     "explanation": "Work done in stretching a wire is stored as elastic potential energy. Energy density u = (1/2) * stress * strain = (1/2) * Y * strain^2.",
+     "key_points": [
+      "Steel is more elastic than rubber because Young's modulus of steel is much greater than that of rubber."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Young's Modulus",
+     "formula": "Y = (F * L) / (A * dL)",
+     "si_unit": "Pa (N/m^2)"
+    },
+    {
+     "name": "Bulk Modulus",
+     "formula": "B = -P * V / dV",
+     "si_unit": "Pa"
+    },
+    {
+     "name": "Poisson's Ratio",
+     "formula": "sigma = lateral strain / longitudinal strain",
+     "si_unit": "dimensionless"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive elastic potential energy per unit volume of a stretched wire",
+     "steps": [
+      "Force for small extension l: F = (Y A l) / L.",
+      "Work done to stretch from 0 to dL: W = integral_0^dL (Y A l / L) dl = (1/2) * (Y A / L) * dL^2.",
+      "Energy per unit volume u = W / (A*L) = (1/2) * Y * (dL/L)^2 = (1/2) * stress * strain."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why are bridges declared unsafe after long use?",
+     "answer": "Due to repeated alternating stresses over a long period, the bridge material suffers elastic fatigue, losing its elastic strength and risking permanent deformation or fracture.",
+     "id": "c11_phy-8-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A steel wire of length 4.7 m and cross-sectional area 3.0 x 10^-5 m^2 stretches by the same amount as a copper wire of length 3.5 m and cross-sectional area 4.0 x 10^-5 m^2 under a given load. What is the ratio of Young's modulus of steel to that of copper?",
+     "answer": "Since F and dL are equal: Y_s / Y_c = (L_s / A_s) / (L_c / A_c) = (4.7 / 3.0e-5) * (4.0e-5 / 3.5) = (4.7 * 4.0) / (3.0 * 3.5) = 18.8 / 10.5 ≈ 1.79.",
+     "id": "c11_phy-8-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Elasticity",
+     "question": "Which is more elastic: steel or rubber? Why?",
+     "detailed_answer": "Steel, because Young's modulus (stress/strain) of steel is much greater than that of rubber for the same applied stress.",
+     "id": "c11_phy-8-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Hooke's Law",
+     "question": "State Hooke's law and draw the stress-strain curve for a metal wire.",
+     "detailed_answer": "Within the proportional limit, stress is directly proportional to strain (Stress/Strain = Modulus of Elasticity). The curve is linear up to the proportional limit, followed by elastic limit, yield point, ultimate tensile strength, and fracture point.",
+     "id": "c11_phy-8-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Young's Modulus",
+     "question": "A structural steel rod has radius 10 mm and length 1.0 m. A 100 kN force stretches it along its length. Calculate the stress and elongation (Y = 2.0 x 10^11 N/m^2).",
+     "detailed_answer": "A = pi * (0.01)^2 = 3.14e-4 m^2. Stress = F/A = 10^5 / 3.14e-4 = 3.18 x 10^8 N/m^2. Elongation dL = (Stress * L)/Y = (3.18e8 * 1.0) / 2.0e11 = 1.59 x 10^-3 m = 1.59 mm.",
+     "id": "c11_phy-8-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Bulk Modulus",
+     "question": "Define Bulk modulus and compressibility. Why are solids less compressible than gases?",
+     "detailed_answer": "Bulk modulus B = -P / (dV/V); Compressibility k = 1/B. Solids have very strong intermolecular forces and closely packed atoms, giving a high B and very small k.",
+     "id": "c11_phy-8-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Elastic Potential Energy",
+     "question": "Derive the formula for elastic potential energy stored per unit volume of a stretched wire.",
+     "detailed_answer": "Work done dW = F dl = (Y A l / L) dl. Integrating from 0 to dL gives W = (1/2)(Y A / L) dL^2. Energy density u = W / (AL) = (1/2) * Y * (dL/L)^2 = (1/2) * stress * strain.",
+     "id": "c11_phy-8-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Shear Modulus",
+     "question": "A square lead slab of side 50 cm and thickness 10 cm is subjected to a shearing force of 9.0 x 10^4 N on its narrow face. How much will the upper edge be displaced? (G = 5.6 x 10^9 Pa).",
+     "detailed_answer": "Area of narrow face A = 0.50 * 0.10 = 0.05 m^2. Shear stress = 9.0e4 / 0.05 = 1.8 x 10^6 Pa. Displacement dx = (Shear stress * L)/G = (1.8e6 * 0.50) / 5.6e9 = 1.6 x 10^-4 m = 0.16 mm.",
+     "id": "c11_phy-8-B6"
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "title": "Mechanical Properties of Fluids",
+   "titles": {
+    "study": "Mechanical Properties of Fluids",
+    "bank": "Mechanical Properties of Fluids"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 7,
+   "concepts": [
+    {
+     "topic": "Pascal's Law and Hydrostatic Pressure",
+     "explanation": "Pressure at depth h in a fluid of density rho is P = P_0 + rho * g * h. Pascal's Law states that pressure applied to an enclosed incompressible fluid is transmitted undiminished to every part of the fluid and container walls (basis of hydraulic lift and brakes).",
+     "key_points": [
+      "Gauge pressure = P - P_0 = rho * g * h."
+     ]
+    },
+    {
+     "topic": "Bernoulli's Principle and Equation of Continuity",
+     "explanation": "Equation of Continuity (conservation of mass): A1 * v1 = A2 * v2. Bernoulli's Principle (conservation of energy for streamline, incompressible, non-viscous flow): P + (1/2)*rho*v^2 + rho*g*h = constant.",
+     "key_points": [
+      "Applications: Venturimeter, atomizer/sprayer, dynamic lift on an aircraft wing (aerofoil), Torricelli's law (v = sqrt(2gh))."
+     ]
+    },
+    {
+     "topic": "Viscosity, Stokes' Law, and Surface Tension",
+     "explanation": "Viscosity is internal fluid friction: F = -eta * A * (dv/dx). Stokes' law for a sphere of radius r moving at speed v: F = 6 * pi * eta * r * v. Surface tension S = F / L = Surface Energy / Area. Excess pressure inside a liquid drop is 2S/R, and inside a soap bubble is 4S/R.",
+     "key_points": [
+      "Capillary rise: h = 2*S*cos(theta) / (r*rho*g)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Terminal velocity",
+     "formula": "v_t = (2 * r^2 * (rho - sigma) * g) / (9 * eta)",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Bernoulli's equation",
+     "formula": "P + (1/2)*rho*v^2 + rho*g*h = constant",
+     "si_unit": "Pa"
+    },
+    {
+     "name": "Capillary rise",
+     "formula": "h = 2*S*cos(theta) / (r*rho*g)",
+     "si_unit": "m"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the expression for capillary rise",
+     "steps": [
+      "Upward force due to surface tension along circumference 2*pi*r: F_up = S cos(theta) * 2*pi*r.",
+      "Weight of liquid column of height h and radius r: W = (pi * r^2 * h) * rho * g.",
+      "At equilibrium, F_up = W => 2*pi*r*S*cos(theta) = pi*r^2*h*rho*g => h = 2*S*cos(theta) / (r*rho*g)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "Why are small rain drops spherical?",
+     "answer": "Due to surface tension, a liquid tends to minimize its surface area for a given volume; a sphere has the minimum surface area for a given volume.",
+     "id": "c11_phy-9-S1"
+    },
+    {
+     "marks": 4,
+     "source": "Kerala DHSE / NCERT",
+     "question": "State Bernoulli's theorem. In a hydraulic lift, the small piston has area 5 cm^2 and the large piston has area 200 cm^2. What force must be applied on the small piston to lift a car of mass 1200 kg?",
+     "answer": "Bernoulli's theorem: For streamline flow of an ideal fluid, sum of pressure energy, kinetic energy, and potential energy per unit volume is constant. Numerical: F1/A1 = F2/A2 => F1 = (1200 * 9.8) * (5 / 200) = 11760 * 0.025 = 294 N.",
+     "id": "c11_phy-9-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Pascal's Law",
+     "question": "Name two devices that work on Pascal's law.",
+     "detailed_answer": "Hydraulic lift and hydraulic brakes.",
+     "id": "c11_phy-9-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Surface Tension",
+     "question": "Why is it easier to wash clothes with hot soap solution than cold water?",
+     "detailed_answer": "Both heating and adding soap reduce the surface tension of water, allowing it to wet fabric pores more effectively and remove dirt.",
+     "id": "c11_phy-9-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Excess Pressure",
+     "question": "Derive the expression for excess pressure inside a liquid drop of radius R.",
+     "detailed_answer": "If radius increases by dR, work done = P_ex * 4*pi*R^2 * dR. Increase in surface area = 8*pi*R*dR, so increase in surface energy = S * 8*pi*R*dR. Equating both gives P_ex = 2S / R.",
+     "id": "c11_phy-9-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Bernoulli's Theorem",
+     "question": "State and prove Bernoulli's principle for streamline flow of an ideal fluid.",
+     "detailed_answer": "Statement: P + (1/2)rho*v^2 + rho*g*h = constant. Proof: Using work-energy theorem on a fluid element of mass dm moving from (P1, v1, h1) to (P2, v2, h2): Net pressure work (P1 - P2)*dV = change in KE + change in PE = (1/2)dm(v2^2 - v1^2) + dm*g*(h2 - h1). Dividing by dV gives P1 + (1/2)rho*v1^2 + rho*g*h1 = P2 + (1/2)rho*v2^2 + rho*g*h2.",
+     "id": "c11_phy-9-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Terminal Velocity",
+     "question": "Calculate the terminal velocity of a raindrop of radius 0.3 mm falling through air. (rho_water = 1000 kg/m^3, eta_air = 1.8 x 10^-5 Pa·s, g = 9.8 m/s^2, neglect air density).",
+     "detailed_answer": "v_t = (2 * r^2 * rho * g) / (9 * eta) = (2 * (3e-4)^2 * 1000 * 9.8) / (9 * 1.8e-5) = (2 * 9e-8 * 9800) / 1.62e-4 = 1.764e-3 / 1.62e-4 ≈ 10.89 m/s.",
+     "id": "c11_phy-9-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Capillary Rise",
+     "question": "Water rises to a height of 10 cm in a capillary tube. If the tube is tilted at 60 degrees to the vertical, what will be the length of the water column in the tube?",
+     "detailed_answer": "Vertical height h remains constant (10 cm). Length along tilted tube L = h / cos(60) = 10 / 0.5 = 20 cm.",
+     "id": "c11_phy-9-B6"
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "title": "Thermal Properties of Matter",
+   "titles": {
+    "study": "Thermal Properties of Matter",
+    "bank": "Thermal Properties of Matter"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 3,
+   "concepts": [
+    {
+     "topic": "Thermal Expansion",
+     "explanation": "Matter expands on heating: Linear (dL = alpha * L * dT), Area (dA = beta * A * dT), Volume (dV = gamma * V * dT). For isotropic solids, alpha : beta : gamma = 1 : 2 : 3.",
+     "key_points": [
+      "Anomalous expansion of water: water has maximum density at 4 degrees C."
+     ]
+    },
+    {
+     "topic": "Calorimetry, Latent Heat, and Heat Transfer",
+     "explanation": "Specific heat capacity c = Q / (m * dT). Latent heat L = Q / m (heat absorbed/released during phase change at constant temperature). Heat transfer occurs via Conduction (H = k*A*dT/dx), Convection, and Radiation (Stefan-Boltzmann Law: H = e*sigma*A*T^4; Wien's Law: lambda_m * T = constant).",
+     "key_points": [
+      "Newton's Law of Cooling: -dT/dt proportional to (T - T_0) for small temperature differences."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Relation between expansion coefficients",
+     "formula": "gamma = 3*alpha, beta = 2*alpha",
+     "si_unit": "K^-1"
+    },
+    {
+     "name": "Stefan-Boltzmann Law",
+     "formula": "H = e * sigma * A * T^4 (sigma = 5.67e-8)",
+     "si_unit": "W"
+    },
+    {
+     "name": "Thermal conduction",
+     "formula": "H = k * A * (T1 - T2) / L",
+     "si_unit": "W"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive gamma = 3*alpha for a solid cube",
+     "steps": [
+      "Consider a cube of side L and volume V = L^3.",
+      "On heating by dT, new side L' = L(1 + alpha*dT).",
+      "V' = L'^3 = L^3 (1 + alpha*dT)^3 ≈ V(1 + 3*alpha*dT) neglecting higher powers of alpha.",
+      "Comparing with V' = V(1 + gamma*dT), we get gamma = 3*alpha."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why does water in deep lakes remain liquid below ice in winter?",
+     "answer": "Water has maximum density at 4 degrees C. As surface water cools below 4 degrees C, it becomes less dense and stays at the top, forming an insulating ice layer while 4 degrees C water remains at the bottom.",
+     "id": "c11_phy-10-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "Calculate the heat required to convert 3 kg of ice at -12 degrees C to steam at 100 degrees C. (c_ice = 2100 J/kg·K, L_f = 3.35e5 J/kg, c_water = 4186 J/kg·K, L_v = 2.256e6 J/kg).",
+     "answer": "Q1 (ice -12 to 0 C) = 3 * 2100 * 12 = 75,600 J. Q2 (melt at 0 C) = 3 * 3.35e5 = 1,005,000 J. Q3 (water 0 to 100 C) = 3 * 4186 * 100 = 1,255,800 J. Q4 (boil at 100 C) = 3 * 2.256e6 = 6,768,000 J. Total Q = 9,104,400 J ≈ 9.10 MJ.",
+     "id": "c11_phy-10-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Wien's Law",
+     "question": "State Wien's displacement law.",
+     "detailed_answer": "The wavelength corresponding to maximum spectral emission of a blackbody is inversely proportional to its absolute temperature: lambda_m * T = b (2.9 x 10^-3 m·K).",
+     "id": "c11_phy-10-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Latent Heat",
+     "question": "Why do steam burns cause more severe injury than boiling water burns at 100 degrees C?",
+     "detailed_answer": "Steam at 100 degrees C carries an extra 2.256 x 10^6 J/kg of latent heat of vaporization compared to boiling water at 100 degrees C, releasing far more heat upon condensing on skin.",
+     "id": "c11_phy-10-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Thermal Expansion",
+     "question": "A brass rod of length 50 cm and diameter 3.0 mm is joined to a steel rod of the same length and diameter at 40 degrees C. What is the change in length of the combined rod at 250 degrees C? (alpha_brass = 2.0e-5 /K, alpha_steel = 1.2e-5 /K).",
+     "detailed_answer": "dT = 250 - 40 = 210 K. dL_brass = 50 * 2.0e-5 * 210 = 0.21 cm. dL_steel = 50 * 1.2e-5 * 210 = 0.126 cm. Total change = 0.21 + 0.126 = 0.336 cm.",
+     "id": "c11_phy-10-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Newton's Law of Cooling",
+     "question": "State Newton's law of cooling. A pan filled with hot food cools from 94 C to 86 C in 2 minutes when room temperature is 20 C. How long will it take to cool from 71 C to 69 C?",
+     "detailed_answer": "Average excess temp 1: (94+86)/2 - 20 = 70 C; rate = 8/2 = 4 C/min => 4 = K * 70 => K = 4/70. Average excess temp 2: (71+69)/2 - 20 = 50 C. Time t = dT / (K * 50) = 2 / ((4/70)*50) = 0.7 min = 42 s.",
+     "id": "c11_phy-10-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Thermal Conduction",
+     "question": "An iron bar (L1 = 0.1 m, A1 = 0.02 m^2, K1 = 79 W/m·K) and a brass bar (L2 = 0.1 m, A2 = 0.02 m^2, K2 = 109 W/m·K) are soldered end to end. Free ends are at 373 K and 273 K. Find the junction temperature.",
+     "detailed_answer": "At steady state, H1 = H2 => K1*(373 - T) = K2*(T - 273) (since L and A are equal). 79*(373 - T) = 109*(T - 273) => 29467 - 79T = 109T - 29757 => 188T = 59224 => T = 315.02 K.",
+     "id": "c11_phy-10-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Radiation",
+     "question": "Why are white clothes preferred in summer and dark clothes in winter?",
+     "detailed_answer": "White surfaces reflect most incident thermal radiation (poor absorbers), keeping cool in summer, while dark surfaces absorb most thermal radiation, keeping warm in winter.",
+     "id": "c11_phy-10-B6"
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "title": "Thermodynamics",
+   "titles": {
+    "study": "Thermodynamics",
+    "bank": "Thermodynamics"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Zeroth and First Laws of Thermodynamics",
+     "explanation": "Zeroth Law defines thermal equilibrium and temperature. First Law (conservation of energy): dQ = dU + dW = dU + P*dV, where dQ is heat supplied, dU is change in internal energy, and dW is work done by the system.",
+     "key_points": [
+      "Mayer's Relation for ideal gas: C_p - C_v = R.",
+      "Internal energy U of an ideal gas depends only on temperature T."
+     ]
+    },
+    {
+     "topic": "Thermodynamic Processes",
+     "explanation": "Isothermal (T = constant, PV = constant, dU = 0, dQ = dW); Adiabatic (dQ = 0, PV^gamma = constant, dW = -dU); Isochoric (V = constant, dW = 0, dQ = dU); Isobaric (P = constant, dW = P*dV).",
+     "key_points": [
+      "Adiabatic curve is steeper than isothermal curve by factor gamma."
+     ]
+    },
+    {
+     "topic": "Second Law of Thermodynamics",
+     "explanation": "Kelvin-Planck statement: No process is possible whose sole result is absorption of heat from a reservoir and complete conversion into work. Clausius statement: Heat cannot flow spontaneously from a colder body to a hotter body without external work.",
+     "key_points": [
+      "Carnot efficiency: eta = 1 - T2 / T1."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Work in isothermal process",
+     "formula": "W = n*R*T * ln(V2 / V1)",
+     "si_unit": "J"
+    },
+    {
+     "name": "Work in adiabatic process",
+     "formula": "W = n*R*(T1 - T2) / (gamma - 1)",
+     "si_unit": "J"
+    },
+    {
+     "name": "Mayer's relation",
+     "formula": "C_p - C_v = R",
+     "si_unit": "J/(mol·K)"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive work done during an isothermal expansion of an ideal gas",
+     "steps": [
+      "W = integral_{V1}^{V2} P dV.",
+      "Since PV = nRT, substitute P = nRT / V.",
+      "At constant T: W = nRT * integral_{V1}^{V2} (1/V) dV = nRT * ln(V2/V1) = 2.303 * nRT * log10(V2/V1)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why is C_p greater than C_v for a gas?",
+     "answer": "At constant volume, all supplied heat raises internal energy (temperature). At constant pressure, part of the supplied heat is used to do external work of expansion in addition to raising internal energy by the same amount.",
+     "id": "c11_phy-11-S1"
+    },
+    {
+     "marks": 4,
+     "source": "NCERT",
+     "question": "A steam engine delivers 5.4 x 10^8 J of work per minute and services 3.6 x 10^9 J of heat per minute from its boiler. What is the efficiency of the engine? How much heat is wasted per minute?",
+     "answer": "Efficiency eta = W / Q1 = (5.4e8) / (3.6e9) = 0.15 = 15%. Heat wasted Q2 = Q1 - W = 3.6e9 - 0.54e9 = 3.06 x 10^9 J per minute.",
+     "id": "c11_phy-11-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Zeroth Law",
+     "question": "Which thermodynamic variable is defined by the Zeroth Law of Thermodynamics?",
+     "detailed_answer": "Temperature.",
+     "id": "c11_phy-11-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Isothermal vs Adiabatic",
+     "question": "Write two differences between isothermal and adiabatic processes.",
+     "detailed_answer": "1. Isothermal occurs at constant temperature (dU=0); Adiabatic occurs with no heat exchange (dQ=0). 2. Isothermal obeys PV = constant (slow); Adiabatic obeys PV^gamma = constant (fast).",
+     "id": "c11_phy-11-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Mayer's Relation",
+     "question": "Derive Mayer's relation C_p - C_v = R for an ideal gas.",
+     "detailed_answer": "For 1 mole at constant volume: dQ_v = dU = C_v dT. At constant pressure: dQ_p = dU + P dV = C_p dT. From PV = RT, P dV = R dT. Substituting gives C_p dT = C_v dT + R dT => C_p - C_v = R.",
+     "id": "c11_phy-11-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Adiabatic Work",
+     "question": "Derive the expression for work done during an adiabatic process.",
+     "detailed_answer": "W = integral_{V1}^{V2} P dV. Since PV^gamma = K, W = K * integral V^-gamma dV = K * [V^(1-gamma)/(1-gamma)]_{V1}^{V2} = (P2 V2 - P1 V1)/(1 - gamma) = nR(T1 - T2)/(gamma - 1).",
+     "id": "c11_phy-11-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "First Law Numerical",
+     "question": "In changing the state of a gas adiabatically from A to B, 22.3 J of work is done on the system. If the gas is taken from A to B via another process in which net heat absorbed is 9.35 cal, how much is the net work done by the system? (1 cal = 4.19 J).",
+     "detailed_answer": "In adiabatic process: dQ = 0, dW = -22.3 J (work done ON system). So dU = dQ - dW = +22.3 J (internal energy depends only on state). In second process: dQ = 9.35 * 4.19 = 39.18 J. Thus dW = dQ - dU = 39.18 - 22.3 = 16.88 J.",
+     "id": "c11_phy-11-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Second Law",
+     "question": "State the Kelvin-Planck and Clausius statements of the Second Law of Thermodynamics.",
+     "detailed_answer": "Kelvin-Planck: No engine can convert all absorbed heat into work in a cycle. Clausius: Heat cannot flow spontaneously from a colder body to a hotter body without external work.",
+     "id": "c11_phy-11-B6"
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "title": "Kinetic Theory",
+   "titles": {
+    "study": "Kinetic Theory",
+    "bank": "Kinetic Theory"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 2,
+   "concepts": [
+    {
+     "topic": "Kinetic Theory of an Ideal Gas",
+     "explanation": "Gas molecules are point masses in constant random motion undergoing elastic collisions. Pressure exerted by an ideal gas: P = (1/3) * rho * v_rms^2. Average translational kinetic energy per molecule is (3/2) * k_B * T (depends only on absolute temperature).",
+     "key_points": [
+      "v_rms = sqrt(3RT / M) = sqrt(3 k_B T / m)."
+     ]
+    },
+    {
+     "topic": "Degrees of Freedom and Law of Equipartition of Energy",
+     "explanation": "Degrees of freedom (f) = independent coordinates needed to specify configuration: Monatomic f = 3; Diatomic (rigid) f = 5; Polyatomic (non-linear) f = 6. Each quadratic degree of freedom contributes (1/2) k_B T per molecule.",
+     "key_points": [
+      "C_v = (f/2)*R; C_p = (f/2 + 1)*R; gamma = 1 + 2/f.",
+      "Mean free path: lambda = 1 / (sqrt(2) * pi * n * d^2)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "RMS speed",
+     "formula": "v_rms = sqrt(3*R*T / M)",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Boltzmann constant",
+     "formula": "k_B = 1.38 x 10^-23",
+     "si_unit": "J/K"
+    },
+    {
+     "name": "Adiabatic index",
+     "formula": "gamma = C_p / C_v = 1 + 2/f",
+     "si_unit": "dimensionless"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive specific heat ratio gamma for monatomic and diatomic gases",
+     "steps": [
+      "Total internal energy of 1 mole: U = (f/2)*R*T => C_v = dU/dT = (f/2)*R.",
+      "By Mayer's relation, C_p = C_v + R = (f/2 + 1)*R.",
+      "For monatomic (f=3): C_v = (3/2)R, C_p = (5/2)R, gamma = 5/3 = 1.67.",
+      "For rigid diatomic (f=5): C_v = (5/2)R, C_p = (7/2)R, gamma = 7/5 = 1.40."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "At what temperature does molecular kinetic energy of an ideal gas become zero?",
+     "answer": "At absolute zero (0 K or -273.15 degrees C), since average kinetic energy is directly proportional to absolute temperature T.",
+     "id": "c11_phy-12-S1"
+    },
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "Estimate the average thermal energy of a helium atom at room temperature (27 degrees C). (k_B = 1.38 x 10^-23 J/K).",
+     "answer": "T = 27 + 273 = 300 K. Average thermal energy = (3/2)*k_B*T = 1.5 * 1.38e-23 * 300 = 6.21 x 10^-21 J.",
+     "id": "c11_phy-12-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Degrees of Freedom",
+     "question": "How many degrees of freedom does a monatomic gas molecule have?",
+     "detailed_answer": "3 translational degrees of freedom.",
+     "id": "c11_phy-12-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Equipartition of Energy",
+     "question": "State the law of equipartition of energy.",
+     "detailed_answer": "For any dynamical system in thermal equilibrium, the total energy is equally distributed among all degrees of freedom, and each degree of freedom has an average energy of (1/2) k_B T per molecule.",
+     "id": "c11_phy-12-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "RMS Speed",
+     "question": "At what temperature is the root mean square speed of an atom in an argon gas cylinder equal to the rms speed of a helium gas atom at -20 degrees C? (M_Ar = 39.9, M_He = 4.0).",
+     "detailed_answer": "v_rms = sqrt(3RT/M). Equating both: T_Ar / M_Ar = T_He / M_He. T_He = -20 + 273 = 253 K. Thus T_Ar = 253 * (39.9 / 4.0) = 2523.7 K.",
+     "id": "c11_phy-12-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Specific Heat of Gases",
+     "question": "Find C_v, C_p, and gamma for a rigid diatomic gas using law of equipartition of energy.",
+     "detailed_answer": "For rigid diatomic gas, f = 5 (3 translational + 2 rotational). U = (5/2)RT => C_v = (5/2)R, C_p = C_v + R = (7/2)R, gamma = C_p/C_v = 7/5 = 1.4.",
+     "id": "c11_phy-12-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Pressure of Ideal Gas",
+     "question": "Derive the expression for pressure exerted by an ideal gas P = (1/3) rho v_rms^2.",
+     "detailed_answer": "Consider N molecules of mass m in a cube of side L. Change in momentum per collision with wall normal to x-axis = 2m v_x. Collision frequency = v_x/(2L). Force by one molecule = m v_x^2 / L. Total pressure P = (m/L^3) sum(v_x^2) = (1/3)(Nm/V) v_rms^2 = (1/3) rho v_rms^2.",
+     "id": "c11_phy-12-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 2,
+     "topic": "Mean Free Path",
+     "question": "Estimate the mean free path of a nitrogen molecule in a cylinder at 2.0 atm and 17 C. Radius of N2 molecule = 1.0 A. (k_B = 1.38e-23 J/K).",
+     "detailed_answer": "d = 2e-10 m, P = 2 * 1.013e5 = 2.026e5 Pa, T = 290 K. lambda = k_B*T / (sqrt(2)*pi*d^2*P) = (1.38e-23 * 290) / (1.414 * 3.14 * 4e-20 * 2.026e5) ≈ 1.11 x 10^-7 m.",
+     "id": "c11_phy-12-B6"
+    }
+   ]
+  },
+  {
+   "n": "13",
+   "title": "Oscillations",
+   "titles": {
+    "study": "Oscillations",
+    "bank": "Oscillations"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Simple Harmonic Motion (SHM)",
+     "explanation": "Periodic motion in which restoring force (and acceleration) is directly proportional to displacement from mean position and directed toward it: a = -omega^2 * x. Displacement equation: x(t) = A cos(omega*t + phi).",
+     "key_points": [
+      "Velocity: v = omega * sqrt(A^2 - x^2); maximum at mean position (v_max = A*omega).",
+      "Acceleration: maximum at extreme positions (a_max = A*omega^2)."
+     ]
+    },
+    {
+     "topic": "Energy in SHM and Simple Pendulum",
+     "explanation": "Potential energy U = (1/2) m omega^2 x^2; Kinetic energy K = (1/2) m omega^2 (A^2 - x^2); Total energy E = (1/2) m omega^2 A^2 (constant).",
+     "key_points": [
+      "Spring-mass system: T = 2*pi*sqrt(m/k).",
+      "Simple pendulum (small angles): T = 2*pi*sqrt(L/g)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "SHM equation",
+     "formula": "d^2x/dt^2 + omega^2 * x = 0",
+     "si_unit": "m/s^2"
+    },
+    {
+     "name": "Total energy in SHM",
+     "formula": "E = (1/2) * k * A^2 = (1/2) * m * omega^2 * A^2",
+     "si_unit": "J"
+    },
+    {
+     "name": "Simple pendulum period",
+     "formula": "T = 2*pi*sqrt(L / g)",
+     "si_unit": "s"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Derive the time period of a simple pendulum",
+     "steps": [
+      "For small angular displacement theta, restoring tangential force F = -mg sin(theta) ≈ -mg*theta = -mg*(x/L).",
+      "Comparing with F = -kx, effective force constant k = mg/L.",
+      "Since T = 2*pi*sqrt(m/k), substitute k = mg/L => T = 2*pi*sqrt(L/g)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "What is the length of a seconds pendulum on Earth's surface? (g = 9.8 m/s^2).",
+     "answer": "A seconds pendulum has T = 2 s. From T = 2*pi*sqrt(L/g), L = g*T^2/(4*pi^2) = 9.8 * 4 / (4 * 9.87) ≈ 0.993 m (≈ 1 m).",
+     "id": "c11_phy-13-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A body oscillates with SHM according to x = 5 cos(2*pi*t + pi/4) m. At t = 1.5 s, calculate (a) displacement, (b) speed, and (c) acceleration.",
+     "answer": "At t = 1.5 s, phase = 2*pi*(1.5) + pi/4 = 3*pi + pi/4. (a) x = 5 cos(3*pi + pi/4) = -5 cos(pi/4) = -3.535 m. (b) v = -5*(2*pi)*sin(3*pi + pi/4) = +10*pi*(0.707) = 22.2 m/s. (c) a = -omega^2 * x = -(2*pi)^2 * (-3.535) = +139.6 m/s^2.",
+     "id": "c11_phy-13-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "SHM Phase",
+     "question": "What is the phase difference between displacement and acceleration in SHM?",
+     "detailed_answer": "pi radians (180 degrees), because a = -omega^2 * x.",
+     "id": "c11_phy-13-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Simple Pendulum",
+     "question": "A simple pendulum is taken to the Moon where g is 1/6th of Earth's. How does its time period change?",
+     "detailed_answer": "Since T = 2*pi*sqrt(L/g), T_moon = sqrt(6) * T_earth (time period increases by a factor of sqrt(6) ≈ 2.45).",
+     "id": "c11_phy-13-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Energy in SHM",
+     "question": "Derive expressions for kinetic energy, potential energy, and total energy of a particle executing SHM.",
+     "detailed_answer": "For x = A sin(omega*t): v = A*omega cos(omega*t). K = (1/2)mv^2 = (1/2)m*omega^2*(A^2 - x^2). U = (1/2)kx^2 = (1/2)m*omega^2*x^2. Total E = K + U = (1/2)m*omega^2*A^2 (constant).",
+     "id": "c11_phy-13-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Spring Oscillations",
+     "question": "A 5 kg collar is attached to a spring of spring constant 500 N/m. It slides without friction. If displaced 10 cm and released, find (a) period of oscillation and (b) maximum speed.",
+     "detailed_answer": "(a) T = 2*pi*sqrt(m/k) = 2*3.14*sqrt(5/500) = 6.28 * 0.1 = 0.628 s. (b) omega = sqrt(k/m) = 10 rad/s. v_max = A*omega = 0.10 * 10 = 1.0 m/s.",
+     "id": "c11_phy-13-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "SHM Equation",
+     "question": "A spring balance has a scale that reads from 0 to 50 kg. The length of the scale is 20 cm. A body suspended from this balance, when displaced and released, oscillates with a period of 0.6 s. What is the weight of the body? (g = 9.8 m/s^2).",
+     "detailed_answer": "Max force F = 50 * 9.8 = 490 N for x = 0.20 m => k = 490/0.20 = 2450 N/m. From T = 2*pi*sqrt(m/k), m = k*T^2/(4*pi^2) = 2450 * 0.36 / 39.48 = 22.34 kg. Weight = 22.34 * 9.8 = 218.9 N.",
+     "id": "c11_phy-13-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Pendulum Clock",
+     "question": "Why does a pendulum clock run slow in summer?",
+     "detailed_answer": "In summer, temperature rises and the metal pendulum rod expands (L increases). Since T is proportional to sqrt(L), time period increases and the clock loses time (runs slow).",
+     "id": "c11_phy-13-B6"
+    }
+   ]
+  },
+  {
+   "n": "14",
+   "title": "Waves",
+   "titles": {
+    "study": "Waves",
+    "bank": "Waves"
+   },
+   "part": "Part II",
+   "kerala_dhse_marks_weightage": 4,
+   "concepts": [
+    {
+     "topic": "Progressive Waves and Speed of Waves",
+     "explanation": "A progressive wave transfers energy and momentum without net transfer of matter: y(x, t) = A sin(kx - omega*t + phi), where k = 2*pi/lambda and omega = 2*pi*f. Wave speed v = f * lambda = omega / k.",
+     "key_points": [
+      "Speed of transverse wave on a stretched string: v = sqrt(T / mu).",
+      "Laplace correction for speed of sound in gas: v = sqrt(gamma * P / rho)."
+     ]
+    },
+    {
+     "topic": "Superposition, Standing Waves, and Beats",
+     "explanation": "Standing waves form when two identical waves travel in opposite directions: y = 2A sin(kx) cos(omega*t). Nodes have zero amplitude; antinodes have maximum amplitude. Beats occur when two waves of slightly different frequencies interfere: beat frequency f_beat = |f1 - f2|.",
+     "key_points": [
+      "Stretched string harmonics: f_n = n * v / (2L) (all harmonics present).",
+      "Closed organ pipe: f_n = (2n - 1) * v / (4L) (only odd harmonics).",
+      "Open organ pipe: f_n = n * v / (2L) (all harmonics)."
+     ]
+    }
+   ],
+   "formulas_and_constants": [
+    {
+     "name": "Wave speed on string",
+     "formula": "v = sqrt(T / mu)",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Speed of sound (Laplace)",
+     "formula": "v = sqrt(gamma * P / rho) = sqrt(gamma * R * T / M)",
+     "si_unit": "m/s"
+    },
+    {
+     "name": "Beat frequency",
+     "formula": "f_beat = |f1 - f2|",
+     "si_unit": "Hz"
+    }
+   ],
+   "derivations": [
+    {
+     "title": "Explain Laplace's correction to Newton's formula for speed of sound in air",
+     "steps": [
+      "Newton assumed sound propagation is isothermal (B_iso = P), giving v = sqrt(P/rho) ≈ 280 m/s (error ~15%).",
+      "Laplace pointed out that compressions and rarefactions occur too rapidly for heat exchange, so the process is adiabatic.",
+      "Using adiabatic bulk modulus B_ad = gamma * P, speed becomes v = sqrt(gamma*P/rho). For air (gamma = 1.4), v ≈ 331 m/s, matching experiment."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "What is the distance between two consecutive nodes in a standing wave?",
+     "answer": "lambda / 2 (half the wavelength).",
+     "id": "c11_phy-14-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A steel wire has a length of 12.0 m and a mass of 2.10 kg. What should be the tension in the wire so that speed of a transverse wave on the wire equals the speed of sound in dry air at 20 degrees C (343 m/s)?",
+     "answer": "Linear mass density mu = m / L = 2.10 / 12.0 = 0.175 kg/m. Using v = sqrt(T / mu), T = mu * v^2 = 0.175 * (343)^2 = 0.175 * 117649 = 20,588.6 N ≈ 2.06 x 10^4 N.",
+     "id": "c11_phy-14-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Transverse vs Longitudinal",
+     "question": "Can transverse waves be produced in air? Why?",
+     "detailed_answer": "No, transverse mechanical waves require shear elasticity (modulus of rigidity), which gases/air lack.",
+     "id": "c11_phy-14-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Organ Pipes",
+     "question": "Why is an open organ pipe preferred over a closed organ pipe for musical quality?",
+     "detailed_answer": "An open organ pipe produces all harmonics (even and odd), giving a richer musical tone, whereas a closed organ pipe produces only odd harmonics.",
+     "id": "c11_phy-14-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Standing Waves in Closed Pipe",
+     "question": "Show that only odd harmonics are present in a closed organ pipe.",
+     "detailed_answer": "Closed end is a node, open end is an antinode. For nth mode, L = (2n - 1)*lambda_n / 4 => lambda_n = 4L/(2n-1). Frequency f_n = v/lambda_n = (2n-1)*v/(4L) = (2n-1)*f_1. Thus f_1 : f_2 : f_3 = 1 : 3 : 5 (only odd harmonics).",
+     "id": "c11_phy-14-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Progressive Wave",
+     "question": "A travelling harmonic wave is given by y(x, t) = 7.5 sin(0.0050x + 12t + pi/4) cm (x in cm, t in s). Find amplitude, wavelength, and wave speed.",
+     "detailed_answer": "A = 7.5 cm. k = 0.0050 cm^-1 => lambda = 2*pi/0.0050 = 1256.6 cm = 12.57 m. omega = 12 rad/s => v = omega/k = 12 / 0.0050 = 2400 cm/s = 24 m/s (travelling in -x direction).",
+     "id": "c11_phy-14-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Beats",
+     "question": "Two sitar strings A and B playing the note 'Ga' are slightly out of tune and produce beats of frequency 6 Hz. The tension in string A is slightly reduced and the beat frequency is found to reduce to 3 Hz. If the original frequency of A is 324 Hz, what is the frequency of B?",
+     "detailed_answer": "Initial |f_A - f_B| = 6 => f_B = 324 + 6 = 330 Hz or 324 - 6 = 318 Hz. Reducing tension lowers f_A (since f proportional to sqrt(T)). Since beat frequency decreases to 3 Hz, f_A must be moving closer to f_B, so f_B < f_A. Therefore f_B = 318 Hz.",
+     "id": "c11_phy-14-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Resonance Pipe",
+     "question": "A pipe 30 cm long is open at both ends. Which harmonic mode of the pipe resonates with a 1.1 kHz source? (Speed of sound = 330 m/s).",
+     "detailed_answer": "Fundamental frequency of open pipe f_1 = v / (2L) = 330 / (2 * 0.30) = 550 Hz. Since source frequency f = 1100 Hz = 2 * 550 Hz, the 2nd harmonic (first overtone) resonates.",
+     "id": "c11_phy-14-B6"
+    }
+   ]
+  }
+ ]
+}

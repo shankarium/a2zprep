@@ -1,0 +1,999 @@
+{
+ "class": "12",
+ "subject": "cske",
+ "meta": {
+  "study": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "stream": "Science",
+   "subject": "Computer Science (C++, Web Technology, SQL, PHP)",
+   "board": "Kerala DHSE (SCERT)",
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "theory_te": 60,
+    "ce": 20,
+    "practical": 20,
+    "total": 100
+   }
+  },
+  "bank": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "subject": "Computer Science (C++, Web, SQL, PHP)",
+   "board": "Kerala DHSE (SCERT)",
+   "purpose": "6-Exam Pattern Question Bank with Answers"
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "Structures and Pointers",
+   "titles": {
+    "study": "Structures and Pointers",
+    "bank": "Structures and Pointers"
+   },
+   "concepts": [
+    {
+     "topic": "Structures and Dynamic Memory in C++",
+     "explanation": "Structure groups heterogeneous data items under one name (struct Student { int roll; char name[20]; };). Pointers store memory addresses (& address-of, * dereference). Dynamic allocation uses new and delete operators.",
+     "key_points": [
+      "Arrow operator (->) accesses structure members via a pointer."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Differentiate between static and dynamic memory allocation.",
+     "answer": "Static allocation happens at compile time with fixed size; dynamic allocation happens at runtime on the heap using 'new' and is freed with 'delete'.",
+     "id": "c12_cske-1-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Pointer Operators",
+     "question": "What is the purpose of '&' and '*' operators with pointers?",
+     "detailed_answer": "'&' (address-of) returns the memory address of a variable; '*' (dereference/indirection) accesses the value stored at the pointed address.",
+     "id": "c12_cske-1-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Structure vs Array",
+     "question": "Write two differences between an array and a structure in C++.",
+     "detailed_answer": "1. Array holds homogeneous elements; Structure holds heterogeneous members. 2. Array elements are accessed by index; Structure members by dot (.) or arrow (->) operator.",
+     "id": "c12_cske-1-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Dynamic Memory",
+     "question": "Explain 'new' and 'delete' operators with syntax.",
+     "detailed_answer": "'new' allocates memory dynamically on the heap at runtime: int *p = new int; 'delete' frees dynamically allocated memory: delete p;",
+     "id": "c12_cske-1-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Self-Referential Structure",
+     "question": "What is a self-referential structure? Give an example.",
+     "detailed_answer": "A structure containing a pointer to a structure of the same type, used in linked lists: struct Node { int data; Node *next; };",
+     "id": "c12_cske-1-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Memory Leak",
+     "question": "What is a memory leak?",
+     "detailed_answer": "When dynamically allocated memory using 'new' is not freed using 'delete' after use, leaving it unavailable until the program terminates.",
+     "id": "c12_cske-1-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Structure Definition",
+     "question": "Define a structure 'Book' with members title (char[30]), author (char[25]), and price (float).",
+     "detailed_answer": "struct Book { char title[30]; char author[25]; float price; };",
+     "id": "c12_cske-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Concepts of Object Oriented Programming",
+   "titles": {
+    "study": "Object Oriented Programming (OOP)",
+    "bank": "Object Oriented Programming (OOP)"
+   },
+   "concepts": [
+    {
+     "topic": "Classes, Objects, Polymorphism, and Inheritance",
+     "explanation": "OOP concepts: Encapsulation (wrapping data and functions in a class), Data Abstraction, Inheritance (reusability: single, multilevel, multiple, hierarchical), Polymorphism (function/operator overloading).",
+     "key_points": [
+      "Default access specifier in a C++ class is private."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is function overloading?",
+     "answer": "Defining multiple functions with the same name in the same scope, differing in number or types of parameters.",
+     "id": "c12_cske-2-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Access Specifiers",
+     "question": "Name the three access specifiers in C++ classes.",
+     "detailed_answer": "private, public, and protected.",
+     "id": "c12_cske-2-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Procedural vs OOP",
+     "question": "Differentiate between Procedural Programming and OOP.",
+     "detailed_answer": "Procedural focuses on functions/steps with global data; OOP focuses on objects combining data and methods with encapsulation and security.",
+     "id": "c12_cske-2-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Inheritance Types",
+     "question": "List and briefly define three types of inheritance in C++.",
+     "detailed_answer": "1. Single (one base -> one derived). 2. Multilevel (A -> B -> C). 3. Multiple (multiple bases -> one derived).",
+     "id": "c12_cske-2-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Polymorphism",
+     "question": "What is polymorphism? How is compile-time polymorphism achieved in C++?",
+     "detailed_answer": "Ability of a message/function to take multiple forms. Achieved at compile time via Function Overloading and Operator Overloading.",
+     "id": "c12_cske-2-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Encapsulation & Abstraction",
+     "question": "Define Data Encapsulation and Data Abstraction.",
+     "detailed_answer": "Encapsulation binds data and functions into a single unit (class). Abstraction hides internal implementation details and exposes only essential features.",
+     "id": "c12_cske-2-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Class vs Structure",
+     "question": "State the default access specifier in a C++ struct vs class.",
+     "detailed_answer": "struct defaults to public; class defaults to private.",
+     "id": "c12_cske-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Data Structures and Operations",
+   "titles": {
+    "study": "Data Structures and Operations",
+    "bank": "Data Structures and Operations"
+   },
+   "concepts": [
+    {
+     "topic": "Stacks, Queues, and Linked Lists",
+     "explanation": "Stack: LIFO (Push, Pop). Queue: FIFO (Enqueue, Dequeue). Circular queue overcomes false overflow. Linked list: dynamic nodes with data + next pointer.",
+     "key_points": [
+      "Overflow occurs when pushing to a full stack; underflow when popping an empty stack."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Compare Stack and Queue.",
+     "answer": "Stack follows LIFO (Last-In-First-Out) at one end (TOP). Queue follows FIFO (First-In-First-Out) with insertion at REAR and deletion at FRONT.",
+     "id": "c12_cske-3-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Stack Principle",
+     "question": "Which principle does a Stack follow?",
+     "detailed_answer": "LIFO (Last-In, First-Out).",
+     "id": "c12_cske-3-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Linear vs Non-Linear",
+     "question": "Classify into linear and non-linear data structures: Stack, Tree, Queue, Graph.",
+     "detailed_answer": "Linear: Stack, Queue. Non-linear: Tree, Graph.",
+     "id": "c12_cske-3-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Push Algorithm",
+     "question": "Write an algorithm to PUSH an item onto a stack of size MAX.",
+     "detailed_answer": "1. If TOP == MAX - 1, print 'Overflow' and exit. 2. TOP = TOP + 1. 3. STACK[TOP] = ITEM.",
+     "id": "c12_cske-3-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Enqueue Algorithm",
+     "question": "Write an algorithm to insert an element into a linear Queue.",
+     "detailed_answer": "1. If REAR == MAX - 1, print 'Overflow' and exit. 2. If FRONT == -1, FRONT = 0. 3. REAR = REAR + 1; QUEUE[REAR] = ITEM.",
+     "id": "c12_cske-3-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Circular Queue",
+     "question": "Why is a circular queue preferred over a linear queue?",
+     "detailed_answer": "It reuses empty slots at the front freed by deletions, overcoming false overflow.",
+     "id": "c12_cske-3-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Linked List",
+     "question": "What are the two parts of a node in a singly linked list?",
+     "detailed_answer": "Data field (stores value) and Link/Next pointer (stores address of next node).",
+     "id": "c12_cske-3-B6"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Web Technology",
+   "titles": {
+    "study": "Web Technology (HTML)",
+    "bank": "Web Technology (HTML)"
+   },
+   "concepts": [
+    {
+     "topic": "Static vs Dynamic Pages, HTML Tags, Tables, Forms",
+     "explanation": "HTML tags: <html>, <head>, <title>, <body>, <h1>-<h6>, <a>, <img>, <table> (<tr>, <th>, <td>, rowspan, colspan), <form> (<input>, <select>, <textarea>). Client-side scripting (JS) vs Server-side (PHP).",
+     "key_points": [
+      "GET appends form data to URL; POST sends it in HTTP body."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Write the purpose of rowspan and colspan in HTML tables.",
+     "answer": "rowspan merges cells vertically across rows; colspan merges cells horizontally across columns.",
+     "id": "c12_cske-4-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Empty Tags",
+     "question": "Give two examples of empty (singular) tags in HTML.",
+     "detailed_answer": "<br>, <hr>, <img> (any two).",
+     "id": "c12_cske-4-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Static vs Dynamic",
+     "question": "Distinguish between static and dynamic web pages.",
+     "detailed_answer": "Static pages have fixed content stored as HTML files; dynamic pages generate content on the fly using server/client scripts and databases.",
+     "id": "c12_cske-4-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "HTML Table",
+     "question": "Explain the use of <table>, <tr>, <th>, and <td> tags.",
+     "detailed_answer": "<table> creates a table; <tr> defines a table row; <th> defines a bold, centred header cell; <td> defines a standard data cell.",
+     "id": "c12_cske-4-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Client vs Server Scripting",
+     "question": "Write three differences between client-side and server-side scripting.",
+     "detailed_answer": "Client-side (JS) runs on user's browser, reduces server load, source visible. Server-side (PHP) runs on web server, accesses databases securely, source hidden.",
+     "id": "c12_cske-4-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Image Tag",
+     "question": "Write HTML code to display 'logo.png' with alternate text 'School Logo'.",
+     "detailed_answer": "<img src=\"logo.png\" alt=\"School Logo\">",
+     "id": "c12_cske-4-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Ports",
+     "question": "Write the default port numbers of HTTP and HTTPS.",
+     "detailed_answer": "HTTP: 80; HTTPS: 443.",
+     "id": "c12_cske-4-B6"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Web Designing Using HTML",
+   "titles": {
+    "study": "Web Designing using HTML (Lists, Frames, CSS)",
+    "bank": "Web Designing using HTML"
+   },
+   "concepts": [
+    {
+     "topic": "Lists, Links, and CSS",
+     "explanation": "Ordered list <ol>, Unordered list <ul>, Definition list <dl>. <frameset> and <iframe>. CSS styles HTML elements via inline, internal, or external stylesheets.",
+     "key_points": [
+      "href attribute in <a> specifies the destination URL."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Name the three types of lists in HTML.",
+     "answer": "Ordered list (<ol>), Unordered list (<ul>), and Definition list (<dl>).",
+     "id": "c12_cske-5-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Hyperlink",
+     "question": "Which tag and attribute create a hyperlink in HTML?",
+     "detailed_answer": "<a> tag with the href attribute.",
+     "id": "c12_cske-5-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Ordered List",
+     "question": "Write HTML code to create an ordered list using lowercase Roman numerals.",
+     "detailed_answer": "<ol type=\"i\"><li>Physics</li><li>Chemistry</li></ol>",
+     "id": "c12_cske-5-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "HTML Forms",
+     "question": "Write HTML code for a form with a text box for Name and a Submit button.",
+     "detailed_answer": "<form action=\"save.php\" method=\"post\">Name: <input type=\"text\" name=\"uname\"><input type=\"submit\" value=\"Submit\"></form>",
+     "id": "c12_cske-5-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Frames & Iframes",
+     "question": "What is the purpose of <iframe> in HTML?",
+     "detailed_answer": "<iframe> embeds another HTML document/webpage inline within the current webpage.",
+     "id": "c12_cske-5-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Definition List",
+     "question": "Name the three tags used in an HTML definition list.",
+     "detailed_answer": "<dl> (definition list), <dt> (definition term), <dd> (definition description).",
+     "id": "c12_cske-5-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Radio vs Checkbox",
+     "question": "Distinguish between radio button and checkbox in HTML forms.",
+     "detailed_answer": "Radio allows selecting only one option from a group (same name); Checkbox allows selecting multiple options.",
+     "id": "c12_cske-5-B6"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Client-Side Scripting using JavaScript",
+   "titles": {
+    "study": "Client-Side Scripting using JavaScript",
+    "bank": "Client-Side Scripting using JavaScript"
+   },
+   "concepts": [
+    {
+     "topic": "Variables, Operators, Control Structures, Functions, Events",
+     "explanation": "Embedded via <script>. Variables declared with var/let. Built-in functions: isNaN(), parseInt(), Number(). DOM events: onclick, onmouseover, onsubmit, onload.",
+     "key_points": [
+      "document.getElementById() accesses HTML elements."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is the use of isNaN() in JavaScript?",
+     "answer": "isNaN() checks whether a value is 'Not-a-Number' and returns true if it is not a valid number.",
+     "id": "c12_cske-6-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "JS Output",
+     "question": "Which method writes HTML content directly to a webpage in JavaScript?",
+     "detailed_answer": "document.write() (alternatively, content can be set through an element's innerHTML property).",
+     "id": "c12_cske-6-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Data Types in JS",
+     "question": "Name any three primitive data types in JavaScript.",
+     "detailed_answer": "Number, String, and Boolean (other primitive types are undefined, null, BigInt and Symbol).",
+     "id": "c12_cske-6-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "JS Function",
+     "question": "Write a JavaScript function to find the square of a number and call it on button click.",
+     "detailed_answer": "<script>function sq(n){ alert(n*n); }</script><button onclick=\"sq(5)\">Square</button>",
+     "id": "c12_cske-6-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Built-in JS Functions",
+     "question": "Explain the use of Number(), parseInt(), and toUpperCase() in JavaScript.",
+     "detailed_answer": "Number(): converts value to number; parseInt(): parses string to integer; toUpperCase(): converts string to uppercase.",
+     "id": "c12_cske-6-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Events",
+     "question": "Name any four JavaScript events.",
+     "detailed_answer": "onclick, onmouseover, onsubmit, onload (or onchange, onkeydown).",
+     "id": "c12_cske-6-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "=== vs ==",
+     "question": "What is the difference between '==' and '===' in JavaScript?",
+     "detailed_answer": "'==' checks value equality with type coercion; '===' checks strict equality (both value and data type).",
+     "id": "c12_cske-6-B6"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Web Hosting",
+   "titles": {
+    "study": "Web Hosting",
+    "bank": "Web Hosting"
+   },
+   "concepts": [
+    {
+     "topic": "Types of Hosting, Domain Registration, FTP, CMS",
+     "explanation": "Shared, Dedicated, and VPS hosting. Domain Name System (DNS) maps domain names to IP addresses. FTP uploads files to web server. Responsive web design adapts to screen sizes.",
+     "key_points": [
+      "ICANN oversees domain name registration globally."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Distinguish between shared hosting and dedicated hosting.",
+     "answer": "Shared hosting places multiple websites on one physical server sharing resources; dedicated hosting leases an entire server exclusively to one client.",
+     "id": "c12_cske-7-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "DNS",
+     "question": "What is the function of DNS?",
+     "detailed_answer": "Translates human-readable domain names (e.g., kerala.gov.in) into numeric IP addresses.",
+     "id": "c12_cske-7-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "FTP",
+     "question": "What is FTP used for in web hosting?",
+     "detailed_answer": "File Transfer Protocol is used to upload/transfer website files from a local computer to the web hosting server.",
+     "id": "c12_cske-7-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Hosting Types",
+     "question": "Compare Shared, VPS, and Dedicated hosting.",
+     "detailed_answer": "Shared: multiple sites share one server's resources (cheap). VPS: virtualized isolated partitions on a shared physical server. Dedicated: entire server leased to one client (high performance/control).",
+     "id": "c12_cske-7-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "CMS",
+     "question": "What is a Content Management System (CMS)? Give two examples.",
+     "detailed_answer": "Software that helps users create, manage, and modify website content without deep coding. Examples: WordPress, Joomla, Drupal.",
+     "id": "c12_cske-7-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Responsive Web Design",
+     "question": "What is Responsive Web Design (RWD)?",
+     "detailed_answer": "An approach ensuring web pages render cleanly across all screen sizes (desktops, tablets, phones) using flexible grids and CSS media queries.",
+     "id": "c12_cske-7-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Free Hosting",
+     "question": "Mention two limitations of free web hosting.",
+     "detailed_answer": "Limited storage/bandwidth, forced advertisements, and lack of custom domain or technical support.",
+     "id": "c12_cske-7-B6"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Database Management System (DBMS)",
+   "titles": {
+    "study": "Database Management System (DBMS)",
+    "bank": "Database Management System (DBMS)"
+   },
+   "concepts": [
+    {
+     "topic": "Relational Model, Keys, and Relational Algebra",
+     "explanation": "Advantages over file systems: reduced redundancy, data integrity, security. Keys: Primary key (unique + non-null), Candidate key, Alternate key, Foreign key. Relational algebra: SELECT (sigma), PROJECT (pi), UNION, CARTESIAN PRODUCT.",
+     "key_points": [
+      "Degree = number of attributes (columns); Cardinality = number of tuples (rows)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Define Primary Key and Foreign Key.",
+     "answer": "Primary key uniquely identifies each tuple in a table and cannot be NULL. Foreign key is an attribute in one table referencing the primary key of another table.",
+     "id": "c12_cske-8-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Degree & Cardinality",
+     "question": "Define degree and cardinality of a relation.",
+     "detailed_answer": "Degree: number of attributes (columns). Cardinality: number of tuples (rows).",
+     "id": "c12_cske-8-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "DBMS Advantages",
+     "question": "List two advantages of DBMS over traditional file systems.",
+     "detailed_answer": "1. Controls data redundancy. 2. Ensures data integrity, consistency, and security.",
+     "id": "c12_cske-8-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Keys",
+     "question": "Distinguish between Candidate Key, Primary Key, and Alternate Key.",
+     "detailed_answer": "Candidate keys are minimal attributes that uniquely identify tuples. One chosen by DBA is Primary Key; remaining candidate keys are Alternate Keys.",
+     "id": "c12_cske-8-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Relational Algebra",
+     "question": "Explain SELECT (sigma) and PROJECT (pi) operations in relational algebra.",
+     "detailed_answer": "SELECT (sigma) extracts horizontal subsets (rows) satisfying a condition. PROJECT (pi) extracts vertical subsets (specified columns).",
+     "id": "c12_cske-8-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Data Abstraction",
+     "question": "Name the three levels of data abstraction in DBMS.",
+     "detailed_answer": "Physical level, Logical (Conceptual) level, and View (External) level.",
+     "id": "c12_cske-8-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "DBA",
+     "question": "Who is a Database Administrator (DBA)?",
+     "detailed_answer": "The person/team responsible for managing, securing, backing up, and controlling access to the database.",
+     "id": "c12_cske-8-B6"
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "title": "Structured Query Language (SQL)",
+   "titles": {
+    "study": "Structured Query Language (SQL)",
+    "bank": "Structured Query Language (SQL)"
+   },
+   "concepts": [
+    {
+     "topic": "DDL, DML, and Aggregate Queries",
+     "explanation": "DDL: CREATE, ALTER, DROP. DML: INSERT, SELECT, UPDATE, DELETE. Clauses: WHERE, ORDER BY, GROUP BY, HAVING. Aggregates: COUNT(), SUM(), AVG(), MAX(), MIN().",
+     "key_points": [
+      "WHERE filters rows before grouping; HAVING filters groups after GROUP BY."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "question": "Write an SQL query to display names and marks of students scoring above 80, sorted in descending order of marks.",
+     "answer": "SELECT name, marks FROM student WHERE marks > 80 ORDER BY marks DESC;",
+     "id": "c12_cske-9-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "DDL vs DML",
+     "question": "Classify into DDL and DML: CREATE, INSERT, ALTER, DELETE.",
+     "detailed_answer": "DDL: CREATE, ALTER. DML: INSERT, DELETE.",
+     "id": "c12_cske-9-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Constraints",
+     "question": "Name four SQL column constraints.",
+     "detailed_answer": "PRIMARY KEY, NOT NULL, UNIQUE, CHECK (or DEFAULT).",
+     "id": "c12_cske-9-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "CREATE & INSERT",
+     "question": "Write SQL to create table STUDENT(roll INT PK, name VARCHAR(30), marks INT) and insert one row.",
+     "detailed_answer": "CREATE TABLE STUDENT (roll INT PRIMARY KEY, name VARCHAR(30), marks INT);\nINSERT INTO STUDENT VALUES (1, 'Arun', 92);",
+     "id": "c12_cske-9-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "GROUP BY & HAVING",
+     "question": "Write an SQL query to count students in each class where student count > 30.",
+     "detailed_answer": "SELECT class, COUNT(*) FROM STUDENT GROUP BY class HAVING COUNT(*) > 30;",
+     "id": "c12_cske-9-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Pattern Matching",
+     "question": "Write an SQL query to list students whose names start with 'A'.",
+     "detailed_answer": "SELECT * FROM STUDENT WHERE name LIKE 'A%';",
+     "id": "c12_cske-9-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "UPDATE & DELETE",
+     "question": "Differentiate between DROP TABLE and DELETE FROM TABLE.",
+     "detailed_answer": "DELETE removes rows (table structure remains); DROP TABLE permanently deletes both data and table structure.",
+     "id": "c12_cske-9-B6"
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "title": "Server-Side Scripting using PHP",
+   "titles": {
+    "study": "Server-Side Scripting using PHP",
+    "bank": "Server-Side Scripting using PHP"
+   },
+   "concepts": [
+    {
+     "topic": "PHP Syntax, Arrays, Functions, and MySQL Connectivity",
+     "explanation": "PHP code sits inside <?php ... ?>. Variables start with $. Arrays: indexed, associative (key => value). Superglobals: $_GET, $_POST. MySQLi functions connect PHP to MySQL databases.",
+     "key_points": [
+      "echo and print output text to the browser."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Differentiate between $_GET and $_POST in PHP.",
+     "answer": "$_GET retrieves form data sent via URL parameters (visible, size-limited); $_POST retrieves data sent in the HTTP request body (not shown in the URL, so more secure than GET, and suited to large amounts of data).",
+     "id": "c12_cske-10-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "PHP Variables",
+     "question": "How are variables declared in PHP?",
+     "detailed_answer": "Prefixed with a dollar sign ($), e.g., $x = 10; (loosely typed).",
+     "id": "c12_cske-10-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "echo vs print",
+     "question": "Write two differences between echo and print in PHP.",
+     "detailed_answer": "echo can take multiple parameters and has no return value (faster); print takes one argument and returns 1.",
+     "id": "c12_cske-10-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "PHP Arrays",
+     "question": "Explain indexed and associative arrays in PHP with examples.",
+     "detailed_answer": "Indexed: numeric keys, $a = array(10, 20); Associative: named keys, $age = array(\"Anu\" => 17, \"Raj\" => 18);",
+     "id": "c12_cske-10-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "PHP Loop",
+     "question": "Write a PHP script to display even numbers from 2 to 20.",
+     "detailed_answer": "<?php for($i=2; $i<=20; $i+=2) echo $i . ' '; ?>",
+     "id": "c12_cske-10-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "String Concatenation",
+     "question": "Which operator is used for string concatenation in PHP?",
+     "detailed_answer": "The dot operator (.), e.g., $full = $first . ' ' . $last;",
+     "id": "c12_cske-10-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "MySQLi",
+     "question": "Name the PHP function used to open a connection to a MySQL database.",
+     "detailed_answer": "mysqli_connect(host, user, password, database).",
+     "id": "c12_cske-10-B6"
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "title": "Advances in Computing",
+   "titles": {
+    "study": "Advances in Computing",
+    "bank": "Advances in Computing"
+   },
+   "concepts": [
+    {
+     "topic": "Distributed, Cloud, Grid, Cluster Computing, AI, Big Data",
+     "explanation": "Cloud models: IaaS, PaaS, SaaS. Grid computing pools distributed resources for large tasks. AI, Machine Learning, NLP, Robotics, and Big Data (Volume, Velocity, Variety).",
+     "key_points": [
+      "SaaS delivers ready-to-use software over the internet (e.g., Google Docs)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "List the three cloud service models.",
+     "answer": "Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS).",
+     "id": "c12_cske-11-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Cloud Computing",
+     "question": "Give two examples of SaaS (Software as a Service).",
+     "detailed_answer": "Google Workspace (Docs/Gmail) and Microsoft 365.",
+     "id": "c12_cske-11-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Grid vs Cluster",
+     "question": "Distinguish between Cluster Computing and Grid Computing.",
+     "detailed_answer": "Cluster connects homogeneous computers on a local network acting as a single system; Grid connects heterogeneous, geographically distributed computers.",
+     "id": "c12_cske-11-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "AI & Robotics",
+     "question": "Define Artificial Intelligence and mention two real-world applications.",
+     "detailed_answer": "Simulation of human intelligence processes by machines (learning, reasoning, self-correction). Applications: Medical diagnosis, autonomous vehicles, NLP chatbots.",
+     "id": "c12_cske-11-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Big Data",
+     "question": "What are the 3 V's of Big Data?",
+     "detailed_answer": "Volume (huge amount of data), Velocity (high speed of generation/processing), and Variety (structured, semi-structured, unstructured formats).",
+     "id": "c12_cske-11-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Biometrics",
+     "question": "Name two biometric authentication methods.",
+     "detailed_answer": "Fingerprint recognition and Iris/Facial recognition.",
+     "id": "c12_cske-11-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "GIS",
+     "question": "Expand GIS and state one use.",
+     "detailed_answer": "Geographic Information System; used for mapping, urban planning, and disaster management.",
+     "id": "c12_cske-11-B6"
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "title": "ICT and Society",
+   "titles": {
+    "study": "ICT and Society",
+    "bank": "ICT and Society"
+   },
+   "concepts": [
+    {
+     "topic": "e-Governance, e-Business, e-Learning, and Cyber Laws",
+     "explanation": "e-Governance models: G2G, G2C, G2B, G2E (e.g., Akshaya centres in Kerala). Intellectual Property Rights (Patent, Copyright, Trademark). IT Act 2000 addresses cyber crimes.",
+     "key_points": [
+      "Digital signature ensures authenticity and integrity of electronic documents."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is e-Governance? Give two examples from Kerala.",
+     "answer": "Application of ICT for delivering government services efficiently to citizens. Examples: Akshaya centres, e-District Kerala.",
+     "id": "c12_cske-12-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "e-Learning",
+     "question": "Give two examples of e-Learning platforms in India/Kerala.",
+     "detailed_answer": "SWAYAM / NPTEL, DIKSHA, KITE VICTERS.",
+     "id": "c12_cske-12-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "IPR",
+     "question": "Distinguish between Copyright and Patent.",
+     "detailed_answer": "Copyright protects original literary, artistic, or software works; Patent grants exclusive rights to an inventor for a new technical invention.",
+     "id": "c12_cske-12-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Cyber Crimes",
+     "question": "Explain Phishing, Identity Theft, and Cyberbullying.",
+     "detailed_answer": "Phishing: tricking users into sharing credentials via fake sites. Identity theft: impersonating someone using stolen personal/financial data. Cyberbullying: harassing someone online.",
+     "id": "c12_cske-12-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "e-Governance",
+     "question": "Explain G2C and G2B models of e-Governance with examples.",
+     "detailed_answer": "G2C (Government to Citizen): online birth certificates, utility bills via Akshaya. G2B (Government to Business): GST filing, e-tendering.",
+     "id": "c12_cske-12-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Cyber Forensics",
+     "question": "What is cyber forensics?",
+     "detailed_answer": "The branch of digital forensics involving recovery and investigation of material found in digital devices related to cyber crimes.",
+     "id": "c12_cske-12-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "IT Act",
+     "question": "When was the Information Technology Act enacted in India and what is its main objective?",
+     "detailed_answer": "Enacted in 2000 (amended 2008) to provide legal recognition for electronic transactions and combat cyber crimes.",
+     "id": "c12_cske-12-B6"
+    }
+   ]
+  }
+ ]
+}

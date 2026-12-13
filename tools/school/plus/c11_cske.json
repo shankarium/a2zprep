@@ -1,0 +1,1006 @@
+{
+ "class": "11",
+ "subject": "cske",
+ "meta": {
+  "study": {
+   "class": "Class 11 (Kerala Plus One)",
+   "stream": "Science",
+   "subject": "Computer Science (C++)",
+   "board": "Kerala DHSE (SCERT)",
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "theory_te": 60,
+    "ce": 20,
+    "practical": 20,
+    "total": 100,
+    "duration_hours": 2
+   }
+  },
+  "bank": {
+   "class": "Class 11 (Kerala Plus One)",
+   "subject": "Computer Science (C++)",
+   "board": "Kerala DHSE (SCERT)",
+   "purpose": "6-Exam Pattern Question Bank with Answers"
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "The Discipline of Computing",
+   "titles": {
+    "study": "The Discipline of Computing",
+    "bank": "The Discipline of Computing"
+   },
+   "concepts": [
+    {
+     "topic": "Evolution of Computers & Generations",
+     "explanation": "Abacus to analytical engine (Charles Babbage); Five generations: 1st (Vacuum tubes), 2nd (Transistors), 3rd (ICs), 4th (Microprocessors/VLSI), 5th (AI/ULSI). Von Neumann architecture: stored-program concept.",
+     "key_points": [
+      "ENIAC was the first general-purpose electronic computer."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Compare 1st and 3rd generation computers.",
+     "answer": "1st generation used vacuum tubes (large, high heat, machine language); 3rd generation used Integrated Circuits (smaller, faster, high-level languages).",
+     "id": "c11_cske-1-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Generations",
+     "question": "Which electronic component was used in 2nd generation computers?",
+     "detailed_answer": "Transistors.",
+     "id": "c11_cske-1-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Von Neumann",
+     "question": "State the key concept of Von Neumann architecture.",
+     "detailed_answer": "Stored-program concept: both data and instructions are stored in the same primary memory.",
+     "id": "c11_cske-1-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Abacus & Babbage",
+     "question": "Who is known as the father of computers and what machine did he design?",
+     "detailed_answer": "Charles Babbage; he designed the Difference Engine and Analytical Engine.",
+     "id": "c11_cske-1-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Generations Comparison",
+     "question": "Compare 1st, 3rd, and 4th generation computers in terms of technology and language.",
+     "detailed_answer": "1st: Vacuum tubes, machine language. 3rd: Integrated Circuits (ICs), high-level languages. 4th: Microprocessors (VLSI), GUI/OOP languages.",
+     "id": "c11_cske-1-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Characteristics",
+     "question": "List four characteristics of a modern computer.",
+     "detailed_answer": "Speed, Accuracy, Diligence, and Versatility (plus large storage).",
+     "id": "c11_cske-1-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Early Devices",
+     "question": "Name the first general-purpose electronic computer and the first mechanical calculator.",
+     "detailed_answer": "ENIAC; Pascaline (by Blaise Pascal).",
+     "id": "c11_cske-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Data Representation and Boolean Algebra",
+   "titles": {
+    "study": "Data Representation and Boolean Algebra",
+    "bank": "Data Representation and Boolean Algebra"
+   },
+   "concepts": [
+    {
+     "topic": "Number Systems, Character Coding, and Logic Gates",
+     "explanation": "Binary (base 2), Octal (base 8), Decimal (base 10), Hexadecimal (base 16). Signed representation: Sign-magnitude, 1's complement, 2's complement. Character codes: ASCII (7/8-bit), ISCII, Unicode (UTF-8/16). Basic gates: AND, OR, NOT; Universal gates: NAND, NOR; De Morgan's laws: (A+B)' = A'.B', (A.B)' = A'+B'.",
+     "key_points": [
+      "2's complement = 1's complement + 1."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Convert (45)_10 to binary and hexadecimal.",
+     "answer": "Binary: (101101)_2. Hexadecimal: (2D)_16.",
+     "id": "c11_cske-2-S1"
+    },
+    {
+     "marks": 3,
+     "question": "Why are NAND and NOR called universal gates?",
+     "answer": "Because any basic Boolean operation (AND, OR, NOT) and any digital logic circuit can be constructed using only NAND gates or only NOR gates.",
+     "id": "c11_cske-2-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Boolean Laws",
+     "question": "State De Morgan's first law.",
+     "detailed_answer": "(A + B)' = A' . B'.",
+     "id": "c11_cske-2-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Number Conversion",
+     "question": "Convert (110101)_2 to decimal and octal.",
+     "detailed_answer": "Decimal: 32 + 16 + 0 + 4 + 0 + 1 = 53. Octal: (110 101)_2 = (65)_8.",
+     "id": "c11_cske-2-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "2's Complement",
+     "question": "Represent -25 in 8-bit 2's complement form.",
+     "detailed_answer": "+25 = 00011001. 1's complement = 11100110. Add 1 => 2's complement = 11100111.",
+     "id": "c11_cske-2-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Universal Gates",
+     "question": "Realize NOT and AND gates using only NAND gates.",
+     "detailed_answer": "NOT: tie both inputs of NAND together (A NAND A = A'). AND: invert output of NAND using another NAND ((A NAND B)' = A.B).",
+     "id": "c11_cske-2-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Unicode vs ASCII",
+     "question": "Why is Unicode preferred over ASCII?",
+     "detailed_answer": "ASCII is 7/8-bit and supports only English/basic symbols (128/256 chars), whereas Unicode supports almost all global scripts including Malayalam.",
+     "id": "c11_cske-2-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Truth Table",
+     "question": "Construct the truth table for X = A'.B + A.B'.",
+     "detailed_answer": "A=0,B=0 -> 0; A=0,B=1 -> 1; A=1,B=0 -> 1; A=1,B=1 -> 0 (XOR gate).",
+     "id": "c11_cske-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Components of the Computer System",
+   "titles": {
+    "study": "Components of the Computer System",
+    "bank": "Components of the Computer System"
+   },
+   "concepts": [
+    {
+     "topic": "Hardware, Memory Hierarchy, and Software",
+     "explanation": "CPU (ALU, CU, Registers). Primary memory: RAM (volatile), ROM (non-volatile), Cache. Secondary storage: HDD, SSD, Optical. Software: System software (OS, language processors: compiler, interpreter, assembler) and Application software. Free and Open Source Software (FOSS) gives 4 freedoms.",
+     "key_points": [
+      "Compiler translates entire program at once; Interpreter translates line by line."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Differentiate between RAM and ROM.",
+     "answer": "RAM is volatile read/write memory used for active programs; ROM is non-volatile read-only memory storing boot firmware (BIOS/UEFI).",
+     "id": "c11_cske-3-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Cache Memory",
+     "question": "What is the purpose of cache memory?",
+     "detailed_answer": "High-speed memory between CPU and RAM that stores frequently accessed data/instructions to reduce access time.",
+     "id": "c11_cske-3-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Language Translators",
+     "question": "Differentiate between compiler and interpreter.",
+     "detailed_answer": "Compiler translates the entire high-level program into machine code at once; Interpreter translates and executes line by line.",
+     "id": "c11_cske-3-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Operating System",
+     "question": "State three functions of an Operating System.",
+     "detailed_answer": "1. Process management 2. Memory management 3. File and device management.",
+     "id": "c11_cske-3-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "FOSS",
+     "question": "What is Free and Open Source Software (FOSS)? Give two examples.",
+     "detailed_answer": "Software whose source code is open and grants users freedom to run, study, modify, and redistribute. Examples: Linux, LibreOffice, GIMP.",
+     "id": "c11_cske-3-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Input/Output",
+     "question": "Name two pointing input devices and two non-impact printers.",
+     "detailed_answer": "Pointing: Mouse, Trackball/Touchpad. Non-impact printers: Inkjet, Laser printer.",
+     "id": "c11_cske-3-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "E-Waste",
+     "question": "Mention two eco-friendly methods for e-waste disposal.",
+     "detailed_answer": "Reuse/refurbishing and scientific recycling (recovering metals safely rather than landfilling/burning).",
+     "id": "c11_cske-3-B6"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Principles of Programming and Problem Solving",
+   "titles": {
+    "study": "Principles of Programming and Problem Solving",
+    "bank": "Principles of Programming and Problem Solving"
+   },
+   "concepts": [
+    {
+     "topic": "Algorithms, Flowcharts, and Stages of Programming",
+     "explanation": "Problem-solving steps: Problem analysis, Algorithm/Flowchart design, Coding, Translation, Debugging (syntax, logical, runtime errors), Execution, Documentation.",
+     "key_points": [
+      "Oval = Start/Stop, Parallelogram = I/O, Rectangle = Process, Diamond = Decision."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "question": "Write an algorithm to find the largest of three numbers A, B, C.",
+     "answer": "1. Start. 2. Input A, B, C. 3. If A > B and A > C, print A. 4. Else if B > C, print B. 5. Else print C. 6. Stop.",
+     "id": "c11_cske-4-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Debugging",
+     "question": "What is debugging?",
+     "detailed_answer": "The process of finding and fixing errors (bugs) in a computer program.",
+     "id": "c11_cske-4-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Types of Errors",
+     "question": "Distinguish between syntax error and logical error.",
+     "detailed_answer": "Syntax error violates grammar rules of the language (caught by compiler). Logical error produces wrong output due to flawed logic (not caught by compiler).",
+     "id": "c11_cske-4-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Flowchart",
+     "question": "Draw/describe flowchart symbols for Start/Stop, Input/Output, Process, and Decision.",
+     "detailed_answer": "Oval: Start/Stop; Parallelogram: Input/Output; Rectangle: Process; Diamond: Decision/Branching.",
+     "id": "c11_cske-4-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Algorithm",
+     "question": "Write an algorithm to check whether a given number N is even or odd.",
+     "detailed_answer": "1. Start. 2. Input N. 3. If N % 2 == 0, print 'Even'. 4. Else print 'Odd'. 5. Stop.",
+     "id": "c11_cske-4-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Algorithm Characteristics",
+     "question": "Write any two characteristics of a good algorithm.",
+     "detailed_answer": "Finiteness (terminates after finite steps) and Definiteness (each step is clear and unambiguous).",
+     "id": "c11_cske-4-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Top-Down Design",
+     "question": "What is modular / top-down approach in programming?",
+     "detailed_answer": "Breaking a complex problem into smaller, manageable sub-problems (modules) and solving each independently.",
+     "id": "c11_cske-4-B6"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Introduction to C++ Programming",
+   "titles": {
+    "study": "Introduction to C++ Programming",
+    "bank": "Introduction to C++ Programming"
+   },
+   "concepts": [
+    {
+     "topic": "Tokens and Structure of a C++ Program",
+     "explanation": "Character set, Tokens (Keywords, Identifiers, Literals, Punctuators, Operators). Basic structure: #include <iostream>, using namespace std;, int main() { ... return 0; }.",
+     "key_points": [
+      "Keywords cannot be used as variable names."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "List the five types of tokens in C++.",
+     "answer": "Keywords, Identifiers, Literals (Constants), Punctuators, and Operators.",
+     "id": "c11_cske-5-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Header File",
+     "question": "Which header file is required for using cin and cout in C++?",
+     "detailed_answer": "<iostream>.",
+     "id": "c11_cske-5-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Identifiers",
+     "question": "Check validity of identifiers: _total, 2sum, float, mark_1.",
+     "detailed_answer": "_total (Valid), 2sum (Invalid - starts with digit), float (Invalid - keyword), mark_1 (Valid).",
+     "id": "c11_cske-5-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Literals",
+     "question": "Give one example each for integer literal, character literal, and string literal.",
+     "detailed_answer": "Integer: 45; Character: 'A'; String: \"Kerala\".",
+     "id": "c11_cske-5-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Comments",
+     "question": "How are single-line and multi-line comments written in C++?",
+     "detailed_answer": "Single-line: // comment. Multi-line: /* comment */.",
+     "id": "c11_cske-5-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Keywords",
+     "question": "What are keywords in C++? Give two examples.",
+     "detailed_answer": "Reserved words with predefined meaning to the compiler. Examples: int, return, if, while.",
+     "id": "c11_cske-5-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Program Structure",
+     "question": "Write a simple C++ program to display 'Hello Kerala'.",
+     "detailed_answer": "#include <iostream>\nusing namespace std;\nint main() {\n  cout << \"Hello Kerala\";\n  return 0;\n}",
+     "id": "c11_cske-5-B6"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Data Types and Operators",
+   "titles": {
+    "study": "Data Types and Operators",
+    "bank": "Data Types and Operators"
+   },
+   "concepts": [
+    {
+     "topic": "Fundamental Data Types, Type Conversion, and Operators",
+     "explanation": "Types: int, float, double, char, void. Type modifiers: signed, unsigned, short, long. Operators: Arithmetic (+,-,*,/,%), Relational (<,>,==,!=), Logical (&&,||,!), Assignment (=, +=), Increment/Decrement (++,--), Conditional (?:).",
+     "key_points": [
+      "Implicit conversion (type promotion) vs Explicit casting (type)expr."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Differentiate between '=' and '==' in C++.",
+     "answer": "'=' is the assignment operator (assigns right value to left variable); '==' is the relational equality operator (compares two values).",
+     "id": "c11_cske-6-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Modulus Operator",
+     "question": "What is the output of 17 % 5 in C++?",
+     "detailed_answer": "2 (remainder of integer division).",
+     "id": "c11_cske-6-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Increment/Decrement",
+     "question": "If a = 5, find the values of x, y, b and a after: x = ++a; y = a++; b = x + y;",
+     "detailed_answer": "x = ++a makes a = 6 and x = 6; y = a++ uses 6 then makes a = 7, so y = 6. b = x + y = 6 + 6 = 12 (a becomes 7). (Writing ++a + a++ in one expression is undefined behaviour in C++.)",
+     "id": "c11_cske-6-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Type Conversion",
+     "question": "Differentiate between implicit and explicit type conversion in C++ with examples.",
+     "detailed_answer": "Implicit (type promotion): compiler converts automatically (e.g., int + float -> float). Explicit (type casting): programmer forces conversion, e.g., (float)5 / 2 = 2.5.",
+     "id": "c11_cske-6-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Ternary Operator",
+     "question": "Rewrite using conditional operator (?:): if (a > b) max = a; else max = b;",
+     "detailed_answer": "max = (a > b) ? a : b;",
+     "id": "c11_cske-6-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "const Keyword",
+     "question": "What is the use of 'const' access modifier in C++?",
+     "detailed_answer": "It declares a read-only variable whose value cannot be changed during program execution (e.g., const float PI = 3.14;).",
+     "id": "c11_cske-6-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Logical Operators",
+     "question": "List the three logical operators in C++ and their truth conditions.",
+     "detailed_answer": "&& (AND: true if both true), || (OR: true if at least one true), ! (NOT: inverts truth value).",
+     "id": "c11_cske-6-B6"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Control Statements",
+   "titles": {
+    "study": "Control Statements",
+    "bank": "Control Statements"
+   },
+   "concepts": [
+    {
+     "topic": "Selection and Iteration Statements",
+     "explanation": "Selection: if, if-else, nested if, else-if ladder, switch-case (requires break to prevent fall-through). Iteration: for, while (entry-controlled), do-while (exit-controlled). Jump statements: break, continue.",
+     "key_points": [
+      "do-while executes at least once even if the condition is initially false."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "question": "Write a C++ program segment using a for loop to print the sum of first 10 natural numbers.",
+     "answer": "int sum = 0; for(int i = 1; i <= 10; i++) { sum += i; } cout << sum;",
+     "id": "c11_cske-7-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Switch Default",
+     "question": "What is the role of 'break' in a switch statement?",
+     "detailed_answer": "It terminates the switch block, preventing fall-through execution into subsequent cases.",
+     "id": "c11_cske-7-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "while vs do-while",
+     "question": "Differentiate between while and do-while loops.",
+     "detailed_answer": "while is entry-controlled (condition checked first; may run 0 times). do-while is exit-controlled (condition checked at end; runs at least once).",
+     "id": "c11_cske-7-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "break vs continue",
+     "question": "Explain the difference between break and continue statements.",
+     "detailed_answer": "break exits the loop immediately; continue skips the remaining statements of the current iteration and jumps to the next iteration.",
+     "id": "c11_cske-7-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "C++ Loop Program",
+     "question": "Write a C++ program to find the factorial of a positive integer N.",
+     "detailed_answer": "#include <iostream>\nusing namespace std;\nint main() {\n  int n; long f=1;\n  cin >> n;\n  for(int i=1; i<=n; i++) f *= i;\n  cout << f;\n  return 0;\n}",
+     "id": "c11_cske-7-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Loop Conversion",
+     "question": "Convert into a while loop: for(int i=1; i<=10; i+=2) cout << i;",
+     "detailed_answer": "int i = 1;\nwhile(i <= 10) {\n  cout << i;\n  i += 2;\n}",
+     "id": "c11_cske-7-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "else-if Ladder",
+     "question": "Write a C++ snippet to check whether a number n is positive, negative, or zero.",
+     "detailed_answer": "if (n > 0) cout << \"Positive\";\nelse if (n < 0) cout << \"Negative\";\nelse cout << \"Zero\";",
+     "id": "c11_cske-7-B6"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Arrays",
+   "titles": {
+    "study": "Arrays",
+    "bank": "Arrays"
+   },
+   "concepts": [
+    {
+     "topic": "1D and 2D Arrays, Searching and Sorting",
+     "explanation": "Collection of homogeneous elements stored in contiguous memory: data_type name[size]; (0-indexed). Linear search vs Binary search (requires sorted array); Bubble sort & Selection sort.",
+     "key_points": [
+      "Array index runs from 0 to size - 1."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "question": "Write C++ code to find the sum of elements of an integer array A of size 5.",
+     "answer": "int A[5] = {2, 4, 6, 8, 10}, sum = 0; for(int i=0; i<5; i++) sum += A[i]; cout << sum;",
+     "id": "c11_cske-8-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Array Size",
+     "question": "How many bytes are allocated for int arr[10]; if int takes 4 bytes?",
+     "detailed_answer": "10 * 4 = 40 bytes.",
+     "id": "c11_cske-8-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "2D Array",
+     "question": "Write the declaration for a 2D integer array of 3 rows and 4 columns.",
+     "detailed_answer": "int mat[3][4];",
+     "id": "c11_cske-8-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Linear vs Binary Search",
+     "question": "Compare Linear Search and Binary Search.",
+     "detailed_answer": "Linear search works on any array (O(n) comparisons). Binary search requires a sorted array and halves the search space each step (O(log n), much faster).",
+     "id": "c11_cske-8-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "Bubble Sort",
+     "question": "Write a C++ program segment to sort an array A of n integers in ascending order using Bubble Sort.",
+     "detailed_answer": "for(int i=0; i<n-1; i++)\n  for(int j=0; j<n-i-1; j++)\n    if(A[j] > A[j+1]) { int t=A[j]; A[j]=A[j+1]; A[j+1]=t; }",
+     "id": "c11_cske-8-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Array Traversal",
+     "question": "Write C++ code to find the largest element in an integer array A[10].",
+     "detailed_answer": "int maxVal = A[0];\nfor(int i=1; i<10; i++) if(A[i] > maxVal) maxVal = A[i];",
+     "id": "c11_cske-8-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Matrix Diagonal",
+     "question": "What is the condition to access principal diagonal elements of a square matrix M[N][N]?",
+     "detailed_answer": "Row index equals column index: i == j (i.e., M[i][i]).",
+     "id": "c11_cske-8-B6"
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "title": "String Handling and I/O Functions",
+   "titles": {
+    "study": "String Handling and I/O Functions",
+    "bank": "String Handling and I/O Functions"
+   },
+   "concepts": [
+    {
+     "topic": "Character Arrays and Console/String Functions",
+     "explanation": "Strings in C++ are null-terminated char arrays ('\\0'). Console I/O: gets(), puts(), getchar(), putchar(). Header <cstring>: strlen(), strcpy(), strcat(), strcmp().",
+     "key_points": [
+      "cin >> stops at whitespace; cin.getline() reads spaces too."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is the role of '\\0' in a C++ string?",
+     "answer": "The null character '\\0' marks the end of a character array string in memory.",
+     "id": "c11_cske-9-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "String Terminator",
+     "question": "What is the last character stored in char s[] = \"INDIA\";?",
+     "detailed_answer": "Null character '\\0' (total 6 bytes).",
+     "id": "c11_cske-9-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "cin vs getline",
+     "question": "Why is cin.getline() preferred over cin >> for reading a full sentence?",
+     "detailed_answer": "cin >> stops reading at the first whitespace, whereas cin.getline() reads spaces until newline.",
+     "id": "c11_cske-9-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "String Functions",
+     "question": "State the use of strlen(), strcpy(), and strcmp() from <cstring>.",
+     "detailed_answer": "strlen(s): returns length excluding '\\0'. strcpy(d, s): copies string s into d. strcmp(s1, s2): compares two strings (returns 0 if equal).",
+     "id": "c11_cske-9-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Character Functions",
+     "question": "What is the output of: cout << (char)toupper('a') << isdigit('7');?",
+     "detailed_answer": "A followed by a non-zero integer, e.g. A1 (toupper converts 'a' to 'A'; isdigit('7') returns a non-zero/true value whose exact value depends on the compiler, e.g. some compilers print A2048).",
+     "id": "c11_cske-9-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "puts vs cout",
+     "question": "Name the header file required for gets() and puts().",
+     "detailed_answer": "<cstdio>.",
+     "id": "c11_cske-9-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Reverse String",
+     "question": "Write C++ code to find the length of a string str without using strlen().",
+     "detailed_answer": "int len = 0;\nwhile(str[len] != '\\0') len++;",
+     "id": "c11_cske-9-B6"
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "title": "Functions",
+   "titles": {
+    "study": "Functions",
+    "bank": "Functions"
+   },
+   "concepts": [
+    {
+     "topic": "Modular Programming, Call by Value vs Reference, Recursion",
+     "explanation": "User-defined functions have prototype, definition, and call. Built-in headers: <cmath> (sqrt, pow), <cctype> (isalpha, toupper). Call by value passes a copy; Call by reference (&) passes the alias and modifies the original variable. Recursion: a function calling itself with a base case.",
+     "key_points": [
+      "Default arguments must be specified from right to left."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "question": "Write a recursive C++ function to find the factorial of n.",
+     "answer": "long fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }",
+     "id": "c11_cske-10-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Function Prototype",
+     "question": "What is a function prototype?",
+     "detailed_answer": "A declaration of a function before its call, specifying its return type, name, and parameter types.",
+     "id": "c11_cske-10-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Call by Value vs Reference",
+     "question": "Differentiate between Call by Value and Call by Reference in C++.",
+     "detailed_answer": "Call by Value passes a copy of actual arguments (changes do not affect originals). Call by Reference passes aliases (&), so changes inside the function modify original variables.",
+     "id": "c11_cske-10-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Built-in Functions",
+     "question": "Write the header files and uses of: sqrt(), tolower(), pow().",
+     "detailed_answer": "<cmath>: sqrt(x) gives square root, pow(x,y) gives x^y. <cctype>: tolower(ch) converts uppercase char to lowercase.",
+     "id": "c11_cske-10-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "User-Defined Function",
+     "question": "Write a C++ function int isPrime(int n) that returns 1 if n is prime and 0 otherwise.",
+     "detailed_answer": "int isPrime(int n) {\n  if(n <= 1) return 0;\n  for(int i=2; i*i<=n; i++) if(n%i == 0) return 0;\n  return 1;\n}",
+     "id": "c11_cske-10-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Scope of Variables",
+     "question": "Distinguish between local and global variables.",
+     "detailed_answer": "Local variables are declared inside a function/block and accessible only there; global variables are declared outside all functions and accessible throughout the file.",
+     "id": "c11_cske-10-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Default Arguments",
+     "question": "Identify the error in: int sum(int a = 5, int b);",
+     "detailed_answer": "Default arguments must be assigned from right to left; 'b' cannot be non-default after 'a' has a default.",
+     "id": "c11_cske-10-B6"
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "title": "Computer Networks",
+   "titles": {
+    "study": "Computer Networks",
+    "bank": "Computer Networks"
+   },
+   "concepts": [
+    {
+     "topic": "Media, Topologies, Devices, and Protocols",
+     "explanation": "Guided media (Twisted pair, Coaxial, Optical fibre) vs Unguided (Radio, Microwave, Satellite). Topologies: Bus, Star, Ring, Mesh. Devices: Hub, Switch, Router, Gateway, Modem. Types: PAN, LAN, MAN, WAN. Protocols: HTTP, FTP, TCP/IP, SMTP. IPv4 (32-bit) vs MAC address (48-bit).",
+     "key_points": [
+      "Switch forwards frames only to the destination port; Hub broadcasts to all ports."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Differentiate between Hub and Switch.",
+     "answer": "A hub broadcasts incoming data to all connected devices, whereas a switch intelligently forwards data only to the intended destination port using MAC addresses.",
+     "id": "c11_cske-11-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Bandwidth",
+     "question": "Define bandwidth of a communication channel.",
+     "detailed_answer": "The maximum data transfer capacity / range of frequencies a channel can carry (measured in Hz or bps).",
+     "id": "c11_cske-11-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Topologies",
+     "question": "Compare Star and Bus topologies.",
+     "detailed_answer": "Star: all nodes connect to a central switch/hub (easy fault isolation, central point of failure). Bus: all nodes share a single backbone cable (cheap, backbone failure breaks network).",
+     "id": "c11_cske-11-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Network Devices",
+     "question": "State the functions of Router, Modem, and Gateway.",
+     "detailed_answer": "Router: forwards packets between different networks using IP. Modem: modulates/demodulates digital-analog signals. Gateway: connects dissimilar networks with different protocols.",
+     "id": "c11_cske-11-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Transmission Media",
+     "question": "Write two advantages of optical fibre cable over twisted pair cable.",
+     "detailed_answer": "1. Very high bandwidth and speed. 2. Immune to electromagnetic interference and supports long-distance transmission with low attenuation.",
+     "id": "c11_cske-11-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "MAC vs IP",
+     "question": "Differentiate between MAC address and IP address.",
+     "detailed_answer": "MAC address is a permanent 48-bit physical hardware address assigned by NIC manufacturer. IP address is a logical 32-bit (IPv4) or 128-bit (IPv6) network address.",
+     "id": "c11_cske-11-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Protocols",
+     "question": "Expand HTTP, FTP, and SMTP.",
+     "detailed_answer": "HTTP: HyperText Transfer Protocol; FTP: File Transfer Protocol; SMTP: Simple Mail Transfer Protocol.",
+     "id": "c11_cske-11-B6"
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "title": "Internet and Mobile Computing",
+   "titles": {
+    "study": "Internet and Mobile Computing",
+    "bank": "Internet and Mobile Computing"
+   },
+   "concepts": [
+    {
+     "topic": "Internet Services, Cyber Security, and Mobile Tech",
+     "explanation": "Services: WWW, Email, Search engines, Social media. Cyber threats: Virus, Worm, Trojan, Phishing, Hacking, DoS. Protection: Firewall, Antivirus, HTTPS. Mobile generations: 1G to 5G; SMS, MMS, GPS, Smart cards.",
+     "key_points": [
+      "Phishing tricks users into revealing sensitive credentials via fake websites/emails."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is phishing? How can users stay safe from it?",
+     "answer": "Phishing is a cyber-attack that impersonates trusted entities to steal passwords or banking details. Users can stay safe by verifying URLs, avoiding suspicious links, and using 2FA.",
+     "id": "c11_cske-12-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Search Engine",
+     "question": "Give two examples of web browsers and two examples of search engines.",
+     "detailed_answer": "Browsers: Chrome, Firefox. Search engines: Google, Bing.",
+     "id": "c11_cske-12-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Malware",
+     "question": "Distinguish between Computer Virus and Trojan Horse.",
+     "detailed_answer": "A virus attaches itself to executable files and self-replicates. A Trojan horse disguises itself as legitimate software without self-replicating, creating backdoors.",
+     "id": "c11_cske-12-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Cyber Safety",
+     "question": "What is a Firewall? How does HTTPS secure web communication?",
+     "detailed_answer": "Firewall monitors and filters incoming/outgoing network traffic based on security rules. HTTPS encrypts data between browser and server using SSL/TLS.",
+     "id": "c11_cske-12-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Mobile Computing",
+     "question": "Compare 4G and 5G mobile technologies.",
+     "detailed_answer": "4G (LTE) offers high-speed mobile broadband (~100 Mbps) for HD streaming. 5G offers ultra-low latency (<1 ms), multi-Gbps speeds, and massive IoT connectivity.",
+     "id": "c11_cske-12-B4"
+    },
+    {
+     "exam_source": "Kerala DHSE Pre-Model",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Email Protocols",
+     "question": "Explain the difference between CC and BCC in email.",
+     "detailed_answer": "CC (Carbon Copy) recipients are visible to all recipients; BCC (Blind Carbon Copy) recipients are hidden from other recipients.",
+     "id": "c11_cske-12-B5"
+    },
+    {
+     "exam_source": "SCERT Question Pool",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "SIM & GPS",
+     "question": "Expand SIM and GPS.",
+     "detailed_answer": "SIM: Subscriber Identity Module; GPS: Global Positioning System.",
+     "id": "c11_cske-12-B6"
+    }
+   ]
+  }
+ ]
+}

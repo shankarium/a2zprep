@@ -1,0 +1,1324 @@
+{
+ "class": "12",
+ "subject": "phy",
+ "meta": {
+  "study": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "stream": "Science",
+   "subject": "Physics",
+   "boards": [
+    "Kerala DHSE (SCERT)",
+    "NCERT / CBSE"
+   ],
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "kerala_dhse": {
+     "theory_te": 60,
+     "ce": 20,
+     "practical": 20,
+     "total": 100,
+     "duration_hours": 2
+    },
+    "ncert_cbse": {
+     "theory": 70,
+     "practical": 30,
+     "total": 100,
+     "duration_hours": 3
+    }
+   }
+  },
+  "bank": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "subject": "Physics",
+   "purpose": "Comprehensive Exam Question Bank with Elaborate Solutions (6 Exam Patterns per Chapter)",
+   "boards": [
+    "Kerala DHSE (Annual, Model, Improvement, Christmas)",
+    "CBSE / NCERT (Annual, SQP)"
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "Electric Charges and Fields",
+   "titles": {
+    "study": "Electric Charges and Fields",
+    "bank": "Electric Charges and Fields"
+   },
+   "concepts": [
+    {
+     "topic": "Coulomb's Law and Electric Field",
+     "explanation": "Quantization of charge: q = n*e. Coulomb's Law: F = (1/(4*pi*eps0)) * q1*q2 / r^2. Electric field E = F/q0. Electric dipole moment p = q * 2a (directed from -q to +q). Axial field of short dipole: E_axial = 2kp/r^3; Equatorial field: E_eq = -kp/r^3.",
+     "key_points": [
+      "Torque on dipole in uniform E: tau = p x E = pE sin(theta)."
+     ]
+    },
+    {
+     "topic": "Gauss's Law",
+     "explanation": "Total electric flux through a closed surface equals 1/eps0 times the net charge enclosed: Phi = integral(E · dA) = q_enclosed / eps0.",
+     "key_points": [
+      "Field due to infinite line charge: E = lambda / (2*pi*eps0*r).",
+      "Field due to infinite plane sheet: E = sigma / (2*eps0)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Coulomb's Law",
+     "formula": "F = k * q1 * q2 / r^2 (k = 9e9 N·m^2/C^2)"
+    },
+    {
+     "name": "Gauss's Law",
+     "formula": "Phi = q_in / eps0"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 1,
+     "source": "Kerala DHSE",
+     "question": "What is the angle between electric dipole moment and electric field at an equatorial point?",
+     "answer": "180 degrees (they are antiparallel).",
+     "id": "c12_phy-1-S1"
+    },
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "State Gauss's law and use it to find the electric field due to an infinitely long straight uniformly charged wire of linear charge density lambda.",
+     "answer": "Using a cylindrical Gaussian surface of radius r and length l: Flux through curved surface = E * (2*pi*r*l) = lambda*l / eps0 => E = lambda / (2*pi*eps0*r).",
+     "id": "c12_phy-1-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Electric Flux",
+     "question": "Write the SI unit of electric flux.",
+     "detailed_answer": "N·m^2/C (or V·m).",
+     "id": "c12_phy-1-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Electric Field Lines",
+     "question": "Why can two electric field lines never intersect each other?",
+     "detailed_answer": "If two field lines intersected, there would be two tangents at the point of intersection, implying two different directions of electric field at a single point, which is impossible.",
+     "id": "c12_phy-1-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Dipole in Uniform Field",
+     "question": "Derive an expression for torque acting on an electric dipole placed in a uniform electric field.",
+     "detailed_answer": "Forces +qE and -qE act at ends of dipole of length 2a. They form a couple. Torque tau = Force * perpendicular distance = qE * (2a sin theta) = pE sin(theta), or in vector form tau = p x E.",
+     "id": "c12_phy-1-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Axial Field of Dipole",
+     "question": "Derive the expression for electric field at a point on the axial line of an electric dipole.",
+     "detailed_answer": "At distance r from centre: E_+ = kq/(r-a)^2 (away) and E_- = kq/(r+a)^2 (towards). Net E = kq [1/(r-a)^2 - 1/(r+a)^2] = kq * 4ar / (r^2 - a^2)^2 = 2kpr / (r^2 - a^2)^2. For r >> a, E = 2kp/r^3.",
+     "id": "c12_phy-1-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Gauss's Law",
+     "question": "A uniformly charged conducting sphere of 2.4 m diameter has a surface charge density of 80.0 uC/m^2. Find (a) charge on the sphere and (b) total electric flux leaving the surface.",
+     "detailed_answer": "R = 1.2 m. (a) Q = sigma * 4*pi*R^2 = 80e-6 * 4 * 3.1416 * 1.44 = 1.45 x 10^-3 C. (b) Flux Phi = Q / eps0 = 1.45e-3 / 8.854e-12 = 1.64 x 10^8 N·m^2/C.",
+     "id": "c12_phy-1-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Case-Based",
+     "marks": 3,
+     "topic": "Quantization & Coulomb's Law",
+     "question": "Two point charges qA = 3 uC and qB = -3 uC are 20 cm apart in vacuum. What is the electric field at the midpoint O?",
+     "detailed_answer": "Distance from each charge r = 0.1 m. Both fields point towards qB (same direction). E = 2 * k * |q| / r^2 = 2 * 9e9 * 3e-6 / (0.1)^2 = 5.4 x 10^6 N/C along OB.",
+     "id": "c12_phy-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Electrostatic Potential and Capacitance",
+   "titles": {
+    "study": "Electrostatic Potential and Capacitance",
+    "bank": "Electrostatic Potential and Capacitance"
+   },
+   "concepts": [
+    {
+     "topic": "Electric Potential and Equipotential Surfaces",
+     "explanation": "Potential V = W/q0 = kq/r. Relation with field: E = -dV/dr. Equipotential surfaces have constant potential everywhere; work done moving a charge on them is zero, and E is always perpendicular to them.",
+     "key_points": [
+      "Potential energy of dipole: U = -p·E = -pE cos(theta)."
+     ]
+    },
+    {
+     "topic": "Capacitors and Dielectrics",
+     "explanation": "Capacitance C = Q/V. Parallel plate capacitor: C = eps0*A/d; with dielectric constant K: C' = K*C. Series: 1/C_s = 1/C1 + 1/C2; Parallel: C_p = C1 + C2. Energy stored: U = (1/2)CV^2.",
+     "key_points": [
+      "Energy density u = (1/2) eps0 E^2."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Parallel plate capacitor",
+     "formula": "C = K * eps0 * A / d"
+    },
+    {
+     "name": "Energy stored",
+     "formula": "U = (1/2)*C*V^2 = Q^2/(2C)"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor?",
+     "answer": "U = (1/2)*C*V^2 = 0.5 * 12e-12 * (50)^2 = 6e-12 * 2500 = 1.5 x 10^-8 J.",
+     "id": "c12_phy-2-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Equipotential Surfaces",
+     "question": "What is the work done in moving a 2 C charge between two points on an equipotential surface?",
+     "detailed_answer": "Zero, because potential difference dV = 0 and W = q * dV = 0.",
+     "id": "c12_phy-2-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Relation between E and V",
+     "question": "Establish the relation E = -dV/dr.",
+     "detailed_answer": "Work done in moving unit positive charge by dr against E is dW = -E dr = dV. Hence E = -dV/dr (negative potential gradient).",
+     "id": "c12_phy-2-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Parallel Plate Capacitor",
+     "question": "Derive the capacitance of a parallel plate capacitor with a dielectric slab of thickness t (< d) between the plates.",
+     "detailed_answer": "Potential difference V = E_0(d - t) + (E_0/K)*t = (sigma/eps0)*(d - t + t/K). Since Q = sigma*A, C = Q/V = eps0*A / (d - t + t/K). If t = d, C = K*eps0*A/d.",
+     "id": "c12_phy-2-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Combination of Capacitors",
+     "question": "Three capacitors of capacitances 2 pF, 3 pF, and 4 pF are connected in parallel. Find total capacitance and charge on each if connected to a 100 V supply.",
+     "detailed_answer": "C_p = 2 + 3 + 4 = 9 pF. Charges: Q1 = 2e-12 * 100 = 2e-10 C; Q2 = 3e-10 C; Q3 = 4e-10 C.",
+     "id": "c12_phy-2-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Energy Loss on Sharing Charge",
+     "question": "A 600 pF capacitor is charged by a 200 V supply, disconnected, and connected to another uncharged 600 pF capacitor. How much electrostatic energy is lost?",
+     "detailed_answer": "Initial energy U_i = (1/2)*600e-12*(200)^2 = 1.2e-5 J. Common potential V' = (C1 V1)/(C1+C2) = 100 V. Final energy U_f = (1/2)*(1200e-12)*(100)^2 = 0.6e-5 J. Energy lost = 1.2e-5 - 0.6e-5 = 6 x 10^-6 J.",
+     "id": "c12_phy-2-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Dielectric Breakdown",
+     "question": "Explain why a dielectric increases the capacitance of a capacitor.",
+     "detailed_answer": "The dielectric gets polarized, creating an internal opposing electric field that reduces the net field E and potential difference V = E*d for the same charge Q, thereby increasing C = Q/V.",
+     "id": "c12_phy-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Current Electricity",
+   "titles": {
+    "study": "Current Electricity",
+    "bank": "Current Electricity"
+   },
+   "concepts": [
+    {
+     "topic": "Drift Velocity, Ohm's Law, and Kirchhoff's Rules",
+     "explanation": "Drift velocity v_d = (e*E/m)*tau; Current I = n*e*A*v_d. Ohm's law: V = I*R, R = rho*l/A. Kirchhoff's Junction Rule (conservation of charge): sum(I) = 0; Loop Rule (conservation of energy): sum(dV) = 0. Wheatstone bridge balance condition: R1/R2 = R3/R4.",
+     "key_points": [
+      "Internal resistance: V = E - I*r."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Drift velocity",
+     "formula": "v_d = I / (n*e*A)"
+    },
+    {
+     "name": "Wheatstone balance",
+     "formula": "R1/R2 = R3/R4"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "State Kirchhoff's rules. A battery of emf 10 V and internal resistance 3 ohm is connected to a resistor. If the current is 0.5 A, what is the resistance of the resistor?",
+     "answer": "Kirchhoff's rules: (1) Junction rule: the sum of currents entering a junction equals the sum of currents leaving it, sum(I) = 0 (conservation of charge). (2) Loop rule: the algebraic sum of changes in potential around any closed loop is zero, sum(dV) = 0 (conservation of energy). Numerical: I = E / (R + r) => 0.5 = 10 / (R + 3) => R + 3 = 20 => R = 17 ohm.",
+     "id": "c12_phy-3-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Mobility",
+     "question": "Define mobility of charge carriers and write its SI unit.",
+     "detailed_answer": "Mobility mu = |v_d| / E (drift velocity per unit electric field). SI unit: m^2/(V·s).",
+     "id": "c12_phy-3-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Temperature Dependence",
+     "question": "Draw the resistivity vs temperature graph for (a) copper and (b) silicon.",
+     "detailed_answer": "For copper (conductor), resistivity increases non-linearly at low T and linearly near room temperature. For silicon (semiconductor), resistivity decreases exponentially with increasing temperature.",
+     "id": "c12_phy-3-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Drift Velocity & Ohm's Law",
+     "question": "Derive the relation I = n*e*A*v_d and deduce Ohm's law in vector form J = sigma*E.",
+     "detailed_answer": "Charge in length v_d*dt is dQ = n*A*v_d*dt*e => I = dQ/dt = n*e*A*v_d. Substituting v_d = (e*E/m)*tau gives J = I/A = (n*e^2*tau/m)*E = sigma*E.",
+     "id": "c12_phy-3-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Wheatstone Bridge",
+     "question": "Obtain the balance condition for a Wheatstone bridge using Kirchhoff's laws.",
+     "detailed_answer": "At null deflection, I_g = 0, so I1 = I3 and I2 = I4. Applying loop rule to ABDA: I1*P - I2*R = 0 => I1/I2 = R/P. Loop BCDB: I1*Q - I2*S = 0 => I1/I2 = S/Q. Equating gives P/Q = R/S.",
+     "id": "c12_phy-3-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Cells in Parallel",
+     "question": "Two cells of emf 1.5 V and 2.0 V with internal resistances 1 ohm and 2 ohm are connected in parallel. Find the equivalent emf and internal resistance.",
+     "detailed_answer": "1/r_eq = 1/1 + 1/2 = 3/2 => r_eq = 2/3 ohm. E_eq = (E1/r1 + E2/r2)*r_eq = (1.5/1 + 2.0/2)*(2/3) = 2.5 * (2/3) = 5/3 V ≈ 1.67 V.",
+     "id": "c12_phy-3-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Power Dissipation",
+     "question": "A heating element using nichrome connected to a 230 V supply draws an initial current of 3.2 A which settles after a few seconds to 2.8 A. What is the steady temperature if room temp is 27 C and alpha = 1.70e-4 /C?",
+     "detailed_answer": "R1 = 230/3.2 = 71.875 ohm; R2 = 230/2.8 = 82.143 ohm. Using R2 = R1[1 + alpha(T2 - T1)]: T2 - 27 = (82.143 - 71.875)/(71.875 * 1.7e-4) = 840.3 C => T2 = 867.3 C.",
+     "id": "c12_phy-3-B6"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Moving Charges and Magnetism",
+   "titles": {
+    "study": "Moving Charges and Magnetism",
+    "bank": "Moving Charges and Magnetism"
+   },
+   "concepts": [
+    {
+     "topic": "Biot-Savart Law, Ampere's Circuital Law, and Lorentz Force",
+     "explanation": "Biot-Savart Law: dB = (mu0/4*pi) * (I dl sin theta)/r^2. Magnetic field at centre of circular loop: B = mu0*I/(2R). Ampere's Law: integral(B · dl) = mu0 * I_enclosed; Solenoid: B = mu0*n*I. Lorentz Force: F = q(E + v x B); on a conductor: F = I(l x B).",
+     "key_points": [
+      "Moving coil galvanometer converts to ammeter via low shunt in parallel, and to voltmeter via high resistance in series."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Solenoid field",
+     "formula": "B = mu0 * n * I"
+    },
+    {
+     "name": "Cyclotron radius",
+     "formula": "r = m*v / (q*B)"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A circular coil of 100 turns and radius 0.1 m carries a current of 1 A. Find the magnetic field at its centre.",
+     "answer": "B = mu0 * N * I / (2R) = (4*pi*10^-7 * 100 * 1) / (2 * 0.1) = 2*pi*10^-4 T ≈ 6.28 x 10^-4 T.",
+     "id": "c12_phy-4-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Lorentz Force",
+     "question": "When is the magnetic force on a moving charge maximum and when is it zero?",
+     "detailed_answer": "Maximum when v is perpendicular to B (sin 90 = 1); zero when v is parallel or antiparallel to B (sin 0 = 0) or when v = 0.",
+     "id": "c12_phy-4-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Galvanometer Conversion",
+     "question": "How do you convert a moving coil galvanometer into an ammeter?",
+     "detailed_answer": "By connecting a very low resistance (shunt S = I_g * G / (I - I_g)) in parallel with the galvanometer coil.",
+     "id": "c12_phy-4-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Biot-Savart Law",
+     "question": "Using Biot-Savart law, derive the magnetic field at the centre of a circular current-carrying loop of radius R.",
+     "detailed_answer": "dB = (mu0/4*pi)*(I dl sin 90)/R^2. Integrating over the full circumference (sum dl = 2*pi*R): B = (mu0/4*pi)*(I * 2*pi*R)/R^2 = mu0*I/(2R). For N turns, B = mu0*N*I/(2R).",
+     "id": "c12_phy-4-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Force between Parallel Currents",
+     "question": "Derive the force per unit length between two long parallel current-carrying conductors and define 1 Ampere.",
+     "detailed_answer": "Field due to wire 1 at wire 2: B1 = mu0*I1/(2*pi*d). Force on length l of wire 2: F = I2 * l * B1 = mu0*I1*I2*l/(2*pi*d) => F/l = mu0*I1*I2/(2*pi*d). 1 A is the current that produces 2 x 10^-7 N/m force when wires are 1 m apart in vacuum.",
+     "id": "c12_phy-4-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Moving Coil Galvanometer",
+     "question": "A galvanometer coil has resistance 15 ohm and shows full-scale deflection for a current of 4 mA. How will you convert it into an ammeter of range 0 to 6 A?",
+     "detailed_answer": "Shunt S = (I_g * G) / (I - I_g) = (0.004 * 15) / (6 - 0.004) = 0.06 / 5.996 ≈ 0.01 ohm (10 mOhm) connected in parallel.",
+     "id": "c12_phy-4-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Helical Motion",
+     "question": "An electron enters a uniform magnetic field of 0.1 T with speed 2 x 10^6 m/s at 30 degrees to B. Find the radius of the helical path.",
+     "detailed_answer": "v_perp = v sin(30) = 10^6 m/s. r = m*v_perp / (e*B) = (9.1e-31 * 10^6) / (1.6e-19 * 0.1) = 5.69 x 10^-5 m.",
+     "id": "c12_phy-4-B6"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Magnetism and Matter",
+   "titles": {
+    "study": "Magnetism and Matter",
+    "bank": "Magnetism and Matter"
+   },
+   "concepts": [
+    {
+     "topic": "Magnetic Dipole and Magnetic Properties of Materials",
+     "explanation": "Magnetic dipole moment M = N*I*A. Diamagnetic (weakly repelled, chi < 0, e.g., Bismuth, Copper), Paramagnetic (weakly attracted, chi > 0, follows Curie's law chi = C/T, e.g., Aluminium, O2), Ferromagnetic (strongly attracted, domains, e.g., Iron, Cobalt, Nickel).",
+     "key_points": [
+      "Gauss's law in magnetism: net magnetic flux through any closed surface is zero (no magnetic monopoles)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Relative permeability",
+     "formula": "mu_r = 1 + chi"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Distinguish between paramagnetic and ferromagnetic substances.",
+     "answer": "Paramagnetic materials are weakly attracted by magnets and have small positive susceptibility (chi ~ 1/T). Ferromagnetic materials are strongly attracted, have very large positive susceptibility, and retain magnetization (hysteresis).",
+     "id": "c12_phy-5-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Curie's Law",
+     "question": "State Curie's law in magnetism.",
+     "detailed_answer": "Magnetization of a paramagnetic material is inversely proportional to absolute temperature T: chi = C / T.",
+     "id": "c12_phy-5-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Gauss's Law in Magnetism",
+     "question": "State Gauss's law for magnetism and give its physical significance.",
+     "detailed_answer": "Net magnetic flux through any closed surface is zero (integral B·dA = 0), signifying that isolated magnetic monopoles do not exist.",
+     "id": "c12_phy-5-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Magnetic Materials",
+     "question": "Compare diamagnetic, paramagnetic, and ferromagnetic materials with one example each.",
+     "detailed_answer": "Diamagnetic: chi small negative, repelled (Bismuth). Paramagnetic: chi small positive, weakly attracted (Aluminium). Ferromagnetic: chi very large positive, strongly attracted (Iron).",
+     "id": "c12_phy-5-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 2,
+     "topic": "Magnetic Dipole",
+     "question": "A bar magnet of magnetic moment 1.5 J/T lies aligned with a uniform magnetic field of 0.22 T. What is the work required to turn it normal to the field?",
+     "detailed_answer": "W = M*B*(cos theta1 - cos theta2) = 1.5 * 0.22 * (cos 0 - cos 90) = 0.33 * 1 = 0.33 J.",
+     "id": "c12_phy-5-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Solenoid as Bar Magnet",
+     "question": "Explain why a current-carrying solenoid behaves like a bar magnet.",
+     "detailed_answer": "A solenoid produces a magnetic field pattern identical to a bar magnet, with one end acting as North pole and the other as South pole, having dipole moment M = N*I*A.",
+     "id": "c12_phy-5-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Case-Based",
+     "marks": 2,
+     "topic": "Superconductors",
+     "question": "What is the Meissner effect in superconductors?",
+     "detailed_answer": "Perfect diamagnetism in superconductors at very low temperatures, where magnetic field lines are completely expelled from the interior (chi = -1, mu_r = 0).",
+     "id": "c12_phy-5-B6"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Electromagnetic Induction",
+   "titles": {
+    "study": "Electromagnetic Induction",
+    "bank": "Electromagnetic Induction"
+   },
+   "concepts": [
+    {
+     "topic": "Faraday's Laws, Lenz's Law, and Inductance",
+     "explanation": "Magnetic flux Phi_B = B · A = BA cos(theta). Faraday's Law: induced emf e = -dPhi_B/dt. Lenz's Law: polarity of induced emf opposes the cause producing it (conservation of energy). Motional emf: e = B*l*v. Self-inductance L (Phi = L*I, e = -L dI/dt, energy U = (1/2)LI^2). Mutual inductance M = mu0*n1*n2*A*l.",
+     "key_points": [
+      "Self-inductance of a solenoid: L = mu0 * n^2 * A * l."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Motional EMF",
+     "formula": "e = B * l * v"
+    },
+    {
+     "name": "Inductor energy",
+     "formula": "U = (1/2) * L * I^2"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "State Lenz's law and explain how it obeys the law of conservation of energy.",
+     "answer": "Lenz's law states that the direction of induced current opposes the change in magnetic flux that produces it. Mechanical work done against this opposing force is converted into electrical energy.",
+     "id": "c12_phy-6-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Self-Inductance",
+     "question": "Write the SI unit of self-inductance.",
+     "detailed_answer": "Henry (H).",
+     "id": "c12_phy-6-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Eddy Currents / Induction",
+     "question": "State Faraday's two laws of electromagnetic induction.",
+     "detailed_answer": "1. Whenever magnetic flux linked with a circuit changes, an emf is induced. 2. Magnitude of induced emf is directly proportional to the rate of change of magnetic flux: e = -dPhi/dt.",
+     "id": "c12_phy-6-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Motional EMF",
+     "question": "Derive the expression for motional emf e = B*l*v for a rod moving in a uniform magnetic field.",
+     "detailed_answer": "Flux enclosed in loop of width x: Phi = B*l*x. By Faraday's law, e = -dPhi/dt = -B*l*(dx/dt) = B*l*v (magnitude).",
+     "id": "c12_phy-6-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "AC Generator",
+     "question": "Explain the working of an AC generator and derive e = e_0 sin(omega*t).",
+     "detailed_answer": "A coil of N turns and area A rotates at angular speed omega in field B. Flux Phi = N*B*A*cos(omega*t). Induced emf e = -dPhi/dt = N*B*A*omega*sin(omega*t) = e_0 sin(omega*t).",
+     "id": "c12_phy-6-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Mutual Inductance",
+     "question": "Current in a coil falls from 5.0 A to 0.0 A in 0.1 s. If an average emf of 200 V is induced, find the self-inductance of the coil.",
+     "detailed_answer": "|e| = L * (dI/dt) => 200 = L * (5.0 / 0.1) = 50*L => L = 4 H.",
+     "id": "c12_phy-6-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Energy in Inductor",
+     "question": "Find the magnetic energy stored in a solenoid of self-inductance 2 H carrying a current of 5 A.",
+     "detailed_answer": "U = (1/2)*L*I^2 = 0.5 * 2 * (5)^2 = 25 J.",
+     "id": "c12_phy-6-B6"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Alternating Current",
+   "titles": {
+    "study": "Alternating Current",
+    "bank": "Alternating Current"
+   },
+   "concepts": [
+    {
+     "topic": "AC Circuits, LCR Resonance, Power, and Transformers",
+     "explanation": "I_rms = I_0 / sqrt(2); V_rms = V_0 / sqrt(2). Inductive reactance X_L = omega*L; Capacitive reactance X_C = 1/(omega*C). Series LCR impedance Z = sqrt(R^2 + (X_L - X_C)^2). Resonance occurs when X_L = X_C => f_r = 1/(2*pi*sqrt(LC)). Average power P = V_rms * I_rms * cos(phi), where cos(phi) = R/Z is power factor. Transformer: V_s/V_p = N_s/N_p.",
+     "key_points": [
+      "Purely inductive or capacitive circuit consumes zero average power (wattless current)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Resonant frequency",
+     "formula": "omega_r = 1 / sqrt(L*C)"
+    },
+    {
+     "name": "AC Power",
+     "formula": "P = V_rms * I_rms * cos(phi)"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A 44 mH inductor is connected to 220 V, 50 Hz AC supply. Determine the rms value of current in the circuit.",
+     "answer": "X_L = 2*pi*f*L = 2*3.14*50*44e-3 = 13.82 ohm. I_rms = V_rms / X_L = 220 / 13.82 = 15.92 A.",
+     "id": "c12_phy-7-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Power Factor",
+     "question": "What is the power factor of a purely resistive AC circuit?",
+     "detailed_answer": "1 (unity), because phase difference phi = 0 and cos(0) = 1.",
+     "id": "c12_phy-7-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Wattless Current",
+     "question": "What is wattless current? Give an example.",
+     "detailed_answer": "AC current that consumes zero average power over a complete cycle (phi = 90 deg, P = V*I*cos 90 = 0), e.g., current in a pure inductor or pure capacitor.",
+     "id": "c12_phy-7-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Series LCR Impedance",
+     "question": "Using a phasor diagram, derive the impedance Z of a series LCR circuit.",
+     "detailed_answer": "V_L leads I by 90 and V_C lags I by 90. Resultant voltage V = sqrt(V_R^2 + (V_L - V_C)^2) = I * sqrt(R^2 + (X_L - X_C)^2). Thus Z = V/I = sqrt(R^2 + (X_L - X_C)^2).",
+     "id": "c12_phy-7-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Transformer Losses",
+     "question": "List three energy losses in a transformer and how they are minimized.",
+     "detailed_answer": "1. Copper loss (minimized using thick copper wires). 2. Eddy current loss (minimized using laminated soft iron core). 3. Hysteresis loss (minimized using soft iron with narrow hysteresis loop).",
+     "id": "c12_phy-7-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "LCR Resonance",
+     "question": "A series LCR circuit with R = 20 ohm, L = 1.5 H, C = 35 uF is connected to a variable-frequency 200 V AC supply. Find resonant angular frequency and current at resonance.",
+     "detailed_answer": "omega_r = 1 / sqrt(L*C) = 1 / sqrt(1.5 * 35e-6) = 1 / 0.007246 = 138 rad/s. At resonance Z = R = 20 ohm, so I_rms = V/R = 200 / 20 = 10 A.",
+     "id": "c12_phy-7-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Transformer",
+     "question": "A step-down transformer converts 2200 V to 220 V. If primary turns are 4000, find secondary turns.",
+     "detailed_answer": "N_s / N_p = V_s / V_p => N_s = 4000 * (220 / 2200) = 400 turns.",
+     "id": "c12_phy-7-B6"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Electromagnetic Waves",
+   "titles": {
+    "study": "Electromagnetic Waves",
+    "bank": "Electromagnetic Waves"
+   },
+   "concepts": [
+    {
+     "topic": "Displacement Current and EM Spectrum",
+     "explanation": "Maxwell's displacement current I_d = eps0 * dPhi_E/dt. EM waves are transverse (E perpendicular to B and propagation direction), travel at c = 1/sqrt(mu0*eps0) = 3 x 10^8 m/s in vacuum. Spectrum (increasing frequency): Radio, Microwave, Infrared, Visible, UV, X-rays, Gamma rays.",
+     "key_points": [
+      "E_0 / B_0 = c."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Speed of EM wave",
+     "formula": "c = 1 / sqrt(mu0 * eps0) = E_0 / B_0"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "Name the EM waves used for: (a) radar systems (b) killing cancer cells.",
+     "answer": "(a) Microwaves (b) Gamma rays.",
+     "id": "c12_phy-8-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Displacement Current",
+     "question": "Write the expression for Maxwell's displacement current.",
+     "detailed_answer": "I_d = eps0 * (dPhi_E / dt).",
+     "id": "c12_phy-8-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Properties of EM Waves",
+     "question": "Write four properties of electromagnetic waves.",
+     "detailed_answer": "1. Transverse in nature. 2. Travel at c = 3e8 m/s in vacuum. 3. Require no material medium. 4. Not deflected by electric or magnetic fields.",
+     "id": "c12_phy-8-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "EM Spectrum Uses",
+     "question": "Name the EM waves used in: (a) water purifiers (b) TV remote controls (c) aircraft navigation radar.",
+     "detailed_answer": "(a) UV rays (b) Infrared rays (c) Microwaves.",
+     "id": "c12_phy-8-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 2,
+     "topic": "E and B amplitudes",
+     "question": "In a plane EM wave, the electric field amplitude is 120 N/C. Find the magnetic field amplitude.",
+     "detailed_answer": "B_0 = E_0 / c = 120 / (3 x 10^8) = 4 x 10^-7 T.",
+     "id": "c12_phy-8-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Ozone Layer",
+     "question": "Which part of the EM spectrum is absorbed by the ozone layer, and why is it important?",
+     "detailed_answer": "Ultraviolet (UV) radiation from the Sun; absorption prevents skin cancer, cataracts, and DNA damage in living organisms.",
+     "id": "c12_phy-8-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 2,
+     "topic": "Wavelength Calculation",
+     "question": "A radio station broadcasts at 100 MHz. Find the wavelength of the emitted waves.",
+     "detailed_answer": "lambda = c / f = (3 x 10^8) / (100 x 10^6) = 3 m.",
+     "id": "c12_phy-8-B6"
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "title": "Ray Optics and Optical Instruments",
+   "titles": {
+    "study": "Ray Optics and Optical Instruments",
+    "bank": "Ray Optics and Optical Instruments"
+   },
+   "concepts": [
+    {
+     "topic": "Refraction, TIR, Lenses, Prisms, and Instruments",
+     "explanation": "Mirror formula: 1/v + 1/u = 1/f. Snell's law: n1 sin i = n2 sin r. Total Internal Reflection (TIR): light goes from denser to rarer medium with i > i_c (sin i_c = 1/n). Lens Maker's Formula: 1/f = (n - 1)(1/R1 - 1/R2). Power P = 1/f (dioptre). Prism: n = sin((A+D_m)/2)/sin(A/2). Compound microscope & Astronomical telescope magnification.",
+     "key_points": [
+      "Optical fibres work on Total Internal Reflection."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Lens Maker's Formula",
+     "formula": "1/f = (n - 1)*(1/R1 - 1/R2)"
+    },
+    {
+     "name": "Prism refractive index",
+     "formula": "n = sin((A + D_m)/2) / sin(A/2)"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Find the focal length of a biconvex (double convex) lens of refractive index 1.5 with radii of curvature 20 cm and 30 cm.",
+     "answer": "R1 = +20 cm, R2 = -30 cm. 1/f = (1.5 - 1)*(1/20 - 1/(-30)) = 0.5 * (5/60) = 1/24 => f = +24 cm.",
+     "id": "c12_phy-9-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "TIR",
+     "question": "State the two conditions for Total Internal Reflection.",
+     "detailed_answer": "1. Light must travel from denser to rarer medium. 2. Angle of incidence must exceed the critical angle (i > i_c).",
+     "id": "c12_phy-9-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Power of Lens",
+     "question": "Two thin lenses of power +5 D and -3 D are kept in contact. Find the focal length of the combination.",
+     "detailed_answer": "P = P1 + P2 = 5 - 3 = +2 D. Focal length f = 1/P = 1/2 = +0.5 m = +50 cm.",
+     "id": "c12_phy-9-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Prism Formula",
+     "question": "Derive the prism formula n = sin((A + D_m)/2) / sin(A/2).",
+     "detailed_answer": "In a prism, A = r1 + r2 and deviation D = i + e - A. At minimum deviation D = D_m, i = e and r1 = r2 = r. Thus A = 2r => r = A/2, and D_m = 2i - A => i = (A+D_m)/2. By Snell's law, n = sin i / sin r = sin((A+D_m)/2)/sin(A/2).",
+     "id": "c12_phy-9-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Derivation",
+     "marks": 4,
+     "topic": "Lens Maker's Formula",
+     "question": "Derive the Lens Maker's Formula for a thin convex lens.",
+     "detailed_answer": "Refraction at 1st surface: n2/v1 - n1/u = (n2-n1)/R1. Refraction at 2nd surface: n1/v - n2/v1 = (n1-n2)/R2. Adding both: n1(1/v - 1/u) = (n2-n1)(1/R1 - 1/R2). Since 1/v - 1/u = 1/f and n = n2/n1, 1/f = (n-1)(1/R1 - 1/R2).",
+     "id": "c12_phy-9-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Astronomical Telescope",
+     "question": "An astronomical telescope has an objective of focal length 140 cm and eyepiece of focal length 5.0 cm. Find its magnifying power and length for normal adjustment.",
+     "detailed_answer": "M = f_o / f_e = 140 / 5 = 28. Length L = f_o + f_e = 140 + 5 = 145 cm.",
+     "id": "c12_phy-9-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Apparent Depth",
+     "question": "A tank is filled with water (n = 4/3) to a height of 12.5 cm. What is the apparent depth of a needle lying at the bottom?",
+     "detailed_answer": "Apparent depth = Real depth / n = 12.5 / (4/3) = 9.375 cm.",
+     "id": "c12_phy-9-B6"
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "title": "Wave Optics",
+   "titles": {
+    "study": "Wave Optics",
+    "bank": "Wave Optics"
+   },
+   "concepts": [
+    {
+     "topic": "Huygens' Principle, Interference (YDSE), and Diffraction",
+     "explanation": "Huygens' principle: every point on a wavefront acts as a source of secondary wavelets. YDSE interference: path difference = n*lambda (constructive), (n+1/2)*lambda (destructive); fringe width beta = lambda*D/d. Single-slit diffraction: central maximum width = 2*lambda*D/a.",
+     "key_points": [
+      "Coherent sources maintain a constant phase difference."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "YDSE Fringe Width",
+     "formula": "beta = lambda * D / d"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "In YDSE, slits are 0.28 mm apart and screen is 1.4 m away. Distance between central bright fringe and 4th bright fringe is 1.2 cm. Find wavelength of light.",
+     "answer": "y_4 = 4*beta = 4*(lambda*D/d) => 1.2e-2 = 4 * lambda * 1.4 / 0.28e-3 => lambda = (1.2e-2 * 0.28e-3) / 5.6 = 6 x 10^-7 m = 600 nm.",
+     "id": "c12_phy-10-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Coherent Sources",
+     "question": "Why can two independent sodium lamps not produce a sustained interference pattern?",
+     "detailed_answer": "Because their phase difference changes randomly and rapidly, making them incoherent.",
+     "id": "c12_phy-10-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Huygens' Principle",
+     "question": "State Huygens' principle.",
+     "detailed_answer": "Every point on a wavefront acts as a source of secondary wavelets spreading in all directions at the speed of the wave; the new wavefront is the forward envelope tangent to all secondary wavelets.",
+     "id": "c12_phy-10-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Fringe Width in YDSE",
+     "question": "Derive the expression for fringe width beta in Young's Double Slit Experiment.",
+     "detailed_answer": "Path difference dx = y*d/D. For nth bright fringe, y_n = n*lambda*D/d. For (n+1)th bright fringe, y_{n+1} = (n+1)*lambda*D/d. Fringe width beta = y_{n+1} - y_n = lambda*D/d.",
+     "id": "c12_phy-10-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Interference vs Diffraction",
+     "question": "Write three differences between interference and diffraction.",
+     "detailed_answer": "1. Interference is superposition from two coherent sources; diffraction is from secondary wavelets of the same wavefront. 2. Interference fringes have equal width; diffraction fringes have unequal width. 3. All bright fringes have equal intensity in interference; intensity decreases rapidly in diffraction.",
+     "id": "c12_phy-10-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "YDSE Intensity",
+     "question": "In YDSE, the ratio of intensities of two coherent sources is 9:1. Find the ratio of maximum to minimum intensity.",
+     "detailed_answer": "I1/I2 = 9/1 => a1/a2 = 3/1. I_max / I_min = (a1 + a2)^2 / (a1 - a2)^2 = (3 + 1)^2 / (3 - 1)^2 = 16 / 4 = 4 : 1.",
+     "id": "c12_phy-10-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Single Slit Diffraction",
+     "question": "Light of wavelength 600 nm falls on a single slit of width 0.3 mm. Find the angular width of the central maximum.",
+     "detailed_answer": "Angular width 2*theta = 2*lambda/a = (2 * 600e-9) / 0.3e-3 = 4 x 10^-3 rad.",
+     "id": "c12_phy-10-B6"
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "title": "Dual Nature of Radiation and Matter",
+   "titles": {
+    "study": "Dual Nature of Radiation and Matter",
+    "bank": "Dual Nature of Radiation and Matter"
+   },
+   "concepts": [
+    {
+     "topic": "Photoelectric Effect and de Broglie Matter Waves",
+     "explanation": "Einstein's Photoelectric Equation: K_max = e*V_0 = h*nu - phi_0, where phi_0 = h*nu_0 is work function. Photoelectric current is proportional to intensity; stopping potential depends on frequency. de Broglie wavelength of electron accelerated through V volts: lambda = 1.227 / sqrt(V) nm.",
+     "key_points": [
+      "No photoemission occurs below threshold frequency nu_0."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Einstein's Photoelectric Equation",
+     "formula": "h*nu = phi_0 + K_max"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Find the de Broglie wavelength of an electron accelerated through 100 V.",
+     "answer": "lambda = 1.227 / sqrt(100) = 1.227 / 10 = 0.1227 nm.",
+     "id": "c12_phy-11-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Work Function",
+     "question": "Define threshold frequency.",
+     "detailed_answer": "The minimum frequency of incident radiation below which no photoelectric emission occurs from a given metal surface.",
+     "id": "c12_phy-11-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Laws of Photoelectric Effect",
+     "question": "Why does photoelectric emission occur instantaneously without any time lag?",
+     "detailed_answer": "Because light interacts as discrete energy packets (photons), and a single photon is absorbed by a single electron, transferring its entire energy at once; no time is needed to accumulate energy.",
+     "id": "c12_phy-11-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Einstein's Equation",
+     "question": "Write Einstein's photoelectric equation and explain any two laws of photoelectric effect from it.",
+     "detailed_answer": "K_max = h*nu - phi_0 = h*(nu - nu_0). 1. If nu < nu_0, K_max < 0 (impossible), so no emission below threshold. 2. K_max increases linearly with frequency nu and is independent of intensity.",
+     "id": "c12_phy-11-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Stopping Potential",
+     "question": "The work function of caesium is 2.14 eV. Find its threshold frequency (h = 6.63e-34 J·s).",
+     "detailed_answer": "nu_0 = phi_0 / h = (2.14 * 1.6e-19) / 6.63e-34 = 5.16 x 10^14 Hz.",
+     "id": "c12_phy-11-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "de Broglie Wavelength",
+     "question": "Find the ratio of de Broglie wavelengths of a proton and an alpha particle accelerated through the same potential difference V.",
+     "detailed_answer": "lambda = h / sqrt(2*m*q*V). Since m_alpha = 4*m_p and q_alpha = 2*q_p, lambda_p / lambda_alpha = sqrt(m_alpha*q_alpha / (m_p*q_p)) = sqrt(4 * 2) = sqrt(8) = 2*sqrt(2) : 1.",
+     "id": "c12_phy-11-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Case-Based",
+     "marks": 2,
+     "topic": "Intensity Effect",
+     "question": "How does doubling the intensity of incident light (above threshold) affect (a) photoelectric current and (b) stopping potential?",
+     "detailed_answer": "(a) Photoelectric current doubles (more photons -> more electrons). (b) Stopping potential remains unchanged (depends only on frequency).",
+     "id": "c12_phy-11-B6"
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "title": "Atoms",
+   "titles": {
+    "study": "Atoms",
+    "bank": "Atoms"
+   },
+   "concepts": [
+    {
+     "topic": "Rutherford and Bohr Models of Hydrogen Atom",
+     "explanation": "Distance of closest approach in alpha-scattering. Bohr's postulates: stationary orbits, mvr = nh/(2*pi), h*nu = E_i - E_f. Radius r_n = 0.529 * n^2 Angstrom; Energy E_n = -13.6 / n^2 eV.",
+     "key_points": [
+      "Total energy is negative, indicating a bound system."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Bohr energy",
+     "formula": "E_n = -13.6 / n^2 eV"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "What is the energy required to excite a hydrogen atom from n=1 to n=2?",
+     "answer": "dE = E_2 - E_1 = -3.4 - (-13.6) = 10.2 eV.",
+     "id": "c12_phy-12-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Bohr Radius",
+     "question": "Write the value of the first Bohr radius of a hydrogen atom.",
+     "detailed_answer": "r_1 = 0.529 Angstrom (5.29 x 10^-11 m).",
+     "id": "c12_phy-12-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Rutherford Model Limitations",
+     "question": "State two limitations of Rutherford's atomic model.",
+     "detailed_answer": "1. Could not explain stability of the atom (accelerating electron should radiate energy and spiral into the nucleus). 2. Could not explain line spectra of hydrogen.",
+     "id": "c12_phy-12-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Derivation",
+     "marks": 3,
+     "topic": "Bohr's Quantization",
+     "question": "Explain Bohr's second postulate of quantization using de Broglie's hypothesis.",
+     "detailed_answer": "For a standing electron wave in an orbit of radius r, circumference 2*pi*r = n*lambda. Substituting lambda = h/(mv) gives 2*pi*r = n*h/(mv) => mvr = n*h/(2*pi).",
+     "id": "c12_phy-12-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Hydrogen Spectrum",
+     "question": "In a hydrogen atom, an electron transitions from n = 3 to n = 2. Calculate the energy and wavelength of the emitted photon.",
+     "detailed_answer": "dE = E_3 - E_2 = -1.51 - (-3.40) = 1.89 eV = 3.024 x 10^-19 J. lambda = hc/dE = (6.63e-34 * 3e8) / 3.024e-19 = 657.7 nm (Balmer H-alpha line).",
+     "id": "c12_phy-12-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Distance of Closest Approach",
+     "question": "An alpha particle of kinetic energy 5 MeV approaches a gold nucleus (Z = 79). Estimate the distance of closest approach.",
+     "detailed_answer": "K = (1/(4*pi*eps0)) * (Z*e * 2e) / d => d = (9e9 * 79 * 2 * (1.6e-19)^2) / (5 * 1.6e-13) = 4.55 x 10^-14 m.",
+     "id": "c12_phy-12-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Spectral Series",
+     "question": "Name the spectral series of hydrogen atom that lies in the ultraviolet and visible regions respectively.",
+     "detailed_answer": "Lyman series lies in the UV region; Balmer series lies in the visible region.",
+     "id": "c12_phy-12-B6"
+    }
+   ]
+  },
+  {
+   "n": "13",
+   "title": "Nuclei",
+   "titles": {
+    "study": "Nuclei",
+    "bank": "Nuclei"
+   },
+   "concepts": [
+    {
+     "topic": "Nuclear Size, Binding Energy, Fission and Fusion",
+     "explanation": "Nuclear radius R = R_0 * A^(1/3) (density is constant, independent of A). Mass defect dm = [Z*m_p + (A-Z)*m_n - M]. Binding energy E_b = dm * c^2 (1 u = 931.5 MeV). Iron-56 has highest binding energy per nucleon (~8.75 MeV). Fission splits heavy nuclei; fusion combines light nuclei.",
+     "key_points": [
+      "Nuclear force is short-range, charge-independent, and strongest fundamental force."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Nuclear radius",
+     "formula": "R = R_0 * A^(1/3)"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why is nuclear density independent of mass number A?",
+     "answer": "Volume V = (4/3)*pi*R^3 = (4/3)*pi*R_0^3*A, which is proportional to A. Since mass is also proportional to A, density = Mass/Volume is constant (~2.3 x 10^17 kg/m^3).",
+     "id": "c12_phy-13-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Nuclear Force",
+     "question": "What is the nature of nuclear force between two protons at 1 fm?",
+     "detailed_answer": "Strongly attractive and charge-independent (stronger than electrostatic repulsion).",
+     "id": "c12_phy-13-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Isotopes & Isobars",
+     "question": "Distinguish between isotopes and isobars with examples.",
+     "detailed_answer": "Isotopes have same Z, different A (e.g., 6C12 and 6C14). Isobars have same A, different Z (e.g., 6C14 and 7N14).",
+     "id": "c12_phy-13-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Binding Energy Curve",
+     "question": "Explain nuclear fission and fusion using the binding energy per nucleon curve.",
+     "detailed_answer": "Heavy nuclei (A > 200) have lower BE/nucleon than medium nuclei (~8.5 MeV), so splitting them (fission) releases energy. Very light nuclei (A < 20) have low BE/nucleon, so combining them (fusion) increases BE/nucleon and releases large energy.",
+     "id": "c12_phy-13-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Mass-Energy Equivalence",
+     "question": "Calculate the energy equivalent of 1 g of matter in Joules and kWh.",
+     "detailed_answer": "E = m*c^2 = 10^-3 * (3e8)^2 = 9 x 10^13 J. In kWh: 9e13 / 3.6e6 = 2.5 x 10^7 kWh.",
+     "id": "c12_phy-13-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Binding Energy",
+     "question": "Calculate the binding energy of an alpha particle (2He4) given m_p = 1.007825 u, m_n = 1.008665 u, and m(He) = 4.002603 u. (1 u = 931.5 MeV).",
+     "detailed_answer": "dm = 2(1.007825) + 2(1.008665) - 4.002603 = 4.03298 - 4.002603 = 0.030377 u. BE = 0.030377 * 931.5 = 28.3 MeV.",
+     "id": "c12_phy-13-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Nuclear Radius",
+     "question": "Find the ratio of nuclear radii of two nuclei with mass numbers 27 and 125.",
+     "detailed_answer": "R1 / R2 = (A1 / A2)^(1/3) = (27 / 125)^(1/3) = 3 / 5 (3 : 5).",
+     "id": "c12_phy-13-B6"
+    }
+   ]
+  },
+  {
+   "n": "14",
+   "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "titles": {
+    "study": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "bank": "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+   },
+   "concepts": [
+    {
+     "topic": "Energy Bands, p-n Junction Diode, and Rectifiers",
+     "explanation": "Intrinsic semiconductors (Si, Ge: n_e = n_h). Extrinsic: n-type (pentavalent P, As, Sb; majority electrons) and p-type (trivalent B, Al, In; majority holes). p-n junction: forward bias reduces barrier, conducts; reverse bias widens depletion layer. Rectifiers convert AC to DC (half-wave and full-wave).",
+     "key_points": [
+      "Full-wave rectifier efficiency is double that of half-wave."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "name": "Mass action law",
+     "formula": "n_e * n_h = n_i^2"
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Distinguish between n-type and p-type semiconductors.",
+     "answer": "n-type is doped with pentavalent impurities (donor) where electrons are majority carriers. p-type is doped with trivalent impurities (acceptor) where holes are majority carriers.",
+     "id": "c12_phy-14-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Depletion Region",
+     "question": "What happens to the width of the depletion layer of a p-n junction diode under forward bias?",
+     "detailed_answer": "The width of the depletion layer decreases.",
+     "id": "c12_phy-14-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Energy Bands",
+     "question": "Distinguish between conductors, insulators, and semiconductors based on band gap.",
+     "detailed_answer": "Conductors: overlapping bands (E_g = 0). Semiconductors: small band gap (E_g < 3 eV, e.g., Si 1.1 eV). Insulators: large band gap (E_g > 3 eV, e.g., diamond 5.4 eV).",
+     "id": "c12_phy-14-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Half-Wave Rectifier",
+     "question": "Draw the circuit diagram of a half-wave rectifier and explain its working.",
+     "detailed_answer": "Consists of a step-down transformer, one p-n diode, and load resistor R_L. During positive half-cycle, diode is forward biased and conducts; during negative half-cycle, diode is reverse biased and blocks current, giving pulsating DC across R_L.",
+     "id": "c12_phy-14-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "Full-Wave Rectifier",
+     "question": "Draw the circuit diagram of a full-wave rectifier and draw its input and output waveforms.",
+     "detailed_answer": "Uses a centre-tapped transformer and two diodes D1, D2. During positive half-cycle D1 conducts; during negative half-cycle D2 conducts. Current flows through R_L in the same direction during both half-cycles, producing full-wave pulsating DC.",
+     "id": "c12_phy-14-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Intrinsic vs Extrinsic",
+     "question": "In a pure silicon crystal, n_i = 1.5 x 10^16 m^-3. It is doped with pentavalent phosphorus at 5 x 10^22 atoms/m^3. Calculate electron and hole concentrations.",
+     "detailed_answer": "n_e ≈ N_d = 5 x 10^22 m^-3. Using n_e * n_h = n_i^2: n_h = (1.5e16)^2 / 5e22 = 2.25e32 / 5e22 = 4.5 x 10^9 m^-3.",
+     "id": "c12_phy-14-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Knee Voltage",
+     "question": "What is knee (cut-in) voltage in a p-n junction diode? Give its approximate value for Si and Ge.",
+     "detailed_answer": "The forward voltage beyond which current rises sharply. Si ≈ 0.7 V, Ge ≈ 0.3 V.",
+     "id": "c12_phy-14-B6"
+    }
+   ]
+  }
+ ]
+}

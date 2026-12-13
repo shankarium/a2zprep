@@ -1,0 +1,860 @@
+{
+ "class": "12",
+ "subject": "chem",
+ "meta": {
+  "study": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "stream": "Science",
+   "subject": "Chemistry",
+   "boards": [
+    "Kerala DHSE (SCERT)",
+    "NCERT / CBSE"
+   ],
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "kerala_dhse": {
+     "theory_te": 60,
+     "ce": 20,
+     "practical": 20,
+     "total": 100
+    },
+    "ncert_cbse": {
+     "theory": 70,
+     "practical": 30,
+     "total": 100
+    }
+   }
+  },
+  "bank": {
+   "class": "Class 12 (Kerala Plus Two)",
+   "subject": "Chemistry",
+   "purpose": "Comprehensive Exam Question Bank with Elaborate Solutions (6 Exam Patterns per Chapter)",
+   "boards": [
+    "Kerala DHSE (Annual, Model, Improvement, Christmas)",
+    "CBSE / NCERT (Annual, SQP)"
+   ]
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "Solutions",
+   "titles": {
+    "study": "Solutions",
+    "bank": "Solutions"
+   },
+   "concepts": [
+    {
+     "topic": "Raoult's Law & Colligative Properties",
+     "explanation": "Henry's law: p = K_H * x. Raoult's law: p_total = p1^0*x1 + p2^0*x2. Ideal solutions obey Raoult's law (dH_mix=0, dV_mix=0); non-ideal show positive (acetone+ethanol) or negative (chloroform+acetone) deviation. Colligative properties depend only on number of solute particles: RLVP, Boiling point elevation (dT_b = i*K_b*m), Freezing point depression (dT_f = i*K_f*m), Osmotic pressure (pi = i*C*R*T).",
+     "key_points": [
+      "van't Hoff factor i accounts for dissociation (i>1) or association (i<1)."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "18 g of glucose (M = 180) is dissolved in 1 kg of water. At what temperature will water boil at 1.013 bar? (K_b = 0.52 K·kg/mol).",
+     "answer": "m = (18/180)/1 = 0.1 mol/kg. dT_b = K_b * m = 0.52 * 0.1 = 0.052 K. Boiling point = 373.15 + 0.052 = 373.202 K (100.052 C).",
+     "id": "c12_chem-1-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Henry's Law",
+     "question": "Why do aquatic species feel more comfortable in cold water than in warm water?",
+     "detailed_answer": "Solubility of oxygen in water increases with decrease in temperature (Henry's law constant K_H decreases at lower T), so cold water has more dissolved O2.",
+     "id": "c12_chem-1-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Ideal vs Non-Ideal Solutions",
+     "question": "What type of deviation from Raoult's law is shown by (a) ethanol + acetone and (b) chloroform + acetone? Why?",
+     "detailed_answer": "(a) Positive deviation: acetone breaks H-bonds between ethanol molecules, weakening A-B interactions. (b) Negative deviation: chloroform and acetone form new H-bonds, strengthening A-B interactions.",
+     "id": "c12_chem-1-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Freezing Point Depression",
+     "question": "45 g of ethylene glycol (C2H6O2, M = 62) is mixed with 600 g of water. Calculate the freezing point of the solution. (K_f = 1.86 K·kg/mol).",
+     "detailed_answer": "m = (45/62) / 0.600 = 1.21 mol/kg. dT_f = K_f * m = 1.86 * 1.21 = 2.25 K. Freezing point = 273.15 - 2.25 = 270.90 K (-2.25 C).",
+     "id": "c12_chem-1-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Osmotic Pressure",
+     "question": "200 cm^3 of an aqueous solution of a protein contains 1.26 g of the protein. The osmotic pressure at 300 K is 2.57 x 10^-3 bar. Calculate the molar mass of the protein. (R = 0.083 L·bar/mol·K).",
+     "detailed_answer": "V = 0.200 L. M = (w * R * T) / (pi * V) = (1.26 * 0.083 * 300) / (2.57e-3 * 0.200) = 31.374 / 5.14e-4 = 61,039 g/mol.",
+     "id": "c12_chem-1-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "van't Hoff Factor",
+     "question": "Calculate the depression in freezing point of water when 10 g of CH3CH2CH(Cl)COOH (M = 122.5) is added to 250 g of water. (K_a = 1.4e-3, K_f = 1.86 K·kg/mol).",
+     "detailed_answer": "m = (10/122.5)/0.25 = 0.3265 m. Degree of dissociation alpha = sqrt(K_a / C) = sqrt(1.4e-3 / 0.3265) = 0.0655. van't Hoff factor i = 1 + alpha = 1.0655. dT_f = i * K_f * m = 1.0655 * 1.86 * 0.3265 = 0.65 K.",
+     "id": "c12_chem-1-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Reverse Osmosis",
+     "question": "Define reverse osmosis and give one practical application.",
+     "detailed_answer": "When pressure greater than osmotic pressure is applied on the solution side, pure solvent flows out through a semipermeable membrane into the solvent side. Application: Desalination of seawater.",
+     "id": "c12_chem-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Electrochemistry",
+   "titles": {
+    "study": "Electrochemistry",
+    "bank": "Electrochemistry"
+   },
+   "concepts": [
+    {
+     "topic": "Nernst Equation, Conductance, and Batteries",
+     "explanation": "Nernst equation at 298 K: E_cell = E^0_cell - (0.0591/n)*log(Q); dG^0 = -nFE^0_cell. Kohlrausch's Law: Lambda^0_m = nu_+*lambda^0_+ + nu_-*lambda^0_-. Faraday's laws of electrolysis (W = Z*I*t). Fuel cells (H2-O2) & Corrosion (rusting).",
+     "key_points": [
+      "Molar conductivity increases with dilution for both strong and weak electrolytes."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "Kerala DHSE",
+     "question": "Calculate the EMF of the cell: Mg(s) | Mg2+(0.001 M) || Cu2+(0.0001 M) | Cu(s), given E^0_cell = 2.71 V.",
+     "answer": "n = 2. E_cell = 2.71 - (0.0591/2)*log(0.001/0.0001) = 2.71 - 0.02955*log(10) = 2.71 - 0.02955 = 2.68 V.",
+     "id": "c12_chem-2-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Kohlrausch's Law",
+     "question": "State Kohlrausch's law of independent migration of ions.",
+     "detailed_answer": "At infinite dilution, the limiting molar conductivity of an electrolyte equals the sum of individual contributions of its cation and anion.",
+     "id": "c12_chem-2-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Fuel Cells",
+     "question": "Write the electrode reactions in an H2-O2 fuel cell and state one advantage.",
+     "detailed_answer": "Anode: 2H2 + 4OH- -> 4H2O + 4e-. Cathode: O2 + 2H2O + 4e- -> 4OH-. Advantage: Pollution-free (only water is produced) and high efficiency (~70%).",
+     "id": "c12_chem-2-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Nernst Equation",
+     "question": "Calculate E_cell at 298 K for: Zn(s) | Zn2+(0.1 M) || Cd2+(0.01 M) | Cd(s), given E^0(Zn2+/Zn) = -0.76 V, E^0(Cd2+/Cd) = -0.40 V.",
+     "detailed_answer": "E^0_cell = -0.40 - (-0.76) = +0.36 V. n = 2. E_cell = 0.36 - (0.0591/2)*log(0.1 / 0.01) = 0.36 - 0.02955*log(10) = 0.3304 V.",
+     "id": "c12_chem-2-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Faraday's Laws",
+     "question": "How much electricity in Faradays and Coulombs is required to deposit 1 mol of Al from Al2O3 (molten)?",
+     "detailed_answer": "Al^3+ + 3e- -> Al. 3 moles of electrons = 3 Faradays = 3 * 96500 = 289,500 C.",
+     "id": "c12_chem-2-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Conductivity & Molar Conductivity",
+     "question": "Conductivity of 0.00241 M acetic acid is 7.896 x 10^-5 S/cm. Calculate its molar conductivity and degree of dissociation if Lambda^0_m = 390.5 S·cm^2/mol.",
+     "detailed_answer": "Lambda_m = (kappa * 1000) / M = (7.896e-5 * 1000) / 0.00241 = 32.76 S·cm^2/mol. alpha = Lambda_m / Lambda^0_m = 32.76 / 390.5 = 0.0839 (8.39%).",
+     "id": "c12_chem-2-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Corrosion",
+     "question": "Write the anodic and cathodic reactions during rusting of iron.",
+     "detailed_answer": "Anode: 2Fe(s) -> 2Fe^2+ + 4e-. Cathode: O2(g) + 4H+ + 4e- -> 2H2O(l).",
+     "id": "c12_chem-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Chemical Kinetics",
+   "titles": {
+    "study": "Chemical Kinetics",
+    "bank": "Chemical Kinetics"
+   },
+   "concepts": [
+    {
+     "topic": "Rate Law, Order, Half-Life, and Arrhenius Equation",
+     "explanation": "Rate = k[A]^x[B]^y; Order = x + y (experimental); Molecularity (theoretical, always integer >= 1). Zero order: t_1/2 = [R]_0 / (2k). First order: k = (2.303/t)*log([R]_0/[R]), t_1/2 = 0.693/k (independent of initial concentration). Arrhenius equation: k = A*e^(-E_a/RT).",
+     "key_points": [
+      "Catalyst lowers activation energy E_a without changing dH."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 3,
+     "source": "NCERT",
+     "question": "A first-order reaction has rate constant 1.15 x 10^-3 s^-1. How long will 5 g of this reactant take to reduce to 3 g?",
+     "answer": "t = (2.303 / 1.15e-3) * log(5/3) = 2002.6 * 0.2218 = 444.3 s.",
+     "id": "c12_chem-3-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Order of Reaction",
+     "question": "For a reaction, rate = k[A]^(1/2)[B]^(3/2). What is the overall order of the reaction?",
+     "detailed_answer": "Order = 1/2 + 3/2 = 2 (second-order reaction).",
+     "id": "c12_chem-3-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Order vs Molecularity",
+     "question": "Write two differences between order and molecularity of a reaction.",
+     "detailed_answer": "1. Order is experimental and can be zero or fractional; molecularity is theoretical and always a positive integer. 2. Order applies to overall reaction; molecularity applies only to elementary steps.",
+     "id": "c12_chem-3-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "First-Order Half-Life",
+     "question": "Show that for a first-order reaction, time required for 99.9% completion is 10 times its half-life (t_1/2).",
+     "detailed_answer": "t_99.9% = (2.303/k)*log(100/0.1) = (2.303/k)*3 = 6.909/k. t_1/2 = 0.693/k. Ratio t_99.9% / t_1/2 = 6.909 / 0.693 ≈ 10.",
+     "id": "c12_chem-3-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Numerical",
+     "marks": 3,
+     "topic": "Arrhenius Equation",
+     "question": "The rate of a reaction quadruples when temperature changes from 293 K to 313 K. Calculate the energy of activation E_a. (R = 8.314 J/K·mol).",
+     "detailed_answer": "log(k2/k1) = (E_a / 2.303*R) * [(T2 - T1)/(T1*T2)]. log(4) = (E_a / (2.303 * 8.314)) * (20 / (293*313)). 0.6021 = (E_a / 19.147) * 2.18e-4 => E_a = 52,863 J/mol = 52.86 kJ/mol.",
+     "id": "c12_chem-3-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Numerical",
+     "marks": 4,
+     "topic": "Rate Constant Units & Kinetics",
+     "question": "A first-order reaction takes 40 min for 30% decomposition. Calculate t_1/2.",
+     "detailed_answer": "Remaining [R] = 70% of [R]_0. k = (2.303/40)*log(100/70) = 0.057575 * 0.1549 = 8.918 x 10^-3 min^-1. t_1/2 = 0.693 / 8.918e-3 = 77.7 min.",
+     "id": "c12_chem-3-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Pseudo First-Order",
+     "question": "What is a pseudo first-order reaction? Give one example.",
+     "detailed_answer": "A higher-order reaction that behaves as first-order when one reactant is in large excess. Example: Acid hydrolysis of ethyl acetate (CH3COOC2H5 + H2O -> CH3COOH + C2H5OH).",
+     "id": "c12_chem-3-B6"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "The d- and f-Block Elements",
+   "titles": {
+    "study": "The d- and f-Block Elements",
+    "bank": "The d- and f-Block Elements"
+   },
+   "concepts": [
+    {
+     "topic": "Transition Metals and Lanthanoid Contraction",
+     "explanation": "d-block elements show variable oxidation states, coloured ions (d-d transition), paramagnetism (mu = sqrt(n(n+2)) BM), catalytic activity, and complex formation. Lanthanoid contraction: steady decrease in atomic/ionic radii across 4f series due to poor shielding of 4f electrons.",
+     "key_points": [
+      "K2Cr2O7 (oxidizing agent in acidic medium) and KMnO4."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Calculate the spin-only magnetic moment of Fe^2+ (Z = 26).",
+     "answer": "Fe^2+ is [Ar] 3d^6, having 4 unpaired electrons (n = 4). mu = sqrt(4*(4+2)) = sqrt(24) ≈ 4.90 BM.",
+     "id": "c12_chem-4-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Electronic Configuration",
+     "question": "Why are Zn, Cd, and Hg not regarded as transition elements?",
+     "detailed_answer": "Because they have completely filled d^10 orbitals in both their ground state and common oxidation states.",
+     "id": "c12_chem-4-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Lanthanoid Contraction",
+     "question": "What is lanthanoid contraction? State one consequence.",
+     "detailed_answer": "Steady decrease in atomic and ionic radii from La to Lu due to poor shielding of 4f electrons. Consequence: 4d and 5d series elements (e.g., Zr and Hf) have nearly identical radii and properties.",
+     "id": "c12_chem-4-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Transition Metal Properties",
+     "question": "Explain why transition metals: (a) show variable oxidation states (b) form coloured ions (c) act as good catalysts.",
+     "detailed_answer": "(a) Small energy difference between (n-1)d and ns orbitals allows both to participate in bonding. (b) Unpaired d-electrons undergo d-d transitions absorbing visible light. (c) Ability to adopt multiple oxidation states and provide large surface area for adsorption.",
+     "id": "c12_chem-4-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "KMnO4 Reactions",
+     "question": "Write balanced ionic equations for oxidation of (a) Fe^2+ and (b) I^- by MnO4^- in acidic medium.",
+     "detailed_answer": "(a) MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O. (b) 2MnO4- + 10I- + 16H+ -> 2Mn2+ + 5I2 + 8H2O.",
+     "id": "c12_chem-4-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "K2Cr2O7 Preparation",
+     "question": "Describe the preparation of potassium dichromate from chromite ore (FeCr2O4).",
+     "detailed_answer": "1. Fusion with Na2CO3 in air: 4FeCr2O4 + 8Na2CO3 + 7O2 -> 8Na2CrO4 + 2Fe2O3 + 8CO2. 2. Acidification: 2Na2CrO4 + 2H+ -> Na2Cr2O7 + 2Na+ + H2O. 3. Treatment with KCl: Na2Cr2O7 + 2KCl -> K2Cr2O7 (orange crystals) + 2NaCl.",
+     "id": "c12_chem-4-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Actinoid Contraction",
+     "question": "Why is actinoid contraction greater than lanthanoid contraction from element to element?",
+     "detailed_answer": "Because 5f electrons provide even poorer shielding than 4f electrons, leading to a stronger increase in effective nuclear charge.",
+     "id": "c12_chem-4-B6"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Coordination Compounds",
+   "titles": {
+    "study": "Coordination Compounds",
+    "bank": "Coordination Compounds"
+   },
+   "concepts": [
+    {
+     "topic": "Werner's Theory, IUPAC Naming, Isomerism, VBT & CFT",
+     "explanation": "Primary valency (ionizable, oxidation state) and secondary valency (non-ionizable, coordination number). Spectrochemical series: weak field vs strong field ligands (CO, CN- cause pairing). Crystal Field Splitting: d_o in octahedral, d_t = (4/9)*d_o in tetrahedral.",
+     "key_points": [
+      "[Ni(CO)4] is tetrahedral and diamagnetic; [Ni(CN)4]^2- is square planar and diamagnetic."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "Write the IUPAC name of [Pt(NH3)2Cl(NO2)].",
+     "answer": "Diamminechloridonitrito-N-platinum(II).",
+     "id": "c12_chem-5-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Ambidentate Ligand",
+     "question": "Give two examples of ambidentate ligands.",
+     "detailed_answer": "NO2- (binds through N or O) and SCN- (binds through S or N), or CN-.",
+     "id": "c12_chem-5-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "IUPAC Nomenclature",
+     "question": "Write the IUPAC names of: (a) [Co(NH3)5Cl]Cl2 (b) K3[Fe(C2O4)3].",
+     "detailed_answer": "(a) Pentaamminechloridocobalt(III) chloride. (b) Potassium trioxalatoferrate(III).",
+     "id": "c12_chem-5-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Valence Bond Theory",
+     "question": "Using VBT, predict geometry and magnetic behaviour of [CoF6]^3- and [Co(NH3)6]^3+. (Co: Z=27).",
+     "detailed_answer": "Co^3+ is 3d^6. In [CoF6]^3-, F- is weak field (no pairing): sp^3d^2 outer orbital octahedral, 4 unpaired electrons -> paramagnetic. In [Co(NH3)6]^3+, NH3 is strong field (pairing occurs): d^2sp^3 inner orbital octahedral, 0 unpaired electrons -> diamagnetic.",
+     "id": "c12_chem-5-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Isomerism",
+     "question": "Draw the geometrical isomers of [Pt(NH3)2Cl2] and [Co(en)2Cl2]+.",
+     "detailed_answer": "[Pt(NH3)2Cl2] (square planar) shows cis (adjacent Cl) and trans (opposite Cl) isomers. [Co(en)2Cl2]+ (octahedral) shows cis (optically active) and trans (optically inactive) isomers.",
+     "id": "c12_chem-5-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Crystal Field Theory",
+     "question": "Explain why [Ti(H2O)6]^3+ is purple in colour whereas [Sc(H2O)6]^3+ is colourless.",
+     "detailed_answer": "Ti^3+ has 3d^1 configuration; the single d-electron undergoes d-d transition from t2g to eg by absorbing blue-green light (about 498 nm), so the complex appears purple (violet). Sc^3+ is 3d^0 (no d-electrons), so no d-d transition is possible.",
+     "id": "c12_chem-5-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Synergic Bonding",
+     "question": "Explain synergic bonding in metal carbonyls.",
+     "detailed_answer": "Metal-carbon bond has both sigma character (donation of lone pair from CO carbon to vacant metal orbital) and pi character (back-donation from filled metal d-orbital to vacant pi* orbital of CO), strengthening the M-C bond.",
+     "id": "c12_chem-5-B6"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "title": "Haloalkanes and Haloarenes",
+   "titles": {
+    "study": "Haloalkanes and Haloarenes",
+    "bank": "Haloalkanes and Haloarenes"
+   },
+   "concepts": [
+    {
+     "topic": "SN1, SN2 Mechanisms and Haloarene Reactivity",
+     "explanation": "SN2: bimolecular, single step, inversion of configuration (Walden inversion), reactivity 1 deg > 2 deg > 3 deg. SN1: unimolecular, two steps via carbocation, racemization, reactivity 3 deg > 2 deg > 1 deg. Haloarenes are less reactive toward nucleophilic substitution due to resonance, sp2 C-X bond, and instability of phenyl cation.",
+     "key_points": [
+      "Wurtz-Fittig reaction & Friedel-Crafts reaction."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why is haloalkane more reactive than haloarene toward nucleophilic substitution?",
+     "answer": "In haloarenes, the C-X bond acquires partial double-bond character due to resonance, and the carbon is sp2 hybridized (shorter, stronger bond).",
+     "id": "c12_chem-6-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Chirality",
+     "question": "Identify the chiral molecule: Propan-2-ol or Butan-2-ol.",
+     "detailed_answer": "Butan-2-ol (C2 is attached to four different groups: -H, -OH, -CH3, -C2H5).",
+     "id": "c12_chem-6-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "SN1 vs SN2",
+     "question": "Which undergoes faster SN2 reaction: 1-bromobutane or 2-bromobutane? Why?",
+     "detailed_answer": "1-bromobutane (primary halide), because it has less steric hindrance for the backside attack of the nucleophile.",
+     "id": "c12_chem-6-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Named Reactions",
+     "question": "Write equations for: (a) Finkelstein reaction (b) Swarts reaction (c) Sandmeyer reaction.",
+     "detailed_answer": "(a) R-Cl + NaI -(dry acetone)-> R-I + NaCl. (b) CH3-Br + AgF -> CH3-F + AgBr. (c) C6H5N2+Cl- + Cu2Cl2/HCl -> C6H5Cl + N2.",
+     "id": "c12_chem-6-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Saytzeff's Rule",
+     "question": "Predict the major product when 2-bromopentane is heated with alcoholic KOH. Name the rule used.",
+     "detailed_answer": "Pent-2-ene (major) + Pent-1-ene (minor). Rule: Zaitsev (Saytzeff) rule—in dehydrohalogenation, the preferred product is the more substituted (more stable) alkene.",
+     "id": "c12_chem-6-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Ambident Nucleophiles",
+     "question": "Why does haloalkane react with KCN to form alkyl cyanide, but with AgCN to form alkyl isocyanide?",
+     "detailed_answer": "KCN is ionic, providing free CN- where C is the better nucleophile, forming R-CN. AgCN is predominantly covalent, so only nitrogen's lone pair is available to attack, forming R-NC.",
+     "id": "c12_chem-6-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Chloroform Storage",
+     "question": "Why is chloroform stored in dark-coloured bottles completely filled up to the brim?",
+     "detailed_answer": "In presence of light and air, chloroform slowly oxidizes to poisonous phosgene gas (COCl2). Dark bottles exclude light and filling excludes air.",
+     "id": "c12_chem-6-B6"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "title": "Alcohols, Phenols and Ethers",
+   "titles": {
+    "study": "Alcohols, Phenols and Ethers",
+    "bank": "Alcohols, Phenols and Ethers"
+   },
+   "concepts": [
+    {
+     "topic": "Preparation, Acidity, and Named Reactions",
+     "explanation": "Lucas test distinguishes 1, 2, 3 deg alcohols (conc. HCl + ZnCl2). Phenols are more acidic than alcohols because phenoxide ion is resonance stabilized. Reimer-Tiemann reaction (phenol -> salicylaldehyde), Kolbe's reaction (phenol -> salicylic acid), Williamson ether synthesis (R-X + R'-ONa -> R-O-R').",
+     "key_points": [
+      "EWG increases acidity of phenol; EDG decreases it."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Explain Williamson synthesis with an example.",
+     "answer": "Reaction of an alkyl halide with sodium alkoxide to form an ether: CH3-Br + CH3CH2-ONa -> CH3-O-CH2CH3 + NaBr (SN2 mechanism, alkyl halide should be primary).",
+     "id": "c12_chem-7-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Lucas Reagent",
+     "question": "What is Lucas reagent?",
+     "detailed_answer": "A mixture of concentrated HCl and anhydrous ZnCl2 (used to distinguish 1, 2, and 3 deg alcohols).",
+     "id": "c12_chem-7-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Acidity of Phenol",
+     "question": "Why is phenol more acidic than ethanol?",
+     "detailed_answer": "Phenoxide ion formed after losing H+ is resonance-stabilized over the benzene ring, whereas ethoxide ion has destabilizing +I effect from the ethyl group.",
+     "id": "c12_chem-7-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Named Reactions",
+     "question": "Explain (a) Reimer-Tiemann reaction and (b) Kolbe's reaction with equations.",
+     "detailed_answer": "(a) Phenol + CHCl3 + aq. NaOH -> (acidify) -> Salicylaldehyde (2-hydroxybenzaldehyde). (b) Sodium phenoxide + CO2 (400 K, 4-7 atm) -> (acidify) -> Salicylic acid.",
+     "id": "c12_chem-7-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Hydroboration-Oxidation",
+     "question": "How do you convert propene to propan-1-ol? Give the reaction.",
+     "detailed_answer": "Hydroboration-oxidation: 6 CH3-CH=CH2 + (BH3)2 -> 2 (CH3-CH2-CH2)3B -(H2O2/OH-)-> 6 CH3-CH2-CH2-OH (anti-Markovnikov addition of water).",
+     "id": "c12_chem-7-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Conversions",
+     "question": "How will you distinguish between: (a) Phenol and Ethanol (b) Propan-1-ol and 2-methylpropan-2-ol?",
+     "detailed_answer": "(a) Neutral FeCl3 test: Phenol gives violet colour; ethanol does not. (b) Lucas test: 2-methylpropan-2-ol (3 deg) gives immediate turbidity; propan-1-ol (1 deg) gives no turbidity at room temperature.",
+     "id": "c12_chem-7-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Cleavage of Ethers",
+     "question": "What are the products when anisole (C6H5OCH3) is heated with HI?",
+     "detailed_answer": "Phenol (C6H5OH) and iodomethane (CH3I), because the C_aryl-O bond has partial double-bond character and is stronger than the CH3-O bond.",
+     "id": "c12_chem-7-B6"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "title": "Aldehydes, Ketones and Carboxylic Acids",
+   "titles": {
+    "study": "Aldehydes, Ketones and Carboxylic Acids",
+    "bank": "Aldehydes, Ketones and Carboxylic Acids"
+   },
+   "concepts": [
+    {
+     "topic": "Nucleophilic Addition and Named Reactions",
+     "explanation": "Aldehydes are more reactive than ketones due to steric and electronic (+I) factors. Tollens' test (silver mirror) and Fehling's test distinguish aldehydes from ketones. Aldol condensation (requires alpha-H), Cannizzaro reaction (no alpha-H, e.g., HCHO, C6H5CHO), Clemmensen & Wolff-Kishner reductions, HVZ reaction for carboxylic acids.",
+     "key_points": [
+      "Chloroacetic acid is stronger than acetic acid due to -I effect of Cl."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "Give a chemical test to distinguish between propanal and propanone.",
+     "answer": "Propanal (aldehyde) gives a silver mirror with Tollens' reagent (ammoniacal AgNO3), whereas propanone (ketone) does not.",
+     "id": "c12_chem-8-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Formalin",
+     "question": "What is formalin?",
+     "detailed_answer": "A 40% aqueous solution of formaldehyde (methanal), used to preserve biological specimens.",
+     "id": "c12_chem-8-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Aldol Condensation",
+     "question": "Write the equation for aldol condensation of ethanal.",
+     "detailed_answer": "2 CH3CHO -(dil. NaOH)-> CH3-CH(OH)-CH2-CHO (3-hydroxybutanal) -(heat, -H2O)-> CH3-CH=CH-CHO (but-2-enal).",
+     "id": "c12_chem-8-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Cannizzaro Reaction",
+     "question": "What is Cannizzaro reaction? Why does methanal undergo it while ethanal does not?",
+     "detailed_answer": "Aldehydes lacking alpha-hydrogen undergo self-oxidation and reduction with conc. NaOH: 2 HCHO + conc. NaOH -> CH3OH + HCOONa. Ethanal has alpha-H, so it undergoes aldol condensation instead.",
+     "id": "c12_chem-8-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Distinguishing Tests",
+     "question": "Give chemical tests to distinguish between: (a) Benzaldehyde and Acetophenone (b) Benzoic acid and Phenol.",
+     "detailed_answer": "(a) Tollens' test (benzaldehyde gives silver mirror) or Iodoform test (acetophenone gives yellow precipitate of CHI3). (b) NaHCO3 test: benzoic acid gives brisk effervescence of CO2; phenol does not.",
+     "id": "c12_chem-8-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Acidity of Carboxylic Acids",
+     "question": "Arrange in increasing order of acidic strength: CH3COOH, FCH2COOH, ClCH2COOH, HCOOH.",
+     "detailed_answer": "pKa: CH3COOH 4.76, HCOOH 3.75, ClCH2COOH 2.87, FCH2COOH 2.57. Increasing acidic strength: CH3COOH < HCOOH < ClCH2COOH < FCH2COOH (+I effect of CH3 lowers acidity; -I effect of F is stronger than that of Cl).",
+     "id": "c12_chem-8-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "HVZ Reaction",
+     "question": "Write the Hell-Volhard-Zelinsky (HVZ) reaction.",
+     "detailed_answer": "Carboxylic acids with alpha-H react with Cl2/Br2 in presence of red phosphorus to give alpha-halo carboxylic acids: R-CH2-COOH + X2 -(Red P / H2O)-> R-CH(X)-COOH.",
+     "id": "c12_chem-8-B6"
+    }
+   ]
+  },
+  {
+   "n": "9",
+   "title": "Amines",
+   "titles": {
+    "study": "Amines",
+    "bank": "Amines"
+   },
+   "concepts": [
+    {
+     "topic": "Basicity, Gabriel Phthalimide, Hoffmann Bromamide, and Diazonium Salts",
+     "explanation": "In aqueous phase, basicity of methylamines: (CH3)2NH > CH3NH2 > (CH3)3N > NH3; ethylamines: (C2H5)2NH > (C2H5)3N > C2H5NH2 > NH3. Hinsberg's test (benzenesulphonyl chloride) distinguishes 1, 2, 3 deg amines. Carbylamine test for 1 deg amines. Sandmeyer & Gattermann reactions of benzene diazonium chloride.",
+     "key_points": [
+      "Gabriel phthalimide synthesis prepares only primary aliphatic amines."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "Kerala DHSE",
+     "question": "Why is aniline less basic than methylamine?",
+     "answer": "In aniline, the lone pair on nitrogen is delocalized into the benzene ring by resonance, making it less available for protonation.",
+     "id": "c12_chem-9-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Carbylamine Test",
+     "question": "Which class of amines gives a positive carbylamine (isocyanide) test?",
+     "detailed_answer": "Primary amines (both aliphatic and aromatic).",
+     "id": "c12_chem-9-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Hoffmann Bromamide",
+     "question": "Write the Hoffmann bromamide degradation reaction for propanamide.",
+     "detailed_answer": "CH3CH2CONH2 + Br2 + 4 NaOH -> CH3CH2NH2 (ethanamine, 1 carbon less) + Na2CO3 + 2 NaBr + 2 H2O.",
+     "id": "c12_chem-9-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Gabriel Phthalimide",
+     "question": "Why cannot aromatic primary amines (like aniline) be prepared by Gabriel phthalimide synthesis?",
+     "detailed_answer": "Because aryl halides do not undergo nucleophilic substitution with the potassium salt of phthalimide due to partial double-bond character of C-X bond.",
+     "id": "c12_chem-9-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Hinsberg Test",
+     "question": "Explain how Hinsberg's reagent (benzenesulphonyl chloride) distinguishes between 1, 2, and 3 deg amines.",
+     "detailed_answer": "1 deg amine forms N-alkylbenzenesulphonamide soluble in KOH. 2 deg amine forms N,N-dialkylbenzenesulphonamide insoluble in KOH. 3 deg amine does not react.",
+     "id": "c12_chem-9-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Diazonium Salts",
+     "question": "How will you convert aniline into: (a) fluorobenzene (b) phenol (c) chlorobenzene?",
+     "detailed_answer": "Diazotize aniline (NaNO2 + HCl, 273-278 K) to C6H5N2+Cl-. (a) + HBF4 then heat (Balz-Schiemann) -> C6H5F. (b) Warm with H2O -> C6H5OH. (c) + CuCl/HCl (Sandmeyer) -> C6H5Cl.",
+     "id": "c12_chem-9-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Aniline & Friedel-Crafts",
+     "question": "Why does aniline not undergo Friedel-Crafts reaction?",
+     "detailed_answer": "Aniline is a Lewis base and reacts with the Lewis acid catalyst (anhydrous AlCl3) to form a salt [C6H5NH2+AlCl3-], strongly deactivating the benzene ring.",
+     "id": "c12_chem-9-B6"
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "title": "Biomolecules",
+   "titles": {
+    "study": "Biomolecules",
+    "bank": "Biomolecules"
+   },
+   "concepts": [
+    {
+     "topic": "Carbohydrates, Proteins, Vitamins, and Nucleic Acids",
+     "explanation": "Glucose (aldohexose, reducing sugar); Sucrose (non-reducing disaccharide: glucose + fructose); Starch/Cellulose (polysaccharides). Proteins: alpha-amino acids joined by peptide bonds; denaturation destroys 2 deg/3 deg structure without breaking 1 deg. DNA (deoxyribose, A-T, G-C) vs RNA (ribose, A-U, G-C).",
+     "key_points": [
+      "Water-soluble vitamins: B, C; Fat-soluble: A, D, E, K."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "source": "NCERT",
+     "question": "What is meant by denaturation of protein?",
+     "answer": "Loss of biological activity of a protein when subjected to physical (heat) or chemical (pH) changes that disrupt hydrogen bonds and unfold its secondary and tertiary structures, while primary structure remains intact.",
+     "id": "c12_chem-10-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "Kerala DHSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Vitamins",
+     "question": "Name the deficiency diseases of Vitamin A and Vitamin C.",
+     "detailed_answer": "Vitamin A: Xerophthalmia (hardening of cornea of eye) and night blindness; Vitamin C: Scurvy (bleeding gums).",
+     "id": "c12_chem-10-B1"
+    },
+    {
+     "exam_source": "Kerala DHSE Model Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Reducing Sugars",
+     "question": "Why is sucrose a non-reducing sugar while maltose is a reducing sugar?",
+     "detailed_answer": "In sucrose, the glycosidic linkage is between C1 of alpha-glucose and C2 of beta-fructose, leaving no free hemiacetal/aldehyde/ketone group. Maltose has a free C1-OH on the second glucose unit.",
+     "id": "c12_chem-10-B2"
+    },
+    {
+     "exam_source": "Kerala DHSE Improvement Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Proteins Structure",
+     "question": "Differentiate between fibrous and globular proteins with one example each.",
+     "detailed_answer": "Fibrous: Polypeptide chains run parallel, held by H and disulphide bonds, insoluble in water (e.g., keratin, myosin). Globular: Chains coil into spherical shapes, soluble in water (e.g., insulin, albumin).",
+     "id": "c12_chem-10-B3"
+    },
+    {
+     "exam_source": "Kerala DHSE Christmas Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "DNA vs RNA",
+     "question": "Write three structural differences between DNA and RNA.",
+     "detailed_answer": "1. Sugar: 2-deoxyribose in DNA; ribose in RNA. 2. Bases: Thymine in DNA; Uracil in RNA. 3. Strands: Double-stranded helix in DNA; mostly single-stranded in RNA.",
+     "id": "c12_chem-10-B4"
+    },
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Glucose Reactions",
+     "question": "What happens when D-glucose is treated with: (a) HI (b) Bromine water (c) HNO3?",
+     "detailed_answer": "(a) Forms n-hexane (proves 6 carbons in straight chain). (b) Forms gluconic acid (proves aldehyde group). (c) Forms saccharic acid (proves primary -OH group).",
+     "id": "c12_chem-10-B5"
+    },
+    {
+     "exam_source": "CBSE Sample Paper",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Essential Amino Acids",
+     "question": "What are essential amino acids? Give two examples.",
+     "detailed_answer": "Amino acids that cannot be synthesized by the human body and must be obtained through diet. Examples: Valine, Leucine, Lysine.",
+     "id": "c12_chem-10-B6"
+    }
+   ]
+  }
+ ]
+}

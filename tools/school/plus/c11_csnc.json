@@ -1,0 +1,292 @@
+{
+ "class": "11",
+ "subject": "csnc",
+ "meta": {
+  "study": {
+   "class": "Class 11",
+   "stream": "Science",
+   "subject": "Computer Science (Code 083 - Python)",
+   "board": "NCERT / CBSE",
+   "academic_year": "2026-27",
+   "exam_pattern": {
+    "theory": 70,
+    "practical": 30,
+    "total": 100
+   }
+  },
+  "bank": {
+   "class": "Class 11",
+   "subject": "Computer Science (Code 083 - Python)",
+   "board": "NCERT / CBSE",
+   "purpose": "6-Exam Pattern Question Bank with Answers"
+  }
+ },
+ "chapters": [
+  {
+   "n": "1",
+   "title": "Computer Systems and Organisation",
+   "titles": {
+    "study": "Computer Systems and Organisation",
+    "bank": "Computer Systems and Organisation"
+   },
+   "marks_weightage": 10,
+   "concepts": [
+    {
+     "topic": "Basic Computer Organisation, Memory, and OS",
+     "explanation": "CPU (ALU, CU), Memory units (Bit, Byte, KB, MB, GB, TB, PB), Primary/Cache/Secondary memory. OS functions: process, memory, file, and device management. Language translators: Assembler, Compiler, Interpreter.",
+     "key_points": [
+      "1 KB = 1024 Bytes."
+     ]
+    },
+    {
+     "topic": "Boolean Logic, Number Systems, and Encoding",
+     "explanation": "Gates: NOT, AND, OR, NAND, NOR, XOR. De Morgan's Laws: (A+B)' = A'.B', (A.B)' = A'+B'. Binary, Octal, Decimal, Hexadecimal conversions. Encoding: ASCII, ISCII, Unicode (UTF-8, UTF-32).",
+     "key_points": [
+      "UTF-8 is variable-length Unicode encoding."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Convert (110110)_2 to Decimal and Hexadecimal.",
+     "answer": "Decimal: 32 + 16 + 0 + 4 + 2 + 0 = 54. Hexadecimal: 0011 0110 -> (36)_16.",
+     "id": "c11_csnc-1-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Memory Units",
+     "question": "Arrange in ascending order: GB, KB, TB, MB.",
+     "detailed_answer": "KB < MB < GB < TB.",
+     "id": "c11_csnc-1-B1"
+    },
+    {
+     "exam_source": "CBSE Sample Paper (SQP)",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Number Conversion",
+     "question": "Convert (254)_10 to Binary and Hexadecimal.",
+     "detailed_answer": "Binary: (11111110)_2. Hexadecimal: (FE)_16.",
+     "id": "c11_csnc-1-B2"
+    },
+    {
+     "exam_source": "CBSE Pre-Board Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Boolean Logic",
+     "question": "Verify using truth table: X + X'.Y = X + Y.",
+     "detailed_answer": "For X=0,Y=0 -> 0=0; X=0,Y=1 -> 1=1; X=1,Y=0 -> 1=1; X=1,Y=1 -> 1=1. Verified.",
+     "id": "c11_csnc-1-B3"
+    },
+    {
+     "exam_source": "KVS / NCERT Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "System Software",
+     "question": "Differentiate between operating system and device driver.",
+     "detailed_answer": "OS manages overall hardware/software resources; device driver is a specialized program allowing OS to communicate with a specific hardware device.",
+     "id": "c11_csnc-1-B4"
+    },
+    {
+     "exam_source": "CBSE Term Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Encoding Schemes",
+     "question": "Expand ASCII and ISCII.",
+     "detailed_answer": "ASCII: American Standard Code for Information Interchange; ISCII: Indian Script Code for Information Interchange.",
+     "id": "c11_csnc-1-B5"
+    },
+    {
+     "exam_source": "NCERT Exemplar",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "De Morgan's Laws",
+     "question": "State and prove De Morgan's second law (A.B)' = A' + B' using a truth table.",
+     "detailed_answer": "For (0,0)->1=1; (0,1)->1=1; (1,0)->1=1; (1,1)->0=0. Both sides match for all combinations.",
+     "id": "c11_csnc-1-B6"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Computational Thinking and Programming - I (Python)",
+   "titles": {
+    "study": "Computational Thinking and Programming - I (Python)",
+    "bank": "Computational Thinking and Programming - I (Python)"
+   },
+   "marks_weightage": 45,
+   "concepts": [
+    {
+     "topic": "Python Basics, Data Types, and Control Flow",
+     "explanation": "Tokens (keywords, identifiers, literals, operators, punctuators). Mutable types (list, dict) vs Immutable types (int, float, str, tuple). Conditional statements: if, if-elif-else. Loops: for (with range()), while, break, continue.",
+     "key_points": [
+      "Indentation defines code blocks in Python."
+     ]
+    },
+    {
+     "topic": "Strings, Lists, Tuples, Dictionaries, and Modules",
+     "explanation": "Strings: slicing s[start:stop:step], methods (upper, split, join, find). Lists: append, extend, insert, pop, remove, sort. Tuples: immutable sequences. Dictionaries: key-value pairs (keys(), values(), items(), get()). Modules: math, random, statistics.",
+     "key_points": [
+      "Dictionary keys must be immutable."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "Distinguish between a Python List and a Tuple.",
+     "answer": "Lists are mutable (can be modified in place, enclosed in []), whereas Tuples are immutable (cannot be modified after creation, enclosed in ()).",
+     "id": "c11_csnc-2-S1"
+    },
+    {
+     "marks": 3,
+     "question": "Write a Python program to count vowels in a user-entered string.",
+     "answer": "s = input('Enter string: '); count = sum(1 for ch in s.lower() if ch in 'aeiou'); print('Vowels:', count)",
+     "id": "c11_csnc-2-S2"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Data Types",
+     "question": "Identify the data type of L = [10, 'Hello', 3.5] and T = (10,).",
+     "detailed_answer": "L is a list; T is a tuple.",
+     "id": "c11_csnc-2-B1"
+    },
+    {
+     "exam_source": "CBSE Sample Paper (SQP)",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Output Prediction",
+     "question": "Predict output: s = 'Python'; print(s[1:4], s[::-1])",
+     "detailed_answer": "yth nohtyP",
+     "id": "c11_csnc-2-B2"
+    },
+    {
+     "exam_source": "CBSE Pre-Board Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "List Operations",
+     "question": "Write a Python program to find the sum and average of elements in a list of numbers.",
+     "detailed_answer": "nums = [10, 20, 30, 40]\ntotal = sum(nums)\nprint('Sum:', total, 'Avg:', total/len(nums))",
+     "id": "c11_csnc-2-B3"
+    },
+    {
+     "exam_source": "KVS / NCERT Exam",
+     "question_type": "Long Answer",
+     "marks": 4,
+     "topic": "Dictionary Program",
+     "question": "Write a Python program to count the frequency of each character in a string using a dictionary.",
+     "detailed_answer": "s = input('Enter string: ')\nfreq = {}\nfor ch in s:\n  freq[ch] = freq.get(ch, 0) + 1\nprint(freq)",
+     "id": "c11_csnc-2-B4"
+    },
+    {
+     "exam_source": "CBSE Term Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Control Flow",
+     "question": "Write a Python program to check if a number is a palindrome.",
+     "detailed_answer": "n = input('Enter number: ')\nprint('Palindrome' if n == n[::-1] else 'Not Palindrome')",
+     "id": "c11_csnc-2-B5"
+    },
+    {
+     "exam_source": "NCERT Exemplar",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Mutable vs Immutable",
+     "question": "Explain why strings are immutable in Python with an example.",
+     "detailed_answer": "String characters cannot be modified in place; s = 'abc'; s[0] = 'x' raises TypeError.",
+     "id": "c11_csnc-2-B6"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Society, Law, and Ethics",
+   "titles": {
+    "study": "Society, Law, and Ethics",
+    "bank": "Society, Law, and Ethics"
+   },
+   "marks_weightage": 15,
+   "concepts": [
+    {
+     "topic": "Digital Footprints, Cyber Crime, IPR, and E-Waste",
+     "explanation": "Active vs passive digital footprints. IPR: Copyright, Patent, Trademark; Plagiarism; FOSS licenses (GPL, MIT). Cyber crimes: Hacking, Phishing, Cyberbullying, Ransomware. IT Act 2000. E-waste management (reduce, reuse, recycle).",
+     "key_points": [
+      "Always cite sources to avoid plagiarism."
+     ]
+    }
+   ],
+   "samples": [
+    {
+     "marks": 2,
+     "question": "What is the difference between active and passive digital footprints?",
+     "answer": "Active digital footprints are data users intentionally share (posts, emails), while passive footprints are collected without explicit action (cookies, browsing history, IP logs).",
+     "id": "c11_csnc-3-S1"
+    }
+   ],
+   "bank": [
+    {
+     "exam_source": "CBSE Annual Exam",
+     "question_type": "Very Short Answer",
+     "marks": 1,
+     "topic": "Digital Footprint",
+     "question": "What is a digital footprint?",
+     "detailed_answer": "The trail of data left behind by a user's online activities.",
+     "id": "c11_csnc-3-B1"
+    },
+    {
+     "exam_source": "CBSE Sample Paper (SQP)",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Plagiarism",
+     "question": "What is plagiarism? Mention one way to avoid it.",
+     "detailed_answer": "Presenting someone else's work/ideas as one's own without credit. Avoid by citing original sources and paraphrasing properly.",
+     "id": "c11_csnc-3-B2"
+    },
+    {
+     "exam_source": "CBSE Pre-Board Exam",
+     "question_type": "Short Answer",
+     "marks": 3,
+     "topic": "Cyber Crime",
+     "question": "Define Phishing, Ransomware, and Identity Theft.",
+     "detailed_answer": "Phishing: deceptive emails/sites to steal credentials. Ransomware: malware encrypting files and demanding ransom. Identity theft: unauthorized use of someone's personal data.",
+     "id": "c11_csnc-3-B3"
+    },
+    {
+     "exam_source": "KVS / NCERT Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "FOSS vs Proprietary",
+     "question": "Give two differences between FOSS and Proprietary software.",
+     "detailed_answer": "FOSS source code is open and free to modify/share (e.g., Linux); Proprietary code is closed and restricted by license (e.g., MS Windows).",
+     "id": "c11_csnc-3-B4"
+    },
+    {
+     "exam_source": "CBSE Term Exam",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Netiquette",
+     "question": "Write two netiquette rules for safe and respectful online communication.",
+     "detailed_answer": "1. Respect others' privacy and avoid cyberbullying. 2. Verify facts before forwarding messages.",
+     "id": "c11_csnc-3-B5"
+    },
+    {
+     "exam_source": "NCERT Exemplar",
+     "question_type": "Short Answer",
+     "marks": 2,
+     "topic": "Disability & Gender Issues",
+     "question": "Mention two ways technology can be made inclusive for persons with disabilities.",
+     "detailed_answer": "Screen readers for visually impaired users and voice-to-text / closed captions for hearing-impaired users.",
+     "id": "c11_csnc-3-B6"
+    }
+   ]
+  }
+ ]
+}
