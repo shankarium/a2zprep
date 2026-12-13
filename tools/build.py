@@ -2209,7 +2209,7 @@ def build_practice():
 {TIMED}
 {html}
 {SCORE}
-{exam_topic_panel(k)}
+{short_tests_panel(k)}{exam_topic_panel(k)}
 </div></section>'''
         write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
                                 f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
@@ -3666,13 +3666,83 @@ def build_mocks():
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-in needed. If you sign in free with Google, your scores are saved to your account and My preparation shows your performance and where to focus for your exam.</p></div>'
-            + html_ +
+            + html_ + short_tests_hub() +
             '<div class="panel"><h2>Coming next</h2><p class="small muted">Mock tests are being added in order of exam dates.</p><div class="chips" style="margin-top:8px">'
             + ''.join(f'<span class="chip">{e(x)}</span>' for x in soon) + '</div></div>'
             '<div class="panel"><h2>Also free</h2><p><a href="/practice/">Topic-wise practice questions</a> · <a href="/study-material/">Study material</a> · <a href="/upcoming-exams/">Upcoming exams</a></p></div></div></section>')
     write('/mock-tests/', page('/mock-tests/', 'Free Mock Tests 2026–27: Timed, Real Exam Pattern | A2Z Prep',
                                'Free full-length timed mock tests for UGC NET, CTET, RRB NTPC, IBPS Clerk and more, set to the real exam pattern with negative marking, instant score and solutions.',
                                body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests')], nav='/mock-tests/'))
+
+
+# ---------------------------------------------------------------- SHORT PRACTICE TESTS (tools/practice_tests.json)
+# Mini-mocks, 25-question practice sets and 10-question sectional drills from the A2Z Prep expansion delta. Every question
+# is a live question from tools/data.json, so keys and explanations match the practice pages. These are not full-length mocks.
+SHORT_TYPES = {'mini_mock': ('mini-mock', 'Mini-mock'), 'mock_set': ('practice-set', '25-question practice set'), 'sectional': ('sectional-drill', '10-question sectional drill')}
+_QBY = {q['id']: q for q in Q}
+SHORT_TESTS = []
+for _t in json.load(open(os.path.join(TOOLS, 'practice_tests.json'), encoding='utf-8'))['tests']:
+    assert all(i in _QBY for i in _t['ids']), ('short test refers to a missing question', _t['src'])
+    assert len(set(_t['ids'])) == len(_t['ids']), ('short test repeats a question', _t['src'])
+    _num = re.findall(r'\d+', _t['title'])[-1]
+    SHORT_TESTS.append(dict(_t, slug=f"{SLUG[_t['code']]}-{SHORT_TYPES[_t['type']][0]}-{_num}"))
+assert len({_t['slug'] for _t in SHORT_TESTS}) == len(SHORT_TESTS), 'duplicate short test slug'
+
+
+def short_tests_list(k):
+    ts = [t for t in SHORT_TESTS if t['code'] == k]
+    return ''.join(f'<div class="mk-card"><b>{e(t["title"])}</b><span class="small muted">{SHORT_TYPES[t["type"]][1]} · {len(t["ids"])} questions · {t["mins"]} minutes</span>'
+                   f'<a class="btn" href="/mock-tests/{t["slug"]}/">Take the test</a></div>' for t in ts)
+
+
+def short_tests_panel(k):
+    if not any(t['code'] == k for t in SHORT_TESTS):
+        return ''
+    return (f'<div class="panel" style="margin-top:24px"><h2>Short {e(SHORT[k])} practice tests</h2><p class="muted small" style="margin-top:4px">'
+            'Timed sets of questions from this page. They are short practice tests, not full-length mocks of the exam pattern.</p>'
+            f'<div class="mk-list" style="margin-top:10px">{short_tests_list(k)}</div></div>')
+
+
+def short_tests_hub():
+    ks = [k for k in ORDER if any(t['code'] == k for t in SHORT_TESTS)]
+    if not ks:
+        return ''
+    return ('<div class="panel" id="short-tests"><h2>Short practice tests for state PSC exams</h2><p class="small muted">Mini-mocks, 25-question practice sets and 10-question sectional drills. '
+            'They are timed practice, not full-length mocks of the exam pattern.</p>'
+            + ''.join(f'<h3 style="margin-top:14px">{e(SHORT[k])}</h3><div class="mk-list" style="margin-top:8px">{short_tests_list(k)}</div>' for k in ks) + '</div>')
+
+
+def build_short_tests():
+    for t in SHORT_TESTS:
+        k = t['code']
+        qs = [_QBY[i] for i in t['ids']]
+        out = []
+        for q in qs:
+            d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['m'])}
+            if mixable(q['o'], q['m']): d['m'] = 1
+            out.append(d)
+        data = {'id': t['slug'], 'title': t['title'], 'mins': t['mins'], 'sectional': False,
+                'sections': [{'name': 'Questions', 'marks': 1, 'neg': 0, 'mins': None, 'qs': out}], 'passages': [],
+                'qual': None, 'book': BOOKS.get(k), 'skip': None, 'code': k, 'lang': None, 'plan': f"/tools/study-planner/?exam={k}" if k in PLAN else None}
+        open(os.path.join(ROOT, 'assets', 'mocks', t['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+        kind = SHORT_TYPES[t['type']][1]
+        path = f'/mock-tests/{t["slug"]}/'
+        body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{t["slug"]}.json" data-id="{t["slug"]}">'
+                f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed practice test · {e(SHORT[k])}</p><h1>{e(t["title"])}</h1>'
+                f'<p class="lead">{kind}: {len(qs)} questions · {len(qs)} marks · {t["mins"]} minutes. This is a short practice test, not a full-length mock of the {e(SHORT[k])} pattern.</p></div>'
+                '<div class="panel"><h2>Instructions</h2><ul>'
+                '<li>The timer starts when you press <b>Start the test</b>. The test submits itself when the time runs out.</li>'
+                '<li>Each question carries 1 mark. There is no negative marking in this practice test.</li>'
+                '<li>Your progress is saved on this device, so you can resume if the page closes.</li>'
+                '<li>After you submit you get your score and a full solution for every question.</li></ul>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
+                f'<a class="btn ghost" href="{prac_url(k)}">All {e(SHORT[k])} practice questions</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>'
+                '<div id="mk-info" style="margin-top:10px"></div></div>'
+                '<p class="small muted">All questions are original practice questions written for A2Z Prep. They are not previous-year questions.</p></div>'
+                '</div></div></section><script src="/assets/mock.js" defer></script>')
+        write(path, page(path, f'{t["title"]} (Free, Timed) | A2Z Prep',
+                         f'Free {t["title"]}: {len(qs)} original questions, {t["mins"]} minutes, instant score and full solutions. A short practice test for {SHORT[k]}.',
+                         body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, t['title'])], nav='/mock-tests/'))
 
 
 KIDS = [('/kids/', 'index.html'), ('/kids/class-1-maths/', 'class-1-maths.html')]
@@ -4452,6 +4522,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
     build_meta()
     print(f'Built {len(PAGES)} pages')
