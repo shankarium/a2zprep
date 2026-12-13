@@ -318,10 +318,14 @@
   function isNat(h){if(M.ex.indexOf(seg(h))>=0)return true;for(var i=0;i<(M.nat||[]).length;i++)if(h.indexOf(M.nat[i])===0)return true;return false}
   /* 'st' = belongs to a state, 'nat' = national exam, '' = not an exam link */
   function kind(h){var s=stOf(h);if(s)return s;return isNat(h)?'nat':''}
-  function hides(k){if(!k||!cur)return false;if(cur==='national')return k!=='nat';if(!(M.n[cur]||0))return k!=='nat';return k!==cur}
+  /* 'here' = the chosen state has at least one exam on this page; if not, national exams are shown instead of an empty page */
+  var here=true;
+  function onPage(s){return [].some.call(main.querySelectorAll('a[href^="/"]'),function(a){return !a.closest('.stbar')&&stOf(a.getAttribute('href'))===s})}
+  function hides(k){if(!k||!cur)return false;if(cur==='national')return k!=='nat';if(!(M.n[cur]||0)||!here)return k!=='nat';return k!==cur}
   function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML}
   function apply(){
     busy=true;
+    here=!cur||cur==='national'||onPage(cur);
     [].forEach.call(main.querySelectorAll('[data-sthide]'),function(el){el.removeAttribute('data-sthide')});
     if(cur){
       [].forEach.call(main.querySelectorAll('a[href^="/"]'),function(a){
@@ -331,11 +335,18 @@
         u.setAttribute('data-sthide','1')});
       [].forEach.call(main.querySelectorAll('h2,h3'),function(h){var n=h.nextElementSibling;
         if(n&&n.children.length&&[].every.call(n.children,function(c){return c.hasAttribute('data-sthide')}))h.setAttribute('data-sthide','1')});
+      /* a panel or section whose exam links are all hidden would otherwise leave its heading and "Next:" line behind: hide the whole block */
+      [].forEach.call(main.querySelectorAll('.panel,section,article'),function(b){
+        if(b.hasAttribute('data-sthide')||b.querySelector('.stbar'))return;
+        var ls=b.querySelectorAll('a[href^="/"]'),ex=0;
+        for(var i=0;i<ls.length;i++){if(!ls[i].closest('[data-sthide]'))return;if(kind(ls[i].getAttribute('href')))ex++}
+        if(ex)b.setAttribute('data-sthide','1')});
     }
     var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,pre=locNote&&locNote===cur?'Your location: <b>'+esc(cur)+'</b>. ':'',clr=' <button type="button" class="stclr">Show all India</button>';
     if(!cur)html='Showing national exams and every state\'s exams.';
     else if(cur==='national')html='Showing national exams only. Choose your state, or All India, from the list.';
-    else if(n)html='Showing '+esc(cur)+' exams only.'+clr;
+    else if(n&&here)html='Showing '+esc(cur)+' exams only.'+clr;
+    else if(n)html='There are no '+esc(cur)+' exams on this page yet, so national exams are shown.'+clr;
     else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
     bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=pre+html;
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});

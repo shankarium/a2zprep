@@ -411,6 +411,11 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'MPPSC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
 STATE_OF.update({_k: _v[2] for _k, _v in PSC_NEW.items()})
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
+# Extra pages the state filter on hub pages must place in a state (study topics and state GK practice sets); used by stbar() only
+STATE_FILTER_EXTRA = {'Bihar': ['/study/bpsc-'], 'Uttar Pradesh': ['/study/upsssc-', '/study/upessc-', '/study/uppsc-'], 'Rajasthan': ['/study/rpsc-'],
+                      'Maharashtra': ['/study/mpsc-'], 'Madhya Pradesh': ['/study/mppsc-'], 'Kerala': ['/study/kerala-', '/study/ktet-', '/study/malayalam-for-kerala-psc/']}
+for _st in set(STATE_OF.values()):
+    STATE_FILTER_EXTRA.setdefault(_st, []).append('/practice/general-awareness-and-science/' + _st.lower().replace(' ', '-') + '-gk/')
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
           'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal']
@@ -425,7 +430,8 @@ def stbar():
         ps = [f'/{sl}/', f'/mock-tests/{sl}-']
         if WEBBOOK_OF.get(k):
             ps.append(f'/study-material/{WEBBOOK_OF[k]}/')
-        pre.setdefault(st, []).extend(ps + STATE_EXTRA.get(st, []))
+        cur = pre.setdefault(st, [])
+        cur.extend(x for x in ps + STATE_EXTRA.get(st, []) + STATE_FILTER_EXTRA.get(st, []) if x not in cur)
         n[st] = n.get(st, 0) + 1
     nat = sorted({f'/mock-tests/{m["slug"]}/' for m in MOCKS if m['code'] not in STATE_OF} |
                  {f'/study-material/{b}/' for b in set(WEBBOOK_OF.values()) if not any(STATE_OF.get(c) for c, bb in WEBBOOK_OF.items() if bb == b)})
