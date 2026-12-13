@@ -2127,6 +2127,26 @@ def build_reader():
 
 
 # ---------------------------------------------------------------- PRACTICE
+PSC_STATE = dict({_k: _v[2] for _k, _v in PSC_NEW.items()}, BPSC='Bihar', MPPSC='Madhya Pradesh')
+PSC_SHARED_SEC = 'General studies (also on other state PSC pages)'
+_psc_qtext = {}
+for _q in Q:
+    if _q.get('x') in PSC_STATE:
+        _psc_qtext.setdefault(_q['q'].strip().lower(), set()).add(_q['x'])
+
+
+def _psc_own(st, tag):
+    """True when a question's tag names the state (MP and UP tags may use the short form)."""
+    t = tag.lower()
+    short = {'Madhya Pradesh': 'mp ', 'Uttar Pradesh': 'up '}.get(st)
+    return st.lower() in t or bool(short and t.startswith(short))
+
+
+def _psc_shared(q):
+    """True when the same question text also sits in another state civil services practice set."""
+    return len(_psc_qtext.get(q['q'].strip().lower(), ())) > 1
+
+
 def build_practice():
     groups = [('Government job exams', ORDER), ('Entrance exams after 12th', ENT_ORDER), ('Exams after graduation', PG_ORDER), ('School entrance exams', SCH_ORDER)]
     for k in ALLX:
@@ -2139,9 +2159,22 @@ def build_practice():
             if q.get('sec'):
                 offn.setdefault(q['s'], q['sec'])
         secs = OrderedDict()
+        st = PSC_STATE.get(k)
+        if st:  # state civil services: the state's own questions first, the shared general studies set last
+            secs[f'{st} questions'] = OrderedDict()
         for q in qs:
             sn = q.get('sec') or offn.get(q['s']) or (offn.get(MA) if q['s'] == QA else None) or prac_sec(q)
+            if st and q['s'] == GA:
+                if _psc_own(st, q['t']):
+                    sn = f'{st} questions'
+                elif _psc_shared(q):
+                    sn = PSC_SHARED_SEC
             secs.setdefault(sn, OrderedDict()).setdefault(q['t'], []).append(q)
+        if st:
+            if PSC_SHARED_SEC in secs:
+                secs.move_to_end(PSC_SHARED_SEC)
+            if not secs[f'{st} questions']:
+                del secs[f'{st} questions']
         chips = '<button type="button" class="pick" data-sec="all" aria-pressed="true">All ({})</button>'.format(len(qs)) + ''.join(
             f'<button type="button" class="pick" data-sec="{slugify(sn)}" aria-pressed="false">{e(sn)} ({sum(len(v) for v in tp.values())})</button>' for sn, tp in secs.items())
         html, n = '', 1
@@ -2152,13 +2185,24 @@ def build_practice():
                 tl = f' <a class="tlink" href="{TOPIC[next(iter(tsl))]["url"]}">All {e(TOPIC[next(iter(tsl))]["name"])} questions →</a>' if len(tsl) == 1 and None not in tsl else ''
                 inner += f'<h3 class="ptopic">{e(t)}{tl}</h3><div class="stack">{render_questions(v, n)}</div>'
                 n += len(v)
-            html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{inner}</section>'
+            note = (f'<p class="muted small" style="margin-top:4px">These general studies questions also appear on our other state civil services pages '
+                    f'(UPPSC, RPSC, MPSC, TNPSC, Kerala PSC, KPSC, WBPSC, APPSC and BPSC). If you have already done them for another state, skip ahead.</p>'
+                    if sn == PSC_SHARED_SEC else '')
+            html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{note}{inner}</section>'
         levels = {l: sum(q['l'] == l for q in qs) for l in 'EMH'}
         yr = SYEAR.get(k, '2026')
+        if st:
+            n_st = len(secs.get(f'{st} questions', {})) and sum(len(v) for v in secs[f'{st} questions'].values())
+            n_sh = sum(len(v) for v in secs.get(PSC_SHARED_SEC, {}).values())
+            lead = (f'{len(qs)} questions for {e(SHORT[k])}: {n_st} on {e(st)} (history, geography, polity, economy and culture) and {len(qs) - n_st - n_sh} more written for this exam'
+                    + (f', plus {n_sh} general studies questions that are shared with the other state civil services pages and marked as shared below.' if n_sh else '.')
+                    + ' Each has a solution.')
+        else:
+            lead = f'{len(qs)} original questions written only for {e(SHORT[k])}, following its official syllabus and the question types of its previous papers. Each has a step-by-step solution, a shortcut and the common trap.'
         body = f'''<section><div class="wrap">
 <p class="eyebrow">{e(SHORT[k])} practice</p>
 <h1>{e(SHORT[k])} Practice Questions with Solutions</h1>
-<p class="lead">{len(qs)} original questions written only for {e(SHORT[k])}, following its official syllabus and the question types of its previous papers. Each has a step-by-step solution, a shortcut and the common trap. {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
+<p class="lead">{lead} {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
 <p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
 <div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
 <div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>
@@ -2175,7 +2219,7 @@ def build_practice():
         items = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ks if qcount(k))
         blocks += f'<h2 style="margin-top:26px">{e(name)}</h2><div class="toc" style="margin-top:12px">{items}</div>'
     body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
-<p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. No question is shared between exams. Every answer has the method, a shortcut and the common trap.</p>
+<p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. Questions shared across the state civil services pages are marked there. Every answer has a worked solution.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>
 <div class="chips" style="margin-top:16px"><a class="chip" href="#by-exam">By exam</a><a class="chip" href="#by-topic">By topic</a></div>
