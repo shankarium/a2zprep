@@ -475,7 +475,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
   // remember what this visitor opens
   var K='a2z-recent',p=location.pathname,kind=null;
   var rules=[[/^\/mock-tests\/[^/]+\/$/,'Mock test'],[/^\/school\/class-\d+\/(maths|science)\/[^/]+\/$/,'Lesson'],[/^\/study\/[^/]+\/$/,'Study notes'],[/^\/study-material\/[^/]+\/$/,'Study material'],
-    [/^\/kids\/[^/]+\/$/,'Kids game'],[/^\/[a-z0-9-]+\/practice\/$/,'Practice'],[/^\/[a-z0-9-]+\/syllabus\/$/,'Syllabus'],[/^\/daily-quiz\/$/,'Daily quiz'],[/^\/current-affairs\/$/,'Current affairs'],[/^\/latest-jobs\/$/,'Latest jobs']];
+    [/^\/kids\/[^/]+\/$/,'Kids game'],[/^\/[a-z0-9-]+\/practice\/$/,'Practice'],[/^\/[a-z0-9-]+\/syllabus\/$/,'Syllabus'],[/^\/daily-quiz\/$/,'Daily quiz'],[/^\/current-affairs\/([^/]+\/)?$/,'Current affairs'],[/^\/latest-jobs\/$/,'Latest jobs']];
   rules.forEach(function(r){if(!kind&&r[0].test(p))kind=r[1]});
   if(!kind&&document.querySelector('.uphi, .gfacts, [data-guide]'))kind='Exam guide';
   function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')||[]}catch(e){return []}}
