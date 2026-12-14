@@ -234,3 +234,61 @@ MOCKS['statistics'] = dict(title='II PUC Statistics Mock Paper 1', time='3 hours
    + 'dₓ = lₓ − lₓ₊₁; qₓ = dₓ/lₓ; Lₓ = (lₓ + lₓ₊₁)/2; T₃ = L₃ + T₄ = 942.5 + 30,000, and each earlier Tₓ adds Lₓ; eₓ = Tₓ/lₓ.'),
   (10, '(a) Explain the properties of the normal distribution. (b) X is normal with μ = 50 and σ = 5. Find Z for X = 60 and state the area between 40 and 60.', None, '(a) Bell-shaped, symmetric; mean = median = mode; total area 1; asymptotic tails; 68.27% within 1σ, 95.45% within 2σ, 99.73% within 3σ; quartiles equidistant. (b) Z = (60 − 50)/5 = 2; 40 to 60 is μ ± 2σ, area ≈ <b>95.45%</b>.'),
   (10, 'Find an initial basic feasible solution by the North-West Corner Rule and its cost. Costs (₹): S1 → D1 4, D2 6, D3 8; S2 → D1 5, D2 3, D3 7. Supply: S1 50, S2 70. Demand: D1 30, D2 40, D3 50.', None, 'Balanced: 120 = 120. NWCR: S1D1 = 30; S1D2 = 20 (S1 used up); S2D2 = 20; S2D3 = 50. Allocations = 4 = m + n − 1 ✓. Cost = 30×4 + 20×6 + 20×3 + 50×7 = 120 + 120 + 60 + 350 = <b>₹650</b>.')])])
+
+MOCKS['basic-mathematics'] = dict(title='II PUC Basic Mathematics Mock Paper 1', time='3 hours 15 minutes', marks=80, mins=195,
+ instr=['Original practice paper by A2Z Prep following the KSEAB 2025-26 part-wise mark split (A 20, B 12, C 18, D 20, E 10). Not an official KSEAB paper.',
+        'Part A is compulsory. Answer the stated number of questions in Parts B to E.', 'Show all working.'],
+ sections=[
+ dict(name='Part A · I. Choose the correct answer', note='1 × 10 = 10', qs=[
+  (1, '|2 3; 4 5| =', ['−2', '22', '2', '−22'], '−2'),
+  (1, '⁵C₂ =', ['10', '20', '5', '25'], '10'),
+  (1, 'Two dice are thrown. Number of outcomes:', ['36', '12', '21', '6'], '36'),
+  (1, 'Number of terms in (x + a)⁸:', ['9', '8', '7', '16'], '9'),
+  (1, 'Days of grace on a bill:', ['3', '2', '5', '7'], '3'),
+  (1, 'Dividend is calculated on the…', ['face value', 'market value', 'investment', 'brokerage'], 'face value'),
+  (1, 'tan 60° =', ['√3', '1/√3', '1', '√3/2'], '√3'),
+  (1, 'Centre of x² + y² + 2gx + 2fy + c = 0:', ['(−g, −f)', '(g, f)', '(−f, −g)', '(2g, 2f)'], '(−g, −f)'),
+  (1, 'lim (x→0) sin x / x =', ['1', '0', '∞', 'undefined'], '1'),
+  (1, '∫eˣ dx =', ['eˣ + C', 'x eˣ + C', 'log x + C', 'eˣ⁺¹ + C'], 'eˣ + C')]),
+ dict(name='Part A · II. Fill in the blanks', note='1 × 5 = 5', qs=[
+  (1, 'A matrix whose determinant is zero is called ______.', None, 'singular'),
+  (1, 'The contrapositive of p → q is ______.', None, '~q → ~p'),
+  (1, 'Mean proportional between 4 and 9 is ______.', None, '6'),
+  (1, 'The focus of y² = 4ax is ______.', None, '(a, 0)'),
+  (1, 'd/dx (log x) = ______.', None, '1/x')]),
+ dict(name='Part A · III. Answer in one word or sentence', note='1 × 5 = 5', qs=[
+  (1, 'What is 0!?', None, '1'),
+  (1, 'Write the duplicate ratio of 2:3.', None, '4:9'),
+  (1, 'Where does the optimum of an LPP lie?', None, 'At a corner point of the feasible region.'),
+  (1, 'Write the formula for VAT payable.', None, 'Output tax − input tax.'),
+  (1, 'Write sin 2A in terms of sin A and cos A.', None, '2 sin A cos A')]),
+ dict(name='Part B · Answer any six', note='2 × 6 = 12', qs=[
+  (2, 'Find the inverse of A = [3 1; 2 1].', None, '|A| = 1; A⁻¹ = <b>[1 −1; −2 3]</b>.'),
+  (2, 'How many committees of 3 can be formed from 7 people?', None, '⁷C₃ = <b>35</b>.'),
+  (2, 'One card is drawn from 52. Find P(king or queen).', None, '8/52 = <b>2/13</b>.'),
+  (2, 'Resolve 1/[(x − 1)(x − 2)] into partial fractions.', None, '<b>−1/(x − 1) + 1/(x − 2)</b>.'),
+  (2, 'Write the truth table of p ∧ q.', None, 'TT → T; TF → F; FT → F; FF → F.'),
+  (2, 'Find the fourth proportional to 3, 5 and 12.', None, '5 × 12 ÷ 3 = <b>20</b>.'),
+  (2, 'A ₹100 share paying 10% dividend is bought at ₹80. Find the yield.', None, '10/80 × 100 = <b>12.5%</b>.'),
+  (2, 'Find the focus and directrix of y² = 12x.', None, 'a = 3: focus <b>(3, 0)</b>, directrix <b>x = −3</b>.'),
+  (2, 'Evaluate lim (x→3) (x² − 9)/(x − 3).', None, '(x + 3) → <b>6</b>.')]),
+ dict(name='Part C · Answer any six', note='3 × 6 = 18', qs=[
+  (3, 'Solve by Cramer\'s rule: 2x + 3y = 8, x − y = −1.', None, 'Δ = −5, Δx = −5, Δy = −10 → <b>x = 1, y = 2</b>.'),
+  (3, 'Find the middle term of (x + 2)⁴.', None, 'T₃ = ⁴C₂ x² 2² = <b>24x²</b>.'),
+  (3, 'A bill of ₹15,000 is discounted 2 months before the legal due date at 12% p.a. Find BD and the proceeds.', None, 'BD = 15,000 × 0.12 × 2/12 = <b>₹300</b>; proceeds <b>₹14,700</b>.'),
+  (3, 'The first unit takes 100 hours; learning rate 80%. Find the total time for 4 units.', None, 'Average for 4 = 64 h; total = <b>256 h</b>.'),
+  (3, 'A dealer buys goods for ₹20,000 and sells for ₹25,000. VAT 5%. Find VAT payable.', None, 'Output 1,250 − input 1,000 = <b>₹250</b>.'),
+  (3, 'From a point 30 m from a tower\'s foot, the elevation of the top is 60°. Find the height.', None, 'h = 30 tan 60° = <b>30√3 ≈ 51.96 m</b>.'),
+  (3, 'Find the centre and radius of x² + y² + 8x − 2y − 8 = 0.', None, 'Centre <b>(−4, 1)</b>; r = √(16 + 1 + 8) = <b>5</b>.'),
+  (3, 'Differentiate y = (x² + 1)³.', None, '<b>6x(x² + 1)²</b>.'),
+  (3, 'Evaluate ∫(4x³ + 2x − 5) dx.', None, '<b>x⁴ + x² − 5x + C</b>.')]),
+ dict(name='Part D · Answer any four', note='5 × 4 = 20', qs=[
+  (5, 'A committee of 3 is formed from 5 men and 4 women. In how many ways if it has (a) exactly 2 women, (b) at least 2 women?', None, '(a) ⁴C₂ × ⁵C₁ = <b>30</b>. (b) 30 + ⁴C₃ = 30 + 4 = <b>34</b>.'),
+  (5, 'Find the term independent of x in (x + 1/x)⁶ and the coefficient of x² in (2x + 1)⁴.', None, 'r = 3: ⁶C₃ = <b>20</b>. In (2x + 1)⁴, x² term: ⁴C₂ (2x)² = <b>24</b>x².'),
+  (5, 'A ₹100 share paying 8% is bought at ₹125. Find the yield and the investment needed for an annual income of ₹2,000.', None, 'Yield = 8/125 × 100 = <b>6.4%</b>. Shares = 250; investment = <b>₹31,250</b>.'),
+  (5, 'Maximise Z = 5x + 4y subject to x + y ≤ 6, x ≤ 4, y ≤ 5, x, y ≥ 0.', None, 'Corners (0,0), (4,0), (4,2), (1,5), (0,5): Z = 0, 20, 28, 25, 20. <b>Max 28 at (4, 2)</b>.'),
+  (5, 'Prove that sin 75° = (√3 + 1)/(2√2) and find tan 75°.', None, 'sin(45° + 30°) = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2). tan 75° = (1 + 1/√3)/(1 − 1/√3) = <b>2 + √3</b>.'),
+  (5, 'Cost C = x² − 8x + 100. Find the output for minimum cost, the minimum cost and the marginal cost at x = 6.', None, 'C′ = 2x − 8 = 0 → <b>x = 4</b>; C″ = 2 > 0; C(4) = <b>₹84</b>; MC at 6 = <b>4</b>.')]),
+ dict(name='Part E · Answer any one', note='10 × 1 = 10', qs=[
+  (10, '(a) Find the area under y = 3x² from x = 0 to x = 2. (b) Two dice are thrown: find P(sum = 8) and P(doublet). (c) Evaluate lim (x→2) (x⁵ − 32)/(x − 2).', None, '(a) [x³]₀² = <b>8 sq units</b> (4 marks). (b) <b>5/36</b> and <b>1/6</b> (4 marks). (c) 5 × 2⁴ = <b>80</b> (2 marks).'),
+  (10, '(a) R = 100x − x² and C = 20x + 100. Find the output for maximum profit and the maximum profit. (b) Find the equation of the circle with ends of a diameter (1, 2) and (3, 4).', None, '(a) P = 80x − x² − 100; P′ = 80 − 2x = 0 → <b>x = 40</b>; P″ = −2 < 0; P = <b>₹1,500</b> (6 marks). (b) (x − 1)(x − 3) + (y − 2)(y − 4) = 0 → <b>x² + y² − 4x − 6y + 11 = 0</b> (4 marks).')])])

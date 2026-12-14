@@ -48,7 +48,8 @@ def build(G):
         SP = f'{BASE}{ssl}/'
         pre, var = MODS[ssl]
         LS = importlib.import_module(pre).L if os.path.exists(os.path.join(SD, pre + '.py')) else {}
-        has_p = os.path.exists(os.path.join(SD, pre + '.js')); has_a = os.path.exists(os.path.join(SD, pre + 'a.js'))
+        has_p = os.path.exists(os.path.join(SD, pre + '.js')); has_a0 = os.path.exists(os.path.join(SD, pre + 'a.js'))
+        atxt = open(os.path.join(SD, pre + 'a.js'), encoding='utf-8').read() if has_a0 else ''
         mock = pucmock.MOCKS.get(ssl)
         chs = S['chapters']
         rows = []
@@ -73,6 +74,7 @@ def build(G):
             nav = ('<div class="chnav">' + (f'<a href="{SP}{slug(prv["chapter_title"])}/">← {e(prv["chapter_title"])}</a>' if prv else '<span></span>')
                    + (f'<a href="{SP}{slug(nxt["chapter_title"])}/">{e(nxt["chapter_title"])} →</a>' if nxt else f'<a href="{SP}">All {e(name)} chapters →</a>') + '</div>')
             csl = slug(title)
+            has_a = f"A['{csl}']" in atxt
             if csl in LS:
                 pretty, ltoc = beautify(LS[csl][1])
                 toc = list(ltoc)
