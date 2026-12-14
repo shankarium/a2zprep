@@ -1,5 +1,5 @@
 /* II PUC Accountancy practice: 3 levels per chapter. Original questions by A2Z Prep. */
-window.PUCACC = (() => { const { B } = ML; return {
+window.PUCACC = (() => { const B = (lv, L) => ML.B(lv, L.map(l => l.map(q => q.length < 4 ? [...q, 'The correct answer is: ' + q[1] + '.'] : q))); return {
 'accounting-for-partnership-basic-concepts': B(['Rules', 'Apply the rules', 'Calculate'], [
  [['If the partnership deed is silent, profits are shared…', 'equally', ['in the capital ratio', 'in the ratio of drawings', 'as the senior partner decides'], 'Section 13 of the Partnership Act: equal sharing when the deed is silent.'],
   ['If the deed is silent, interest on a partner\'s loan to the firm is…', '6% a year', ['not allowed', '10% a year', '12% a year'], 'The Act allows 6% a year on a partner\'s loan.'],

@@ -9,7 +9,7 @@
       const x0 = o.x0 || 112, W = o.w || 232, h = o.h || 30, gap = o.gap || 22, y0 = o.y0 || 40;
       let s = o.title ? T(180, 22, o.title, { sz: 13 }) : '';
       rows.forEach((r, i) => {
-        const y = y0 + i * (h + gap), k = ease(seg(t, i * .25, i * .25 + .6));
+        const y = y0 + i * (h + gap), k = ease(seg(t, i * .5 / rows.length, i * .5 / rows.length + .5));
         s += T(x0 - 8, y + h / 2 + 5, r.l, { a: 'end', sz: 12 }) + R(x0, y, W, h, { f: LI, rx: 4 });
         let x = x0;
         r.p.forEach(([v, c, tx]) => { const w = W * v / max * k; s += R(x, y, w, h, { f: c, rx: 3 }); if (tx && k > .9 && w > tx.length * 6.5) s += T(x + w / 2, y + h / 2 + 5, tx, { c: '#fff', sz: 12 }); x += w; });

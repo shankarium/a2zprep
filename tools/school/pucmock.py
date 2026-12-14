@@ -69,3 +69,57 @@ MOCKS['accountancy'] = dict(title='II PUC Accountancy Mock Paper 1', time='3 hou
    'Net profit = 1,10,000 − 50,000 + dividend 20,000 = ₹80,000.<br><b>A. Operating:</b> 80,000 + depreciation 40,000 + interest 7,200 = 1,27,200; − increase in inventories 15,000 + decrease in receivables 10,000 + increase in payables 15,000 = <b>₹1,37,200</b>.<br>'
    '<b>B. Investing:</b> purchase of PPE = 3,40,000 − 2,60,000 + 40,000 = 1,20,000 → <b>(₹1,20,000)</b>.<br><b>C. Financing:</b> shares 1,00,000 − debentures redeemed 40,000 − interest 7,200 − dividend 20,000 = <b>₹32,800</b>.<br>'
    'Net increase = 1,37,200 − 1,20,000 + 32,800 = <b>₹50,000</b> = closing cash 1,20,000 − opening 70,000. ✓')])])
+
+MOCKS['business-studies'] = dict(title='II PUC Business Studies Mock Paper 1', time='3 hours', marks=80, mins=180,
+ instr=['The paper has four parts. Part A: 20 one-mark items (multiple choice, fill in the blanks, match the following, one-word/one-sentence answers), all compulsory.',
+        'Part B: answer any six of ten (2 marks each, two or three sentences). Part C: answer any six of ten (4 marks each, ten to twelve sentences). Part D: answer any three of five (8 marks each, twenty to twenty-five sentences).'],
+ sections=[
+ dict(name='Part A · I. Choose the correct answer', note='1 × 5 = 5', qs=[
+  (1, 'The essence of management is', ['planning', 'coordination', 'staffing', 'controlling'], '<b>Coordination.</b>'),
+  (1, '"One boss for each employee" refers to', ['unity of direction', 'unity of command', 'scalar chain', 'order'], '<b>Unity of command.</b>'),
+  (1, 'Which of these cannot be delegated?', ['authority', 'responsibility', 'accountability', 'work'], '<b>Accountability.</b>'),
+  (1, 'Training given on dummy machines away from the workplace is', ['apprenticeship', 'internship', 'vestibule training', 'induction'], '<b>Vestibule training.</b>'),
+  (1, 'Under the 2021 rules, a complaint worth ₹1.5 crore is filed with the', ['District Commission', 'State Commission', 'National Commission', 'Supreme Court'], '<b>State Commission</b> (above ₹50 lakh up to ₹2 crore).')]),
+ dict(name='Part A · II. Fill in the blanks', note='Choose from: premises, financial, divisional, 1991, packaging. 1 × 5 = 5', qs=[
+  (1, 'Assumptions about the future made in planning are called planning ________.', None, '<b>premises</b>'),
+  (1, 'A multi-product company usually adopts a ________ structure.', None, '<b>divisional</b>'),
+  (1, 'Bonus is a ________ incentive.', None, '<b>financial</b>'),
+  (1, 'The New Industrial Policy was announced in ________.', None, '<b>1991</b>'),
+  (1, 'Wrapping and containing a product is called ________.', None, '<b>packaging</b>')]),
+ dict(name='Part A · III. Match the following', note='1 × 5 = 5', qs=[
+  (5, 'Match column A with column B:' + TB([['a. Esprit de corps', 'i. Semantic barrier'], ['b. Jargon', 'ii. Team spirit'], ['c. Capital budgeting', 'iii. Agricultural products'], ['d. Agmark', 'iv. Key result areas'], ['e. Critical point control', 'v. Investment decision']], ['A', 'B']), None,
+   '<b>a – ii, b – i, c – v, d – iii, e – iv.</b>')]),
+ dict(name='Part A · IV. Answer in one word or one sentence', note='1 × 5 = 5', qs=[
+  (1, 'What is efficiency?', None, 'Doing a task correctly with minimum cost (optimum use of resources).'),
+  (1, 'Who is called the father of scientific management?', None, 'F. W. Taylor.'),
+  (1, 'What is the first step in the controlling process?', None, 'Setting performance standards.'),
+  (1, 'Name the highest need in Maslow\'s hierarchy.', None, 'Self-actualisation need.'),
+  (1, 'What is a zero-level channel?', None, 'Direct sale by the manufacturer to the customer, with no middlemen.')]),
+ dict(name='Part B · Answer any six', note='2 × 6 = 12', qs=[
+  (2, 'State any two features of management.', None, 'Any two: goal-oriented; pervasive; multidimensional; continuous; group activity; dynamic; intangible.'),
+  (2, 'What is the scalar chain?', None, 'The formal line of authority from the highest to the lowest rank; Fayol allowed a "gang plank" for quick direct communication between equals.'),
+  (2, 'Give two examples of the economic environment.', None, 'Any two: interest rates, inflation, monetary and fiscal policy, per-capita income, stock market conditions.'),
+  (2, 'What is a policy? Give an example.', None, 'A general guide to thinking and action that allows discretion, e.g. "we buy only from approved suppliers".'),
+  (2, 'Distinguish formal and informal organisation (any one point).', None, 'Formal organisation is deliberately created by management with official rules; informal organisation arises on its own from social interaction.'),
+  (2, 'Name any two internal sources of recruitment.', None, 'Transfers and promotions.'),
+  (2, 'What is management by exception?', None, 'Only significant deviations beyond an acceptable range are reported to management, so managers focus on important problems.'),
+  (2, 'State two factors affecting the dividend decision.', None, 'Any two: amount of earnings, stability of earnings, stability of dividends, growth opportunities, cash flow position, taxation policy, legal constraints.'),
+  (2, 'What is a label?', None, 'Information printed on a package or product about the product, its use, price, contents and maker.'),
+  (2, 'State any two rights of consumers.', None, 'Any two: right to safety, to be informed, to choose, to be heard, to seek redressal, to consumer education.')]),
+ dict(name='Part C · Answer any six', note='4 × 6 = 24', qs=[
+  (4, 'Explain management as an art.', None, 'Art is the skilful and personal application of knowledge. Management has: (1) existence of theoretical knowledge, (2) personalised application — each manager applies it in his own way, (3) based on practice and creativity — managers improve through experience. So management is an art.'),
+  (4, 'Explain any four of Fayol\'s principles.', None, 'Any four, e.g. division of work (specialisation raises efficiency); unity of command (one boss); unity of direction (one plan for one objective); scalar chain (line of authority with gang plank); equity; stability of tenure; initiative; esprit de corps — each with a one-line explanation.'),
+  (4, 'Explain the importance of the business environment (any four).', None, 'Identifying opportunities and first-mover advantage; identifying threats and early warning signals; tapping useful resources; coping with rapid changes; assisting planning and policy; improving performance.'),
+  (4, 'Explain any four limitations of planning.', None, 'Leads to rigidity; may not work in a dynamic environment; reduces creativity; involves huge costs; is time-consuming; does not guarantee success.'),
+  (4, 'Explain the elements of delegation.', None, 'Authority: the right to command, flows downward. Responsibility: the obligation to perform the assigned task, flows upward. Accountability: answerability for the final result; it cannot be delegated and flows upward.'),
+  (4, 'Explain any four methods of training.', None, 'Induction training (introducing new employees); apprenticeship (learning under a master worker); internship (joint programme of an institution and a firm); vestibule training (on dummy equipment away from the shop floor).'),
+  (4, 'Explain any four barriers to communication.', None, 'Semantic (jargon, poor translation); psychological (premature evaluation, distrust); organisational (rigid rules, complex structure, status); personal (fear of challenge to authority, lack of incentive) — each with an example.'),
+  (4, 'Explain the relationship between planning and controlling.', None, 'Planning sets standards; controlling checks performance against them. Planning without controlling is meaningless and controlling without planning is blind. Planning looks ahead and controlling looks back, but controlling also improves future planning.'),
+  (4, 'Explain any four factors affecting working capital requirements.', None, 'Nature of business, scale of operations, business cycle, seasonal factors, production cycle, credit allowed and availed, operating efficiency, availability of raw material, growth prospects, competition, inflation (any four explained).'),
+  (4, 'Explain the functions of packaging.', None, 'Product identification; product protection (spoilage, breakage); facilitating use (convenient size and shape); product promotion (attractive design attracts buyers).')]),
+ dict(name='Part D · Answer any three', note='8 × 3 = 24', qs=[
+  (8, 'Explain the techniques of scientific management.', None, 'Functional foremanship (8 specialists: route clerk, instruction card clerk, time and cost clerk, disciplinarian; speed boss, gang boss, repair boss, inspector); standardisation and simplification of work; method study; motion study; time study; fatigue study; differential piece wage system (higher rate for those who reach the standard) — each explained with its purpose.'),
+  (8, 'Explain the steps in the planning process.', None, '1 Setting objectives; 2 developing premises (assumptions); 3 identifying alternative courses of action; 4 evaluating alternatives; 5 selecting an alternative; 6 implementing the plan; 7 follow-up action — each explained.'),
+  (8, 'Explain the steps in the selection process.', None, 'Preliminary screening; selection tests (intelligence, aptitude, personality, trade, interest); employment interview; reference and background checks; selection decision; medical examination; job offer; contract of employment — each explained.'),
+  (8, 'What is a financial decision? Explain the three financial decisions and the factors affecting any one.', None, 'Investment decision (long-term assets, capital budgeting; factors: cash flows, rate of return, investment criteria); financing decision (debt vs equity; factors: cost, risk, flotation cost, cash flow position, control, market conditions); dividend decision (distribution vs retention; factors: earnings, stability, growth, cash flow, taxation, legal constraints).'),
+  (8, 'Explain the rights and responsibilities of consumers.', None, 'Rights: safety, to be informed, to choose, to be heard, to seek redressal, to consumer education. Responsibilities: be aware, buy standardised goods (ISI, Agmark, Hallmark), read labels, ask for a cash memo, file complaints, be honest, form consumer associations, respect the environment.')])])
