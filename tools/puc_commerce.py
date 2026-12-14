@@ -91,15 +91,15 @@ def build(G):
                 scripts = ((f'<script src="/school/mlib.js?v={ver}"></script><script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:\'{pre}-{csl}\'}},window.{var}[\'{csl}\']);</script><script src="/school/school.js?v={ver}"></script>' if has_p else '')
                            + (f'<script src="/school/anim.js?v={ver}"></script><script src="/school/pucanim.js?v={ver}"></script><script src="/school/{pre}a.js?v={ver}"></script>' if has_a else ''))
                 body = (f'<section><div class="wrap lesson-sec sub-science senior"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{n}</div><div class="ch-t">'
-                        f'<p class="ch-e">Class 12 Commerce · Karnataka II PUC · {e(name)} ({code})</p><h1>{e(title)}</h1>'
+                        f'<p class="ch-e">Class 12 Commerce · {e(name)} ({code})</p><h1>{e(title)}</h1>'
                         f'<p class="ch-m"><span>📘 full lesson</span>' + ('<span>🎬 animation</span>' if has_a else '') + ('<span>🎯 adaptive practice</span>' if has_p else '') + (f'<span>✍️ {len(qs)} solved questions</span>' if qs else '') + '</p></div></div>'
                         f'<nav class="ctoc" aria-label="On this page">{chips}</nav>{head}{pretty}{prac}{notes2}{qh2}{NOTE}{nav}'
-                        f'<div data-share="Free II PUC {e(name)} lesson: {e(title)} https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div></div></section>{scripts}')
+                        f'<div data-share="Free Class 12 {e(name)} lesson: {e(title)} https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div></div></section>{scripts}')
             else:
-                body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Class 12 Commerce · Karnataka II PUC · {e(name)} ({code})</p>'
+                body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Class 12 Commerce · {e(name)} ({code})</p>'
                         f'<h1>Chapter {n}: {e(title)}</h1>{NOTE}{body_notes}{qh}{nav}'
-                        f'<div data-share="Free II PUC {e(name)} notes: {e(title)} https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div></div></section>')
-            write(path, page(path, f'II PUC {name} Chapter {n}: {title} Notes and Questions | A2Z Prep',
+                        f'<div data-share="Free Class 12 {e(name)} notes: {e(title)} https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div></div></section>')
+            write(path, page(path, f'Class 12 {name} Chapter {n}: {title} Notes and Questions | A2Z Prep',
                              f'Karnataka II PUC {name} chapter {n}, {title}: revision notes, a worked example and practice questions with answers.', body,
                              crumbs=crumbs0 + [(SP, name), (path, f'Ch {n}')], nav='/school/'))
             rows.append(f'<li><a href="{path}">Chapter {n}: {e(title)}</a>' + (f' <span class="muted small">· {len(qs)} question{"s" if len(qs) != 1 else ""}</span>' if qs else '') + '</li>')
@@ -107,12 +107,12 @@ def build(G):
         TP = f'{SP}practice-test/'
         tq = ''.join(qcard(q['question_number'], q) for q in T['questions'])
         ins = ''.join(f'<li>{e(x)}</li>' for x in T.get('instructions', []))
-        body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Class 12 Commerce · Karnataka II PUC · {e(name)}</p>'
-                f'<h1>II PUC {e(name)} practice test ({T["maximum_marks"]} marks)</h1>'
+        body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Class 12 Commerce · {e(name)}</p>'
+                f'<h1>Class 12 {e(name)} practice test ({T["maximum_marks"]} marks)</h1>'
                 f'<p class="lead">{T.get("duration_minutes", 35)} minutes. Write your answers on paper first, then open each model answer. This is a short practice test, not a full board paper.</p>'
                 f'<div class="panel"><h2>Instructions</h2><ul>{ins}</ul></div>{NOTE}{tq}<p style="margin-top:14px"><a href="{SP}">← All {e(name)} chapters</a></p>'
-                f'<div data-share="II PUC {e(name)} practice test with answers: https://www.a2zprep.in{TP}" data-lead="Share with your classmates."></div></div></section>')
-        write(TP, page(TP, f'II PUC {name} Practice Test with Answers | A2Z Prep', f'Karnataka II PUC {name} {T["maximum_marks"]}-mark practice test with model answers.', body,
+                f'<div data-share="Class 12 {e(name)} practice test with answers: https://www.a2zprep.in{TP}" data-lead="Share with your classmates."></div></div></section>')
+        write(TP, page(TP, f'Class 12 Commerce {name} Practice Test with Answers | A2Z Prep', f'Karnataka II PUC {name} {T["maximum_marks"]}-mark practice test with model answers.', body,
                        crumbs=crumbs0 + [(SP, name), (TP, 'Practice test')], nav='/school/'))
         MP = f'{SP}mock-paper-1/'
         if mock:
@@ -127,45 +127,36 @@ def build(G):
             ins_ = ''.join(f'<li>{e(x)}</li>' for x in mock['instr'])
             mins_ = mock['mins']
             body = (f'<section><div class="wrap lesson-sec sub-science"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Mock</small>1</div><div class="ch-t">'
-                    f'<p class="ch-e">Class 12 Commerce · Karnataka II PUC · {e(name)} ({code})</p><h1>{e(mock["title"])} with Answers</h1>'
+                    f'<p class="ch-e">Class 12 Commerce · {e(name)} ({code})</p><h1>{e(mock["title"])} with Answers</h1>'
                     f'<p class="ch-s">An original full-length paper in the KSEAB pattern, covering the whole syllabus, with worked answers.</p><p class="ch-m"><span>⏱ {e(mock["time"])}</span><span>📝 Maximum {mock["marks"]} marks</span></p></div></div>'
                     f'<div class="panel"><h2>Instructions</h2><ul class="clean" style="margin-top:8px">{ins_}</ul>'
                     f'<div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="{mins_}">Start {mins_ // 60}h{f" {mins_ % 60}m" if mins_ % 60 else ""} timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div>'
                     f'<p class="small muted" id="pp-left" aria-live="polite"></p><p class="small muted">Write your answers on paper with the timer running, then check them. Questions are written by A2Z Prep for practice; they are not from any board paper.</p></div>'
                     f'{qh_}<nav class="chnav"><a href="{SP}">← All {e(name)} chapters</a></nav>'
-                    f'<div data-share="Free II PUC {e(name)} mock paper with answers: https://www.a2zprep.in{MP}" data-lead="Share with your classmates."></div></div></section>'
+                    f'<div data-share="Free Class 12 {e(name)} mock paper with answers: https://www.a2zprep.in{MP}" data-lead="Share with your classmates."></div></div></section>'
                     + """<script>(function(){var t=document.getElementById('pp-timer'),l=document.getElementById('pp-left'),a=document.getElementById('pp-all'),iv;
 t.addEventListener('click',function(){if(iv){clearInterval(iv);iv=null;t.textContent='Restart timer';return}var end=Date.now()+(+t.dataset.mins)*60000;t.textContent='Stop timer';
 iv=setInterval(function(){var s=Math.max(0,Math.round((end-Date.now())/1000));l.textContent='Time left: '+Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+(s%60)+'s';if(!s){clearInterval(iv);iv=null;l.textContent='Time is up. Put your pen down and check your answers.'}},1000)});
 a.addEventListener('click',function(){var ds=document.querySelectorAll('details.bq-a'),open=a.dataset.o!=='1';ds.forEach(function(x){x.open=open});a.dataset.o=open?'1':'0';a.textContent=open?'Hide all answers':'Show all answers'})})();</script>""")
-            write(MP, page(MP, f'{mock["title"]} with Answers (Karnataka, 80 Marks) | A2Z Prep', f'Free {mock["title"]}: a full 80-mark paper in the KSEAB pattern with worked answers.', body,
+            write(MP, page(MP, f'{mock["title"]} with Answers (80 Marks) | A2Z Prep', f'Free {mock["title"]}: a full 80-mark paper in the KSEAB pattern with worked answers.', body,
                            crumbs=crumbs0 + [(SP, name), (MP, 'Mock paper 1')], nav='/school/'))
-        body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Class 12 Commerce · Karnataka II PUC</p>'
-                f'<h1>II PUC {e(name)} ({code}): chapter-wise notes and questions</h1>'
+        body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">School · Class 12 · Commerce</p>'
+                f'<h1>Class 12 {e(name)} ({code}): chapter-wise notes and questions</h1>'
                 f'<p class="lead">Revision notes, a worked example and solved questions for every chapter of the 2026–27 syllabus, plus a short practice test.</p>{NOTE}'
                 f'<ul class="clean" style="margin-top:12px">{"".join(rows)}</ul>'
                 f'<div class="panel" style="margin-top:14px">' + (f'<p><a href="{MP}"><b>📝 Full 80-mark mock paper with answers →</b></a></p>' if mock else '') + f'<p><a href="{TP}"><b>Short practice test ({T["maximum_marks"]} marks) →</b></a></p></div>'
                 f'<p style="margin-top:12px"><a href="{BASE}">← All commerce subjects</a></p></div></section>')
-        write(SP, page(SP, f'II PUC {name} Notes and Questions (Karnataka, 2026-27) | A2Z Prep',
+        write(SP, page(SP, f'Class 12 Commerce {name} Notes and Questions (2026-27) | A2Z Prep',
                        f'Karnataka II PUC {name} chapter-wise revision notes, worked examples and practice questions with answers.', body,
                        crumbs=crumbs0 + [(SP, name)], nav='/school/'))
         hub_cards.append(f'<a href="{SP}"><b>{e(name)}</b><span>{len(chs)} chapters · subject {code}</span></a>')
     body = (f'<section><div class="wrap prose" style="max-width:900px"><p class="eyebrow">School · Class 12 · Commerce</p>'
-            f'<h1>Class 12 Commerce: Karnataka II PUC notes and questions</h1>'
+            f'<h1>Class 12 Commerce: notes, lessons and mock papers</h1>'
             f'<p class="lead">Chapter-wise revision notes, worked examples, {total_q} solved questions and a practice test for Accountancy, Business Studies, Economics, Statistics and Basic Mathematics (2026–27 syllabus).</p>'
             f'{NOTE}<div class="toc" style="margin-top:14px">{"".join(hub_cards)}</div>'
             f'<p class="small" style="margin-top:14px">Also preparing for CA Foundation? See <a href="/ca-foundation/">CA Foundation notes and practice</a>.</p>'
-            f'<div data-share="Free Karnataka II PUC Commerce notes and questions: https://www.a2zprep.in{BASE}" data-lead="Share with your classmates."></div></div></section>')
-    write(BASE, page(BASE, 'Class 12 Commerce Notes: Karnataka II PUC Accountancy, Business Studies, Economics, Statistics, Basic Maths | A2Z Prep',
+            f'<div data-share="Free Class 12 Commerce notes and questions: https://www.a2zprep.in{BASE}" data-lead="Share with your classmates."></div></div></section>')
+    write(BASE, page(BASE, 'Class 12 Commerce Notes: Accountancy, Business Studies, Economics, Statistics, Basic Maths | A2Z Prep',
                      'Free Karnataka II PUC Commerce revision notes and solved questions for Accountancy, Business Studies, Economics, Statistics and Basic Mathematics.', body,
                      crumbs=crumbs0, nav='/school/'))
-    # links from the Class 12 and School hubs
-    panel = (f'<div class="panel" style="margin-top:16px"><h2>Class 12 Commerce (Karnataka II PUC)</h2><p>Accountancy, Business Studies, Economics, Statistics and Basic Mathematics: '
-             f'chapter notes, solved questions and practice tests. <a href="{BASE}">Open Class 12 Commerce →</a></p></div>')
-    for rel in ('school/class-12/index.html', 'school/index.html'):
-        fp = os.path.join(ROOT, rel)
-        if os.path.exists(fp):
-            s = open(fp, encoding='utf-8').read()
-            if 'Class 12 Commerce (Karnataka II PUC)' not in s and '</div></section>' in s:
-                i = s.index('</div></section>')
-                open(fp, 'w', encoding='utf-8').write(s[:i] + panel + s[i:])
+

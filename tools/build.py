@@ -4410,14 +4410,18 @@ def build_school():
                 cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
         else:
             cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
+    cells2 = ''
     for c in (11, 12):
-        cells += f'<div><h3>Class {c} ({"Plus One" if c == 11 else "Plus Two"})</h3><p class="small" style="margin:6px 0 2px"><b>CBSE and Kerala</b></p><a href="/school/class-{c}/#physics">Physics →</a><a href="/school/class-{c}/#chemistry">Chemistry →</a><a href="/school/class-{c}/#maths">Maths →</a><a href="/school/class-{c}/#biology">Biology →</a><a href="/school/class-{c}/#computer-science-kerala">Computer Science →</a></div>'
+        cells2 += f'<div><h3>Class {c} Science ({"Plus One" if c == 11 else "Plus Two"})</h3><p class="small" style="margin:6px 0 2px"><b>CBSE and Kerala</b></p><a href="/school/class-{c}/#physics">Physics →</a><a href="/school/class-{c}/#chemistry">Chemistry →</a><a href="/school/class-{c}/#maths">Maths →</a><a href="/school/class-{c}/#biology">Biology →</a><a href="/school/class-{c}/#computer-science-kerala">Computer Science →</a></div>'
+    cells2 += '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>Mock papers and all notes →</b></a></div>'
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 12</p><h1>Learn each chapter, then practise until it sticks</h1>
 <p class="lead">Short chapter lessons with diagrams that follow the new NCERT books (and the Kerala SCERT books for Class 10), and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
 <div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
-<div class="clsgrid">{cells}</div>
+<nav class="ctoc" aria-label="Sections"><a href="#class-6-10">Class 6 to 10</a><a href="#class-11-12">Class 11 and 12</a></nav>
+<div><h2 id="class-6-10">Class 6 to 10</h2><p class="muted small">Maths and Science chapter lessons with practice (NCERT; Kerala SCERT for Class 10).</p><div class="clsgrid">{cells}</div></div>
+<div><h2 id="class-11-12">Class 11 and 12</h2><p class="muted small">Science (Physics, Chemistry, Maths, Biology, Computer Science) and Class 12 Commerce.</p><div class="clsgrid">{cells2}</div></div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
 <p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science; Class 11 and 12 NCERT Physics, Chemistry, Mathematics and Biology. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
 </div></section>'''
@@ -4567,6 +4571,9 @@ def build_senior():
     ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
     DATA = SN.load()
     PLUS = {11: 'Plus One', 12: 'Plus Two'}
+    STREAMS12 = ('<h2 style="margin-bottom:8px">Choose your stream</h2><div class="clsgrid">'
+                 '<div><h3>Class 12 Science</h3><a href="#physics">Physics →</a><a href="#chemistry">Chemistry →</a><a href="#maths">Maths →</a><a href="#biology">Biology →</a><a href="#computer-science-kerala">Computer Science →</a></div>'
+                 '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>All Commerce notes and mock papers →</b></a></div></div>')
     for c, subs in DATA.items():
         C = f'/school/class-{c}/'
         other = 12 if c == 11 else 11
@@ -4580,10 +4587,10 @@ def build_senior():
                 ('Are these real previous-year questions?', 'No. They are exam-style questions of the kinds asked in board exams (1-mark, short answer, derivation, numerical, case-based), with full answers. For real past papers, use your board’s official website.'),
                 ('Is it free?', 'Yes. Everything is free and open, with no sign-up.')]
         fq, fld = faq_block(faqs)
-        body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class {c} ({PLUS[c]}) · Science</p><h1>Class {c} Science: notes and exam questions</h1>'
+        body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class {c} ({PLUS[c]}) · Science</p><h1>Class {c} {"Science and Commerce" if c == 12 else "Science"}: notes and exam questions</h1>'
                 f'<p class="lead">Full chapter lessons with diagrams, step-by-step animations and adaptive practice for Class {c} Physics, Chemistry, Maths and Biology, plus revision notes and {nq} exam-style questions with answers (Computer Science included). For CBSE and Kerala {PLUS[c]} students.</p>'
                 f'<p class="small">Also: <a href="/school/class-{other}/">Class {other} science</a> · <a href="/school/">All classes</a></p></div>'
-                f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
+                + (STREAMS12 if c == 12 else '') + f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
                 '<div class="panel"><h2>How to use these notes</h2><ul class="clean" style="margin-top:8px"><li>Read the chapter in your textbook first. These notes are for quick revision before tests, not a replacement.</li><li>Learn the formulas and derivations, then answer the questions without looking. Open each answer only after you try.</li><li>Check your board’s latest syllabus: chapters dropped or added by NCERT, CBSE or SCERT Kerala change from year to year.</li></ul></div>'
                 f'{fq}<div data-share="Free Class {c} science notes and exam questions: https://www.a2zprep.in{C}" data-lead="Share with your classmates."></div></div></section>')
         write(C, page(C, f'Class {c} ({PLUS[c]}) Physics, Chemistry, Maths, Biology Notes and Questions | A2Z Prep',

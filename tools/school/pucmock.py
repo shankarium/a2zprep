@@ -4,7 +4,7 @@ from schoollib import T as TB
 
 MOCKS = {}
 
-MOCKS['accountancy'] = dict(title='II PUC Accountancy Mock Paper 1', time='3 hours', marks=80, mins=180,
+MOCKS['accountancy'] = dict(title='Class 12 Accountancy Mock Paper 1', time='3 hours', marks=80, mins=180,
  instr=['The paper has four parts. Part A: 20 one-mark items (multiple choice, fill in the blanks, match the following, one-sentence answers), all compulsory.',
         'Part B: answer any three of five questions (2 marks each). Part C: answer any three of five (6 marks each). Part D: answer any three of five (12 marks each).',
         'Show working notes wherever needed.'],
@@ -70,7 +70,7 @@ MOCKS['accountancy'] = dict(title='II PUC Accountancy Mock Paper 1', time='3 hou
    '<b>B. Investing:</b> purchase of PPE = 3,40,000 − 2,60,000 + 40,000 = 1,20,000 → <b>(₹1,20,000)</b>.<br><b>C. Financing:</b> shares 1,00,000 − debentures redeemed 40,000 − interest 7,200 − dividend 20,000 = <b>₹32,800</b>.<br>'
    'Net increase = 1,37,200 − 1,20,000 + 32,800 = <b>₹50,000</b> = closing cash 1,20,000 − opening 70,000. ✓')])])
 
-MOCKS['business-studies'] = dict(title='II PUC Business Studies Mock Paper 1', time='3 hours', marks=80, mins=180,
+MOCKS['business-studies'] = dict(title='Class 12 Business Studies Mock Paper 1', time='3 hours', marks=80, mins=180,
  instr=['The paper has four parts. Part A: 20 one-mark items (multiple choice, fill in the blanks, match the following, one-word/one-sentence answers), all compulsory.',
         'Part B: answer any six of ten (2 marks each, two or three sentences). Part C: answer any six of ten (4 marks each, ten to twelve sentences). Part D: answer any three of five (8 marks each, twenty to twenty-five sentences).'],
  sections=[
@@ -124,7 +124,7 @@ MOCKS['business-studies'] = dict(title='II PUC Business Studies Mock Paper 1', t
   (8, 'What is a financial decision? Explain the three financial decisions and the factors affecting any one.', None, 'Investment decision (long-term assets, capital budgeting; factors: cash flows, rate of return, investment criteria); financing decision (debt vs equity; factors: cost, risk, flotation cost, cash flow position, control, market conditions); dividend decision (distribution vs retention; factors: earnings, stability, growth, cash flow, taxation, legal constraints).'),
   (8, 'Explain the rights and responsibilities of consumers.', None, 'Rights: safety, to be informed, to choose, to be heard, to seek redressal, to consumer education. Responsibilities: be aware, buy standardised goods (ISI, Agmark, Hallmark), read labels, ask for a cash memo, file complaints, be honest, form consumer associations, respect the environment.')])])
 
-MOCKS['economics'] = dict(title='II PUC Economics Mock Paper 1', time='3 hours', marks=80, mins=180,
+MOCKS['economics'] = dict(title='Class 12 Economics Mock Paper 1', time='3 hours', marks=80, mins=180,
  instr=['Part A: 20 one-mark items, all compulsory. Part B: answer any six of ten (2 marks). Part C: answer any five of nine (4 marks). Part D: answer any three of five (6 marks). Part E: answer any two of three practical-oriented questions (5 marks).',
         'Draw diagrams wherever necessary.'],
  sections=[
@@ -181,7 +181,7 @@ MOCKS['economics'] = dict(title='II PUC Economics Mock Paper 1', time='3 hours',
   (5, 'From qd = 100 − 2p and qs = 20 + 2p, find equilibrium price and quantity. What happens if the government fixes a ceiling of ₹15?', None, 'Equilibrium: 100 − 2p = 20 + 2p → p = ₹20, q = 60. At ₹15: qd = 70, qs = 50 → shortage of 20 units.'),
   (5, 'GDPmp ₹1,000 crore; depreciation ₹80 crore; NFIA ₹20 crore; indirect taxes ₹120 crore; subsidies ₹20 crore. Calculate NDPmp, GNPmp and national income.', None, 'NDPmp = 1,000 − 80 = ₹920 crore. GNPmp = 1,000 + 20 = ₹1,020 crore. Net indirect taxes = 120 − 20 = 100. National income (NNPfc) = 1,000 − 80 + 20 − 100 = <b>₹840 crore</b>.')])])
 
-MOCKS['statistics'] = dict(title='II PUC Statistics Mock Paper 1', time='3 hours', marks=80, mins=180,
+MOCKS['statistics'] = dict(title='Class 12 Statistics Mock Paper 1', time='3 hours', marks=80, mins=180,
  instr=['Section A: 20 one-mark items, all compulsory. Section B: answer any five of eight (2 marks). Section C: answer any four of seven (5 marks) and any two of four (5 marks). Section D: answer any two of three (10 marks).',
         'Statistical tables and graph sheets may be used. Scientific calculators are allowed. Show all working.'],
  sections=[
@@ -235,7 +235,7 @@ MOCKS['statistics'] = dict(title='II PUC Statistics Mock Paper 1', time='3 hours
   (10, '(a) Explain the properties of the normal distribution. (b) X is normal with μ = 50 and σ = 5. Find Z for X = 60 and state the area between 40 and 60.', None, '(a) Bell-shaped, symmetric; mean = median = mode; total area 1; asymptotic tails; 68.27% within 1σ, 95.45% within 2σ, 99.73% within 3σ; quartiles equidistant. (b) Z = (60 − 50)/5 = 2; 40 to 60 is μ ± 2σ, area ≈ <b>95.45%</b>.'),
   (10, 'Find an initial basic feasible solution by the North-West Corner Rule and its cost. Costs (₹): S1 → D1 4, D2 6, D3 8; S2 → D1 5, D2 3, D3 7. Supply: S1 50, S2 70. Demand: D1 30, D2 40, D3 50.', None, 'Balanced: 120 = 120. NWCR: S1D1 = 30; S1D2 = 20 (S1 used up); S2D2 = 20; S2D3 = 50. Allocations = 4 = m + n − 1 ✓. Cost = 30×4 + 20×6 + 20×3 + 50×7 = 120 + 120 + 60 + 350 = <b>₹650</b>.')])])
 
-MOCKS['basic-mathematics'] = dict(title='II PUC Basic Mathematics Mock Paper 1', time='3 hours 15 minutes', marks=80, mins=195,
+MOCKS['basic-mathematics'] = dict(title='Class 12 Basic Mathematics Mock Paper 1', time='3 hours 15 minutes', marks=80, mins=195,
  instr=['Original practice paper by A2Z Prep following the KSEAB 2025-26 part-wise mark split (A 20, B 12, C 18, D 20, E 10). Not an official KSEAB paper.',
         'Part A is compulsory. Answer the stated number of questions in Parts B to E.', 'Show all working.'],
  sections=[
