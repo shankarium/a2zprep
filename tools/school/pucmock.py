@@ -123,3 +123,60 @@ MOCKS['business-studies'] = dict(title='II PUC Business Studies Mock Paper 1', t
   (8, 'Explain the steps in the selection process.', None, 'Preliminary screening; selection tests (intelligence, aptitude, personality, trade, interest); employment interview; reference and background checks; selection decision; medical examination; job offer; contract of employment — each explained.'),
   (8, 'What is a financial decision? Explain the three financial decisions and the factors affecting any one.', None, 'Investment decision (long-term assets, capital budgeting; factors: cash flows, rate of return, investment criteria); financing decision (debt vs equity; factors: cost, risk, flotation cost, cash flow position, control, market conditions); dividend decision (distribution vs retention; factors: earnings, stability, growth, cash flow, taxation, legal constraints).'),
   (8, 'Explain the rights and responsibilities of consumers.', None, 'Rights: safety, to be informed, to choose, to be heard, to seek redressal, to consumer education. Responsibilities: be aware, buy standardised goods (ISI, Agmark, Hallmark), read labels, ask for a cash memo, file complaints, be honest, form consumer associations, respect the environment.')])])
+
+MOCKS['economics'] = dict(title='II PUC Economics Mock Paper 1', time='3 hours', marks=80, mins=180,
+ instr=['Part A: 20 one-mark items, all compulsory. Part B: answer any six of ten (2 marks). Part C: answer any five of nine (4 marks). Part D: answer any three of five (6 marks). Part E: answer any two of three practical-oriented questions (5 marks).',
+        'Draw diagrams wherever necessary.'],
+ sections=[
+ dict(name='Part A · I. Choose the correct answer', note='1 × 5 = 5', qs=[
+  (1, 'When marginal utility is zero, total utility is', ['zero', 'minimum', 'maximum', 'negative'], '<b>Maximum.</b>'),
+  (1, 'The PPC is concave to the origin because of', ['constant MOC', 'increasing MOC', 'decreasing MOC', 'unlimited resources'], '<b>Increasing marginal opportunity cost.</b>'),
+  (1, 'Under perfect competition, a firm is a', ['price maker', 'price taker', 'monopolist', 'cartel member'], '<b>Price taker.</b>'),
+  (1, 'If MPC is 0.75, the investment multiplier is', ['3', '4', '0.25', '1.33'], '<b>4</b> = 1/(1 − 0.75).'),
+  (1, 'Borrowing by the government is a', ['revenue receipt', 'capital receipt', 'revenue expenditure', 'tax'], '<b>Capital receipt.</b>')]),
+ dict(name='Part A · II. Fill in the blanks', note='Choose from: depreciation, repo, 1936, flow, double coincidence of wants. 1 × 5 = 5', qs=[
+  (1, 'Keynes\'s General Theory was published in ________.', None, '<b>1936</b>'),
+  (1, 'Income is a ________ variable.', None, '<b>flow</b>'),
+  (1, 'NDP = GDP − ________.', None, '<b>depreciation</b>'),
+  (1, 'The rate at which the RBI lends to commercial banks is the ________ rate.', None, '<b>repo</b>'),
+  (1, 'The main difficulty of barter is the lack of ________.', None, '<b>double coincidence of wants</b>')]),
+ dict(name='Part A · III. Match the following', note='1 × 5 = 5', qs=[
+  (5, 'Match column A with column B:' + TB([['a. Opportunity cost', 'i. Price ceiling'], ['b. Shortage', 'ii. Next best alternative'], ['c. MPC + MPS', 'iii. Current account'], ['d. Export of services', 'iv. 1'], ['e. Shut-down point', 'v. Minimum AVC']], ['A', 'B']), None,
+   '<b>a – ii, b – i, c – iv, d – iii, e – v.</b>')]),
+ dict(name='Part A · IV. Answer in one word or one sentence', note='1 × 5 = 5', qs=[
+  (1, 'What is marginal utility?', None, 'The addition to total utility from consuming one more unit of a good.'),
+  (1, 'What is a production function?', None, 'The technical relation showing the maximum output from given quantities of inputs.'),
+  (1, 'Define equilibrium price.', None, 'The price at which quantity demanded equals quantity supplied.'),
+  (1, 'What is the formula for primary deficit?', None, 'Primary deficit = fiscal deficit − interest payments.'),
+  (1, 'What is a managed floating exchange rate?', None, 'A market-determined exchange rate in which the central bank intervenes to limit fluctuations.')]),
+ dict(name='Part B · Answer any six', note='2 × 6 = 12', qs=[
+  (2, 'Distinguish microeconomics from macroeconomics.', None, 'Microeconomics studies individual units such as a consumer, a firm or a market; macroeconomics studies the economy as a whole: national income, employment, the price level.'),
+  (2, 'State the law of diminishing marginal utility.', None, 'As more units of a good are consumed in succession, the marginal utility from each additional unit falls, other things remaining constant.'),
+  (2, 'Give two determinants of demand.', None, 'Any two: price of the good, income, prices of related goods, tastes and preferences, expectations.'),
+  (2, 'What are returns to scale?', None, 'The change in output when all inputs are changed in the same proportion in the long run: increasing, constant or decreasing.'),
+  (2, 'What is break-even point?', None, 'The output at which price = minimum average cost, so the firm earns only normal profit (TR = TC).'),
+  (2, 'What is a price floor? Give an example.', None, 'A minimum price fixed above the equilibrium price, e.g. the minimum support price for wheat.'),
+  (2, 'Distinguish stock and flow with one example each.', None, 'A stock is measured at a point in time (wealth, capital); a flow over a period of time (income, investment).'),
+  (2, 'What is the money multiplier?', None, 'The ratio of total deposits created to the initial deposit; money multiplier = 1 ÷ legal reserve ratio.'),
+  (2, 'What are public goods?', None, 'Goods that are non-rival and non-excludable, e.g. national defence, street lighting.'),
+  (2, 'What is the balance of trade?', None, 'The difference between the value of exports and imports of goods.')]),
+ dict(name='Part C · Answer any five', note='4 × 5 = 20', qs=[
+  (4, 'Explain the central problems of an economy.', None, 'What to produce (which goods and how much); how to produce (labour- or capital-intensive technique); for whom to produce (distribution of output among people) — arising from scarcity of resources with alternative uses.'),
+  (4, 'Explain consumer equilibrium with the indifference curve approach.', None, 'The consumer reaches the highest indifference curve allowed by the budget line, where the budget line is tangent to the IC: MRS = Px/Py, and the IC is convex at that point. Diagram: budget line touching IC₂ at E.'),
+  (4, 'Explain the relationship between MC and AC.', None, 'When MC < AC, AC falls; when MC > AC, AC rises; MC = AC at the minimum point of AC. MC cuts AC from below at its lowest point. Diagram of U-shaped AC and MC.'),
+  (4, 'Explain the effect of an increase in demand on equilibrium price and quantity.', None, 'Demand shifts right; at the old price there is excess demand; competition among buyers raises the price until a new equilibrium is reached with higher price and higher quantity. Diagram with D shifting to D′.'),
+  (4, 'Explain the three methods of measuring national income.', None, 'Value-added (product) method: sum of value added by all producers; income method: compensation of employees + operating surplus + mixed income; expenditure method: C + I + G + (X − M).'),
+  (4, 'Explain any four functions of money.', None, 'Medium of exchange; unit of account; store of value; standard of deferred payment — each explained.'),
+  (4, 'Explain the instruments of monetary policy.', None, 'Repo rate, reverse repo rate, bank rate, cash reserve ratio, statutory liquidity ratio, open market operations — how each changes money supply (any four).'),
+  (4, 'Distinguish revenue expenditure and capital expenditure with examples.', None, 'Revenue expenditure does not create assets or reduce liabilities (salaries, interest, subsidies); capital expenditure creates assets or reduces liabilities (roads, buildings, loans given, repayment of loans).'),
+  (4, 'Explain the components of the current account of the BoP.', None, 'Trade in goods (exports and imports), trade in services (invisibles: transport, software, tourism), primary income (interest, dividends, wages), secondary income/transfers (remittances, gifts).')]),
+ dict(name='Part D · Answer any three', note='6 × 3 = 18', qs=[
+  (6, 'Explain the law of variable proportions with a schedule and diagram.', None, 'With one variable input and others fixed: Stage I — TP rises at increasing rate, MP rises (better use of fixed factor); Stage II — TP rises at diminishing rate, MP falls but positive; Stage III — TP falls, MP negative. Schedule (e.g. L = 1…6, TP 10, 24, 36, 44, 48, 46) and TP/MP diagram.'),
+  (6, 'Explain the conditions of producer\'s equilibrium under perfect competition.', None, '(1) MR = MC (with p = MR); (2) MC must be rising at that output (MC cuts MR from below). Short run: produce if p ≥ minimum AVC. Diagram with horizontal MR and U-shaped MC; equilibrium at the rising part of MC.'),
+  (6, 'Explain the process of credit creation by commercial banks.', None, 'A deposit is partly kept as reserves (LRR) and the rest is lent; loans return as deposits in the banking system and are lent again; total deposits = initial deposit × 1/LRR. Example with ₹1,000 and 20% LRR giving ₹5,000. Limits: LRR, demand for loans, leakages.'),
+  (6, 'Explain the determination of equilibrium income using AD and AS.', None, 'AD = C + I; AS is the 45° line Y. Equilibrium where AD = AS. If AD > AS, inventories fall and output rises; if AD < AS, inventories pile up and output falls. Diagram: AD line with intercept C̄ + Ī cutting the 45° line at E. Equivalent: S = I.'),
+  (6, 'Explain the objectives of the government budget.', None, 'Reallocation of resources (public goods, discouraging harmful goods); reducing inequality of income and wealth (progressive taxes, subsidies); economic stability (controlling inflation and deflation); management of public enterprises; economic growth; reducing regional disparities.')]),
+ dict(name='Part E · Answer any two (practical-oriented)', note='5 × 2 = 10', qs=[
+  (5, 'A consumer has ₹120. Px = ₹10, Py = ₹20. (a) Write the budget equation. (b) Find the intercepts. (c) What happens to the budget line if income rises to ₹160?', None, '(a) 10x + 20y = 120. (b) x-intercept 12, y-intercept 6. (c) It shifts outward parallel: new intercepts 16 and 8.'),
+  (5, 'From qd = 100 − 2p and qs = 20 + 2p, find equilibrium price and quantity. What happens if the government fixes a ceiling of ₹15?', None, 'Equilibrium: 100 − 2p = 20 + 2p → p = ₹20, q = 60. At ₹15: qd = 70, qs = 50 → shortage of 20 units.'),
+  (5, 'GDPmp ₹1,000 crore; depreciation ₹80 crore; NFIA ₹20 crore; indirect taxes ₹120 crore; subsidies ₹20 crore. Calculate NDPmp, GNPmp and national income.', None, 'NDPmp = 1,000 − 80 = ₹920 crore. GNPmp = 1,000 + 20 = ₹1,020 crore. Net indirect taxes = 120 − 20 = 100. National income (NNPfc) = 1,000 − 80 + 20 − 100 = <b>₹840 crore</b>.')])])
