@@ -1,0 +1,499 @@
+{
+  "metadata": {
+    "class": "Class 11 (Kerala Plus One)",
+    "subject": "Chemistry",
+    "purpose": "Comprehensive Exam Question Bank with Elaborate Solutions (6 Exam Patterns per Chapter)",
+    "boards": [
+      "Kerala DHSE (Annual, Model, Improvement, Christmas)",
+      "CBSE / NCERT (Annual, SQP)"
+    ]
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Some Basic Concepts of Chemistry",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Avogadro's Law",
+          "question": "How many molecules are present in 18 g of water?",
+          "detailed_answer": "Molar mass of H2O = 18 g/mol. 18 g = 1 mole = 6.022 x 10^23 molecules."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Laws of Chemical Combination",
+          "question": "State the Law of Multiple Proportions with an example.",
+          "detailed_answer": "When two elements combine to form two or more compounds, the masses of one element that combine with a fixed mass of the other bear a simple whole-number ratio. Example: In H2O (16 g O) and H2O2 (32 g O) per 2 g H, ratio of O is 16:32 = 1:2."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Molarity",
+          "question": "Calculate the molarity of a solution prepared by dissolving 4 g of NaOH in enough water to form 250 mL of solution. (Molar mass of NaOH = 40 g/mol).",
+          "detailed_answer": "Moles of NaOH = 4 / 40 = 0.1 mol. Volume = 250 mL = 0.25 L. Molarity M = 0.1 / 0.25 = 0.4 M."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Empirical & Molecular Formula",
+          "question": "An organic compound contains 40% C, 6.66% H, and 53.34% O. Its molar mass is 180 g/mol. Find its molecular formula.",
+          "detailed_answer": "Mole ratio: C = 40/12 = 3.33; H = 6.66/1 = 6.66; O = 53.34/16 = 3.33. Dividing by 3.33 gives C:H:O = 1:2:1. Empirical formula = CH2O (mass = 30). n = 180/30 = 6. Molecular formula = C6H12O6."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Numerical",
+          "marks": 4,
+          "topic": "Limiting Reagent",
+          "question": "3.0 g of H2 react with 29.0 g of O2 to yield H2O. (a) Which is the limiting reagent? (b) Calculate the maximum amount of H2O formed.",
+          "detailed_answer": "2H2 + O2 -> 2H2O. Moles of H2 = 3/2 = 1.5 mol; Moles of O2 = 29/32 = 0.906 mol. 1.5 mol H2 needs 0.75 mol O2 (available 0.906 mol), so H2 is the limiting reagent. Moles of H2O formed = 1.5 mol = 1.5 * 18 = 27.0 g."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Dilution Formula",
+          "question": "What volume of 6 M HCl and 2 M HCl should be mixed to get 2 litres of 3 M HCl?",
+          "detailed_answer": "Let V L of 6 M be mixed with (2 - V) L of 2 M. Using M1*V1 + M2*V2 = M*V: 6V + 2(2 - V) = 3*2 => 4V + 4 = 6 => V = 0.5 L of 6 M HCl and 1.5 L of 2 M HCl."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Structure of Atom",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Quantum Numbers",
+          "question": "Which quantum number determines the shape of an orbital?",
+          "detailed_answer": "Azimuthal (angular momentum) quantum number (l)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Hund's & Pauli Rules",
+          "question": "State Pauli's Exclusion Principle and Hund's Rule of Maximum Multiplicity.",
+          "detailed_answer": "Pauli: No two electrons in an atom can have the same set of all four quantum numbers. Hund: Pairing of electrons in degenerate orbitals does not occur until each orbital gets one electron with parallel spin."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "de Broglie Wavelength",
+          "question": "Calculate the de Broglie wavelength of a ball of mass 0.1 kg moving with a velocity of 10 m/s. (h = 6.626e-34 J·s).",
+          "detailed_answer": "lambda = h / (m*v) = 6.626e-34 / (0.1 * 10) = 6.626 x 10^-34 m (too small to observe wave nature)."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Heisenberg Uncertainty",
+          "question": "A microscope using suitable photons is employed to locate an electron within 0.1 Angstrom. What is the uncertainty in its velocity? (m_e = 9.1e-31 kg).",
+          "detailed_answer": "dx = 0.1e-10 m = 10^-11 m. dv >= h / (4*pi*m*dx) = 6.626e-34 / (4 * 3.1416 * 9.1e-31 * 1e-11) = 5.79 x 10^6 m/s."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Numerical",
+          "marks": 4,
+          "topic": "Hydrogen Spectrum",
+          "question": "Calculate the wavelength and frequency of the photon emitted when an electron transitions from n = 5 to n = 2 in a hydrogen atom. (R_H = 1.097 x 10^7 m^-1).",
+          "detailed_answer": "1/lambda = R_H * (1/2^2 - 1/5^2) = 1.097e7 * (1/4 - 1/25) = 1.097e7 * (21/100) = 2.3037e6 m^-1 => lambda = 434.1 nm (violet, Balmer series). Frequency nu = c/lambda = 3e8 / 4.341e-7 = 6.91 x 10^14 Hz."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Radial & Angular Nodes",
+          "question": "Find the number of radial and angular nodes in a 4d orbital.",
+          "detailed_answer": "For 4d: n = 4, l = 2. Radial nodes = n - l - 1 = 4 - 2 - 1 = 1. Angular nodes = l = 2. Total nodes = n - 1 = 3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Classification of Elements and Periodicity in Properties",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "IUPAC Nomenclature",
+          "question": "Write the IUPAC name and symbol for the element with atomic number 118.",
+          "detailed_answer": "Oganesson (Og); systematic name Ununoctium (Uuo)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Electron Gain Enthalpy",
+          "question": "Why is the electron gain enthalpy of Chlorine more negative than that of Fluorine?",
+          "detailed_answer": "Fluorine has a very small 2p orbital, causing strong inter-electronic repulsion when adding an electron, whereas Chlorine's larger 3p orbital accommodates the incoming electron easily."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Ionization Enthalpy",
+          "question": "Explain why Be has higher first ionization enthalpy than B, and N has higher than O.",
+          "detailed_answer": "Be (1s^2 2s^2) has a completely filled 2s orbital (penetrating, stable), whereas B (2s^2 2p^1) loses a less-penetrating 2p electron. N (2p^3) has a stable half-filled p-subshell compared to O (2p^4)."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Periodic Trends",
+          "question": "How do atomic radius and metallic character vary across a period and down a group?",
+          "detailed_answer": "Across a period: atomic radius decreases (effective nuclear charge increases) and metallic character decreases. Down a group: atomic radius increases (new shells added) and metallic character increases."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Oxide Nature",
+          "question": "Classify the following oxides as acidic, basic, neutral, or amphoteric: Na2O, Al2O3, Cl2O7, CO.",
+          "detailed_answer": "Na2O: Basic; Al2O3: Amphoteric; Cl2O7: Acidic; CO: Neutral."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Diagonal Relationship",
+          "question": "What is diagonal relationship? Give one pair of elements showing it.",
+          "detailed_answer": "Similarity in properties between a second-period element and the diagonally adjacent third-period element due to similar polarizing power (charge/radius ratio). Example: Li and Mg (or Be and Al)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Chemical Bonding and Molecular Structure",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Hybridisation",
+          "question": "What is the hybridisation of carbon in ethyne (C2H2) and ethene (C2H4)?",
+          "detailed_answer": "sp in ethyne (linear); sp^2 in ethene (trigonal planar)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "VSEPR Theory",
+          "question": "Why is the bond angle in H2O (104.5 deg) smaller than in NH3 (107 deg), though both have sp^3 hybridisation?",
+          "detailed_answer": "H2O has 2 lone pairs on oxygen, while NH3 has 1 lone pair on nitrogen. Since lp-lp repulsion > lp-bp repulsion > bp-bp repulsion, the H-O-H angle is compressed more."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Dipole Moment",
+          "question": "Why does NH3 have a higher dipole moment than NF3?",
+          "detailed_answer": "In NH3, the orbital dipole of the lone pair and the resultant of three N-H bond dipoles point in the same direction (away from H toward N), adding up. In NF3, the N-F bond dipoles point toward F, opposing the lone pair dipole."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Molecular Orbital Theory",
+          "question": "Draw the MO energy level diagram for N2 molecule, find its bond order, and comment on its magnetic nature.",
+          "detailed_answer": "N2 (14 electrons): (sigma1s)^2 (sigma*1s)^2 (sigma2s)^2 (sigma*2s)^2 (pi2px)^2=(pi2py)^2 (sigma2pz)^2. N_b = 10, N_a = 4. Bond order = (10 - 4)/2 = 3 (triple bond). All electrons are paired, so N2 is diamagnetic."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Hydrogen Bonding",
+          "question": "Explain why o-nitrophenol is steam volatile whereas p-nitrophenol has a higher boiling point.",
+          "detailed_answer": "o-nitrophenol forms intramolecular H-bonding (chelation), preventing molecular association, making it steam volatile. p-nitrophenol forms intermolecular H-bonding, associating molecules and raising its boiling point."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "PCl5 Geometry",
+          "question": "Why are axial bonds longer and weaker than equatorial bonds in PCl5?",
+          "detailed_answer": "In trigonal bipyramidal PCl5, each axial bond pair experiences 3 repulsions at 90 degrees from equatorial pairs, whereas equatorial pairs experience only 2 repulsions at 90 degrees."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Thermodynamics",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "State Functions",
+          "question": "Identify the state functions among: Heat, Work, Enthalpy, Entropy.",
+          "detailed_answer": "Enthalpy (H) and Entropy (S) are state functions; Heat and Work are path functions."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Extensive vs Intensive",
+          "question": "Classify into extensive and intensive properties: Mass, Density, Temperature, Internal Energy.",
+          "detailed_answer": "Extensive (depend on mass): Mass, Internal Energy. Intensive (independent of mass): Density, Temperature."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "First Law & Enthalpy",
+          "question": "The enthalpy of combustion of methane at 298 K is -890.3 kJ/mol. Calculate dU for the reaction CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l). (R = 8.314 J/mol·K).",
+          "detailed_answer": "dn_g = 1 - (1 + 2) = -2 mol. dH = dU + dn_g*R*T => dU = dH - dn_g*R*T = -890.3 - (-2 * 8.314e-3 * 298) = -890.3 + 4.955 = -885.34 kJ/mol."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Hess's Law",
+          "question": "Calculate standard enthalpy of formation of CH4(g) given d_c H^0 of C(s) = -393.5 kJ/mol, H2(g) = -285.8 kJ/mol, and CH4(g) = -890.3 kJ/mol.",
+          "detailed_answer": "Target: C(s) + 2H2(g) -> CH4(g). d_f H^0 = d_c H^0(C) + 2*d_c H^0(H2) - d_c H^0(CH4) = -393.5 + 2(-285.8) - (-890.3) = -965.1 + 890.3 = -74.8 kJ/mol."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Numerical",
+          "marks": 4,
+          "topic": "Gibbs Energy & Equilibrium",
+          "question": "Calculate dG^0 and equilibrium constant K for the reaction 2SO2(g) + O2(g) -> 2SO3(g) at 298 K, given dH^0 = -196.6 kJ and dS^0 = -187.9 J/K.",
+          "detailed_answer": "dG^0 = dH^0 - T*dS^0 = -196.6 - 298*(-0.1879) = -196.6 + 55.99 = -140.61 kJ/mol. From dG^0 = -2.303*R*T*log(K): log K = 140610 / (2.303 * 8.314 * 298) = 24.64 => K = 4.37 x 10^24."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Spontaneity",
+          "question": "Under what conditions of dH and dS is a reaction spontaneous at all temperatures?",
+          "detailed_answer": "When dH < 0 (exothermic) and dS > 0 (entropy increases), dG = dH - T*dS is always negative at all temperatures."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Equilibrium",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Conjugate Acid-Base",
+          "question": "Write the conjugate acid and conjugate base of H2O.",
+          "detailed_answer": "Conjugate acid: H3O+; Conjugate base: OH-."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Lewis Acids & Bases",
+          "question": "Classify BF3, NH3, H+, and OH- into Lewis acids and Lewis bases.",
+          "detailed_answer": "Lewis acids (electron-pair acceptors): BF3, H+. Lewis bases (electron-pair donors): NH3, OH-."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Kp and Kc",
+          "question": "For the reaction N2(g) + 3H2(g) <-> 2NH3(g), K_c = 0.061 at 500 K. Calculate K_p. (R = 0.0821 L·atm/K·mol).",
+          "detailed_answer": "dn_g = 2 - 4 = -2. K_p = K_c * (R*T)^-2 = 0.061 / (0.0821 * 500)^2 = 0.061 / (41.05)^2 = 3.62 x 10^-5."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Numerical",
+          "marks": 3,
+          "topic": "Solubility Product",
+          "question": "The solubility of AgCl in water at 298 K is 1.3 x 10^-5 mol/L. Calculate its solubility product K_sp.",
+          "detailed_answer": "AgCl <-> Ag+ + Cl-. K_sp = s * s = s^2 = (1.3e-5)^2 = 1.69 x 10^-10."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Numerical",
+          "marks": 4,
+          "topic": "Buffer Solution pH",
+          "question": "Calculate the pH of a buffer solution containing 0.1 M CH3COOH and 0.2 M CH3COONa. (pK_a of CH3COOH = 4.76).",
+          "detailed_answer": "Using Henderson-Hasselbalch equation: pH = pK_a + log([Salt]/[Acid]) = 4.76 + log(0.2 / 0.1) = 4.76 + log(2) = 4.76 + 0.3010 = 5.06."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Le Chatelier's Principle",
+          "question": "For PCl5(g) <-> PCl3(g) + Cl2(g) (dH > 0), predict the effect of: (a) adding Cl2 (b) increasing temperature (c) increasing pressure.",
+          "detailed_answer": "(a) Shifts backward. (b) Shifts forward (endothermic). (c) Shifts backward (fewer gas moles: 1 vs 2)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Redox Reactions",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Oxidation State",
+          "question": "What is the oxidation number of S in H2SO5 (Caro's acid)?",
+          "detailed_answer": "+6 (because H2SO5 has one peroxide -O-O- linkage where two O atoms have -1, and three O atoms have -2: 2(+1) + x + 3(-2) + 2(-1) = 0 => x = +6)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Disproportionation",
+          "question": "Define disproportionation reaction with an example.",
+          "detailed_answer": "A redox reaction in which an element in one oxidation state is simultaneously oxidized and reduced. Example: 2H2O2(-1) -> 2H2O(-2) + O2(0)."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Balancing (Oxidation Number Method)",
+          "question": "Balance in basic medium: MnO4^- + I^- -> MnO2 + I2.",
+          "detailed_answer": "Mn changes +7 -> +4 (gain 3e-); 2I- changes -2 -> 0 (loss 2e-). Multiply Mn by 2, I2 by 3: 2MnO4- + 6I- -> 2MnO2 + 3I2. Balance O and H in basic medium: 2MnO4- + 6I- + 4H2O -> 2MnO2 + 3I2 + 8OH-."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Balancing (Half-Reaction Method)",
+          "question": "Balance in acidic medium: MnO4^- + Fe^2+ -> Mn^2+ + Fe^3+.",
+          "detailed_answer": "Reduction: MnO4- + 8H+ + 5e- -> Mn2+ + 4H2O. Oxidation (x5): 5Fe2+ -> 5Fe3+ + 5e-. Net: MnO4- + 5Fe2+ + 8H+ -> Mn2+ + 5Fe3+ + 4H2O."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Electrochemical Series",
+          "question": "Given E^0(Zn2+/Zn) = -0.76 V and E^0(Cu2+/Cu) = +0.34 V, can we store CuSO4 solution in a zinc vessel? Explain.",
+          "detailed_answer": "No. Zinc has a lower reduction potential (-0.76 V < +0.34 V), so Zn will displace Cu from CuSO4 (Zn + Cu2+ -> Zn2+ + Cu), corroding the vessel."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Stock Notation",
+          "question": "Write the formulas of: (a) Mercury(II) chloride (b) Iron(III) oxide.",
+          "detailed_answer": "(a) HgCl2 (b) Fe2O3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Organic Chemistry: Some Basic Principles and Techniques",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "IUPAC Naming",
+          "question": "Write the IUPAC name of CH3-CH(OH)-CH2-COOH.",
+          "detailed_answer": "3-Hydroxybutanoic acid."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Isomerism",
+          "question": "Give an example of functional isomerism and metamerism.",
+          "detailed_answer": "Functional: Ethanol (CH3CH2OH) and Methoxymethane (CH3OCH3). Metamerism: Methoxypropane (CH3OC3H7) and Ethoxyethane (C2H5OC2H5)."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Inductive vs Resonance",
+          "question": "Write three differences between Inductive effect and Resonance effect.",
+          "detailed_answer": "1. Inductive involves sigma-electrons; resonance involves pi-electrons/lone pairs. 2. Inductive fades rapidly with distance; resonance operates throughout conjugated systems. 3. Inductive causes partial charges; resonance gives delocalized structures."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Purification Techniques",
+          "question": "Which technique is used to separate: (a) glycerol from spent-lye (b) aniline-water mixture (c) components of plant pigments?",
+          "detailed_answer": "(a) Distillation under reduced pressure (b) Steam distillation (c) Chromatography."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Numerical",
+          "marks": 4,
+          "topic": "Kjeldahl's Method",
+          "question": "During estimation of nitrogen in 0.5 g of an organic compound by Kjeldahl's method, ammonia evolved was absorbed in 50 mL of 0.5 M H2SO4. The residual acid required 60 mL of 0.5 M NaOH. Find % of nitrogen.",
+          "detailed_answer": "Moles of H2SO4 taken = 0.05 * 0.5 = 0.025 mol (= 0.05 mol H+). Moles of NaOH used = 0.06 * 0.5 = 0.03 mol (= 0.03 mol residual H+). Moles of H+ neutralized by NH3 = 0.05 - 0.03 = 0.02 mol = moles of N. Mass of N = 0.02 * 14 = 0.28 g. % N = (0.28 / 0.5) * 100 = 56%."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Electrophiles & Nucleophiles",
+          "question": "Classify into electrophiles and nucleophiles: BF3, CN-, NO2+, NH3.",
+          "detailed_answer": "Electrophiles: BF3, NO2+. Nucleophiles: CN-, NH3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Hydrocarbons",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Aromaticity",
+          "question": "State Huckel's rule for aromaticity.",
+          "detailed_answer": "A cyclic, planar, completely conjugated molecule is aromatic if it contains (4n + 2) pi-electrons, where n = 0, 1, 2, ..."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Conformations of Ethane",
+          "question": "Why is the staggered conformation of ethane more stable than the eclipsed conformation?",
+          "detailed_answer": "In staggered conformation, C-H bond electron clouds are at maximum distance apart, minimizing torsional strain (repulsion), whereas in eclipsed conformation they are closest."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Ozonolysis",
+          "question": "An alkene 'A' on ozonolysis gives a mixture of ethanal and pentan-3-one. Write the structure and IUPAC name of 'A'.",
+          "detailed_answer": "Removing O from CH3-CH=O and O=C(C2H5)2 and joining the carbons gives CH3-CH=C(C2H5)2. IUPAC name: 3-Ethylpent-2-ene."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Peroxide Effect",
+          "question": "Explain Kharash (peroxide) effect with an equation. Why does it not work with HCl or HI?",
+          "detailed_answer": "In presence of organic peroxide, HBr adds to unsymmetrical alkenes against Markovnikov's rule via free-radical mechanism: CH3-CH=CH2 + HBr -> CH3-CH2-CH2-Br. It does not work for HCl (H-Cl bond too strong to break) or HI (iodine radicals combine to I2 instead of adding to alkene)."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Conversions",
+          "question": "Write chemical equations for: (a) Wurtz reaction (b) Friedel-Crafts acylation of benzene (c) Decarboxylation of sodium benzoate (d) Kolbe's electrolysis of sodium acetate.",
+          "detailed_answer": "(a) 2 CH3Br + 2 Na -(dry ether)-> CH3-CH3 + 2 NaBr. (b) C6H6 + CH3COCl -(anhyd. AlCl3)-> C6H5COCH3 + HCl. (c) C6H5COONa + NaOH -(CaO, heat)-> C6H6 + Na2CO3. (d) 2 CH3COONa + 2 H2O -(electrolysis)-> C2H6 + 2 CO2 + H2 + 2 NaOH."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Acidic Alkyne",
+          "question": "Why is ethyne acidic compared to ethene and ethane?",
+          "detailed_answer": "In ethyne, carbon is sp-hybridized (50% s-character), making it more electronegative and pulling the C-H bond electrons closer, facilitating H+ release."
+        }
+      ]
+    }
+  ]
+}

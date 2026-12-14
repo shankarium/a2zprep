@@ -1,0 +1,237 @@
+{
+  "metadata": {
+    "class": "Class 12 (Kerala Plus Two)",
+    "stream": "Science",
+    "subject": "Chemistry",
+    "boards": [
+      "Kerala DHSE (SCERT)",
+      "NCERT / CBSE"
+    ],
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "kerala_dhse": {
+        "theory_te": 60,
+        "ce": 20,
+        "practical": 20,
+        "total": 100
+      },
+      "ncert_cbse": {
+        "theory": 70,
+        "practical": 30,
+        "total": 100
+      }
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Solutions",
+      "concepts": [
+        {
+          "topic": "Raoult's Law & Colligative Properties",
+          "explanation": "Henry's law: p = K_H * x. Raoult's law: p_total = p1^0*x1 + p2^0*x2. Ideal solutions obey Raoult's law (dH_mix=0, dV_mix=0); non-ideal show positive (acetone+ethanol) or negative (chloroform+acetone) deviation. Colligative properties depend only on number of solute particles: RLVP, Boiling point elevation (dT_b = i*K_b*m), Freezing point depression (dT_f = i*K_f*m), Osmotic pressure (pi = i*C*R*T).",
+          "key_points": [
+            "van't Hoff factor i accounts for dissociation (i>1) or association (i<1)."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "18 g of glucose (M = 180) is dissolved in 1 kg of water. At what temperature will water boil at 1.013 bar? (K_b = 0.52 K·kg/mol).",
+          "answer": "m = (18/180)/1 = 0.1 mol/kg. dT_b = K_b * m = 0.52 * 0.1 = 0.052 K. Boiling point = 373.15 + 0.052 = 373.202 K (100.052 C)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Electrochemistry",
+      "concepts": [
+        {
+          "topic": "Nernst Equation, Conductance, and Batteries",
+          "explanation": "Nernst equation at 298 K: E_cell = E^0_cell - (0.0591/n)*log(Q); dG^0 = -nFE^0_cell. Kohlrausch's Law: Lambda^0_m = nu_+*lambda^0_+ + nu_-*lambda^0_-. Faraday's laws of electrolysis (W = Z*I*t). Fuel cells (H2-O2) & Corrosion (rusting).",
+          "key_points": [
+            "Molar conductivity increases with dilution for both strong and weak electrolytes."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Calculate the EMF of the cell: Mg(s) | Mg2+(0.001 M) || Cu2+(0.0001 M) | Cu(s), given E^0_cell = 2.71 V.",
+          "answer": "n = 2. E_cell = 2.71 - (0.0591/2)*log(0.001/0.0001) = 2.71 - 0.02955*log(10) = 2.71 - 0.02955 = 2.68 V."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Chemical Kinetics",
+      "concepts": [
+        {
+          "topic": "Rate Law, Order, Half-Life, and Arrhenius Equation",
+          "explanation": "Rate = k[A]^x[B]^y; Order = x + y (experimental); Molecularity (theoretical, always integer >= 1). Zero order: t_1/2 = [R]_0 / (2k). First order: k = (2.303/t)*log([R]_0/[R]), t_1/2 = 0.693/k (independent of initial concentration). Arrhenius equation: k = A*e^(-E_a/RT).",
+          "key_points": [
+            "Catalyst lowers activation energy E_a without changing dH."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "A first-order reaction has rate constant 1.15 x 10^-3 s^-1. How long will 5 g of this reactant take to reduce to 3 g?",
+          "answer": "t = (2.303 / 1.15e-3) * log(5/3) = 2002.6 * 0.2218 = 444.3 s."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "The d- and f-Block Elements",
+      "concepts": [
+        {
+          "topic": "Transition Metals and Lanthanoid Contraction",
+          "explanation": "d-block elements show variable oxidation states, coloured ions (d-d transition), paramagnetism (mu = sqrt(n(n+2)) BM), catalytic activity, and complex formation. Lanthanoid contraction: steady decrease in atomic/ionic radii across 4f series due to poor shielding of 4f electrons.",
+          "key_points": [
+            "K2Cr2O7 (oxidizing agent in acidic medium) and KMnO4."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Calculate the spin-only magnetic moment of Fe^2+ (Z = 26).",
+          "answer": "Fe^2+ is [Ar] 3d^6, having 4 unpaired electrons (n = 4). mu = sqrt(4*(4+2)) = sqrt(24) ≈ 4.90 BM."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Coordination Compounds",
+      "concepts": [
+        {
+          "topic": "Werner's Theory, IUPAC Naming, Isomerism, VBT & CFT",
+          "explanation": "Primary valency (ionizable, oxidation state) and secondary valency (non-ionizable, coordination number). Spectrochemical series: weak field vs strong field ligands (CO, CN- cause pairing). Crystal Field Splitting: d_o in octahedral, d_t = (4/9)*d_o in tetrahedral.",
+          "key_points": [
+            "[Ni(CO)4] is tetrahedral and diamagnetic; [Ni(CN)4]^2- is square planar and diamagnetic."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Write the IUPAC name of [Pt(NH3)2Cl(NO2)].",
+          "answer": "Diamminechloridonitrito-N-platinum(II)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Haloalkanes and Haloarenes",
+      "concepts": [
+        {
+          "topic": "SN1, SN2 Mechanisms and Haloarene Reactivity",
+          "explanation": "SN2: bimolecular, single step, inversion of configuration (Walden inversion), reactivity 1 deg > 2 deg > 3 deg. SN1: unimolecular, two steps via carbocation, racemization, reactivity 3 deg > 2 deg > 1 deg. Haloarenes are less reactive toward nucleophilic substitution due to resonance, sp2 C-X bond, and instability of phenyl cation.",
+          "key_points": [
+            "Wurtz-Fittig reaction & Friedel-Crafts reaction."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Why is haloalkane more reactive than haloarene toward nucleophilic substitution?",
+          "answer": "In haloarenes, the C-X bond acquires partial double-bond character due to resonance, and the carbon is sp2 hybridized (shorter, stronger bond)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Alcohols, Phenols and Ethers",
+      "concepts": [
+        {
+          "topic": "Preparation, Acidity, and Named Reactions",
+          "explanation": "Lucas test distinguishes 1, 2, 3 deg alcohols (conc. HCl + ZnCl2). Phenols are more acidic than alcohols because phenoxide ion is resonance stabilized. Reimer-Tiemann reaction (phenol -> salicylaldehyde), Kolbe's reaction (phenol -> salicylic acid), Williamson ether synthesis (R-X + R'-ONa -> R-O-R').",
+          "key_points": [
+            "EWG increases acidity of phenol; EDG decreases it."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Explain Williamson synthesis with an example.",
+          "answer": "Reaction of an alkyl halide with sodium alkoxide to form an ether: CH3-Br + CH3CH2-ONa -> CH3-O-CH2CH3 + NaBr (SN2 mechanism, alkyl halide should be primary)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Aldehydes, Ketones and Carboxylic Acids",
+      "concepts": [
+        {
+          "topic": "Nucleophilic Addition and Named Reactions",
+          "explanation": "Aldehydes are more reactive than ketones due to steric and electronic (+I) factors. Tollens' test (silver mirror) and Fehling's test distinguish aldehydes from ketones. Aldol condensation (requires alpha-H), Cannizzaro reaction (no alpha-H, e.g., HCHO, C6H5CHO), Clemmensen & Wolff-Kishner reductions, HVZ reaction for carboxylic acids.",
+          "key_points": [
+            "Chloroacetic acid is stronger than acetic acid due to -I effect of Cl."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Give a chemical test to distinguish between propanal and propanone.",
+          "answer": "Propanal (aldehyde) gives a silver mirror with Tollens' reagent (ammoniacal AgNO3), whereas propanone (ketone) does not."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Amines",
+      "concepts": [
+        {
+          "topic": "Basicity, Gabriel Phthalimide, Hoffmann Bromamide, and Diazonium Salts",
+          "explanation": "In aqueous phase, basicity of methylamines: (CH3)2NH > CH3NH2 > (CH3)3N > NH3; ethylamines: (C2H5)2NH > (C2H5)3N > C2H5NH2 > NH3. Hinsberg's test (benzenesulphonyl chloride) distinguishes 1, 2, 3 deg amines. Carbylamine test for 1 deg amines. Sandmeyer & Gattermann reactions of benzene diazonium chloride.",
+          "key_points": [
+            "Gabriel phthalimide synthesis prepares only primary aliphatic amines."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Why is aniline less basic than methylamine?",
+          "answer": "In aniline, the lone pair on nitrogen is delocalized into the benzene ring by resonance, making it less available for protonation."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Biomolecules",
+      "concepts": [
+        {
+          "topic": "Carbohydrates, Proteins, Vitamins, and Nucleic Acids",
+          "explanation": "Glucose (aldohexose, reducing sugar); Sucrose (non-reducing disaccharide: glucose + fructose); Starch/Cellulose (polysaccharides). Proteins: alpha-amino acids joined by peptide bonds; denaturation destroys 2 deg/3 deg structure without breaking 1 deg. DNA (deoxyribose, A-T, G-C) vs RNA (ribose, A-U, G-C).",
+          "key_points": [
+            "Water-soluble vitamins: B, C; Fat-soluble: A, D, E, K."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "What is meant by denaturation of protein?",
+          "answer": "Loss of biological activity of a protein when subjected to physical (heat) or chemical (pH) changes that disrupt hydrogen bonds and unfold its secondary and tertiary structures, while primary structure remains intact."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "metadata": {
+    "class": "Class 11 (Kerala Plus One)",
+    "stream": "Science",
+    "subject": "Computer Science (C++)",
+    "board": "Kerala DHSE (SCERT)",
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "theory_te": 60,
+      "ce": 20,
+      "practical": 20,
+      "total": 100,
+      "duration_hours": 2
+    }
+  },
+  "units": [
+    {
+      "unit_number": 1,
+      "unit_title": "The Discipline of Computing",
+      "concepts": [
+        {
+          "topic": "Evolution of Computers & Generations",
+          "explanation": "Abacus to analytical engine (Charles Babbage); Five generations: 1st (Vacuum tubes), 2nd (Transistors), 3rd (ICs), 4th (Microprocessors/VLSI), 5th (AI/ULSI). Von Neumann architecture: stored-program concept.",
+          "key_points": [
+            "ENIAC was the first general-purpose electronic computer."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Compare 1st and 3rd generation computers.",
+          "answer": "1st generation used vacuum tubes (large, high heat, machine language); 3rd generation used Integrated Circuits (smaller, faster, high-level languages)."
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "unit_title": "Data Representation and Boolean Algebra",
+      "concepts": [
+        {
+          "topic": "Number Systems, Character Coding, and Logic Gates",
+          "explanation": "Binary (base 2), Octal (base 8), Decimal (base 10), Hexadecimal (base 16). Signed representation: Sign-magnitude, 1's complement, 2's complement. Character codes: ASCII (7/8-bit), ISCII, Unicode (UTF-8/16). Basic gates: AND, OR, NOT; Universal gates: NAND, NOR; De Morgan's laws: (A+B)' = A'.B', (A.B)' = A'+B'.",
+          "key_points": [
+            "2's complement = 1's complement + 1."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Convert (45)_10 to binary and hexadecimal.",
+          "answer": "Binary: (101101)_2. Hexadecimal: (2D)_16."
+        },
+        {
+          "marks": 3,
+          "question": "Why are NAND and NOR called universal gates?",
+          "answer": "Because any basic Boolean operation (AND, OR, NOT) and any digital logic circuit can be constructed using only NAND gates or only NOR gates."
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "unit_title": "Components of the Computer System",
+      "concepts": [
+        {
+          "topic": "Hardware, Memory Hierarchy, and Software",
+          "explanation": "CPU (ALU, CU, Registers). Primary memory: RAM (volatile), ROM (non-volatile), Cache. Secondary storage: HDD, SSD, Optical. Software: System software (OS, language processors: compiler, interpreter, assembler) and Application software. Free and Open Source Software (FOSS) gives 4 freedoms.",
+          "key_points": [
+            "Compiler translates entire program at once; Interpreter translates line by line."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Differentiate between RAM and ROM.",
+          "answer": "RAM is volatile read/write memory used for active programs; ROM is non-volatile read-only memory storing boot firmware (BIOS/UEFI)."
+        }
+      ]
+    },
+    {
+      "unit_number": 4,
+      "unit_title": "Principles of Programming and Problem Solving",
+      "concepts": [
+        {
+          "topic": "Algorithms, Flowcharts, and Stages of Programming",
+          "explanation": "Problem-solving steps: Problem analysis, Algorithm/Flowchart design, Coding, Translation, Debugging (syntax, logical, runtime errors), Execution, Documentation.",
+          "key_points": [
+            "Oval = Start/Stop, Parallelogram = I/O, Rectangle = Process, Diamond = Decision."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write an algorithm to find the largest of three numbers A, B, C.",
+          "answer": "1. Start. 2. Input A, B, C. 3. If A > B and A > C, print A. 4. Else if B > C, print B. 5. Else print C. 6. Stop."
+        }
+      ]
+    },
+    {
+      "unit_number": 5,
+      "unit_title": "Introduction to C++ Programming",
+      "concepts": [
+        {
+          "topic": "Tokens and Structure of a C++ Program",
+          "explanation": "Character set, Tokens (Keywords, Identifiers, Literals, Punctuators, Operators). Basic structure: #include <iostream>, using namespace std;, int main() { ... return 0; }.",
+          "key_points": [
+            "Keywords cannot be used as variable names."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "List the five types of tokens in C++.",
+          "answer": "Keywords, Identifiers, Literals (Constants), Punctuators, and Operators."
+        }
+      ]
+    },
+    {
+      "unit_number": 6,
+      "unit_title": "Data Types and Operators",
+      "concepts": [
+        {
+          "topic": "Fundamental Data Types, Type Conversion, and Operators",
+          "explanation": "Types: int, float, double, char, void. Type modifiers: signed, unsigned, short, long. Operators: Arithmetic (+,-,*,/,%), Relational (<,>,==,!=), Logical (&&,||,!), Assignment (=, +=), Increment/Decrement (++,--), Conditional (?:).",
+          "key_points": [
+            "Implicit conversion (type promotion) vs Explicit casting (type)expr."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Differentiate between '=' and '==' in C++.",
+          "answer": "'=' is the assignment operator (assigns right value to left variable); '==' is the relational equality operator (compares two values)."
+        }
+      ]
+    },
+    {
+      "unit_number": 7,
+      "unit_title": "Control Statements",
+      "concepts": [
+        {
+          "topic": "Selection and Iteration Statements",
+          "explanation": "Selection: if, if-else, nested if, else-if ladder, switch-case (requires break to prevent fall-through). Iteration: for, while (entry-controlled), do-while (exit-controlled). Jump statements: break, continue.",
+          "key_points": [
+            "do-while executes at least once even if the condition is initially false."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write a C++ program segment using a for loop to print the sum of first 10 natural numbers.",
+          "answer": "int sum = 0; for(int i = 1; i <= 10; i++) { sum += i; } cout << sum;"
+        }
+      ]
+    },
+    {
+      "unit_number": 8,
+      "unit_title": "Arrays",
+      "concepts": [
+        {
+          "topic": "1D and 2D Arrays, Searching and Sorting",
+          "explanation": "Collection of homogeneous elements stored in contiguous memory: data_type name[size]; (0-indexed). Linear search vs Binary search (requires sorted array); Bubble sort & Selection sort.",
+          "key_points": [
+            "Array index runs from 0 to size - 1."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write C++ code to find the sum of elements of an integer array A of size 5.",
+          "answer": "int A[5] = {2, 4, 6, 8, 10}, sum = 0; for(int i=0; i<5; i++) sum += A[i]; cout << sum;"
+        }
+      ]
+    },
+    {
+      "unit_number": 9,
+      "unit_title": "String Handling and I/O Functions",
+      "concepts": [
+        {
+          "topic": "Character Arrays and Console/String Functions",
+          "explanation": "Strings in C++ are null-terminated char arrays ('\\0'). Console I/O: gets(), puts(), getchar(), putchar(). Header <cstring>: strlen(), strcpy(), strcat(), strcmp().",
+          "key_points": [
+            "cin >> stops at whitespace; cin.getline() reads spaces too."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "What is the role of '\\0' in a C++ string?",
+          "answer": "The null character '\\0' marks the end of a character array string in memory."
+        }
+      ]
+    },
+    {
+      "unit_number": 10,
+      "unit_title": "Functions",
+      "concepts": [
+        {
+          "topic": "Modular Programming, Call by Value vs Reference, Recursion",
+          "explanation": "User-defined functions have prototype, definition, and call. Built-in headers: <cmath> (sqrt, pow), <cctype> (isalpha, toupper). Call by value passes a copy; Call by reference (&) passes the alias and modifies the original variable. Recursion: a function calling itself with a base case.",
+          "key_points": [
+            "Default arguments must be specified from right to left."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write a recursive C++ function to find the factorial of n.",
+          "answer": "long fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }"
+        }
+      ]
+    },
+    {
+      "unit_number": 11,
+      "unit_title": "Computer Networks",
+      "concepts": [
+        {
+          "topic": "Media, Topologies, Devices, and Protocols",
+          "explanation": "Guided media (Twisted pair, Coaxial, Optical fibre) vs Unguided (Radio, Microwave, Satellite). Topologies: Bus, Star, Ring, Mesh. Devices: Hub, Switch, Router, Gateway, Modem. Types: PAN, LAN, MAN, WAN. Protocols: HTTP, FTP, TCP/IP, SMTP. IPv4 (32-bit) vs MAC address (48-bit).",
+          "key_points": [
+            "Switch forwards frames only to the destination port; Hub broadcasts to all ports."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Differentiate between Hub and Switch.",
+          "answer": "A hub broadcasts incoming data to all connected devices, whereas a switch intelligently forwards data only to the intended destination port using MAC addresses."
+        }
+      ]
+    },
+    {
+      "unit_number": 12,
+      "unit_title": "Internet and Mobile Computing",
+      "concepts": [
+        {
+          "topic": "Internet Services, Cyber Security, and Mobile Tech",
+          "explanation": "Services: WWW, Email, Search engines, Social media. Cyber threats: Virus, Worm, Trojan, Phishing, Hacking, DoS. Protection: Firewall, Antivirus, HTTPS. Mobile generations: 1G to 5G; SMS, MMS, GPS, Smart cards.",
+          "key_points": [
+            "Phishing tricks users into revealing sensitive credentials via fake websites/emails."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "What is phishing? How can users stay safe from it?",
+          "answer": "Phishing is a cyber-attack that impersonates trusted entities to steal passwords or banking details. Users can stay safe by verifying URLs, avoiding suspicious links, and using 2FA."
+        }
+      ]
+    }
+  ]
+}

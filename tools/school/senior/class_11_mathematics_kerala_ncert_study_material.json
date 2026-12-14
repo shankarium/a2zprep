@@ -1,0 +1,434 @@
+{
+  "metadata": {
+    "class": "Class 11 (Kerala Plus One)",
+    "stream": "Science",
+    "subject": "Mathematics",
+    "boards": [
+      "Kerala DHSE (SCERT)",
+      "NCERT / CBSE"
+    ],
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "kerala_dhse": {
+        "theory_te": 80,
+        "ce": 20,
+        "total": 100,
+        "duration_hours": 2.5
+      },
+      "ncert_cbse": {
+        "theory": 80,
+        "internal": 20,
+        "total": 100,
+        "duration_hours": 3
+      }
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Sets",
+      "concepts": [
+        {
+          "topic": "Set Operations and Venn Diagrams",
+          "explanation": "A set is a well-defined collection of distinct objects. Roster form lists elements; set-builder form specifies a property. Union (A U B), Intersection (A cap B), Difference (A - B), Complement (A'). De Morgan's Laws: (A U B)' = A' cap B' and (A cap B)' = A' U B'.",
+          "key_points": [
+            "If n(A) = m, number of subsets = 2^m.",
+            "n(A U B) = n(A) + n(B) - n(A cap B)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Cardinality of Union",
+          "formula": "n(A U B) = n(A) + n(B) - n(A cap B)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Write all subsets of A = {1, 2}.",
+          "answer": "Subsets: {}, {1}, {2}, {1, 2} (total 2^2 = 4 subsets)."
+        },
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "In a school of 400 students, 100 take apple juice, 150 take orange juice, and 75 take both. How many take neither?",
+          "answer": "n(A U O) = 100 + 150 - 75 = 175. Neither = 400 - 175 = 225 students."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Relations and Functions",
+      "concepts": [
+        {
+          "topic": "Cartesian Product, Relations, and Functions",
+          "explanation": "Cartesian product A x B = {(a,b) : a in A, b in B}. A relation R from A to B is a subset of A x B. A function f: A -> B assigns every element in A to a unique element in B. Domain is set of inputs; Range is set of actual outputs.",
+          "key_points": [
+            "If n(A)=p and n(B)=q, total relations = 2^(pq).",
+            "Modulus function |x|, Signum function, Greatest Integer Function [x]."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Total relations",
+          "formula": "2^(n(A)*n(B))"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Find the domain and range of f(x) = sqrt(9 - x^2).",
+          "answer": "For real output, 9 - x^2 >= 0 => x^2 <= 9 => Domain = [-3, 3]. Minimum value is 0 (at x=+-3), max is 3 (at x=0) => Range = [0, 3]."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Trigonometric Functions",
+      "concepts": [
+        {
+          "topic": "Radian Measure and Trigonometric Identities",
+          "explanation": "180 degrees = pi radians; arc length l = r * theta (in radians). Sign of functions (ASTC rule): All +ve in Q1, sin/csc in Q2, tan/cot in Q3, cos/sec in Q4.",
+          "key_points": [
+            "sin(x+y) = sin x cos y + cos x sin y",
+            "cos(2x) = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x"
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Radian-Degree",
+          "formula": "1 rad = 180/pi deg; l = r * theta"
+        },
+        {
+          "name": "Double angle sin",
+          "formula": "sin(2x) = 2 sin(x) cos(x) = 2 tan(x)/(1 + tan^2(x))"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find the value of sin(75 degrees).",
+          "answer": "sin(45 + 30) = sin45*cos30 + cos45*sin30 = (1/sqrt(2))*(sqrt(3)/2) + (1/sqrt(2))*(1/2) = (sqrt(3) + 1) / (2*sqrt(2))."
+        },
+        {
+          "marks": 4,
+          "source": "NCERT",
+          "question": "Prove that (cos 4x + cos 3x + cos 2x) / (sin 4x + sin 3x + sin 2x) = cot 3x.",
+          "answer": "Group (4x, 2x): (2 cos 3x cos x + cos 3x) / (2 sin 3x cos x + sin 3x) = cos 3x (2 cos x + 1) / [sin 3x (2 cos x + 1)] = cot 3x."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Complex Numbers and Quadratic Equations",
+      "concepts": [
+        {
+          "topic": "Algebra, Modulus, and Conjugate of Complex Numbers",
+          "explanation": "z = a + ib where i = sqrt(-1), i^2 = -1. Conjugate z_bar = a - ib. Modulus |z| = sqrt(a^2 + b^2). Multiplicative inverse z^-1 = z_bar / |z|^2.",
+          "key_points": [
+            "z * z_bar = |z|^2."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Modulus",
+          "formula": "|a + ib| = sqrt(a^2 + b^2)"
+        },
+        {
+          "name": "Multiplicative inverse",
+          "formula": "z^-1 = (a - ib)/(a^2 + b^2)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Express (5 - 3i)^3 in the form a + ib.",
+          "answer": "5^3 - 3*(5^2)*(3i) + 3*(5)*(3i)^2 - (3i)^3 = 125 - 225i - 135 + 27i = -10 - 198i."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Linear Inequalities",
+      "concepts": [
+        {
+          "topic": "Solving Linear Inequalities in One Variable",
+          "explanation": "Adding/subtracting the same number preserves inequality. Multiplying/dividing by a negative number reverses the inequality sign.",
+          "key_points": [
+            "Represent solutions on the number line using open circle (strict) or closed dot (inclusive)."
+          ]
+        }
+      ],
+      "formulas": [],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Solve 3x - 7 > 5x - 1 for real x.",
+          "answer": "3x - 5x > -1 + 7 => -2x > 6 => x < -3. Solution: (-infinity, -3)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Permutations and Combinations",
+      "concepts": [
+        {
+          "topic": "Counting Principles, nPr, and nCr",
+          "explanation": "Permutation (order matters): nPr = n! / (n - r)!. Combination (order does not matter): nCr = n! / [r! (n - r)!].",
+          "key_points": [
+            "nCr = nC(n-r)",
+            "nCr + nC(r-1) = (n+1)Cr"
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Permutations",
+          "formula": "nPr = n! / (n - r)!"
+        },
+        {
+          "name": "Combinations",
+          "formula": "nCr = n! / (r! * (n - r)!)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "How many 4-digit numbers can be formed using digits 1 to 9 if repetition is not allowed?",
+          "answer": "9P4 = 9 * 8 * 7 * 6 = 3024."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Binomial Theorem",
+      "concepts": [
+        {
+          "topic": "Binomial Expansion for Positive Integral Index",
+          "explanation": "(a + b)^n = sum_{r=0}^n nCr * a^(n-r) * b^r. Total number of terms is n + 1.",
+          "key_points": [
+            "General term T_{r+1} = nCr * a^(n-r) * b^r."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "General term",
+          "formula": "T_{r+1} = nCr * a^(n-r) * b^r"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Expand (x + 2/x)^4.",
+          "answer": "4C0 x^4 + 4C1 x^3 (2/x) + 4C2 x^2 (4/x^2) + 4C3 x (8/x^3) + 4C4 (16/x^4) = x^4 + 8x^2 + 24 + 32/x^2 + 16/x^4."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Sequences and Series",
+      "concepts": [
+        {
+          "topic": "Geometric Progression (GP) and AM/GM",
+          "explanation": "In a GP with first term a and common ratio r: nth term a_n = a * r^(n-1). Sum of n terms S_n = a(r^n - 1)/(r - 1) for r != 1. Sum to infinity (|r| < 1): S_inf = a / (1 - r). AM = (a+b)/2, GM = sqrt(ab); AM >= GM.",
+          "key_points": [
+            "AM >= GM for positive real numbers."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "GP nth term",
+          "formula": "a_n = a * r^(n-1)"
+        },
+        {
+          "name": "GP sum",
+          "formula": "S_n = a*(r^n - 1)/(r - 1)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find the sum of the first 5 terms of GP: 3, 6, 12, ...",
+          "answer": "a = 3, r = 2, n = 5. S_5 = 3*(2^5 - 1)/(2 - 1) = 3 * 31 = 93."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Straight Lines",
+      "concepts": [
+        {
+          "topic": "Slope and Forms of Equations of a Line",
+          "explanation": "Slope m = (y2 - y1)/(x2 - x1) = tan(theta). Parallel lines: m1 = m2; Perpendicular lines: m1 * m2 = -1. Forms: Point-slope y - y1 = m(x - x1); Slope-intercept y = mx + c; Intercept x/a + y/b = 1; General Ax + By + C = 0.",
+          "key_points": [
+            "Distance from point (x1, y1) to Ax + By + C = 0 is |Ax1 + By1 + C| / sqrt(A^2 + B^2)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Angle between two lines",
+          "formula": "tan(theta) = |(m2 - m1)/(1 + m1*m2)|"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Find the equation of a line passing through (2, 3) and perpendicular to 3x - 4y + 5 = 0.",
+          "answer": "Slope of given line = 3/4, so perpendicular slope m = -4/3. Line: y - 3 = (-4/3)(x - 2) => 3y - 9 = -4x + 8 => 4x + 3y - 17 = 0."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Conic Sections",
+      "concepts": [
+        {
+          "topic": "Circle, Parabola, Ellipse, and Hyperbola",
+          "explanation": "Circle: (x-h)^2 + (y-k)^2 = r^2. Parabola: y^2 = 4ax (focus (a,0), latus rectum 4a). Ellipse: x^2/a^2 + y^2/b^2 = 1 (c^2 = a^2 - b^2, e = c/a < 1). Hyperbola: x^2/a^2 - y^2/b^2 = 1 (c^2 = a^2 + b^2, e = c/a > 1).",
+          "key_points": [
+            "Latus rectum of ellipse and hyperbola = 2b^2 / a."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Eccentricity of ellipse",
+          "formula": "e = sqrt(1 - b^2/a^2)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find the focus, directrix, and length of latus rectum of y^2 = 12x.",
+          "answer": "Comparing with y^2 = 4ax, 4a = 12 => a = 3. Focus = (3, 0); Directrix: x = -3; Latus rectum = 12."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Introduction to Three Dimensional Geometry",
+      "concepts": [
+        {
+          "topic": "Distance and Section Formula in 3D",
+          "explanation": "Coordinates (x, y, z) divide space into 8 octants. Distance between P(x1,y1,z1) and Q(x2,y2,z2) is sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2).",
+          "key_points": [
+            "On xy-plane, z = 0; on z-axis, x = 0 and y = 0."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "3D Distance",
+          "formula": "d = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Find the distance between (2, -1, 3) and (-2, 1, 3).",
+          "answer": "d = sqrt((-2-2)^2 + (1+1)^2 + (3-3)^2) = sqrt(16 + 4 + 0) = sqrt(20) = 2*sqrt(5)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Limits and Derivatives",
+      "concepts": [
+        {
+          "topic": "Limits and Standard Derivatives",
+          "explanation": "lim_{x->a} (x^n - a^n)/(x - a) = n*a^(n-1); lim_{x->0} sin(x)/x = 1. Derivative f'(x) = lim_{h->0} [f(x+h) - f(x)]/h. Rules: Product rule (uv)' = u'v + uv'; Quotient rule (u/v)' = (u'v - uv')/v^2.",
+          "key_points": [
+            "d/dx(x^n) = n x^(n-1); d/dx(sin x) = cos x; d/dx(cos x) = -sin x."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Standard trig limit",
+          "formula": "lim_{x->0} sin(x)/x = 1"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Evaluate lim_{x->0} (sin 4x) / (sin 2x).",
+          "answer": "Rewrite as [4*(sin 4x / 4x)] / [2*(sin 2x / 2x)]. As x->0, both ratios tend to 1 => 4/2 = 2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title": "Statistics",
+      "concepts": [
+        {
+          "topic": "Measures of Dispersion: Mean Deviation, Variance, Standard Deviation",
+          "explanation": "Mean deviation about mean/median: MD = sum(|x_i - x_bar|)/N. Variance sigma^2 = (1/N)*sum(x_i - x_bar)^2. Standard deviation sigma = sqrt(Variance).",
+          "key_points": [
+            "Coefficient of variation CV = (sigma / x_bar) * 100."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Variance",
+          "formula": "sigma^2 = (1/N)*sum(x_i^2) - (x_bar)^2"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 4,
+          "source": "NCERT",
+          "question": "Find the mean and variance of first 5 natural numbers: 1, 2, 3, 4, 5.",
+          "answer": "Mean = (1+2+3+4+5)/5 = 3. Sum of (x_i - 3)^2 = 4 + 1 + 0 + 1 + 4 = 10. Variance = 10 / 5 = 2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "chapter_title": "Probability",
+      "concepts": [
+        {
+          "topic": "Axiomatic Approach to Probability",
+          "explanation": "Sample space S is the set of all possible outcomes. P(E) = n(E) / n(S) for equally likely outcomes. Addition theorem: P(A U B) = P(A) + P(B) - P(A cap B). For mutually exclusive events, P(A cap B) = 0.",
+          "key_points": [
+            "0 <= P(E) <= 1",
+            "P(not E) = 1 - P(E)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Addition Theorem",
+          "formula": "P(A U B) = P(A) + P(B) - P(A cap B)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "If P(A) = 3/5 and P(B) = 1/5, find P(A or B) if A and B are mutually exclusive.",
+          "answer": "Since mutually exclusive, P(A cap B) = 0. P(A U B) = 3/5 + 1/5 = 4/5."
+        }
+      ]
+    }
+  ]
+}

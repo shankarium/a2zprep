@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "class": "Class 12",
+    "subject": "Computer Science (Code 083 - Python & SQL)",
+    "board": "NCERT / CBSE",
+    "purpose": "6-Exam Pattern Question Bank with Answers"
+  },
+  "units": [
+    {
+      "unit_number": 1,
+      "unit_title": "Computational Thinking and Programming - 2 (Python)",
+      "exam_questions": [
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Functions & Scope",
+          "question": "Predict output:\nx = 10\ndef func():\n  global x\n  x = 20\nfunc()\nprint(x)",
+          "detailed_answer": "20 (global keyword modifies the global variable x)."
+        },
+        {
+          "exam_source": "CBSE Sample Paper (SQP)",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Text File Handling",
+          "question": "Write a Python function countWords() to count the number of words starting with a vowel in 'notes.txt'.",
+          "detailed_answer": "def countWords():\n  with open('notes.txt') as f:\n    words = f.read().split()\n  print(sum(1 for w in words if w[0].lower() in 'aeiou'))"
+        },
+        {
+          "exam_source": "CBSE Pre-Board Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Binary File (pickle)",
+          "question": "Write a Python function to read records [roll, name, marks] from 'student.dat' and display students scoring > 85.",
+          "detailed_answer": "import pickle\ndef showToppers():\n  with open('student.dat', 'rb') as f:\n    try:\n      while True:\n        rec = pickle.load(f)\n        if rec[2] > 85: print(rec)\n    except EOFError: pass"
+        },
+        {
+          "exam_source": "KVS / NCERT Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "CSV File Handling",
+          "question": "Write Python code to write 2 rows into 'emp.csv' using the csv module.",
+          "detailed_answer": "import csv\nwith open('emp.csv', 'w', newline='') as f:\n  w = csv.writer(f)\n  w.writerow(['ID', 'Name'])\n  w.writerows([[1, 'Asha'], [2, 'Ravi']])"
+        },
+        {
+          "exam_source": "CBSE Term Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Stack Implementation",
+          "question": "Write Push(BookStack, item) and Pop(BookStack) functions in Python where each item is [BookNo, Title].",
+          "detailed_answer": "def Push(BookStack, item):\n  BookStack.append(item)\ndef Pop(BookStack):\n  if not BookStack: return 'Underflow'\n  return BookStack.pop()"
+        },
+        {
+          "exam_source": "NCERT Exemplar",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Exception Handling",
+          "question": "Explain try-except-finally in Python.",
+          "detailed_answer": "'try' wraps risky code, 'except' handles raised exceptions, and 'finally' executes cleanup code regardless of whether an exception occurred."
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "unit_title": "Computer Networks",
+      "exam_questions": [
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Switching",
+          "question": "Which switching technique establishes a dedicated path before data transfer?",
+          "detailed_answer": "Circuit switching."
+        },
+        {
+          "exam_source": "CBSE Sample Paper (SQP)",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Protocols",
+          "question": "Differentiate between HTTP and HTTPS, and between SMTP and POP3.",
+          "detailed_answer": "HTTPS adds SSL/TLS encryption over HTTP. SMTP sends outgoing mail; POP3 retrieves incoming mail from server."
+        },
+        {
+          "exam_source": "CBSE Pre-Board Exam",
+          "question_type": "Case-Based",
+          "marks": 4,
+          "topic": "Network Layout Design",
+          "question": "A company has 4 blocks: Admin (50 PCs), HR (20 PCs), Sales (30 PCs), Tech (80 PCs). Distances: Admin-Tech 60m, Admin-HR 40m, Admin-Sales 110m. Suggest: (a) server location (b) topology (c) device in each block (d) device for internet.",
+          "detailed_answer": "(a) Tech block (80-20-30 rule: max PCs). (b) Star topology. (c) Switch in each block. (d) Router/Modem in Tech block."
+        },
+        {
+          "exam_source": "KVS / NCERT Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "HTML vs XML",
+          "question": "Write two differences between HTML and XML.",
+          "detailed_answer": "HTML uses predefined tags to display data; XML uses user-defined tags to store and transport structured data."
+        },
+        {
+          "exam_source": "CBSE Term Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "VoIP & Telnet",
+          "question": "Expand VoIP and Telnet.",
+          "detailed_answer": "VoIP: Voice over Internet Protocol (internet calls); Telnet: remote terminal login protocol."
+        },
+        {
+          "exam_source": "NCERT Exemplar",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Web Hosting & URL",
+          "question": "Identify protocol, domain, and path in https://ncert.nic.in/textbook.php.",
+          "detailed_answer": "Protocol: https; Domain: ncert.nic.in; Path/Resource: /textbook.php."
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "unit_title": "Database Management (SQL & Python-SQL Connectivity)",
+      "exam_questions": [
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Relational Keys",
+          "question": "If a table has 5 attributes and 8 tuples, what are its degree and cardinality?",
+          "detailed_answer": "Degree = 5, Cardinality = 8."
+        },
+        {
+          "exam_source": "CBSE Sample Paper (SQP)",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "SQL Queries",
+          "question": "Given table ITEM(icode, iname, price, qty): Write SQL to (a) display items with price between 100 and 500, (b) increase price by 10%.",
+          "detailed_answer": "(a) SELECT * FROM ITEM WHERE price BETWEEN 100 AND 500;\n(b) UPDATE ITEM SET price = price * 1.10;"
+        },
+        {
+          "exam_source": "CBSE Pre-Board Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "SQL Joins",
+          "question": "Write an SQL query to display emp_name and dept_name by joining EMP(eid, emp_name, did) and DEPT(did, dept_name).",
+          "detailed_answer": "SELECT emp_name, dept_name FROM EMP, DEPT WHERE EMP.did = DEPT.did;"
+        },
+        {
+          "exam_source": "KVS / NCERT Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Aggregate & GROUP BY",
+          "question": "Write SQL to display total quantity per category from STOCK(id, category, qty) where total qty > 50.",
+          "detailed_answer": "SELECT category, SUM(qty) FROM STOCK GROUP BY category HAVING SUM(qty) > 50;"
+        },
+        {
+          "exam_source": "CBSE Term Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Python-SQL Connectivity",
+          "question": "Write Python code using mysql.connector to fetch and display all rows from table 'student' in database 'school'.",
+          "detailed_answer": "import mysql.connector\ncon = mysql.connector.connect(host='localhost', user='root', passwd='pwd', database='school')\ncur = con.cursor()\ncur.execute('SELECT * FROM student')\nfor row in cur.fetchall(): print(row)\ncon.close()"
+        },
+        {
+          "exam_source": "NCERT Exemplar",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "fetchone vs fetchall",
+          "question": "Differentiate between fetchone() and fetchall() in Python database connectivity.",
+          "detailed_answer": "fetchone() retrieves the next single row as a tuple; fetchall() retrieves all remaining rows as a list of tuples."
+        }
+      ]
+    }
+  ]
+}

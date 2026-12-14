@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "class": "Class 12 (Kerala Plus Two)",
+    "stream": "Science",
+    "subject": "Mathematics",
+    "boards": [
+      "Kerala DHSE (SCERT)",
+      "NCERT / CBSE"
+    ],
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "theory": 80,
+      "internal_ce": 20,
+      "total": 100
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Relations and Functions",
+      "concepts": [
+        {
+          "topic": "Equivalence Relations and Bijective Functions",
+          "explanation": "Reflexive ((a,a) in R), Symmetric ((a,b) in R => (b,a) in R), Transitive ((a,b),(b,c) in R => (a,c) in R). Equivalence relation satisfies all three. One-one (injective): f(x1)=f(x2) => x1=x2. Onto (surjective): Range = Codomain. Bijective = one-one and onto (invertible).",
+          "key_points": [
+            "If n(A)=m, n(B)=n, number of one-one functions (n>=m) is nPm."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Show that f: R -> R defined by f(x) = 3x - 4 is bijective.",
+          "answer": "One-one: f(x1)=f(x2) => 3x1-4 = 3x2-4 => x1=x2. Onto: for any y in R, x = (y+4)/3 in R gives f(x) = y. Hence bijective."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Inverse Trigonometric Functions",
+      "concepts": [
+        {
+          "topic": "Principal Value Branches",
+          "explanation": "sin^-1: [-pi/2, pi/2]; cos^-1: [0, pi]; tan^-1: (-pi/2, pi/2).",
+          "key_points": [
+            "sin^-1(-x) = -sin^-1(x); cos^-1(-x) = pi - cos^-1(x)."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Find the principal value of cos^-1(-1/2).",
+          "answer": "pi - cos^-1(1/2) = pi - pi/3 = 2*pi/3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Matrices",
+      "concepts": [
+        {
+          "topic": "Matrix Operations, Transpose, Symmetric & Skew-Symmetric",
+          "explanation": "Symmetric: A' = A; Skew-symmetric: A' = -A (diagonal elements are zero). Every square matrix A = (1/2)(A+A') + (1/2)(A-A'). (AB)' = B'A'. Invertible matrix: A*A^-1 = I.",
+          "key_points": [
+            "Matrix multiplication is not commutative in general."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Express A = [[3, 5], [1, -1]] as the sum of a symmetric and a skew-symmetric matrix.",
+          "answer": "Symmetric P = (1/2)(A+A') = [[3, 3], [3, -1]]. Skew-symmetric Q = (1/2)(A-A') = [[0, 2], [-2, 0]]. P + Q = A."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Determinants",
+      "concepts": [
+        {
+          "topic": "Area of Triangle, Adjoint, Inverse, and Linear Systems",
+          "explanation": "Area = (1/2)|det([x1,y1,1; x2,y2,1; x3,y3,1])|. A * adj(A) = |A| * I. A^-1 = adj(A)/|A| (exists iff |A| != 0). Solution of AX = B is X = A^-1 * B.",
+          "key_points": [
+            "|kA| = k^n |A| for an n x n matrix."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 4,
+          "source": "Kerala DHSE",
+          "question": "Solve x + y = 5, 2x - y = 1 using matrix method.",
+          "answer": "A = [[1,1],[2,-1]], |A| = -3 != 0. adj(A) = [[-1,-1],[-2,1]]. A^-1 = (-1/3)[[-1,-1],[-2,1]]. X = A^-1 * [[5],[1]] = [[2],[3]] => x = 2, y = 3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Continuity and Differentiability",
+      "concepts": [
+        {
+          "topic": "Continuity, Chain Rule, Implicit & Logarithmic Differentiation",
+          "explanation": "Continuous at c if LHL = RHL = f(c). Every differentiable function is continuous (converse not always true, e.g. |x| at 0). d/dx(e^x)=e^x, d/dx(log x)=1/x, d/dx(sin^-1 x)=1/sqrt(1-x^2), d/dx(tan^-1 x)=1/(1+x^2).",
+          "key_points": [
+            "Use logarithmic differentiation for u(x)^v(x)."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Find dy/dx if y = x^x.",
+          "answer": "log y = x log x. Differentiating: (1/y) dy/dx = x*(1/x) + log x => dy/dx = x^x (1 + log x)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Applications of Derivatives",
+      "concepts": [
+        {
+          "topic": "Rate of Change, Increasing/Decreasing, Maxima & Minima",
+          "explanation": "f'(x) > 0 => strictly increasing; f'(x) < 0 => strictly decreasing. Second derivative test: at critical point f'(c)=0, f''(c) < 0 => local maximum; f''(c) > 0 => local minimum.",
+          "key_points": [
+            "Absolute extrema on [a,b] occur at critical points or endpoints a, b."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find two positive numbers whose sum is 16 and the sum of whose cubes is minimum.",
+          "answer": "Let numbers be x and 16-x. S = x^3 + (16-x)^3. S' = 3x^2 - 3(16-x)^2 = 0 => x = 8. S''(8) > 0 => min at x = 8, y = 8."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Integrals",
+      "concepts": [
+        {
+          "topic": "Indefinite and Definite Integration",
+          "explanation": "Methods: Substitution, Partial fractions, Integration by parts (ILATE rule: integral(u v) = u integral(v) - integral(u' integral(v))). Definite integral properties: integral_0^a f(x)dx = integral_0^a f(a-x)dx.",
+          "key_points": [
+            "integral(e^x [f(x) + f'(x)])dx = e^x f(x) + C."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Evaluate integral_0^(pi/2) [sin x / (sin x + cos x)] dx.",
+          "answer": "Let I = integral_0^(pi/2) sin x/(sin x + cos x) dx. Using f(a-x), I = integral_0^(pi/2) cos x/(cos x + sin x) dx. Adding: 2I = integral_0^(pi/2) 1 dx = pi/2 => I = pi/4."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Application of Integrals",
+      "concepts": [
+        {
+          "topic": "Area Under Simple Curves",
+          "explanation": "Area bounded by y = f(x), x-axis, x=a, x=b is integral_a^b |f(x)| dx. Area of ellipse x^2/a^2 + y^2/b^2 = 1 is pi*a*b.",
+          "key_points": [
+            "Use symmetry for circles, ellipses, and parabolas."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find the area enclosed by the circle x^2 + y^2 = a^2 using integration.",
+          "answer": "Area = 4 * integral_0^a sqrt(a^2 - x^2) dx = 4 * [(x/2)sqrt(a^2-x^2) + (a^2/2)sin^-1(x/a)]_0^a = 4 * (a^2/2)*(pi/2) = pi*a^2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Differential Equations",
+      "concepts": [
+        {
+          "topic": "Order, Degree, Variable Separable, Homogeneous, Linear DE",
+          "explanation": "Order = highest derivative; Degree = power of highest derivative (when polynomial in derivatives). Linear DE: dy/dx + Py = Q => IF = e^(integral P dx), solution y*(IF) = integral(Q * IF dx) + C.",
+          "key_points": [
+            "Variable separable: f(y)dy = g(x)dx."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Find the order and degree of (d^2y/dx^2)^2 + cos(dy/dx) = 0.",
+          "answer": "Order = 2; Degree is not defined because the equation is not a polynomial in derivatives (contains cos(dy/dx))."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Vector Algebra",
+      "concepts": [
+        {
+          "topic": "Dot Product and Cross Product",
+          "explanation": "Dot product: a · b = |a||b|cos(theta) (scalar; 0 if perpendicular). Cross product: a x b = |a||b|sin(theta) n_hat (vector; 0 if parallel; |a x b| = area of parallelogram).",
+          "key_points": [
+            "Projection of a on b = (a · b) / |b|."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Find the angle between a = i + j - k and b = i - j + k.",
+          "answer": "a · b = 1 - 1 - 1 = -1. |a| = sqrt(3), |b| = sqrt(3). cos(theta) = -1/3 => theta = cos^-1(-1/3)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Three Dimensional Geometry",
+      "concepts": [
+        {
+          "topic": "Direction Cosines, Line Equations, Shortest Distance",
+          "explanation": "Direction cosines l, m, n satisfy l^2 + m^2 + n^2 = 1. Line through a parallel to b: r = a + lambda*b. Shortest distance between skew lines r = a1 + lambda*b1 and r = a2 + mu*b2: d = |(b1 x b2) · (a2 - a1)| / |b1 x b2|.",
+          "key_points": [
+            "Parallel lines: b1 x b2 = 0."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "If a line makes angles 90, 135, 45 degrees with x, y, z axes, find its direction cosines.",
+          "answer": "l = cos 90 = 0; m = cos 135 = -1/sqrt(2); n = cos 45 = 1/sqrt(2)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Linear Programming",
+      "concepts": [
+        {
+          "topic": "Graphical Solution of LPP",
+          "explanation": "Optimize objective function Z = ax + by subject to linear constraints and non-negativity (x >= 0, y >= 0). By the Corner Point Method, optimal value occurs at a corner point of the feasible region.",
+          "key_points": [
+            "If feasible region is unbounded, verify half-plane ax + by > M has no common points."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 4,
+          "source": "NCERT",
+          "question": "Maximize Z = 3x + 4y subject to x + y <= 4, x >= 0, y >= 0.",
+          "answer": "Corner points: (0,0) -> Z=0; (4,0) -> Z=12; (0,4) -> Z=16. Maximum Z = 16 at (0, 4)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title": "Probability",
+      "concepts": [
+        {
+          "topic": "Conditional Probability, Bayes' Theorem, Random Variables",
+          "explanation": "P(A|B) = P(A cap B) / P(B). Independent events: P(A cap B) = P(A)*P(B). Bayes' Theorem: P(E_i|A) = P(E_i)P(A|E_i) / sum(P(E_j)P(A|E_j)). Mean of random variable E(X) = sum(x_i * p_i).",
+          "key_points": [
+            "Total probability theorem is the denominator of Bayes' theorem."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "If P(A) = 0.8, P(B) = 0.5, and P(B|A) = 0.4, find P(A cap B) and P(A|B).",
+          "answer": "P(A cap B) = P(A)*P(B|A) = 0.8 * 0.4 = 0.32. P(A|B) = P(A cap B)/P(B) = 0.32 / 0.5 = 0.64."
+        }
+      ]
+    }
+  ]
+}

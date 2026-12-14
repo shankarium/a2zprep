@@ -4343,16 +4343,18 @@ def build_school():
                 cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
         else:
             cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
+    for c in (11, 12):
+        cells += f'<div><h3>Class {c} ({"Plus One" if c == 11 else "Plus Two"})</h3><p class="small" style="margin:6px 0 2px"><b>CBSE and Kerala</b></p><a href="/school/class-{c}/#physics">Physics →</a><a href="/school/class-{c}/#chemistry">Chemistry →</a><a href="/school/class-{c}/#maths">Maths →</a><a href="/school/class-{c}/#biology">Biology →</a><a href="/school/class-{c}/#computer-science-kerala">Computer Science →</a></div>'
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">School · Class 6 to 10</p><h1>Learn each chapter, then practise until it sticks</h1>
+<div><p class="eyebrow">School · Class 6 to 12</p><h1>Learn each chapter, then practise until it sticks</h1>
 <p class="lead">Short chapter lessons with diagrams that follow the new NCERT books (and the Kerala SCERT books for Class 10), and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
 <div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
 <div class="clsgrid">{cells}</div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
 <p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
 </div></section>'''
-    write('/school/', page('/school/', 'School: Class 6 to 10 Maths and Science Lessons and Practice | A2Z Prep', f'Free NCERT chapter lessons with diagrams, adaptive practice and step-by-step solutions for Class {live[0]} to {live[-1]} Maths and Science.', body, crumbs=[('/', 'Home'), ('/school/', 'School')], nav='/school/'))
+    write('/school/', page('/school/', 'School: Class 6 to 12 Maths and Science Lessons and Practice | A2Z Prep', f'Free NCERT chapter lessons with diagrams, adaptive practice and step-by-step solutions for Class {live[0]} to {live[-1]} Maths and Science.', body, crumbs=[('/', 'Home'), ('/school/', 'School')], nav='/school/'))
     for c, K in CL.items():
         C = f'/school/class-{c}/'
         SUBJ = {'maths': ('Maths', K['maths'], K['mjs'], K['mvar'], K['mbook']), 'science': ('Science', K['science'], K['sjs'], K['svar'], K['sbook'])}
@@ -4483,6 +4485,56 @@ BOARDPICK = ('<div class="bpick"><a href="/school/class-10/#maths"><b>CBSE (NCER
              '<a href="/school/kerala-class-10/"><b>Kerala SCERT (SSLC)</b><small>Maths, Physics, Chemistry, Biology lessons and SSLC model papers</small></a></div>')
 
 
+
+def build_senior():
+    """Class 11 and 12 science (Plus One / Plus Two): revision notes and exam-style questions per chapter."""
+    import sys as _s
+    SD = os.path.join(TOOLS, 'school'); _s.path.insert(0, SD)
+    import senior as SN
+    DATA = SN.load()
+    PLUS = {11: 'Plus One', 12: 'Plus Two'}
+    for c, subs in DATA.items():
+        C = f'/school/class-{c}/'
+        other = 12 if c == 11 else 11
+        tabs = ''.join(f'<a href="#{x["sl"]}">{e(x["name"])}</a>' for x in subs)
+        secs = ''
+        for x in subs:
+            rows = ''.join(f'<a href="{C}{x["sl"]}/{ch["sl"]}/"><span class="n">{ch["n"]}</span><b>{e(ch["t"])}</b><small>{len(ch["concepts"])} key ideas · {len(ch["qs"])} questions with answers</small></a>' for ch in x['chs'])
+            secs += f'<div><h2 id="{x["sl"]}">{e(x["name"])}</h2><p class="muted small">{e(x["note"])} · {len(x["chs"])} chapters</p><div class="chlist">{rows}</div></div>'
+        nq = sum(len(ch['qs']) for x in subs for ch in x['chs']); nch = sum(len(x['chs']) for x in subs)
+        faqs = [(f'Is this for CBSE or Kerala {PLUS[c]}?', f'Both. Physics, Chemistry, Maths and Biology follow the NCERT Class {c} books, which CBSE and the Kerala Higher Secondary (DHSE) both use. Computer Science has two versions: the Kerala SCERT textbook and the CBSE Python course (code 083).'),
+                ('Are these real previous-year questions?', 'No. They are exam-style questions of the kinds asked in board exams (1-mark, short answer, derivation, numerical, case-based), with full answers. For real past papers, use your board’s official website.'),
+                ('Is it free?', 'Yes. Everything is free and open, with no sign-up.')]
+        fq, fld = faq_block(faqs)
+        body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class {c} ({PLUS[c]}) · Science</p><h1>Class {c} Science: notes and exam questions</h1>'
+                f'<p class="lead">Chapter-wise revision notes, formulas, derivations and {nq} exam-style questions with answers for Class {c} Physics, Chemistry, Maths, Biology and Computer Science. For CBSE and Kerala {PLUS[c]} students.</p>'
+                f'<p class="small">Also: <a href="/school/class-{other}/">Class {other} science</a> · <a href="/school/">All classes</a></p></div>'
+                f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
+                '<div class="panel"><h2>How to use these notes</h2><ul class="clean" style="margin-top:8px"><li>Read the chapter in your textbook first. These notes are for quick revision before tests, not a replacement.</li><li>Learn the formulas and derivations, then answer the questions without looking. Open each answer only after you try.</li><li>Check your board’s latest syllabus: chapters dropped or added by NCERT, CBSE or SCERT Kerala change from year to year.</li></ul></div>'
+                f'{fq}<div data-share="Free Class {c} science notes and exam questions: https://www.a2zprep.in{C}" data-lead="Share with your classmates."></div></div></section>')
+        write(C, page(C, f'Class {c} ({PLUS[c]}) Physics, Chemistry, Maths, Biology Notes and Questions | A2Z Prep',
+                      f'Free Class {c} science revision notes, formulas, derivations and {nq} exam-style questions with answers across {nch} chapters, for CBSE and Kerala {PLUS[c]}.',
+                      body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}')], jsonld=[fld], nav='/school/'))
+        for x in subs:
+            chs = x['chs']
+            for i, ch in enumerate(chs):
+                path = f'{C}{x["sl"]}/{ch["sl"]}/'
+                prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
+                nav_ = '<div class="chnav">' + (f'<a href="{C}{x["sl"]}/{prv["sl"]}/">← {prv["n"]}. {e(prv["t"])}</a>' if prv else '<span></span>') + (f'<a href="{C}{x["sl"]}/{nxt["sl"]}/">{nxt["n"]}. {e(nxt["t"])} →</a>' if nxt else f'<a href="{C}#{x["sl"]}">All {e(x["name"])} chapters →</a>') + '</div>'
+                inner, toc = SN.chapter_html(ch, x['code'])
+                chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)
+                part = f' · {e(ch["part"])}' if ch['part'] else ''
+                body = (f'<section><div class="wrap lesson-sec sub-science senior"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{ch["n"]}</div><div class="ch-t">'
+                        f'<p class="ch-e">Class {c} · {e(x["name"])}{part}</p><h1>{e(ch["t"])}</h1>'
+                        f'<p class="ch-m"><span>📘 {len(ch["concepts"])} key ideas</span><span>📝 {len(ch["qs"])} questions with answers</span></p></div></div>'
+                        f'<nav class="ctoc" aria-label="On this page">{chips}</nav>{inner}'
+                        f'<p class="small muted src">Follows the chapter “{e(ch["t"])}” of the {e(x["note"])}. Notes and questions are for revision; check your current syllabus.</p>'
+                        f'<div data-share="Class {c} {e(x["name"])}: {e(ch["t"])} notes and questions https://www.a2zprep.in{path}" data-lead="Share this chapter with your classmates."></div>{nav_}</div></section>')
+                write(path, page(path, f'Class {c} {x["name"]}: {ch["t"]} Notes and Questions | A2Z Prep',
+                                 f'Class {c} {x["name"]} chapter {ch["n"]}, {ch["t"]}: key ideas, formulas and {len(ch["qs"])} exam-style questions with answers.',
+                                 body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}'), (path, ch['t'])], nav='/school/'))
+
+
 def build_papers():
     """Full board model papers (CBSE Class 10 and Kerala SSLC) with answers, timer and show-all toggle."""
     import sys as _s
@@ -4572,6 +4624,6 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     build_meta()
     print(f'Built {len(PAGES)} pages')

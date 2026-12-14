@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "class": "Class 11",
+    "stream": "Science",
+    "subject": "Computer Science (Code 083 - Python)",
+    "board": "NCERT / CBSE",
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "theory": 70,
+      "practical": 30,
+      "total": 100
+    }
+  },
+  "units": [
+    {
+      "unit_number": 1,
+      "unit_title": "Computer Systems and Organisation",
+      "marks_weightage": 10,
+      "concepts": [
+        {
+          "topic": "Basic Computer Organisation, Memory, and OS",
+          "explanation": "CPU (ALU, CU), Memory units (Bit, Byte, KB, MB, GB, TB, PB), Primary/Cache/Secondary memory. OS functions: process, memory, file, and device management. Language translators: Assembler, Compiler, Interpreter.",
+          "key_points": [
+            "1 KB = 1024 Bytes."
+          ]
+        },
+        {
+          "topic": "Boolean Logic, Number Systems, and Encoding",
+          "explanation": "Gates: NOT, AND, OR, NAND, NOR, XOR. De Morgan's Laws: (A+B)' = A'.B', (A.B)' = A'+B'. Binary, Octal, Decimal, Hexadecimal conversions. Encoding: ASCII, ISCII, Unicode (UTF-8, UTF-32).",
+          "key_points": [
+            "UTF-8 is variable-length Unicode encoding."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Convert (110110)_2 to Decimal and Hexadecimal.",
+          "answer": "Decimal: 32 + 16 + 0 + 4 + 2 + 0 = 54. Hexadecimal: 0011 0110 -> (36)_16."
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "unit_title": "Computational Thinking and Programming - I (Python)",
+      "marks_weightage": 45,
+      "concepts": [
+        {
+          "topic": "Python Basics, Data Types, and Control Flow",
+          "explanation": "Tokens (keywords, identifiers, literals, operators, punctuators). Mutable types (list, dict) vs Immutable types (int, float, str, tuple). Conditional statements: if, if-elif-else. Loops: for (with range()), while, break, continue.",
+          "key_points": [
+            "Indentation defines code blocks in Python."
+          ]
+        },
+        {
+          "topic": "Strings, Lists, Tuples, Dictionaries, and Modules",
+          "explanation": "Strings: slicing s[start:stop:step], methods (upper, split, join, find). Lists: append, extend, insert, pop, remove, sort. Tuples: immutable sequences. Dictionaries: key-value pairs (keys(), values(), items(), get()). Modules: math, random, statistics.",
+          "key_points": [
+            "Dictionary keys must be immutable."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Distinguish between a Python List and a Tuple.",
+          "answer": "Lists are mutable (can be modified in place, enclosed in []), whereas Tuples are immutable (cannot be modified after creation, enclosed in ())."
+        },
+        {
+          "marks": 3,
+          "question": "Write a Python program to count vowels in a user-entered string.",
+          "answer": "s = input('Enter string: '); count = sum(1 for ch in s.lower() if ch in 'aeiou'); print('Vowels:', count)"
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "unit_title": "Society, Law, and Ethics",
+      "marks_weightage": 15,
+      "concepts": [
+        {
+          "topic": "Digital Footprints, Cyber Crime, IPR, and E-Waste",
+          "explanation": "Active vs passive digital footprints. IPR: Copyright, Patent, Trademark; Plagiarism; FOSS licenses (GPL, MIT). Cyber crimes: Hacking, Phishing, Cyberbullying, Ransomware. IT Act 2000. E-waste management (reduce, reuse, recycle).",
+          "key_points": [
+            "Always cite sources to avoid plagiarism."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "What is the difference between active and passive digital footprints?",
+          "answer": "Active digital footprints are data users intentionally share (posts, emails), while passive footprints are collected without explicit action (cookies, browsing history, IP logs)."
+        }
+      ]
+    }
+  ]
+}

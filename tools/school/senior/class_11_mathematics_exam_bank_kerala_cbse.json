@@ -1,0 +1,769 @@
+{
+  "metadata": {
+    "class": "Class 11 (Kerala Plus One)",
+    "subject": "Mathematics",
+    "purpose": "Comprehensive Exam Question Bank with Elaborate Solutions (6 Exam Patterns per Chapter)",
+    "boards": [
+      "Kerala DHSE (Annual, Model, Improvement, Christmas)",
+      "CBSE / NCERT (Annual, SQP)"
+    ]
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Sets",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Set Builder Form",
+          "question": "Write the set A = {1, 4, 9, 16, 25} in set-builder form.",
+          "detailed_answer": "A = {x : x = n^2, where n in N and 1 <= n <= 5}."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Subsets & Power Set",
+          "question": "If A = {1, 2, 3}, find the number of subsets of A and write its proper subsets.",
+          "detailed_answer": "Total subsets = 2^3 = 8. Proper subsets (excluding A itself): {}, {1}, {2}, {3}, {1,2}, {1,3}, {2,3} (7 proper subsets)."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Set Operations",
+          "question": "Let U = {1,2,3,4,5,6}, A = {2,3}, B = {3,4,5}. Verify De Morgan's Law: (A U B)' = A' cap B'.",
+          "detailed_answer": "A U B = {2,3,4,5} => (A U B)' = {1,6}. A' = {1,4,5,6}, B' = {1,2,6} => A' cap B' = {1,6}. Thus (A U B)' = A' cap B'."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Venn Diagram Word Problem",
+          "question": "In a group of 70 people, 37 like coffee, 52 like tea, and each person likes at least one. How many like both coffee and tea?",
+          "detailed_answer": "n(C U T) = n(C) + n(T) - n(C cap T) => 70 = 37 + 52 - n(C cap T) => n(C cap T) = 89 - 70 = 19."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Survey Application",
+          "question": "In a survey of 600 students, 150 took tea, 225 took coffee, and 100 took both. Find how many students took neither tea nor coffee.",
+          "detailed_answer": "n(T U C) = 150 + 225 - 100 = 275. Neither = 600 - 275 = 325 students."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Intervals",
+          "question": "Write {x : x in R, -4 < x <= 6} as an interval and find its length.",
+          "detailed_answer": "Interval: (-4, 6]. Length = 6 - (-4) = 10."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Relations and Functions",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Cartesian Product",
+          "question": "If A x B = {(a, x), (a, y), (b, x), (b, y)}, find A and B.",
+          "detailed_answer": "A = {a, b}, B = {x, y}."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Number of Relations",
+          "question": "Let A = {1, 2} and B = {3, 4}. Find the number of relations from A to B.",
+          "detailed_answer": "n(A) = 2, n(B) = 2 => n(A x B) = 4. Total relations = 2^4 = 16."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Domain & Range",
+          "question": "Find the domain and range of the real function f(x) = -|x|.",
+          "detailed_answer": "Domain = R (all real numbers). Since |x| >= 0, -|x| <= 0, so Range = (-infinity, 0]."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Function Evaluation",
+          "question": "A relation R on A = {1,2,...,14} is defined by R = {(x, y) : 3x - y = 0}. Write R in roster form and find its domain, codomain, and range.",
+          "detailed_answer": "y = 3x => R = {(1,3), (2,6), (3,9), (4,12)}. Domain = {1,2,3,4}; Codomain = {1,2,...,14}; Range = {3,6,9,12}."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Rational Function Domain/Range",
+          "question": "Find the domain and range of f(x) = (x - 2) / (3 - x).",
+          "detailed_answer": "Denominator != 0 => x != 3, so Domain = R - {3}. Let y = (x-2)/(3-x) => 3y - xy = x - 2 => x(1+y) = 3y + 2 => x = (3y+2)/(1+y). Defined for y != -1, so Range = R - {-1}."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Algebra of Functions",
+          "question": "If f(x) = x^2 and g(x) = 2x + 1, find (f + g)(x) and (f/g)(x).",
+          "detailed_answer": "(f + g)(x) = x^2 + 2x + 1 = (x + 1)^2. (f/g)(x) = x^2 / (2x + 1), for x != -1/2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Trigonometric Functions",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Radian Measure",
+          "question": "Convert 40 degrees 20 minutes into radian measure.",
+          "detailed_answer": "40 deg 20' = 40 + 20/60 = 121/3 degrees. In radians: (121/3) * (pi/180) = 121*pi / 540 rad."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Trigonometric Values",
+          "question": "Find the value of sin(31*pi / 3).",
+          "detailed_answer": "31*pi/3 = 10*pi + pi/3. Since sin(2n*pi + theta) = sin(theta), sin(31*pi/3) = sin(pi/3) = sqrt(3)/2."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Trigonometric Identities",
+          "question": "Prove that cos(3*pi/4 + x) - cos(3*pi/4 - x) = -sqrt(2) sin(x).",
+          "detailed_answer": "Using cos(A+B) - cos(A-B) = -2 sin A sin B: LHS = -2 sin(3*pi/4) sin(x) = -2 * (1/sqrt(2)) * sin(x) = -sqrt(2) sin(x)."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Quadrant Problem",
+          "question": "If cos x = -3/5 and x lies in the 3rd quadrant, find the values of sin x and tan x.",
+          "detailed_answer": "In Q3, sin x < 0 and tan x > 0. sin x = -sqrt(1 - 9/25) = -4/5. tan x = sin x / cos x = (-4/5)/(-3/5) = 4/3."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Multiple Angle Proof",
+          "question": "Prove that cos(6x) = 32 cos^6(x) - 48 cos^4(x) + 18 cos^2(x) - 1.",
+          "detailed_answer": "cos(6x) = cos(2*3x) = 2 cos^2(3x) - 1 = 2*(4 cos^3 x - 3 cos x)^2 - 1 = 2*(16 cos^6 x - 24 cos^4 x + 9 cos^2 x) - 1 = 32 cos^6 x - 48 cos^4 x + 18 cos^2 x - 1."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Half-Angle Formula",
+          "question": "If tan x = -4/3 and x is in Q2, find sin(x/2) and cos(x/2).",
+          "detailed_answer": "In Q2, pi/2 < x < pi => pi/4 < x/2 < pi/2 (Q1, both positive). cos x = -3/5. sin(x/2) = sqrt((1 - cos x)/2) = sqrt((1 + 3/5)/2) = sqrt(4/5) = 2/sqrt(5). cos(x/2) = sqrt((1 + cos x)/2) = 1/sqrt(5)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Complex Numbers and Quadratic Equations",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Powers of i",
+          "question": "Express i^(-39) in the form a + ib.",
+          "detailed_answer": "i^(-39) = 1 / i^39 = 1 / (i^36 * i^3) = 1 / (-i) = i / (-i^2) = i = 0 + 1i."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Multiplicative Inverse",
+          "question": "Find the multiplicative inverse of 4 - 3i.",
+          "detailed_answer": "z^-1 = (4 + 3i) / (4^2 + (-3)^2) = (4 + 3i) / 25 = 4/25 + (3/25)i."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Modulus & Conjugate",
+          "question": "If (x + iy)^3 = u + iv, show that u/x + v/y = 4(x^2 - y^2).",
+          "detailed_answer": "(x + iy)^3 = (x^3 - 3xy^2) + i(3x^2y - y^3). Thus u = x(x^2 - 3y^2) => u/x = x^2 - 3y^2; v = y(3x^2 - y^2) => v/y = 3x^2 - y^2. Adding: u/x + v/y = 4x^2 - 4y^2 = 4(x^2 - y^2)."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Standard Form",
+          "question": "Express [(3 + i*sqrt(5))(3 - i*sqrt(5))] / [(sqrt(3) + i*sqrt(2)) - (sqrt(3) - i*sqrt(2))] in a + ib form.",
+          "detailed_answer": "Numerator = 9 - (-5) = 14. Denominator = 2*i*sqrt(2). Ratio = 14 / (2*i*sqrt(2)) = 7 / (i*sqrt(2)) = -7*i*sqrt(2)/2 = 0 - (7*sqrt(2)/2)i."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Modulus Proof",
+          "question": "If alpha and beta are different complex numbers with |beta| = 1, find |(beta - alpha) / (1 - alpha_bar * beta)|.",
+          "detailed_answer": "Square the modulus: |(beta - alpha)/(1 - alpha_bar*beta)|^2 = [(beta - alpha)(beta_bar - alpha_bar)] / [(1 - alpha_bar*beta)(1 - alpha*beta_bar)] = [|beta|^2 - alpha*beta_bar - alpha_bar*beta + |alpha|^2] / [1 - alpha*beta_bar - alpha_bar*beta + |alpha|^2*|beta|^2]. Since |beta|^2 = 1, numerator = denominator, so modulus = 1."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Square Root / Modulus",
+          "question": "Find the modulus of (1 + i)/(1 - i) - (1 - i)/(1 + i).",
+          "detailed_answer": "(1+i)/(1-i) = i, and (1-i)/(1+i) = -i. Difference = i - (-i) = 2i. Modulus |2i| = 2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Linear Inequalities",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Integer Solutions",
+          "question": "Solve 24x < 100 when x is a natural number.",
+          "detailed_answer": "x < 100/24 = 4.166. Natural numbers: {1, 2, 3, 4}."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Real Solutions",
+          "question": "Solve (2x - 1)/3 >= (3x - 2)/4 - (2 - x)/5 for real x.",
+          "detailed_answer": "Multiply by LCM 60: 20(2x-1) >= 15(3x-2) - 12(2-x) => 40x - 20 >= 45x - 30 - 24 + 12x => 40x - 20 >= 57x - 54 => 34 >= 17x => x <= 2. Solution: (-infinity, 2]."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Word Problem",
+          "question": "Ravi obtained 70 and 75 marks in first two unit tests. Find the minimum marks he should get in the third test to have an average of at least 60 marks.",
+          "detailed_answer": "(70 + 75 + x)/3 >= 60 => 145 + x >= 180 => x >= 35. Minimum marks = 35."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Consecutive Odd Integers",
+          "question": "Find all pairs of consecutive odd positive integers both of which are smaller than 10 such that their sum is more than 11.",
+          "detailed_answer": "Let pair be x, x+2. Conditions: x + 2 < 10 => x < 8, and 2x + 2 > 11 => x > 4.5. Odd integers between 4.5 and 8 are 5, 7. Pairs: (5, 7) and (7, 9)."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Acid Solution Mixture",
+          "question": "How many litres of water will have to be added to 1125 litres of the 45% solution of acid so that the resulting mixture will contain more than 25% but less than 30% acid content?",
+          "detailed_answer": "Let x L water be added. Acid = 0.45 * 1125 = 506.25 L. Total volume = 1125 + x. 0.25(1125 + x) < 506.25 < 0.30(1125 + x). Solving left: 281.25 + 0.25x < 506.25 => x < 900. Solving right: 506.25 < 337.5 + 0.30x => x > 562.5. Thus 562.5 < x < 900 litres."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "IQ Inequality",
+          "question": "IQ = (MA/CA) * 100. If 80 <= IQ <= 140 for a group of 12-year-old children, find the range of their mental age (MA).",
+          "detailed_answer": "80 <= (MA/12)*100 <= 140 => 9.6 <= MA <= 16.8 years."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Permutations and Combinations",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Factorial",
+          "question": "Compute 8! / (6! * 2!).",
+          "detailed_answer": "(8 * 7 * 6!) / (6! * 2) = 56 / 2 = 28."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Permutations with Repetition",
+          "question": "Find the number of different 8-letter arrangements that can be made from the letters of the word DAUGHTER so that all vowels occur together.",
+          "detailed_answer": "Vowels (A, U, E) as 1 block + 5 consonants (D, G, H, T, R) = 6 objects. Arrangements = 6! * 3! = 720 * 6 = 4320."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "nCr Property",
+          "question": "If nC8 = nC2, find nC2.",
+          "detailed_answer": "nC8 = nC2 => n = 8 + 2 = 10. Thus 10C2 = (10 * 9) / 2 = 45."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Committee Formation",
+          "question": "A committee of 3 persons is to be constituted from 2 men and 3 women. In how many ways can this be done so that the committee consists of 1 man and 2 women?",
+          "detailed_answer": "2C1 * 3C2 = 2 * 3 = 6 ways."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Word Arrangements (MISSISSIPPI)",
+          "question": "In how many ways can the letters of the word PERMUTATIONS be arranged if (a) words start with P and end with S, (b) vowels are all together?",
+          "detailed_answer": "12 letters (T occurs twice). (a) Fix P and S; remaining 10 letters with 2 T's: 10! / 2! = 1,814,400. (b) 5 vowels (E,U,A,I,O) together as 1 unit + 7 consonants = 8 units (with 2 T's): (8!/2!) * 5! = 20160 * 120 = 2,419,200."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Chord & Triangle Counting",
+          "question": "How many chords can be drawn through 21 points on a circle?",
+          "detailed_answer": "A chord requires 2 points: 21C2 = (21 * 20) / 2 = 210 chords."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Binomial Theorem",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Number of Terms",
+          "question": "How many terms are there in the expansion of (2x - 3y)^9?",
+          "detailed_answer": "n + 1 = 9 + 1 = 10 terms."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Numerical Evaluation",
+          "question": "Using binomial theorem, evaluate (101)^4.",
+          "detailed_answer": "(100 + 1)^4 = 4C0(100)^4 + 4C1(100)^3(1) + 4C2(100)^2(1) + 4C3(100)(1) + 4C4(1) = 10^8 + 4*10^6 + 6*10^4 + 400 + 1 = 104,060,401."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Divisibility Proof",
+          "question": "Using binomial theorem, show that 9^(n+1) - 8n - 9 is divisible by 64 for all positive integers n.",
+          "detailed_answer": "9^(n+1) = (1 + 8)^(n+1) = 1 + (n+1)*8 + (n+1)C2 * 8^2 + ... = 1 + 8n + 8 + 64*k = 8n + 9 + 64*k. Thus 9^(n+1) - 8n - 9 = 64*k, divisible by 64."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Comparison",
+          "question": "Which is larger: (1.01)^1000000 or 10,000?",
+          "detailed_answer": "(1 + 0.01)^1000000 = 1 + 1000000*(0.01) + positive terms = 1 + 10,000 + positive terms > 10,000."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Binomial Expression Simplification",
+          "question": "Evaluate (a + b)^4 - (a - b)^4, and hence evaluate (sqrt(3) + sqrt(2))^4 - (sqrt(3) - sqrt(2))^4.",
+          "detailed_answer": "(a+b)^4 - (a-b)^4 = 2*[4C1 a^3 b + 4C3 a b^3] = 8ab(a^2 + b^2). Putting a = sqrt(3), b = sqrt(2): 8*sqrt(6)*(3 + 2) = 40*sqrt(6)."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Pascal's Triangle / Expansion",
+          "question": "Expand (1 - 2x)^5.",
+          "detailed_answer": "1 - 10x + 40x^2 - 80x^3 + 80x^4 - 32x^5."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Sequences and Series",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Geometric Mean",
+          "question": "Find the geometric mean of 4 and 9.",
+          "detailed_answer": "GM = sqrt(4 * 9) = sqrt(36) = 6."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "GP Term",
+          "question": "Which term of the GP 2, 2*sqrt(2), 4, ... is 128?",
+          "detailed_answer": "a = 2, r = sqrt(2). a_n = 2 * (sqrt(2))^(n-1) = 128 => (sqrt(2))^(n-1) = 64 = 2^6 = (sqrt(2))^12 => n - 1 = 12 => n = 13."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Inserting GMs",
+          "question": "Insert 3 numbers between 1 and 256 so that the resulting sequence is a GP.",
+          "detailed_answer": "1, G1, G2, G3, 256 => a = 1, a_5 = 256 = r^4 => r = +-4. Numbers: 4, 16, 64 (for r=4) or -4, 16, -64 (for r=-4)."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Sum of Special Series",
+          "question": "Find the sum of the sequence 7, 77, 777, 7777, ... to n terms.",
+          "detailed_answer": "S_n = (7/9)*[9 + 99 + 999 + ...] = (7/9)*[(10-1) + (10^2-1) + ... + (10^n-1)] = (7/9)*[10*(10^n - 1)/9 - n]."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "AM & GM Relation",
+          "question": "If AM and GM of two positive numbers a and b are 10 and 8 respectively, find the numbers.",
+          "detailed_answer": "(a+b)/2 = 10 => a + b = 20. sqrt(ab) = 8 => ab = 64. Quadratic: x^2 - 20x + 64 = 0 => (x - 16)(x - 4) = 0. Numbers are 16 and 4."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Infinite GP",
+          "question": "Find the sum to infinity of 1, 1/3, 1/9, 1/27, ...",
+          "detailed_answer": "a = 1, r = 1/3. S_inf = a / (1 - r) = 1 / (1 - 1/3) = 3/2."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Straight Lines",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Slope",
+          "question": "Find the slope of the line making an angle of 135 degrees with the positive x-axis.",
+          "detailed_answer": "m = tan(135 deg) = -1."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Collinearity",
+          "question": "Using slopes, check whether points (1, 2), (3, 6), and (5, 10) are collinear.",
+          "detailed_answer": "Slope AB = (6-2)/(3-1) = 2. Slope BC = (10-6)/(5-3) = 2. Since slopes are equal and B is common, points are collinear."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Intercept Form",
+          "question": "Find the equation of the line that cuts off equal intercepts on the coordinate axes and passes through (2, 3).",
+          "detailed_answer": "x/a + y/a = 1 => x + y = a. Passing through (2, 3): 2 + 3 = a => a = 5. Equation: x + y = 5."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Distance Between Parallel Lines",
+          "question": "Find the distance between parallel lines 3x - 4y + 7 = 0 and 3x - 4y + 5 = 0.",
+          "detailed_answer": "d = |C1 - C2| / sqrt(A^2 + B^2) = |7 - 5| / sqrt(3^2 + (-4)^2) = 2 / 5 = 0.4 units."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Foot of Perpendicular",
+          "question": "Find the coordinates of the foot of the perpendicular from (-1, 3) to the line 3x - 4y - 16 = 0.",
+          "detailed_answer": "(x - x1)/A = (y - y1)/B = -(Ax1 + By1 + C)/(A^2 + B^2). (x + 1)/3 = (y - 3)/(-4) = -(3(-1) - 4(3) - 16)/(9 + 16) = 31/25. Thus x = 3*(31/25) - 1 = 68/25; y = -4*(31/25) + 3 = -49/25."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Angle Between Lines",
+          "question": "If the angle between two lines is pi/4 and slope of one line is 1/2, find the slope of the other line.",
+          "detailed_answer": "tan(pi/4) = |(m - 1/2)/(1 + m/2)| = 1 => m - 1/2 = +-(1 + m/2). Solving gives m = 3 or m = -1/3."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Conic Sections",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Circle",
+          "question": "Find the centre and radius of the circle (x + 5)^2 + (y - 3)^2 = 36.",
+          "detailed_answer": "Centre = (-5, 3), Radius = sqrt(36) = 6."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Parabola",
+          "question": "Find the equation of the parabola with vertex (0,0) and focus (0, -2).",
+          "detailed_answer": "Focus is on negative y-axis with a = 2. Equation: x^2 = -4ay => x^2 = -8y."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Ellipse",
+          "question": "Find the coordinates of foci, vertices, and eccentricity of x^2/36 + y^2/16 = 1.",
+          "detailed_answer": "a = 6, b = 4, c = sqrt(36 - 16) = sqrt(20) = 2*sqrt(5). Foci: (+-2*sqrt(5), 0); Vertices: (+-6, 0); Eccentricity e = c/a = sqrt(5)/3."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Hyperbola",
+          "question": "Find the foci, eccentricity, and latus rectum of 9y^2 - 4x^2 = 36.",
+          "detailed_answer": "Divide by 36: y^2/4 - x^2/9 = 1 (vertical hyperbola). a = 2, b = 3, c = sqrt(4 + 9) = sqrt(13). Foci: (0, +-sqrt(13)); e = sqrt(13)/2; Latus rectum = 2b^2/a = 18/2 = 9."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Circle Through Points",
+          "question": "Find the equation of the circle passing through (4, 1) and (6, 5) whose centre is on the line 4x + y = 16.",
+          "detailed_answer": "Let centre be (h, k). 4h + k = 16. Equating squared radii: (h-4)^2 + (k-1)^2 = (h-6)^2 + (k-5)^2 => 4h + 8k = 44 => h + 2k = 11. Solving gives h = 3, k = 4. r^2 = (3-4)^2 + (4-1)^2 = 10. Circle: (x-3)^2 + (y-4)^2 = 10."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "General Circle Equation",
+          "question": "Find centre and radius of x^2 + y^2 - 8x + 10y - 12 = 0.",
+          "detailed_answer": "2g = -8 => g = -4; 2f = 10 => f = 5; c = -12. Centre = (-g, -f) = (4, -5). Radius = sqrt(16 + 25 + 12) = sqrt(53)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Introduction to Three Dimensional Geometry",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Octants",
+          "question": "Name the octant in which the point (-3, 1, -2) lies.",
+          "detailed_answer": "Octant VI (x < 0, y > 0, z < 0)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Coordinate Planes",
+          "question": "What are the coordinates of a point in the XZ-plane?",
+          "detailed_answer": "(x, 0, z), since y-coordinate is zero in the XZ-plane."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Equidistant Point",
+          "question": "Find the equation of the set of points P that are equidistant from A(1, 2, 3) and B(3, 2, -1).",
+          "detailed_answer": "PA^2 = PB^2 => (x-1)^2 + (y-2)^2 + (z-3)^2 = (x-3)^2 + (y-2)^2 + (z+1)^2 => -2x + 1 - 6z + 9 = -6x + 9 + 2z + 1 => 4x - 8z = 0 => x - 2z = 0."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Right Triangle Verification",
+          "question": "Show that points P(0, 7, 10), Q(-1, 6, 6), and R(-4, 9, 6) are vertices of a right-angled isosceles triangle.",
+          "detailed_answer": "PQ^2 = 1 + 1 + 16 = 18; QR^2 = 9 + 9 + 0 = 18; PR^2 = 16 + 4 + 16 = 36. Since PQ = QR and PQ^2 + QR^2 = PR^2, it is a right-angled isosceles triangle."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Collinearity in 3D",
+          "question": "Verify that (-2, 3, 5), (1, 2, 3), and (7, 0, -1) are collinear.",
+          "detailed_answer": "AB = sqrt(9+1+4) = sqrt(14); BC = sqrt(36+4+16) = sqrt(56) = 2*sqrt(14); AC = sqrt(81+9+36) = sqrt(126) = 3*sqrt(14). Since AB + BC = AC, points are collinear."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Midpoint / Distance",
+          "question": "Find the distance of point P(3, -4, 5) from the x-axis.",
+          "detailed_answer": "Foot on x-axis is (3, 0, 0). Distance = sqrt(0 + (-4)^2 + 5^2) = sqrt(41)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Limits and Derivatives",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Polynomial Limit",
+          "question": "Evaluate lim_{x->1} (x^3 - x^2 + 1).",
+          "detailed_answer": "1^3 - 1^2 + 1 = 1."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Algebraic Limit",
+          "question": "Evaluate lim_{x->2} (x^2 - 4) / (x^3 - 8).",
+          "detailed_answer": "(x-2)(x+2) / [(x-2)(x^2+2x+4)] = (2+2) / (4+4+4) = 4/12 = 1/3."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Trigonometric Limit",
+          "question": "Evaluate lim_{x->0} (1 - cos x) / x^2.",
+          "detailed_answer": "Rewrite 1 - cos x = 2 sin^2(x/2). Limit = 2 * lim_{x->0} [sin(x/2) / (x/2)]^2 * (1/4) = 2 * 1 * (1/4) = 1/2."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Derivation",
+          "marks": 3,
+          "topic": "First Principle Derivative",
+          "question": "Find the derivative of f(x) = sin x from first principles.",
+          "detailed_answer": "f'(x) = lim_{h->0} [sin(x+h) - sin(x)]/h = lim_{h->0} [2 cos(x + h/2) sin(h/2)] / h = cos(x) * lim_{h->0} [sin(h/2)/(h/2)] = cos(x)."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Quotient Rule",
+          "question": "Find the derivative of f(x) = (x + cos x) / tan x.",
+          "detailed_answer": "f'(x) = [tan x * (1 - sin x) - (x + cos x) * sec^2(x)] / tan^2(x)."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Standard Limit",
+          "question": "Evaluate lim_{x->2} (x^5 - 32) / (x - 2).",
+          "detailed_answer": "Using lim_{x->a} (x^n - a^n)/(x - a) = n*a^(n-1): 5 * 2^4 = 5 * 16 = 80."
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title": "Statistics",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Range",
+          "question": "What is the relation between variance and standard deviation?",
+          "detailed_answer": "Standard deviation (sigma) is the positive square root of variance (sigma^2)."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Mean Deviation",
+          "question": "Find the mean deviation about the mean for: 4, 7, 8, 9, 10, 12, 13, 17.",
+          "detailed_answer": "Mean = 80 / 8 = 10. Deviations |x_i - 10|: 6, 3, 2, 1, 0, 2, 3, 7 (sum = 24). MD = 24 / 8 = 3."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Mean Deviation about Median",
+          "question": "Find the mean deviation about the median for: 3, 9, 5, 3, 12, 10, 18, 4, 7, 19, 21.",
+          "detailed_answer": "Sorted (11 items): 3, 3, 4, 5, 7, 9, 10, 12, 18, 19, 21. Median = 6th term = 9. Sum of |x_i - 9| = 6+6+5+4+2+0+1+3+9+10+12 = 58. MD = 58 / 11 = 5.27."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Variance & SD",
+          "question": "Find the variance and standard deviation for the first 10 multiples of 3: 3, 6, 9, ..., 30.",
+          "detailed_answer": "Mean = 3 * 5.5 = 16.5. Variance of 1..10 is (10^2 - 1)/12 = 99/12 = 8.25. Scaling by 3 multiplies variance by 3^2 = 9: Variance = 9 * 8.25 = 74.25; SD = sqrt(74.25) ≈ 8.62."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Grouped Data Variance",
+          "question": "Calculate mean and variance for data: x_i = [6, 10, 14, 18, 24, 28, 30], f_i = [2, 4, 7, 12, 8, 4, 3].",
+          "detailed_answer": "N = 40. sum(f_i x_i) = 12 + 40 + 98 + 216 + 192 + 112 + 90 = 760 => Mean = 760/40 = 19. sum(f_i (x_i - 19)^2) = 2(169)+4(81)+7(25)+12(1)+8(25)+4(81)+3(121) = 338+324+175+12+200+324+363 = 1736. Variance = 1736/40 = 43.4."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Variance Scaling",
+          "question": "If each observation of a data set with variance 4 is multiplied by 3, what is the new variance?",
+          "detailed_answer": "New variance = 3^2 * 4 = 36."
+        }
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "chapter_title": "Probability",
+      "exam_questions": [
+        {
+          "exam_source": "Kerala DHSE Annual Exam",
+          "question_type": "Very Short Answer",
+          "marks": 1,
+          "topic": "Sample Space",
+          "question": "A coin is tossed three times. How many elements are in the sample space?",
+          "detailed_answer": "2^3 = 8 outcomes."
+        },
+        {
+          "exam_source": "Kerala DHSE Model Exam",
+          "question_type": "Short Answer",
+          "marks": 2,
+          "topic": "Mutually Exclusive Events",
+          "question": "Two dice are thrown. Find the probability of getting a sum of 8.",
+          "detailed_answer": "Total outcomes = 36. Favourable: (2,6), (3,5), (4,4), (5,3), (6,2) -> 5 outcomes. P = 5/36."
+        },
+        {
+          "exam_source": "Kerala DHSE Improvement Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Addition Theorem",
+          "question": "If P(A) = 0.54, P(B) = 0.69, and P(A cap B) = 0.35, find P(A U B) and P(A' cap B').",
+          "detailed_answer": "P(A U B) = 0.54 + 0.69 - 0.35 = 0.88. P(A' cap B') = 1 - P(A U B) = 1 - 0.88 = 0.12."
+        },
+        {
+          "exam_source": "Kerala DHSE Christmas Exam",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Card Problem",
+          "question": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability that the card is (a) a diamond, (b) not an ace.",
+          "detailed_answer": "(a) 13/52 = 1/4. (b) 1 - 4/52 = 48/52 = 12/13."
+        },
+        {
+          "exam_source": "CBSE Annual Exam",
+          "question_type": "Long Answer",
+          "marks": 4,
+          "topic": "Combinations in Probability",
+          "question": "A bag contains 9 discs of which 4 are red, 3 are blue, and 2 are yellow. A disc is drawn at random. Find the probability that it is (a) red, (b) not blue, (c) either red or blue.",
+          "detailed_answer": "(a) 4/9. (b) 1 - 3/9 = 6/9 = 2/3. (c) (4 + 3)/9 = 7/9."
+        },
+        {
+          "exam_source": "CBSE Sample Paper",
+          "question_type": "Short Answer",
+          "marks": 3,
+          "topic": "Word Probability",
+          "question": "Three letters are dictated to 3 persons and an envelope is addressed to each. If letters are inserted at random, find the probability that at least one letter goes into its right envelope.",
+          "detailed_answer": "Total ways = 3! = 6. Derangements (0 right) = 2 ways. At least one right = 6 - 2 = 4 ways => P = 4/6 = 2/3."
+        }
+      ]
+    }
+  ]
+}

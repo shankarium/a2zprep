@@ -1,0 +1,418 @@
+{
+  "metadata": {
+    "class": "Class 11 (Kerala Plus One)",
+    "stream": "Science",
+    "subject": "Chemistry",
+    "boards": [
+      "Kerala DHSE (SCERT)",
+      "NCERT / CBSE"
+    ],
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "kerala_dhse": {
+        "theory_te": 60,
+        "ce": 20,
+        "practical": 20,
+        "total": 100,
+        "duration_hours": 2
+      },
+      "ncert_cbse": {
+        "theory": 70,
+        "practical": 30,
+        "total": 100,
+        "duration_hours": 3
+      }
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Some Basic Concepts of Chemistry",
+      "kerala_dhse_marks_weightage": 6,
+      "concepts": [
+        {
+          "topic": "Laws of Chemical Combination",
+          "explanation": "Law of Conservation of Mass (matter is neither created nor destroyed), Law of Definite Proportions (a given compound always contains the same elements in the same fixed proportion by mass), Law of Multiple Proportions (when two elements form more than one compound, masses of one element combining with a fixed mass of the other are in small whole-number ratios), Gay-Lussac's Law of Gaseous Volumes, and Avogadro's Law.",
+          "key_points": [
+            "Avogadro's constant N_A = 6.022 x 10^23 mol^-1.",
+            "1 mole of any gas at STP (273.15 K, 1 bar) occupies 22.7 L (22.4 L at 1 atm)."
+          ]
+        },
+        {
+          "topic": "Mole Concept, Empirical Formula, and Stoichiometry",
+          "explanation": "Mole (n) = given mass / molar mass = number of particles / N_A. Empirical formula represents the simplest whole-number ratio of atoms in a compound; Molecular formula = n * (Empirical formula), where n = Molar mass / Empirical formula mass. Limiting reagent is the reactant completely consumed first, determining the maximum product yield.",
+          "key_points": [
+            "Molarity (M) = moles of solute / volume of solution in L (temperature dependent).",
+            "Molality (m) = moles of solute / mass of solvent in kg (temperature independent)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Molarity",
+          "formula": "M = (w_B * 1000) / (M_B * V_mL)",
+          "unit": "mol/L"
+        },
+        {
+          "name": "Molality",
+          "formula": "m = (w_B * 1000) / (M_B * w_A_grams)",
+          "unit": "mol/kg"
+        },
+        {
+          "name": "Mass percentage",
+          "formula": "(mass of solute / mass of solution) * 100",
+          "unit": "%"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 1,
+          "source": "Kerala DHSE",
+          "question": "Why is molality preferred over molarity in expressing concentration?",
+          "answer": "Molality depends on the mass of solvent, which does not change with temperature, whereas molarity depends on volume, which varies with temperature."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "A compound contains 4.07% hydrogen, 24.27% carbon and 71.65% chlorine. Its molar mass is 98.96 g/mol. Find its empirical and molecular formulas.",
+          "answer": "Moles ratio: C = 24.27/12 = 2.02; H = 4.07/1 = 4.07; Cl = 71.65/35.5 = 2.02. Dividing by 2.02 gives C:H:Cl = 1:2:1. Empirical formula = CH2Cl (mass = 12 + 2 + 35.5 = 49.5 g/mol). n = 98.96 / 49.5 = 2. Molecular formula = C2H4Cl2."
+        },
+        {
+          "marks": 4,
+          "source": "Kerala DHSE / NCERT",
+          "question": "50.0 kg of N2(g) and 10.0 kg of H2(g) are mixed to produce NH3(g). Identify the limiting reagent and calculate the mass of NH3 formed.",
+          "answer": "N2 + 3H2 -> 2NH3. Moles of N2 = 50000/28 = 1785.7 mol; Moles of H2 = 10000/2 = 5000 mol. 1785.7 mol N2 requires 3 * 1785.7 = 5357.1 mol H2, which is more than 5000 mol available. Thus H2 is the limiting reagent. Moles of NH3 formed = (2/3) * 5000 = 3333.3 mol. Mass = 3333.3 * 17 = 56,666 g ≈ 56.67 kg."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Structure of Atom",
+      "kerala_dhse_marks_weightage": 7,
+      "concepts": [
+        {
+          "topic": "Bohr's Model of Atom and Hydrogen Spectrum",
+          "explanation": "Electrons revolve in stationary circular orbits where angular momentum is quantized: mvr = n*h/(2*pi). Energy of nth orbit in H-atom: E_n = -13.6 / n^2 eV (or -2.18 x 10^-18 / n^2 J). Spectral series: Lyman (UV, n1=1), Balmer (Visible, n1=2), Paschen (IR, n1=3), Brackett (n1=4), Pfund (n1=5).",
+          "key_points": [
+            "Rydberg formula: 1/lambda = R_H * (1/n1^2 - 1/n2^2), R_H = 109677 cm^-1."
+          ]
+        },
+        {
+          "topic": "Quantum Mechanical Model and Quantum Numbers",
+          "explanation": "de Broglie wavelength: lambda = h / (mv). Heisenberg's Uncertainty Principle: dx * dp >= h / (4*pi). Four quantum numbers specify an electron: Principal (n: shell/energy), Azimuthal (l: 0 to n-1, subshell shape), Magnetic (m_l: -l to +l, orbital orientation), Spin (m_s: +1/2 or -1/2).",
+          "key_points": [
+            "Aufbau Principle, Pauli Exclusion Principle (max 2 electrons with opposite spins), Hund's Rule of Maximum Multiplicity.",
+            "Extra stability of half-filled (d^5) and completely filled (d^10) subshells (e.g., Cr: [Ar] 3d^5 4s^1, Cu: [Ar] 3d^10 4s^1)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Planck's quantum energy",
+          "formula": "E = h * nu = h * c / lambda",
+          "unit": "J"
+        },
+        {
+          "name": "de Broglie wavelength",
+          "formula": "lambda = h / (m * v)",
+          "unit": "m"
+        },
+        {
+          "name": "Heisenberg uncertainty",
+          "formula": "dx * dv >= h / (4 * pi * m)",
+          "unit": "m^2/s"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 1,
+          "source": "Kerala DHSE",
+          "question": "Write the electronic configuration of Cr (Z = 24) and Cu (Z = 29).",
+          "answer": "Cr (Z=24): 1s^2 2s^2 2p^6 3s^2 3p^6 3d^5 4s^1. Cu (Z=29): 1s^2 2s^2 2p^6 3s^2 3p^6 3d^10 4s^1."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Calculate the wavelength of an electron moving with a velocity of 2.05 x 10^7 m/s. (m_e = 9.1 x 10^-31 kg, h = 6.626 x 10^-34 J·s).",
+          "answer": "lambda = h / (m*v) = 6.626e-34 / (9.1e-31 * 2.05e7) = 6.626e-34 / 1.8655e-23 = 3.55 x 10^-11 m."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Classification of Elements and Periodicity in Properties",
+      "kerala_dhse_marks_weightage": 6,
+      "concepts": [
+        {
+          "topic": "Modern Periodic Law and Periodic Trends",
+          "explanation": "Physical and chemical properties of elements are periodic functions of their atomic numbers. Across a period (left to right): nuclear charge increases, atomic radius decreases, ionization enthalpy increases, electronegativity increases. Down a group: shells increase, atomic radius increases, ionization enthalpy and electronegativity decrease.",
+          "key_points": [
+            "Isoelectronic species: radius decreases as nuclear charge Z increases (e.g., N^3- > O^2- > F^- > Na^+ > Mg^2+).",
+            "Electron gain enthalpy of Cl is more negative than F due to small size and inter-electronic repulsion in 2p of F.",
+            "Ionization enthalpy of N > O (half-filled 2p^3 stability) and Be > B (filled 2s^2)."
+          ]
+        }
+      ],
+      "formulas": [],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Why is the first ionization enthalpy of Nitrogen greater than that of Oxygen?",
+          "answer": "Nitrogen (1s^2 2s^2 2p^3) has a stable half-filled 2p subshell, requiring more energy to remove an electron than Oxygen (1s^2 2s^2 2p^4), where removing one electron relieves inter-electronic repulsion and leaves a stable 2p^3 configuration."
+        },
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Arrange the following in increasing order of ionic radii: O^2-, F^-, Mg^2+, Na^+.",
+          "answer": "All are isoelectronic (10 electrons). Higher nuclear charge pulls electrons closer: Mg^2+ < Na^+ < F^- < O^2-."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Chemical Bonding and Molecular Structure",
+      "kerala_dhse_marks_weightage": 7,
+      "concepts": [
+        {
+          "topic": "VSEPR Theory and Hybridisation",
+          "explanation": "VSEPR predicts molecular geometry based on repulsion between electron pairs (lp-lp > lp-bp > bp-bp). Hybridisation mixes atomic orbitals to form equivalent hybrid orbitals: sp (linear, 180 deg, BeCl2), sp^2 (trigonal planar, 120 deg, BF3), sp^3 (tetrahedral, 109.5 deg, CH4; NH3 trigonal pyramidal 107 deg; H2O bent 104.5 deg), sp^3d (trigonal bipyramidal, PCl5), sp^3d^2 (octahedral, SF6).",
+          "key_points": [
+            "Dipole moment mu = q * d. NH3 has higher dipole moment than NF3 because orbital dipole and N-H bond dipoles add up in NH3 but oppose in NF3."
+          ]
+        },
+        {
+          "topic": "Molecular Orbital Theory (MOT) and Hydrogen Bonding",
+          "explanation": "Bond order = (N_b - N_a) / 2. If bond order > 0, molecule is stable; unpaired electrons make it paramagnetic (e.g., O2 has bond order 2 and 2 unpaired electrons in pi*2p, hence paramagnetic). Hydrogen bonding (intermolecular in H2O/HF raises boiling point; intramolecular in o-nitrophenol).",
+          "key_points": [
+            "For <= 14 electrons (B2, C2, N2): pi_2px = pi_2py < sigma_2pz. For > 14 electrons (O2, F2): sigma_2pz < pi_2px = pi_2py."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Bond Order",
+          "formula": "BO = (N_b - N_a) / 2",
+          "unit": "dimensionless"
+        },
+        {
+          "name": "Formal Charge",
+          "formula": "FC = V - L - (1/2)*S",
+          "unit": "charge"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Using MOT, explain why O2 is paramagnetic and calculate its bond order.",
+          "answer": "O2 has 16 electrons: (sigma1s)^2 (sigma*1s)^2 (sigma2s)^2 (sigma*2s)^2 (sigma2pz)^2 (pi2px)^2=(pi2py)^2 (pi*2px)^1=(pi*2py)^1. N_b = 10, N_a = 6. Bond order = (10 - 6)/2 = 2. Due to 2 unpaired electrons in pi*2px and pi*2py, O2 is paramagnetic."
+        },
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Why is H2O a liquid while H2S is a gas at room temperature?",
+          "answer": "H2O molecules form strong intermolecular hydrogen bonds due to high electronegativity and small size of oxygen, whereas H2S lacks hydrogen bonding."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Thermodynamics",
+      "kerala_dhse_marks_weightage": 6,
+      "concepts": [
+        {
+          "topic": "Enthalpy, Hess's Law, and Gibbs Energy",
+          "explanation": "First Law: dU = q + w (IUPAC sign convention: work done ON system is positive). Enthalpy H = U + PV; dH = dU + dn_g * R * T. Hess's Law: total enthalpy change is independent of path. Entropy (S) measures randomness. Gibbs free energy G = H - TS; dG = dH - T*dS. For spontaneous process at constant T and P, dG < 0.",
+          "key_points": [
+            "Exothermic: dH < 0; Endothermic: dH > 0.",
+            "At equilibrium, dG = 0 and dG^0 = -2.303 R T log(K)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Enthalpy-Internal Energy relation",
+          "formula": "dH = dU + dn_g * R * T",
+          "unit": "J"
+        },
+        {
+          "name": "Gibbs-Helmholtz equation",
+          "formula": "dG = dH - T * dS",
+          "unit": "J"
+        },
+        {
+          "name": "Equilibrium relation",
+          "formula": "dG^0 = -2.303 * R * T * log10(K)",
+          "unit": "J"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "State Hess's law of constant heat summation.",
+          "answer": "If a chemical reaction takes place in several steps, the standard reaction enthalpy is the sum of the standard enthalpies of the intermediate reactions into which the overall reaction may be divided at the same temperature."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "For a reaction, dH = 400 kJ/mol and dS = 0.2 kJ/(K·mol). At what temperature will the reaction become spontaneous?",
+          "answer": "At equilibrium, dG = 0 => T = dH / dS = 400 / 0.2 = 2000 K. Since dH > 0 and dS > 0, dG < 0 when T > 2000 K."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Equilibrium",
+      "kerala_dhse_marks_weightage": 7,
+      "concepts": [
+        {
+          "topic": "Chemical Equilibrium and Le Chatelier's Principle",
+          "explanation": "At equilibrium, rate of forward reaction equals rate of backward reaction. K_p = K_c * (RT)^(dn_g). Le Chatelier's Principle: if a system at equilibrium is subjected to a change in concentration, pressure, or temperature, the equilibrium shifts to counteract the change.",
+          "key_points": [
+            "Catalyst speeds up attainment of equilibrium without changing K."
+          ]
+        },
+        {
+          "topic": "Ionic Equilibrium: Acids, Bases, pH, Buffers, and Solubility Product",
+          "explanation": "Bronsted-Lowry: acid donates H+, base accepts H+. Lewis: acid accepts electron pair, base donates electron pair. pH = -log[H+]; pH + pOH = 14 at 298 K. Common ion effect suppresses dissociation of weak electrolytes. Buffer solutions resist pH change (Henderson-Hasselbalch: pH = pK_a + log([Salt]/[Acid])).",
+          "key_points": [
+            "Precipitation occurs when ionic product Q_sp > K_sp."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Kp and Kc relation",
+          "formula": "K_p = K_c * (R * T)^(dn_g)",
+          "unit": "varies"
+        },
+        {
+          "name": "pH definition",
+          "formula": "pH = -log10[H3O+]",
+          "unit": "dimensionless"
+        },
+        {
+          "name": "Henderson-Hasselbalch (acidic buffer)",
+          "formula": "pH = pK_a + log10([Salt]/[Acid])",
+          "unit": "dimensionless"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Predict the effect of increasing pressure on: N2(g) + 3H2(g) <-> 2NH3(g).",
+          "answer": "Forward reaction reduces the number of gaseous moles (4 moles -> 2 moles). By Le Chatelier's principle, increasing pressure shifts equilibrium forward, producing more NH3."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Calculate the pH of a 0.001 M HCl solution and a 0.001 M NaOH solution at 298 K.",
+          "answer": "For 0.001 M HCl (strong acid): [H+] = 10^-3 M => pH = -log(10^-3) = 3. For 0.001 M NaOH (strong base): [OH-] = 10^-3 M => pOH = 3 => pH = 14 - 3 = 11."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Redox Reactions",
+      "kerala_dhse_marks_weightage": 5,
+      "concepts": [
+        {
+          "topic": "Oxidation Number and Balancing Redox Reactions",
+          "explanation": "Oxidation is loss of electrons (increase in oxidation number); Reduction is gain of electrons (decrease in oxidation number). Disproportionation is a reaction in which the same element is simultaneously oxidized and reduced (e.g., 2H2O2 -> 2H2O + O2).",
+          "key_points": [
+            "Stock notation represents oxidation state in Roman numerals, e.g., Fe(III)Cl3."
+          ]
+        }
+      ],
+      "formulas": [],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Find the oxidation number of Mn in KMnO4 and Cr in K2Cr2O7.",
+          "answer": "In KMnO4: +1 + x + 4(-2) = 0 => x = +7. In K2Cr2O7: 2(+1) + 2x + 7(-2) = 0 => 2x = 12 => x = +6."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "Balance the redox reaction in acidic medium: Cr2O7^2- + Fe^2+ -> Cr^3+ + Fe^3+.",
+          "answer": "Reduction half: Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O. Oxidation half (x6): 6Fe^2+ -> 6Fe^3+ + 6e-. Adding both: Cr2O7^2- + 6Fe^2+ + 14H+ -> 2Cr^3+ + 6Fe^3+ + 7H2O."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Organic Chemistry: Some Basic Principles and Techniques",
+      "kerala_dhse_marks_weightage": 8,
+      "concepts": [
+        {
+          "topic": "IUPAC Nomenclature, Isomerism, and Electronic Effects",
+          "explanation": "Structural isomerism (chain, position, functional, metamerism) and stereoisomerism. Electronic effects: Inductive effect (permanent sigma-bond displacement, +I/-I), Resonance/Mesomeric effect (pi-electron delocalization), Electromeric effect (temporary), Hyperconjugation (no-bond resonance stabilizing carbocations: 3 deg > 2 deg > 1 deg > CH3+).",
+          "key_points": [
+            "Electrophiles are electron-deficient (BF3, NO2+); Nucleophiles are electron-rich (OH-, CN-, NH3)."
+          ]
+        },
+        {
+          "topic": "Purification and Qualitative/Quantitative Analysis",
+          "explanation": "Purification: Crystallization, Distillation (fractional, steam, under reduced pressure), Chromatography. Lassaigne's test detects N, S, and halogens (Na fusion converts covalent elements to ionic NaCN, Na2S, NaX). Kjeldahl's and Dumas methods estimate Nitrogen; Carius method estimates halogens and sulphur.",
+          "key_points": [
+            "Prussian blue colour in Lassaigne's test confirms Nitrogen."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Kjeldahl % Nitrogen",
+          "formula": "% N = (1.4 * M * V_acid * basicity) / mass_of_compound",
+          "unit": "%"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Arrange the following carbocations in increasing order of stability: (CH3)3C+, CH3+, CH3CH2+, (CH3)2CH+.",
+          "answer": "CH3+ < CH3CH2+ < (CH3)2CH+ < (CH3)3C+ (due to increasing +I effect and hyperconjugation)."
+        },
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Explain Lassaigne's test for the detection of Nitrogen in an organic compound.",
+          "answer": "The organic compound is fused with sodium metal (Na + C + N -> NaCN). The sodium fusion extract is boiled with FeSO4 and acidified with conc. H2SO4. Formation of a Prussian blue precipitate of ferric ferrocyanide Fe4[Fe(CN)6]3 confirms Nitrogen."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Hydrocarbons",
+      "kerala_dhse_marks_weightage": 8,
+      "concepts": [
+        {
+          "topic": "Alkanes, Alkenes, Alkynes, and Aromatic Hydrocarbons",
+          "explanation": "Alkanes: Wurtz reaction (2R-X + 2Na -> R-R + 2NaX), Kolbe's electrolysis, conformation of ethane (staggered is more stable than eclipsed). Alkenes: Dehydrohalogenation (Saytzeff rule), Markovnikov's rule (H adds to C with more H; Anti-Markovnikov in presence of peroxide for HBr only), Ozonolysis. Alkynes: Acidic nature of terminal alkynes. Benzene: Huckel's rule (4n + 2 pi electrons, planar, cyclic, conjugated); undergoes electrophilic substitution (nitration, halogenation, Friedel-Crafts alkylation/acylation).",
+          "key_points": [
+            "Benzene has 6 pi electrons (n=1 in 4n+2), hence aromatic."
+          ]
+        }
+      ],
+      "formulas": [],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "State Markovnikov's rule with an example.",
+          "answer": "When an unsymmetrical reagent (like HBr) adds to an unsymmetrical alkene (like propene), the negative part of the addendum attaches to the carbon atom bearing fewer hydrogen atoms: CH3-CH=CH2 + HBr -> CH3-CH(Br)-CH3 (2-bromopropane, major)."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "How will you convert: (a) Ethyne to Benzene (b) Benzene to Nitrobenzene?",
+          "answer": "(a) Pass ethyne through a red-hot iron tube at 873 K (cyclic polymerization): 3 C2H2 -> C6H6. (b) Heat benzene with a nitrating mixture (conc. HNO3 + conc. H2SO4) at 323-333 K -> C6H5NO2 + H2O."
+        }
+      ]
+    }
+  ]
+}

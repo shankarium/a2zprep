@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "class": "Class 12",
+    "stream": "Science",
+    "subject": "Computer Science (Code 083 - Python & SQL)",
+    "board": "NCERT / CBSE",
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "theory": 70,
+      "practical": 30,
+      "total": 100
+    }
+  },
+  "units": [
+    {
+      "unit_number": 1,
+      "unit_title": "Computational Thinking and Programming - 2",
+      "marks_weightage": 40,
+      "concepts": [
+        {
+          "topic": "Functions and Exception Handling",
+          "explanation": "User-defined functions (positional, default, keyword arguments), LEGB scope rule (Local, Enclosing, Global, Built-in), mutable/immutable argument passing. Exception handling: try, except, finally.",
+          "key_points": [
+            "'global' keyword modifies a global variable inside a function."
+          ]
+        },
+        {
+          "topic": "File Handling (Text, Binary, CSV) and Stacks",
+          "explanation": "Text files: open(), read(), readline(), readlines(), write(), with statement. Binary files: pickle module (dump(), load()). CSV files: csv module (reader(), writer(), writerow()). Data Structure: Stack (LIFO) implemented via Python list (append() for push, pop() for pop).",
+          "key_points": [
+            "Always close files or use 'with open(...) as f:'."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write a Python function to count lines starting with 'A' in a text file 'story.txt'.",
+          "answer": "def count_A():\n    with open('story.txt', 'r') as f:\n        print(sum(1 for line in f if line.startswith('A')))"
+        },
+        {
+          "marks": 3,
+          "question": "Write Push(S, item) and Pop(S) functions for a stack implemented as a Python list.",
+          "answer": "def Push(S, item):\n    S.append(item)\ndef Pop(S):\n    return 'Underflow' if not S else S.pop()"
+        }
+      ]
+    },
+    {
+      "unit_number": 2,
+      "unit_title": "Computer Networks",
+      "marks_weightage": 10,
+      "concepts": [
+        {
+          "topic": "Evolution, Switching, Media, Topologies, Protocols",
+          "explanation": "ARPANET to Internet. Switching: Circuit switching vs Packet switching. Bandwidth (Hz), Data transfer rate (bps). Topologies: Bus, Star, Tree. Protocols: HTTP, HTTPS, FTP, PPP, SMTP, POP3, TCP/IP, TELNET, VoIP. Web services: HTML, XML, DNS, URL.",
+          "key_points": [
+            "SMTP sends emails; POP3/IMAP receives emails."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "question": "Differentiate between Circuit Switching and Packet Switching.",
+          "answer": "Circuit switching establishes a dedicated physical path before communication (e.g., telephone), whereas packet switching breaks data into packets routed independently (e.g., Internet)."
+        }
+      ]
+    },
+    {
+      "unit_number": 3,
+      "unit_title": "Database Management (SQL & Python-SQL Connectivity)",
+      "marks_weightage": 20,
+      "concepts": [
+        {
+          "topic": "RDBMS, SQL Commands, Joins, and mysql.connector",
+          "explanation": "Keys: Primary, Candidate, Alternate, Foreign. DDL (CREATE, ALTER, DROP) & DML (INSERT, SELECT, UPDATE, DELETE). Joins: Equi-join, Natural join. Python connectivity: connect(), cursor(), execute(), fetchone(), fetchall(), commit(), rowcount.",
+          "key_points": [
+            "commit() is mandatory after INSERT/UPDATE/DELETE in Python-SQL connectivity."
+          ]
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "question": "Write an SQL query to display department-wise average salary from table EMP(eno, ename, dept, salary) where average salary > 50000.",
+          "answer": "SELECT dept, AVG(salary) FROM EMP GROUP BY dept HAVING AVG(salary) > 50000;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "metadata": {
+    "class": "Class 12 (Kerala Plus Two)",
+    "stream": "Science",
+    "subject": "Physics",
+    "boards": [
+      "Kerala DHSE (SCERT)",
+      "NCERT / CBSE"
+    ],
+    "academic_year": "2026-27",
+    "exam_pattern": {
+      "kerala_dhse": {
+        "theory_te": 60,
+        "ce": 20,
+        "practical": 20,
+        "total": 100,
+        "duration_hours": 2
+      },
+      "ncert_cbse": {
+        "theory": 70,
+        "practical": 30,
+        "total": 100,
+        "duration_hours": 3
+      }
+    }
+  },
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Electric Charges and Fields",
+      "concepts": [
+        {
+          "topic": "Coulomb's Law and Electric Field",
+          "explanation": "Quantization of charge: q = n*e. Coulomb's Law: F = (1/(4*pi*eps0)) * q1*q2 / r^2. Electric field E = F/q0. Electric dipole moment p = q * 2a (directed from -q to +q). Axial field of short dipole: E_axial = 2kp/r^3; Equatorial field: E_eq = -kp/r^3.",
+          "key_points": [
+            "Torque on dipole in uniform E: tau = p x E = pE sin(theta)."
+          ]
+        },
+        {
+          "topic": "Gauss's Law",
+          "explanation": "Total electric flux through a closed surface equals 1/eps0 times the net charge enclosed: Phi = integral(E · dA) = q_enclosed / eps0.",
+          "key_points": [
+            "Field due to infinite line charge: E = lambda / (2*pi*eps0*r).",
+            "Field due to infinite plane sheet: E = sigma / (2*eps0)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Coulomb's Law",
+          "formula": "F = k * q1 * q2 / r^2 (k = 9e9 N·m^2/C^2)"
+        },
+        {
+          "name": "Gauss's Law",
+          "formula": "Phi = q_in / eps0"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 1,
+          "source": "Kerala DHSE",
+          "question": "What is the angle between electric dipole moment and electric field at an equatorial point?",
+          "answer": "180 degrees (they are antiparallel)."
+        },
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "State Gauss's law and use it to find the electric field due to an infinitely long straight uniformly charged wire of linear charge density lambda.",
+          "answer": "Using a cylindrical Gaussian surface of radius r and length l: Flux through curved surface = E * (2*pi*r*l) = lambda*l / eps0 => E = lambda / (2*pi*eps0*r)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Electrostatic Potential and Capacitance",
+      "concepts": [
+        {
+          "topic": "Electric Potential and Equipotential Surfaces",
+          "explanation": "Potential V = W/q0 = kq/r. Relation with field: E = -dV/dr. Equipotential surfaces have constant potential everywhere; work done moving a charge on them is zero, and E is always perpendicular to them.",
+          "key_points": [
+            "Potential energy of dipole: U = -p·E = -pE cos(theta)."
+          ]
+        },
+        {
+          "topic": "Capacitors and Dielectrics",
+          "explanation": "Capacitance C = Q/V. Parallel plate capacitor: C = eps0*A/d; with dielectric constant K: C' = K*C. Series: 1/C_s = 1/C1 + 1/C2; Parallel: C_p = C1 + C2. Energy stored: U = (1/2)CV^2.",
+          "key_points": [
+            "Energy density u = (1/2) eps0 E^2."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Parallel plate capacitor",
+          "formula": "C = K * eps0 * A / d"
+        },
+        {
+          "name": "Energy stored",
+          "formula": "U = (1/2)*C*V^2 = Q^2/(2C)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor?",
+          "answer": "U = (1/2)*C*V^2 = 0.5 * 12e-12 * (50)^2 = 6e-12 * 2500 = 1.5 x 10^-8 J."
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Current Electricity",
+      "concepts": [
+        {
+          "topic": "Drift Velocity, Ohm's Law, and Kirchhoff's Rules",
+          "explanation": "Drift velocity v_d = (e*E/m)*tau; Current I = n*e*A*v_d. Ohm's law: V = I*R, R = rho*l/A. Kirchhoff's Junction Rule (conservation of charge): sum(I) = 0; Loop Rule (conservation of energy): sum(dV) = 0. Wheatstone bridge balance condition: R1/R2 = R3/R4.",
+          "key_points": [
+            "Internal resistance: V = E - I*r."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Drift velocity",
+          "formula": "v_d = I / (n*e*A)"
+        },
+        {
+          "name": "Wheatstone balance",
+          "formula": "R1/R2 = R3/R4"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "State Kirchhoff's rules. A battery of emf 10 V and internal resistance 3 ohm is connected to a resistor. If the current is 0.5 A, what is the resistance of the resistor?",
+          "answer": "I = E / (R + r) => 0.5 = 10 / (R + 3) => R + 3 = 20 => R = 17 ohm."
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Moving Charges and Magnetism",
+      "concepts": [
+        {
+          "topic": "Biot-Savart Law, Ampere's Circuital Law, and Lorentz Force",
+          "explanation": "Biot-Savart Law: dB = (mu0/4*pi) * (I dl sin theta)/r^2. Magnetic field at centre of circular loop: B = mu0*I/(2R). Ampere's Law: integral(B · dl) = mu0 * I_enclosed; Solenoid: B = mu0*n*I. Lorentz Force: F = q(E + v x B); on a conductor: F = I(l x B).",
+          "key_points": [
+            "Moving coil galvanometer converts to ammeter via low shunt in parallel, and to voltmeter via high resistance in series."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Solenoid field",
+          "formula": "B = mu0 * n * I"
+        },
+        {
+          "name": "Cyclotron radius",
+          "formula": "r = m*v / (q*B)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "A circular coil of 100 turns and radius 0.1 m carries a current of 1 A. Find the magnetic field at its centre.",
+          "answer": "B = mu0 * N * I / (2R) = (4*pi*10^-7 * 100 * 1) / (2 * 0.1) = 2*pi*10^-4 T ≈ 6.28 x 10^-4 T."
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Magnetism and Matter",
+      "concepts": [
+        {
+          "topic": "Magnetic Dipole and Magnetic Properties of Materials",
+          "explanation": "Magnetic dipole moment M = N*I*A. Diamagnetic (weakly repelled, chi < 0, e.g., Bismuth, Copper), Paramagnetic (weakly attracted, chi > 0, follows Curie's law chi = C/T, e.g., Aluminium, O2), Ferromagnetic (strongly attracted, domains, e.g., Iron, Cobalt, Nickel).",
+          "key_points": [
+            "Gauss's law in magnetism: net magnetic flux through any closed surface is zero (no magnetic monopoles)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Relative permeability",
+          "formula": "mu_r = 1 + chi"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Distinguish between paramagnetic and ferromagnetic substances.",
+          "answer": "Paramagnetic materials are weakly attracted by magnets and have small positive susceptibility (chi ~ 1/T). Ferromagnetic materials are strongly attracted, have very large positive susceptibility, and retain magnetization (hysteresis)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Electromagnetic Induction",
+      "concepts": [
+        {
+          "topic": "Faraday's Laws, Lenz's Law, and Inductance",
+          "explanation": "Magnetic flux Phi_B = B · A = BA cos(theta). Faraday's Law: induced emf e = -dPhi_B/dt. Lenz's Law: polarity of induced emf opposes the cause producing it (conservation of energy). Motional emf: e = B*l*v. Self-inductance L (Phi = L*I, e = -L dI/dt, energy U = (1/2)LI^2). Mutual inductance M = mu0*n1*n2*A*l.",
+          "key_points": [
+            "Self-inductance of a solenoid: L = mu0 * n^2 * A * l."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Motional EMF",
+          "formula": "e = B * l * v"
+        },
+        {
+          "name": "Inductor energy",
+          "formula": "U = (1/2) * L * I^2"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "State Lenz's law and explain how it obeys the law of conservation of energy.",
+          "answer": "Lenz's law states that the direction of induced current opposes the change in magnetic flux that produces it. Mechanical work done against this opposing force is converted into electrical energy."
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Alternating Current",
+      "concepts": [
+        {
+          "topic": "AC Circuits, LCR Resonance, Power, and Transformers",
+          "explanation": "I_rms = I_0 / sqrt(2); V_rms = V_0 / sqrt(2). Inductive reactance X_L = omega*L; Capacitive reactance X_C = 1/(omega*C). Series LCR impedance Z = sqrt(R^2 + (X_L - X_C)^2). Resonance occurs when X_L = X_C => f_r = 1/(2*pi*sqrt(LC)). Average power P = V_rms * I_rms * cos(phi), where cos(phi) = R/Z is power factor. Transformer: V_s/V_p = N_s/N_p.",
+          "key_points": [
+            "Purely inductive or capacitive circuit consumes zero average power (wattless current)."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Resonant frequency",
+          "formula": "omega_r = 1 / sqrt(L*C)"
+        },
+        {
+          "name": "AC Power",
+          "formula": "P = V_rms * I_rms * cos(phi)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "A 44 mH inductor is connected to 220 V, 50 Hz AC supply. Determine the rms value of current in the circuit.",
+          "answer": "X_L = 2*pi*f*L = 2*3.14*50*44e-3 = 13.82 ohm. I_rms = V_rms / X_L = 220 / 13.82 = 15.92 A."
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Electromagnetic Waves",
+      "concepts": [
+        {
+          "topic": "Displacement Current and EM Spectrum",
+          "explanation": "Maxwell's displacement current I_d = eps0 * dPhi_E/dt. EM waves are transverse (E perpendicular to B and propagation direction), travel at c = 1/sqrt(mu0*eps0) = 3 x 10^8 m/s in vacuum. Spectrum (increasing frequency): Radio, Microwave, Infrared, Visible, UV, X-rays, Gamma rays.",
+          "key_points": [
+            "E_0 / B_0 = c."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Speed of EM wave",
+          "formula": "c = 1 / sqrt(mu0 * eps0) = E_0 / B_0"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "Name the EM waves used for: (a) radar systems (b) killing cancer cells.",
+          "answer": "(a) Microwaves (b) Gamma rays."
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Ray Optics and Optical Instruments",
+      "concepts": [
+        {
+          "topic": "Refraction, TIR, Lenses, Prisms, and Instruments",
+          "explanation": "Mirror formula: 1/v + 1/u = 1/f. Snell's law: n1 sin i = n2 sin r. Total Internal Reflection (TIR): light goes from denser to rarer medium with i > i_c (sin i_c = 1/n). Lens Maker's Formula: 1/f = (n - 1)(1/R1 - 1/R2). Power P = 1/f (dioptre). Prism: n = sin((A+D_m)/2)/sin(A/2). Compound microscope & Astronomical telescope magnification.",
+          "key_points": [
+            "Optical fibres work on Total Internal Reflection."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Lens Maker's Formula",
+          "formula": "1/f = (n - 1)*(1/R1 - 1/R2)"
+        },
+        {
+          "name": "Prism refractive index",
+          "formula": "n = sin((A + D_m)/2) / sin(A/2)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Find the focal length of a convex lens of refractive index 1.5 with radii of curvature 20 cm and 30 cm.",
+          "answer": "R1 = +20 cm, R2 = -30 cm. 1/f = (1.5 - 1)*(1/20 - 1/(-30)) = 0.5 * (5/60) = 1/24 => f = +24 cm."
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Wave Optics",
+      "concepts": [
+        {
+          "topic": "Huygens' Principle, Interference (YDSE), and Diffraction",
+          "explanation": "Huygens' principle: every point on a wavefront acts as a source of secondary wavelets. YDSE interference: path difference = n*lambda (constructive), (n+1/2)*lambda (destructive); fringe width beta = lambda*D/d. Single-slit diffraction: central maximum width = 2*lambda*D/a.",
+          "key_points": [
+            "Coherent sources maintain a constant phase difference."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "YDSE Fringe Width",
+          "formula": "beta = lambda * D / d"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "NCERT",
+          "question": "In YDSE, slits are 0.28 mm apart and screen is 1.4 m away. Distance between central bright fringe and 4th bright fringe is 1.2 cm. Find wavelength of light.",
+          "answer": "y_4 = 4*beta = 4*(lambda*D/d) => 1.2e-2 = 4 * lambda * 1.4 / 0.28e-3 => lambda = (1.2e-2 * 0.28e-3) / 5.6 = 6 x 10^-7 m = 600 nm."
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Dual Nature of Radiation and Matter",
+      "concepts": [
+        {
+          "topic": "Photoelectric Effect and de Broglie Matter Waves",
+          "explanation": "Einstein's Photoelectric Equation: K_max = e*V_0 = h*nu - phi_0, where phi_0 = h*nu_0 is work function. Photoelectric current is proportional to intensity; stopping potential depends on frequency. de Broglie wavelength of electron accelerated through V volts: lambda = 1.227 / sqrt(V) nm.",
+          "key_points": [
+            "No photoemission occurs below threshold frequency nu_0."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Einstein's Photoelectric Equation",
+          "formula": "h*nu = phi_0 + K_max"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Find the de Broglie wavelength of an electron accelerated through 100 V.",
+          "answer": "lambda = 1.227 / sqrt(100) = 1.227 / 10 = 0.1227 nm."
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Atoms",
+      "concepts": [
+        {
+          "topic": "Rutherford and Bohr Models of Hydrogen Atom",
+          "explanation": "Distance of closest approach in alpha-scattering. Bohr's postulates: stationary orbits, mvr = nh/(2*pi), h*nu = E_i - E_f. Radius r_n = 0.529 * n^2 Angstrom; Energy E_n = -13.6 / n^2 eV.",
+          "key_points": [
+            "Total energy is negative, indicating a bound system."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Bohr energy",
+          "formula": "E_n = -13.6 / n^2 eV"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "NCERT",
+          "question": "What is the energy required to excite a hydrogen atom from n=1 to n=2?",
+          "answer": "dE = E_2 - E_1 = -3.4 - (-13.6) = 10.2 eV."
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title": "Nuclei",
+      "concepts": [
+        {
+          "topic": "Nuclear Size, Binding Energy, Fission and Fusion",
+          "explanation": "Nuclear radius R = R_0 * A^(1/3) (density is constant, independent of A). Mass defect dm = [Z*m_p + (A-Z)*m_n - M]. Binding energy E_b = dm * c^2 (1 u = 931.5 MeV). Iron-56 has highest binding energy per nucleon (~8.75 MeV). Fission splits heavy nuclei; fusion combines light nuclei.",
+          "key_points": [
+            "Nuclear force is short-range, charge-independent, and strongest fundamental force."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Nuclear radius",
+          "formula": "R = R_0 * A^(1/3)"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 2,
+          "source": "Kerala DHSE",
+          "question": "Why is nuclear density independent of mass number A?",
+          "answer": "Volume V = (4/3)*pi*R^3 = (4/3)*pi*R_0^3*A, which is proportional to A. Since mass is also proportional to A, density = Mass/Volume is constant (~2.3 x 10^17 kg/m^3)."
+        }
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "chapter_title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "concepts": [
+        {
+          "topic": "Energy Bands, p-n Junction Diode, and Rectifiers",
+          "explanation": "Intrinsic semiconductors (Si, Ge: n_e = n_h). Extrinsic: n-type (pentavalent P, As, Sb; majority electrons) and p-type (trivalent B, Al, In; majority holes). p-n junction: forward bias reduces barrier, conducts; reverse bias widens depletion layer. Rectifiers convert AC to DC (half-wave and full-wave).",
+          "key_points": [
+            "Full-wave rectifier efficiency is double that of half-wave."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Mass action law",
+          "formula": "n_e * n_h = n_i^2"
+        }
+      ],
+      "sample_questions_and_answers": [
+        {
+          "marks": 3,
+          "source": "Kerala DHSE",
+          "question": "Distinguish between n-type and p-type semiconductors.",
+          "answer": "n-type is doped with pentavalent impurities (donor) where electrons are majority carriers. p-type is doped with trivalent impurities (acceptor) where holes are majority carriers."
+        }
+      ]
+    }
+  ]
+}
