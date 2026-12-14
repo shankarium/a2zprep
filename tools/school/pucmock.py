@@ -180,3 +180,57 @@ MOCKS['economics'] = dict(title='II PUC Economics Mock Paper 1', time='3 hours',
   (5, 'A consumer has ₹120. Px = ₹10, Py = ₹20. (a) Write the budget equation. (b) Find the intercepts. (c) What happens to the budget line if income rises to ₹160?', None, '(a) 10x + 20y = 120. (b) x-intercept 12, y-intercept 6. (c) It shifts outward parallel: new intercepts 16 and 8.'),
   (5, 'From qd = 100 − 2p and qs = 20 + 2p, find equilibrium price and quantity. What happens if the government fixes a ceiling of ₹15?', None, 'Equilibrium: 100 − 2p = 20 + 2p → p = ₹20, q = 60. At ₹15: qd = 70, qs = 50 → shortage of 20 units.'),
   (5, 'GDPmp ₹1,000 crore; depreciation ₹80 crore; NFIA ₹20 crore; indirect taxes ₹120 crore; subsidies ₹20 crore. Calculate NDPmp, GNPmp and national income.', None, 'NDPmp = 1,000 − 80 = ₹920 crore. GNPmp = 1,000 + 20 = ₹1,020 crore. Net indirect taxes = 120 − 20 = 100. National income (NNPfc) = 1,000 − 80 + 20 − 100 = <b>₹840 crore</b>.')])])
+
+MOCKS['statistics'] = dict(title='II PUC Statistics Mock Paper 1', time='3 hours', marks=80, mins=180,
+ instr=['Section A: 20 one-mark items, all compulsory. Section B: answer any five of eight (2 marks). Section C: answer any four of seven (5 marks) and any two of four (5 marks). Section D: answer any two of three (10 marks).',
+        'Statistical tables and graph sheets may be used. Scientific calculators are allowed. Show all working.'],
+ sections=[
+ dict(name='Section A · I. Choose the correct answer', note='1 × 5 = 5', qs=[
+  (1, 'The index number that satisfies both time reversal and factor reversal tests is', ['Laspeyres', 'Paasche', 'Fisher', 'Kelly'], '<b>Fisher\'s index.</b>'),
+  (1, 'For a Poisson distribution', ['mean > variance', 'mean = variance', 'mean < variance', 'variance = 0'], '<b>Mean = variance.</b>'),
+  (1, 'Rejecting a true null hypothesis is', ['Type I error', 'Type II error', 'standard error', 'sampling error'], '<b>Type I error.</b>'),
+  (1, 'The chart used for the number of defects per unit is the', ['X̄ chart', 'R chart', 'p chart', 'c chart'], '<b>c chart.</b>'),
+  (1, 'A transportation problem is balanced when', ['supply > demand', 'supply = demand', 'demand > supply', 'costs are equal'], '<b>Total supply = total demand.</b>')]),
+ dict(name='Section A · II. Fill in the blanks', note='Choose from: 15–49, seasonal, 1.96, saddle point, Δ⁴. 1 × 5 = 5', qs=[
+  (1, 'GFR is calculated per 1,000 women in the age group ________.', None, '<b>15–49</b>'),
+  (1, 'A rise in sales every festival season is ________ variation.', None, '<b>seasonal</b>'),
+  (1, 'The two-tailed critical value of Z at 5% is ________.', None, '<b>1.96</b>'),
+  (1, 'When maximin equals minimax, the game has a ________.', None, '<b>saddle point</b>'),
+  (1, 'With four known values, we assume ________y₀ = 0 to find a missing value.', None, '<b>Δ⁴</b>')]),
+ dict(name='Section A · III. Match the following', note='1 × 5 = 5', qs=[
+  (5, 'Match column A with column B:' + TB([['a. eₓ', 'i. √(2AO/C)'], ['b. Binomial variance', 'ii. Tₓ ÷ lₓ'], ['c. EOQ', 'iii. npq'], ['d. Real wage', 'iv. (r − 1)(c − 1)'], ['e. Chi-square d.f.', 'v. Money wage ÷ CLI × 100']], ['A', 'B']), None,
+   '<b>a – ii, b – iii, c – i, d – v, e – iv.</b>')]),
+ dict(name='Section A · IV. Answer in one sentence', note='1 × 5 = 5', qs=[
+  (1, 'What is a vital event?', None, 'A demographic event such as a birth, death, marriage, divorce or migration.'),
+  (1, 'Define a time series.', None, 'A set of observations of a variable arranged in chronological order.'),
+  (1, 'What is a statistic?', None, 'A numerical value computed from sample observations, such as the sample mean.'),
+  (1, 'What are assignable causes?', None, 'Identifiable causes of variation (faulty machine, bad material, untrained operator) that can be found and removed.'),
+  (1, 'What is a feasible solution in LPP?', None, 'A set of values of the decision variables that satisfies all the constraints and non-negativity conditions.')]),
+ dict(name='Section B · Answer any five', note='2 × 5 = 10', qs=[
+  (2, 'Births 2,400 and population 1,20,000. Find CBR.', None, 'CBR = 2,400 ÷ 1,20,000 × 1,000 = <b>20 per thousand</b>.'),
+  (2, 'State any two uses of index numbers.', None, 'Any two: measure price changes (inflation); deflate money values (real wages); help frame policy; economic barometers; compare trends.'),
+  (2, 'Mention the components of a time series.', None, 'Secular trend, seasonal variation, cyclical variation, irregular variation.'),
+  (2, 'State two assumptions of interpolation.', None, 'No sudden jumps or falls in the data; the data change smoothly (polynomial form); periodicity absent.'),
+  (2, 'Write the mean and variance of a binomial distribution.', None, 'Mean = np; variance = npq.'),
+  (2, 'Define standard error.', None, 'The standard deviation of the sampling distribution of a statistic; SE of the mean = σ/√n.'),
+  (2, 'Distinguish process control and product control.', None, 'Process control monitors the process during production with control charts; product control inspects finished lots by sampling to accept or reject them.'),
+  (2, 'Write the formula for EOQ.', None, 'EOQ = √(2AO/C), A annual demand, O ordering cost per order, C carrying cost per unit per year.')]),
+ dict(name='Section C · VI. Answer any four', note='5 × 4 = 20', qs=[
+  (5, 'From Σp₀q₀ = 200, Σp₁q₀ = 242, Σp₀q₁ = 250, Σp₁q₁ = 250, compute Laspeyres, Paasche and Fisher price indices.', None, 'Laspeyres = 242/200 × 100 = <b>121</b>. Paasche = 250/250 × 100 = <b>100</b>. Fisher = √(121 × 100) = <b>110</b>.'),
+  (5, 'Compute 3-year moving averages for: 4, 6, 8, 10, 9, 11, 13.', None, '(4+6+8)/3 = 6; (6+8+10)/3 = 8; (8+10+9)/3 = 9; (10+9+11)/3 = 10; (9+11+13)/3 = 11. Placed against years 2 to 6.'),
+  (5, 'Estimate the missing value: x 1, 2, 3, 4, 5; y 7, ?, 13, 21, 37 (assume Δ⁴y₀ = 0).', None, 'y₄ − 4y₃ + 6y₂ − 4y₁ + y₀ = 0 → 37 − 84 + 78 − 4y₁ + 7 = 0 → 4y₁ = 38 → <b>y₁ = 9.5</b>.'),
+  (5, 'For a binomial distribution with n = 5 and p = 0.2, find the mean, variance and P(X = 0).', None, 'Mean = 1; variance = 0.8; P(X = 0) = (0.8)⁵ = <b>0.32768</b>.'),
+  (5, 'A sample of 100 has mean 52; population SD 10. Test H₀: μ = 50 at 5% (two-tailed).', None, 'SE = 1; Z = 2; |Z| = 2 > 1.96, so <b>reject H₀</b>.'),
+  (5, 'Ten pieces of cloth showed 40 defects in all. Find the control limits for the c chart.', None, 'c̄ = 4; UCL = 4 + 3√4 = <b>10</b>; CL = 4; LCL = 4 − 6 = −2 → <b>0</b>.'),
+  (5, 'Annual demand 1,000 units; ordering cost ₹50; carrying cost ₹4 per unit per year. Find EOQ and the number of orders.', None, 'EOQ = √(2 × 1,000 × 50 ÷ 4) = √25,000 ≈ <b>158 units</b>; orders ≈ 1,000 ÷ 158 ≈ <b>6.3</b> a year.')]),
+ dict(name='Section C · VII. Answer any two', note='5 × 2 = 10', qs=[
+  (5, 'Find the standardised death rates of towns A and B (direct method) and compare. Standard population (thousands): 0–30: 50, 30+: 50. ASDR per 1,000 — A: 4 and 20; B: 5 and 18.', None, 'STDR A = (4 × 50 + 20 × 50) ÷ 100 = 12. STDR B = (5 × 50 + 18 × 50) ÷ 100 = 11.5. <b>Town B is healthier</b> (lower STDR).'),
+  (5, 'Fit a straight-line trend to: 2021 10, 2022 12, 2023 15, 2024 17, 2025 21, and estimate 2026.', None, 'x = year − 2023; Σy = 75, Σxy = 27, Σx² = 10. a = 15, b = 2.7; y = 15 + 2.7x; 2026 (x = 3): <b>23.1</b>.'),
+  (5, 'Find the value of the game and the optimal strategies: A\'s payoffs [[4, 2, 5], [6, 3, 7], [1, 0, 2]].', None, 'Row minima: 2, 3, 0 → maximin 3. Column maxima: 6, 3, 7 → minimax 3. Saddle point at (row 2, column 2): <b>value 3</b>; A plays row 2, B plays column 2.'),
+  (5, 'Solve graphically: maximise Z = 3x + 2y subject to x + y ≤ 4, x ≤ 2, y ≤ 3, x, y ≥ 0.', None, 'Corners (0,0), (2,0), (2,2), (1,3), (0,3) give Z = 0, 6, 10, 9, 6. <b>Max Z = 10 at x = 2, y = 2.</b>')]),
+ dict(name='Section D · Answer any two', note='10 × 2 = 20', qs=[
+  (10, 'Construct a life table from: x = 0, 1, 2, 3; lₓ = 1,000, 960, 950, 945, with l₄ = 940 and T₄ = 30,000. Find dₓ, qₓ, Lₓ, Tₓ and eₓ for x = 0 to 3.', None,
+   TB([['0', '1,000', '40', '0.0400', '980', '33,825', '33.83'], ['1', '960', '10', '0.0104', '955', '32,845', '34.21'], ['2', '950', '5', '0.0053', '947.5', '31,890', '33.57'], ['3', '945', '5', '0.0053', '942.5', '30,942.5', '32.74']], ['x', 'lₓ', 'dₓ', 'qₓ', 'Lₓ', 'Tₓ', 'eₓ'])
+   + 'dₓ = lₓ − lₓ₊₁; qₓ = dₓ/lₓ; Lₓ = (lₓ + lₓ₊₁)/2; T₃ = L₃ + T₄ = 942.5 + 30,000, and each earlier Tₓ adds Lₓ; eₓ = Tₓ/lₓ.'),
+  (10, '(a) Explain the properties of the normal distribution. (b) X is normal with μ = 50 and σ = 5. Find Z for X = 60 and state the area between 40 and 60.', None, '(a) Bell-shaped, symmetric; mean = median = mode; total area 1; asymptotic tails; 68.27% within 1σ, 95.45% within 2σ, 99.73% within 3σ; quartiles equidistant. (b) Z = (60 − 50)/5 = 2; 40 to 60 is μ ± 2σ, area ≈ <b>95.45%</b>.'),
+  (10, 'Find an initial basic feasible solution by the North-West Corner Rule and its cost. Costs (₹): S1 → D1 4, D2 6, D3 8; S2 → D1 5, D2 3, D3 7. Supply: S1 50, S2 70. Demand: D1 30, D2 40, D3 50.', None, 'Balanced: 120 = 120. NWCR: S1D1 = 30; S1D2 = 20 (S1 used up); S2D2 = 20; S2D3 = 50. Allocations = 4 = m + n − 1 ✓. Cost = 30×4 + 20×6 + 20×3 + 50×7 = 120 + 120 + 60 + 350 = <b>₹650</b>.')])])

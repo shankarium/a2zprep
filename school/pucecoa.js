@@ -22,7 +22,7 @@
     { c: 'So average cost is lowest exactly where MC = AC.', d: 4000, f: (t) => PA.calc(t, ['MC < AC → AC falls', 'MC > AC → AC rises', 'MC = AC at the minimum of AC']) }] };
   A['theory-of-the-firm-under-perfect-competition'] = { title: 'Choosing output: price = MC', steps: [
     { c: 'The firm takes the market price ₹20 as given: a horizontal AR = MR line.', d: 4500, f: (t) => axes('Output', '₹') + line(0, 5, 8.6, 5, BL, ease(t), 'p = ₹20') },
-    { c: 'Rising marginal cost meets the price line at q = 8: the profit-maximising output.', d: 5000, f: (t) => axes('Output', '₹') + line(0, 5, 8.6, 5, BL, 1, 'p = MR') + line(2, 1, 9.6, 5.75, OR, ease(t), 'MC') + (t > .9 ? dot(8, 5, 'q = 8') : '') },
+    { c: 'Rising marginal cost meets the price line at q = 8: the profit-maximising output.', d: 5000, f: (t) => axes('Output', '₹') + line(0, 5, 8.6, 5, BL, 1, 'p = MR') + line(2, 1, 9.6, 6.07, OR, ease(t), 'MC') + (t > .9 ? dot(8, 5, 'q = 8') : '') },
     { c: 'Profit = (p − AC) × q = (20 − 16) × 8 = ₹32.', d: 4500, f: (t) => PA.calc(t, ['TR = 20 × 8 = ₹160', 'TC = 16 × 8 = ₹128', 'Profit = ₹32']) }] };
   A['market-equilibrium'] = { title: 'Demand meets supply', steps: [
     { c: 'Demand slopes down, supply slopes up.', d: 4500, f: (t) => axes('Quantity', 'Price') + line(1, 9, 9, 1, BL, ease(t), 'D') + line(1, 1, 9, 9, OR, ease(t), 'S') },
