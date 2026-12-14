@@ -4522,10 +4522,10 @@ def build_senior():
     SD = os.path.join(TOOLS, 'school'); _s.path.insert(0, SD)
     import senior as SN, hashlib
     from beautify import beautify
-    import sr12p, sr12m
-    SR_LESSONS = {(12, 'physics'): sr12p.L12P, (12, 'maths'): sr12m.L12M}
-    SR_PRACTICE = {(12, 'physics'): ('sr12p', 'SR12P'), (12, 'maths'): ('sr12m', 'SR12M')}
-    SR_ANIM = {(12, 'physics'): 'sr12pa', (12, 'maths'): 'sr12ma'}
+    import sr12p, sr12m, sr12c
+    SR_LESSONS = {(12, 'physics'): sr12p.L12P, (12, 'maths'): sr12m.L12M, (12, 'chemistry'): sr12c.L12C}
+    SR_PRACTICE = {(12, 'physics'): ('sr12p', 'SR12P'), (12, 'maths'): ('sr12m', 'SR12M'), (12, 'chemistry'): ('sr12c', 'SR12C')}
+    SR_ANIM = {(12, 'physics'): 'sr12pa', (12, 'maths'): 'sr12ma', (12, 'chemistry'): 'sr12ca'}
     jsf = sorted(f for f in os.listdir(SD) if f.endswith('.js'))
     ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
     DATA = SN.load()
