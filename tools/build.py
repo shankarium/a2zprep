@@ -4490,7 +4490,14 @@ def build_senior():
     """Class 11 and 12 science (Plus One / Plus Two): revision notes and exam-style questions per chapter."""
     import sys as _s
     SD = os.path.join(TOOLS, 'school'); _s.path.insert(0, SD)
-    import senior as SN
+    import senior as SN, hashlib
+    from beautify import beautify
+    import sr12p
+    SR_LESSONS = {(12, 'physics'): sr12p.L12P}
+    SR_PRACTICE = {(12, 'physics'): ('sr12p', 'SR12P')}
+    SR_ANIM = {(12, 'physics'): 'sr12pa'}
+    jsf = sorted(f for f in os.listdir(SD) if f.endswith('.js'))
+    ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
     DATA = SN.load()
     PLUS = {11: 'Plus One', 12: 'Plus Two'}
     for c, subs in DATA.items():
@@ -4499,7 +4506,7 @@ def build_senior():
         tabs = ''.join(f'<a href="#{x["sl"]}">{e(x["name"])}</a>' for x in subs)
         secs = ''
         for x in subs:
-            rows = ''.join(f'<a href="{C}{x["sl"]}/{ch["sl"]}/"><span class="n">{ch["n"]}</span><b>{e(ch["t"])}</b><small>{len(ch["concepts"])} key ideas · {len(ch["qs"])} questions with answers</small></a>' for ch in x['chs'])
+            rows = ''.join(f'<a href="{C}{x["sl"]}/{ch["sl"]}/"><span class="n">{ch["n"]}</span><b>{e(ch["t"])}</b><small>{"Full lesson, animation, practice · " if ch["sl"] in SR_LESSONS.get((c, x["sl"]), {}) else ""}{len(ch["qs"])} exam-style questions with answers</small></a>' for ch in x['chs'])
             secs += f'<div><h2 id="{x["sl"]}">{e(x["name"])}</h2><p class="muted small">{e(x["note"])} · {len(x["chs"])} chapters</p><div class="chlist">{rows}</div></div>'
         nq = sum(len(ch['qs']) for x in subs for ch in x['chs']); nch = sum(len(x['chs']) for x in subs)
         faqs = [(f'Is this for CBSE or Kerala {PLUS[c]}?', f'Both. Physics, Chemistry, Maths and Biology follow the NCERT Class {c} books, which CBSE and the Kerala Higher Secondary (DHSE) both use. Computer Science has two versions: the Kerala SCERT textbook and the CBSE Python course (code 083).'),
@@ -4522,14 +4529,37 @@ def build_senior():
                 prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
                 nav_ = '<div class="chnav">' + (f'<a href="{C}{x["sl"]}/{prv["sl"]}/">← {prv["n"]}. {e(prv["t"])}</a>' if prv else '<span></span>') + (f'<a href="{C}{x["sl"]}/{nxt["sl"]}/">{nxt["n"]}. {e(nxt["t"])} →</a>' if nxt else f'<a href="{C}#{x["sl"]}">All {e(x["name"])} chapters →</a>') + '</div>'
                 inner, toc = SN.chapter_html(ch, x['code'])
+                LS = SR_LESSONS.get((c, x['sl']), {})
+                lesson_html, practice, scripts = '', '', ''
+                if ch['sl'] in LS:
+                    pretty, ltoc = beautify(LS[ch['sl']][1])
+                    an = (c, x['sl']) in SR_ANIM
+                    head = ''
+                    if an:
+                        head = '<h2 class="sh" id="watch"><span class="si" aria-hidden="true">🎬</span>See it happen</h2><div class="anim" data-anim="' + ch['sl'] + '"><p class="muted">Loading animation…</p></div>'
+                        ltoc = [('watch', 'Watch')] + list(ltoc)
+                    lesson_html = head + pretty
+                    toc = list(ltoc) + [('practice', 'Practise')] + toc
+                    pre, var = SR_PRACTICE[(c, x['sl'])]
+                    pid = f'{pre}-{ch["sl"]}'
+                    practice = ('<h2 class="sh" id="practice"><span class="si" aria-hidden="true">🎯</span>Practise this chapter</h2>'
+                                '<p class="muted sp-intro">Questions get harder when you get 4 of the last 5 right, and easier after 2 misses in a row. Stuck? Tap <b>Show solution</b>.</p>'
+                                '<div class="sp" id="sp"><div class="sp-top"><span class="sp-lv"></span><span class="sp-meter" aria-hidden="true"></span></div><div class="sp-st"></div>'
+                                '<div class="sp-q" aria-live="polite"></div><div class="sp-o"></div><div class="sp-fb" aria-live="polite"></div><div class="sp-sol" hidden></div>'
+                                '<div class="sp-btns"><button type="button" class="btn ghost sp-show">Show solution</button><button type="button" class="btn sp-next" hidden>Next question →</button><button type="button" class="btn ghost sp-reset">Restart at level 1</button></div></div>')
+                    scripts = (f'<script src="/school/mlib.js?v={ver}"></script><script src="/school/{pre}.js?v={ver}"></script><script>window.SCH=Object.assign({{id:\'{pid}\'}},window.{var}[\'{ch["sl"]}\']);</script><script src="/school/school.js?v={ver}"></script>'
+                               + (f'<script src="/school/anim.js?v={ver}"></script><script src="/school/{SR_ANIM[(c, x["sl"])]}.js?v={ver}"></script>' if an else ''))
+                    if ch['concepts']:
+                        inner = inner.replace('Key ideas</h2>', 'Quick revision notes</h2>', 1)
+                inner = lesson_html + practice + inner
                 chips = ''.join(f'<a href="#{a}">{b}</a>' for a, b in toc)
                 part = f' · {e(ch["part"])}' if ch['part'] else ''
                 body = (f'<section><div class="wrap lesson-sec sub-science senior"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{ch["n"]}</div><div class="ch-t">'
                         f'<p class="ch-e">Class {c} · {e(x["name"])}{part}</p><h1>{e(ch["t"])}</h1>'
-                        f'<p class="ch-m"><span>📘 {len(ch["concepts"])} key ideas</span><span>📝 {len(ch["qs"])} questions with answers</span></p></div></div>'
+                        (f'<p class="ch-m"><span>📘 full lesson</span><span>🎬 animation</span><span>🎯 practice</span><span>📝 {len(ch["qs"])} exam questions</span></p></div></div>' if lesson_html else f'<p class="ch-m"><span>📘 {len(ch["concepts"])} key ideas</span><span>📝 {len(ch["qs"])} questions with answers</span></p></div></div>')
                         f'<nav class="ctoc" aria-label="On this page">{chips}</nav>{inner}'
                         f'<p class="small muted src">Follows the chapter “{e(ch["t"])}” of the {e(x["note"])}. Notes and questions are for revision; check your current syllabus.</p>'
-                        f'<div data-share="Class {c} {e(x["name"])}: {e(ch["t"])} notes and questions https://www.a2zprep.in{path}" data-lead="Share this chapter with your classmates."></div>{nav_}</div></section>')
+                        f'<div data-share="Class {c} {e(x["name"])}: {e(ch["t"])} notes and questions https://www.a2zprep.in{path}" data-lead="Share this chapter with your classmates."></div>{nav_}</div></section>{scripts}')
                 write(path, page(path, f'Class {c} {x["name"]}: {ch["t"]} Notes and Questions | A2Z Prep',
                                  f'Class {c} {x["name"]} chapter {ch["n"]}, {ch["t"]}: key ideas, formulas and {len(ch["qs"])} exam-style questions with answers.',
                                  body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}'), (path, ch['t'])], nav='/school/'))
