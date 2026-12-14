@@ -27,6 +27,7 @@
         if(score){score.insertAdjacentElement('afterend',box)}else{var last=qs[qs.length-1];(last&&last.parentNode?last.parentNode:document.querySelector('main')||document.body).appendChild(box)}}
       if(lastQ&&att%5===0)lastQ.insertAdjacentElement('afterend',box);
       box.innerHTML=window.a2zShare(txt,'Share your score and challenge a friend.','practice-score');
+      if(att>=10)box.insertAdjacentHTML('beforeend','<p class="small" style="margin-top:8px"><a href="/my-report/">📊 See your strengths and weaknesses report →</a></p>');
     };
     var upd=function(lastQ){
       var ids=qs.map(function(q){return q.id}),att=0,cor=0;
@@ -41,7 +42,7 @@
       var r=$('.ans',q);if(r&&pick!==a&&pick>=0)r.insertAdjacentHTML('afterbegin','Not quite. ');
       if(r&&pick===a)r.classList.add('ok');
       var d=$('details.sol',q);if(d)d.open=true;
-      if(save){ans[q.id]={pick:pick<0?pick:orig(q,pick),ok:pick===a};store.set(ans)}
+      if(save){ans[q.id]={pick:pick<0?pick:orig(q,pick),ok:pick===a,d:Date.now()};store.set(ans)}
       upd(save?q:null);
     };
     /* Daily refresh: the order of questions within each topic, and of options where order does not matter,

@@ -1077,7 +1077,7 @@ def build_home():
                                                               ('Civil', 'UPSC'), ('Teaching', 'Teaching'), ('State', 'State jobs')]])
     kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
     tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day <span class="act-x" id="hd-streak"></span>'),
-             ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/study-material/', 'Study material', 'Free notes, read online'),
+             ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/my-report/', 'My report', 'Your strong and weak topics'), ('/study-material/', 'Study material', 'Free notes, read online'),
              ('/eligibility-checker/', 'Career & exam finder', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
     tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
     def shortwhen(w):
@@ -1110,7 +1110,7 @@ def build_home():
 </div></section>
 <section id="resume" class="resume-sec" hidden></section>
 <section class="today-sec"><div class="wrap"><div class="today"><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Admit cards, results, applications</small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions today</small></a></div></div></section>
-<section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
+<section class="hreport"><div class="wrap"><div class="hrbox"><div><p class="eyebrow">New · free</p><h2>Know exactly what to study next</h2><p>Answer 20 practice questions and get your personal strengths and weaknesses report: strong topics, weak topics and a practice set that adapts as you improve. Private to you.</p><p style="margin-top:10px"><a class="btn" href="/my-report/">See my report</a> <a class="btn ghost" href="/practice/">Start practising</a></p></div><div class="hrdemo" aria-hidden="true"><b>Sample report</b><span>Percentage <span class="rbar"><i style="width:42%;background:#dc2626"></i></span> 42% · weak</span><span>Time and Work <span class="rbar"><i style="width:64%;background:#d97706"></i></span> 64% · needs work</span><span>Coding-Decoding <span class="rbar"><i style="width:90%;background:#16a34a"></i></span> 90% · strength</span></div></div></div></section><section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
 {home_share()}
 <section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
@@ -2567,7 +2567,7 @@ def build_myprep():
     body = f'''<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">My preparation</p><h1>My Exam Preparation Dashboard</h1>
 <p class="lead">How you are doing in mock tests and practice, where to focus for each exam you are aiming for, your exam dates and study plan progress, all in one place.</p>
 <p class="small muted" data-mp-acct>Saved on this device. <a href="/login/">Sign in with Google</a> to keep it on every phone and computer.</p></div>
-<div id="myprep" class="mp" aria-live="polite"><p class="panel">Loading your dashboard…</p></div>
+<p class="panel" style="margin:0"><b>📊 New:</b> <a href="/my-report/">My strengths and weaknesses report</a>: every topic you have practised, rated strong, needs work or weak, with a practice set that fixes your weak topics.</p><div id="myprep" class="mp" aria-live="polite"><p class="panel">Loading your dashboard…</p></div>
 {faq_html}</div></section><script src="/assets/myprep.js" defer></script>'''
     write(MYPREP, page(MYPREP, 'My Exam Preparation Dashboard: Dates, Mock Scores, Progress | A2Z Prep',
                        'Your free exam preparation dashboard: the exams you chose, upcoming dates, mock test scores, practice accuracy by subject and study plan progress.',
@@ -4716,12 +4716,13 @@ def build_meta():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
 if __name__ == '__main__':
     build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
+    import report_build; report_build.build(globals())
     build_meta()
     print(f'Built {len(PAGES)} pages')

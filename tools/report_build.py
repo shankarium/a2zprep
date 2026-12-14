@@ -1,0 +1,68 @@
+"""Personal strengths and weaknesses report: data files and the /my-report/ page."""
+import json, os
+
+REPORT = '/my-report/'
+
+
+def build(G):
+    TOPIC, TOPIC_OF_Q, Q, ROOT, e = G['TOPIC'], G['TOPIC_OF_Q'], G['Q'], G['ROOT'], G['e']
+    G['topic_notes']()
+    NOTES, SUBJ_NAME = G['TOPIC_NOTES'], G['SUBJ_NAME']
+    slugs = list(TOPIC)
+    ti = {s: i for i, s in enumerate(slugs)}
+    sj = sorted({t['subj'] for t in TOPIC.values()})
+    si = {s: i for i, s in enumerate(sj)}
+    tp = [[t['name'], si[t['subj']], t['url'], (NOTES.get(sl) or [[None, '']])[0][1]] for sl, t in TOPIC.items()]
+    lv = {'E': 0, 'M': 1, 'H': 2}
+    qmap = {}
+    for q in Q:
+        sl = TOPIC_OF_Q.get(q['id'])
+        if sl:
+            qmap[q['id'].lower()] = ti[sl]
+    # questions outside the shared topic pages: group by their own subject and topic label
+    extra, eq = {}, {}
+    for q in Q:
+        k = q['id'].lower()
+        if k in qmap:
+            continue
+        key = (q['s'], q['t'].strip())
+        if key not in extra:
+            if q['s'] not in si:
+                si[q['s']] = len(sj); sj.append(q['s'])
+            extra[key] = len(tp)
+            tp.append([key[1][:1].upper() + key[1][1:], si[q['s']], G['prac_url'](q['x']), ''])
+            eq[extra[key]] = []
+        qmap[k] = extra[key]
+        eq[extra[key]].append(q)
+    out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap}
+    d = os.path.join(ROOT, 'assets')
+    open(os.path.join(d, 'report.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+    qd = os.path.join(d, 'qb')
+    os.makedirs(qd, exist_ok=True)
+    for sl, t in TOPIC.items():
+        rows = [[q['id'].lower(), q['q'], [str(o) for o in q['o']], q['a'], q.get('m', ''), lv.get(q['l'], 1), q.get('sc', '')]
+                for q in t['qs'] if not q.get('set')]
+        open(os.path.join(qd, f'{ti[sl]}.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+    for i, qs in eq.items():
+        seen, rows = set(), []
+        for q in qs:
+            if q.get('set') or q['id'].lower() in seen:
+                continue
+            seen.add(q['id'].lower())
+            rows.append([q['id'].lower(), q['q'], [str(o) for o in q['o']], q['a'], q.get('m', ''), lv.get(q['l'], 1), q.get('sc', '')])
+        open(os.path.join(qd, f'{i}.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+    faqs = [
+        ('How is my report worked out?', 'From the practice questions you answer on A2Z Prep. Each question belongs to a topic. For every topic we look at your last 10 answers: 80% or more correct is a strength, 50 to 79% needs work, below 50% is a weak topic. A topic needs at least 5 answers before it gets a label, so one unlucky guess does not count against you.'),
+        ('What does "Fix my weak topics" do?', 'It builds a short set of 10 questions mostly from your weak topics, starting with easier questions and ones you have not tried or got wrong before. As your recent answers in a topic improve, the questions get harder and the topic moves up to "needs work" and then "strength". A couple of questions from your strong topics come back now and then so you do not forget them.'),
+        ('Is my report private?', 'Yes. It is worked out on your own phone or computer from your saved answers. If you sign in with Google, your answers are also saved to your private account so the report follows you to other devices. Nobody else can see it unless you share it.'),
+        ('Is this an official rank or score prediction?', 'No. It is a practice report based only on the questions you have answered here. It tells you what to study next; it does not predict your exam rank or marks.'),
+    ]
+    fq, fld = G['faq_block'](faqs)
+    body = f'''<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · personal · private</p><h1>My Strengths and Weaknesses Report</h1>
+<p class="lead">See which topics you are strong in, which need work and what to study next, worked out from your own practice answers. Then fix your weak topics with practice that adapts to you.</p>
+<p class="small muted" data-mp-acct>Saved on this device. <a href="/login/">Sign in with Google</a> to keep your report on every phone and computer.</p></div>
+<div id="rep" class="rep" aria-live="polite"><p class="panel">Loading your report…</p></div>
+{fq}</div></section><script src="/assets/report.js?v={G['ASSET_V']}" defer></script>'''
+    G['write'](REPORT, G['page'](REPORT, 'My Strengths and Weaknesses Report: Free Personal Practice Analysis | A2Z Prep',
+                                 'Free personal report from your practice answers: strong topics, weak topics, accuracy by subject and a targeted practice set that adapts as you improve.',
+                                 body, crumbs=[('/', 'Home'), (REPORT, 'My report')], jsonld=[fld]))
