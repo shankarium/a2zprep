@@ -44,6 +44,14 @@
     'You ran out of time with {0} questions unattempted. Skip any question that takes more than about twice your average time, and come back to it at the end.': 'आपका समय खत्म हो गया और {0} प्रश्न बाकी रह गए। जो प्रश्न आपके औसत समय से दोगुना ले, उसे छोड़ें और अंत में लौटें।',
     'You spent <b>{0}</b> on {1} questions that you still got wrong, each much longer than your average. Practise leaving a question once it starts to drag.': 'आपने {1} गलत प्रश्नों पर <b>{0}</b> लगाए, हर एक पर औसत से बहुत ज़्यादा। जो प्रश्न लंबा खिंचे, उसे छोड़ने का अभ्यास करें।',
     'Weakest section: <b>{0}</b> ({1}% of its marks{2}). Give it extra time this week.': 'सबसे कमज़ोर खंड: <b>{0}</b> (उसके {1}% अंक{2})। इस हफ़्ते इसे ज़्यादा समय दें।',
+    'Time spent on each question': 'हर प्रश्न पर लगा समय',
+    'Each bar is one question: taller means more time. Green correct, red wrong, grey not attempted.': 'हर पट्टी एक प्रश्न है: जितनी ऊँची, उतना ज़्यादा समय। हरा सही, लाल गलत, स्लेटी बिना प्रयास।',
+    'Questions you should have skipped': 'ये प्रश्न छोड़ देने चाहिए थे',
+    'You got these wrong after spending much longer than your average. Next time, mark them and move on:': 'इन पर आपने औसत से बहुत ज़्यादा समय लगाया और फिर भी गलत हुए। अगली बार इन्हें मार्क करके आगे बढ़ें:',
+    'Without negative marking you would have scored <b>{0}</b>; skipping just the questions below would have saved <b>{1}</b> marks.': 'नेगेटिव मार्किंग के बिना आपके <b>{0}</b> अंक होते; सिर्फ़ नीचे वाले प्रश्न छोड़ने से <b>{1}</b> अंक बचते।',
+    'Without negative marking you would have scored <b>{0}</b>.': 'नेगेटिव मार्किंग के बिना आपके <b>{0}</b> अंक होते।',
+    'Time and attempt analysis': 'समय और प्रयास का विश्लेषण',
+    '📊 See your full strengths and weaknesses report →': '📊 अपनी पूरी मज़बूती और कमज़ोरी रिपोर्ट देखें →',
     ', accuracy {0}%': ', सटीकता {0}%', ', nothing attempted': ', कोई प्रयास नहीं', 'Your analysis': 'आपका विश्लेषण',
     'Excellent: no wrong answers and nothing skipped. Try a harder pace next time.': 'बहुत बढ़िया: कोई गलत उत्तर नहीं और कुछ छूटा नहीं। अगली बार और तेज़ गति से करें।',
     'Topics to revise first': 'पहले दोहराने वाले टॉपिक', '{0} wrong': '{0} गलत', '{0} skipped': '{0} छोड़े', '{0} right': '{0} सही', 'Strong topics': 'मज़बूत टॉपिक',
@@ -283,14 +291,14 @@
       if (sp) { tot -= sp; rows += '<tr><td>Penalty for unattempted questions beyond ' + T.skip.free + ' (' + esc(T.skip.label) + ')</td><td colspan="4">' + su + ' left unattempted</td><td><b>−' + num(sp) + '</b></td><td></td></tr>'; }
     }
     // ---- analysis: topics, time, negative marking
-    var tp = {}, order = [], negLost = 0, slowW = 0, slowT = 0, secRes = [];
+    var tp = {}, order = [], negLost = 0, slowW = 0, slowT = 0, secRes = [], slowL = [];
     T.sections.forEach(function (sec, si) {
       var a = 0, tt2 = 0, c2 = 0, w2 = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] !== null) { a++; tt2 += S.time[i]; }
       var avg = a ? tt2 / a : 0;
       for (var i2 = firstOf(si); i2 <= lastOf(si); i2++) {
         var q = flat[i2].q, an = S.ans[i2], k2 = an === null ? 'u' : right(q, an) ? 'c' : 'w';
-        if (k2 === 'w') { negLost += sec.neg; w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; } }
+        if (k2 === 'w') { negLost += sec.neg; w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; slowL.push(i2); } }
         if (k2 === 'c') c2++;
         if (q.t) { if (!tp[q.t]) { tp[q.t] = { t: q.t, r: q.r, c: 0, w: 0, u: 0 }; order.push(q.t); } tp[q.t][k2]++; }
       }
@@ -313,6 +321,17 @@
       (weakT.length ? '<h3>' + L('Topics to revise first') + '</h3><ul class="mk-tl">' + weakT.slice(0, 8).map(function (x) { return '<li><a href="' + x.r + '">' + esc(x.t) + '</a> <span class="small muted">' + (x.w ? L('{0} wrong', x.w) : '') + (x.w && x.u ? ', ' : '') + (x.u ? L('{0} skipped', x.u) : '') + (x.c ? ', ' + L('{0} right', x.c) : '') + '</span></li>'; }).join('') + '</ul>' : '') +
       (strongT.length ? '<h3>' + L('Strong topics') + '</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
       (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a></div>' : '') + '</div>';
+    var mxT = 1; flat.forEach(function (it, i) { if (S.time[i] > mxT) mxT = S.time[i]; });
+    var strip = '<div class="mk-strip" role="img" aria-label="' + L('Time spent on each question') + '">' + flat.map(function (it, i) {
+      var a2 = S.ans[i], k3 = a2 === null ? 'u' : right(it.q, a2) ? 'c' : 'w';
+      return '<i class="mk-' + k3 + '" style="height:' + Math.max(4, Math.round(S.time[i] / mxT * 60)) + 'px" title="Q' + (i + 1) + ' · ' + fmt(S.time[i]) + '"></i>';
+    }).join('') + '</div><p class="small muted">' + L('Each bar is one question: taller means more time. Green correct, red wrong, grey not attempted.') + '</p>';
+    var skipH = slowL.length ? '<h3>' + L('Questions you should have skipped') + '</h3><p class="small">' + L('You got these wrong after spending much longer than your average. Next time, mark them and move on:') + ' ' +
+      slowL.map(function (i) { return 'Q' + (i - firstOf(flat[i].s) + 1) + ' (' + esc(T.sections[flat[i].s].name) + ', ' + fmt(S.time[i]) + ')'; }).join(' · ') + '</p>' : '';
+    var svd = num(slowL.reduce(function (a3, i) { return a3 + T.sections[flat[i].s].neg; }, 0));
+    var noNeg = negLost > 0 ? '<p>' + (svd > 0 ? L('Without negative marking you would have scored <b>{0}</b>; skipping just the questions below would have saved <b>{1}</b> marks.', num(tot + negLost), svd) : L('Without negative marking you would have scored <b>{0}</b>.', num(tot + negLost))) + '</p>' : '';
+    ana += '<div class="panel mk-ana"><h2>' + L('Time and attempt analysis') + '</h2>' + strip + noNeg + skipH +
+      '<p style="margin-top:8px"><a href="/my-report/">' + L('📊 See your full strengths and weaknesses report →') + '</a></p></div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds, sec: secArr, ng: num(negLost), w: wa, u: ua, tm: tt, at: Date.now() }); ls(HKEY, hs.slice(-10));
     try { document.dispatchEvent(new CustomEvent('a2z:act', { detail: { kind: 'mock', id: ID, title: String((T && T.title) || document.title).slice(0, 120), score: num(tot), max: max, secs: Math.round(tt) } })); } catch (e) { }

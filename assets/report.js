@@ -45,6 +45,68 @@
     return '<div class="panel rgrp ' + cls + '"><h2>' + title + ' <span class="muted">(' + list.length + ')</span></h2>' + (intro ? '<p class="small muted">' + intro + '</p>' : '') + '<ul class="clean rlist">' + list.map(row).join('') + '</ul></div>';
   }
 
+
+  /* ---------- mock tests ---------- */
+  function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function mocks() {
+    var o = [];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('a2z-mock-hist-') === 0) { var h = ls(k), id = k.slice(14); if (Array.isArray(h) && h.length) o.push({ id: id, h: h.filter(function (x) { return x && x.t; }) }); } } } catch (e) { }
+    return o.filter(function (m) { return m.h.length; }).sort(function (a, b) { return (b.h[b.h.length - 1].at || 0) - (a.h[a.h.length - 1].at || 0); });
+  }
+  function mockTopics() {
+    var ts = ls('a2z-tstat') || {}, out = [];
+    Object.keys(ts).forEach(function (c) { var t = ts[c] || {}; Object.keys(t).forEach(function (nm) { var v = t[nm], n = v[0] + v[1] + v[2]; if (n >= 3) out.push({ t: nm, r: v[3], c: v[0], n: n, p: pc(v[0], n) }); }); });
+    return out;
+  }
+  function mockHtml() {
+    var M = mocks(); if (!M.length) return '';
+    var rows = M.slice(0, 8).map(function (m) {
+      var h = m.h, l = h[h.length - 1], f = h[0], p = pc(Math.max(0, l.s), l.t), best = Math.max.apply(null, h.map(function (x) { return +x.s; }));
+      var nm = (R.mk && R.mk[m.id]) || m.id.replace(/-/g, ' ');
+      var tr = h.length > 1 ? (l.s - f.s >= 0 ? ' <span class="rup">▲ ' + Math.round((l.s - f.s) * 100) / 100 + ' since your first attempt</span>' : ' <span class="rdn">▼ ' + Math.round((f.s - l.s) * 100) / 100 + ' since your first attempt</span>') : '';
+      return '<li><div class="rrow"><a href="/mock-tests/' + esc(m.id) + '/"><b>' + esc(nm) + '</b></a></div><div class="rrow">' + bar(p) + ' <b>' + l.s + '</b>/' + l.t + ' <span class="muted small">latest · best ' + best + ' · ' + h.length + ' attempt' + (h.length > 1 ? 's' : '') + '</span>' + tr + '</div>' +
+        (l.ng > 0 ? '<div class="small muted">Negative marking cost ' + l.ng + ' marks last time.</div>' : '') + '</li>';
+    }).join('');
+    var mt = mockTopics(), mw = mt.filter(function (x) { return x.p < 50; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 8);
+    return '<div class="panel"><h2>Your mock tests</h2><ul class="clean rlist">' + rows + '</ul>' +
+      (mw.length ? '<h3 style="margin-top:12px">Weak topics in your mock tests</h3><ul class="clean rlist">' + mw.map(function (x) { return '<li>' + (x.r ? '<a href="' + esc(x.r) + '">' + esc(x.t) + '</a>' : esc(x.t)) + ' <span class="muted small">' + x.c + ' of ' + x.n + ' right</span></li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+
+  /* ---------- report card image ---------- */
+  function card(X, weak, strong) {
+    var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
+    var F = '-apple-system,Segoe UI,Roboto,Arial,sans-serif';
+    g.fillStyle = '#0f1e4a'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffffff'; g.fillRect(60, 60, W - 120, H - 120);
+    g.fillStyle = '#0f1e4a'; g.font = '700 44px ' + F; g.fillText('A2Z Prep', 110, 150);
+    g.fillStyle = '#64748b'; g.font = '500 30px ' + F; g.fillText('My practice report', 110, 200);
+    var st = [['Answered', X.n], ['Accuracy', pc(X.c, X.n) + '%'], ['Strong topics', strong.length]];
+    st.forEach(function (x, i) { var x0 = 110 + i * 290; g.fillStyle = '#f1f5f9'; g.fillRect(x0, 250, 260, 160); g.fillStyle = '#64748b'; g.font = '500 28px ' + F; g.fillText(x[0], x0 + 24, 300); g.fillStyle = '#0f172a'; g.font = '800 64px ' + F; g.fillText(String(x[1]), x0 + 24, 380); });
+    var y = 490;
+    function list(title, col, L) {
+      if (!L.length) return; g.fillStyle = col; g.font = '700 36px ' + F; g.fillText(title, 110, y); y += 30;
+      L.slice(0, 3).forEach(function (o) {
+        var nm = R.tp[o.t][0]; if (nm.length > 30) nm = nm.slice(0, 29) + '…';
+        g.fillStyle = '#0f172a'; g.font = '600 32px ' + F; g.fillText(nm, 110, y + 40);
+        g.fillStyle = '#e2e8f0'; g.fillRect(110, y + 60, 700, 22); g.fillStyle = col; g.fillRect(110, y + 60, 7 * o.acc, 22);
+        g.fillStyle = '#0f172a'; g.font = '700 32px ' + F; g.fillText(o.acc + '%', 840, y + 82); y += 120;
+      }); y += 20;
+    }
+    list('Strengths', '#16a34a', strong); list('Working on', '#dc2626', weak);
+    g.fillStyle = '#0f1e4a'; g.fillRect(60, H - 210, W - 120, 150);
+    g.fillStyle = '#ffffff'; g.font = '700 38px ' + F; g.fillText('Get your free report: a2zprep.in/my-report', 110, H - 125);
+    g.font = '500 26px ' + F; g.fillStyle = '#cbd5e1'; g.fillText('Free practice for every exam · @a2zprep.in', 110, H - 80);
+    return cv;
+  }
+  function shareCard(X, weak, strong) {
+    var cv = card(X, weak, strong);
+    cv.toBlob(function (b) {
+      if (!b) return;
+      var f = null; try { f = new File([b], 'a2zprep-report.png', { type: 'image/png' }); } catch (e) { }
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: 'My A2Z Prep practice report. Get yours free: https://www.a2zprep.in/my-report/' }).catch(function () { }); return; }
+      var u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = 'a2zprep-report.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    }, 'image/png');
+  }
   function render() {
     var X = stats(), L = Object.keys(X.T).map(function (k) { return X.T[k]; });
     var by = function (s) { return L.filter(function (o) { return o.st === s; }); };
@@ -59,6 +121,7 @@
         '<div class="rprog">' + bar(Math.min(100, X.n / GOAL * 100)) + ' <b>' + X.n + ' / ' + GOAL + '</b></div>' +
         '<p style="margin-top:10px"><a class="btn" href="/practice/">Start practising</a> <a class="btn ghost" href="/daily-quiz/">Take today\'s quiz</a></p></div>';
     }
+    if (!X.n) h += mockHtml();
     if (X.n) {
       h += '<div class="rcards"><div><span>Answered</span><b>' + X.n + '</b></div><div><span>Accuracy</span><b>' + pc(X.c, X.n) + '%</b></div>' +
         '<div class="g"><span>Strong topics</span><b>' + strong.length + '</b></div><div class="r"><span>Weak topics</span><b>' + weak.length + '</b></div></div>';
@@ -74,16 +137,18 @@
       h += '<div id="rquiz"></div>';
       var subs = Object.keys(X.S).map(function (k) { return [+k, X.S[k]]; }).filter(function (s) { return s[1].n >= 3; }).sort(function (a, b) { return b[1].n - a[1].n; });
       if (subs.length) h += '<div class="panel"><h2>Accuracy by subject</h2><ul class="clean rlist">' + subs.map(function (s) { var p = pc(s[1].c, s[1].n); return '<li><div class="rrow"><b>' + esc(R.sj[s[0]]) + '</b></div><div class="rrow">' + bar(p) + ' <b>' + p + '%</b> <span class="muted small">' + s[1].n + ' answers</span></div></li>'; }).join('') + '</ul></div>';
+      h += mockHtml();
       h += group('Weak topics: study these first', 'rw', weak, 'Fewer than half right in your recent answers.');
       h += group('Needs work', 'rm', work, '50 to 79% right. A little more practice moves these up.');
       h += group('Your strengths', 'rs', strong, '80% or more right in your recent answers.');
       if (fresh.length) h += '<details class="panel"><summary><b>Topics with too few answers to judge (' + fresh.length + ')</b></summary><p class="small muted">Answer at least ' + MIN + ' questions in a topic to get a label.</p><ul class="clean rlist">' + fresh.map(function (o) { var t = R.tp[o.t]; return '<li><a href="' + esc(t[2]) + '">' + esc(t[0]) + '</a> <span class="muted small">' + o.c + ' of ' + o.n + ' right</span></li>'; }).join('') + '</ul></details>';
       if (X.n >= GOAL && window.a2zShare) {
         var best = strong[0], s = 'My A2Z Prep practice report: ' + X.n + ' questions, ' + pc(X.c, X.n) + '% accuracy' + (best ? ', strongest topic ' + R.tp[best.t][0] + ' (' + best.acc + '%)' : '') + '. Get your free report: ' + location.origin + '/my-report/';
-        h += '<div class="panel">' + window.a2zShare(s, 'Share your report card and practise with friends.', 'report') + '</div>';
+        h += '<div class="panel"><h2>Share your report card</h2><p class="small" style="margin-bottom:8px"><button type="button" class="btn" data-card>📸 Share report as image</button></p>' + window.a2zShare(s, 'Or share it as a link.', 'report') + '</div>';
       }
     }
     root.innerHTML = h;
+    var cb = root.querySelector('[data-card]'); if (cb) cb.addEventListener('click', function () { shareCard(X, weak, strong); });
     var b = root.querySelector('[data-fix]'); if (b) b.addEventListener('click', function () { quiz(X, weak, work, strong); });
   }
 

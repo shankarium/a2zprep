@@ -34,7 +34,8 @@ def build(G):
             eq[extra[key]] = []
         qmap[k] = extra[key]
         eq[extra[key]].append(q)
-    out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap}
+    mk = {m['slug']: m['title'] for m in G['MOCKS']}
+    out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap, 'mk': mk}
     d = os.path.join(ROOT, 'assets')
     open(os.path.join(d, 'report.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     qd = os.path.join(d, 'qb')
