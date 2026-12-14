@@ -1,0 +1,241 @@
+{
+  "subject": "Basic Mathematics",
+  "subject_code": "75",
+  "academic_year": "2026-27",
+  "version": "5.0-working",
+  "chapter_count": 21,
+  "editorial_status": "Original draft requiring textbook and faculty verification",
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Matrices and Determinants",
+      "concept_notes": "For a 2×2 matrix [[a,b],[c,d]], det=ad−bc. A square matrix with non-zero determinant is non-singular; matrix order is rows × columns.",
+      "worked_example": "For [[2,1],[3,4]], determinant=2×4−1×3=5; hence non-singular.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "Permutations and Combinations",
+      "concept_notes": "Permutation counts ordered arrangements: nPr=n!/(n−r)!. Combination counts selections: nCr=n!/[r!(n−r)!].",
+      "worked_example": "Choose 2 from 5: 5C2=10. Assign president and secretary from 5: 5P2=20.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Probability",
+      "concept_notes": "For equally likely outcomes P(A)=favourable outcomes/total outcomes. Complement: P(A')=1−P(A).",
+      "worked_example": "For a fair die, P(even)=3/6=1/2; P(not even)=1/2.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "Binomial Theorem",
+      "concept_notes": "(a+b)^n=Σ nCr a^(n−r)b^r. General term T(r+1)=nCr a^(n−r)b^r.",
+      "worked_example": "Coefficient of x² in (2+x)^4 =4C2×2²=24.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "Partial Fractions",
+      "concept_notes": "Factor the denominator and express a proper rational function as a sum of simpler fractions; determine constants by substitution or coefficient comparison.",
+      "worked_example": "(3x+5)/[(x+1)(x+2)] = A/(x+1)+B/(x+2). Substitution gives A=2, B=1.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Mathematical Logic",
+      "concept_notes": "A proposition has a definite truth value. p∧q is true only if both are true; p∨q is true if at least one is true; p→q is false only when p is true and q false.",
+      "worked_example": "If p is true and q false: p∧q=false, p∨q=true, p→q=false.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "Ratios and Proportions",
+      "concept_notes": "A proportion a:b=c:d implies ad=bc. Direct variation has y=kx; inverse variation has xy=k.",
+      "worked_example": "4 notebooks cost ₹60. At the same rate, 7 cost 60×7/4=₹105.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Bill Discounting",
+      "concept_notes": "Banker's discount is calculated on face value for the unexpired time at the stated rate. Distinguish face value, discount and proceeds; follow the textbook convention in the question.",
+      "worked_example": "Face value ₹10,000, 3 months, 12% p.a.: simple banker's discount=10,000×.12×3/12=₹300; proceeds=₹9,700.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Stocks and Shares",
+      "concept_notes": "Dividend is commonly expressed as a percentage of face value; yield compares annual dividend with market purchase price.",
+      "worked_example": "₹100 face-value share at 8% dividend bought for ₹125: dividend ₹8; yield=8/125×100=6.4%.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Learning Curve",
+      "concept_notes": "Average time/cost per unit may fall as cumulative output rises through learning. Use the exact learning-rate model prescribed in the textbook.",
+      "worked_example": "If average time is 100 minutes and the stated learning rate is 80% on doubling cumulative output, the next average is 80 minutes under that convention.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Linear Programming Problems",
+      "concept_notes": "Define decision variables, linear objective, constraints and non-negativity. In a two-variable graphical problem, evaluate feasible-region corner points.",
+      "worked_example": "Maximise Z=3x+2y subject to x+y≤4, x≤2, y≤3, x,y≥0. Corner point (2,2) gives Z=10, the maximum.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Sales Tax and Value Added Tax",
+      "concept_notes": "For a simple tax calculation, tax=taxable value×rate. VAT allows input-tax credit under its applicable system. Use only the rate stated in the question.",
+      "worked_example": "At an illustrative 5% rate on ₹20,000, tax=₹1,000 and invoice total=₹21,000. The rate is hypothetical.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title": "Heights and Distances",
+      "concept_notes": "Use sinθ=opposite/hypotenuse, cosθ=adjacent/hypotenuse and tanθ=opposite/adjacent. Identify angle of elevation/depression carefully.",
+      "worked_example": "At 20 m from a tower, elevation 30°: height above observer=20tan30°=20/√3≈11.55 m.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 14,
+      "chapter_title": "Compound, Multiple, Submultiple Angles and Transformation Formulae",
+      "concept_notes": "Use compound-angle identities, e.g. sin(A±B)=sinAcosB±cosAsinB and cos(A±B)=cosAcosB∓sinAsinB.",
+      "worked_example": "sin75°=sin(45°+30°)=(√6+√2)/4.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 15,
+      "chapter_title": "Circles",
+      "concept_notes": "For x²+y²+2gx+2fy+c=0, centre=(−g,−f), radius=√(g²+f²−c).",
+      "worked_example": "x²+y²−4x+6y−12=0: centre=(2,−3), radius=√(4+9+12)=5.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 16,
+      "chapter_title": "Parabola",
+      "concept_notes": "For y²=4ax, vertex=(0,0), focus=(a,0), directrix x=−a. Identify the standard form before extracting parameters.",
+      "worked_example": "y²=12x gives 4a=12, a=3; focus=(3,0), directrix x=−3.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 17,
+      "chapter_title": "Limits and Continuity of a Function",
+      "concept_notes": "A function is continuous at a if f(a) exists, the limit exists and lim(x→a)f(x)=f(a). Factorisation often resolves 0/0 forms.",
+      "worked_example": "lim(x→2)(x²−4)/(x−2)=lim(x→2)(x+2)=4.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 18,
+      "chapter_title": "Differential Calculus",
+      "concept_notes": "Power rule: d(x^n)/dx=nx^(n−1). Apply sum, product, quotient and chain rules when relevant.",
+      "worked_example": "If y=3x^4−5x²+7, dy/dx=12x³−10x.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 19,
+      "chapter_title": "Application of Derivatives",
+      "concept_notes": "Use f'(x)=0 to locate stationary points; use a second-derivative or sign test to classify them. Derivatives also describe rates and tangents.",
+      "worked_example": "f=x²−6x+5: f'=2x−6=0 at x=3; f''=2>0, so local minimum f(3)=−4.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 20,
+      "chapter_title": "Indefinite Integrals",
+      "concept_notes": "Integration reverses differentiation and includes constant C. ∫x^n dx=x^(n+1)/(n+1)+C for n≠−1.",
+      "worked_example": "∫(6x²−4x+3)dx=2x³−2x²+3x+C.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    },
+    {
+      "chapter_number": 21,
+      "chapter_title": "Definite Integrals and its Application to Areas",
+      "concept_notes": "∫aᵇf(x)dx=F(b)−F(a). Geometric area may require splitting intervals or taking absolute values if the graph lies below the axis.",
+      "worked_example": "Area under y=2x from 0 to 3 is ∫₀³2x dx=[x²]₀³=9 square units.",
+      "practice_tasks": [
+        "State the definition or main rule used in this chapter.",
+        "Create and solve one new problem using this method.",
+        "Explain one common error and how to avoid it."
+      ]
+    }
+  ]
+}

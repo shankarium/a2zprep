@@ -1,0 +1,170 @@
+{
+  "subject": "Statistics",
+  "academic_year": "2026-27",
+  "chapter_count": 8,
+  "chapters": [
+    {
+      "subject": "Statistics",
+      "chapter_number": 1,
+      "chapter_title": "Vital Statistics",
+      "syllabus_scope": "Meaning and uses; sources of vital data; crude and specific rates; birth, death and fertility measures; infant mortality and related measures; computation and interpretation.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Vital Statistics.",
+        "Use the prescribed terminology and distinguish related concepts in Vital Statistics.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Vital statistics record events such as births and deaths and are used in demographic planning and public health. Crude birth rate and crude death rate use mid-year population as denominator; infant mortality rate uses live births as denominator. Specific rates refine analysis for age, sex or cause. Registration completeness, correct classification and consistent reference periods are essential. Crude rates can mislead when populations have different age structures.",
+      "worked_illustration": "Worked example: Population 80,000; live births 1,200; deaths 360; infant deaths 24. CBR=15 per 1,000; CDR=4.5 per 1,000; IMR=20 per 1,000 live births.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 2,
+      "chapter_title": "Index Numbers",
+      "syllabus_scope": "Meaning, uses and limitations; price and quantity indices; simple and weighted methods; Laspeyres, Paasche and Fisher indices; consumer price index; base shifting and deflation if prescribed.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Index Numbers.",
+        "Use the prescribed terminology and distinguish related concepts in Index Numbers.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Index numbers measure relative change in a variable or group of variables over time or place. A price index compares prices with a base period. Simple aggregative and price-relative methods are basic approaches; weighted indices assign importance weights. Laspeyres uses base-period quantities as weights; Paasche uses current-period quantities; Fisher’s ideal index is the geometric mean of Laspeyres and Paasche. Consumer price indices measure changes in the cost of a representative basket. Index numbers are affected by base selection, basket choice, quality change and weights.",
+      "worked_illustration": "Illustration: Base price ₹10 and current price ₹12. Price relative=(12/10)×100=120, indicating a 20% increase relative to the base. This single-item relative is not a full consumer price index.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 3,
+      "chapter_title": "Time Series Analysis",
+      "syllabus_scope": "Components—trend, seasonal, cyclical and irregular; moving averages; least squares trend; trend equations; interpretation and forecasting cautions.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Time Series Analysis.",
+        "Use the prescribed terminology and distinguish related concepts in Time Series Analysis.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "A time series is a set of observations arranged chronologically. Its components are trend, seasonal, cyclical and irregular variation. Trend captures long-term direction; seasonal variation repeats within a year; cyclical variation occurs over longer business-cycle periods; irregular variation is unpredictable. Moving averages smooth short-term fluctuations. Least-squares trend fits a mathematical line or curve by minimising squared deviations. Forecasts should not be extrapolated mechanically when structural conditions change.",
+      "worked_illustration": "Worked example: Sales over three years are 100, 120 and 140. A simple linear trend rises by 20 units per year. This descriptive pattern does not prove future sales will continue rising at the same rate.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 4,
+      "chapter_title": "Interpolation and Extrapolation",
+      "syllabus_scope": "Meaning and assumptions; binomial expansion method; Newton’s advancing difference method; finite differences; selecting suitable method and estimating missing/future values.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Interpolation and Extrapolation.",
+        "Use the prescribed terminology and distinguish related concepts in Interpolation and Extrapolation.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Interpolation estimates an unknown value within the range of observed data; extrapolation estimates beyond the observed range. Both depend on assumptions about continuity and pattern. Finite differences help identify polynomial trends. Newton’s advancing-difference formula is appropriate for equally spaced data when estimating near the beginning of the series; other formulas may be preferable for other positions. Results are estimates, not observed facts.",
+      "worked_illustration": "Method check: If annual values are given at equal intervals and one middle value is missing, interpolation is appropriate. Predicting a value five years beyond the last observation is extrapolation and is generally more uncertain.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 5,
+      "chapter_title": "Theoretical Distributions",
+      "syllabus_scope": "Random experiment and distribution concepts; discrete distributions; binomial and Poisson; continuous distributions including normal distribution; parameters, properties and applications.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Theoretical Distributions.",
+        "Use the prescribed terminology and distinguish related concepts in Theoretical Distributions.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Theoretical distributions describe probabilities of random outcomes. The binomial distribution models a fixed number of independent trials with two outcomes and constant success probability. The Poisson distribution models counts in a fixed interval under assumptions including a constant average rate and independence. The normal distribution is continuous, symmetric and bell-shaped, characterised by mean and standard deviation. Students should know the prescribed formulas, parameter meanings, conditions and applications.",
+      "worked_illustration": "Binomial illustration: n=3, p=0.5. Probability of exactly 2 successes = C(3,2)(0.5)^2(0.5)^1=3/8=0.375.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 6,
+      "chapter_title": "Statistical Inference",
+      "syllabus_scope": "Population and sample; parameter and statistic; sampling ideas; estimation and hypothesis testing; null/alternative hypotheses; significance level; test procedures included in the current prescribed syllabus.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Statistical Inference.",
+        "Use the prescribed terminology and distinguish related concepts in Statistical Inference.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Statistical inference uses sample information to draw conclusions about a population. A parameter describes a population; a statistic describes a sample. A null hypothesis is the statement tested; an alternative hypothesis represents a competing claim. The significance level is the chosen probability of a Type I error under the testing framework. A test statistic is compared with a critical value or p-value rule. Conclusions should be phrased as reject or fail to reject the null, not prove or accept it as certain. Follow only the tests and formulas included in the current KSEAB syllabus.",
+      "worked_illustration": "Interpretation: At a 5% significance level, if the calculated p-value is 0.03, reject the null hypothesis under the usual rule. This does not mean there is a 97% probability that the alternative hypothesis is true.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 7,
+      "chapter_title": "Statistical Quality Control",
+      "syllabus_scope": "Meaning and objectives; chance and assignable causes; control charts; charts for variables and attributes; interpretation of process stability.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Statistical Quality Control.",
+        "Use the prescribed terminology and distinguish related concepts in Statistical Quality Control.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Statistical quality control distinguishes chance causes inherent in a stable process from assignable causes that signal a specific problem. Control charts monitor process behaviour over time. Charts for variables track measurable characteristics such as length or weight; charts for attributes track counts or proportions such as defectives. A point outside control limits or a non-random pattern may signal a process requiring investigation. Control limits are not the same as customer specification limits.",
+      "worked_illustration": "Application: A filling machine’s bottle volume is measured hourly. An X-bar chart can monitor sample means and an R chart can monitor within-sample variation. A point outside control limits triggers investigation; it does not by itself identify the cause.",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    },
+    {
+      "subject": "Statistics",
+      "chapter_number": 8,
+      "chapter_title": "Operations Research",
+      "syllabus_scope": "Linear programming formulation and graphical solution; transportation problem; game theory; replacement theory; inventory theory, as included in the current syllabus.",
+      "learning_outcomes": [
+        "Define and explain the central ideas in Operations Research.",
+        "Use the prescribed terminology and distinguish related concepts in Operations Research.",
+        "Apply the chapter methods to board-style problems and case situations.",
+        "Present answers in the format expected for the subject."
+      ],
+      "detailed_explanation": "Operations research applies quantitative methods to decision-making. Linear programming optimises an objective subject to constraints; a graphical method solves two-variable problems by plotting feasible inequalities and evaluating corner points. Transportation models allocate shipments from sources to destinations at minimum cost subject to supply and demand. Game theory studies strategic decisions where outcomes depend on rivals’ actions. Inventory theory balances ordering, holding and shortage costs. Replacement models compare maintenance cost with replacement cost and asset deterioration.",
+      "worked_illustration": "Worked LP illustration: Maximise Z=3x+2y subject to x+y≤4, x≤2, y≤3, x,y≥0. Feasible corner points include (0,0), (2,0), (2,2), (1,3), (0,3). Z values are 0, 6, 10, 9, 6 respectively. The maximum is Z=10 at (2,2).",
+      "exam_presentation_guidance": "Show formula, substitution, working notes and final answer with units.",
+      "common_errors": [
+        "Writing a memorised definition without explaining the concept in the question context.",
+        "Skipping working steps or using inconsistent terminology.",
+        "Ignoring the exact wording and assumptions given in the problem."
+      ]
+    }
+  ],
+  "version": "5.0-working",
+  "editorial_status": "Draft requiring textbook and faculty verification",
+  "practice_question_policy": "Use the separate curated Student_Question_Bank.json; generic template prompts removed from this package."
+}
