@@ -178,7 +178,7 @@ ENT = {
        ('Paper 2: Business Laws', 'Indian Contract Act, Sale of Goods Act, Partnership Act, LLP Act, Companies Act and Negotiable Instruments Act.'),
        ('Paper 3: Quantitative Aptitude', 'Business mathematics (ratio, indices, logarithms, equations, finance, permutations, sequences, calculus), logical reasoning, statistics (central tendency, dispersion, probability, distributions, correlation, regression, index numbers).'),
        ('Paper 4: Business Economics', 'Demand and supply, production and cost, markets, national income, business cycles, public finance, money market, international trade, Indian economy.')],
-  syl_note='This site helps with the two objective papers (3 and 4): theory notes, practice questions and a full mock for each. For Papers 1 and 2, use the ICAI study material and practise writing answers.',
+  syl_note='This site covers all four papers: theory notes for each, practice questions, and a full mock for each objective paper (3 and 4). Papers 1 and 2 are written papers, so use our notes and concept checks with the ICAI study material and practise writing full answers.',
   admit=[('After CA Foundation', 'CA Intermediate (two groups), then articleship, and CA Final. Graduates with required marks can enter CA Intermediate directly.')],
   seats='There are no seats or rank lists: everyone who meets the pass marks clears the level.',
   tips=['In Papers 3 and 4, attempt only what you are fairly sure of: each wrong answer costs a quarter mark.',
