@@ -594,8 +594,38 @@ def hindi_chrome(h):
     return a + '<main id="main">' + mid + '</main>' + b
 
 
+import urllib.parse
+
+
+def _more_kind(path):
+    if path.startswith('/mock-tests/') and path != '/mock-tests/':
+        return 'mock tests'
+    if path.startswith(('/study-material/', '/study/')) and path.count('/') > 2:
+        return 'study material'
+    if path.startswith('/school/') and path.count('/') > 3:
+        return 'lessons and practice'
+    if path.startswith('/kids/') and path.count('/') > 3:
+        return 'games and practice'
+    if '/practice/' in path:
+        return 'practice questions'
+    return None
+
+
+def more_box(path, title):
+    kind = _more_kind(path)
+    if not kind or path.startswith(('/hi/', '/ml/')):
+        return ''
+    t = title.replace(' | A2Z Prep', '')
+    need = urllib.parse.quote(f'More {kind}: {t}'[:80])
+    return (f'<section><div class="wrap"><div class="panel morebox"><h2>Need more on this?</h2>'
+            f'<p>Want more {e(kind)}, a topic explained in more detail, or a correction on this page? Send us a request on Instagram. We read every request and aim to add the new content within 24 hours.</p>'
+            f'<div class="btns"><a class="btn" href="/request/?from={urllib.parse.quote(path)}&amp;need={need}">Request more {e(kind)} →</a>'
+            f'<a class="btn ghost" href="{IG_URL}" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>')
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True, lang=None):
     url = SITE + path
+    body = body + more_box(path, title)
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
     title = fit_title(title)
