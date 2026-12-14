@@ -17,12 +17,23 @@
   if(qs.length){
     var ans=store.get(),T={on:false};
     var score=$('#score');
-    var upd=function(){
-      if(!score)return;
+    var shareRes=function(att,cor,lastQ){
+      /* share your practice score: shown after 5 answers, under the score bar or after the questions */
+      if(att<5||!window.a2zShare)return;
+      var t=(document.querySelector('h1')||{}).textContent||document.title;t=t.replace(/\s+/g,' ').trim();
+      var txt=(cor/att>=.5?'I got '+cor+'/'+att+' right in "'+t+'" on A2Z Prep. Can you beat me?':'I am practising "'+t+'" on A2Z Prep. Join me!')+' Free practice: '+location.origin+location.pathname;
+      var box=document.getElementById('res-share');
+      if(!box){box=document.createElement('div');box.id='res-share';box.className='res-share';
+        if(score){score.insertAdjacentElement('afterend',box)}else{var last=qs[qs.length-1];(last&&last.parentNode?last.parentNode:document.querySelector('main')||document.body).appendChild(box)}}
+      if(lastQ&&att%5===0)lastQ.insertAdjacentElement('afterend',box);
+      box.innerHTML=window.a2zShare(txt,'Share your score and challenge a friend.','practice-score');
+    };
+    var upd=function(lastQ){
       var ids=qs.map(function(q){return q.id}),att=0,cor=0;
       ids.forEach(function(id){if(ans[id]){att++;if(ans[id].ok)cor++}});
-      $('#sc-att').textContent=att+' / '+ids.length;$('#sc-cor').textContent=cor;
-      $('#sc-acc').textContent=att?Math.round(cor/att*100)+'%':'–';
+      if(score){$('#sc-att').textContent=att+' / '+ids.length;$('#sc-cor').textContent=cor;
+      $('#sc-acc').textContent=att?Math.round(cor/att*100)+'%':'–';}
+      shareRes(att,cor,lastQ);
     };
     var mark=function(q,pick,save){
       var a=+q.getAttribute('data-a');
@@ -31,7 +42,7 @@
       if(r&&pick===a)r.classList.add('ok');
       var d=$('details.sol',q);if(d)d.open=true;
       if(save){ans[q.id]={pick:pick<0?pick:orig(q,pick),ok:pick===a};store.set(ans)}
-      upd();
+      upd(save?q:null);
     };
     /* Daily refresh: the order of questions within each topic, and of options where order does not matter,
        changes every day (India date) and is the same for everyone that day. Saved answers keep the original option index. */

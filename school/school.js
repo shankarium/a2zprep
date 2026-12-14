@@ -43,6 +43,14 @@
     }
     stats();
   });
+  const shareBox = () => {
+    if (S.a < 5 || !window.a2zShare) return;
+    const t = ((document.querySelector('h1') || {}).textContent || document.title).replace(/\s+/g, ' ').trim();
+    const txt = (S.c / S.a >= .5 ? `I reached level ${S.l + 1} of 3 in "${t}" practice on A2Z Prep (${S.c}/${S.a} right). Can you beat me?` : `I am practising "${t}" on A2Z Prep. Join me!`) + ` Free: ${location.origin}${location.pathname}`;
+    let b = document.getElementById('sp-share'); if (!b) { b = document.createElement('div'); b.id = 'sp-share'; box.insertAdjacentElement('afterend', b) }
+    b.innerHTML = window.a2zShare(txt, 'Share your progress and challenge a friend.', 'practice-score');
+  };
+  new MutationObserver(shareBox).observe(box.querySelector('.sp-fb'), { childList: true });
   $('.sp-show').addEventListener('click', () => { if (!done) { if (!box.querySelector('.sp-opt.no')) adapt(false); done = true; box.querySelectorAll('.sp-opt').forEach(x => { if (x.dataset.v === String(Q.ans)) x.classList.add('ok') }); stats() } reveal() });
   $('.sp-next').addEventListener('click', () => { next(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }) });
   $('.sp-reset').addEventListener('click', () => { S = { l: 0, h: [], a: 0, c: 0, best: 0, run: 0 }; save(); next() });

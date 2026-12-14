@@ -623,9 +623,20 @@ def more_box(path, title):
             f'<a class="btn ghost" href="{IG_URL}" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>')
 
 
+def share_box(path, title, body):
+    """'Share with a friend' on every study, practice, mock and school page that has no share box of its own."""
+    if 'data-share' in body or path.startswith(('/hi/', '/ml/')):
+        return ''
+    if not (_more_kind(path) or path.startswith(('/current-affairs/', '/daily-quiz/', '/exam-analysis/', '/previous-year-papers/')) or path.rstrip('/').count('/') == 1 and '/syllabus' in path):
+        return ''
+    t = title.replace(' | A2Z Prep', '')
+    return (f'<section><div class="wrap"><div data-share="{e(t)} (free on A2Z Prep): {SITE}{path}" '
+            f'data-lead="Found this useful? Share it with a friend who is preparing too."></div></div></section>')
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True, lang=None):
     url = SITE + path
-    body = body + more_box(path, title)
+    body = body + share_box(path, title, body) + more_box(path, title)
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
     title = fit_title(title)
