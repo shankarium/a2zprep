@@ -4382,7 +4382,7 @@ def build_school():
 <div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
 <div class="clsgrid">{cells}</div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
-<p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
+<p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science; Class 11 and 12 NCERT Physics, Chemistry, Mathematics and Biology. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
 </div></section>'''
     write('/school/', page('/school/', 'School: Class 6 to 12 Maths and Science Lessons and Practice | A2Z Prep', f'Free NCERT chapter lessons with diagrams, adaptive practice and step-by-step solutions for Class {live[0]} to {live[-1]} Maths and Science.', body, crumbs=[('/', 'Home'), ('/school/', 'School')], nav='/school/'))
     for c, K in CL.items():
@@ -4544,7 +4544,7 @@ def build_senior():
                 ('Is it free?', 'Yes. Everything is free and open, with no sign-up.')]
         fq, fld = faq_block(faqs)
         body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class {c} ({PLUS[c]}) · Science</p><h1>Class {c} Science: notes and exam questions</h1>'
-                f'<p class="lead">Chapter-wise revision notes, formulas, derivations and {nq} exam-style questions with answers for Class {c} Physics, Chemistry, Maths, Biology and Computer Science. For CBSE and Kerala {PLUS[c]} students.</p>'
+                f'<p class="lead">Full chapter lessons with diagrams, step-by-step animations and adaptive practice for Class {c} Physics, Chemistry, Maths and Biology, plus revision notes and {nq} exam-style questions with answers (Computer Science included). For CBSE and Kerala {PLUS[c]} students.</p>'
                 f'<p class="small">Also: <a href="/school/class-{other}/">Class {other} science</a> · <a href="/school/">All classes</a></p></div>'
                 f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
                 '<div class="panel"><h2>How to use these notes</h2><ul class="clean" style="margin-top:8px"><li>Read the chapter in your textbook first. These notes are for quick revision before tests, not a replacement.</li><li>Learn the formulas and derivations, then answer the questions without looking. Open each answer only after you try.</li><li>Check your board’s latest syllabus: chapters dropped or added by NCERT, CBSE or SCERT Kerala change from year to year.</li></ul></div>'
