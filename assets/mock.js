@@ -61,8 +61,8 @@
   function shareBox(sc, mx) {
     if (!window.a2zShare) return '';
     var name = document.title.replace(/\s*\|\s*A2Z Prep.*$/, '').replace(/\s*\((Free, Timed|मुफ़्त, टाइम्ड)\)/, '').replace(/:\s*/, ' '), url = 'https://www.a2zprep.in' + location.pathname;
-    var text = HI ? 'मैंने A2Z Prep पर मुफ़्त ' + name + ' में ' + sc + '/' + mx + ' अंक पाए। क्या आप मुझसे ज़्यादा ला सकते हैं? ' + url
-      : 'I scored ' + sc + '/' + mx + ' in the free ' + name + ' on A2Z Prep. Can you beat my score? ' + url;
+    var text = HI ? (mx && sc / mx >= .5 ? 'मैंने A2Z Prep पर मुफ़्त ' + name + ' में ' + sc + '/' + mx + ' अंक पाए। क्या आप मुझसे ज़्यादा ला सकते हैं? ' : 'मैंने A2Z Prep पर मुफ़्त ' + name + ' दिया। आप भी आज़माएँ! ') + url
+      : (mx && sc / mx >= .5 ? 'I scored ' + sc + '/' + mx + ' in the free ' + name + ' on A2Z Prep. Can you beat my score? ' : 'I just took the free ' + name + ' on A2Z Prep. Try it and see how you do! ') + url;
     return window.a2zShare(text, L('Challenge your friends: share your score.'), 'mock-score');
   }
 

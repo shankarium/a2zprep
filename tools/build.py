@@ -595,6 +595,7 @@ def hindi_chrome(h):
 
 
 import urllib.parse
+import html as html_lib
 
 
 def _more_kind(path):
@@ -3825,7 +3826,23 @@ def build_kids():
         return (f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:title" content="{title}">\n'
                 f'<meta property="og:url" content="{SITE}{path}">\n<meta property="og:type" content="website">\n'
                 f'<link rel="icon" href="/favicon.png" type="image/png">\n{GTAG}')
+    def kshare(path, h):
+        m = re.search(r'<title>(.*?)</title>', h, re.S); t = html_lib.unescape(m.group(1)).replace(' | A2Z Prep', '').strip() if m else 'A2Z Prep Kids'
+        url = f'{SITE}{path}?utm_source=share&utm_medium=whatsapp&utm_campaign=kids'
+        msg = urllib.parse.quote(f'Fun free learning game for kids: {t} on A2Z Prep {url}')
+        tg = f'https://t.me/share/url?url={urllib.parse.quote(url)}&text={urllib.parse.quote("Fun free learning game for kids: " + t)}'
+        need = urllib.parse.quote(f'More kids games: {t}'[:80])
+        st = 'display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;margin:4px'
+        return (f'<section style="max-width:760px;margin:24px auto;padding:16px;border-radius:16px;background:#f3f0ff;font-family:system-ui,sans-serif;text-align:center">'
+                f'<p style="margin:0 0 8px;font-weight:700">Enjoyed this? Share it with other parents and friends.</p>'
+                f'<a style="{st};background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text={msg}">WhatsApp</a>'
+                f'<a style="{st};background:#229ed9;color:#fff" target="_blank" rel="noopener" href="{tg}">Telegram</a>'
+                f'<p style="margin:12px 0 6px">Want more games on this topic? Send us a request and we aim to add it within 24 hours.</p>'
+                f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" href="/request/?from={urllib.parse.quote(path)}&amp;need={need}">Request more games</a>'
+                f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" target="_blank" rel="noopener" href="{IG_URL}">Message @a2zprep.in</a></section>')
     def put(path, h):
+        if '</body>' in h and 'Request more games' not in h:
+            h = h.replace('</body>', kshare(path, h) + '</body>', 1)
         out = os.path.join(ROOT, path.strip('/')); os.makedirs(out, exist_ok=True)
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h); PAGES.append(path)
     os.makedirs(os.path.join(ROOT, 'kids'), exist_ok=True)
