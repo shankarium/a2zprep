@@ -82,15 +82,15 @@
     g.fillStyle = '#64748b'; g.font = '500 30px ' + F; g.fillText('My practice report', 110, 200);
     var st = [['Answered', X.n], ['Accuracy', pc(X.c, X.n) + '%'], ['Strong topics', strong.length]];
     st.forEach(function (x, i) { var x0 = 110 + i * 290; g.fillStyle = '#f1f5f9'; g.fillRect(x0, 250, 260, 160); g.fillStyle = '#64748b'; g.font = '500 28px ' + F; g.fillText(x[0], x0 + 24, 300); g.fillStyle = '#0f172a'; g.font = '800 64px ' + F; g.fillText(String(x[1]), x0 + 24, 380); });
-    var y = 490;
+    var y = 470;
     function list(title, col, L) {
       if (!L.length) return; g.fillStyle = col; g.font = '700 36px ' + F; g.fillText(title, 110, y); y += 30;
       L.slice(0, 3).forEach(function (o) {
         var nm = R.tp[o.t][0]; if (nm.length > 30) nm = nm.slice(0, 29) + '…';
         g.fillStyle = '#0f172a'; g.font = '600 32px ' + F; g.fillText(nm, 110, y + 40);
-        g.fillStyle = '#e2e8f0'; g.fillRect(110, y + 60, 700, 22); g.fillStyle = col; g.fillRect(110, y + 60, 7 * o.acc, 22);
-        g.fillStyle = '#0f172a'; g.font = '700 32px ' + F; g.fillText(o.acc + '%', 840, y + 82); y += 120;
-      }); y += 20;
+        g.fillStyle = '#e2e8f0'; g.fillRect(110, y + 54, 700, 20); g.fillStyle = col; g.fillRect(110, y + 54, 7 * o.acc, 20);
+        g.fillStyle = '#0f172a'; g.font = '700 32px ' + F; g.fillText(o.acc + '%', 840, y + 74); y += 92;
+      }); y += 30;
     }
     list('Strengths', '#16a34a', strong); list('Working on', '#dc2626', weak);
     g.fillStyle = '#0f1e4a'; g.fillRect(60, H - 210, W - 120, 150);
