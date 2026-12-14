@@ -4556,7 +4556,7 @@ def build_senior():
                 part = f' · {e(ch["part"])}' if ch['part'] else ''
                 body = (f'<section><div class="wrap lesson-sec sub-science senior"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Chapter</small>{ch["n"]}</div><div class="ch-t">'
                         f'<p class="ch-e">Class {c} · {e(x["name"])}{part}</p><h1>{e(ch["t"])}</h1>'
-                        (f'<p class="ch-m"><span>📘 full lesson</span><span>🎬 animation</span><span>🎯 practice</span><span>📝 {len(ch["qs"])} exam questions</span></p></div></div>' if lesson_html else f'<p class="ch-m"><span>📘 {len(ch["concepts"])} key ideas</span><span>📝 {len(ch["qs"])} questions with answers</span></p></div></div>')
+                        + (f'<p class="ch-m"><span>📘 full lesson</span><span>🎬 animation</span><span>🎯 practice</span><span>📝 {len(ch["qs"])} exam questions</span></p></div></div>' if lesson_html else f'<p class="ch-m"><span>📘 {len(ch["concepts"])} key ideas</span><span>📝 {len(ch["qs"])} questions with answers</span></p></div></div>') +
                         f'<nav class="ctoc" aria-label="On this page">{chips}</nav>{inner}'
                         f'<p class="small muted src">Follows the chapter “{e(ch["t"])}” of the {e(x["note"])}. Notes and questions are for revision; check your current syllabus.</p>'
                         f'<div data-share="Class {c} {e(x["name"])}: {e(ch["t"])} notes and questions https://www.a2zprep.in{path}" data-lead="Share this chapter with your classmates."></div>{nav_}</div></section>{scripts}')
