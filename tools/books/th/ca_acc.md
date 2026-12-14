@@ -31,6 +31,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - Accounting uses estimates and conventions; it does not capture every qualitative factor such as employee morale or brand reputation.
 - Historical cost information may not equal current market value, and reported figures depend on the accounting policies and estimates used.
 
+**Worked illustration.** A small trading business buys goods for ₹80,000, sells goods for ₹1,10,000 on credit and pays rent of ₹8,000. Accounting identifies each event, measures it in rupees, records the purchase, sale and rent, classifies them, and summarises the resulting income and balances. The sale is not ignored merely because cash has not yet been received; the credit sale creates a receivable, subject to the applicable recognition rules.
+
 **Remember:**
 
 - Bookkeeping is a part of accounting, not a synonym for the entire discipline.
@@ -62,6 +64,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - Prudence requires caution when making judgements under uncertainty; it does not permit deliberate understatement of assets or income or deliberate overstatement of liabilities or expenses.
 - Materiality focuses attention on information whose omission or misstatement could reasonably influence users' decisions.
 
+**Worked illustration.** A business pays ₹24,000 on 1 October for 12 months of insurance. At 31 March, six months relate to the current six-month period and six months relate to the next period. Under an accrual-based approach, ₹12,000 is an expense for the period and ₹12,000 is a prepaid expense, assuming the policy coverage is even over the year.
+
 **Remember:**
 
 - Business entity separates business transactions from the owner's personal transactions.
@@ -81,6 +85,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - Revenue receipts generally arise from ordinary operating activities, such as sales, service fees, commission and interest income, depending on the entity's activities.
 
 **Classification depends on substance.** The label or size of a payment alone does not decide its classification. The purpose, nature, expected benefit and applicable accounting requirements must be considered.
+
+**Worked illustration.** A delivery business buys a vehicle for ₹8,00,000. The purchase is normally capital expenditure because the vehicle is used over several periods. Fuel of ₹12,000 consumed during the month is revenue expenditure. A major improvement that increases the vehicle's capacity or useful life may require capitalisation if the recognition criteria are met.
 
 **Remember:**
 
@@ -102,6 +108,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - Evaluate the probability of an outflow or inflow and whether a reliable estimate can be made.
 - Apply the relevant accounting standard's recognition and disclosure rules.
 
+**Worked illustration.** A customer sues a company for damages. The company disputes the claim. The company should assess the facts, legal advice, probability of an outflow and ability to estimate the amount. It should not automatically record the claim as a liability merely because a lawsuit exists, nor ignore it without considering the applicable recognition and disclosure requirements.
+
 **Remember:**
 
 - A possible obligation is not automatically a recognised liability.
@@ -119,6 +127,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - Policies should be applied consistently to similar transactions unless a justified change is required or results in more reliable and relevant information.
 
 **Changes and disclosure.** A change in accounting policy is different from a change in accounting estimate and from correction of an error. The applicable standard governs when a policy change is permitted, how it is accounted for and what must be disclosed.
+
+**Worked illustration.** If an entity changes an accounting policy for a valid reason, it should identify the nature of the change, establish that the relevant conditions are met, apply the transition requirements of the applicable standard and make required disclosures. A change made simply to achieve a desired profit figure would not be an acceptable basis.
 
 **Remember:**
 
@@ -140,6 +150,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 
 **Change in estimate.** New information or developments may require an estimate to be revised. A change in estimate is generally accounted for prospectively under the applicable standard; it is not automatically an error or a change in accounting policy.
 
+**Worked illustration.** A machine costing ₹5,00,000 has an estimated useful life of five years and nil residual value. Under straight-line depreciation, the annual depreciation estimate is ₹1,00,000. If later information indicates a remaining useful life of only two years, the estimate is reassessed and the revised depreciation is calculated prospectively using the carrying amount and revised remaining life, subject to the applicable standard.
+
 **Remember:**
 
 - Measurement basis affects financial statement amounts.
@@ -159,6 +171,8 @@ Paper 1 is a written (descriptive) paper of 100 marks in 3 hours, with no negati
 - They clarify disclosure expectations and improve accountability.
 
 **Limitations and judgement.** Standards cannot eliminate all judgement because transactions differ and estimates involve uncertainty. Compliance also does not make every financial statement item exact or capture every aspect of business performance.
+
+**Worked illustration.** Two entities purchase similar equipment. If both apply the same relevant recognition and measurement requirements and disclose material information consistently, users are better able to compare their financial positions. Differences may still arise from genuine differences in useful lives, usage patterns or facts.
 
 **Remember:**
 

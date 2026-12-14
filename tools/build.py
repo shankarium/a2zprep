@@ -1500,6 +1500,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('ca-foundation-business-laws', 'CA Foundation Paper 2: Business Laws', 'CA Foundation', ['ca_law']),
     ('ca-foundation-quantitative-aptitude', 'CA Foundation Paper 3: Quantitative Aptitude', 'CA Foundation', ['ca_qa']),
     ('ca-foundation-business-economics', 'CA Foundation Paper 4: Business Economics', 'CA Foundation', ['ca_eco']),
+    ('ca-foundation-business-economics-detailed-notes', 'CA Foundation Paper 4: Business Economics, Detailed Chapter Notes', 'CA Foundation', ['ca_eco_detail']),
     ('tamil-nadu-geography-economy-administration', 'Tamil Nadu: Geography, Economy and Administration', 'Tamil Nadu (TNPSC)', ['tn_eco']),
     ('tnpsc-tamil-grammar-vocabulary', 'தமிழ்த் தேர்வு I: இலக்கணம், சொல்வளம், கலைச்சொற்கள் (Tamil Test I)', 'Tamil Nadu (TNPSC)', ['tn_tamil1']),
     ('tnpsc-tamil-writing-literature', 'தமிழ்த் தேர்வு II: எழுதும் திறன், புரிதல், இலக்கியம் (Tamil Test II)', 'Tamil Nadu (TNPSC)', ['tn_tamil2']),
@@ -1736,7 +1737,8 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
                       ('Part 2: Paper 2, Business Laws', ['ca_law']),
                       ('Part 3: Paper 3, Quantitative Aptitude', ['ca_qa']),
                       ('Part 4: Logical Reasoning (Paper 3)', ['reasoning']),
-                      ('Part 5: Paper 4, Business Economics', ['ca_eco'])],
+                      ('Part 5: Paper 4, Business Economics', ['ca_eco']),
+                      ('Part 6: Paper 4, Detailed Chapter Notes', ['ca_eco_detail'])],
     'upsssc-auditor': [('Part 1: Accounting, Auditing, Taxation and Government Accounts', ['accounts']), ('Part 2: Partnership and Company Accounts', ['cuet_acc']), ('Part 3: Computer and Information Technology', ['computer']), ('Part 4: Uttar Pradesh General Knowledge', ['up']), ('Part 5: Current Affairs', ['current'])],
     'upsssc-pet': [('Part 1: Indian History and the National Movement', ['history']),
                    ('Part 2: Geography of India and the World', ['ga1', 'ga5']),
@@ -4720,5 +4722,6 @@ def build_meta():
 
 if __name__ == '__main__':
     build_home(); build_categories(); build_upcoming(); build_updates(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    import caf_written; caf_written.build(globals())
     build_meta()
     print(f'Built {len(PAGES)} pages')
