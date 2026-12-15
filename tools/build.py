@@ -1287,24 +1287,53 @@ def build_home():
 <div class="door d-ent"><p class="dtag"><span aria-hidden="true">🎓</span> For students · after 12th and graduation</p><h2><a href="/admission-exams/">Entrance exams</a></h2>
 <p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
 {nxt_ent}<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
-<div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 10</p><h2><a href="/school/">School lessons and practice</a></h2>
+<div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 12</p><h2><a href="/school/">School lessons and practice</a></h2>
 <p>NCERT chapter lessons with diagrams, practice that adapts to you and step-by-step solutions in Maths and Science.</p><div class="dchips">{sch_chips}</div><a class="dgo" href="/school/">Open school section →</a></div>
 <div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
 <p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
 <div class="door d-tool"><p class="dtag"><span aria-hidden="true">🧰</span> Free for everyone</p><h2>Practice and tools</h2><div class="dtools">{tool_list}</div></div>
 </div>'''
-    body = f'''<section class="hero hband hsmall"><div class="wrap">
-<div class="hero-top"><p class="eyebrow">Free. From Class 1 to your first job.</p>
-<h1>Learn, prepare and <em>get ahead</em>.</h1>
-<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Search any exam: NEET, SSC CGL, CLAT, UGC NET…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
-<div class="popular"><span>Popular:</span><a href="/neet-ug/">NEET</a><a href="/ssc-cgl/">SSC CGL</a><a href="/rrb-ntpc/">RRB NTPC</a><a href="/jee-main/">JEE Main</a><a href="/clat/">CLAT</a></div></div>
-<div class="hstats">{hstats()}</div>
+    def tile(k):
+        if k in ENT: nm_, sl = ENT[k]['short'], ENT[k]['slug']
+        elif k in SLUG: nm_, sl = SHORT[k], SLUG[k]
+        else: return ''
+        up = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO), None)
+        when = f'<span class="gt-when">Next: {e(shortwhen(up["when"]))}</span>' if up else '<span class="gt-when">Guide, syllabus, eligibility</span>'
+        acts = []
+        if k in MOCK_OF: acts.append(f'<a href="{MOCK_OF[k]}">Mock test</a>')
+        if k in SLUG and qcount(k): acts.append(f'<a href="{prac_url(k)}">Practice</a>')
+        if k in BOOKS: acts.append(f'<a href="{BOOKS[k]}">Notes</a>')
+        return f'<div class="gtile"><a class="gt-name" href="/{sl}/">{e(nm_)}</a>{when}<div class="gt-acts">{"".join(acts)}</div></div>'
+    def tiles(ks): return '<div class="gtiles">' + ''.join(tile(k) for k in ks) + '</div>'
+    goals = [
+        ('job', '💼', 'A government job', 'SSC, Railways, Banks, Police, Teaching',
+         tiles(['CGL', 'NTPC', 'IBPSPO', 'GD', 'CHSL', 'CTET']) + '<p class="gmore"><a href="/exams/">All job exams →</a> <a href="/eligibility-checker/">Which exams can I apply for? →</a></p>'),
+        ('ent', '🎓', 'An entrance exam', 'NEET, JEE, CUET, CLAT, CAT',
+         tiles(['NEET', 'JEEM', 'CUET', 'CLAT', 'CAT', 'GATE']) + f'<p class="gmore"><a href="{ENT_HUB}">After 12th →</a> <a href="{ENT_HUB_PG}">After graduation →</a></p>'),
+        ('hs', '🔬', 'Class 11 or 12', 'Science and Commerce lessons',
+         '<div class="gtiles"><div class="gtile"><a class="gt-name" href="/school/class-11/">Class 11</a><span class="gt-when">Physics, Chemistry, Maths, Biology</span></div><div class="gtile"><a class="gt-name" href="/school/class-12/">Class 12 Science</a><span class="gt-when">Lessons, practice, mock papers</span></div><div class="gtile"><a class="gt-name" href="/school/class-12/commerce/">Class 12 Commerce</a><span class="gt-when">Accountancy, Business, Economics, Maths, Statistics</span></div></div>'),
+        ('sch', '📘', 'Class 6 to 10', 'NCERT lessons and practice',
+         '<div class="gtiles">' + ''.join(f'<div class="gtile"><a class="gt-name" href="/school/class-{c}/">Class {c}</a><span class="gt-when">Maths and Science</span></div>' for c in sch_live) + '</div><p class="gmore"><a href="/school/class-10/board-exam/">Class 10 board exam revision →</a></p>'),
+        ('kid', '🎈', 'Class 1 to 5', 'Learning games for kids',
+         '<div class="gtiles"><div class="gtile"><a class="gt-name" href="/kids/">Maths and Science games</a><span class="gt-when">Levels adapt to each child</span></div></div>'),
+    ]
+    gbtns = ''.join(f'<a class="gbtn" href="#g-{g}" data-goal="{g}"><span class="gi" aria-hidden="true">{ic}</span><b>{t}</b><small>{d}</small></a>' for g, ic, t, d, _ in goals)
+    gpanels = ''.join(f'<div class="gpanel" id="g-{g}" data-panel="{g}"><h2>{t}: start here</h2>{c}</div>' for g, ic, t, d, c in goals)
+    body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
+<p class="eyebrow">Free for every student, from Class 1 to your first job</p>
+<h1>What are you <em>preparing for</em>?</h1>
+<p class="hsub">Pick one and we'll show you where to start.</p>
+<nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
+<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 </div></section>
+<section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
 <section id="resume" class="resume-sec" hidden></section>
-<section class="today-sec"><div class="wrap"><div class="today"><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Admit cards, results, applications</small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions today</small></a></div></div></section>
-<section class="hreport"><div class="wrap"><div class="hrbox"><div><p class="eyebrow">New · free</p><h2>Know exactly what to study next</h2><p>Answer 20 practice questions and get your personal strengths and weaknesses report: strong topics, weak topics and a practice set that adapts as you improve. Private to you.</p><p style="margin-top:10px"><a class="btn" href="/my-report/">See my report</a> <a class="btn ghost" href="/practice/">Start practising</a></p></div><div class="hrdemo" aria-hidden="true"><b>Sample report</b><span>Percentage <span class="rbar"><i style="width:42%;background:#dc2626"></i></span> 42% · weak</span><span>Time and Work <span class="rbar"><i style="width:64%;background:#d97706"></i></span> 64% · needs work</span><span>Coding-Decoding <span class="rbar"><i style="width:90%;background:#16a34a"></i></span> 90% · strength</span></div></div></div></section><section><div class="wrap"><div class="panel"><h2>New smart tools</h2><p><a href="/today/">📅 Today's plan</a>: your mistakes come back at the right time, so you remember them · <a href="/practice/fresh-numbers/">🔢 Fresh-number practice</a>: questions that never repeat · <a href="/challenge/">⚔️ Challenge a friend</a> on WhatsApp · <a href="/worksheet/">🖨️ Worksheet maker</a> for teachers</p></div></div></section><section class="doors-sec"><div class="wrap"><h2 class="vh">Choose where to start</h2>{doors}</div></section>
+<section class="today-sec"><div class="wrap"><h2 class="sech">Your 15 minutes today</h2><div class="today today5"><a href="/today/"><span>📅</span><b>Today's plan</b><small>Revise your mistakes at the right time</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions <span class="act-x" id="hd-streak"></span></small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Applications, admit cards, results</small></a><a href="/challenge/"><span>⚔️</span><b>Challenge a friend</b><small>Same questions, compare scores</small></a></div></div></section>
+<section class="hreport"><div class="wrap"><div class="hrbox"><div><p class="eyebrow">Free · private to you</p><h2>Not sure what to study next?</h2><p>Answer 20 practice questions. You get your strong and weak topics, and a practice set that adapts as you improve.</p><p style="margin-top:10px"><a class="btn" href="/my-report/">See my report</a> <a class="btn ghost" href="/practice/">Start practising</a></p></div><div class="hrdemo" aria-hidden="true"><b>Sample report</b><span>Percentage <span class="rbar"><i style="width:42%;background:#dc2626"></i></span> 42% · weak</span><span>Time and Work <span class="rbar"><i style="width:64%;background:#d97706"></i></span> 64% · needs work</span><span>Coding-Decoding <span class="rbar"><i style="width:90%;background:#16a34a"></i></span> 90% · strength</span></div></div></div></section>
+<section class="doors-sec"><div class="wrap"><h2 class="sech">Browse everything</h2>{doors}</div></section>
 {home_share()}
-<section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>'''
+<section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>
+<script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(g&&pick(g,false)){{}}else{{w.className='wrap gjs gnone'}}}})();</script>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
