@@ -354,7 +354,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
+NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
        ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Tools')]
 
 ADM = '/admission-exams/'
@@ -542,7 +542,7 @@ HI_CHROME = [
     ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
-    ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'),
+    ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Exam news</a>', '>परीक्षा समाचार</a>'),
     ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
     ('>Current affairs</a>', '>करंट अफेयर्स</a>'),
     ('>School</a>', '>स्कूल</a>'), ('>Kids</a>', '>बच्चे</a>'),
@@ -1102,7 +1102,7 @@ def build_news():
             if len(title) > 70:
                 title = f'{x} {lab}: Date and Official Link | A2Z Prep'
             write(path, page(path, title, f'{x} {lab.lower()}: {summ} Checked against the official website on {news_date(XN.CHECKED)}.', body,
-                             crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news'), (f'/{slug}/', SHORT[k]), (path, lab)], jsonld=[faq_ld], nav='/latest-jobs/'))
+                             crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news'), (f'/{slug}/', SHORT[k]), (path, lab)], jsonld=[faq_ld], nav=NEWS_HUB))
     # hub
     ahead = sorted([f for f in feed if f[0] >= max(TODAY_ISO, UPC_FROM.isoformat())])
     past = sorted([f for f in feed if f[0] < TODAY_ISO], reverse=True)[:40]
@@ -1126,7 +1126,7 @@ def build_news():
 </div></section>'''
     write(NEWS_HUB, page(NEWS_HUB, 'Exam News: Admit Card, Answer Key, Result and Cut Off Updates | A2Z Prep',
                          f'Official exam news for {len(NEWS)} exams: notification, admit card, answer key, result and cut-off status for SSC CGL, CHSL, GD, UPSC, NDA, CDS, JEE Main, NEET, UGC NET, CTET, CLAT and GATE, checked on official websites.',
-                         body, crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news')], jsonld=[faq_ld], nav='/latest-jobs/'))
+                         body, crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news')], jsonld=[faq_ld], nav=NEWS_HUB))
 
 
 # ---------------------------------------------------------------- HOME
