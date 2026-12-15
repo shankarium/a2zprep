@@ -441,14 +441,30 @@ def stbar():
             f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
 
 
+
+def distinct_q():
+    """Number of different practice questions: a question that appears on several exams' pages counts once."""
+    return len({(re.sub(r'\s+', ' ', q['q']).strip(), tuple(map(str, q['o']))) for q in Q})
+
 def site_counts():
     """Honest numbers, counted from the site's own data at build time."""
     import glob as _g
     mocks = sum(1 for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
-    lessons = len(_g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')))
-    mq = sum(sum(1 for b in open(os.path.join(TOOLS, 'mocks', x[1] + '.txt'), encoding='utf-8').read().split('\n\n') if b.lstrip().startswith('Q:'))
-             for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for x in m['sections'])
-    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (mq, 'mock test questions'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
+    _ls = [x for x in _g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')) if os.sep + 'commerce' + os.sep not in x and os.sep + 'board-exam' + os.sep not in x]  # chapter lessons only (not subject hubs or board-revision copies)
+    _ls += [x for x in _g.glob(os.path.join(ROOT, 'school', 'class-12', 'commerce', '*', '*', 'index.html')) if 'mock-paper' not in x and 'practice-test' not in x]
+    _ls += _g.glob(os.path.join(ROOT, 'school', 'kerala-class-10', '*', '*', 'index.html'))
+    lessons = len(_ls)
+    pools = {x[1] for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for x in m['sections']}  # each question set once, even if several mocks share it
+    seen = set()  # count each distinct question once (passage + question + options), even if two sets repeat it
+    for p in pools:
+        cur = ''
+        for b in open(os.path.join(TOOLS, 'mocks', p + '.txt'), encoding='utf-8').read().split('\n\n'):
+            b = b.strip()
+            if b.startswith('P:'): cur = '' if b[2:].strip() == '-' else b
+            elif b.startswith('Q:'): seen.add((cur, re.sub(r'\s+', ' ', b.split('\nANS')[0])))
+            elif cur and not b.startswith('#'): cur += b
+    mq = len(seen)
+    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (mq, 'mock test questions'), (distinct_q(), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
 
 
 def hstats():
@@ -1240,7 +1256,7 @@ def build_home():
                                                               ('Civil', 'UPSC'), ('Teaching', 'Teaching'), ('State', 'State jobs')]])
     kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
     tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day <span class="act-x" id="hd-streak"></span>'),
-             ('/practice/', 'Practice', f'{indian(len(Q))} solved questions'), ('/my-report/', 'My report', 'Your strong and weak topics'), ('/study-material/', 'Study material', 'Free notes, read online'),
+             ('/practice/', 'Practice', f'{indian(distinct_q())} solved questions'), ('/my-report/', 'My report', 'Your strong and weak topics'), ('/study-material/', 'Study material', 'Free notes, read online'),
              ('/eligibility-checker/', 'Career & exam finder', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
     tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
     def shortwhen(w):
@@ -2436,13 +2452,13 @@ def build_practice():
         items = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ks if qcount(k))
         blocks += f'<h2 style="margin-top:26px">{e(name)}</h2><div class="toc" style="margin-top:12px">{items}</div>'
     body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
-<p class="lead">{len(Q)} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. Questions shared across the state civil services pages are marked there. Every answer has a worked solution.</p>
+<p class="lead">{indian(distinct_q())} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. Questions shared across the state civil services pages are marked there. Every answer has a worked solution.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>
 <div class="chips" style="margin-top:16px"><a class="chip" href="#by-exam">By exam</a><a class="chip" href="#by-topic">By topic</a></div>
 <div id="by-exam">{blocks}</div>{topic_index_html()}</div></section>'''
     write('/practice/', page('/practice/', 'Free Practice Questions for Every Exam | A2Z Prep',
-                             f'{len(Q)} free exam-specific practice questions for SSC, Railway, Bank, UPSC, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more, with solutions.',
+                             f'{indian(distinct_q())} free exam-specific practice questions for SSC, Railway, Bank, UPSC, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more, with solutions.',
                              body, crumbs=[('/', 'Home'), ('/practice/', 'Practice')], nav='/practice/'))
 
 
@@ -2949,7 +2965,7 @@ def build_entrance():
 
 # ---------------------------------------------------------------- ABOUT + 404
 def build_about():
-    nq = len(Q)
+    nq = distinct_q()
     body = f'''<section><div class="wrap stack" style="max-width:820px">
 <div><h1>About A2Z Prep</h1><p class="lead">A2Z Prep is a free website that helps anyone who has passed 10th, 12th or a degree find the right government job or entrance exam and prepare for it, without paying for coaching.</p><p class="updated">Last updated {UPDATED}</p></div>
 <div class="panel"><h2>Why we built it</h2><p style="margin-top:8px">Every year crores of young Indians apply for government exams, often without knowing which exam suits them, what the job really involves or how the career grows. Good guidance is usually hidden behind paid courses. A2Z Prep puts it in one place, in plain language, for free.</p></div>
