@@ -970,3 +970,11 @@ div.chlist{margin-left:0}
 .mpsec h2{margin-top:8px}
 .mpkey{font-family:var(--f-mono);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem}
 .mpnote{background:var(--marigold-soft);border-left:3px solid var(--marigold);border-radius:8px;padding:8px 12px}
+.st-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.st-big{font-size:1.6rem;font-weight:800;margin:4px 0 0}.st-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.st-ex{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.st-ex input{display:block;max-width:150px}.linkbtn{background:none;border:0;color:var(--accent,#1d4ed8);text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+.sq{margin:14px 0}.sq-q{font-size:1.05rem;margin:6px 0 12px;line-height:1.5}.sq-o{display:grid;gap:8px}.sq-o .btn{text-align:left;justify-content:flex-start;white-space:normal}.sq-o .sq-ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.sq-o .sq-no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}.sq-f{margin-top:10px}
+.ws-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}.ws-f label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}.ws-f select,.ws-f input:not([type=checkbox]){max-width:260px}.ws-f label:has(input[type=checkbox]){flex-direction:row;align-items:center}
+.ws-sheet{background:#fff;color:#111;border:1px solid #ddd;border-radius:10px;padding:24px;margin-top:16px}.ws-q>li{margin:0 0 14px;break-inside:avoid}.ws-o{margin:6px 0 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 16px}.ws-key{break-before:page;margin-top:24px}.ws-meta{color:#444}
+#sp-ch label,#sp-plan label{display:inline-flex;flex-direction:column;gap:4px;margin:0 10px 8px 0}
+@media print{body.ws-on header,body.ws-on footer,body.ws-on nav,body.ws-on .crumbs,body.ws-on .ws-hide,body.ws-on [data-share],body.ws-on .lead,body.ws-on .eyebrow,body.ws-on .faq,body.ws-on .wrap>.stack>div>h1{display:none!important}.ws-sheet{border:0;padding:0}}
+.st-ex input,#sp-ch input,.ws-f input:not([type=checkbox]),.ws-f select,#sp-ch select{padding:9px 10px;border:1px solid var(--line,#cbd5e1);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit;min-height:44px}

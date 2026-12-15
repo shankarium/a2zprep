@@ -49,6 +49,9 @@
     'Questions you should have skipped': 'ये प्रश्न छोड़ देने चाहिए थे',
     'You got these wrong after spending much longer than your average. Next time, mark them and move on:': 'इन पर आपने औसत से बहुत ज़्यादा समय लगाया और फिर भी गलत हुए। अगली बार इन्हें मार्क करके आगे बढ़ें:',
     'Without negative marking you would have scored <b>{0}</b>; skipping just the questions below would have saved <b>{1}</b> marks.': 'नेगेटिव मार्किंग के बिना आपके <b>{0}</b> अंक होते; सिर्फ़ नीचे वाले प्रश्न छोड़ने से <b>{1}</b> अंक बचते।',
+    'If you had attempted the {0} questions you left, at your accuracy of {1}% you would score about <b>{2}</b>. Attempting more is worth it for you.': 'अगर आप छोड़े गए {0} प्रश्न भी करते, तो आपकी {1}% सटीकता पर लगभग <b>{2}</b> अंक आते। आपके लिए ज़्यादा प्रश्न करना फ़ायदेमंद है।',
+    'At your accuracy of {0}%, guessing the questions you left would have cost marks. Skipping them was the right call; build accuracy first.': 'आपकी {0}% सटीकता पर छोड़े गए प्रश्नों का अनुमान लगाने से अंक कटते। उन्हें छोड़ना सही था; पहले सटीकता बढ़ाइए।',
+    'Retry only the {0} you got wrong': 'सिर्फ़ गलत हुए {0} प्रश्न फिर से करें', 'Retry score: {0} / {1}': 'दोबारा प्रयास का स्कोर: {0} / {1}', 'Next': 'अगला',
     'Without negative marking you would have scored <b>{0}</b>.': 'नेगेटिव मार्किंग के बिना आपके <b>{0}</b> अंक होते।',
     'Time and attempt analysis': 'समय और प्रयास का विश्लेषण',
     '📊 See your full strengths and weaknesses report →': '📊 अपनी पूरी मज़बूती और कमज़ोरी रिपोर्ट देखें →',
@@ -330,7 +333,14 @@
       slowL.map(function (i) { return 'Q' + (i - firstOf(flat[i].s) + 1) + ' (' + esc(T.sections[flat[i].s].name) + ', ' + fmt(S.time[i]) + ')'; }).join(' · ') + '</p>' : '';
     var svd = num(slowL.reduce(function (a3, i) { return a3 + T.sections[flat[i].s].neg; }, 0));
     var noNeg = negLost > 0 ? '<p>' + (svd > 0 ? L('Without negative marking you would have scored <b>{0}</b>; skipping just the questions below would have saved <b>{1}</b> marks.', num(tot + negLost), svd) : L('Without negative marking you would have scored <b>{0}</b>.', num(tot + negLost))) + '</p>' : '';
-    ana += '<div class="panel mk-ana"><h2>' + L('Time and attempt analysis') + '</h2>' + strip + noNeg + skipH +
+    var proj = '';
+    if (ua > 0 && ca + wa >= 5) {
+      var acc = ca / (ca + wa), gain = 0;
+      T.sections.forEach(function (sec, si) { for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] === null) gain += acc * sec.marks - (1 - acc) * sec.neg; });
+      if (gain > 0) proj = '<p>' + L('If you had attempted the {0} questions you left, at your accuracy of {1}% you would score about <b>{2}</b>. Attempting more is worth it for you.', ua, Math.round(acc * 100), num(Math.round((tot + gain) * 10) / 10)) + '</p>';
+      else proj = '<p>' + L('At your accuracy of {0}%, guessing the questions you left would have cost marks. Skipping them was the right call; build accuracy first.', Math.round(acc * 100)) + '</p>';
+    }
+    ana += '<div class="panel mk-ana"><h2>' + L('Time and attempt analysis') + '</h2>' + strip + proj + noNeg + skipH +
       '<p style="margin-top:8px"><a href="/my-report/">' + L('📊 See your full strengths and weaknesses report →') + '</a></p></div>';
     var d = new Date(), ds = d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
     var hs = ls(HKEY) || []; hs.push({ s: num(tot), t: max, d: ds, sec: secArr, ng: num(negLost), w: wa, u: ua, tm: tt, at: Date.now() }); ls(HKEY, hs.slice(-10));
@@ -341,10 +351,27 @@
       '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
       '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/?next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') + shareBox(num(tot), max) +
       '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
-      '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
+      (wa ? '<div class="btns"><button class="btn" type="button" id="mk-retry">' + L('Retry only the {0} you got wrong', wa) + '</button></div><div id="mk-rq"></div>' : '') + '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
       '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
+    var rb = $('#mk-retry'); if (rb) rb.onclick = function () {
+      var W = []; flat.forEach(function (it, i) { if (S.ans[i] !== null && !right(it.q, S.ans[i]) && it.q.n === undefined) W.push(it.q); });
+      for (var k = W.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = W[k]; W[k] = W[j]; W[j] = t; }
+      var box = $('#mk-rq'), n = 0, sc = 0; rb.disabled = true;
+      function nx() {
+        if (n >= W.length) { box.innerHTML = '<div class="panel"><h3>' + L('Retry score: {0} / {1}', sc, W.length) + '</h3></div>'; return; }
+        var q = W[n];
+        box.innerHTML = '<div class="panel"><p class="small muted">' + L('Question {0}', n + 1) + ' / ' + W.length + '</p><div class="mk-q">' + q.q + '</div><div class="sq-o">' + q.o.map(function (o, j) { return '<button type="button" class="btn ghost" data-j="' + j + '">' + o + '</button>'; }).join('') + '</div><div class="sq-f"></div></div>';
+        box.querySelectorAll('.sq-o button').forEach(function (bt) { bt.onclick = function () {
+          var j = +bt.getAttribute('data-j'), ok = j === q.a; if (ok) sc++;
+          box.querySelectorAll('.sq-o button').forEach(function (x, k2) { x.disabled = true; if (k2 === q.a) x.classList.add('sq-ok'); else if (k2 === j) x.classList.add('sq-no'); });
+          box.querySelector('.sq-f').innerHTML = '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p><button class="btn" type="button" id="mk-rn">' + L('Next') + '</button>';
+          n++; $('#mk-rn').onclick = nx;
+        }; });
+      }
+      nx();
+    };
     root.querySelectorAll('.mk-filter button').forEach(function (b) {
       b.onclick = function () { root.querySelectorAll('.mk-filter button').forEach(function (x) { x.classList.toggle('on', x === b); }); sol(b.getAttribute('data-f')); };
     });

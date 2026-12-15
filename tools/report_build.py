@@ -62,7 +62,7 @@ def build(G):
     body = f'''<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · personal · private</p><h1>My Strengths and Weaknesses Report</h1>
 <p class="lead">See which topics you are strong in, which need work and what to study next, worked out from your own practice answers. Then fix your weak topics with practice that adapts to you.</p>
 <p class="small muted" data-mp-acct>Saved on this device. <a href="/login/">Sign in with Google</a> to keep your report on every phone and computer.</p></div>
-<div id="rep" class="rep" aria-live="polite"><p class="panel">Loading your report…</p></div>
+<p class="panel small" style="margin:0">📅 Turn this report into action: <a href="/today/">Today's plan</a> brings back your mistakes at the right time. Want to show a parent? Make a private summary link there.</p><div id="rep" class="rep" aria-live="polite"><p class="panel">Loading your report…</p></div>
 {fq}</div></section><script src="/assets/report.js?v={G['ASSET_V']}" defer></script>'''
     G['write'](REPORT, G['page'](REPORT, 'My Strengths and Weaknesses Report: Free Personal Practice Analysis | A2Z Prep',
                                  'Free personal report from your practice answers: strong topics, weak topics, accuracy by subject and a targeted practice set that adapts as you improve.',
