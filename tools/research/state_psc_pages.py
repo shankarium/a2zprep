@@ -225,7 +225,7 @@ GUIDE['KAS'] = dict(
     relax='Age relaxation as per the Kerala State and Subordinate Services Rules, but no one may be older than 50 in any stream.',
     src=[['ExamDetail: Kerala KAS 2026 status and age limits', 'https://www.examdetail.in/exams/kerala-kas-2026'],
          ['Testbook: Kerala PSC KAS pattern', 'https://testbook.com/kerala-psc-kas'], ['Kerala PSC (official website)', 'https://www.keralapsc.gov.in']],
-    papers=[['Kerala PSC (official): previous question papers', 'https://www.keralapsc.gov.in/previous-question-papers?tid=all']])
+    papers=[['Kerala PSC (official): previous question papers', 'https://www.keralapsc.gov.in/previous-question-papers']])
 SYL['KAS'] = dict(
     name='Kerala KAS', level='Graduate',
     stages=[stage('Prelims (objective, qualifying)', '90 minutes per paper', 'As notified by Kerala PSC',

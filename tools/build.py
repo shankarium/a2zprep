@@ -166,7 +166,20 @@ def checked_line(code):
 # the Upcoming section lists only events that start on or after UPC_FROM; exam pages keep every date
 UPC_FROM = max(_TODAY, _dt.date(2026, 12, 15))
 UPC_ALL = list(UPC)
-UPC = [u for u in UPC if UPC_FROM <= _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
+
+
+def upc_live(lst):
+    """An exam that started before UPC_FROM but is still running stays in Upcoming, shown from UPC_FROM to its last day."""
+    out = []
+    for u in lst:
+        if u['d'] < UPC_FROM.isoformat() <= u.get('end', ''):
+            _end = _dt.date.fromisoformat(u['end'])
+            u = dict(u, d=UPC_FROM.isoformat(), when=f'Under way, until {_end.day} {_end:%b %Y}')
+        out.append(u)
+    return out
+
+
+UPC = [u for u in upc_live(UPC) if UPC_FROM <= _dt.date.fromisoformat(u['d']) <= _TODAY + _dt.timedelta(days=200)]
 EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH], 'CUET': [EN, GA, QA, RE, PH, CH, BI, MA],
                'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CAF': [CM, LR, QA, RE, GA], 'SNAP': [EN, RE, QA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
@@ -2820,7 +2833,7 @@ def build_states():
 
 # ---------------------------------------------------------------- ENTRANCE EXAMS AFTER 12TH
 def ent_next(k):
-    ups = sorted([u for u in ENT_UPC if u['code'] == k and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d'])
+    ups = sorted([u for u in upc_live(ENT_UPC) if u['code'] == k and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d'])
     return ups[0]['when'] if ups else ''
 
 
@@ -2904,7 +2917,7 @@ def build_entrance():
                               f'{x["short"]} {yr} guide: exam date, eligibility, exam pattern, marking scheme, syllabus and admission process. {first_sentence(x["forwhat"])}',
                               body, crumbs=[('/', 'Home'), (ADM, 'Entrance exams'), (hub, HUB_NAME[lv]), (f'/{sl}/', x['short'])], jsonld=[faq_ld, ld], nav=ENT_HUB))
     # admissions hub (both levels)
-    ups_all = ''.join(up_row(u) for u in sorted([u for u in ENT_UPC if u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d'])[:8])
+    ups_all = ''.join(up_row(u) for u in sorted([u for u in upc_live(ENT_UPC) if u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d'])[:8])
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Studying for an admission</p><h1>Entrance Exams: Admission Tests After 12th and After Graduation</h1>
 <p class="lead">{len(ENT_ORDER) + len(PG_ORDER) + len(SCH_ORDER)} entrance exams for school, college and higher studies, each with eligibility, dates, exam pattern, syllabus, past papers and practice. Free.</p><p class="updated">Last updated {UPDATED}</p>
@@ -2920,7 +2933,7 @@ def build_entrance():
     # hub
     cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in COURSE_MAP)
     oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in OTHERS)
-    ups = ''.join(up_row(u) for u in sorted([u for u in ENT_UPC if ENT[u['code']]['level'] == '12' and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d']))
+    ups = ''.join(up_row(u) for u in sorted([u for u in upc_live(ENT_UPC) if ENT[u['code']]['level'] == '12' and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d']))
     faqs = [('Which entrance exams can I take after 12th?', 'The main all-India ones are NEET UG (medicine), JEE Main and JEE Advanced (engineering), CUET UG (central universities), CLAT (law) and NDA (defence officer). States also hold their own engineering entrance tests, such as KEAM, MHT CET and KCET.'),
             ('Which entrance exam is for MBBS?', 'NEET UG. Every MBBS and BDS seat in India, including AIIMS and JIPMER, is filled through NEET.'),
             ('Can I write entrance exams while in Class 12?', 'Yes. NEET, JEE Main, CUET and CLAT all accept students who are appearing in the Class 12 board exams that year.'),
@@ -2942,7 +2955,7 @@ def build_entrance():
     # after-graduation hub
     cmap = ''.join(f'<tr><td>{e(a)}</td><td>' + (f'<a href="{c}">{e(b)}</a>' if c else e(b)) + '</td></tr>' for a, b, c in PG_COURSE_MAP)
     oth = ''.join(f'<tr><td><b>{e(a)}</b></td><td>{e(b)}</td><td class="small">{e(c)}</td></tr>' for a, b, c in PG_OTHERS)
-    ups = ''.join(up_row(u) for u in sorted([u for u in ENT_UPC if ENT[u['code']]['level'] == 'pg' and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d']))
+    ups = ''.join(up_row(u) for u in sorted([u for u in upc_live(ENT_UPC) if ENT[u['code']]['level'] == 'pg' and u['d'] >= UPC_FROM.isoformat()], key=lambda u: u['d']))
     faqs = [('Which exams can I take after graduation?', 'For higher studies: CAT, XAT and CMAT (MBA), GATE (M.Tech, M.E. and PSU jobs), IIT JAM (M.Sc at IITs), CUET PG (central universities), NEET PG (MD/MS), CLAT PG (LLM), and UGC NET or CSIR NET for lecturer posts and research fellowships. For jobs: SSC CGL, bank PO, UPSC civil services and other government exams.'),
             ('Which exam after graduation has the most candidates?', 'GATE (over 10 lakh registered in 2026) and UGC NET (7.7 lakh registered in the June 2026 session alone) are the largest, followed by CUET PG and CAT.'),
             ('Which exam is for becoming a college lecturer?', 'UGC NET for humanities, social sciences, commerce and similar subjects, and CSIR NET for the sciences. State SET exams qualify you for lecturer posts within a state.'),

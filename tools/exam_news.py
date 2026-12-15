@@ -195,8 +195,9 @@ NEWS = {
             ('2026-07-22', 'Consortium press release: CLAT 2027 on 6 December 2026, 2 pm to 4 pm', *CLAT_P)]),
         'admit-card': ('out', 'The exam was held on 6 December 2026.', [
             ('2026-12-06', 'CLAT 2027 exam, 2 pm to 4 pm', *CLAT_P)]),
-        'answer-key': ('none', 'We could not find the answer key notice on the Consortium\'s home page on 15 December 2026. Check the CLAT 2027 section of consortiumofnlus.ac.in.', []),
-        'result': ('none', 'The Consortium has not given a result date in its notices.', []),
+        'answer-key': ('out', 'The provisional answer key came out on 9 December 2026; objections closed on 11 December (10 am). The final answer key is not out yet (checked 15 December 2026).', [
+            ('2026-12-09', 'Notice on the CLAT 2027 page: provisional answer keys and objections', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/')]),
+        'result': ('none', 'The result is not out yet, and the Consortium has not given a result date in its notices (checked 15 December 2026).', []),
         'cut-off': ('none', 'NLU-wise closing ranks come with the counselling lists after the result.', []),
     }),
     'GATE': dict(cycle='2027', portal=GATE_S, body='gate', stages={

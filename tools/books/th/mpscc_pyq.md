@@ -466,7 +466,7 @@ Sources:
 - Testbook: MPSC combined prelims subject-wise weightage, https://testbook.com/amp/mpsc-group-b/prelims-subject-wise-questions-weightage
 - Testbook: MPSC Group C exam analysis 2025, https://testbook.com/blog/mpsc-group-c-exam-analysis-2025/
 - Adda247 Marathi: MPSC Non-Gazetted exam analysis 2023, https://www.adda247.com/mr/?p=31755
-- BYJU's Exam Prep: MPSC Group C prelims analysis, 3 April 2022, https://byjusexamprep.com/mpsc/mpsc-group-c-prelims-exam-analysis-3-april-2022
+- BYJU's Exam Prep: MPSC Group C prelims analysis, 3 April 2022 (that site is no longer online)
 - CollegeDekho: MPSC Group C prelims 2022 exam analysis, https://collegedekho.com/news/mpsc-group-c-prelims-2022-exam-analysis-rcrn-32644
 - CareerPower: MPSC Group C question paper 2026, https://www.careerpower.in/blog/mpsc-group-c-question-paper-2026
 - PW: MPSC Combined Group B exam analysis 2026, https://www.pw.live/state-psc/exams/mpsc-combined-group-b-exam-analysis-2026
