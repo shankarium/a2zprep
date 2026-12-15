@@ -354,8 +354,8 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Job exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/upcoming-exams/', 'Upcoming exam prep'), ('/current-affairs/', 'Current affairs'), ('/school/', 'School'), ('/kids/', 'Kids'),
-       ('/study-material/', 'Study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Tools')]
+NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/upcoming-exams/', 'Exam calendar'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
+       ('/study-material/', 'Study notes'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
 ADM = '/admission-exams/'
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
@@ -543,6 +543,8 @@ HI_CHROME = [
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Exam news</a>', '>परीक्षा समाचार</a>'),
+    ('>Govt exams</a>', '>सरकारी परीक्षा</a>'), ('>Exam calendar</a>', '>परीक्षा कैलेंडर</a>'), ('>Class 6–12</a>', '>कक्षा 6–12</a>'), ('>Class 1–5</a>', '>कक्षा 1–5</a>'),
+    ('>Study notes</a>', '>स्टडी नोट्स</a>'), ('>Free tools</a>', '>फ्री टूल्स</a>'),
     ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
     ('>Current affairs</a>', '>करंट अफेयर्स</a>'),
     ('>School</a>', '>स्कूल</a>'), ('>Kids</a>', '>बच्चे</a>'),
@@ -650,7 +652,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>' if n == 'Upcoming exam prep' else '<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else '<span class="nlg">Study</span><span class="nsm">Study</span>' if n == 'Study material' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
