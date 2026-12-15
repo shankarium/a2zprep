@@ -5081,6 +5081,11 @@ if __name__ == '__main__':
     build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals())
+    try:  # refresh the internal common pool (tools/pool): not published as pages
+        import subprocess
+        subprocess.run([_sys.executable, os.path.join(TOOLS, 'pool', 'pool.py'), 'build'], check=True)
+    except Exception as ex:
+        print('pool refresh skipped:', ex)
     import puc_commerce; puc_commerce.build(globals())
     build_meta()
     print(f'Built {len(PAGES)} pages')
