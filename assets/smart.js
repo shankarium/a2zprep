@@ -20,6 +20,7 @@
   function topicQs(t) { return QC[t] ? Promise.resolve(QC[t]) : fetch('/assets/qb/' + t + '.json').then(function (r) { return r.json(); }).then(function (rows) { return (QC[t] = rows.map(function (x) { return { id: x[0], q: x[1], o: x[2], a: x[3], e: x[4], t: t }; })); }); }
   function qById(id) { var t = R.q[id]; if (t == null) return Promise.resolve(null); return topicQs(t).then(function (L) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }); }
   function tname(t) { return R.tp[t] ? R.tp[t][0] : ''; }
+  function topicHelp(q) { var tp = R && R.tp[q.t]; if (!tp) return ''; return '<p class="small sq-help">Still unsure? ' + (tp[3] ? '<a href="' + esc(tp[3]) + '">Read the ' + esc(tp[0]) + ' lesson</a> · ' : '') + '<a href="' + esc(tp[2]) + '">More ' + esc(tp[0]) + ' questions</a></p>'; }
 
   /* ---------- one-question-at-a-time quiz ---------- */
   function quiz(box, items, opt) {
@@ -38,8 +39,9 @@
           box.querySelectorAll('.sq-o button').forEach(function (x, k) { x.disabled = true; if (k === q.a) x.classList.add('sq-ok'); else if (k === j) x.classList.add('sq-no'); });
           if (opt.onAnswer) opt.onAnswer(q, ok, j);
           $('.sq-f', box).innerHTML = '<p><b>' + (ok ? '✅ Correct.' : '❌ Not quite. The answer is: ' + (q.html ? q.o[q.a] : esc(q.o[q.a]))) + '</b></p>' + (q.e ? '<p class="small">' + (q.html ? q.e : txt(q.e)) + '</p>' : '') +
+            (!ok && opt.help ? opt.help(q) : '') +
             '<div class="btns"><button type="button" class="btn" id="sq-next">' + (opt.nextLabel || 'Next question') + '</button>' + (typeof items === 'function' ? '<button type="button" class="btn ghost" id="sq-stop">Finish</button>' : '') + '</div>';
-          i++; $('#sq-next', box).onclick = next; var st = $('#sq-stop', box); if (st) st.onclick = done; $('#sq-next', box).focus();
+          i++; var sim = $('#sq-sim', box); if (sim) sim.onclick = function () { show(opt.similar(q)); }; $('#sq-next', box).onclick = next; var st = $('#sq-stop', box); if (st) st.onclick = done; $('#sq-next', box).focus();
         };
       });
     }
@@ -98,10 +100,10 @@
       var box = $('#sp-q');
       function finish(score, n) { var s = streakBump(); box.innerHTML = '<div class="panel"><h2>Well done: ' + score + ' / ' + n + '</h2><p>🔥 Plan streak: ' + s.streak + ' day' + (s.streak === 1 ? '' : 's') + '. Come back tomorrow to keep it going.</p><button class="btn ghost" type="button" id="sp-back">Back to today\'s plan</button></div>'; $('#sp-back').onclick = function () { planPage(root); }; }
       var g = $('#go-sr'); if (g) g.onclick = function () {
-        Promise.all(ids.slice(0, 10).map(qById)).then(function (L) { L = L.filter(Boolean).map(function (q) { return Object.assign({ tag: 'Review · ' + tname(q.t) }, q); }); quiz(box, L, { onAnswer: srAnswer, onDone: finish }); box.scrollIntoView({ behavior: 'smooth' }); });
+        Promise.all(ids.slice(0, 10).map(qById)).then(function (L) { L = L.filter(Boolean).map(function (q) { return Object.assign({ tag: 'Review · ' + tname(q.t) }, q); }); quiz(box, L, { onAnswer: srAnswer, onDone: finish, help: topicHelp }); box.scrollIntoView({ behavior: 'smooth' }); });
       };
       var w = $('#go-wk'); if (w) w.onclick = function () {
-        topicQs(W[0].t).then(function (L) { var a = ans(); var fresh = L.filter(function (q) { return !(a[q.id] && a[q.id].ok); }); var set = shuffle(fresh.length >= 5 ? fresh : L).slice(0, 5).map(function (q) { return Object.assign({ tag: tname(q.t) }, q); }); quiz(box, set, { onAnswer: srAnswer, onDone: finish }); box.scrollIntoView({ behavior: 'smooth' }); });
+        topicQs(W[0].t).then(function (L) { var a = ans(); var fresh = L.filter(function (q) { return !(a[q.id] && a[q.id].ok); }); var set = shuffle(fresh.length >= 5 ? fresh : L).slice(0, 5).map(function (q) { return Object.assign({ tag: tname(q.t) }, q); }); quiz(box, set, { onAnswer: srAnswer, onDone: finish, help: topicHelp }); box.scrollIntoView({ behavior: 'smooth' }); });
       };
       parentMaker($('#par-make'));
     }).catch(function () { root.innerHTML = '<p class="panel">Could not load your plan. Please refresh the page.</p>'; });
@@ -163,13 +165,13 @@
       function () { var n = rnd(5, 10), r = rnd(2, 4), f = function (k) { return k <= 1 ? 1 : k * f(k - 1); }; var v = f(n) / f(r) / f(n - r); return { t: 'Combinations', q: 'Find ' + n + 'C' + r + ' (ways to choose ' + r + ' from ' + n + ').', a: v, w: n + '! ÷ (' + r + '! × ' + (n - r) + '!) = ' + v + '.' }; }]]
   };
   function genItem(cat) {
-    var x = pick(G[cat][1])();
+    var f = typeof cat === 'function' ? cat : pick(G[cat][1]), x = f();
     var fm = function (v) { return (x.m || '') + inr(v) + (x.u || ''); }, a = x.a, set = [a], k = 0;
     var deltas = [a * 1.1, a * 0.9, a * 1.2, a * 0.8, a + 1, a - 1, a * 2, a / 2, -a];
     while (set.length < 4 && k < 40) { var d = r2(pick(deltas)); if (Number.isInteger(a)) d = Math.round(d); if (set.indexOf(d) < 0) set.push(d); k++; }
     while (set.length < 4) set.push(a + set.length * 3);
     set = shuffle(set);
-    return { tag: x.t, q: x.q, o: set.map(fm), a: set.indexOf(a), e: 'Working: ' + x.w };
+    return { tag: x.t, q: x.q, o: set.map(fm), a: set.indexOf(a), e: 'Working: ' + x.w, f: f };
   }
   function genPage(root) {
     var cats = Object.keys(G);
@@ -178,7 +180,7 @@
     function start(c) {
       root.querySelectorAll('[data-c]').forEach(function (b) { b.classList.toggle('ghost', b.getAttribute('data-c') !== c); });
       right = tot = 0; $('#gen-s').textContent = '';
-      quiz($('#gen-q'), function () { return genItem(c); }, { nextLabel: 'New question (fresh numbers)', onAnswer: function (q, ok) { tot++; if (ok) right++; $('#gen-s').textContent = 'This session: ' + right + ' / ' + tot + ' correct'; }, onDone: function (s, n) { $('#gen-q').innerHTML = '<div class="panel"><h3>Session done: ' + right + ' / ' + tot + '</h3><button class="btn" type="button" id="gen-again">Keep going</button></div>'; $('#gen-again').onclick = function () { start(c); }; } });
+      quiz($('#gen-q'), function () { return genItem(c); }, { nextLabel: 'New question (fresh numbers)', help: function () { return '<p class="small sq-help">Read the working above, then try the same kind of question with new numbers. <button type="button" class="btn ghost" id="sq-sim">Try a similar one</button></p>'; }, similar: function (q) { return genItem(q.f); }, onAnswer: function (q, ok) { tot++; if (ok) right++; $('#gen-s').textContent = 'This session: ' + right + ' / ' + tot + ' correct'; }, onDone: function (s, n) { $('#gen-q').innerHTML = '<div class="panel"><h3>Session done: ' + right + ' / ' + tot + '</h3><button class="btn" type="button" id="gen-again">Keep going</button></div>'; $('#gen-again').onclick = function () { start(c); }; } });
     }
     root.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { start(b.getAttribute('data-c')); }; });
     start(cats[0]);
@@ -222,7 +224,7 @@
         $('#ch-go').onclick = function () {
           topicQs(t).then(function (L) {
             var set = shuffle(L.slice().sort(function (p, q) { return p.id < q.id ? -1 : 1; }), mulberry(seed)).slice(0, 10);
-            quiz($('#ch-q'), set, { onAnswer: srAnswer, onDone: function (sc, n) {
+            quiz($('#ch-q'), set, { onAnswer: srAnswer, help: topicHelp, onDone: function (sc, n) {
               var link = location.href, msg = 'I scored ' + sc + '/' + n + ' on the ' + tname(t) + ' challenge on A2Z Prep. Can you beat me? ' + link;
               $('#ch-q').innerHTML = '<div class="panel"><h2>You scored ' + sc + ' / ' + n + '</h2><p>Send the same challenge back, or to your group.</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Share on WhatsApp</a><button class="btn ghost" type="button" id="ch-cp">Copy message</button><a class="btn ghost" href="/challenge/">Make your own challenge</a></div></div>';
               $('#ch-cp').onclick = function () { var b = this; (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { b.textContent = 'Copied ✓'; }, function () { prompt('Copy', msg); }); };
