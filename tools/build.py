@@ -358,6 +358,19 @@ NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/la
        ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
 ADM = '/admission-exams/'
+# breadcrumb trails use the same names as the top menu; the exam calendar sits under Exam news
+CRUMB_NAME = {'/exams/': 'Govt exams', '/school/': 'Class 6–12', '/kids/': 'Class 1–5', '/study-material/': 'Free study material', '/tools/': 'Free tools', '/upcoming-exams/': 'Exam calendar'}
+
+
+def crumb_names(crumbs):
+    out = []
+    for p, n in crumbs:
+        if p == '/upcoming-exams/' and not any(q == '/exam-news/' for q, _ in out):
+            out.append(('/exam-news/', 'Exam news'))
+        out.append((p, CRUMB_NAME.get(p, n)))
+    return out
+
+
 NAV_ALIAS = {'/eligibility-checker/': '/tools/', '/upcoming-exams/': '/exam-news/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
 
@@ -544,7 +557,7 @@ HI_CHROME = [
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Exam news</a>', '>परीक्षा समाचार</a>'),
     ('>Govt exams</a>', '>सरकारी परीक्षा</a>'), ('>Exam calendar</a>', '>परीक्षा कैलेंडर</a>'), ('>Class 6–12</a>', '>कक्षा 6–12</a>'), ('>Class 1–5</a>', '>कक्षा 1–5</a>'),
-    ('>Study notes</a>', '>स्टडी नोट्स</a>'), ('>Free study material</a>', '>फ्री स्टडी मटेरियल</a>'), ('>Free tools</a>', '>फ्री टूल्स</a>'),
+    ('>Free study material</a>', '>मुफ़्त स्टडी मटेरियल</a>'), ('>Free tools</a>', '>मुफ़्त टूल्स</a>'),
     ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
     ('>Current affairs</a>', '>करंट अफेयर्स</a>'),
     ('>School</a>', '>स्कूल</a>'), ('>Kids</a>', '>बच्चे</a>'),
@@ -563,7 +576,9 @@ HI_CHROME = [
     (f'Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.', 'SSC, रेलवे, बैंक, UPSC, शिक्षक, रक्षा और राज्य परीक्षाओं के लिए मुफ़्त परीक्षा गाइड, पात्रता जाँच, सिलेबस और अभ्यास प्रश्न।'),
     ('<span>Follow @a2zprep.in</span>', '<span>@a2zprep.in फ़ॉलो करें</span>'),
     ('On Instagram: a quiz Reel every evening at 7 pm.', 'Instagram पर: हर शाम 7 बजे एक क्विज़ रील।'),
-    ('<h2>Job exams</h2>', '<h2>नौकरी परीक्षाएँ</h2>'),
+    ('<h2>Govt exams</h2>', '<h2>सरकारी परीक्षाएँ</h2>'), ('>All govt exams</a>', '>सभी सरकारी परीक्षाएँ</a>'),
+    ('>Exam news: calendar, admit cards, answer keys, results</a>', '>परीक्षा समाचार: कैलेंडर, एडमिट कार्ड, आंसर की, रिज़ल्ट</a>'),
+    ('>Class 6–12: maths and science</a>', '>कक्षा 6–12: गणित और विज्ञान</a>'), ('>Class 1–5: maths and science games</a>', '>कक्षा 1–5: गणित और विज्ञान के खेल</a>'),
     ('>SSC exams</a>', '>SSC परीक्षाएँ</a>'), ('>Railways exams</a>', '>रेलवे परीक्षाएँ</a>'), ('>Banking exams</a>', '>बैंक परीक्षाएँ</a>'),
     ('>Civil services exams</a>', '>सिविल सेवा परीक्षाएँ</a>'), ('>Teaching exams</a>', '>शिक्षक परीक्षाएँ</a>'), ('>Defence exams</a>', '>रक्षा परीक्षाएँ</a>'),
     ('>State government exams</a>', '>राज्य सरकार परीक्षाएँ</a>'), ('>All job exams</a>', '>सभी नौकरी परीक्षाएँ</a>'),
@@ -648,6 +663,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
     desc = meta_desc(desc)
     ld = list(jsonld or [])
     if crumbs:
+        crumbs = crumb_names(crumbs)
         ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
@@ -658,7 +674,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
                         for i, (p, n) in enumerate(crumbs))
         crumbh = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
-    foot_ex = ''.join(f'<li><a href="/{v[0]}/">{e(v[1])} exams</a></li>' for v in CAT.values()) + '<li><a href="/exams/">All job exams</a></li>'
+    foot_ex = ''.join(f'<li><a href="/{v[0]}/">{e(v[1])} exams</a></li>' for v in CAT.values()) + '<li><a href="/exams/">All govt exams</a></li>'
     html_ = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -698,9 +714,9 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
 <p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p>
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
-<div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
+<div><h2>Govt exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Exam news: admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Exam news: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -2874,7 +2890,7 @@ def build_entrance():
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Studying for an admission</p><h1>Entrance Exams: Admission Tests After 12th and After Graduation</h1>
 <p class="lead">{len(ENT_ORDER) + len(PG_ORDER) + len(SCH_ORDER)} entrance exams for school, college and higher studies, each with eligibility, dates, exam pattern, syllabus, past papers and practice. Free.</p><p class="updated">Last updated {UPDATED}</p>
-<div class="chips" style="margin-top:10px"><a class="chip" href="#after-12th">After 12th</a><a class="chip" href="#after-graduation">After graduation</a><a class="chip" href="#school-entrance">School (Sainik School)</a><a class="chip" href="/exams/">Looking for a job instead? Job exams →</a></div></div>
+<div class="chips" style="margin-top:10px"><a class="chip" href="#after-12th">After 12th</a><a class="chip" href="#after-graduation">After graduation</a><a class="chip" href="#school-entrance">School (Sainik School)</a><a class="chip" href="/exams/">Looking for a job instead? Govt exams →</a></div></div>
 <div id="after-12th"><h2>After 12th (Plus Two): medicine, engineering, central universities, law</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB}">Which exam for which course, other state tests and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div></div>
 <div id="after-graduation"><h2>After graduation: MBA, M.Tech, M.Sc, MD/MS, LLM, lecturer and research</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB_PG}">Which exam for which goal, other exams and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in PG_ORDER)}</div></div>
 <div id="school-entrance"><h2>School entrance: Sainik Schools (Class 6 and Class 9)</h2><p class="muted" style="margin:4px 0 12px">For children in Class 5 or Class 8. <a href="/study/sainik-school-class-6-mathematics/">Free Sainik School notes →</a></p><div class="grid3">{"".join(ent_card(k) for k in SCH_ORDER)}</div></div>
