@@ -101,7 +101,7 @@ KW = {  # subject -> canonical topic -> words/phrases (regex, matched on lower-c
   'Order and ranking': [r'\brank', r'from the (left|right|top|bottom|front|back|end)', r'\bin a row', r'\bqueue', r'tallest|shortest|heaviest'],
   'Syllogism': [r'statements?:.*conclusions?:', r'syllogism', r'\ball .* are\b.*\bsome\b|\bsome .* are\b.*\bno\b'],
   'Inequality': [r'inequalit', r'[<>≤≥].*[<>≤≥]'],
-  'Seating arrangement': [r'\bsits?\b|\bsitting|\bseated|circular table|facing (north|south|the centre)'],
+  'Seating arrangement': [r'seating', r'\bsits?\b|\bsitting|\bseated|circular table|facing (north|south|the centre)'],
   'Puzzles': [r'puzzle', r'floor', r'\bboxes\b', r'scheduling|schedule', r'lives on', r'each of them'],
   'Dictionary order': [r'dictionary', r'alphabetical order'],
   'Venn diagram': [r'venn', r'diagram best represents'],
@@ -283,6 +283,9 @@ def study_sections(TL):
     src = open(os.path.join(TOOLS, 'build.py'), encoding='utf-8').read()
     i = src.index('READER = ['); j = src.index('\n]\n', i)
     reader = eval(src[i + len('READER = '):j + 2])
+    ns = os.path.join(HERE, 'new_study.json')
+    if os.path.exists(ns):
+        reader += [(c['slug'], c['title'], c['group'], [c['file']]) for c in load(ns)]
     GROUP_SUBJ = [('Mathematics', 'Quantitative Aptitude'), ('Reasoning', 'Reasoning'), ('English', 'English'), ('General Knowledge', 'General Awareness'),
                   ('Science and Computers', 'General Awareness'), ('CTET', 'Child Development & Pedagogy'), ('UGC NET', 'Teaching & Research Aptitude'),
                   ('Physics, Chemistry and Mathematics', 'Physics'), ('Biology', 'Biology'), ('Commerce', 'Commerce & Accountancy'), ('CA Foundation', 'Commerce & Accountancy'),
@@ -302,7 +305,14 @@ def study_sections(TL):
                         if kw_topic(sname, head): subj = sname; break
                     if gs == 'Physics' and re.search(r'chem|bond|organic|mole|acid|element', head.lower()): subj = 'Chemistry'
                     elif gs == 'Physics' and re.search(r'matri|integra|differen|limit|vector|probab|function|complex|series|conic|coordinate|binomial|permut|set', head.lower()): subj = 'Mathematics'
-                topic = kw_topic(subj, head) or kw_topic(subj, body[:600]) or topic_by_text(subj, head + ' ' + body[:400], TL)
+                # file by the heading across the main subjects first; fall back to the library group's subject
+                topic = None
+                for sname in ('Computer', 'English', 'Reasoning', 'Quantitative Aptitude'):
+                    tt = kw_topic(sname, head)
+                    if tt and (sname != 'Quantitative Aptitude' or gs in ('Quantitative Aptitude', 'Reasoning') or re.search(r'arithmet|quant|math|numer|aptitude', group.lower() + ' ' + title.lower())):
+                        if sname == 'Computer' and not re.search(r'computer|internet|e-?mail|software|hardware|network|cyber|memory|excel|word|ms office|operating|input|output dev|storage|keyboard|shortcut', head.lower()): continue
+                        subj, topic = sname, tt; break
+                topic = topic or kw_topic(subj, head) or kw_topic(subj, body[:600]) or topic_by_text(subj, head + ' ' + body[:400], TL)
                 out.append(dict(id=f'{f}#{k // 2 + 1}', file=f'tools/books/th/{f}.md', page=f'/study/{slug}/', library=title, group=group, heading=head,
                                 subject=subj, topic=topic, words=len(re.findall(r'\w+', body))))
     subj_of_file = lambda f: ('Quantitative Aptitude' if re.match(r'(maths|quant|arith|di)', f) else 'Reasoning' if f.startswith('reason') else
@@ -381,6 +391,7 @@ def build():
     for s in study:
         r = T.setdefault((s['subject'], s['topic']), dict(subject=s['subject'], topic=s['topic'], questions=0, practice=0, mock=0, study_sections=0, exams=set()))
         r['study_sections'] += 1
+        r['study_words'] = r.get('study_words', 0) + s['words']
     save(OUT('topics.json'), [dict(v, exams=sorted(v['exams'])) for v in T.values()], indent=1)
     np = sum(1 for p in pool if any(u['kind'] == 'practice' for u in p['uses']))
     nm = sum(1 for p in pool if any(u['kind'] == 'mock' for u in p['uses']))

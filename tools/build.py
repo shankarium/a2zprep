@@ -1783,6 +1783,24 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
 ]
 STUDY = {}
 
+# Chapters written for the common pool (tools/pool/new_study.json): added to the library, and to the
+# study book of every exam whose practice set uses one of the chapter's topics (from tools/pool/topics.json).
+_NS = os.path.join(TOOLS, 'pool', 'new_study.json')
+POOL_STUDY = json.load(open(_NS, encoding='utf-8')) if os.path.exists(_NS) else []
+for _c in POOL_STUDY:
+    READER.append((_c['slug'], _c['title'], _c['group'], [_c['file']]))
+
+
+def pool_book_files(bslug):
+    """Pool chapters for a study book: those whose topics are used by any exam the book covers."""
+    tp = os.path.join(TOOLS, 'pool', 'topics.json')
+    if not POOL_STUDY or not os.path.exists(tp):
+        return []
+    use = {(t['subject'], t['topic']): set(t['exams']) for t in json.load(open(tp, encoding='utf-8'))}
+    exams = set(next((w[2] for w in WEBBOOKS if w[0] == bslug), []))
+    return [c['file'] for c in POOL_STUDY if c.get('books') and bslug in c['books'] or
+            (not c.get('books') and any(use.get(tuple(t), set()) & exams for t in c['topics']))]
+
 
 def _md_split(text):
     """Markdown -> (h1 title or None, intro html, [(section title, html)])."""
@@ -2181,7 +2199,9 @@ def _pyq_panel(bslug):
 
 def book_parts(mb, bslug):
     extra = [('Exam countdown 2027: past-paper trends, likely questions and revision plan', PYQ_PARTS[bslug])] if bslug in PYQ_PARTS else []
-    return _book_parts(mb, bslug) + extra
+    pf = pool_book_files(bslug)
+    deep = [('In depth: detailed chapters for topics in your syllabus', pf)] if pf else []
+    return _book_parts(mb, bslug) + deep + extra
 
 
 def _book_parts(mb, bslug):
