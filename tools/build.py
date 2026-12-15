@@ -698,7 +698,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Job exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Exam news: admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/upcoming-exams/">Upcoming exams</a></li><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Exam news: admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/kids/">A2Z Prep Kids: Class 1–5 maths and science games</a></li><li><a href="/school/">School: Class 6–10 Maths and Science</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -1330,6 +1330,7 @@ def imp_links(k):
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers'): rows.append(('Official previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k)))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/?exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
@@ -1422,13 +1423,14 @@ def official_html(k):
 
 def papers_html(k):
     ps, note = G[k].get('papers') or [], G[k].get('papersNote')
-    if not ps and not note:
+    if not ps and not note and k not in MODEL_OF:
         return ''
     li = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in ps)
     return (f'<div class="panel"><h2>{SHORT[k]} previous year question papers</h2>'
             + (f'<p style="margin-top:6px">Official past papers from the exam body. Solve them under exam conditions to learn which topics repeat.</p><ul class="clean" style="margin-top:8px">{li}</ul>' if ps else '')
             + (f'<p class="small{" muted" if ps else ""}" style="margin-top:6px">{e(note)}</p>' if note else '')
-            + ('' if ps else (f'<p class="small" style="margin-top:6px">Practise with the <a href="{MOCK_OF[k]}">free {e(SHORT[k])} mock test</a> instead, set to the real pattern.</p>' if k in MOCK_OF else ''))
+            + (f'<p class="small" style="margin-top:6px"><b>Model papers with answers:</b> {model_links(k)}. These are our own original papers on the official pattern, not previous-year papers.</p>' if k in MODEL_OF else '')
+            + ('' if ps or k in MODEL_OF else (f'<p class="small" style="margin-top:6px">Practise with the <a href="{MOCK_OF[k]}">free {e(SHORT[k])} mock test</a> instead, set to the real pattern.</p>' if k in MOCK_OF else ''))
             + '</div>')
 
 
@@ -3650,9 +3652,60 @@ MOCKS += [
          sections=[('Elementary Mathematics', 'cds_mat', 1, 1 / 3, None)],
          setting='As in the UPSC CDS (I) 2027 notice: Elementary Mathematics carries 100 marks in 2 hours, with one-third of a question\'s marks deducted for each wrong answer. This mock has the usual 100 questions of one mark each, at Class 10 level: arithmetic, algebra, trigonometry, geometry, mensuration and statistics. Candidates for OTA (Officers Training Academy) do not take this paper.', qual=None),
 ]
+# ---------------------------------------------------------------- MODEL PAPERS (original papers on the official pattern)
+# SSC, RRB, IBPS and SBI do not publish their past papers openly (SSC and RRB show them only after a candidate logs in;
+# IBPS and SBI not at all). These are A2Z Prep's own full papers set to each exam's official pattern. They are never
+# called previous-year papers. Each runs as a timed test at /mock-tests/<slug>/ and is printed with answers at /model-papers/<slug>/.
+_MPNOTE = 'This is an original model paper written by A2Z Prep on the official exam pattern. It is not a previous-year paper.'
+MODEL_PAPERS = [
+    dict(slug='ssc-cgl-tier-1-model-paper-1', code='CGL', title='SSC CGL Tier 1 Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         sections=[('General Intelligence and Reasoning', 'mp1_cgl_rsn', 2, 0.5, 15), ('General Awareness', 'mp1_cgl_ga', 2, 0.5, 15),
+                   ('Quantitative Aptitude', 'mp1_cgl_qa', 2, 0.5, 15), ('English Comprehension', 'mp1_cgl_en', 2, 0.5, 15)],
+         setting='Set to the SSC CGL 2026 Tier 1 pattern: 100 questions for 200 marks in 60 minutes, 25 in each section, 2 marks for a correct answer and 0.50 deducted for a wrong one, with a 15-minute timer for each section. ' + _MPNOTE, qual=None),
+    dict(slug='ssc-chsl-tier-1-model-paper-1', code='CHSL', title='SSC CHSL Tier 1 Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         sections=[('English Language', 'mp1_chsl_en', 2, 0.5, 15), ('General Intelligence', 'mp1_chsl_rsn', 2, 0.5, 15),
+                   ('Quantitative Aptitude', 'mp1_chsl_qa', 2, 0.5, 15), ('General Awareness', 'mp1_chsl_ga', 2, 0.5, 15)],
+         setting='Set to the SSC CHSL 2026 Tier 1 pattern: 100 questions for 200 marks in 60 minutes, 25 in each section, 2 marks for a correct answer and 0.50 deducted for a wrong one, with a 15-minute timer for each section. ' + _MPNOTE, qual=None),
+    dict(slug='ssc-mts-model-paper-1', code='MTS', title='SSC MTS and Havaldar Model Paper 1 (2026 Pattern)', mins=90, sectional=False, model=True, alt=True,
+         sections=[('Numerical and Mathematical Ability', 'mp1_mts_num', 3, 0, None), ('Reasoning Ability and Problem Solving', 'mp1_mts_rsn', 3, 0, None),
+                   ('General Awareness', 'mp1_mts_ga', 3, 1, None), ('English Language and Comprehension', 'mp1_mts_en', 3, 1, None)],
+         marking='+3 for a correct answer. Session I (Numerical Ability and Reasoning) has no negative marking; in Session II (General Awareness and English) 1 mark is deducted for each wrong answer. 0 for a question left unanswered.',
+         setting='Set to the SSC MTS and Havaldar pattern: 90 questions for 270 marks. Session I has 20 Numerical Ability and 20 Reasoning questions with no negative marking; Session II has 25 General Awareness and 25 English questions with 1 mark deducted for each wrong answer. Here you get 90 minutes for both sessions together. ' + _MPNOTE, qual=None),
+    dict(slug='ssc-gd-constable-model-paper-1', code='GD', title='SSC GD Constable CBT Model Paper 1 (2026 Pattern)', mins=60, sectional=False, model=True, alt=True,
+         sections=[('Part A: General Intelligence and Reasoning', 'mp1_gd_rsn', 2, 0.25, None), ('Part B: General Knowledge and General Awareness', 'mp1_gd_ga', 2, 0.25, None),
+                   ('Part C: Elementary Mathematics', 'mp1_gd_mat', 2, 0.25, None), ('Part D: English', 'mp1_gd_en', 2, 0.25, None)],
+         setting='Set to the SSC GD 2026 computer-based exam pattern: 80 questions for 160 marks in 60 minutes, 20 in each part, 2 marks for a correct answer and 0.25 deducted for a wrong one. ' + _MPNOTE, qual=None),
+    dict(slug='rrb-ntpc-graduate-cbt-1-model-paper-1', code='NTPC', title='RRB NTPC Graduate CBT 1 Model Paper 1 (2026 Pattern)', mins=90, sectional=False, model=True, alt=True,
+         sections=[('General Awareness', 'mp1_ntpc_ga', 1, 1 / 3, None), ('Mathematics', 'mp1_ntpc_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'mp1_ntpc_rsn', 1, 1 / 3, None)],
+         setting='Set to the RRB NTPC CBT 1 pattern: 100 questions in 90 minutes (40 General Awareness, 30 Mathematics, 30 Reasoning), one mark each, with one-third of a mark deducted for each wrong answer. ' + _MPNOTE, qual=None),
+    dict(slug='rrb-group-d-cbt-model-paper-1', code='GRPD', title='RRB Group D CBT Model Paper 1 (2026 Pattern)', mins=90, sectional=False, model=True, alt=True,
+         sections=[('Mathematics', 'mp1_grpd_mat', 1, 1 / 3, None), ('General Intelligence and Reasoning', 'mp1_grpd_rsn', 1, 1 / 3, None),
+                   ('General Science', 'mp1_grpd_sci', 1, 1 / 3, None), ('General Awareness and Current Affairs', 'mp1_grpd_ga', 1, 1 / 3, None)],
+         setting='Set to the RRB Group D (Level 1) CBT pattern: 100 questions in 90 minutes (25 Mathematics, 30 Reasoning, 25 General Science, 20 General Awareness), one mark each, with one-third of a mark deducted for each wrong answer. ' + _MPNOTE, qual=None),
+    dict(slug='ibps-po-prelims-model-paper-1', code='IBPSPO', title='IBPS PO Prelims Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         marking='English: +1 for a correct answer, −0.25 for a wrong one. Quantitative Aptitude: 30 marks over 35 questions (+0.86, −0.21). Reasoning: 40 marks over 35 questions (+1.14, −0.29). 0 for a question left unanswered.',
+         sections=[('English Language', 'mp1_ibpspo_en', 1, 0.25, 20), ('Quantitative Aptitude', 'mp1_ibpspo_qa', 30 / 35, 30 / 35 / 4, 20),
+                   ('Reasoning Ability', 'mp1_ibpspo_rsn', 40 / 35, 40 / 35 / 4, 20)],
+         setting='Set to the IBPS PO prelims pattern since the 2025 revision: 100 questions for 100 marks in 60 minutes, with 20 minutes for each section. English has 30 questions for 30 marks, Quantitative Aptitude 35 for 30 marks and Reasoning 35 for 40 marks, and a quarter of a question\'s marks is deducted for each wrong answer. ' + _MPNOTE, qual=None),
+    dict(slug='ibps-clerk-prelims-model-paper-1', code='IBPSCL', title='IBPS Clerk Prelims Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         sections=[('English Language', 'mp1_ibpscl_en', 1, 0.25, 20), ('Numerical Ability', 'mp1_ibpscl_qa', 1, 0.25, 20), ('Reasoning Ability', 'mp1_ibpscl_rsn', 1, 0.25, 20)],
+         setting='Set to the IBPS Clerk prelims pattern: 100 questions for 100 marks in 60 minutes, with 20 minutes each for English (30), Numerical Ability (35) and Reasoning (35), and 0.25 deducted for each wrong answer. ' + _MPNOTE, qual=None),
+    dict(slug='sbi-po-prelims-model-paper-1', code='SBIPO', title='SBI PO Prelims Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         sections=[('English Language', 'mp1_sbipo_en', 1, 0.25, 20), ('Quantitative Aptitude', 'mp1_sbipo_qa', 1, 0.25, 20), ('Reasoning Ability', 'mp1_sbipo_rsn', 1, 0.25, 20)],
+         setting='Set to the SBI PO prelims pattern: 100 questions for 100 marks in 60 minutes, 40 in English and 30 each in Quantitative Aptitude and Reasoning, with 20 minutes for each section, 0.25 deducted for each wrong answer and five options to each question. ' + _MPNOTE, qual=None),
+    dict(slug='sbi-clerk-prelims-model-paper-1', code='SBICL', title='SBI Clerk (Junior Associates) Prelims Model Paper 1 (2026 Pattern)', mins=60, sectional=True, model=True, alt=True,
+         sections=[('English Language', 'mp1_sbicl_en', 1, 0.25, 20), ('Numerical Ability', 'mp1_sbicl_qa', 1, 0.25, 20), ('Reasoning Ability', 'mp1_sbicl_rsn', 1, 0.25, 20)],
+         setting='Set to the SBI Clerk prelims pattern: 100 questions for 100 marks in 60 minutes, 30 in English and 35 each in Numerical Ability and Reasoning, with 20 minutes for each section, 0.25 deducted for each wrong answer and five options to each question. ' + _MPNOTE, qual=None),
+]
+MOCKS += MODEL_PAPERS
+MODEL_OF = {}
+for _m in MODEL_PAPERS:
+    if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _m['sections']):
+        MODEL_OF.setdefault(_m['code'], []).append(_m)
+
 
 MOCK_OF = {}
-for _m in [_x for _x in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
+for _m in [_x for _x in MOCKS if not _x.get('model') and all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'
 HI_MOCK = {_m['code']: (f'/mock-tests/{_m["slug"]}/', _m['title']) for _m in MOCKS if _m.get('lang') == 'hi' and all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _m['sections'])}
 
@@ -3840,6 +3893,7 @@ def build_mocks():
                 '<li>Your progress is saved on this device, so you can resume if the page closes. Nothing is sent to a server.</li>'
                 '<li>After you submit you get your score, section-wise accuracy and time, and a full solution for every question with a link to the study material.</li></ul>'
                 '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
+                + (f'<a class="btn ghost" href="/model-papers/{m["slug"]}/">Read the paper with answers</a>' if m.get('model') else '') +
                 f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'
                 '<div id="mk-info" style="margin-top:10px"></div></div>'
                 '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>') if not hi else (
@@ -4017,6 +4071,84 @@ def _dnice(iso):
     return f'{d.day} {d.strftime("%b %Y")}'
 
 
+def model_links(k, sep=' · '):
+    """Links to an exam's model papers (read with answers, and as a timed test)."""
+    return sep.join(f'<a href="/model-papers/{m["slug"]}/">{e(m["title"])}</a>' for m in MODEL_OF.get(k, []))
+
+
+def build_model_papers():
+    """Model papers: A2Z Prep's own full papers on the official pattern, printed with answers (the timed version is in build_mocks)."""
+    hub = {}
+    for m in [x for v in MODEL_OF.values() for x in v]:
+        k, slug = m['code'], m['slug']
+        path = f'/model-papers/{slug}/'
+        letters = 'ABCDE'
+        parts, key, n, toc = '', [], 0, ''
+        for si, (name, pool, marks, neg, smins) in enumerate(m['sections']):
+            qs, ps = _parse_pool(pool)
+            arts, shown, cur, akey = '', set(), None, []
+            for qi, q in enumerate(qs):
+                n += 1
+                qid = f'mp-{slug}-{n}'
+                opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{e(o)}</button></li>' for i, o in enumerate(q['o']))
+                rev = ''
+                if q['r'] and q['r'] in STUDY['by_head']:
+                    rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a></p>'
+                art = (f'<article class="q" id="{qid}" data-a="{q["a"]}"><p class="qtext"><span class="qno">Q{n}.</span>{_mhtml(q["q"])}</p>'
+                       f'<ol class="opts">{opts}</ol><details class="sol"><summary>Show answer and explanation</summary>'
+                       f'<p class="ans">Answer: {letters[q["a"]]}. {e(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{e(q["e"])}</p></div>{rev}</details></article>')
+                p = q.get('p')
+                if p is not None and p not in shown:
+                    if cur is not None: arts += '</div>'
+                    shown.add(p); cur = p
+                    arts += f'<div class="setwrap"><div class="passage">{_mhtml(ps[p])}</div>'
+                elif p is None and cur is not None:
+                    arts += '</div>'; cur = None
+                arts += art
+                akey.append(f'<span><b>{n}</b> {letters[q["a"]]}</span>')
+            if cur is not None: arts += '</div>'
+            sid = f's{si + 1}'
+            toc += f'<a href="#{sid}">{e(name)}</a>'
+            nq = len(qs)
+            parts += (f'<section class="mpsec" id="{sid}" style="scroll-margin-top:90px"><h2>{e(name)}</h2><p class="small muted">{nq} questions · {"%g" % round(nq * marks, 2)} marks'
+                      + (f' · {smins} minutes' if smins else '') + '</p><div class="mpq">' + arts + '</div></section>')
+            key.append(f'<h3 style="margin-top:10px">{e(name)}</h3><p class="mpkey">{" ".join(akey)}</p>')
+        maxm = round(sum(len(_parse_pool(x[1])[0]) * x[2] for x in m['sections']), 2)
+        others = [x for x in MOCKS if x['code'] == k and not x.get('model') and not x.get('lang') and all(os.path.exists(os.path.join(TOOLS, 'mocks', y[1] + '.txt')) for y in x['sections'])]
+        more = ''.join(f'<a class="chip" href="/mock-tests/{x["slug"]}/">{e(x["title"])}</a>' for x in others)
+        body = (f'<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">Model paper with answers · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
+                f'<p class="lead">{n} questions · {"%g" % maxm} marks · {m["mins"]} minutes. Every question has its answer and a worked explanation. Tap an option to check it.</p>'
+                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_MPNOTE)}</b> {e(SHORT[k])} does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level.</p>'
+                f'<div class="btns" style="margin-top:12px"><a class="btn alt" href="/mock-tests/{slug}/">Take it as a timed test</a><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus and pattern</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div></div>'
+                f'<nav class="ctoc ljtoc" aria-label="Sections">{toc}<a href="#key">Answer key</a></nav>'
+                + parts +
+                f'<div class="panel" id="key" style="scroll-margin-top:90px"><h2>Answer key</h2>{"".join(key)}</div>'
+                + (f'<div class="panel"><h2>More {e(SHORT[k])} practice</h2><div class="chips" style="margin-top:8px">{more}' + (f'<a class="chip" href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a class="chip" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div></div>')
+                + SCORE + '</div></section>')
+        desc = f'Free {m["title"]} with answers and explanations: {n} original questions set to the official {SHORT[k]} pattern, {m["mins"]} minutes. Read it or take it as a timed test.'
+        write(path, page(path, f'{m["title"]} with Answers | A2Z Prep', desc, body,
+                         crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), ('/model-papers/', 'Model papers'), (path, m['title'])], nav='/previous-year-papers/'))
+        hub.setdefault(up_sec(k), []).append((m, n, maxm))
+    cards = ''
+    for key_, name in UPSEC:
+        if key_ not in hub:
+            continue
+        cards += f'<h2 style="margin-top:8px">{e(name)}</h2><div class="mk-list">' + ''.join(
+            f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{n} questions · {"%g" % mx} marks · {m["mins"]} minutes</span>'
+            f'<span class="btns"><a class="btn" href="/model-papers/{m["slug"]}/">Read with answers</a><a class="btn ghost" href="/mock-tests/{m["slug"]}/">Timed test</a></span></div>'
+            for m, n, mx in hub[key_]) + '</div>'
+    total = sum(n for v in hub.values() for _, n, _ in v)
+    body = (f'<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Model papers</p><h1>Model Papers with Answers: SSC, Railway and Bank Exams (2026 Pattern)</h1>'
+            f'<p class="lead">SSC and RRB show their past papers only to candidates who log in, and IBPS and SBI do not publish theirs at all. So we wrote our own full papers, {total} questions in all, '
+            'set to each exam\'s official sections, number of questions, marks, timing and negative marking. Every question has its answer and a worked explanation.</p>'
+            f'<p class="mpnote small" style="margin-top:6px"><b>These are original model papers by A2Z Prep on the official pattern. They are not previous-year papers.</b></p></div>'
+            + cards +
+            '<div class="panel"><h2>Official past papers</h2><p>For exams whose bodies publish their papers, such as UPSC, CTET and Kerala PSC, see <a href="/previous-year-papers/">previous year papers</a>.</p></div></div></section>')
+    write('/model-papers/', page('/model-papers/', 'Model Papers with Answers: SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, IBPS, SBI | A2Z Prep',
+                                 'Free model papers with answers and explanations for SSC CGL, CHSL, MTS, GD, RRB NTPC, Group D, IBPS PO, IBPS Clerk, SBI PO and SBI Clerk, set to the official 2026 pattern.',
+                                 body, crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), ('/model-papers/', 'Model papers')], nav='/previous-year-papers/'))
+
+
 def build_pyq():
     """Previous year papers hub: every exam's past-paper links, grouped by sector, with mock/study/practice links."""
     groups = {}
@@ -4036,12 +4168,13 @@ def build_pyq():
             pl = prep_links(k)
             pl = pl.replace('</span>', extra + '</span>') if pl else (f'<span class="plinks">{extra}</span>' if extra else '')
             nt = G[k].get('papersNote')
-            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3>' + (f'<ul class="clean">{li}</ul>' if li else '') + (f'<p class="small muted">{e(nt)}</p>' if nt else '') + f'{pl}</div>'
+            mp = f'<p class="small"><b>Model papers with answers:</b> {model_links(k)}</p>' if k in MODEL_OF else ''
+            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3>' + (f'<ul class="clean">{li}</ul>' if li else '') + (f'<p class="small muted">{e(nt)}</p>' if nt else '') + f'{mp}{pl}</div>'
         secs += f'<section class="pyqsec" id="{key}"><h2>{e(name)}</h2><div class="pyqgrid">{cards}</div></section>'
     n = sum(len(v) for v in groups.values())
     body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Official Previous Year Question Papers: Where to Find Them for {n} Exams</h1>
-<p class="lead">Past papers are the best guide to what an exam really asks. Every link below goes to the exam body's own website. Where an exam body does not publish its papers, we say so, and our free full mock test set to the real pattern is the next best practice.</p>
-<div class="btns" style="margin-top:10px"><a class="btn" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a><a class="btn ghost" href="/exam-analysis/">Exam analysis</a></div></div>
+<p class="lead">Past papers are the best guide to what an exam really asks. Every link below goes to the exam body's own website. Where an exam body does not publish its papers, we say so. For SSC, RRB, IBPS and SBI exams we have written our own <a href="/model-papers/">model papers with answers</a> on the official pattern; they are original papers, not previous-year papers.</p>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/model-papers/">Model papers with answers</a><a class="btn ghost" href="/tools/score-calculator/">Score calculator</a><a class="btn ghost" href="/mock-tests/">All free mock tests</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a><a class="btn ghost" href="/exam-analysis/">Exam analysis</a></div></div>
 <nav class="ctoc ljtoc" aria-label="Sectors">{toc}</nav>
 {secs}
 <div class="panel"><h2>How to use previous papers</h2><ol class="clean" style="margin-top:8px"><li>Solve one full paper in the real time limit, without breaks.</li><li>Mark each question by topic and see which topics repeat every year.</li><li>Revise those topics first from the free study material.</li><li>Take a fresh full mock a week later and compare your score with the last cut-off.</li></ol></div>
@@ -4859,7 +4992,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals())
     import puc_commerce; puc_commerce.build(globals())
