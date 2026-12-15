@@ -446,7 +446,9 @@ def site_counts():
     import glob as _g
     mocks = sum(1 for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
     lessons = len(_g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')))
-    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
+    mq = sum(sum(1 for b in open(os.path.join(TOOLS, 'mocks', x[1] + '.txt'), encoding='utf-8').read().split('\n\n') if b.lstrip().startswith('Q:'))
+             for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for x in m['sections'])
+    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (mq, 'mock test questions'), (len(Q), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
 
 
 def hstats():
