@@ -354,11 +354,11 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/upcoming-exams/', 'Exam calendar'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
-       ('/study-material/', 'Study notes'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
+NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
+       ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
 ADM = '/admission-exams/'
-NAV_ALIAS = {'/eligibility-checker/': '/tools/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
+NAV_ALIAS = {'/eligibility-checker/': '/tools/', '/upcoming-exams/': '/exam-news/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
 
 SEARCH_IDX = {}
@@ -544,7 +544,7 @@ HI_CHROME = [
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Exam news</a>', '>परीक्षा समाचार</a>'),
     ('>Govt exams</a>', '>सरकारी परीक्षा</a>'), ('>Exam calendar</a>', '>परीक्षा कैलेंडर</a>'), ('>Class 6–12</a>', '>कक्षा 6–12</a>'), ('>Class 1–5</a>', '>कक्षा 1–5</a>'),
-    ('>Study notes</a>', '>स्टडी नोट्स</a>'), ('>Free tools</a>', '>फ्री टूल्स</a>'),
+    ('>Study notes</a>', '>स्टडी नोट्स</a>'), ('>Free study material</a>', '>फ्री स्टडी मटेरियल</a>'), ('>Free tools</a>', '>फ्री टूल्स</a>'),
     ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
     ('>Current affairs</a>', '>करंट अफेयर्स</a>'),
     ('>School</a>', '>स्कूल</a>'), ('>Kids</a>', '>बच्चे</a>'),
@@ -937,7 +937,8 @@ def up_filters():
             + '<p class="small muted" id="uf-sum" aria-live="polite"></p></div>')
 
 
-def build_upcoming():
+def cal_parts():
+    """The month-by-month exam calendar (filters, months, dates awaited), shared by /upcoming-exams/ and the top of /exam-news/."""
     import datetime
     months = OrderedDict()
     for u in sorted(UPC, key=lambda u: u['d']):
@@ -947,18 +948,27 @@ def build_upcoming():
     RANGE = f"{mk[0].split()[0]} {mk[0].split()[1]} to {mk[-1].split()[0]} {mk[-1].split()[1]}" if mk else 'Next Few Months'
     blocks = ''.join(f'<div class="panel"><h2>{m}</h2><ul class="uplist">{"".join(up_row(u, links=True) for u in us)}</ul></div>' for m, us in months.items())
     aw = ''.join(f'<li class="uprow aw"{fattr(a["code"])} data-kind="app"><div class="upwhat"><a href="/{SLUG[a["code"]]}/">{SHORT[a["code"]]}</a> · {e(a["note"])} <a class="upsrc" href="{e(a["src"][1])}" rel="nofollow noopener" target="_blank">source</a>{uplinks(a["code"])}</div></li>' for a in AWAIT)
+    legend = '<p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p>'
+    cal = (f'{up_filters()}\n<div id="upf-none" class="panel" hidden><p>No dates match these filters. <button type="button" class="stclr" id="uf-reset">Clear filters</button></p></div>\n'
+           f'{blocks}\n<div class="panel"><h2>Dates awaited</h2><ul class="uplist">{aw}</ul></div>')
+    return mk, RANGE, legend, cal
+
+
+CAL_FAQ = ('How reliable are the calendar dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')
+
+
+def build_upcoming():
+    mk, RANGE, legend, cal = cal_parts()
     faqs = [('Which government exams are coming up in the next few months?', '; '.join(f'{SHORT[u["code"]]}: {u["event"]} ({u["when"]})' for u in sorted(UPC, key=lambda u: u['d'])[:8]) + '.'),
-            ('How reliable are these dates?', 'Dates marked "Official date" come from the exam body\'s calendar or notice. "Announced, tentative" dates were published but may still move. "Expected" dates are our estimate from previous years and are replaced once the notice is out.')]
+            CAL_FAQ]
     faq_html, faq_ld = faq_block(faqs)
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: {RANGE}</h1>
 <p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
 <p class="updated">Last updated {UPDATED}</p>
-<p class="small" style="margin-top:8px"><span class="upst up-o">Official date</span> announced by the exam body · <span class="upst up-t">Announced, tentative</span> may still change · <span class="upst up-e">Expected (past pattern)</span> our estimate until the notice is out</p></div>
-{up_filters()}
-<div id="upf-none" class="panel" hidden><p>No dates match these filters. <button type="button" class="stclr" id="uf-reset">Clear filters</button></p></div>
-{blocks}
-<div class="panel"><h2>Dates awaited</h2><ul class="uplist">{aw}</ul></div>
+<p class="small" style="margin-top:8px">This calendar also opens the <a href="/exam-news/">Exam news</a> page, followed by admit card, answer key and result updates for each exam.</p>
+{legend}</div>
+{cal}
 {faq_html}
 <p class="muted small">Exam bodies often revise dates. Always confirm on the official website before you plan travel or leave.</p>
 </div></section>'''
@@ -1115,18 +1125,22 @@ def build_news():
                    for k, n in NEWS.items())
     faqs = [('Where does A2Z Prep get exam news from?', 'Only from the exam bodies themselves: SSC, UPSC, NTA, CBSE, the Consortium of NLUs and the IIT that runs GATE. Each item links to the official notice it came from.'),
             ('What does "Not announced yet" mean?', f'The official website did not show that stage when we last checked ({news_date(XN.CHECKED)}). We do not publish expected dates from coaching sites on these pages.'),
-            ('Why is my exam not listed?', 'We add an exam here once we can read its official website and notices. More exams are being added. Meanwhile, see Latest jobs and Upcoming exams.')]
+            ('Why is my exam not listed?', 'The exam calendar at the top of this page covers every exam on A2Z Prep. The stage-by-stage updates below it cover exams whose official website and notices we can read, and more are being added.'),
+            CAL_FAQ]
     faq_html, faq_ld = faq_block(faqs)
-    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Updates</p><h1>Exam News: Notifications, Admit Cards, Answer Keys and Results</h1>
-<p class="lead">One page for each stage of {len(NEWS)} exams, from SSC CGL to JEE Main. Every date here was read on the exam body's own website and links to the notice it came from.</p>
-<p class="updated">Checked against official websites on {news_date(XN.CHECKED)}</p>
-<div class="btns" style="margin-top:12px"><a class="btn ghost" href="/latest-jobs/">Latest jobs</a><a class="btn ghost" href="/upcoming-exams/">Upcoming exams</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
-<div class="panel"><h2>Coming up</h2><ul class="uplist">{''.join(row(f) for f in ahead) or '<li class="uprow aw">No announced dates ahead.</li>'}</ul></div>
+    mk, RANGE, legend, cal = cal_parts()
+    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam news</p><h1>Exam Calendar and Exam News: Dates, Admit Cards, Answer Keys and Results</h1>
+<p class="lead">Start with the exam calendar for {RANGE}, then open any exam's notification, admit card, answer key, result or cut-off page. Stage updates are read on the exam body's own website and link to the notice they came from.</p>
+<p class="updated">Calendar updated {UPDATED} · stage updates checked against official websites on {news_date(XN.CHECKED)}</p>
+<div class="btns" style="margin-top:12px"><a class="btn ghost" href="#calendar">Exam calendar</a><a class="btn ghost" href="#stages">Admit cards, answer keys, results</a><a class="btn ghost" href="/latest-jobs/">Latest jobs</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
+<div id="calendar" class="stack"><div><h2>Exam calendar: {RANGE}</h2>{legend}</div>
+{cal}</div>
+<div class="panel" id="stages"><h2>Official dates coming up</h2><ul class="uplist">{''.join(row(f) for f in ahead) or '<li class="uprow aw">No announced dates ahead.</li>'}</ul></div>
 <div class="panel"><h2>Every exam, every stage</h2><div class="tscroll"><table><thead><tr><th>Exam</th>{''.join(f'<th>{lab}</th>' for _, lab in XN.STAGES)}</tr></thead><tbody>{grid}</tbody></table></div></div>
 <div class="panel"><h2>Latest official notices</h2><ul class="uplist">{''.join(row(f) for f in past)}</ul></div>
 {faq_html}
 </div></section>'''
-    write(NEWS_HUB, page(NEWS_HUB, 'Exam News: Admit Card, Answer Key, Result and Cut Off Updates | A2Z Prep',
+    write(NEWS_HUB, page(NEWS_HUB, 'Exam Calendar and News: Admit Card, Answer Key, Result | A2Z Prep',
                          f'Official exam news for {len(NEWS)} exams: notification, admit card, answer key, result and cut-off status for SSC CGL, CHSL, GD, UPSC, NDA, CDS, JEE Main, NEET, UGC NET, CTET, CLAT and GATE, checked on official websites.',
                          body, crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news')], jsonld=[faq_ld], nav=NEWS_HUB))
 
