@@ -22,3 +22,7 @@ def table(rows, k):
     return f'<table class="vtab" data-k="{k}">' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</table>'
 def summary(*lines):
     return sc('Summary', ('To sum up.', ''), *[(l[0], l[1]) for l in lines])
+def facts(t, intro, rows):
+    """Fact scene: intro sentence, then one spoken sentence per fact row (spoken, shown)."""
+    return sc(t, (intro, ''), *rows)
+GA = 'General Awareness'

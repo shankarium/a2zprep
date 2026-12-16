@@ -1419,6 +1419,7 @@ def imp_links(k):
     if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">Open</a>'))
     if k in NEWS: rows.append(('Exam news (official)', ' · '.join(f'<a href="/{slug}/{s_}/">{l_}</a>' for s_, l_ in XN.STAGES)))
     if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
+    if k == 'NTPC': rows.append(('Visual lessons (like video classes)', '<a href="/rrb-ntpc/visual-lessons/">All 50 syllabus topics</a>'))
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers'): rows.append(('Official previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
