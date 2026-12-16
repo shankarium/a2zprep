@@ -370,6 +370,12 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
        ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
+# top menu look: an icon per item and three colour groups (1 exams and updates, 2 school, 3 prepare)
+NAV_ICON = {'/exams/': '💼', '/admission-exams/': '🎓', '/latest-jobs/': '🔔', '/exam-news/': '📅', '/current-affairs/': '📰', '/school/': '📘', '/kids/': '🎈',
+            '/study-material/': '📖', '/practice/': '✏️', '/mock-tests/': '⏱️', '/previous-year-papers/': '📄', '/tools/': '🧰'}
+NAV_GROUP_OF = {'/school/': 2, '/kids/': 2, '/study-material/': 3, '/practice/': 3, '/mock-tests/': 3, '/previous-year-papers/': 3, '/tools/': 3}
+NAV_GROUP_START = {'/school/', '/study-material/'}
+
 ADM = '/admission-exams/'
 # breadcrumb trails use the same names as the top menu; the exam calendar sits under Exam news
 CRUMB_NAME = {'/exams/': 'Govt exams', '/school/': 'Class 6–12', '/kids/': 'Class 1–5', '/study-material/': 'Free study material', '/tools/': 'Free tools', '/upcoming-exams/': 'Exam calendar'}
@@ -699,7 +705,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}"{" aria-current=page" if p == nav else ""}>' + ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else e(n)) + '</a>' for p, n in NAV)
+    navh = ''.join(f'<a href="{p}" class="ng{NAV_GROUP_OF.get(p, 1)}{" ngs" if p in NAV_GROUP_START else ""}"{" aria-current=page" if p == nav else ""}><span class="ni" aria-hidden="true">{NAV_ICON.get(p, "")}</span>' + ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else e(n)) + '</a>' for p, n in NAV)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'

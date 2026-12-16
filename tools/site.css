@@ -1062,3 +1062,21 @@ div.chlist{margin-left:0}
 .hl-acts a{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--navy)}
 @media (max-width:900px){.hl-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.hl-card{flex:0 0 72%;max-width:260px;scroll-snap-align:start}}
 @media (max-width:480px){.hl-new{flex-direction:column;gap:6px}.hl-head h2{font-size:1.1rem}}
+/* top menu look (16 Dec 2026): icon per item, three colour groups; the current page is a filled pill */
+header.site nav.main a{--nc:var(--navy);--nt:color-mix(in srgb,var(--nc) 9%,var(--surface));display:inline-flex;align-items:center;gap:5px;color:var(--ink);border-bottom:2px solid transparent}
+header.site nav.main a.ng2{--nc:#d9480f}header.site nav.main a.ng3{--nc:#2b8a3e}
+:root[data-theme="dark"] header.site nav.main a.ng2{--nc:#ffa94d}:root[data-theme="dark"] header.site nav.main a.ng3{--nc:#69db7c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.site nav.main a.ng2{--nc:#ffa94d}:root:not([data-theme="light"]) header.site nav.main a.ng3{--nc:#69db7c}}
+header.site nav.main .ni{font-size:1em;line-height:1}
+header.site nav.main a:hover{background:var(--nt);color:var(--ink);border-bottom-color:var(--nc)}
+header.site nav.main a[aria-current="page"],header.site nav.main a[aria-current="page"]:hover{background:var(--nc);color:#fff;border-color:var(--nc)}
+:root[data-theme="dark"] header.site nav.main a[aria-current="page"]{color:#0e1222}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.site nav.main a[aria-current="page"]{color:#0e1222}}
+@media (min-width:761px){header.site nav.main a.ngs{margin-left:10px;position:relative}header.site nav.main a.ngs::before{content:"";position:absolute;left:-6px;top:22%;bottom:22%;width:1px;background:var(--line)}}
+@media (max-width:760px){
+ header.site nav.main a{flex-direction:column;gap:2px;min-height:46px;padding:5px 3px;font-size:.76rem;background:var(--nt);border:1px solid color-mix(in srgb,var(--nc) 22%,var(--line));border-bottom-width:1px}
+ header.site nav.main a:hover{border-bottom-color:color-mix(in srgb,var(--nc) 22%,var(--line))}
+ header.site nav.main .ni{font-size:1.05rem}
+}
+@media (max-width:560px){header.site nav.main a{font-size:.74rem;min-height:44px}}
+@media (max-width:360px){header.site nav.main a{font-size:.68rem}}
