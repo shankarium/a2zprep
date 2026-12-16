@@ -163,6 +163,7 @@
     return list.slice().sort(function (p, q) { return score(p) - score(q); }).slice(0, n);
   }
   function quiz(X, weak, work, strong) {
+    window.a2zBusy = true;
     var box = document.getElementById('rquiz'); box.innerHTML = '<p class="panel">Building your practice set…</p>';
     var plan = [], focus = weak.concat(work).slice(0, 4);
     if (!focus.length) focus = strong.slice(0, 3);
@@ -223,6 +224,7 @@
   };
   function prof() { try { return JSON.parse(localStorage.getItem('a2z-profile') || '{}') || {}; } catch (e) { return {}; } }
   function skill() {
+    window.a2zBusy = true;
     var box = document.getElementById('rquiz') || root, P = prof(), sel = P.int || [];
     var ed = [['s', 'Studying in school (Class 6–10)'], ['10', 'Passed Class 10'], ['12', 'Passed Class 12'], ['g', 'Graduate or above']];
     box.innerHTML = '<form class="panel rq skf"><h2>First, a little about you</h2><p class="small muted">Two quick questions so we pick the right questions for you. Saved only on this device.</p>' +
@@ -303,7 +305,7 @@
       '<p class="small muted">Ten questions are only a starting point. Your report gets sharper as you practise more.</p>' +
       '<p style="margin-top:10px"><button type="button" class="btn" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Try again</button></p></div>';
     var el = document.getElementById('rqres'); el.innerHTML = h; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    el.querySelector('[data-upd]').addEventListener('click', function () { render(); window.scrollTo(0, 0); });
+    el.querySelector('[data-upd]').addEventListener('click', function () { window.a2zBusy = false; render(); window.scrollTo(0, 0); });
     el.querySelector('[data-again]').addEventListener('click', function () { skill(); });
   }
   function finish(qs, right, before) {
@@ -318,11 +320,11 @@
     el.innerHTML = '<div class="panel" style="margin-top:12px"><h2>You got ' + right + ' of ' + qs.length + ' right</h2><ul>' + msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>' +
       '<p style="margin-top:10px"><button type="button" class="btn" data-again>Next set</button> <button type="button" class="btn ghost" data-upd>Update my report</button></p></div>';
     el.querySelector('[data-again]').addEventListener('click', function () { render(); var b = root.querySelector('[data-fix]'); if (b) b.click(); });
-    el.querySelector('[data-upd]').addEventListener('click', function () { render(); window.scrollTo(0, 0); });
+    el.querySelector('[data-upd]').addEventListener('click', function () { window.a2zBusy = false; render(); window.scrollTo(0, 0); });
   }
 
   fetch('/assets/report.json').then(function (r) { return r.json(); }).then(function (j) { R = j; render(); if (location.hash === '#skill-check') skill(); })
     .catch(function () { root.innerHTML = '<p class="panel">Could not load your report. Please refresh the page.</p>'; });
   window.addEventListener('hashchange', function () { if (R && location.hash === '#skill-check') skill(); });
-  window.addEventListener('a2z-synced', function () { if (R) render(); });
+  window.addEventListener('a2z-synced', function () { if (R && !window.a2zBusy) render(); });
 })();

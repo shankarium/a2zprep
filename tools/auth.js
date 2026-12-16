@@ -71,7 +71,7 @@
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') push(); });
         window.addEventListener('pagehide', push);
         window.addEventListener('online', function () { pull(c).then(push, push); });
-        if (changed && !sessionStorage.getItem('a2z-synced')) { sessionStorage.setItem('a2z-synced', '1'); location.reload(); }
+        if (changed && !sessionStorage.getItem('a2z-synced')) { sessionStorage.setItem('a2z-synced', '1'); if (window.a2zBusy) window.dispatchEvent(new Event('a2z-synced')); else location.reload(); }
       });
     }).catch(function () { });
   }
