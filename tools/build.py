@@ -367,7 +367,7 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Exam news'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
+NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Latest exams'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
        ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
 # top menu look: an icon per item and three colour groups (1 exams and updates, 2 school, 3 prepare)
@@ -377,7 +377,7 @@ NAV_GROUP_OF = {'/school/': 2, '/kids/': 2, '/study-material/': 3, '/practice/':
 NAV_GROUP_START = {'/school/', '/study-material/'}
 
 ADM = '/admission-exams/'
-# breadcrumb trails use the same names as the top menu; the exam calendar sits under Exam news
+# breadcrumb trails use the same names as the top menu; the exam calendar sits under Latest exams
 CRUMB_NAME = {'/exams/': 'Govt exams', '/school/': 'Class 6–12', '/kids/': 'Class 1–5', '/study-material/': 'Free study material', '/tools/': 'Free tools', '/upcoming-exams/': 'Exam calendar'}
 
 
@@ -385,7 +385,7 @@ def crumb_names(crumbs):
     out = []
     for p, n in crumbs:
         if p == '/upcoming-exams/' and not any(q == '/exam-news/' for q, _ in out):
-            out.append(('/exam-news/', 'Exam news'))
+            out.append(('/exam-news/', 'Latest exams'))
         out.append((p, CRUMB_NAME.get(p, n)))
     return out
 
@@ -592,7 +592,7 @@ HI_CHROME = [
     ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
-    ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Exam news</a>', '>परीक्षा समाचार</a>'),
+    ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Latest exams</a>', '>लेटेस्ट परीक्षाएँ</a>'),
     ('>Govt exams</a>', '>सरकारी परीक्षा</a>'), ('>Exam calendar</a>', '>परीक्षा कैलेंडर</a>'), ('>Class 6–12</a>', '>कक्षा 6–12</a>'), ('>Class 1–5</a>', '>कक्षा 1–5</a>'),
     ('>Free study material</a>', '>मुफ़्त स्टडी मटेरियल</a>'), ('>Free tools</a>', '>मुफ़्त टूल्स</a>'),
     ('<span class="nlg">Upcoming</span><span class="nsm">Upcoming</span>', '<span class="nlg">आगामी परीक्षाएँ</span><span class="nsm">आगामी</span>'),
@@ -614,7 +614,7 @@ HI_CHROME = [
     ('<span>Follow @a2zprep.in</span>', '<span>@a2zprep.in फ़ॉलो करें</span>'),
     ('On Instagram: a quiz Reel every evening at 7 pm.', 'Instagram पर: हर शाम 7 बजे एक क्विज़ रील।'),
     ('<h2>Govt exams</h2>', '<h2>सरकारी परीक्षाएँ</h2>'), ('>All govt exams</a>', '>सभी सरकारी परीक्षाएँ</a>'),
-    ('>Exam news: calendar, admit cards, answer keys, results</a>', '>परीक्षा समाचार: कैलेंडर, एडमिट कार्ड, आंसर की, रिज़ल्ट</a>'),
+    ('>Latest exams: calendar, admit cards, answer keys, results</a>', '>लेटेस्ट परीक्षाएँ: कैलेंडर, एडमिट कार्ड, आंसर की, रिज़ल्ट</a>'),
     ('>Class 6–12: maths and science</a>', '>कक्षा 6–12: गणित और विज्ञान</a>'), ('>Class 1–5: maths and science games</a>', '>कक्षा 1–5: गणित और विज्ञान के खेल</a>'),
     ('>SSC exams</a>', '>SSC परीक्षाएँ</a>'), ('>Railways exams</a>', '>रेलवे परीक्षाएँ</a>'), ('>Banking exams</a>', '>बैंक परीक्षाएँ</a>'),
     ('>Civil services exams</a>', '>सिविल सेवा परीक्षाएँ</a>'), ('>Teaching exams</a>', '>शिक्षक परीक्षाएँ</a>'), ('>Defence exams</a>', '>रक्षा परीक्षाएँ</a>'),
@@ -625,7 +625,7 @@ HI_CHROME = [
     ('>Jobs after graduation</a>', '>स्नातक के बाद सरकारी नौकरी</a>'), ('>All admission exams</a>', '>सभी प्रवेश परीक्षाएँ</a>'),
     ('>Entrance exams after 12th</a>', '>12वीं के बाद प्रवेश परीक्षाएँ</a>'), ('>Exams after graduation</a>', '>स्नातक के बाद प्रवेश परीक्षाएँ</a>'),
     ('<h2>Prepare</h2>', '<h2>तैयारी</h2>'),
-    ('>Upcoming exams</a>', '>आगामी परीक्षाएँ</a>'), ('>Latest jobs and results</a>', '>लेटेस्ट जॉब्स और रिज़ल्ट</a>'), ('>Exam news: admit cards, answer keys, results</a>', '>परीक्षा समाचार: एडमिट कार्ड, आंसर की, रिज़ल्ट</a>'),
+    ('>Upcoming exams</a>', '>आगामी परीक्षाएँ</a>'), ('>Latest jobs and results</a>', '>लेटेस्ट जॉब्स और रिज़ल्ट</a>'), ('>Latest exams: admit cards, answer keys, results</a>', '>परीक्षा समाचार: एडमिट कार्ड, आंसर की, रिज़ल्ट</a>'),
     ('>Previous cut-offs</a>', '>पिछले कट-ऑफ़</a>'), ('>Exam analysis</a>', '>परीक्षा विश्लेषण</a>'),
     ('>A2Z Prep Kids: Class 1–5 maths and science games</a>', '>A2Z Prep Kids: कक्षा 1–5 गणित और विज्ञान के खेल</a>'),
     ('>School: Class 6–10 Maths and Science</a>', '>स्कूल: कक्षा 6–10 गणित और विज्ञान</a>'),
@@ -753,7 +753,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Govt exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
-<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Exam news: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/app/">App and offline use</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
@@ -953,7 +953,7 @@ def up_row(u, show_exam=True, links=False):
 def uplinks(k):
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="/{SLUG[k]}/admit-card/">Exam news</a>' if k in NEWS else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="/{SLUG[k]}/admit-card/">Exam updates</a>' if k in NEWS else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 UPSEC = [('ssc', 'SSC'), ('rail', 'Railways'), ('bank', 'Banking'), ('civil', 'Civil services'), ('teach', 'Teaching'),
@@ -1019,7 +1019,7 @@ def build_upcoming():
 <div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: {RANGE}</h1>
 <p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
 <p class="updated">Last updated {UPDATED}</p>
-<p class="small" style="margin-top:8px">This calendar also opens the <a href="/exam-news/">Exam news</a> page, followed by admit card, answer key and result updates for each exam.</p>
+<p class="small" style="margin-top:8px">This calendar also opens the <a href="/exam-news/">Latest exams</a> page, followed by admit card, answer key and result updates for each exam.</p>
 {legend}</div>
 {cal}
 {faq_html}
@@ -1151,7 +1151,7 @@ def build_news():
                     + (f'<a class="btn ghost" href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '')
                     + (f'<a class="btn ghost" href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else ''))
             note = f'<p class="muted small" style="margin-top:8px">{e(n["next_note"])}</p>' if n.get('next_note') and s == 'notification' else ''
-            body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam news</p><h1>{x} {lab}</h1>
+            body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Latest exams</p><h1>{x} {lab}</h1>
 <p class="lead">{e(summ)}</p>
 <p class="updated"><span class="upst {NEWS_ST[stt][1]}" style="margin:0 6px 0 0">{NEWS_ST[stt][0]}</span>Checked against {e(n["portal"][0])} on {news_date(XN.CHECKED)}</p>{nxt_h}{note}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(n["portal"][1])}" rel="nofollow noopener" target="_blank">Open the official website</a><a class="btn ghost" href="{NEWS_HUB}">All exam news</a></div></div>
@@ -1167,7 +1167,7 @@ def build_news():
             if len(title) > 70:
                 title = f'{x} {lab}: Date and Official Link | A2Z Prep'
             write(path, page(path, title, f'{x} {lab.lower()}: {summ} Checked against the official website on {news_date(XN.CHECKED)}.', body,
-                             crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news'), (f'/{slug}/', SHORT[k]), (path, lab)], jsonld=[faq_ld], nav=NEWS_HUB))
+                             crumbs=[('/', 'Home'), (NEWS_HUB, 'Latest exams'), (f'/{slug}/', SHORT[k]), (path, lab)], jsonld=[faq_ld], nav=NEWS_HUB))
     # hub
     ahead = sorted([f for f in feed if f[0] >= max(TODAY_ISO, UPC_FROM.isoformat())])
     past = sorted([f for f in feed if f[0] < TODAY_ISO], reverse=True)[:40]
@@ -1182,7 +1182,7 @@ def build_news():
             CAL_FAQ]
     faq_html, faq_ld = faq_block(faqs)
     mk, RANGE, legend, cal = cal_parts()
-    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam news</p><h1>Exam Calendar and Exam News: Dates, Admit Cards, Answer Keys and Results</h1>
+    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Latest exams</p><h1>Latest Exams: Calendar, Dates, Admit Cards, Answer Keys and Results</h1>
 <p class="lead">Start with the exam calendar for {RANGE}, then open any exam's notification, admit card, answer key, result or cut-off page. Stage updates are read on the exam body's own website and link to the notice they came from.</p>
 <p class="updated">Calendar updated {UPDATED} · stage updates checked against official websites on {news_date(XN.CHECKED)}</p>
 <div class="btns" style="margin-top:12px"><a class="btn ghost" href="#calendar">Exam calendar</a><a class="btn ghost" href="#stages">Admit cards, answer keys, results</a><a class="btn ghost" href="/latest-jobs/">Latest jobs</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
@@ -1193,9 +1193,9 @@ def build_news():
 <div class="panel"><h2>Latest official notices</h2><ul class="uplist">{''.join(row(f) for f in past)}</ul></div>
 {faq_html}
 </div></section>'''
-    write(NEWS_HUB, page(NEWS_HUB, 'Exam Calendar and News: Admit Card, Answer Key, Result | A2Z Prep',
+    write(NEWS_HUB, page(NEWS_HUB, 'Latest Exams: Calendar, Admit Card, Answer Key, Result | A2Z Prep',
                          f'Official exam news for {len(NEWS)} exams: notification, admit card, answer key, result and cut-off status for SSC CGL, CHSL, GD, UPSC, NDA, CDS, JEE Main, NEET, UGC NET, CTET, CLAT and GATE, checked on official websites.',
-                         body, crumbs=[('/', 'Home'), (NEWS_HUB, 'Exam news')], jsonld=[faq_ld], nav=NEWS_HUB))
+                         body, crumbs=[('/', 'Home'), (NEWS_HUB, 'Latest exams')], jsonld=[faq_ld], nav=NEWS_HUB))
 
 
 # ---------------------------------------------------------------- HOME
@@ -1271,7 +1271,7 @@ WHATSNEW = [
     ('2026-12-16', 'CUET PG 2027 mocks for 6 papers', '/mock-tests/#cuetpg'),
     ('2026-12-16', 'UPSC Prelims GS mock 2 and CSAT mock', '/mock-tests/#upsc'),
     ('2026-12-16', 'GATE study notes', '/study-material/gate/'),
-    ('2026-12-15', 'Exam news from official sites', '/exam-news/'),
+    ('2026-12-15', 'Latest exams page: dates and updates from official sites', '/exam-news/'),
     ('2026-12-15', 'Model papers for SSC, RRB and banks', '/model-papers/'),
 ]
 
@@ -1464,7 +1464,7 @@ def imp_links(k):
         rows.append(('Latest official notice', f'<a href="{e(notice["src"][1])}" rel="nofollow noopener" target="_blank">{e(notice["event"])}</a>'))
     rows.append(('Syllabus and exam pattern', f'<a href="/{slug}/syllabus/">Open</a>' if k not in ENT else f'<a href="/{slug}/#pattern">Open</a>'))
     if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">Open</a>'))
-    if k in NEWS: rows.append(('Exam news (official)', ' · '.join(f'<a href="/{slug}/{s_}/">{l_}</a>' for s_, l_ in XN.STAGES)))
+    if k in NEWS: rows.append(('Exam updates (official)', ' · '.join(f'<a href="/{slug}/{s_}/">{l_}</a>' for s_, l_ in XN.STAGES)))
     if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
@@ -4823,7 +4823,7 @@ def build_latest():
         return f'<section class="ljsec" id="{id_}"><h2>{h}</h2><p class="muted">{sub}</p><ul class="ljl">{"".join(shown)}</ul>{more}</section>'
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Each item names its source: the official notice where there is one, or the news site that reported it until the official notice is out.</p>
-<p style="margin-top:8px"><b>Only official notices?</b> <a href="/exam-news/">Exam news</a> has one page for each stage of {len(NEWS)} exams, taken only from the exam bodies' own websites.</p>
+<p style="margin-top:8px"><b>Only official notices?</b> <a href="/exam-news/">Latest exams</a> has one page for each stage of {len(NEWS)} exams, taken only from the exam bodies' own websites.</p>
 <p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
 <div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{n_open}</b><span>applications open now</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
 <div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
