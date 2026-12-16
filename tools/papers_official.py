@@ -81,4 +81,6 @@ PAPERS = {
     'KSET': ([], NOT_FOUND.format(b='The LBS Centre')),
     'AGNI': ([], NOT_FOUND.format(b='The Indian Army')), 'NAVY': ([], NOT_FOUND.format(b='The Indian Navy')),
     'IAF': ([], NOT_FOUND.format(b='The Indian Air Force')),
+    'MPPSC': ([('MPPSC (official): State Service Preliminary Exam 2020, General Studies Paper I', 'https://mppsc.mp.gov.in/uploads/oldquestionpaper/SSE_2020_Paper_I.pdf')],
+              'MPPSC posts old question papers as PDFs on its official website, mppsc.mp.gov.in. The link above is one example; look for other years and papers on the same site.'),
 }

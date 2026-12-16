@@ -1468,7 +1468,7 @@ def imp_links(k):
     if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
-    if G.get(k, {}).get('papers'): rows.append(('Official previous year papers', f'<a href="/previous-year-papers/#p-{slug}">Open</a>'))
+    if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">Open</a>'))
     if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k)))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/?exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
@@ -4576,7 +4576,7 @@ def build_pyq():
             pl = pl.replace('</span>', extra + '</span>') if pl else (f'<span class="plinks">{extra}</span>' if extra else '')
             nt = G[k].get('papersNote')
             mp = f'<p class="small"><b>Model papers with answers:</b> {model_links(k)}</p>' if k in MODEL_OF else ''
-            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="/{SLUG[k]}/">{e(SHORT[k])}</a></h3>' + (f'<ul class="clean">{li}</ul>' if li else '') + (f'<p class="small muted">{e(nt)}</p>' if nt else '') + f'{mp}{pl}</div>'
+            cards += f'<div class="panel pyq" id="p-{SLUG[k]}"><h3><a href="{pyq_url(k)}">{e(SHORT[k])} previous papers</a></h3>' + (f'<ul class="clean">{li}</ul>' if li else '') + (f'<p class="small muted">{e(nt)}</p>' if nt else '') + f'{mp}<p class="small"><a href="{pyq_url(k)}"><b>Full {e(SHORT[k])} papers guide →</b></a></p>{pl}</div>'
         secs += f'<section class="pyqsec" id="{key}"><h2>{e(name)}</h2><div class="pyqgrid">{cards}</div></section>'
     n = sum(len(v) for v in groups.values())
     body = f"""<section><div class="wrap stack"><div><p class="eyebrow">Previous year papers</p><h1>Official Previous Year Question Papers: Where to Find Them for {n} Exams</h1>
@@ -4590,6 +4590,98 @@ def build_pyq():
     write('/previous-year-papers/', page('/previous-year-papers/', 'Previous Year Question Papers: SSC, Railway, Bank, UPSC, NEET, JEE and More | A2Z Prep',
                                          f'Previous year question papers for {n} government job and entrance exams, grouped by sector, with free mock tests, study material, practice questions and cut-offs for each exam.',
                                          body, crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous year papers')], nav='/previous-year-papers/'))
+
+
+def pyq_url(k):
+    return f'/previous-year-papers/{SLUG[k]}/'
+
+
+def build_pyq_exams():
+    """One detailed previous-papers page per exam: official sources (or an honest 'not published' note), pattern, topic weight,
+    labelled model papers, a plan for using papers, and FAQs."""
+    groups = {}
+    for k in ALLX:
+        groups.setdefault(up_sec(k), []).append(k)
+    for k in ALLX:
+        g = G.get(k, {}); ps, note = g.get('papers') or [], g.get('papersNote')
+        if not ps and not note:
+            continue
+        x, slug, sh = S.get(k, {}), SLUG[k], SHORT[k]
+        full, body_org, site = g.get('full') or g.get('name') or sh, g.get('body') or 'the exam body', g.get('site')
+        path = pyq_url(k)
+        if ps:
+            status = (f'<div class="panel pyqok"><p class="eyebrow">Official papers available</p><h2>Where to download {e(sh)} previous year papers</h2>'
+                      f'<p>{e(body_org)} publishes its past question papers. Every link below opens the official website, so you get the real paper, not a copy rebuilt from memory.</p>'
+                      '<ul class="clean pyqlinks">' + ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">📄 {e(t)}</a></li>' for t, u in ps) + '</ul>'
+                      + (f'<p class="small" style="margin-top:8px"><b>How to find the paper:</b> {e(note)}</p>' if note else '') + '</div>')
+        else:
+            status = (f'<div class="panel pyqno"><p class="eyebrow">Official papers not published</p><h2>Are {e(sh)} previous year papers available?</h2>'
+                      f'<p>{e(note)}</p>'
+                      '<p style="margin-top:8px"><b>About "previous papers" on other websites:</b> when the exam body does not publish its papers, the papers you find online are usually rebuilt from candidates\' memory. Questions can be incomplete or the answers wrong, so use them with care.</p>'
+                      + (f'<p style="margin-top:8px">The official website is <a href="{e(site)}" rel="nofollow noopener" target="_blank">{e(site.split("//")[-1].strip("/"))}</a>: check it for answer keys and notices.</p>' if site else '') + '</div>')
+        mp = ''
+        if k in MODEL_OF or k in MOCK_OF:
+            mp = (f'<div class="panel"><h2>{e(sh)} model papers and mock tests (free)</h2>'
+                  '<p class="mpnote"><b>These are model papers, not previous-year papers.</b> They are original papers written by A2Z Prep on the official pattern, with answers and explanations.</p><ul class="clean" style="margin-top:8px">'
+                  + (f'<li>📝 Model papers with answers: {model_links(k)}</li>' if k in MODEL_OF else '')
+                  + (f'<li>⏱️ <a href="{MOCK_OF[k]}">Take the free {e(sh)} mock test</a>: timed, real pattern, with your score and solutions</li>' if k in MOCK_OF else '')
+                  + (f'<li>✍️ <a href="{prac_url(k)}">{qcount(k):,} {e(sh)} practice questions</a>, topic by topic</li>' if qcount(k) else '')
+                  + '</ul></div>')
+        stages = ''
+        for st in (x.get('stages') or [])[:2]:
+            tq, tm = tot(r[1] for r in st['rows']), tot(r[2] for r in st['rows'])
+            rows = ''.join(f'<tr><td>{e(r[0])}</td><td class="r">{num(r[1])}</td><td class="r">{num(r[2])}</td></tr>' for r in st['rows'])
+            stages += (f'<h3 style="margin:12px 0 6px">{e(st["name"])}</h3><div class="meta"><span>Time: <b>{e(st["time"])}</b></span><span>Negative marking: <b>{e(st["neg"])}</b></span></div>'
+                       f'<div class="tscroll"><table><thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Marks</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><td>Total</td><td class="r">{tq}</td><td class="r">{tm}</td></tr></tfoot></table></div>')
+        pat = (f'<div class="panel"><h2>{e(sh)} exam pattern: what each paper looks like</h2><p class="small muted">Know the pattern before you solve a paper, so you practise in the real time limit.</p>{stages}'
+               f'<p class="small" style="margin-top:8px"><a href="/{slug}/syllabus/">Full {e(sh)} syllabus and pattern →</a></p></div>') if stages else ''
+        wt = ''
+        if x.get('weight'):
+            allr = sorted(((r[0], r[1], r[2], sn) for sn, rows in x['weight'].items() for r in rows), key=lambda r: -r[2])[:10]
+            wt = (f'<div class="panel"><h2>What {e(sh)} papers ask most</h2><p class="small muted">Topics with the most questions in recent papers. {e(x.get("wsrc", ""))}</p><ol class="pyqtop">'
+                  + ''.join(f'<li><b>{e(t)}</b> <span class="muted small">({e(sn)}): {a if a == b else f"{a}–{b}"}</span></li>' for t, a, b, sn in allr) + '</ol>'
+                  '<p class="small">Start your revision with these topics: they come up again and again.</p></div>')
+        smp = ''
+        pool = [q for q in Q if k in q['ex'] and q['l'] == 'M' and len(q['o']) >= 2]
+        pick, seen_s = [], set()
+        for q in sorted(pool, key=lambda q: q['id']):
+            if q['s'] not in seen_s:
+                pick.append(q); seen_s.add(q['s'])
+            if len(pick) == 5: break
+        if pick:
+            smp = (f'<div class="panel"><h2>Sample {e(sh)} questions with answers</h2><p class="mpnote small"><b>Original practice questions written by A2Z Prep on the {e(sh)} pattern. They are not previous-year questions.</b></p>'
+                   + ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(SUBJ_NAME.get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {e(q["q"])}</summary><ol type="A">'
+                             + ''.join(f'<li>{"<b>" + e(o) + " ✓</b>" if j == q["a"] else e(o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{e(q["m"])}</p></details>'
+                             for i, q in enumerate(pick))
+                   + (f'<p class="small" style="margin-top:8px"><a href="{prac_url(k)}">Practise all {qcount(k):,} {e(sh)} questions →</a></p>' if qcount(k) else '') + '</div>')
+        plan = (f'<div class="panel"><h2>How to use {e(sh)} papers: a 4-week plan</h2><ol class="pyqplan">'
+                f'<li><b>Week 1: one full paper, no help.</b> Solve it in the real time limit. Note your score and the questions you skipped.</li>'
+                f'<li><b>Week 2: sort your mistakes by topic.</b> Revise the weakest two or three topics from the <a href="{BOOKS.get(k, "/study-material/")}">free {e(sh)} study material</a>.</li>'
+                f'<li><b>Week 3: practise topic by topic.</b> Use the practice questions until each weak topic is above 70% accuracy.</li>'
+                f'<li><b>Week 4: two more full papers.</b> Use official papers where available, then our model papers and mock tests. Compare your score with the <a href="/cut-off/">previous cut-offs</a>.</li></ol></div>')
+        if ps:
+            faqs = [(f'Where can I download {sh} previous year question papers?', f'{body_org} publishes them on its official website. The links on this page open the official pages directly. {note or ""}'.strip()),
+                    (f'Are the {sh} papers on this page official?', f'Yes. Every paper link on this page goes to {body_org}\'s own website. Our model papers and mock tests are clearly marked as original practice papers, not previous-year papers.')]
+        else:
+            faqs = [(f'Are {sh} previous year question papers available officially?', note),
+                    (f'Are the {sh} previous papers on other websites real?', 'When the exam body does not publish its papers, papers posted online are usually rebuilt from candidates\' memory. Questions may be incomplete and answers may be wrong.')]
+        faqs += [(f'What should I practise instead of {sh} previous papers?', f'Solve full-length model papers and mock tests on the official {sh} pattern, then practise weak topics one by one. A2Z Prep\'s model papers and mock tests are free and include answers and explanations; they are original papers, not previous-year papers.'),
+                 (f'How many {sh} papers should I solve before the exam?', 'Aim for at least 5 to 10 full papers in the real time limit, spread over your last month, and review every mistake by topic.')]
+        faq_html, faq_ld = faq_block(faqs)
+        rel = [j for j in groups.get(up_sec(k), []) if j != k and (G.get(j, {}).get('papers') or G.get(j, {}).get('papersNote'))][:8]
+        relh = ('<div class="panel"><h2>Previous papers for related exams</h2><div class="chips">' + ''.join(f'<a href="{pyq_url(j)}">{e(SHORT[j])}</a>' for j in rel) + '</div></div>') if rel else ''
+        pl = prep_links(k)
+        lead = (f'Official {e(sh)} previous year question papers from {e(body_org)}, with download links, the exam pattern, the topics asked most, and a plan to use them.' if ps
+                else f'Can you get official {e(sh)} previous year papers? Here is the honest answer, what to practise instead, the exam pattern and the topics asked most.')
+        body = (f'<section><div class="wrap stack" style="max-width:960px"><div><p class="eyebrow">Previous year papers · {e(full)}</p>'
+                f'<h1>{e(sh)} Previous Year Question Papers</h1><p class="lead">{lead}</p>{pl}</div>'
+                f'{status}{mp}{wt}{smp}{pat}{plan}{faq_html}{relh}'
+                f'<p class="small muted">Links open official websites and were checked when this page was written; exam bodies sometimes move files. A2Z Prep is not affiliated with {e(body_org)}.</p></div></section>')
+        title = (f'{sh} Previous Year Question Papers: Official PDF Links, Pattern and Free Practice | A2Z Prep' if ps
+                 else f'{sh} Previous Year Papers: Are They Official? Model Papers and Free Mock Tests | A2Z Prep')
+        desc = (f'Download official {sh} previous year question papers from {body_org}, with the exam pattern, most-asked topics, free model papers and mock tests.' if ps
+                else f'{sh} previous year papers: what {body_org} publishes, why online copies are memory-based, and free {sh} model papers, mock tests and practice on the official pattern.')
+        write(path, page(path, title, desc[:300], body, crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), (path, sh)], jsonld=[faq_ld], nav='/previous-year-papers/'))
 
 
 def build_cutoffs():
@@ -5396,7 +5488,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
