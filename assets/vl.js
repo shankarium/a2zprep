@@ -1,8 +1,17 @@
 /* A2Z Prep visual lesson player: scenes revealed step by step, read aloud by the phone's own voice. No video download. */
 (function () {
-  var root = document.getElementById('vl'); if (!root) return;
-  var L = JSON.parse(document.getElementById('vl-data').textContent);
-  var S = L.scenes, i = 0, k = -1, playing = false, timer = null, synth = window.speechSynthesis, voice = null, rate = 1;
+  var synth = window.speechSynthesis, current = null;
+  document.querySelectorAll('.vl-embed [data-vl-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = b.closest('.vl-embed'), host = box.querySelector('.vl-host');
+      if (current && current !== host) { if (synth) synth.cancel(); current.innerHTML = ''; current.hidden = true }
+      host.hidden = false; current = host; mount(host, JSON.parse(document.getElementById(b.getAttribute('data-vl-open')).textContent));
+      host.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  });
+  var solo = document.getElementById('vl'); if (solo) mount(solo, JSON.parse(document.getElementById('vl-data').textContent));
+function mount(root, L) {
+  var S = L.scenes, i = 0, k = -1, playing = false, timer = null, voice = null, rate = 1;
   try { rate = parseFloat(localStorage.getItem('a2z-vl-rate')) || 1 } catch (e) {}
   function pickVoice() {
     if (!synth) return; var vs = synth.getVoices();
@@ -80,6 +89,7 @@
     else if (a === 'prev') { stop(); if (i > 0) { i--; render() } }
   });
   $('[data-a=rate]').onchange = function () { rate = parseFloat(this.value); try { localStorage.setItem('a2z-vl-rate', rate) } catch (e) {} };
-  document.addEventListener('keydown', function (ev) { if (ev.target.closest('input,select,textarea')) return; if (ev.key === 'ArrowRight') { stop(); step() } else if (ev.key === 'ArrowLeft') { stop(); if (i > 0) { i--; render() } } });
+  root.tabIndex = -1; root.addEventListener('keydown', function (ev) { if (ev.target.closest('input,select,textarea')) return; if (ev.key === 'ArrowRight') { stop(); step() } else if (ev.key === 'ArrowLeft') { stop(); if (i > 0) { i--; render() } } });
   render();
+}
 })();
