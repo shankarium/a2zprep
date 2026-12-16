@@ -1,0 +1,72 @@
+{
+  "packageId": "in.a2zprep.app",
+  "host": "www.a2zprep.in",
+  "name": "A2Z Prep",
+  "launcherName": "A2Z Prep",
+  "display": "standalone",
+  "themeColor": "#1D2A6B",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#F6F7FB",
+  "enableNotifications": false,
+  "startUrl": "/?source=app",
+  "iconUrl": "https://www.a2zprep.in/assets/app/icon-512.png",
+  "maskableIconUrl": "https://www.a2zprep.in/assets/app/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "../a2zprep-upload.jks",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Mock tests",
+      "shortName": "Mocks",
+      "url": "https://www.a2zprep.in/mock-tests/?source=app",
+      "chosenIconUrl": "https://www.a2zprep.in/assets/app/icon-192.png"
+    },
+    {
+      "name": "Daily quiz",
+      "shortName": "Quiz",
+      "url": "https://www.a2zprep.in/daily-quiz/?source=app",
+      "chosenIconUrl": "https://www.a2zprep.in/assets/app/icon-192.png"
+    },
+    {
+      "name": "Free study material",
+      "shortName": "Study",
+      "url": "https://www.a2zprep.in/study-material/?source=app",
+      "chosenIconUrl": "https://www.a2zprep.in/assets/app/icon-192.png"
+    },
+    {
+      "name": "My preparation",
+      "shortName": "My prep",
+      "url": "https://www.a2zprep.in/my-prep/?source=app",
+      "chosenIconUrl": "https://www.a2zprep.in/assets/app/icon-192.png"
+    }
+  ],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://www.a2zprep.in/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.a2zprep.in/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}
