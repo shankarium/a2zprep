@@ -10,3 +10,15 @@ def summ(lines):
     return '<ul class="vsum">' + ''.join(f'<li data-k="{n+1}">{l}</li>' for n, l in enumerate(lines)) + '</ul>'
 def q(text, opts, a, why):
     return dict(t='Check yourself', q=text, o=opts, a=a, why=why)
+def sc(t, *pairs):
+    """Concept scene: pairs of (spoken sentence, visual). A visual is plain text/HTML for a big line, '' for none, or HTML containing {k}."""
+    say, show = [], ''
+    for k, (s, v) in enumerate(pairs):
+        say.append(s)
+        if not v: continue
+        show += v.replace('{k}', str(k)) if '{k}' in v else big(v, k)
+    return dict(t=t, say=say, show=show)
+def table(rows, k):
+    return f'<table class="vtab" data-k="{k}">' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows) + '</table>'
+def summary(*lines):
+    return sc('Summary', ('To sum up.', ''), *[(l[0], l[1]) for l in lines])
