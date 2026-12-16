@@ -1259,6 +1259,46 @@ def chooser_html():
             f'<h3 style="margin-top:24px">Or browse by sector</h3><div class="stiles">{tiles}</div></div></section>')
 
 
+# "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
+WHATSNEW = [
+    ('2026-12-16', 'GATE 2027 full mocks for CS, EE, ME, CE and EC', '/mock-tests/#gate'),
+    ('2026-12-16', 'CUET PG 2027 mocks for 6 papers', '/mock-tests/#cuetpg'),
+    ('2026-12-16', 'UPSC Prelims GS mock 2 and CSAT mock', '/mock-tests/#upsc'),
+    ('2026-12-16', 'GATE study notes', '/study-material/gate/'),
+    ('2026-12-15', 'Exam news from official sites', '/exam-news/'),
+    ('2026-12-15', 'Model papers for SSC, RRB and banks', '/model-papers/'),
+]
+
+
+def home_highlight():
+    """Band under the home hero: what's new on the site, then the next exam dates as cards with days left (counted in the browser)."""
+    cut = (_dt.date.fromisoformat(TODAY_ISO) - _dt.timedelta(days=45)).isoformat()
+    news = [x for x in WHATSNEW if x[0] >= cut][:5]
+    new_html = ('<div class="hl-new"><span class="hl-tag">New</span><div class="hl-newl">' + ''.join(f'<a href="{u}">{e(t)}</a>' for d, t, u in news) + '</div></div>') if news else ''
+    seen, cards = set(), []
+    for u in sorted(UPC, key=lambda u: u['d']):
+        k = u['code']
+        if k in seen or k not in SLUG: continue
+        seen.add(k)
+        ev = re.sub(r'\s*\(.*?\)', '', u['event']).strip()
+        if ev.startswith(SHORT[k]):
+            rest = ev[len(SHORT[k]):].strip(' ·:-,')
+            if rest and (rest[0].isupper() or rest[0].isdigit()): ev = rest
+        live = u['when'].startswith('Under way')
+        when = u['when'].replace('Under way, until', 'Until') if live else u['when']
+        acts = (f'<a href="{MOCK_OF[k]}">Mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}">Notes</a>' if k in BOOKS else '') + (f'<a href="{prac_url(k)}">Practice</a>' if k in SLUG and qcount(k) and k not in MOCK_OF else '')
+        cards.append(f'<div class="hl-card{" hl-live" if live else ""}" data-d="{u["d"]}"{" data-live=\"1\"" if live else ""}><span class="hl-left">{"Under way" if live else ""}</span>'
+                     f'<a class="hl-ex" href="/{SLUG[k]}/">{e(SHORT[k])}</a><span class="hl-ev">{e(ev)}</span><span class="hl-when">{e(when)}</span>'
+                     + (f'<span class="hl-acts">{acts}</span>' if acts else '') + '</div>')
+        if len(cards) == 8: break
+    if not cards and not new_html: return ''
+    js = ('<script>(function(){var t=new Date();t.setHours(0,0,0,0);document.querySelectorAll(".hl-card[data-d]").forEach(function(c){if(c.getAttribute("data-live"))return;'
+          'var p=c.getAttribute("data-d").split("-"),d=new Date(+p[0],p[1]-1,+p[2]),n=Math.round((d-t)/864e5),s=c.querySelector(".hl-left");'
+          'if(n<0){c.classList.add("hl-live");s.textContent="Under way"}else{s.textContent=n===0?"Today":n===1?"Tomorrow":"In "+n+" days";if(n<=7)c.classList.add("hl-soon")}})})();</script>')
+    return (f'<section class="hl-sec"><div class="wrap">{new_html}<div class="hl-head"><h2>Coming up next</h2><a href="/upcoming-exams/">Full exam calendar →</a></div>'
+            f'<div class="hl-row">{"".join(cards)}</div></div></section>{js}')
+
+
 def build_home():
     nm = sum(all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for m in MOCKS)
     nent = len(ENT_ORDER) + len(PG_ORDER) + len(SCH_ORDER)
@@ -1324,6 +1364,7 @@ def build_home():
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 </div></section>
+{home_highlight()}
 <section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
 <section id="resume" class="resume-sec" hidden></section>
 <section class="today-sec"><div class="wrap"><h2 class="sech">Your 15 minutes today</h2><div class="today today5"><a href="/today/"><span>📅</span><b>Today's plan</b><small>Revise your mistakes at the right time</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions <span class="act-x" id="hd-streak"></span></small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Applications, admit cards, results</small></a><a href="/challenge/"><span>⚔️</span><b>Challenge a friend</b><small>Same questions, compare scores</small></a></div></div></section>

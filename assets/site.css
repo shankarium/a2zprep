@@ -1044,3 +1044,21 @@ div.chlist{margin-left:0}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}.gchips a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;color:var(--ink);text-decoration:none}
 .skf fieldset{border:0;padding:0;margin:12px 0 0}.skf legend{margin-bottom:6px}.skopt{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--bg)}
 .skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}@media (max-width:480px){.skgrid{grid-template-columns:minmax(0,1fr)}}
+/* home highlight band: what's new and the next exam dates */
+.hl-sec{padding-block:14px 6px}
+.hl-new{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:14px;background:var(--marigold-soft);border:1px solid color-mix(in srgb,var(--marigold) 45%,var(--line));margin-bottom:14px}
+.hl-tag{flex:none;background:var(--marigold);color:#1b1300;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-top:2px}
+.hl-newl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.93rem}.hl-newl a{font-weight:600;color:var(--ink)}.hl-newl a::after{content:" →";color:var(--muted)}
+.hl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.hl-head h2{margin:0;font-size:1.25rem}.hl-head a{font-weight:600;font-size:.9rem;white-space:nowrap}
+.hl-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hl-card{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;background:var(--surface,var(--bg));border:1px solid var(--line);border-top:4px solid var(--navy);min-width:0}
+.hl-left{align-self:flex-start;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--navy-soft);color:var(--navy);min-height:1.3em}
+.hl-left:empty{display:none}
+.hl-soon{border-top-color:var(--marigold)}.hl-soon .hl-left{background:var(--marigold-soft);color:color-mix(in srgb,var(--marigold) 55%,var(--ink))}
+.hl-live{border-top-color:#2f9e44}.hl-live .hl-left{background:#e3f5e8;color:#1f7a35}
+:root[data-theme="dark"] .hl-live .hl-left{background:#173a26;color:#9be0b5}
+.hl-ex{font-weight:800;font-size:1.05rem;color:var(--ink)}.hl-ev{color:var(--muted);font-size:.88rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl-when{font-weight:700;font-size:.88rem}.hl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.hl-acts a{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--navy)}
+@media (max-width:900px){.hl-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}.hl-card{flex:0 0 72%;max-width:260px;scroll-snap-align:start}}
+@media (max-width:480px){.hl-new{flex-direction:column;gap:6px}.hl-head h2{font-size:1.1rem}}
