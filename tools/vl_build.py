@@ -1,8 +1,9 @@
 """Visual lessons (video-style, no video): /rrb-ntpc/visual-lessons/ index plus one page per lesson in tools/vl/<slug>.py."""
-import os, json, re, hashlib, importlib.util
+import os, json, re, hashlib, importlib.util, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'vl'))
 
 HERE = os.path.dirname(__file__)
-LESSONS = {'Percentage': 'percentage'}  # official syllabus topic -> lesson module
+LESSONS = {'Percentage': 'percentage', 'Ratio and Proportions': 'ratio', 'Profit and Loss': 'profit', 'Simple and Compound Interest': 'interest', 'Time and Work': 'work', 'Time and Distance': 'distance'}  # official syllabus topic -> lesson module
 
 
 def load(slug):
@@ -36,7 +37,7 @@ def build(G):
     for t, slug in LESSONS.items():
         m = load(slug); path = f'{base}{slug}/'
         data = json.dumps({'scenes': m.SCENES}, ensure_ascii=False).replace('<', '\\u003c')
-        body = (f'<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">RRB NTPC · Mathematics · visual lesson</p><h1>{e(m.TITLE)}</h1><p class="lead">{e(m.LEAD)}</p></div>'
+        body = (f'<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">RRB NTPC · {e(getattr(m, "SUBJ", "Mathematics"))} · visual lesson</p><h1>{e(m.TITLE)}</h1><p class="lead">{e(m.LEAD)}</p></div>'
                 f'<div id="vl"><p class="panel">Loading the lesson…</p></div><noscript><p>This lesson needs JavaScript.</p></noscript>'
                 f'<script type="application/json" id="vl-data">{data}</script>'
                 f'<div class="panel"><h2>Next</h2><p><a class="btn" href="{G["prac_url"]("NTPC")}">Practise RRB NTPC questions</a> <a class="btn ghost" href="{base}">All visual lessons</a></p></div></div></section>'
