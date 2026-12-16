@@ -310,6 +310,7 @@ def study_sections(TL):
                 for sname in ('Computer', 'English', 'Reasoning', 'Quantitative Aptitude'):
                     tt = kw_topic(sname, head)
                     if tt and (sname != 'Quantitative Aptitude' or gs in ('Quantitative Aptitude', 'Reasoning') or re.search(r'arithmet|quant|math|numer|aptitude', group.lower() + ' ' + title.lower())):
+                        if sname == 'Computer' and group.startswith('English'): continue  # e.g. 'One-Word Substitution' is not MS Word
                         if sname == 'Computer' and not re.search(r'computer|internet|e-?mail|software|hardware|network|cyber|memory|excel|word|ms office|operating|input|output dev|storage|keyboard|shortcut', head.lower()): continue
                         subj, topic = sname, tt; break
                 topic = topic or kw_topic(subj, head) or kw_topic(subj, body[:600]) or topic_by_text(subj, head + ' ' + body[:400], TL)
