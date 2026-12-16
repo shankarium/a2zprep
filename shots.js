@@ -1,14 +1,13 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const pages = [
-  ['01-home', '/'],
+  ['01-home', '/?source=play'],
   ['02-exam-guide', '/ssc-cgl/'],
   ['03-mock-test', '/mock-tests/ssc-cgl-tier-1-mock-test-1/'],
   ['04-practice', '/ssc-cgl/practice/'],
   ['05-study-material', '/study-material/'],
   ['06-daily-quiz', '/daily-quiz/'],
   ['07-offline', '/app/'],
-  ['08-kids', '/kids/class-5/'],
 ];
 (async () => {
   fs.mkdirSync('output/screenshots', { recursive: true });
