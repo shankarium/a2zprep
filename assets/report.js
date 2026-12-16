@@ -117,7 +117,7 @@
     var h = '';
     if (X.n < GOAL) {
       h += '<div class="panel rhero"><h2>' + (X.n ? 'Keep going: ' + (GOAL - X.n) + ' more answers for a full report' : 'Not sure what to study? Start with a quick skill check') + '</h2>' +
-        '<p>Tell us your education and interests, answer up to 10 questions on the subjects that matter for you, and get your strong and weak areas, the topics to study first and exams to look at.</p>' +
+        '<p>Tell us your education and interests, take a quick 10-question check or a detailed 50-question test on the subjects that matter for you, and get your strong and weak areas, the topics to study first and exams to look at.</p>' +
         (X.n ? '<div class="rprog">' + bar(Math.min(100, X.n / GOAL * 100)) + ' <b>' + X.n + ' / ' + GOAL + '</b> answers for your full report</div>' : '') +
         '<p style="margin-top:10px"><button type="button" class="btn" data-skill>Find out what to study</button> <a class="btn ghost" href="/practice/">Practise by exam</a></p></div><div id="rquiz"></div>';
     }
@@ -258,17 +258,20 @@
     window.a2zBusy = true;
     var box = document.getElementById('rquiz') || root, P = prof(), sel = P.int || [];
     var ed = [['s', 'Studying in school (Class 6–10)'], ['10', 'Passed Class 10'], ['12', 'Passed Class 12'], ['g', 'Graduate or above']];
-    box.innerHTML = '<form class="panel rq skf"><h2>First, a little about you</h2><p class="small muted">Two quick questions so we pick the right questions for you. Saved only on this device.</p>' +
+    box.innerHTML = '<form class="panel rq skf"><h2>First, a little about you</h2><p class="small muted">Three quick questions so we pick the right questions for you. Saved only on this device.</p>' +
       '<fieldset><legend><b>1. Your education</b></legend>' + ed.map(function (x) { return '<label class="skopt"><input type="radio" name="ed" value="' + x[0] + '"' + (P.ed === x[0] ? ' checked' : '') + ' required> ' + x[1] + '</label>'; }).join('') + '</fieldset>' +
       '<fieldset><legend><b>2. What are you interested in?</b> <span class="small muted">(pick up to 3)</span></legend><div class="skgrid">' + Object.keys(INT).map(function (k) { return '<label class="skopt"><input type="checkbox" name="int" value="' + k + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + INT[k][0] + '</label>'; }).join('') + '</div></fieldset>' +
-      '<p class="skerr small" hidden style="color:var(--bad,#dc2626)">Please pick your education and at least one interest.</p><p style="margin-top:10px"><button class="btn" type="submit">Start my 10 questions</button></p></form>';
+      '<fieldset><legend><b>3. How much time do you have?</b></legend>' +
+      '<label class="skopt"><input type="radio" name="len" value="10"' + (P.len !== 50 ? ' checked' : '') + '> <span><b>Quick check: 10 questions</b> · about 10 minutes</span></label>' +
+      '<label class="skopt"><input type="radio" name="len" value="50"' + (P.len === 50 ? ' checked' : '') + '> <span><b>Detailed test: 50 questions</b> · about 45 minutes, a much more accurate result</span></label></fieldset>' +
+      '<p class="skerr small" hidden style="color:var(--bad,#dc2626)">Please pick your education and at least one interest.</p><p style="margin-top:10px"><button class="btn" type="submit">Start</button></p></form>';
     var f = box.querySelector('form');
     f.addEventListener('change', function (ev) { var c = f.querySelectorAll('input[name=int]:checked'); if (c.length > 3 && ev.target.name === 'int') ev.target.checked = false; });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var e1 = f.querySelector('input[name=ed]:checked'), ints = [].map.call(f.querySelectorAll('input[name=int]:checked'), function (x) { return x.value; });
       if (!e1 || !ints.length) { f.querySelector('.skerr').hidden = false; return; }
-      var p = { ed: e1.value, int: ints }; try { localStorage.setItem('a2z-profile', JSON.stringify(p)); } catch (e) { }
+      var ln = f.querySelector('input[name=len]:checked'), p = { ed: e1.value, int: ints, len: ln && ln.value === '50' ? 50 : 10 }; try { localStorage.setItem('a2z-profile', JSON.stringify(p)); } catch (e) { }
       if (p.ed === 's' && ints.indexOf('school') < 0) ints.push('school');
       skillQs(box, p, ints);
     });
@@ -277,27 +280,35 @@
   function skillQs(box, p, ints) {
     var areas = [];
     for (var r = 0; r < 4 && areas.length < 4; r++) ints.forEach(function (k) { var a = INT[k][1][r]; if (a && areas.indexOf(a) < 0 && R.sj.indexOf(a) >= 0 && areas.length < 4) areas.push(a); });
-    var per = areas.length === 1 ? [10] : areas.length === 2 ? [5, 5] : areas.length === 3 ? [4, 3, 3] : [3, 3, 2, 2];
+    var N = p.len || 10, fr = areas.length === 1 ? [1] : areas.length === 2 ? [.5, .5] : areas.length === 3 ? [.4, .3, .3] : [.3, .3, .2, .2];
     box.innerHTML = '<p class="panel">Picking your questions…</p>';
-    var plan = [];
+    var groups = [];  // [label, topic list, target]
     if (p.ed === 's') {  // school students: only the class-level topics, grouped as Maths, Science, Social Science and GK
-      var G3 = [['Maths', ['Mathematics'], 4], ['Science', ['Physics', 'Chemistry', 'Biology'], 3], ['Social Science and GK', [GA], 3]];
-      G3.forEach(function (g) {
+      [['Maths', ['Mathematics'], .4], ['Science', ['Physics', 'Chemistry', 'Biology'], .3], ['Social Science and GK', [GA], .3]].forEach(function (g) {
         var ts = []; R.tp.forEach(function (t, i) { if (/^Class \d/.test(t[0]) && g[1].indexOf(R.sj[t[1]]) >= 0) ts.push(i); });
-        ts.sort(function () { return Math.random() - .5; }); ts.slice(0, g[2] + 3).forEach(function (t) { plan.push([t, g[0], g[2]]); });
+        groups.push([g[0], ts, Math.round(N * g[2])]);
       });
     } else areas.forEach(function (a, ai) {
       var si = R.sj.indexOf(a), ts = []; R.tp.forEach(function (t, i) { if (t[1] === si && !/^Class \d/.test(t[0]) && !STATE.test(t[0]) && !/\b(MP|UP|TN|AP)\b/.test(t[0])) ts.push(i); });
-      ts.sort(function () { return Math.random() - .5; }); ts.slice(0, per[ai] + 3).forEach(function (t) { plan.push([t, a, per[ai]]); });
+      groups.push([SHORT[a] || a, ts, Math.round(N * fr[ai])]);
     });
-    Promise.all(plan.map(function (x) { return bank(x[0]).catch(function () { return []; }); })).then(function (banks) {
-      var qs = [], got = {}, A = ans();
-      plan.forEach(function (x, i) {
-        var nm = SHORT[x[1]] || x[1]; if ((got[nm] || 0) >= x[2]) return;
-        var b = banks[i].filter(function (q) { return q[5] === 1 && !A[q[0]] && q[2].length >= 2; }); if (!b.length) b = banks[i]; if (!b.length) return;
-        qs.push({ q: b[Math.floor(Math.random() * b.length)], t: x[0], area: nm }); got[nm] = (got[nm] || 0) + 1;
+    var tot = groups.reduce(function (s, g) { return s + g[2]; }, 0); if (groups.length) groups[0][2] += N - tot;
+    var plan = [];
+    groups.forEach(function (g) { g[1].sort(function () { return Math.random() - .5; }); g[1] = g[1].slice(0, g[2] + 4); g[1].forEach(function (t) { plan.push(t); }); });
+    Promise.all(plan.map(function (t) { return bank(t).catch(function () { return []; }); })).then(function () {
+      var qs = [], A = ans(), seenQ = {};
+      groups.forEach(function (g) {
+        var pools = g[1].map(function (t) { var b = (cache[t] || []).filter(function (q) { return q[2].length >= 2; }); b.sort(function (x, y) { return (A[x[0]] ? 1 : 0) - (A[y[0]] ? 1 : 0) || Math.abs(x[5] - 1) - Math.abs(y[5] - 1) || Math.random() - .5; }); return { t: t, b: b }; });
+        var got = 0, guard = 0;
+        while (got < g[2] && guard++ < 400) {
+          var moved = false;
+          pools.forEach(function (pl) { if (got >= g[2]) return; var q = pl.b.shift(); while (q && seenQ[q[0]]) q = pl.b.shift(); if (q) { seenQ[q[0]] = 1; qs.push({ q: q, t: pl.t, area: g[0] }); got++; moved = true; } });
+          if (!moved) break;
+        }
       });
-      var h = '<div class="panel rq"><h2>Your ' + qs.length + ' questions</h2><p class="small muted">From ' + esc(Object.keys(got).join(', ')) + ', the subjects that matter for what you picked.</p>';
+      var got = {}; qs.forEach(function (x) { got[x.area] = 1; });
+      window.a2zSkillT0 = Date.now();
+      var h = '<div class="panel rq"><h2>Your ' + qs.length + ' questions <span class="skcount small muted">· 0 answered</span></h2><p class="small muted">From ' + esc(Object.keys(got).join(', ')) + ', the subjects that matter for what you picked.</p>';
       qs.forEach(function (x, k) {
         var q = x.q;
         h += '<article class="q" data-i="' + k + '"><p class="muted small">' + esc(x.area) + ' · ' + esc(R.tp[x.t][0]) + '</p><p><b>Q' + (k + 1) + '.</b> ' + txt(q[1]) + '</p><ol class="opts">' +
@@ -314,18 +325,20 @@
             var r = art.querySelector('.ans'); r.hidden = false; r.innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Not quite.</b> Answer: ' + 'ABCDE'[q[3]] + '. ') + txt(q[4]);
             var A2 = ans(); A2[q[0]] = { pick: j, ok: ok, d: Date.now() }; saveAns(A2);
             var o = res[x.area] = res[x.area] || { c: 0, n: 0, miss: [] }; o.n++; if (ok) o.c++; else o.miss.push(x.t);
-            if (++done === qs.length) skillDone(res, p, ints);
+            ++done; var cc = box.querySelector('.skcount'); if (cc) cc.textContent = '· ' + done + ' of ' + qs.length + ' answered';
+            if (done === qs.length) skillDone(res, p, ints, qs.length);
           });
         });
       });
     }).catch(function () { box.innerHTML = '<p class="panel">Could not load questions. Check your connection and try again.</p>'; });
   }
-  function skillDone(res, p, ints) {
+  function skillDone(res, p, ints, nq) {
+    var mins = Math.max(1, Math.round((Date.now() - (window.a2zSkillT0 || Date.now())) / 60000)), tc = 0; Object.keys(res).forEach(function (k) { tc += res[k].c; });
     var areas = Object.keys(res).map(function (k) { return { a: k, p: pc(res[k].c, res[k].n), o: res[k] }; }).sort(function (x, y) { return x.p - y.p; });
     var weak = areas[0], best = areas[areas.length - 1];
     var P = {}; areas.forEach(function (x) { P[x.a] = x.p; }); var sug = suggest(P, p, ints);
     var miss = []; areas.forEach(function (x) { x.o.miss.forEach(function (t) { if (miss.indexOf(t) < 0) miss.push(t); }); });
-    var h = '<div class="panel" style="margin-top:12px"><h2>Your result and what to do next</h2><ul class="clean rlist">' +
+    var h = '<div class="panel" style="margin-top:12px"><h2>Your result and what to do next</h2><p><b>' + tc + ' of ' + nq + ' correct</b> (' + pc(tc, nq) + '%) in about ' + mins + ' minute' + (mins > 1 ? 's' : '') + ' · ' + (Math.round(mins * 60 / nq)) + ' seconds a question on average.</p><ul class="clean rlist">' +
       areas.slice().reverse().map(function (x) { return '<li><div class="rrow"><b>' + esc(x.a) + '</b> <span>' + x.o.c + ' / ' + x.o.n + '</span></div>' + bar(x.p) + '</li>'; }).join('') + '</ul>' +
       '<h3 style="margin-top:14px">Study first</h3>' + (areas.length > 1 ? '<p><b>' + esc(weak.a) + '</b> needs the most work. Your strongest area is <b>' + esc(best.a) + '</b>.</p>' : '') +
       (miss.length ? '<ul>' + miss.slice(0, 5).map(function (t) { var T = R.tp[t]; return '<li>' + esc(T[0]) + ': ' + (T[3] ? '<a href="' + esc(T[3]) + '">read the notes</a> · ' : '') + '<a href="' + esc(T[2]) + '">practise</a></li>'; }).join('') + '</ul>' : '<p>All correct. Take a full mock test to find harder gaps.</p>') +
@@ -333,7 +346,7 @@
         sug.map(function (o) { var x = o.x; return '<li><a href="' + x[1] + '"><b>' + esc(x[0]) + '</b></a> · your match ' + o.fit + '%<br><span class="small muted">Marks: ' + x[4].map(function (w) { return (w[0] === best.a ? '<b>' + esc(w[0]) + ' ' + w[1] + '%</b>' : esc(w[0]) + ' ' + w[1] + '%'); }).join(' · ') + '</span></li>'; }).join('') +
         '</ol><p class="small muted">Match = your score in each subject, weighted by how many marks that subject carries in the exam. Check eligibility (age, qualification) on each exam page.</p>'
         : (p.ed === 's' ? '<h3 style="margin-top:14px">For your class</h3><p><a href="/school/">Class 6 to 12 lessons and practice</a> · <a href="/kids/">Class 1 to 5 games</a></p>' : '')) +
-      '<p class="small muted">Ten questions are only a starting point. Your report gets sharper as you practise more.</p>' +
+      (nq < 50 ? '<p class="small muted">10 questions give a first idea. For a more accurate picture, take the detailed 50-question test.</p>' : '<p class="small muted">Your full report keeps getting sharper as you practise more.</p>') +
       '<p style="margin-top:10px"><button type="button" class="btn" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Try again</button></p></div>';
     var el = document.getElementById('rqres'); el.innerHTML = h; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.querySelector('[data-upd]').addEventListener('click', function () { window.a2zBusy = false; render(); window.scrollTo(0, 0); });
