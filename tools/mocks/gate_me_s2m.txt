@@ -1,0 +1,199 @@
+# GATE ME Mock 1: Mechanical Engineering, 2-mark MCQ (22)
+
+Q: The solution of the differential equation y″ + 4y′ + 4y = 0 that satisfies y(0) = 1 and y′(0) = 0 is
+A) y = (1 + x)e^(−x)
+B) y = (1 + 2x)e^(−2x)
+C) y = (1 + 4x)e^(−4x)
+D) y = e^(−2x)(cos 2x + sin 2x)
+ANS: B
+EXP: The auxiliary equation m² + 4m + 4 = 0 has the repeated root m = −2, so y = (C₁ + C₂x)e^(−2x). y(0) = 1 gives C₁ = 1, and y′(0) = C₂ − 2C₁ = 0 gives C₂ = 2.
+REF: GATE ME: Engineering Mathematics
+
+Q: The inverse Laplace transform of F(s) = (s + 1)/(s² + 2s + 5) is
+A) e^(−t) cos 2t
+B) e^(−t) sin 2t
+C) e^(−2t) cos t
+D) e^(−t) cos t
+ANS: A
+EXP: Write the denominator as (s + 1)² + 2²; then F(s) = (s + 1)/((s + 1)² + 4), which is the transform of e^(−t) cos 2t by the shifting theorem.
+REF: GATE ME: Engineering Mathematics
+
+Q: The vector field F = x i + 2y j + 3z k is defined everywhere in space. The net outward flux of F through the surface of a sphere of radius 1 centred at the origin is
+A) 4π
+B) 6π
+C) 8π
+D) 24π
+ANS: C
+EXP: By the Gauss divergence theorem the flux equals ∭ div F dV = 6 × (4/3)π(1)³ = 8π.
+REF: GATE ME: Engineering Mathematics
+
+Q: A uniform solid disc of mass 4 kg and radius 0.2 m is released from rest on an inclined track and rolls without slipping until its centre has descended 1.2 m vertically. Taking g = 9.81 m/s², the speed of its centre at that point is about
+A) 4.85 m/s
+B) 4.10 m/s
+C) 3.96 m/s
+D) 3.43 m/s
+ANS: C
+EXP: For a solid disc k²/r² = 1/2, so mgh = ½mv²(1 + 1/2) and v = √(4gh/3) = √(4 × 9.81 × 1.2/3) ≈ 3.96 m/s; the mass and radius cancel.
+REF: GATE ME: Engineering Mechanics
+
+Q: A simply supported timber beam of span 6 m carries a uniformly distributed load of 10 kN/m over the whole span and a concentrated load of 30 kN at mid-span. Its cross-section is a rectangle 150 mm wide and 300 mm deep. Neglecting self-weight, the maximum bending stress in the beam is
+A) 40 MPa
+B) 20 MPa
+C) 60 MPa
+D) 80 MPa
+ANS: A
+EXP: Mmax = wL²/8 + PL/4 = 45 + 45 = 90 kN·m at mid-span; Z = bh²/6 = 150 × 300²/6 = 2.25 × 10⁶ mm³; σ = 90 × 10⁶/2.25 × 10⁶ = 40 MPa.
+REF: GATE ME: Mechanics of Materials
+
+Q: A solid circular steel shaft must transmit 60 kW at 600 rpm with a maximum shear stress not exceeding 50 MPa. The smallest diameter that meets this requirement is closest to
+A) 37 mm
+B) 58 mm
+C) 29 mm
+D) 46 mm
+ANS: D
+EXP: T = 60 000/(2π × 600/60) ≈ 954.9 N·m; d = (16T/(πτ))^(1/3) = (16 × 954 900/(π × 50))^(1/3) ≈ 46 mm.
+REF: GATE ME: Mechanics of Materials
+
+Q: A slender steel rod of diameter 40 mm and length 2 m stands vertically with its lower end fixed and its upper end completely free. Taking E = 200 GPa, its Euler buckling load is about
+A) 15.5 kN
+B) 62.0 kN
+C) 126.6 kN
+D) 248.1 kN
+ANS: A
+EXP: I = π(40)⁴/64 ≈ 1.257 × 10⁵ mm⁴ and Le = 2L = 4000 mm for a fixed–free column, so Pcr = π² × 200 000 × 1.257 × 10⁵/4000² ≈ 15.5 kN.
+REF: GATE ME: Mechanics of Materials
+
+Q: In a punching press, the maximum fluctuation of energy of the flywheel over a cycle is 3 kJ. The mean speed is 300 rpm, and the total fluctuation of speed (ωmax − ωmin) must not exceed 2% of the mean speed. The moment of inertia required for the flywheel is about
+A) 76 kg·m²
+B) 152 kg·m²
+C) 304 kg·m²
+D) 1520 kg·m²
+ANS: B
+EXP: ω = 2π × 300/60 ≈ 31.42 rad/s and ΔE = Iω²Cs, so I = 3000/(31.42² × 0.02) ≈ 152 kg·m².
+REF: GATE ME: Theory of Machines
+
+Q: A machine part is subjected to a fluctuating normal stress with a mean value of 100 MPa and an amplitude of 120 MPa. The material has an ultimate tensile strength of 600 MPa and a corrected endurance limit of 250 MPa. The factor of safety according to the modified Goodman criterion is about
+A) 1.25
+B) 1.86
+C) 1.55
+D) 2.08
+ANS: C
+EXP: 1/n = σa/Se + σm/Sut = 120/250 + 100/600 = 0.48 + 0.167 = 0.647, so n ≈ 1.55.
+REF: GATE ME: Machine Design
+
+Q: A deep-groove ball bearing has a basic dynamic load rating of 30 kN and carries an equivalent radial load of 5 kN while the shaft runs at 1200 rpm. The rating life (L₁₀) of the bearing in hours is
+A) 500 h
+B) 3600 h
+C) 1800 h
+D) 3000 h
+ANS: D
+EXP: L₁₀ = (C/P)³ = 6³ = 216 million revolutions; at 1200 rpm this is 216 × 10⁶/(1200 × 60) = 3000 hours.
+REF: GATE ME: Machine Design
+
+Q: Air (γ = 1.4) expands adiabatically through a nozzle from a large reservoir at 400 K. At the exit section the static temperature of the air is 300 K. The Mach number at the exit is about
+A) 0.82
+B) 1.00
+C) 1.29
+D) 1.58
+ANS: C
+EXP: T₀/T = 1 + 0.2M² gives 400/300 = 1 + 0.2M², so M² = 1.667 and M ≈ 1.29; such a supersonic exit needs a converging–diverging nozzle.
+REF: GATE ME: Fluid Mechanics
+
+Q: Oil of density 900 kg/m³ and dynamic viscosity 0.1 Pa·s flows at 0.2 litre per second through a horizontal pipe of 20 mm diameter and 10 m length. Assuming fully developed flow, the pressure drop over the length is about
+A) 50.9 kPa
+B) 12.7 kPa
+C) 25.5 kPa
+D) 101.9 kPa
+ANS: A
+EXP: V ≈ 0.64 m/s and Re = 900 × 0.64 × 0.02/0.1 ≈ 115, so the flow is laminar and Δp = 128μLQ/(πD⁴) = 128 × 0.1 × 10 × 0.0002/(π × 0.02⁴) ≈ 50.9 kPa.
+REF: GATE ME: Fluid Mechanics
+
+Q: In a counterflow heat exchanger, 1.0 kg/s of hot oil (specific heat 2.1 kJ/kg·K) is cooled from 150 °C to 90 °C by water that is heated from 30 °C to 70 °C. The overall heat transfer coefficient is 500 W/m²·K. The heat transfer area required is about
+A) 2.52 m²
+B) 3.62 m²
+C) 4.52 m²
+D) 5.04 m²
+ANS: B
+EXP: Q = 1.0 × 2100 × 60 = 126 kW. The terminal differences are 150 − 70 = 80 K and 90 − 30 = 60 K, so LMTD = 20/ln(4/3) ≈ 69.5 K and A = 126 000/(500 × 69.5) ≈ 3.62 m².
+REF: GATE ME: Heat Transfer
+
+Q: Two large parallel grey plates face each other across an evacuated gap. One is held at 600 K and the other at 300 K, and both have an emissivity of 0.5. Taking σ = 5.67 × 10⁻⁸ W/m²·K⁴, the net radiant heat flux between them is about
+A) 6889 W/m²
+B) 3445 W/m²
+C) 1148 W/m²
+D) 2296 W/m²
+ANS: D
+EXP: q = σ(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1) = 5.67 × 10⁻⁸ × (600⁴ − 300⁴)/3 ≈ 6889/3 ≈ 2296 W/m².
+REF: GATE ME: Heat Transfer
+
+Q: In a well-insulated vessel, 2 kg of water at 80 °C is mixed with 3 kg of water at 20 °C. Taking the specific heat of water as 4.18 kJ/kg·K and neglecting heat loss, the net entropy change of the water is about
+A) 0 kJ/K
+B) +0.088 kJ/K
+C) +0.987 kJ/K
+D) +0.176 kJ/K
+ANS: B
+EXP: The final temperature is (2 × 80 + 3 × 20)/5 = 44 °C = 317.15 K. ΔS = 2(4.18) ln(317.15/353.15) + 3(4.18) ln(317.15/293.15) ≈ −0.899 + 0.987 ≈ +0.088 kJ/K, positive because mixing is irreversible.
+REF: GATE ME: Thermodynamics
+
+Q: In a steam power plant working on the simple Rankine cycle, steam enters the turbine with an enthalpy of 3300 kJ/kg and leaves it with 2200 kJ/kg. Saturated water leaves the condenser with an enthalpy of 190 kJ/kg, and the feed pump work is 5 kJ/kg. The thermal efficiency of the cycle is about
+A) 29.9%
+B) 41.2%
+C) 35.3%
+D) 47.8%
+ANS: C
+EXP: Net work = (3300 − 2200) − 5 = 1095 kJ/kg; heat added in the boiler = 3300 − (190 + 5) = 3105 kJ/kg; η = 1095/3105 ≈ 35.3%.
+REF: GATE ME: Applications (Power, Refrigeration, IC Engines, Turbomachinery)
+
+Q: A vapour-compression refrigerator has a capacity of 10.5 kW. The refrigerant leaves the evaporator with an enthalpy of 400 kJ/kg, leaves the compressor with 435 kJ/kg and leaves the condenser with 250 kJ/kg; expansion is by throttling. The power input to the compressor is
+A) 1.75 kW
+B) 3.00 kW
+C) 4.29 kW
+D) 2.45 kW
+ANS: D
+EXP: The refrigerating effect is 400 − 250 = 150 kJ/kg, so ṁ = 10.5/150 = 0.07 kg/s, and compressor power = 0.07 × (435 − 400) = 2.45 kW.
+REF: GATE ME: Applications (Power, Refrigeration, IC Engines, Turbomachinery)
+
+Q: An air-standard Diesel cycle has a compression ratio of 16 and a cut-off ratio of 2. Taking γ = 1.4, its thermal efficiency is about
+A) 61.4%
+B) 67.0%
+C) 55.2%
+D) 48.6%
+ANS: A
+EXP: η = 1 − (1/16^0.4) × (2^1.4 − 1)/(1.4 × (2 − 1)) = 1 − 0.330 × 1.169 ≈ 0.614, that is 61.4%. An Otto cycle with the same compression ratio would give 67.0%.
+REF: GATE ME: Applications (Power, Refrigeration, IC Engines, Turbomachinery)
+
+Q: A steel strip 25 mm thick is hot rolled between rolls of 600 mm diameter, and the coefficient of friction between strip and rolls is 0.1. The smallest strip thickness that can be obtained in a single pass is
+A) 19.0 mm
+B) 24.0 mm
+C) 24.7 mm
+D) 22.0 mm
+ANS: D
+EXP: The maximum draft is Δh = μ²R = 0.1² × 300 = 3 mm (R is the roll radius), so the strip can be reduced to 25 − 3 = 22 mm.
+REF: GATE ME: Casting, Forming and Joining
+
+Q: A circular blank of 50 mm diameter is to be cut from a 2 mm thick steel sheet whose ultimate shear strength is 300 MPa. With no shear provided on the punch or die, the blanking force required is about
+A) 47.1 kN
+B) 188.5 kN
+C) 94.2 kN
+D) 23.6 kN
+ANS: C
+EXP: F = πdtτ = π × 50 × 2 × 300 ≈ 94 248 N, about 94.2 kN.
+REF: GATE ME: Casting, Forming and Joining
+
+Q: In orthogonal turning with a tool of 10° rake angle, the uncut chip thickness is 0.2 mm and the measured chip thickness is 0.5 mm. The shear plane angle is about
+A) 22.9°
+B) 21.8°
+C) 26.6°
+D) 18.4°
+ANS: A
+EXP: r = 0.2/0.5 = 0.4 and tan φ = r cos α/(1 − r sin α) = 0.394/0.931 ≈ 0.423, so φ ≈ 22.9°.
+REF: GATE ME: Machining and Machine Tools
+
+Q: A plant forecasts monthly demand for a valve by simple exponential smoothing with α = 0.3. The forecast for month 1 was 500 units; actual demand was 560 units in month 1 and 540 units in month 2. The forecast for month 3 is
+A) 518.0 units
+B) 524.6 units
+C) 530.0 units
+D) 536.0 units
+ANS: B
+EXP: F₂ = 500 + 0.3(560 − 500) = 518; F₃ = 518 + 0.3(540 − 518) = 524.6 units.
+REF: GATE ME: Production Planning and Control

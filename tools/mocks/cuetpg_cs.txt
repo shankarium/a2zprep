@@ -1,0 +1,678 @@
+# CUET PG Computer Science Mock 1: Computer Science / IT (SCQP09) (75)
+
+Q: Find the next term of the series: 4, 11, 25, 53, 109, ?
+A) 221
+B) 215
+C) 218
+D) 227
+ANS: A
+EXP: Each term is twice the previous term plus 3: 109 × 2 + 3 = 221.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: Which letter pair comes next in the sequence AZ, CX, FU, JQ, ?
+A) NL
+B) OM
+C) PK
+D) OL
+ANS: D
+EXP: The first letters move forward by 2, 3, 4 and then 5 (J → O), while the second letters move back by 2, 3, 4 and then 5 (Q → L), giving OL.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: Which number is the odd one out: 169, 225, 289, 323?
+A) 169
+B) 225
+C) 323
+D) 289
+ANS: C
+EXP: 169, 225 and 289 are the squares of 13, 15 and 17, while 323 = 17 × 19 is not a perfect square.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: 6 is related to 222 in the same way as 5 is related to which number?
+A) 125
+B) 130
+C) 150
+D) 155
+ANS: B
+EXP: The rule is n³ + n: 6³ + 6 = 222, so 5³ + 5 = 125 + 5 = 130.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: Statements: All routers are devices. No device is a cable.
+Conclusions: I. No router is a cable. II. Some devices are routers.
+Which conclusion(s) follow?
+A) Only I follows
+B) Both I and II follow
+C) Only II follows
+D) Neither I nor II follows
+ANS: B
+EXP: Routers lie inside devices, which share nothing with cables, so no router is a cable; and "All routers are devices" converts to "Some devices are routers".
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: In a certain code, CODE is written as FRGH. How is QUEUE written in that code?
+A) TXHXH
+B) TXGXH
+C) SXHXH
+D) TWHWH
+ANS: A
+EXP: Each letter moves three places forward: Q→T, U→X, E→H, U→X, E→H, giving TXHXH.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: A courier rides 9 km south, turns left and rides 5 km, then turns left again and rides 21 km. How far and in which direction is the courier from the starting point?
+A) 13 km south-east
+B) 17 km north-east
+C) 12 km north
+D) 13 km north-east
+ANS: D
+EXP: Turning left from south means facing east, and left again means north; the courier ends 5 km east and 21 − 9 = 12 km north of the start, so the distance is √(5² + 12²) = 13 km towards the north-east.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: Six friends A, B, C, D, E and F sit in a row facing north. C sits at the left end. D is third from the left. A sits immediately to the left of D. E sits immediately to the right of B. F does not sit at either end. Who sits at the right end?
+A) B
+B) F
+C) E
+D) D
+ANS: C
+EXP: C, A and D take the first three seats; B and E must be adjacent in seats 4 to 6 and F cannot take seat 6, so the order is C A D F B E and E is at the right end.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: P is the son of Q. Q is the daughter of R. S is the husband of R. T is the only son of S and R. How is T related to P?
+A) Father
+B) Grandfather
+C) Maternal uncle
+D) Cousin
+ANS: C
+EXP: T is the son of R and S, so T is the brother of Q, P's mother; the mother's brother is the maternal uncle.
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: Choose the letter pair that is related in the same way as DG is related to HK.
+A) LN
+B) MP
+C) QS
+D) AE
+ANS: B
+EXP: In DG and HK the second letter is three places after the first (D→G, H→K); only MP has the same gap (M→P).
+REF: CUET PG CS: Thinking and Decision Making
+
+Q: In a class of 60 students, 35 study Python, 28 study Java and 10 study neither language. How many students study both?
+A) 13
+B) 3
+C) 18
+D) 23
+ANS: A
+EXP: 50 students study at least one language, so both = 35 + 28 − 50 = 13.
+REF: CUET PG CS: Mathematics
+
+Q: How many subsets of a 6-element set contain at least two elements?
+A) 63
+B) 58
+C) 64
+D) 57
+ANS: D
+EXP: There are 2⁶ = 64 subsets in all; removing the empty set and the 6 single-element subsets leaves 64 − 1 − 6 = 57.
+REF: CUET PG CS: Mathematics
+
+Q: In how many distinct ways can the letters of the word DATABASE be arranged?
+A) 40320
+B) 3360
+C) 13440
+D) 6720
+ANS: D
+EXP: DATABASE has 8 letters with A repeated three times, so the count is 8!/3! = 40320/6 = 6720.
+REF: CUET PG CS: Mathematics
+
+Q: A review panel of 4 is to be chosen from 6 programmers and 5 testers so that it has exactly 2 testers. In how many ways can this be done?
+A) 330
+B) 300
+C) 150
+D) 120
+ANS: C
+EXP: Choose 2 programmers in ⁶C₂ = 15 ways and 2 testers in ⁵C₂ = 10 ways, giving 15 × 10 = 150.
+REF: CUET PG CS: Mathematics
+
+Q: A box holds 5 red and 4 blue tokens. Two tokens are drawn together at random. What is the probability that both are of the same colour?
+A) 5/9
+B) 4/9
+C) 1/2
+D) 41/81
+ANS: B
+EXP: Same colour = (⁵C₂ + ⁴C₂)/⁹C₂ = (10 + 6)/36 = 4/9.
+REF: CUET PG CS: Mathematics
+
+Q: The standard deviation of a data set is 4. Every value is multiplied by 3 and then 5 is added to it. What is the new standard deviation?
+A) 12
+B) 17
+C) 4
+D) 7
+ANS: A
+EXP: Adding a constant does not change the spread, while multiplying by 3 triples it, so the new standard deviation is 3 × 4 = 12.
+REF: CUET PG CS: Mathematics
+
+Q: What is the value of log₂ 64 + log₃ 81 − log₅ 125?
+A) 7
+B) 5
+C) 13
+D) 10
+ANS: A
+EXP: log₂ 64 = 6, log₃ 81 = 4 and log₅ 125 = 3, so the value is 6 + 4 − 3 = 7.
+REF: CUET PG CS: Mathematics
+
+Q: What is the sum of the first 20 terms of the arithmetic progression 7, 11, 15, 19, …?
+A) 860
+B) 940
+C) 800
+D) 900
+ANS: D
+EXP: Sum = (20/2) × (2 × 7 + 19 × 4) = 10 × 90 = 900.
+REF: CUET PG CS: Mathematics
+
+Q: What is the determinant of the 3 × 3 matrix with rows (2, 1, 3), (0, 4, 1) and (1, 0, 2)?
+A) 3
+B) 6
+C) 5
+D) 7
+ANS: C
+EXP: Expanding along the first row: 2(8 − 0) − 1(0 − 1) + 3(0 − 4) = 16 + 1 − 12 = 5.
+REF: CUET PG CS: Mathematics
+
+Q: A is a 4 × 4 matrix whose determinant is 3. What is the determinant of 2Aᵀ?
+A) 6
+B) 48
+C) 24
+D) 96
+ANS: B
+EXP: Transposing does not change the determinant, and for a 4 × 4 matrix det(kA) = k⁴ det A, so the value is 16 × 3 = 48.
+REF: CUET PG CS: Mathematics
+
+Q: What is the radius of the circle x² + y² − 6x + 8y − 11 = 0?
+A) 5
+B) 6
+C) √14
+D) 36
+ANS: B
+EXP: Here g = −3, f = 4 and c = −11, so the radius is √(9 + 16 + 11) = √36 = 6.
+REF: CUET PG CS: Mathematics
+
+Q: A sensor is fixed on the straight cable joining P(2, −3) and Q(8, 9) so that its distance from P is half its distance from Q. What are the coordinates of the sensor?
+A) (4, 1)
+B) (6, 5)
+C) (5, 3)
+D) (4, 3)
+ANS: A
+EXP: The sensor divides PQ internally in the ratio 1 : 2, so it is at ((1×8 + 2×2)/3, (1×9 + 2×(−3))/3) = (4, 1).
+REF: CUET PG CS: Mathematics
+
+Q: What is the eccentricity of the hyperbola x²/16 − y²/9 = 1?
+A) 3/4
+B) 4/5
+C) 5/3
+D) 5/4
+ANS: D
+EXP: For a hyperbola e = √(1 + b²/a²) = √(1 + 9/16) = √(25/16) = 5/4.
+REF: CUET PG CS: Mathematics
+
+Q: What is the local minimum value of g(x) = 2x³ − 9x² + 12x + 1?
+A) 6
+B) 2
+C) 5
+D) 1
+ANS: C
+EXP: g′(x) = 6(x − 1)(x − 2) and g″(2) = 6 > 0, so the local minimum is at x = 2, where g(2) = 16 − 36 + 24 + 1 = 5.
+REF: CUET PG CS: Mathematics
+
+Q: What is the value of ∫ x cos x dx from x = 0 to x = π/2?
+A) (π + 2)/2
+B) π/2
+C) π/2 − 1
+D) 1
+ANS: C
+EXP: By parts the antiderivative is x sin x + cos x; at π/2 it is π/2 and at 0 it is 1, so the integral is π/2 − 1.
+REF: CUET PG CS: Mathematics
+
+Q: What is the limit of (sin 5x)/(2x) as x tends to 0?
+A) 2/5
+B) 5/2
+C) 5
+D) 1
+ANS: B
+EXP: Write it as (5/2) × (sin 5x)/(5x); the second factor tends to 1, so the limit is 5/2.
+REF: CUET PG CS: Mathematics
+
+Q: A C program calls fork() three times one after another, with no conditions around the calls. How many new child processes are created in total?
+A) 7
+B) 3
+C) 8
+D) 6
+ANS: A
+EXP: After three unconditional forks there are 2³ = 8 processes, one of which is the original, so 7 are new children.
+REF: CUET PG CS: Operating Systems
+
+Q: Four processes arrive as follows (arrival time, burst time in ms): P1 (0, 7), P2 (1, 4), P3 (2, 1), P4 (4, 3). Using pre-emptive Shortest Remaining Time First scheduling, what is the average waiting time?
+A) 3.25 ms
+B) 4.00 ms
+C) 2.50 ms
+D) 2.75 ms
+ANS: D
+EXP: The order is P1 0–1, P2 1–2, P3 2–3, P2 3–6, P4 6–9, P1 9–15; the waiting times are 8, 1, 0 and 2, averaging 11/4 = 2.75 ms.
+REF: CUET PG CS: Operating Systems
+
+Q: Processes (arrival, burst in ms) P1 (0, 8), P2 (1, 4), P3 (2, 2), P4 (3, 5) are scheduled by Round Robin with a time quantum of 3 ms. A process that arrives at the same instant another is pre-empted joins the ready queue first. At what time does P1 complete?
+A) 17 ms
+B) 15 ms
+C) 14 ms
+D) 19 ms
+ANS: D
+EXP: The Gantt chart is P1 0–3, P2 3–6, P3 6–8, P4 8–11, P1 11–14, P2 14–15, P4 15–17, P1 17–19, so P1 completes at 19 ms.
+REF: CUET PG CS: Operating Systems
+
+Q: A counting semaphore is initialised to 7. Then 12 wait (P) operations and 9 signal (V) operations are performed on it. What is its final value?
+A) −2
+B) 10
+C) 4
+D) 1
+ANS: C
+EXP: Each wait subtracts 1 and each signal adds 1, so the value is 7 − 12 + 9 = 4.
+REF: CUET PG CS: Operating Systems
+
+Q: A system has three resource types with Available = (1, 1, 1). Allocation: P0 (0, 1, 0), P1 (2, 0, 0), P2 (3, 0, 2), P3 (2, 1, 1). Maximum: P0 (4, 3, 2), P1 (3, 2, 2), P2 (4, 0, 3), P3 (2, 2, 2). Which sequence is a safe sequence by the banker's algorithm?
+A) P1, P3, P2, P0
+B) P3, P1, P2, P0
+C) P3, P0, P1, P2
+D) P0, P2, P3, P1
+ANS: B
+EXP: Need is P0 (4,2,2), P1 (1,2,2), P2 (1,0,1), P3 (0,1,1); P3 fits first and raises Available to (3,2,2), then P1, P2 and P0 each fit in turn. The other orders stall at P1 or P0.
+REF: CUET PG CS: Operating Systems
+
+Q: Four processes share identical units of one resource type, and each may need up to 3 units. What is the minimum number of units that guarantees the system can never deadlock?
+A) 9
+B) 12
+C) 8
+D) 10
+ANS: A
+EXP: In the worst case each process holds 2 units and waits; one more unit lets one finish, so the minimum is 4 × (3 − 1) + 1 = 9.
+REF: CUET PG CS: Operating Systems
+
+Q: A system uses 32-bit logical addresses, a page size of 8 KB and page-table entries of 4 bytes. What is the size of a single-level page table for one process?
+A) 2 MB
+B) 4 MB
+C) 1 MB
+D) 512 KB
+ANS: A
+EXP: The offset takes 13 bits, leaving 19 bits of page number, so the table has 2¹⁹ entries × 4 bytes = 2 MB.
+REF: CUET PG CS: Operating Systems
+
+Q: A TLB lookup takes 10 ns and a main-memory access takes 100 ns. With a single-level page table and a TLB hit ratio of 90%, what is the effective memory access time?
+A) 110 ns
+B) 130 ns
+C) 190 ns
+D) 120 ns
+ANS: D
+EXP: EAT = 0.9 × (10 + 100) + 0.1 × (10 + 200) = 99 + 21 = 120 ns.
+REF: CUET PG CS: Operating Systems
+
+Q: With 3 frames, initially empty, and LRU page replacement, how many page faults occur for the reference string 2, 5, 3, 2, 6, 5, 2, 4, 3, 5, 6, 2?
+A) 8
+B) 9
+C) 10
+D) 11
+ANS: C
+EXP: Only the second reference to 2 and the reference to 2 after 6, 5 are hits; the other 10 references are faults.
+REF: CUET PG CS: Operating Systems
+
+Q: Which statement about Belady's anomaly is correct?
+A) It can occur with LRU page replacement
+B) It can occur with FIFO page replacement
+C) It can occur with optimal page replacement
+D) It means that fewer frames give more page faults
+ANS: B
+EXP: Belady's anomaly is more frames giving more faults; FIFO can show it, while LRU and optimal are stack algorithms that never do.
+REF: CUET PG CS: Operating Systems
+
+Q: The disk head is at cylinder 65. The pending requests are for cylinders 30, 92, 18, 120, 71, 150 and 40. What is the total head movement under Shortest Seek Time First (SSTF)?
+A) 511 cylinders
+B) 217 cylinders
+C) 197 cylinders
+D) 235 cylinders
+ANS: B
+EXP: SSTF serves 71, 92, 120, 150, 40, 30, 18, moving 6 + 21 + 28 + 30 + 110 + 10 + 12 = 217 cylinders.
+REF: CUET PG CS: Operating Systems
+
+Q: After the UNIX command chmod 640 report.txt, what are the permissions of report.txt?
+A) rw-r-----
+B) rwxr-----
+C) rw-r--r--
+D) r--rw----
+ANS: A
+EXP: 6 = rw- for the owner, 4 = r-- for the group and 0 = --- for others, giving rw-r-----.
+REF: CUET PG CS: Operating Systems
+
+Q: Which of these is NOT shared among the threads of a single process?
+A) The code section
+B) Global variables
+C) Open files
+D) The stack
+ANS: D
+EXP: Threads share the code, data (globals) and open files of their process, but each thread has its own stack, registers and program counter.
+REF: CUET PG CS: Operating Systems
+
+Q: What is the broadcast address of the subnet that contains host 192.168.10.77/27?
+A) 192.168.10.63
+B) 192.168.10.127
+C) 192.168.10.95
+D) 192.168.10.79
+ANS: C
+EXP: A /27 gives blocks of 32 in the last octet; 77 lies in 64–95, so the broadcast address is 192.168.10.95.
+REF: CUET PG CS: Computer Networks
+
+Q: How many usable host addresses does a /22 IPv4 network provide?
+A) 1024
+B) 512
+C) 1022
+D) 2046
+ANS: C
+EXP: A /22 leaves 10 host bits: 2¹⁰ = 1024 addresses, minus the network and broadcast addresses, gives 1022.
+REF: CUET PG CS: Computer Networks
+
+Q: A sliding window protocol uses 4-bit sequence numbers. What is the largest sender window that Selective Repeat ARQ can use?
+A) 16
+B) 8
+C) 15
+D) 7
+ANS: B
+EXP: Selective Repeat allows at most 2ᵏ⁻¹ = 2³ = 8 outstanding frames; Go-Back-N would allow 15.
+REF: CUET PG CS: Computer Networks
+
+Q: A 1000-bit frame is sent over a 1 Mbps link whose one-way propagation delay is 2 ms. What is the link efficiency of stop-and-wait?
+A) 20%
+B) 33.3%
+C) 50%
+D) 25%
+ANS: A
+EXP: Transmission time is 1 ms, so a = 2/1 = 2 and efficiency = 1/(1 + 2a) = 1/5 = 20%.
+REF: CUET PG CS: Computer Networks
+
+Q: On a link, a frame takes 0.5 ms to transmit and the one-way propagation delay is 10 ms. What is the smallest sender window (in frames) that keeps the link fully busy?
+A) 40
+B) 20
+C) 21
+D) 41
+ANS: D
+EXP: a = 10/0.5 = 20, and full utilisation needs W ≥ 1 + 2a = 41.
+REF: CUET PG CS: Computer Networks
+
+Q: A code has a minimum Hamming distance of 5. Up to how many bit errors in a codeword can it correct?
+A) 4
+B) 5
+C) 3
+D) 2
+ANS: D
+EXP: A code with minimum distance d corrects ⌊(d − 1)/2⌋ errors, here ⌊4/2⌋ = 2 (it can detect up to 4).
+REF: CUET PG CS: Computer Networks
+
+Q: A CSMA/CD network runs at 100 Mbps over a 2 km cable with signal speed 2 × 10⁸ m/s. What is the minimum frame size needed to detect collisions?
+A) 1000 bits
+B) 4000 bits
+C) 2000 bits
+D) 500 bits
+ANS: C
+EXP: Propagation delay is 2000/(2 × 10⁸) = 10 µs; the frame must last at least 2 × 10 µs, i.e. 20 µs × 10⁸ bits/s = 2000 bits.
+REF: CUET PG CS: Computer Networks
+
+Q: Which protocol–default port pair is correct?
+A) DNS – 25
+B) HTTPS – 443
+C) POP3 – 143
+D) SSH – 23
+ANS: B
+EXP: HTTPS uses port 443; DNS uses 53, POP3 uses 110 and SSH uses 22 (25 is SMTP, 143 is IMAP and 23 is Telnet).
+REF: CUET PG CS: Computer Networks
+
+Q: A TCP sender's congestion window is 20 segments when a retransmission timeout occurs. Under classic TCP congestion control, what are the new slow-start threshold and congestion window?
+A) Threshold 10, window 1 segment
+B) Threshold 20, window 10 segments
+C) Threshold 10, window 10 segments
+D) Threshold 40, window 1 segment
+ANS: A
+EXP: On a timeout the threshold is set to half the current window (10) and the window restarts at 1 segment in slow start.
+REF: CUET PG CS: Computer Networks
+
+Q: Ravi wants to send a confidential message to Kiran using RSA so that only Kiran can read it. Which key should Ravi use to encrypt it?
+A) Kiran's public key
+B) Ravi's private key
+C) Kiran's private key
+D) Ravi's public key
+ANS: A
+EXP: Only the matching private key can decrypt, and only Kiran holds Kiran's private key, so Ravi encrypts with Kiran's public key.
+REF: CUET PG CS: Computer Networks
+
+Q: Twelve users each want a separate secret channel with every other user using only symmetric-key cryptography. How many distinct keys are needed?
+A) 24
+B) 132
+C) 12
+D) 66
+ANS: D
+EXP: Each pair needs its own shared key: 12 × 11/2 = 66.
+REF: CUET PG CS: Computer Networks
+
+Q: Which OSI layer is responsible for data encryption, compression and translation between data formats?
+A) Session layer
+B) Transport layer
+C) Presentation layer
+D) Application layer
+ANS: C
+EXP: The presentation layer (layer 6) handles the syntax of data: encoding, encryption and compression.
+REF: CUET PG CS: Computer Networks
+
+Q: Relation R(A, B, C, D, E) has the functional dependencies A → B, BC → D, D → E and E → A. How many candidate keys does R have?
+A) 1
+B) 4
+C) 2
+D) 3
+ANS: B
+EXP: C appears on no right-hand side, so every key contains C; AC, BC, CD and CE each determine all attributes and are minimal, giving 4 candidate keys.
+REF: CUET PG CS: Database Management Systems
+
+Q: Relation R(S, C, T) has the functional dependencies SC → T and T → C. What is the highest normal form R satisfies?
+A) 1NF
+B) 3NF
+C) 2NF
+D) BCNF
+ANS: B
+EXP: The candidate keys are SC and ST, so every attribute is prime and R is in 3NF; T → C has a determinant that is not a super key, so R is not in BCNF.
+REF: CUET PG CS: Database Management Systems
+
+Q: R(A, B) has 6 tuples and S(B, C) has 4 tuples. What is the maximum number of tuples in the natural join R ⋈ S?
+A) 24
+B) 10
+C) 6
+D) 4
+ANS: A
+EXP: If every tuple of both relations has the same B value, each R tuple matches all 4 S tuples, giving 6 × 4 = 24.
+REF: CUET PG CS: Database Management Systems
+
+Q: Table Orders holds these rows (cust, amount): <table><tr><th>cust</th><th>amount</th></tr><tr><td>C1</td><td>300</td></tr><tr><td>C2</td><td>150</td></tr><tr><td>C1</td><td>200</td></tr><tr><td>C3</td><td>500</td></tr><tr><td>C2</td><td>400</td></tr><tr><td>C3</td><td>100</td></tr><tr><td>C4</td><td>250</td></tr></table> How many rows does SELECT cust FROM Orders GROUP BY cust HAVING SUM(amount) > 500; return?
+A) 1
+B) 3
+C) 4
+D) 2
+ANS: D
+EXP: The group totals are C1 500, C2 550, C3 600 and C4 250; only C2 and C3 are strictly greater than 500.
+REF: CUET PG CS: Database Management Systems
+
+Q: Column bonus of table Staff holds the five values 500, NULL, 300, NULL, 400. What does SELECT COUNT(*), COUNT(bonus), AVG(bonus) FROM Staff; return?
+A) 5, 5, 240
+B) 3, 3, 400
+C) 5, 3, 400
+D) 5, 3, 240
+ANS: C
+EXP: COUNT(*) counts all 5 rows, COUNT(bonus) skips the 2 NULLs, and AVG ignores NULLs: 1200/3 = 400.
+REF: CUET PG CS: Database Management Systems
+
+Q: Consider the schedule R2(A), W2(A), R3(A), R1(B), W3(C), R1(C), W1(B), where Ri(X) and Wi(X) are a read and a write of item X by transaction Ti. Which statement is correct?
+A) It is conflict serialisable, equivalent to T1 → T2 → T3
+B) It is conflict serialisable, equivalent to T3 → T2 → T1
+C) It is conflict serialisable, equivalent to T2 → T3 → T1
+D) It is not conflict serialisable
+ANS: C
+EXP: W2(A) before R3(A) gives the edge T2 → T3 and W3(C) before R1(C) gives T3 → T1; the precedence graph has no cycle, so the serial order is T2, T3, T1.
+REF: CUET PG CS: Database Management Systems
+
+Q: Which statement about basic two-phase locking (2PL) is correct?
+A) It guarantees freedom from deadlock
+B) It guarantees conflict serialisability but can still lead to deadlock
+C) It prevents cascading rollbacks in every case
+D) It allows a transaction to acquire locks after releasing one
+ANS: B
+EXP: 2PL's growing and shrinking phases guarantee conflict-serialisable schedules, but transactions can still wait on each other's locks in a cycle.
+REF: CUET PG CS: Database Management Systems
+
+Q: A database administrator adds a new index and moves a table to a different disk, without any change to the conceptual schema. Which property makes this possible?
+A) Physical data independence
+B) Logical data independence
+C) Referential integrity
+D) Entity integrity
+ANS: A
+EXP: Changes at the internal (storage) level that do not affect the conceptual schema are covered by physical data independence.
+REF: CUET PG CS: Database Management Systems
+
+Q: An ER design has entities Department, Student and Course. Department–Student is one-to-many and Student–Course (Enrols) is many-to-many. What is the minimum number of relational tables needed?
+A) 3
+B) 5
+C) 2
+D) 4
+ANS: D
+EXP: Each entity needs a table (3); the one-to-many link is absorbed as a foreign key in Student, while the many-to-many Enrols needs its own table, making 4.
+REF: CUET PG CS: Database Management Systems
+
+Q: A log with immediate update reads: <T1 start>, <T1 commit>, <checkpoint>, <T2 start>, <T3 start>, <T2 commit>, <T4 start>, then the system crashes. What must recovery do?
+A) Redo T1 and T2; undo T3 and T4
+B) Undo T2, T3 and T4
+C) Redo T2, T3 and T4
+D) Redo T2; undo T3 and T4
+ANS: D
+EXP: T1 committed before the checkpoint and needs nothing; T2 committed after it and is redone; T3 and T4 never committed and are undone.
+REF: CUET PG CS: Database Management Systems
+
+Q: User U1 executes GRANT SELECT ON Marks TO U2 WITH GRANT OPTION. What does the WITH GRANT OPTION clause allow?
+A) U2 can update rows of Marks
+B) U2 can drop the table Marks
+C) U2 can grant SELECT on Marks to other users
+D) U2 can revoke U1's privileges on Marks
+ANS: C
+EXP: WITH GRANT OPTION lets the recipient pass the same privilege on to other users; it gives no extra privileges.
+REF: CUET PG CS: Database Management Systems
+
+Q: Which relational algebra operator is most suited to the query "find the students who have registered for every course offered"?
+A) Natural join
+B) Division
+C) Union
+D) Cartesian product
+ANS: B
+EXP: Queries of the form "for all" are expressed with the division operator ÷.
+REF: CUET PG CS: Database Management Systems
+
+Q: An integer array A[20][30] (indices from 0) is stored in row-major order starting at address 2000, with 4 bytes per element. What is the address of A[12][17]?
+A) 3508
+B) 3408
+C) 3504
+D) 3512
+ANS: A
+EXP: Address = 2000 + (12 × 30 + 17) × 4 = 2000 + 377 × 4 = 3508.
+REF: CUET PG CS: Data Structures
+
+Q: What is the value of the postfix expression 6 2 3 + * 8 4 / − ?
+A) 28
+B) 26
+C) 30
+D) 8
+ANS: A
+EXP: 2 + 3 = 5, 6 × 5 = 30, 8 / 4 = 2, and 30 − 2 = 28.
+REF: CUET PG CS: Data Structures
+
+Q: The infix expression A + B * (C − D) / E is converted to postfix using an operator stack. Which operator is written to the output first?
+A) Multiplication (*)
+B) Division (/)
+C) Addition (+)
+D) Subtraction (−)
+ANS: D
+EXP: The closing bracket pops − first; the full postfix form is A B C D − * E / +, so the operators appear in the order −, *, /, +.
+REF: CUET PG CS: Data Structures
+
+Q: A circular queue uses an array with indices 0 to 7. front holds the index of the first element and rear the index of the last element. If front = 5 and rear = 2, how many elements are in the queue?
+A) 3
+B) 5
+C) 6
+D) 4
+ANS: C
+EXP: The elements occupy indices 5, 6, 7, 0, 1, 2, which is (2 − 5 + 8) mod 8 + 1 = 6 elements.
+REF: CUET PG CS: Data Structures
+
+Q: The keys 45, 25, 65, 15, 35, 55, 75, 30 are inserted in that order into an empty binary search tree. What is the postorder traversal?
+A) 45, 25, 15, 35, 30, 65, 55, 75
+B) 15, 30, 35, 25, 55, 75, 65, 45
+C) 15, 25, 30, 35, 45, 55, 65, 75
+D) 15, 35, 30, 25, 55, 75, 65, 45
+ANS: B
+EXP: 30 becomes the left child of 35, so the left subtree of 45 gives 15, 30, 35, 25, the right subtree gives 55, 75, 65, and the root 45 comes last.
+REF: CUET PG CS: Data Structures
+
+Q: The keys 50, 20, 70, 10, 30, 25 are inserted in that order into an empty AVL tree, rebalancing after each insertion. Which key is the root at the end?
+A) 20
+B) 30
+C) 25
+D) 50
+ANS: B
+EXP: Inserting 25 (as the left child of 30) makes the left subtree of 50 two levels taller than its right, through the right subtree of its left child, an LR case; the double rotation makes 30 the root with 20 and 50 as children.
+REF: CUET PG CS: Data Structures
+
+Q: A max-heap is stored in an array as [90, 70, 80, 30, 60, 50]. After 85 is inserted, what is the array?
+A) [90, 70, 85, 30, 60, 50, 80]
+B) [90, 85, 80, 70, 60, 50, 30]
+C) [90, 70, 80, 30, 60, 50, 85]
+D) [90, 85, 70, 30, 60, 50, 80]
+ANS: A
+EXP: 85 goes to index 6, whose parent (index 2) holds 80, so they swap; the new parent is 90, so it stops: [90, 70, 85, 30, 60, 50, 80].
+REF: CUET PG CS: Data Structures
+
+Q: Keys 22, 33, 15, 44, 26 are inserted in that order into a hash table of size 11 with h(k) = k mod 11 and linear probing. In which slots do 44 and 26 end up?
+A) 44 in slot 0, 26 in slot 4
+B) 44 in slot 3, 26 in slot 6
+C) 44 in slot 2, 26 in slot 6
+D) 44 in slot 2, 26 in slot 5
+ANS: D
+EXP: 22 takes slot 0, 33 probes to 1, 15 takes 4; 44 hashes to 0 and probes to 2, and 26 hashes to 4 and probes to 5.
+REF: CUET PG CS: Data Structures
+
+Q: Which sorting algorithm has O(n log n) worst-case time and sorts an array in place with O(1) extra space?
+A) Quick sort
+B) Merge sort
+C) Heap sort
+D) Insertion sort
+ANS: C
+EXP: Heap sort is O(n log n) in every case and in place; quick sort degrades to O(n²), merge sort needs O(n) extra space, and insertion sort is O(n²).
+REF: CUET PG CS: Data Structures
+
+Q: A function is defined as f(n) = 1 if n ≤ 1, otherwise f(n) = f(n − 1) + 2 × f(n − 2). What is f(6)?
+A) 21
+B) 85
+C) 43
+D) 42
+ANS: C
+EXP: Building up: f(2) = 3, f(3) = 5, f(4) = 11, f(5) = 21, f(6) = 21 + 2 × 11 = 43.
+REF: CUET PG CS: Data Structures
+
+Q: Procedure P(x, y) executes x = x + y; then y = x − y. Variable a holds 5 and the call P(a, a) is made with both parameters passed by reference. What is the value of a afterwards?
+A) 10
+B) 0
+C) 5
+D) 15
+ANS: B
+EXP: Both x and y refer to a: the first statement makes a = 10, and the second sets a = 10 − 10 = 0.
+REF: CUET PG CS: Data Structures
+
+Q: A simple undirected graph has 9 edges and every vertex has degree 3. How many vertices does it have?
+A) 6
+B) 9
+C) 3
+D) 18
+ANS: A
+EXP: The sum of the degrees is twice the number of edges, so 3V = 18 and V = 6.
+REF: CUET PG CS: Data Structures

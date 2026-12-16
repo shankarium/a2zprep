@@ -1,0 +1,41 @@
+# GATE CS Mock 1: Computer Science and IT, 2-mark NAT (8)
+
+Q: The number of integer solutions of x1 + x2 + x3 = 15 with x1 ≥ 2, x2 ≥ 0 and 0 ≤ x3 ≤ 5 is ____.
+ANS: 69
+EXP: Put y = x1 − 2 to get y + x2 + x3 = 13 with all variables non-negative: C(15, 2) = 105 solutions. Those with x3 ≥ 6 number C(9, 2) = 36, leaving 105 − 36 = 69.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: The 32-bit pattern C1480000 (hexadecimal) is an IEEE 754 single-precision number. Its decimal value is ____.
+ANS: -12.5
+EXP: The sign bit is 1, the exponent field is 1000 0010 = 130 (power 2³), and the fraction .1001 gives 1.5625. The value is −1.5625 × 8 = −12.5.
+REF: GATE CS: Digital Logic
+
+Q: A processor has 64 general-purpose registers and 45 distinct opcodes. Every instruction is 32 bits long and contains an opcode field of the minimum possible width, two register fields and a signed immediate field in 2's complement that uses all the remaining bits. The most negative value the immediate field can hold is ____.
+ANS: -8192
+EXP: The opcode needs 6 bits (2⁶ = 64 ≥ 45) and each register field 6 bits, leaving 32 − 18 = 14 bits. A 14-bit 2's complement field ranges down to −2¹³ = −8192.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: An undirected weighted graph has vertices P, Q, R, S, T, U and edges P–Q 7, P–R 3, Q–R 4, Q–S 2, R–S 6, R–T 9, S–T 5, S–U 8, T–U 1, Q–U 10. The total weight of its minimum spanning tree is ____.
+ANS: 15
+EXP: Kruskal's algorithm accepts T–U 1, Q–S 2, P–R 3, Q–R 4 and S–T 5, which connect all six vertices. Their total is 1 + 2 + 3 + 4 + 5 = 15.
+REF: GATE CS: Algorithms
+
+Q: A syntax-directed definition has E as the start symbol: E → E1 * T { E.val = E1.val − T.val } | T { E.val = T.val }; T → T1 + F { T.val = T1.val × F.val } | F { T.val = F.val }; F → num { F.val = num.value }. The input 8 * 3 + 2 * 4 is parsed with this grammar. The value of E.val at the root is ____.
+ANS: -2
+EXP: In this grammar + binds tighter than *, and both are left associative, so the input groups as (8 * (3 + 2)) * 4. The inner T gives 3 × 2 = 6, then 8 − 6 = 2, and finally 2 − 4 = −2.
+REF: GATE CS: Compiler Design
+
+Q: Four processes arrive at a CPU as follows (arrival time, burst time in ms): P1 (0, 7), P2 (1, 4), P3 (3, 1), P4 (5, 3). Under shortest-remaining-time-first scheduling, the average waiting time in ms is ____.
+ANS: 2.5
+EXP: The schedule is P1 0–1, P2 1–3, P3 3–4, P2 4–6, P4 6–9 and P1 9–15. Waiting times are 8, 1, 0 and 1 ms, which average 10/4 = 2.5 ms.
+REF: GATE CS: Operating System
+
+Q: Relation R(A, B, C, D, E) has the functional dependencies AB → C, C → D, D → A and B → E. The number of candidate keys of R is ____.
+ANS: 3
+EXP: B appears on no right side, so it is in every key, but B⁺ = BE only. AB, BC and BD each have closure ABCDE and none has a proper subset that is a key, so there are 3 candidate keys.
+REF: GATE CS: Databases
+
+Q: A CSMA/CD bus network is 2 km long, the signal speed is 2 × 10⁸ m/s and the data rate is 100 Mbps. The minimum frame size, in bytes, needed to guarantee collision detection is ____.
+ANS: 250
+EXP: The propagation delay is 2000/(2 × 10⁸) s = 10 µs. The minimum frame must last 2 × 10 µs, which is 2 × 10⁻⁵ × 10⁸ = 2000 bits = 250 bytes.
+REF: GATE CS: Computer Networks

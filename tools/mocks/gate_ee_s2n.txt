@@ -1,0 +1,41 @@
+# GATE EE Mock 1: Subject, Two-mark NAT (8)
+
+Q: A 2 × 2 matrix A has first row (5, 4) and second row (1, 2). The trace of A³ is ____.
+ANS: 217
+EXP: The eigenvalues satisfy λ² − 7λ + 6 = 0, so λ = 1 and 6. The eigenvalues of A³ are 1 and 216, and the trace is their sum, 217.
+REF: GATE EE: Engineering Mathematics
+
+Q: A continuous random variable X has probability density f(x) = kx² for 0 ≤ x ≤ 3 and zero elsewhere. The mean of X is ____.
+ANS: 2.25
+EXP: ∫kx² dx from 0 to 3 = 9k = 1 gives k = 1/9. Mean = ∫x³/9 dx from 0 to 3 = (81/4)/9 = 2.25.
+REF: GATE EE: Engineering Mathematics
+
+Q: The positive terminal of a 24 V DC source is connected through a 4 Ω resistor and a closed switch to node A; the source's negative terminal is ground. From node A to ground there are two branches: a 12 Ω resistor, and a 2 H inductor in series with a 6 Ω resistor. The circuit has been in steady state for a long time when the switch is opened at t = 0, disconnecting the source and the 4 Ω resistor from node A. The magnitude of the voltage (in V) across the 12 Ω resistor at t = 0⁺ is ____.
+ANS: 24
+EXP: Before switching, 12 || 6 = 4 Ω gives a source current of 24/8 = 3 A, node A at 12 V and an inductor current of 12/6 = 2 A. That 2 A cannot change instantly and must now flow through the 12 Ω resistor, giving 2 × 12 = 24 V (with reversed polarity).
+REF: GATE EE: Electric Circuits
+
+Q: A three-phase induction motor takes 25 kW from the supply. Its stator losses are 1 kW, it runs at a slip of 4%, and its friction and windage loss is 0.4 kW. The shaft output power (in kW) is ____.
+ANS: 22.64
+EXP: Air-gap power = 25 − 1 = 24 kW. Rotor copper loss = 0.04 × 24 = 0.96 kW, so developed power = 23.04 kW and shaft output = 23.04 − 0.4 = 22.64 kW.
+REF: GATE EE: Electrical Machines
+
+Q: A three-bus system has lines between buses 1 and 2 (series impedance j0.2 pu), buses 2 and 3 (series impedance j0.25 pu) and buses 1 and 3 (series impedance j0.5 pu). Only the line between buses 2 and 3 has shunt charging, with a total susceptance of 0.04 pu split equally between its two ends. The imaginary part (in pu) of the diagonal element Y₂₂ of the bus admittance matrix is ____.
+ANS: -8.98
+EXP: Y₂₂ = 1/(j0.2) + 1/(j0.25) + j0.02 = −j5 − j4 + j0.02 = −j8.98 pu.
+REF: GATE EE: Power Systems
+
+Q: A unity negative-feedback system has open-loop transfer function G(s) = K/(s(s + 6)). The value of K that gives a closed-loop damping ratio of 0.6 is ____.
+ANS: 25
+EXP: The characteristic equation is s² + 6s + K = 0, so ωₙ² = K and 2ζωₙ = 6. With ζ = 0.6, ωₙ = 5 rad/s and K = 25.
+REF: GATE EE: Control Systems
+
+Q: A zener regulator has a 20 V DC supply, a 200 Ω series resistor and a 12 V zener diode, and feeds a 600 Ω load connected across the zener. Assuming an ideal zener in breakdown, the zener current (in mA) is ____.
+ANS: 20
+EXP: Series current = (20 − 12)/200 = 40 mA and load current = 12/600 = 20 mA. The zener carries the difference, 20 mA.
+REF: GATE EE: Analog and Digital Electronics
+
+Q: An ideal buck-boost converter in continuous conduction has an input of 36 V and a duty ratio of 0.6, and feeds a 9 Ω resistive load. The average inductor current (in A) is ____.
+ANS: 15
+EXP: |V_o| = 36 × 0.6/0.4 = 54 V, so I_o = 54/9 = 6 A. The average inductor current is I_o/(1 − D) = 6/0.4 = 15 A.
+REF: GATE EE: Power Electronics

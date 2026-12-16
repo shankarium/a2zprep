@@ -1,0 +1,41 @@
+# GATE EC Mock 1: Electronics and Communication, Two-Mark Numerical Answer (8)
+
+Q: A binary source sends 0 with probability 0.8 and 1 with probability 0.2. The channel flips each transmitted bit independently with probability 0.2. Given that a 1 is received, the probability that a 1 was actually sent is ____.
+ANS: 0.5
+EXP: P(receive 1) = 0.2 × 0.8 + 0.8 × 0.2 = 0.32. By Bayes' rule, P(sent 1 | received 1) = 0.16/0.32 = 0.5.
+REF: GATE EC: Engineering Mathematics
+
+Q: The function f(x, y) = x³ + y³ − 3xy has stationary points at (0, 0) and (1, 1). The value of f at its local minimum is ____.
+ANS: -1
+EXP: At (1, 1), fₓₓ = 6, f_yy = 6 and fₓy = −3, so D = 36 − 9 > 0 with fₓₓ > 0, which is a minimum. f(1, 1) = 1 + 1 − 3 = −1. (0, 0) is a saddle point.
+REF: GATE EC: Engineering Mathematics
+
+Q: A network has four nodes A, B, C and D, with resistors A–B 10 Ω, A–C 20 Ω, B–C 10 Ω, B–D 20 Ω and C–D 10 Ω. An ideal 28 V DC source is connected with its positive terminal at A and its negative terminal at D. The current (in amperes) supplied by the source is ____.
+ANS: 2
+EXP: Converting the delta A–B–C to a star gives arms of 5 Ω (A), 2.5 Ω (B) and 5 Ω (C). The resistance is 5 + (2.5 + 20) ∥ (5 + 10) = 5 + 9 = 14 Ω, so the current is 28/14 = 2 A.
+REF: GATE EC: Networks
+
+Q: The signal x(t) = 1 + 2cos(100πt) + cos(300πt), with t in seconds, is passed through an ideal low-pass filter with gain 2 and cut-off frequency 100 Hz. The average power of the output signal is ____.
+ANS: 12
+EXP: The DC and 50 Hz terms pass and the 150 Hz term is removed. The output 2 + 4cos(100πt) has power 2² + 4²/2 = 4 + 8 = 12.
+REF: GATE EC: Signals and Systems
+
+Q: An abrupt silicon p-n junction has N_A = 10¹⁷ cm⁻³ on the p side and N_D = 10¹⁶ cm⁻³ on the n side. Take nᵢ = 10¹⁰ cm⁻³ and the thermal voltage V_T = 0.026 V. The built-in potential (in mV, rounded to the nearest integer) is ____.
+ANS: 778
+EXP: V_bi = V_T ln(N_A N_D/nᵢ²) = 0.026 × ln(10¹³) = 0.026 × 29.93 ≈ 0.778 V, which is 778 mV.
+REF: GATE EC: Electronic Devices
+
+Q: An op-amp has DC open-loop gain 10⁵ and a single dominant pole at 10 Hz. It is used as a non-inverting amplifier with feedback factor 1/20 (ideal closed-loop gain 20). The −3 dB bandwidth of the amplifier (in kHz, rounded to the nearest integer) is ____.
+ANS: 50
+EXP: Feedback moves the pole up by (1 + A₀β) = 1 + 10⁵/20 = 5001, so the bandwidth is 10 × 5001 = 50 010 Hz, about 50 kHz. This equals the gain-bandwidth product of 1 MHz divided by 20.
+REF: GATE EC: Analog Circuits
+
+Q: An unforced system has state equations ẋ₁ = x₂ and ẋ₂ = −2x₁ − 3x₂, with initial state x₁(0) = 1 and x₂(0) = 0. The value of x₁ at t = ln 2 seconds is ____.
+ANS: 0.75
+EXP: The eigenvalues are −1 and −2. Using the initial conditions, x₁(t) = 2e^(−t) − e^(−2t). At t = ln 2 this is 2 × 0.5 − 0.25 = 0.75.
+REF: GATE EC: Control Systems
+
+Q: A uniform plane wave in air strikes a lossless, non-magnetic dielectric with relative permittivity 9 at normal incidence. The percentage of the incident power transmitted into the dielectric is ____.
+ANS: 75
+EXP: η₂ = η₀/3, so Γ = (1/3 − 1)/(1/3 + 1) = −0.5. The reflected fraction is 0.25 and the transmitted fraction is 0.75, which is 75%.
+REF: GATE EC: Electromagnetics

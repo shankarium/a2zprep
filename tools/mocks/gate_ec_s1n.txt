@@ -1,0 +1,36 @@
+# GATE EC Mock 1: Electronics and Communication, One-Mark Numerical Answer (7)
+
+Q: The value of the double integral of (x + y) over the triangular region 0 ≤ y ≤ x, 0 ≤ x ≤ 1 is ____.
+ANS: 0.5
+EXP: The inner integral over y from 0 to x gives x² + x²/2 = 1.5x². Integrating 1.5x² from 0 to 1 gives 0.5.
+REF: GATE EC: Engineering Mathematics
+
+Q: A 12 V ideal DC source with a 4 Ω series resistor feeds a 12 Ω resistor connected across terminals a and b. A variable load resistor is then connected across a and b. The maximum power (in watts) that can be delivered to the load is ____.
+ANS: 6.75
+EXP: The open-circuit voltage is 12 × 12/16 = 9 V and R_th = 4 ∥ 12 = 3 Ω. So P_max = 9²/(4 × 3) = 6.75 W.
+REF: GATE EC: Networks
+
+Q: A discrete-time LTI system has impulse response h[0] = 1, h[1] = −1, h[2] = 2 and h[n] = 0 otherwise. The input is x[0] = 1, x[1] = 2, x[2] = 3 and x[n] = 0 otherwise. The output sample y[2] is ____.
+ANS: 3
+EXP: y[2] = x[0]h[2] + x[1]h[1] + x[2]h[0] = 2 − 2 + 3 = 3.
+REF: GATE EC: Signals and Systems
+
+Q: A BJT in the active region has collector current 1.3 mA. Taking the thermal voltage V_T = 26 mV, its small-signal transconductance (in mA/V) is ____.
+ANS: 50
+EXP: gₘ = I_C/V_T = 1.3 mA / 26 mV = 0.05 A/V = 50 mA/V.
+REF: GATE EC: Analog Circuits
+
+Q: A 10-bit binary-weighted DAC gives an output of 10 mV per LSB, so the output is 10 mV times the input code. For the input 1010010110 (most significant bit first), the output voltage (in volts) is ____.
+ANS: 6.62
+EXP: 1010010110 in binary is 512 + 128 + 16 + 4 + 2 = 662, and 662 × 10 mV = 6.62 V.
+REF: GATE EC: Digital Circuits
+
+Q: A unity-feedback control system has closed-loop transfer function T(s) = 25/(s² + 6s + 25). The damping ratio of the system is ____.
+ANS: 0.6
+EXP: Comparing with ωₙ²/(s² + 2ζωₙs + ωₙ²) gives ωₙ = 5 rad/s and 2ζωₙ = 6. So ζ = 6/10 = 0.6.
+REF: GATE EC: Control Systems
+
+Q: A discrete memoryless source emits four symbols with probabilities 1/2, 1/4, 1/8 and 1/8. The entropy of the source (in bits per symbol) is ____.
+ANS: 1.75
+EXP: H = 0.5 × 1 + 0.25 × 2 + 2 × 0.125 × 3 = 0.5 + 0.5 + 0.75 = 1.75 bits per symbol.
+REF: GATE EC: Communications

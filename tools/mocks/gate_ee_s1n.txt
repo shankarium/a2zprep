@@ -1,0 +1,36 @@
+# GATE EE Mock 1: Subject, One-mark NAT (7)
+
+Q: A factory has two machines. Machine M1 makes 60% of the output with a defect rate of 2%, and machine M2 makes the remaining 40% with a defect rate of 5%. The probability (in percent) that an item picked at random from the total output is defective is ____.
+ANS: 3.2
+EXP: By total probability, P(defective) = 0.6 × 0.02 + 0.4 × 0.05 = 0.012 + 0.020 = 0.032, that is 3.2%.
+REF: GATE EE: Engineering Mathematics
+
+Q: The positive terminal of a 30 V DC source is connected to node X through a 6 Ω resistor and its negative terminal is grounded. A 3 Ω resistor is connected from node X to ground. A variable load resistor is connected from node X to ground. The maximum power (in W) that can be delivered to the load is ____.
+ANS: 12.5
+EXP: Seen from node X, V_th = 30 × 3/9 = 10 V and R_th = 6 || 3 = 2 Ω. P_max = V_th²/(4R_th) = 100/8 = 12.5 W.
+REF: GATE EE: Electric Circuits
+
+Q: The RMS value (in V) of the periodic voltage v(t) = 3 + 4√2 sin(314t) V is ____.
+ANS: 5
+EXP: The DC part contributes 3² = 9 and the sinusoid of peak 4√2 has RMS 4, contributing 16. RMS = √(9 + 16) = 5 V.
+REF: GATE EE: Signals and Systems
+
+Q: A 220 V DC shunt motor has an armature resistance of 0.5 Ω. It runs at 1000 rpm while drawing an armature current of 40 A. If the load is reduced so that the armature current becomes 20 A with the field current unchanged, the new speed (in rpm) is ____.
+ANS: 1050
+EXP: E_b1 = 220 − 40 × 0.5 = 200 V and E_b2 = 220 − 20 × 0.5 = 210 V. With constant flux, N₂ = 1000 × 210/200 = 1050 rpm.
+REF: GATE EE: Electrical Machines
+
+Q: A 50 MVA, 11 kV generator with subtransient reactance 0.25 pu is on no load at rated voltage when a bolted three-phase fault occurs at its terminals. The fault level (in MVA) is ____.
+ANS: 200
+EXP: Fault MVA = base MVA/X_pu = 50/0.25 = 200 MVA, since the prefault voltage is 1 pu.
+REF: GATE EE: Power Systems
+
+Q: An ideal op-amp is used as an inverting summing amplifier with a feedback resistor of 40 kΩ. Input V₁ = 0.5 V is applied through 10 kΩ and input V₂ = −0.2 V through 20 kΩ, both to the inverting input; the non-inverting input is grounded. The output voltage (in V) is ____.
+ANS: -1.6
+EXP: V_o = −(40/10 × 0.5 + 40/20 × (−0.2)) = −(2 − 0.4) = −1.6 V.
+REF: GATE EE: Analog and Digital Electronics
+
+Q: A single-phase fully controlled thyristor bridge is fed from a 230 V (RMS), 50 Hz supply and drives a highly inductive load with continuous, ripple-free current. At a firing angle of 45°, the average output voltage (in V, rounded to the nearest integer) is ____.
+ANS: 146
+EXP: V_o = (2Vₘ/π) cos α = (2 × 325.27/π) × 0.7071 ≈ 146.4 V, which rounds to 146 V.
+REF: GATE EE: Power Electronics

@@ -1,0 +1,169 @@
+# GATE CS Mock 1: Computer Science and IT, 1-mark MCQ (18)
+
+Q: Which one of the following propositional formulas is a tautology?
+A) (q → p) → (p → q)
+B) (p ∧ q) → ¬p
+C) (p → q) ∨ (q → p)
+D) (p ∨ q) → (p ∧ q)
+ANS: C
+EXP: If p → q is false then p is true and q is false, which makes q → p true, so the disjunction is true in every row. The other three fail at p = 1, q = 0, at p = q = 1, and at p = 1, q = 0 respectively.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A 3 × 3 real matrix A has eigenvalues 2, 3 and −1. What is the determinant of A² − 2A + I?
+A) 16
+B) 0
+C) 36
+D) 4
+ANS: A
+EXP: A² − 2A + I = (A − I)², whose eigenvalues are (λ − 1)² = 1, 4 and 4. The determinant is the product of the eigenvalues, 1 × 4 × 4 = 16.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: The Boolean function F(A, B, C) = Σm(0, 2, 4, 5, 6), with A as the most significant bit, has which minimal sum-of-products form?
+A) A′C′ + AB
+B) C′ + A′B
+C) B′ + AC′
+D) C′ + AB′
+ANS: D
+EXP: Minterms 0, 2, 4 and 6 are exactly the cells with C = 0, giving C′. Minterm 5 (101) pairs with minterm 4 (100) to give AB′, so F = C′ + AB′.
+REF: GATE CS: Digital Logic
+
+Q: In a classic 5-stage instruction pipeline, operand forwarding (bypassing) is mainly used to reduce stalls caused by
+A) structural hazards on a single shared memory port
+B) read-after-write data dependences between nearby instructions
+C) mispredicted conditional branches
+D) instruction-cache misses during fetch
+ANS: B
+EXP: Forwarding passes a result from a later pipeline stage straight to the ALU input of a following instruction that needs it, so a true (RAW) dependence need not wait for write-back. It does not help with resource conflicts, branches or cache misses.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: In which method of I/O transfer does the CPU repeatedly read a device's status register until the device reports that it is ready?
+A) Direct memory access
+B) Interrupt-driven I/O
+C) Programmed I/O
+D) Memory interleaving
+ANS: C
+EXP: Programmed I/O makes the CPU poll the status flag in a loop. With interrupts the device signals the CPU, and with DMA a controller moves the data without the CPU.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: What does the following C fragment print?
+int x = 5;
+int *p = &x;
+*p = *p * 2 + 1;
+int y = (*p)++;
+printf("%d %d", x, y);
+A) 12 11
+B) 11 11
+C) 12 12
+D) 11 12
+ANS: A
+EXP: The third line sets x to 5 × 2 + 1 = 11. The post-increment (*p)++ stores the old value 11 in y and then makes x equal to 12, so the output is 12 11.
+REF: GATE CS: Programming and Data Structures
+
+Q: Taking the height of a single-node tree as 0, what is the minimum number of nodes in an AVL tree of height 4?
+A) 15
+B) 9
+C) 16
+D) 12
+ANS: D
+EXP: The minimum node count obeys N(h) = N(h − 1) + N(h − 2) + 1 with N(0) = 1 and N(1) = 2. This gives 4, 7 and then N(4) = 7 + 4 + 1 = 12.
+REF: GATE CS: Programming and Data Structures
+
+Q: The recurrence T(n) = 4T(n/2) + n², with T(1) = 1, has which solution?
+A) Θ(n^2)
+B) Θ(n^2 log n)
+C) Θ(n^3)
+D) Θ(n log n)
+ANS: B
+EXP: Here log₂4 = 2 and f(n) = n^2, which is the balanced case of the master theorem. So T(n) = Θ(n^2 log n).
+REF: GATE CS: Algorithms
+
+Q: Which one of the following sorting algorithms is NOT stable in its standard array implementation?
+A) Insertion sort
+B) Merge sort
+C) Heap sort
+D) Counting sort
+ANS: C
+EXP: Heap sort moves the maximum to the end by long-distance swaps, so equal keys can change their relative order. Insertion sort, merge sort and counting sort keep equal keys in their original order.
+REF: GATE CS: Algorithms
+
+Q: Over the alphabet {a, b}, #a(w) and #b(w) denote the numbers of a's and b's in w. Which one of the following languages is NOT regular?
+A) {w : #a(w) = #b(w)}
+B) {w : #a(w) − #b(w) is divisible by 3}
+C) {aᵐbⁿ : m + n is even}
+D) {aᵐbⁿ : m ≥ 2 and n ≤ 5}
+ANS: A
+EXP: Equal counts of a's and b's need an unbounded counter, and the pumping lemma applied to aᵖbᵖ rules out a DFA. The other three need only a count modulo 3, a parity bit, or a bounded count.
+REF: GATE CS: Theory of Computation
+
+Q: What is the number of states in the minimal DFA that accepts all binary strings containing 101 as a substring?
+A) 3
+B) 4
+C) 5
+D) 6
+ANS: B
+EXP: The DFA must remember the longest useful suffix seen so far: none, "1", "10", or "101 already found" (an accepting trap state). These four classes are pairwise distinguishable, so 4 states are needed.
+REF: GATE CS: Theory of Computation
+
+Q: A C compiler reports an error because a program adds an int to a variable of a structure type. In which phase is this error detected?
+A) Lexical analysis
+B) Syntax analysis
+C) Code optimisation
+D) Semantic analysis
+ANS: D
+EXP: The statement is grammatically well-formed, so the parser accepts it. Type checking, which finds that + is not defined for a structure operand, is part of semantic analysis.
+REF: GATE CS: Compiler Design
+
+Q: How many tokens does a C lexical analyser produce for the statement below?
+if (x >= 10) y += x * 2;
+A) 10
+B) 14
+C) 12
+D) 11
+ANS: C
+EXP: The tokens are if, (, x, >=, 10, ), y, +=, x, *, 2 and ;. The operators >= and += are single tokens, which gives 12.
+REF: GATE CS: Compiler Design
+
+Q: Which one of the following is NOT one of the four necessary conditions for a deadlock?
+A) Bounded waiting
+B) Circular wait
+C) Hold and wait
+D) No preemption
+ANS: A
+EXP: The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Bounded waiting is a requirement for a correct critical-section solution, not a deadlock condition.
+REF: GATE CS: Operating System
+
+Q: Two threads belong to the same process. Which one of the following do they share?
+A) Stack
+B) Program counter
+C) Register set
+D) Heap
+ANS: D
+EXP: Threads of one process share the code, global data, heap and open files. Each thread keeps its own stack, program counter and registers.
+REF: GATE CS: Operating System
+
+Q: Relation R(A, B, C, D) has the functional dependencies A → B, B → C and C → D. What is the highest normal form that R satisfies?
+A) 1NF
+B) 2NF
+C) 3NF
+D) BCNF
+ANS: B
+EXP: A is the only candidate key, and a single-attribute key rules out partial dependencies, so R is in 2NF. B → C has a non-key left side and a non-prime right side, so R is not in 3NF.
+REF: GATE CS: Databases
+
+Q: Table T has a single column x whose four rows hold 3, NULL, 5 and 3. What does SELECT COUNT(*), COUNT(x), COUNT(DISTINCT x) FROM T return?
+A) 4, 4, 3
+B) 3, 3, 2
+C) 4, 3, 2
+D) 4, 3, 3
+ANS: C
+EXP: COUNT(*) counts all 4 rows. COUNT(x) skips the NULL and gives 3, and COUNT(DISTINCT x) counts the distinct non-NULL values 3 and 5, giving 2.
+REF: GATE CS: Databases
+
+Q: A host uses the Address Resolution Protocol (ARP) to find
+A) the IPv4 address of a host from its domain name
+B) the MAC address that belongs to a known IPv4 address on the same network
+C) its own IPv4 address from a server at boot time
+D) the next-hop route to a remote network
+ANS: B
+EXP: ARP broadcasts a query for an IPv4 address on the local network and the owner replies with its MAC address. Name lookup is done by DNS and address assignment by DHCP.
+REF: GATE CS: Computer Networks

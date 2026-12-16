@@ -1,0 +1,36 @@
+# GATE ME Mock 1: Mechanical Engineering, 1-mark NAT (7)
+
+Q: The integral ∫ (x³ − x + 1) dx from x = 0 to x = 2 is estimated by Simpson's 1/3 rule using two equal sub-intervals (step h = 1). The estimated value is ____.
+ANS: 4
+EXP: f(0) = 1, f(1) = 1, f(2) = 7, so the estimate is (1/3)(1 + 4 × 1 + 7) = 4. This equals the exact value because Simpson's rule is exact for cubics.
+REF: GATE ME: Engineering Mathematics
+
+Q: Oil flows steadily through a long straight pipe with a Reynolds number of 1600. The Darcy friction factor for this flow is ____.
+ANS: 0.04
+EXP: Re = 1600 is laminar, so the Darcy friction factor is f = 64/Re = 64/1600 = 0.04.
+REF: GATE ME: Fluid Mechanics
+
+Q: A furnace wall of area 4 m² has an inner brick layer 0.2 m thick (thermal conductivity 0.8 W/m·K) and an outer insulation layer 0.05 m thick (thermal conductivity 0.05 W/m·K), in perfect contact. The inner face of the brick is at 120 °C and the outer face of the insulation at 20 °C. Assuming steady one-dimensional conduction, the heat flow through the wall, in W, is ____.
+ANS: 320
+EXP: Brick resistance = 0.2/(0.8 × 4) = 0.0625 K/W and insulation resistance = 0.05/(0.05 × 4) = 0.25 K/W; Q = 100/0.3125 = 320 W.
+REF: GATE ME: Heat Transfer
+
+Q: A rigid, closed steel tank holds 2 kg of air, treated as an ideal gas with constant cv = 0.718 kJ/kg·K. The air is heated from 300 K to 400 K. The heat supplied, in kJ, is ____.
+ANS: 143.6
+EXP: A rigid tank does no boundary work, so Q = ΔU = m cv ΔT = 2 × 0.718 × 100 = 143.6 kJ.
+REF: GATE ME: Thermodynamics
+
+Q: A shielded metal arc weld is laid at an arc voltage of 25 V and a current of 200 A, with a travel speed of 5 mm/s. If 80% of the arc power reaches the workpiece, the net heat input per unit length of weld, in J/mm, is ____.
+ANS: 800
+EXP: Net heat input = ηVI/v = 0.8 × 25 × 200/5 = 800 J/mm.
+REF: GATE ME: Casting, Forming and Joining
+
+Q: For a carbide tool turning a steel shaft, Taylor's tool life equation is V T^0.25 = 200, with V in m/min and T in minutes. At a cutting speed of 100 m/min, the tool life in minutes is ____.
+ANS: 16
+EXP: T = (200/100)^(1/0.25) = 2⁴ = 16 minutes.
+REF: GATE ME: Machining and Machine Tools
+
+Q: A workshop uses 12 000 bearings a year. Each order costs Rs 200 to place, and holding one bearing in stock costs Rs 30 per year. The economic order quantity, in units, is ____.
+ANS: 400
+EXP: EOQ = √(2DS/H) = √(2 × 12 000 × 200/30) = √160 000 = 400 units.
+REF: GATE ME: Production Planning and Control

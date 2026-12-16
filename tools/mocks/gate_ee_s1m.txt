@@ -1,0 +1,163 @@
+# GATE EE Mock 1: Subject, One-mark MCQ (18)
+
+Q: A 3 × 3 matrix A has first row (3, 0, 0), second row (2, −1, 0) and third row (5, 4, 2). The determinant of the matrix 2A⁻¹ is:
+A) −1/3
+B) −48
+C) −4/3
+D) −1/48
+ANS: C
+EXP: A is lower triangular, so det(A) = 3 × (−1) × 2 = −6 and det(A⁻¹) = −1/6. For a 3 × 3 matrix, det(2A⁻¹) = 2³ × (−1/6) = −4/3.
+REF: GATE EE: Engineering Mathematics
+
+Q: The residue of f(z) = e^(2z)/(z − 1)² at its pole z = 1 is:
+A) 2e²
+B) e²
+C) e²/2
+D) 4e²
+ANS: A
+EXP: z = 1 is a pole of order 2, so the residue is the first derivative of (z − 1)²f(z) = e^(2z) at z = 1, which is 2e^(2z) evaluated at 1 = 2e².
+REF: GATE EE: Engineering Mathematics
+
+Q: A two-port T network has a 2 Ω resistor in series between input terminal 1 and a central node, a 3 Ω resistor in series between the central node and output terminal 2, and a 5 Ω resistor from the central node to the common return line. The short-circuit admittance parameter Y₁₁ of this network is:
+A) 1/7 S
+B) 5/31 S
+C) 7/31 S
+D) 8/31 S
+ANS: D
+EXP: The Z-parameters are Z₁₁ = 2 + 5 = 7, Z₂₂ = 3 + 5 = 8 and Z₁₂ = Z₂₁ = 5 Ω. Y = Z⁻¹, so Y₁₁ = Z₂₂/(Z₁₁Z₂₂ − Z₁₂²) = 8/(56 − 25) = 8/31 S.
+REF: GATE EE: Electric Circuits
+
+Q: A series RLC circuit has R = 10 Ω, L = 0.1 H and C = 10 μF. The quality factor of the circuit at resonance is:
+A) 1
+B) 10
+C) 100
+D) 0.1
+ANS: B
+EXP: ω₀ = 1/√(LC) = 1/√(10⁻⁶) = 1000 rad/s. Q = ω₀L/R = 1000 × 0.1/10 = 10.
+REF: GATE EE: Electric Circuits
+
+Q: A very long straight conductor in air carries a steady current of 10 A. The magnetic flux density at a perpendicular distance of 5 cm from the conductor is:
+A) 126 μT
+B) 20 μT
+C) 80 μT
+D) 40 μT
+ANS: D
+EXP: For an infinite straight wire B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0.05) = 4 × 10⁻⁵ T = 40 μT.
+REF: GATE EE: Electromagnetic Fields
+
+Q: A parallel-plate capacitor has plates of area 0.02 m² separated by 1 mm, and the gap is completely filled with a dielectric of relative permittivity 5. Taking ε₀ = 8.854 × 10⁻¹² F/m and neglecting fringing, its capacitance is about:
+A) 885 pF
+B) 177 pF
+C) 88.5 pF
+D) 4.43 nF
+ANS: A
+EXP: C = ε₀εᵣA/d = 8.854 × 10⁻¹² × 5 × 0.02/10⁻³ = 8.854 × 10⁻¹⁰ F ≈ 885 pF.
+REF: GATE EE: Electromagnetic Fields
+
+Q: The fundamental period of x(t) = 2 cos(100πt) + 3 sin(150πt) is:
+A) 0.02 s
+B) 0.04 s
+C) 0.0133 s
+D) 0.12 s
+ANS: B
+EXP: The two components have frequencies 50 Hz and 75 Hz. Their highest common factor is 25 Hz, so the fundamental period is 1/25 = 0.04 s.
+REF: GATE EE: Signals and Systems
+
+Q: In each system below, x(t) is the input and y(t) the output. Which system is both linear and time-invariant?
+A) y(t) = t·x(t)
+B) y(t) = x(t) + 1
+C) y(t) = ∫ x(τ) dτ, integrated from −∞ to t
+D) y(t) = x(t²)
+ANS: C
+EXP: The running integral is linear and a shift of the input shifts the output by the same amount. Multiplying by t and time-scaling by t² make a system time-varying, and adding a constant breaks linearity.
+REF: GATE EE: Signals and Systems
+
+Q: A 6-pole, 60 Hz, three-phase induction motor runs at 1164 rpm. The frequency of the rotor currents is:
+A) 1.8 Hz
+B) 58.2 Hz
+C) 3.6 Hz
+D) 0.03 Hz
+ANS: A
+EXP: Nₛ = 120 × 60/6 = 1200 rpm, so s = (1200 − 1164)/1200 = 0.03. Rotor frequency = sf = 0.03 × 60 = 1.8 Hz.
+REF: GATE EE: Electrical Machines
+
+Q: A single-phase transformer has a core loss of 400 W and a full-load copper loss of 900 W. Its efficiency is maximum at what fraction of full-load kVA?
+A) 4/9
+B) 1/2
+C) 3/2
+D) 2/3
+ANS: D
+EXP: Maximum efficiency occurs when copper loss equals core loss, at load fraction x = √(400/900) = 2/3.
+REF: GATE EE: Electrical Machines
+
+Q: A 20 MVA, 11 kV generator has a reactance of 0.2 pu on its own rating. On a common base of 100 MVA and 11 kV its reactance is:
+A) 0.04 pu
+B) 1.0 pu
+C) 0.2 pu
+D) 5.0 pu
+ANS: B
+EXP: With the same kV base, Z_new = Z_old × (MVA_new/MVA_old) = 0.2 × 100/20 = 1.0 pu.
+REF: GATE EE: Power Systems
+
+Q: A 400 kV transmission line has a surge impedance of 400 Ω. Its surge impedance loading is:
+A) 1000 MW
+B) 231 MW
+C) 400 MW
+D) 692 MW
+ANS: C
+EXP: SIL = V_L²/Z_c = (400 × 10³)²/400 = 4 × 10⁸ W = 400 MW.
+REF: GATE EE: Power Systems
+
+Q: A unity-feedback system has open-loop transfer function G(s) = 20/(s(s + 4)). The steady-state error for a unit-ramp input is:
+A) 0.2
+B) 0
+C) 5
+D) infinite
+ANS: A
+EXP: The system is type 1 with K_v = lim sG(s) as s → 0 = 20/4 = 5. The ramp error is 1/K_v = 0.2.
+REF: GATE EE: Control Systems
+
+Q: A closed-loop system has transfer function 64/(s² + 8s + 64). The percentage peak overshoot of its unit-step response is about:
+A) 4.3%
+B) 30.9%
+C) 50%
+D) 16.3%
+ANS: D
+EXP: ωₙ = 8 rad/s and 2ζωₙ = 8, so ζ = 0.5. Overshoot = e^(−πζ/√(1−ζ²)) = e^(−1.814) ≈ 0.163, that is 16.3%.
+REF: GATE EE: Control Systems
+
+Q: A PMMC instrument has an internal resistance of 100 Ω and gives full-scale deflection at 1 mA. The series resistance needed to use it as a 0 to 10 V voltmeter is:
+A) 10000 Ω
+B) 9900 Ω
+C) 10100 Ω
+D) 9.9 Ω
+ANS: B
+EXP: Total resistance at full scale must be 10 V/1 mA = 10000 Ω, so the series multiplier is 10000 − 100 = 9900 Ω.
+REF: GATE EE: Electrical and Electronic Measurements
+
+Q: In the two-wattmeter method on a balanced three-phase load, the wattmeters read 3 kW and 1 kW. The power factor of the load is about:
+A) 0.866
+B) 0.500
+C) 0.756
+D) 0.655
+ANS: C
+EXP: tan φ = √3(W₁ − W₂)/(W₁ + W₂) = √3 × 2/4 = 0.866, so φ ≈ 40.9° and cos φ ≈ 0.756.
+REF: GATE EE: Electrical and Electronic Measurements
+
+Q: The minimal sum-of-products form of F(A, B, C) = Σm(1, 3, 5, 6, 7), with A as the most significant bit, is:
+A) A + BC
+B) C + AB
+C) AC + B
+D) ABC + C′
+ANS: B
+EXP: Minterms 1, 3, 5 and 7 all have C = 1 and form the group C; minterms 6 and 7 form AB. So F = C + AB.
+REF: GATE EE: Analog and Digital Electronics
+
+Q: An ideal boost converter operating in continuous conduction has an input of 24 V and a duty ratio of 0.6. Its output voltage is:
+A) 14.4 V
+B) 36 V
+C) 40 V
+D) 60 V
+ANS: D
+EXP: For a boost converter V_o = V_in/(1 − D) = 24/0.4 = 60 V.
+REF: GATE EE: Power Electronics

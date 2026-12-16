@@ -1,0 +1,219 @@
+# GATE CS Mock 1: Computer Science and IT, 2-mark MCQ (22)
+
+Q: A factory has three machines M1, M2 and M3 that make 50%, 30% and 20% of its output. Their defect rates are 2%, 3% and 5% respectively. An item picked at random is found to be defective. What is the probability that it was made by M3?
+A) 10/29
+B) 9/29
+C) 1/5
+D) 2/7
+ANS: A
+EXP: P(defective) = 0.5 × 0.02 + 0.3 × 0.03 + 0.2 × 0.05 = 0.029. By Bayes' theorem P(M3 | defective) = 0.010/0.029 = 10/29.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: Consider the system x + y + z = 3, x + 2y + 3z = 6, x + 3y + kz = m in the real unknowns x, y, z. The system has infinitely many solutions exactly when
+A) k = 5 and m takes any value other than 9
+B) k takes any value other than 5, whatever m is
+C) k = 5 and m = 9
+D) k = 3 and m = 9
+ANS: C
+EXP: Subtracting rows gives y + 2z = 3 and then (k − 5)z = m − 9. If k ≠ 5 the solution is unique; if k = 5 there are infinitely many solutions when m = 9 and none otherwise.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A simple graph G has 8 vertices: seven of them, v1 to v7, form a cycle (vi is adjacent to vi+1 for i = 1 to 6, and v7 is adjacent to v1), and the eighth vertex h is adjacent to all seven cycle vertices. What is the chromatic number of G?
+A) 3
+B) 4
+C) 5
+D) 2
+ANS: B
+EXP: A cycle of odd length 7 needs 3 colours. The hub h is adjacent to every cycle vertex, so it needs a fourth colour, and 4 colours suffice.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: What is the maximum value of f(x) = x³ − 6x² + 9x + 1 on the closed interval [0, 4]?
+A) 1
+B) 9
+C) 21
+D) 5
+ANS: D
+EXP: f′(x) = 3x² − 12x + 9 = 0 gives x = 1 and x = 3. f(0) = 1, f(1) = 5, f(3) = 1 and f(4) = 5, so the maximum is 5.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A 4-bit Johnson counter has outputs Q3 Q2 Q1 Q0. On each clock pulse Q3 takes the complement of Q0, and each of Q2, Q1, Q0 takes the old value of the flip-flop to its left. Starting from Q3Q2Q1Q0 = 0000, what is the state after 6 clock pulses?
+A) 0011
+B) 0111
+C) 0001
+D) 1100
+ANS: A
+EXP: The states run 0000, 1000, 1100, 1110, 1111, 0111, 0011, so after 6 pulses the counter shows 0011. The counter cycles through 2 × 4 = 8 states.
+REF: GATE CS: Digital Logic
+
+Q: A 5-stage instruction pipeline has stage delays of 3 ns, 5 ns, 4 ns, 6 ns and 2 ns, and each inter-stage latch adds 1 ns. Ignoring all hazards, how long does it take to execute 100 instructions?
+A) 700 ns
+B) 735 ns
+C) 728 ns
+D) 2000 ns
+ANS: C
+EXP: The clock period is the slowest stage plus the latch delay, 6 + 1 = 7 ns. 100 instructions need 5 + 100 − 1 = 104 cycles, which is 104 × 7 = 728 ns.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: A 2-way set-associative cache has 4 sets and uses LRU replacement; main-memory block b maps to set (b mod 4). The cache starts empty, and the following block numbers are referenced in order: 0, 4, 0, 8, 4, 0, 5, 1, 5, 13, 0, 1, 9. How many of these references are misses?
+A) 8
+B) 10
+C) 9
+D) 11
+ANS: B
+EXP: In set 0, the references 0, 4, 8, 4 and 0 (the sixth reference) miss and the third and eleventh references (to 0) hit. In set 1, the second 5 hits while 5, 1, 13, 1 and 9 miss. That makes 5 + 5 = 10 misses.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: Consider the C function below. What value does f(11) return?
+int f(int n) {
+  if (n <= 0) return 1;
+  if (n % 2 == 0) return f(n / 2) + n;
+  return f(n - 1) * 2;
+}
+A) 26
+B) 48
+C) 56
+D) 52
+ANS: D
+EXP: f(1) = 2 × f(0) = 2, f(2) = f(1) + 2 = 4, f(4) = f(2) + 4 = 8, f(5) = 16, f(10) = f(5) + 10 = 26 and f(11) = 2 × 26 = 52.
+REF: GATE CS: Programming and Data Structures
+
+Q: What does the following C program print?
+int g(int x) {
+  static int c = 0;
+  c = c + x;
+  return c;
+}
+int main(void) {
+  int a = g(2);
+  int b = g(a + 1);
+  int c = g(b);
+  printf("%d", a + b + c);
+  return 0;
+}
+A) 17
+B) 8
+C) 15
+D) 12
+ANS: A
+EXP: The static c keeps its value between calls: g(2) gives 2, g(3) gives 5 and g(5) gives 10. The sum is 2 + 5 + 10 = 17.
+REF: GATE CS: Programming and Data Structures
+
+Q: The keys 42, 25, 63, 17, 33, 55, 78, 29, 38, 60 are inserted in this order into an empty binary search tree. Key 25 is then deleted, a node with two children being replaced by its inorder successor. What is the preorder traversal of the resulting tree?
+A) 42, 17, 33, 29, 38, 63, 55, 60, 78
+B) 42, 29, 17, 38, 33, 63, 55, 60, 78
+C) 42, 29, 17, 33, 38, 63, 55, 60, 78
+D) 42, 33, 29, 17, 38, 63, 55, 60, 78
+ANS: C
+EXP: Node 25 has children 17 and 33; its inorder successor is 29, the leftmost node of the right subtree. 29 takes the place of 25 and the leaf 29 is removed, so the preorder is 42, 29, 17, 33, 38, 63, 55, 60, 78.
+REF: GATE CS: Programming and Data Structures
+
+Q: Dijkstra's algorithm is run from source S on a directed graph with these edges and weights: S→A 4, S→B 1, A→C 2, A→D 5, B→A 2, B→D 8, B→E 7, C→D 1, C→E 6, D→E 2. In what order are the vertices finalised (removed from the priority queue)?
+A) S, A, B, C, D, E
+B) S, B, A, C, D, E
+C) S, B, A, D, C, E
+D) S, B, E, A, C, D
+ANS: B
+EXP: The final distances are S 0, B 1, A 3 (via B), C 5, D 6 (via C) and E 8 (via D). Dijkstra finalises vertices in increasing order of distance: S, B, A, C, D, E.
+REF: GATE CS: Algorithms
+
+Q: What is the length of a longest common subsequence of the strings KERNEL and LEARNER?
+A) 3
+B) 5
+C) 2
+D) 4
+ANS: D
+EXP: ERNE is a common subsequence of both strings, and filling the LCS table shows that no common subsequence of length 5 exists. So the LCS length is 4.
+REF: GATE CS: Algorithms
+
+Q: Which regular expression describes exactly the set of binary strings that do not contain two consecutive 1s (here ε is the empty string)?
+A) (0 + 10)*(ε + 1)
+B) (0 + 10)*
+C) (01 + 0)*1*
+D) (1 + 01)*(ε + 0)
+ANS: A
+EXP: Every 1 except possibly a final one must be followed by a 0, which is what blocks of 0 and 10 followed by an optional last 1 express. (0 + 10)* misses the string 1, (01 + 0)*1* allows 011, and (1 + 01)*(ε + 0) allows 11.
+REF: GATE CS: Theory of Computation
+
+Q: L1 is a regular language, and L2 and L3 are context-free languages that are not regular. Which one of the following is necessarily context-free?
+A) The complement of L2
+B) The intersection of L2 and L3
+C) The intersection of L1 and L2
+D) The set difference L1 minus L2
+ANS: C
+EXP: The intersection of a context-free language with a regular language is always context-free. CFLs are not closed under complement or intersection, and L1 − L2 = L1 ∩ (complement of L2) need not be context-free either.
+REF: GATE CS: Theory of Computation
+
+Q: Which one of the following problems is undecidable?
+A) Whether a given context-free grammar generates no string at all
+B) Whether a given string of length 10 is generated by a given context-free grammar
+C) Whether a given DFA accepts infinitely many strings
+D) Whether a given context-free grammar over {a, b} generates every string in {a, b}*
+ANS: D
+EXP: Universality of context-free grammars is undecidable. Emptiness and membership for CFGs, and finiteness for DFAs, all have algorithms.
+REF: GATE CS: Theory of Computation
+
+Q: In the grammar below, S is the start symbol, terminals are a, b, c, d, and ε is the empty string. What is FOLLOW(A)?
+S → A B c | d
+A → a A | ε
+B → b | ε
+A) {b}
+B) {b, c}
+C) {b, c} together with the end marker $
+D) {a, b, c}
+ANS: B
+EXP: In S → A B c, A is followed by B c, and FIRST(B c) = {b, c} because B can derive ε. The rule A → a A adds only FOLLOW(A) to itself, so FOLLOW(A) = {b, c}.
+REF: GATE CS: Compiler Design
+
+Q: A process has 3 page frames, initially empty, and makes the page references 4, 7, 1, 4, 2, 7, 4, 1, 3, 7, 2, 4. How many page faults occur under LRU replacement?
+A) 9
+B) 7
+C) 10
+D) 8
+ANS: C
+EXP: Only the 4th and 7th references (both to page 4) hit; each of the other 10 references finds its page evicted or never loaded. FIFO would give 9 and Optimal 7 on this string.
+REF: GATE CS: Operating System
+
+Q: A system has 4 processes and three resource types X, Y, Z, with Available = (1, 1, 1). Allocation and maximum demand are: <table><tr><th>Process</th><th>Allocation (X, Y, Z)</th><th>Max (X, Y, Z)</th></tr><tr><td>P0</td><td>1, 0, 2</td><td>4, 2, 3</td></tr><tr><td>P1</td><td>2, 1, 1</td><td>3, 2, 2</td></tr><tr><td>P2</td><td>0, 1, 0</td><td>2, 3, 4</td></tr><tr><td>P3</td><td>1, 2, 1</td><td>2, 4, 1</td></tr></table> Which one of the following is a safe sequence?
+A) P1, P3, P0, P2
+B) P3, P1, P0, P2
+C) P1, P3, P2, P0
+D) P0, P1, P2, P3
+ANS: A
+EXP: Need = Max − Allocation gives P0 (3, 2, 1), P1 (1, 1, 1), P2 (2, 2, 4), P3 (1, 2, 0). Only P1 can start; Work then grows to (3, 2, 2), (4, 4, 3) after P3 and (5, 4, 5) after P0, which covers P2. In the other orders P3, P2 or P0 asks for more than Work holds.
+REF: GATE CS: Operating System
+
+Q: Consider the schedule r2(A), r1(B), r3(A), w2(A), w1(A), r3(B), w3(C), r1(C), where ri(X) and wi(X) are a read and a write of item X by transaction Ti. Which statement is correct?
+A) It is conflict equivalent to the serial schedule T1, T2, T3
+B) It is conflict equivalent to the serial schedule T2, T3, T1
+C) It is not conflict serializable
+D) It is conflict equivalent to the serial schedule T3, T2, T1
+ANS: D
+EXP: The conflicts give edges T3 → T2 (r3(A) before w2(A)), T2 → T1 (w2(A) before w1(A)) and T3 → T1 (on A and on C). The precedence graph is acyclic and its only topological order is T3, T2, T1.
+REF: GATE CS: Databases
+
+Q: A B+ tree index is stored in 4096-byte blocks. A search key is 12 bytes and a block pointer is 8 bytes. What is the maximum number of child pointers an internal node can hold?
+A) 204
+B) 205
+C) 206
+D) 341
+ANS: B
+EXP: A node with p pointers holds p − 1 keys, so 8p + 12(p − 1) ≤ 4096, which gives 20p ≤ 4108 and p ≤ 205.4. The largest whole value is 205.
+REF: GATE CS: Databases
+
+Q: A 10 Mbps link has a one-way propagation delay of 20 ms and carries 1000-byte frames using Selective Repeat ARQ. What is the minimum number of bits in the sequence number field that allows full link utilisation?
+A) 6
+B) 8
+C) 7
+D) 5
+ANS: C
+EXP: Transmission time is 8000/10⁷ s = 0.8 ms, so a = 20/0.8 = 25 and the window must be at least 1 + 2a = 51. Selective Repeat allows a window of 2^(k−1), so 2^(k−1) ≥ 51 gives k = 7.
+REF: GATE CS: Computer Networks
+
+Q: The message 1101011 is sent using CRC with generator polynomial x³ + x + 1. What 3-bit remainder is appended to the message?
+A) 011
+B) 101
+C) 100
+D) 110
+ANS: D
+EXP: The generator is 1011. Dividing 1101011000 by 1011 using modulo-2 subtraction leaves remainder 110, so the frame sent is 1101011110.
+REF: GATE CS: Computer Networks

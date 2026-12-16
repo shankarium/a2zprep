@@ -1,0 +1,163 @@
+# GATE ME Mock 1: Mechanical Engineering, 1-mark MCQ (18)
+
+Q: The real part of an analytic function f(z) = u + iv, with z = x + iy, is u(x, y) = x² − y² + 3x. Up to an additive constant, the imaginary part v(x, y) is
+A) xy + 3y
+B) 2xy + 3y
+C) 2xy − 3x
+D) y² − x² + 3y
+ANS: B
+EXP: Cauchy–Riemann gives v_y = uₓ = 2x + 3, so v = 2xy + 3y + g(x); then vₓ = −u_y = 2y forces g′(x) = 0. Hence v = 2xy + 3y.
+REF: GATE ME: Engineering Mathematics
+
+Q: The number of surface defects on a pressed sheet follows a Poisson distribution with a mean of 2 defects per sheet. The probability that a randomly chosen sheet has at most one defect is
+A) 3e⁻²
+B) 2e⁻²
+C) e⁻²
+D) 1 − e⁻²
+ANS: A
+EXP: P(0) + P(1) = e⁻² + 2e⁻² = 3e⁻², about 0.406.
+REF: GATE ME: Engineering Mathematics
+
+Q: A small block rests on a rough plank. The plank is slowly tilted, and the block is on the point of sliding down when the plank makes 25° with the horizontal. The coefficient of static friction between the block and the plank is closest to
+A) 0.42
+B) 0.91
+C) 0.47
+D) 0.25
+ANS: C
+EXP: At impending sliding the plank angle equals the angle of friction, so μ = tan 25° ≈ 0.47.
+REF: GATE ME: Engineering Mechanics
+
+Q: At a point in a loaded plate the plane-stress components are σx = 80 MPa (tensile), σy = 20 MPa (tensile) and τxy = 40 MPa. The maximum in-plane shear stress at the point is
+A) 30 MPa
+B) 40 MPa
+C) 70 MPa
+D) 50 MPa
+ANS: D
+EXP: τmax = √(((80 − 20)/2)² + 40²) = √(900 + 1600) = 50 MPa, the radius of Mohr's circle.
+REF: GATE ME: Mechanics of Materials
+
+Q: A thin cylindrical air receiver has an inner diameter of 1.2 m and a wall thickness of 10 mm. Under an internal pressure of 2 MPa, the circumferential (hoop) stress in the wall is
+A) 120 MPa
+B) 60 MPa
+C) 240 MPa
+D) 30 MPa
+ANS: A
+EXP: Hoop stress = pd/(2t) = 2 × 1200/(2 × 10) = 120 MPa; the longitudinal stress would be half of this.
+REF: GATE ME: Mechanics of Materials
+
+Q: A planar four-bar chain has links of lengths 40 mm, 70 mm, 90 mm and 100 mm. If the 40 mm link is made the fixed link, the resulting mechanism is a
+A) crank–rocker mechanism
+B) double-crank mechanism
+C) double-rocker mechanism
+D) non-Grashof triple-rocker mechanism
+ANS: B
+EXP: s + l = 40 + 100 = 140 is less than p + q = 70 + 90 = 160, so the chain is Grashof; fixing the shortest link lets both adjacent links rotate fully, giving a double crank.
+REF: GATE ME: Theory of Machines
+
+Q: A closed-loop temperature controller acts on a type-0 plant. Which controller action ensures zero steady-state error after a step change in the set point?
+A) Proportional action
+B) Derivative action
+C) Integral action
+D) On–off (two-position) action
+ANS: C
+EXP: Integral action keeps changing the output as long as any error remains, which drives the steady-state error to a step input to zero; proportional action alone leaves an offset.
+REF: GATE ME: Vibrations and Control
+
+Q: A ductile steel has a tensile yield strength Sy. According to the distortion energy (von Mises) theory, its yield strength in pure shear is
+A) 0.500 Sy
+B) 0.707 Sy
+C) 1.000 Sy
+D) 0.577 Sy
+ANS: D
+EXP: Under pure shear the von Mises equivalent stress is √3·τ, so yielding occurs at τ = Sy/√3 ≈ 0.577 Sy. The maximum shear stress theory would give 0.5 Sy.
+REF: GATE ME: Machine Design
+
+Q: A two-dimensional velocity field is given by V = (x + y) i + (x − y) j. This flow is
+A) incompressible and irrotational
+B) incompressible but rotational
+C) compressible and irrotational
+D) compressible and rotational
+ANS: A
+EXP: div V = ∂(x + y)/∂x + ∂(x − y)/∂y = 1 − 1 = 0, and the vorticity ∂v/∂x − ∂u/∂y = 1 − 1 = 0, so the flow is both incompressible and irrotational.
+REF: GATE ME: Fluid Mechanics
+
+Q: A furnace wall radiates as a grey body at 1450 K. Taking Wien's constant as 2898 μm·K, the wavelength at which its emitted spectral power is maximum is about
+A) 0.5 μm
+B) 2.0 μm
+C) 4.0 μm
+D) 1.0 μm
+ANS: B
+EXP: λmax = 2898/1450 ≈ 2.0 μm, in the infrared.
+REF: GATE ME: Heat Transfer
+
+Q: An inventor's data for a device operating in a cycle give ∮δQ/T = +0.2 kJ/K. The claimed cycle is
+A) reversible
+B) irreversible but possible
+C) impossible
+D) possible only if all heat is rejected isothermally
+ANS: C
+EXP: The Clausius inequality requires ∮δQ/T ≤ 0 for any cycle; a positive value violates the second law, so the cycle cannot exist.
+REF: GATE ME: Thermodynamics
+
+Q: An air-standard Otto cycle has a compression ratio of 8. Taking γ = 1.4, its thermal efficiency is about
+A) 60.2%
+B) 51.2%
+C) 87.5%
+D) 56.5%
+ANS: D
+EXP: η = 1 − 1/8^0.4 = 1 − 0.435 ≈ 56.5%.
+REF: GATE ME: Applications (Power, Refrigeration, IC Engines, Turbomachinery)
+
+Q: Moist air passes over a cooling coil whose surface stays above the dew-point temperature of the air, so no moisture condenses. During this process the quantity that remains constant is the
+A) relative humidity
+B) specific humidity (humidity ratio)
+C) wet-bulb temperature
+D) dry-bulb temperature
+ANS: B
+EXP: Sensible cooling removes heat without adding or removing water vapour, so the mass of vapour per kg of dry air stays the same; relative humidity rises as the air cools.
+REF: GATE ME: Applications (Power, Refrigeration, IC Engines, Turbomachinery)
+
+Q: In the iron–carbon equilibrium diagram, the eutectoid reaction at about 0.76% carbon and 727 °C is
+A) austenite → ferrite + cementite
+B) liquid → austenite + cementite
+C) liquid + δ-ferrite → austenite
+D) ferrite → austenite + cementite
+ANS: A
+EXP: On cooling through 727 °C, austenite of eutectoid composition transforms into the ferrite–cementite mixture called pearlite. The liquid reaction at 4.3% C is the eutectic.
+REF: GATE ME: Engineering Materials
+
+Q: A sand-cast cube of aluminium alloy takes 4 minutes to solidify. Under the same mould and pouring conditions, a cube of the same alloy whose side is twice as long will take about
+A) 8 minutes
+B) 4 minutes
+C) 16 minutes
+D) 32 minutes
+ANS: C
+EXP: By Chvorinov's rule t ∝ (V/A)², and V/A of a cube is side/6, so doubling the side doubles V/A and multiplies the time by 4, giving 16 minutes.
+REF: GATE ME: Casting, Forming and Joining
+
+Q: The bore of a bronze bush is made between 40.000 mm and 40.025 mm, and the steel pin that goes into it between 40.018 mm and 40.034 mm. This pin-and-bush assembly is a
+A) clearance fit with a maximum clearance of 0.025 mm
+B) interference fit with a maximum interference of 0.034 mm
+C) transition fit with a maximum interference of 0.009 mm
+D) transition fit with a maximum interference of 0.034 mm
+ANS: D
+EXP: Largest bore − smallest pin = 40.025 − 40.018 = +0.007 mm (a clearance is possible), while largest pin − smallest bore = 40.034 − 40.000 = 0.034 mm (an interference is possible), so it is a transition fit with maximum interference 0.034 mm.
+REF: GATE ME: Metrology and Inspection
+
+Q: Which additive manufacturing process uses a laser to fully melt successive thin layers of metal powder spread on a build platform?
+A) Selective laser melting (laser powder bed fusion)
+B) Fused deposition modelling
+C) Stereolithography
+D) Laminated object manufacturing
+ANS: A
+EXP: Selective laser melting is a powder bed fusion process that melts metal powder layer by layer with a laser. FDM extrudes polymer filament, stereolithography cures liquid resin and laminated object manufacturing bonds cut sheets.
+REF: GATE ME: Additive Manufacturing
+
+Q: In ISO-standard CNC part programming, the preparatory code G02 commands
+A) rapid positioning at maximum traverse rate
+B) circular interpolation in the clockwise direction
+C) linear interpolation at the programmed feed
+D) circular interpolation in the counter-clockwise direction
+ANS: B
+EXP: G02 is clockwise circular interpolation; G00 is rapid traverse, G01 linear interpolation and G03 counter-clockwise circular interpolation.
+REF: GATE ME: Computer Aided Manufacturing and Automation

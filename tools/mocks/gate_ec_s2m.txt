@@ -1,0 +1,199 @@
+# GATE EC Mock 1: Electronics and Communication, Two-Mark MCQs (22)
+
+Q: The function y(t) satisfies y'' + 4y' + 4y = 0 with y(0) = 1 and y'(0) = 0. The value of y(1) is
+A) e⁻²
+B) 3e⁻²
+C) 2e⁻²
+D) 5e⁻²
+ANS: B
+EXP: The auxiliary equation has the repeated root −2, so y = (C₁ + C₂t)e^(−2t). The conditions give C₁ = 1 and C₂ = 2, so y(1) = 3e⁻².
+REF: GATE EC: Engineering Mathematics
+
+Q: The vector field F = x²x̂ + y²ŷ + z²ẑ is defined over the solid cube 0 ≤ x ≤ 2, 0 ≤ y ≤ 2, 0 ≤ z ≤ 2. The total outward flux of F through the closed surface of the cube is
+A) 24
+B) 16
+C) 96
+D) 48
+ANS: D
+EXP: ∇·F = 2(x + y + z). By the divergence theorem, the flux is the volume integral of this, which is 2 × 3 × (∫x dx from 0 to 2) × 4 = 2 × 3 × 2 × 4 = 48.
+REF: GATE EC: Engineering Mathematics
+
+Q: Consider the system x + y + z = 3, x + 2y + 3z = 6, 2x + 3y + λz = μ. The system has infinitely many solutions when
+A) λ = 4 and μ = 9
+B) λ = 4 and μ is not 9
+C) λ is not 4, for any μ
+D) λ = 3 and μ = 9
+ANS: A
+EXP: The third row of the coefficient matrix equals the sum of the first two when λ = 4, so the rank drops to 2. Consistency then needs μ = 3 + 6 = 9. With λ = 4 and μ ≠ 9 there is no solution, and λ ≠ 4 gives a unique solution.
+REF: GATE EC: Engineering Mathematics
+
+Q: A 20 V DC source is connected through a 4 kΩ resistor and an open switch to a node. Between that node and ground there is a 4 kΩ resistor in parallel with an initially uncharged 1 μF capacitor. The switch closes at t = 0. The capacitor voltage at t = 2 ms is about
+A) 12.64 V
+B) 3.68 V
+C) 6.32 V
+D) 10.00 V
+ANS: C
+EXP: Seen from the capacitor, the Thevenin voltage is 10 V and the resistance is 2 kΩ, so τ = 2 ms. Then v(2 ms) = 10(1 − e⁻¹) ≈ 6.32 V.
+REF: GATE EC: Networks
+
+Q: A load of impedance (6 + j8) Ω is connected across a 230 V (rms) sinusoidal supply. The real power absorbed by the load is
+A) 3174 W
+B) 5290 W
+C) 4232 W
+D) 8817 W
+ANS: A
+EXP: The current is 230/10 = 23 A rms, so P = I²R = 529 × 6 = 3174 W. The reactive power is 529 × 8 = 4232 var.
+REF: GATE EC: Networks
+
+Q: A causal LTI system has transfer function H(s) = (s + 3)/[(s + 1)(s + 2)]. Its impulse response is
+A) (e^(−t) plus e^(−2t))u(t)
+B) (e^(−t) minus 2e^(−2t))u(t)
+C) (2e^(−t) plus e^(−2t))u(t)
+D) (2e^(−t) minus e^(−2t))u(t)
+ANS: D
+EXP: Partial fractions give H(s) = 2/(s + 1) − 1/(s + 2). For a causal system, this inverts to h(t) = (2e^(−t) − e^(−2t))u(t).
+REF: GATE EC: Signals and Systems
+
+Q: A discrete-time LTI system has impulse response h[n] = (0.5)ⁿu[n] − (2)ⁿu[−n − 1], where u[n] is the unit step. Which statement about its system function H(z) and the system is correct?
+A) The ROC is |z| > 2, and the system is causal but unstable.
+B) The ROC is 0.5 < |z| < 2, and the system is stable but not causal.
+C) The ROC is 0.5 < |z| < 2, and the system is unstable and not causal.
+D) The ROC is |z| < 0.5, and the system is stable and anti-causal.
+ANS: B
+EXP: The right-sided term needs |z| > 0.5 and the left-sided term needs |z| < 2, so the ROC is the annulus 0.5 < |z| < 2. It contains the unit circle, so the system is stable. Because h[n] is non-zero for negative n, it is not causal.
+REF: GATE EC: Signals and Systems
+
+Q: An n-channel enhancement MOSFET has μₙC_ox(W/L) = 2 mA/V² and threshold voltage 0.5 V. Channel-length modulation is negligible. It is biased with V_GS = 1.5 V and V_DS = 0.6 V. The drain current is
+A) 1.00 mA
+B) 1.20 mA
+C) 0.84 mA
+D) 0.36 mA
+ANS: C
+EXP: V_DS = 0.6 V is less than V_GS − V_t = 1 V, so the device is in the triode region. I_D = 2 mA/V² × (1 × 0.6 − 0.6²/2) = 2 × 0.42 = 0.84 mA.
+REF: GATE EC: Electronic Devices
+
+Q: A silicon bar is doped with donors at 3 × 10¹⁶ cm⁻³ and acceptors at 10¹⁶ cm⁻³, all ionised. The electron mobility in this sample is 1000 cm²/V·s, and the hole contribution is negligible. Take q = 1.6 × 10⁻¹⁹ C. The bar is 0.5 cm long with a uniform cross-section of 10⁻³ cm². Its resistance end to end is about
+A) 156 Ω
+B) 104 Ω
+C) 78 Ω
+D) 312 Ω
+ANS: A
+EXP: The net electron density is 2 × 10¹⁶ cm⁻³, so σ = 1.6 × 10⁻¹⁹ × 2 × 10¹⁶ × 1000 = 3.2 S/cm and ρ = 0.3125 Ω·cm. R = ρL/A = 0.3125 × 0.5/10⁻³ ≈ 156 Ω.
+REF: GATE EC: Electronic Devices
+
+Q: A common-emitter amplifier uses a BJT with β = 100 at I_C = 1 mA (V_T = 25 mV, output resistance r_o neglected). The collector resistor is 5 kΩ, and a 5 kΩ load is capacitively coupled to the collector. The emitter has a 100 Ω resistor that is not bypassed, in series with a larger resistor that is fully bypassed. The bias resistors do not load the signal source, which is ideal. The mid-band voltage gain from base to load is about
+A) −100
+B) −25.0
+C) −39.7
+D) −19.8
+ANS: D
+EXP: r_π = β/gₘ = 100/(40 mA/V) = 2.5 kΩ. A_v = −β(R_C ∥ R_L)/[r_π + (β + 1)R_E] = −100 × 2.5 kΩ / (2.5 kΩ + 10.1 kΩ) ≈ −19.8.
+REF: GATE EC: Analog Circuits
+
+Q: A simple current mirror uses two matched npn transistors with grounded emitters and their bases tied together. The first transistor has its collector shorted to its base, and a reference current of 1 mA is fed into that collector node. Both transistors have β = 50, and the Early effect is negligible. The collector current of the second transistor is about
+A) 1.000 mA
+B) 0.962 mA
+C) 0.980 mA
+D) 0.943 mA
+ANS: B
+EXP: The reference supplies the first collector and both base currents, so I_out = I_ref/(1 + 2/β) = 1/1.04 ≈ 0.962 mA.
+REF: GATE EC: Analog Circuits
+
+Q: A Wien-bridge oscillator uses a non-inverting op-amp amplifier (feedback resistor R_f from output to the inverting input, and R₁ from the inverting input to ground). The frequency-selective feedback to the non-inverting input is a series R–C arm and a parallel R–C arm, with R = 10 kΩ and C = 10 nF in both arms. The oscillation frequency and the minimum ratio R_f/R₁ needed to sustain oscillation are
+A) 1.59 kHz and 3
+B) 10.0 kHz and 2
+C) 1.59 kHz and 2
+D) 0.65 kHz and 29
+ANS: C
+EXP: f = 1/(2πRC) = 1/(2π × 10⁻⁴) ≈ 1.59 kHz. The bridge attenuates by 3 at that frequency, so the gain 1 + R_f/R₁ must reach 3, giving R_f/R₁ = 2.
+REF: GATE EC: Analog Circuits
+
+Q: In a synchronous circuit, the flip-flops have clock-to-Q delay 2 ns, setup time 1.5 ns and hold time 1 ns. The longest combinational path between two flip-flops has 6 ns delay, and clock skew is zero. The maximum clock frequency is about
+A) 105.3 MHz
+B) 125.0 MHz
+C) 166.7 MHz
+D) 95.2 MHz
+ANS: A
+EXP: T_min = t_clk-q + t_logic + t_setup = 2 + 6 + 1.5 = 9.5 ns, so f_max = 1/9.5 ns ≈ 105.3 MHz. Hold time does not enter the maximum-frequency limit.
+REF: GATE EC: Digital Circuits
+
+Q: A 3-bit shift register has D flip-flops with outputs Q₂, Q₁, Q₀. On each clock edge, D₂ = Q₁, D₁ = Q₀ and D₀ = Q₂ ⊕ Q₁ (exclusive OR). Starting from Q₂Q₁Q₀ = 001, the number of distinct states visited before the register returns to 001 is
+A) 3
+B) 8
+C) 6
+D) 7
+ANS: D
+EXP: The sequence is 001, 010, 101, 011, 111, 110, 100 and then back to 001. That is 7 states, the maximal length 2³ − 1 for an LFSR, which never reaches 000.
+REF: GATE EC: Digital Circuits
+
+Q: A non-pipelined processor takes 20 ns per instruction. It is redesigned as a 5-stage pipeline with stage delays of 3, 4, 5, 3 and 5 ns, plus 1 ns latch delay per stage. Ignoring hazards, the speedup for executing 1000 instructions is about
+A) 5.00
+B) 3.32
+C) 4.00
+D) 2.50
+ANS: B
+EXP: The cycle time is the slowest stage plus latch, 5 + 1 = 6 ns. The pipeline takes (5 + 999) × 6 = 6024 ns against 20 000 ns, giving a speedup of about 3.32.
+REF: GATE EC: Digital Circuits
+
+Q: A unity-feedback system has open-loop transfer function G(s) = K/[s(s + 2)(s + 4)] with K > 0. The root locus crosses the imaginary axis at the gain K and angular frequency ω given by
+A) K = 24, ω = 2.83 rad/s
+B) K = 48, ω = 8 rad/s
+C) K = 48, ω = 2.83 rad/s
+D) K = 8, ω = 2.45 rad/s
+ANS: C
+EXP: The characteristic equation is s³ + 6s² + 8s + K = 0. The s¹ Routh row vanishes when 6 × 8 = K, so K = 48. The auxiliary equation 6s² + 48 = 0 gives ω = √8 ≈ 2.83 rad/s.
+REF: GATE EC: Control Systems
+
+Q: A unity-feedback system has open-loop transfer function G(s) = 100/[s(s + 10)]. Its phase margin is about
+A) 51.8°
+B) 38.2°
+C) 45.0°
+D) 90.0°
+ANS: A
+EXP: |G(jω)| = 1 gives ω⁴ + 100ω² − 10⁴ = 0, so ω ≈ 7.86 rad/s. The phase there is −90° − tan⁻¹(0.786) ≈ −128.2°, so PM = 180° − 128.2° ≈ 51.8°.
+REF: GATE EC: Control Systems
+
+Q: An FM signal with carrier 10 MHz has peak frequency deviation 2 kHz for a single message tone of 5 kHz. The signal is passed through an ideal frequency tripler. Using Carson's rule, the bandwidth of the tripler output is
+A) 14 kHz
+B) 66 kHz
+C) 42 kHz
+D) 22 kHz
+ANS: D
+EXP: Tripling multiplies the carrier and the deviation, giving Δf = 6 kHz, but the tone stays at 5 kHz. Carson's bandwidth is 2(6 + 5) = 22 kHz.
+REF: GATE EC: Communications
+
+Q: A speech signal band-limited to 4 kHz is sampled at 10 kHz and quantised to 256 levels. The PCM bits are sent by binary baseband signalling with raised-cosine pulses of roll-off factor 0.5. The transmission bandwidth needed is
+A) 40 kHz
+B) 60 kHz
+C) 80 kHz
+D) 120 kHz
+ANS: B
+EXP: 256 levels need 8 bits, so the bit rate is 8 × 10 kHz = 80 kbit/s. The bandwidth is (R_b/2)(1 + α) = 40 × 1.5 = 60 kHz.
+REF: GATE EC: Communications
+
+Q: White noise of two-sided power spectral density 2 × 10⁻⁹ V²/Hz is applied to an RC low-pass filter: a series resistor R = 1 kΩ, with the output taken across a shunt capacitor C = 1 μF. The mean-square noise voltage at the output is
+A) 2 μV²
+B) 0.5 μV²
+C) 1 μV²
+D) 4 μV²
+ANS: C
+EXP: The noise-equivalent bandwidth of the RC filter is 1/(4RC) = 250 Hz on each side, so the output power is 2 × 10⁻⁹ × 2 × 250 = 10⁻⁶ V². Equivalently, it is N₀/(4RC) with N₀ = 4 × 10⁻⁹.
+REF: GATE EC: Communications
+
+Q: A lossless 50 Ω transmission line, one quarter wavelength long at the operating frequency, is terminated in a load of (25 + j25) Ω. The input impedance of the line is
+A) (25 + j25) Ω
+B) (50 + j0) Ω
+C) (100 − j100) Ω
+D) (50 − j50) Ω
+ANS: D
+EXP: A quarter-wave line gives Zin = Z₀²/Z_L = 2500/(25 + j25) = 2500(25 − j25)/1250 = (50 − j50) Ω.
+REF: GATE EC: Electromagnetics
+
+Q: An air-filled rectangular waveguide has inner dimensions a = 2.5 cm and b = 1.25 cm. It carries a 10 GHz signal in the dominant mode. Take c = 3 × 10⁸ m/s. The guide wavelength is
+A) 3.75 cm
+B) 3.00 cm
+C) 2.40 cm
+D) 5.00 cm
+ANS: A
+EXP: The TE₁₀ cut-off is c/2a = 6 GHz and the free-space wavelength is 3 cm. λ_g = 3/√(1 − 0.6²) = 3/0.8 = 3.75 cm.
+REF: GATE EC: Electromagnetics

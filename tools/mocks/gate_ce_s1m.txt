@@ -1,0 +1,163 @@
+# GATE CE Mock 1: Civil Engineering 1-mark MCQ (18)
+
+Q: A real 3 × 3 matrix P has eigenvalues 1, 2 and 4. The determinant of P⁻¹ is
+A) 8
+B) 7
+C) 1/8
+D) 1/7
+ANS: C
+EXP: det P is the product of the eigenvalues, 1 × 2 × 4 = 8. The eigenvalues of P⁻¹ are the reciprocals, so det(P⁻¹) = 1/8.
+REF: GATE CE: Engineering Mathematics
+
+Q: The partial differential equation ∂²u/∂x² + 4 ∂²u/∂x∂y + 4 ∂²u/∂y² = 0 is
+A) elliptic everywhere
+B) parabolic everywhere
+C) hyperbolic everywhere
+D) elliptic for x > 0 and hyperbolic for x < 0
+ANS: B
+EXP: With A = 1, B = 4 and C = 4, B² − 4AC = 16 − 16 = 0 at every point, so the equation is parabolic throughout.
+REF: GATE CE: Engineering Mathematics
+
+Q: A linearly elastic isotropic material has Young's modulus 200 GPa and Poisson's ratio 0.25. Its shear modulus is
+A) 80 GPa
+B) 100 GPa
+C) 160 GPa
+D) 66.7 GPa
+ANS: A
+EXP: G = E/[2(1 + ν)] = 200/(2 × 1.25) = 80 GPa.
+REF: GATE CE: Engineering Mechanics and Solid Mechanics
+
+Q: A plane element is subjected only to a shear stress of 60 MPa on its faces, with no normal stresses. Its principal stresses are
+A) +60 MPa and 0
+B) +120 MPa and −120 MPa
+C) +30 MPa and −30 MPa
+D) +60 MPa and −60 MPa
+ANS: D
+EXP: In pure shear the Mohr's circle is centred at the origin with radius equal to the shear stress, so the principal stresses are +60 MPa and −60 MPa on planes at 45° to the element faces.
+REF: GATE CE: Engineering Mechanics and Solid Mechanics
+
+Q: A single-bay, single-storey rigid-jointed plane portal frame has the base of one column fixed and the base of the other column hinged. The beam is rigidly connected to both columns and there are no internal releases. The degree of static indeterminacy of the frame is
+A) 1
+B) 2
+C) 3
+D) 4
+ANS: B
+EXP: The fixed base gives 3 reactions and the hinged base 2, a total of 5; subtracting 3 equilibrium equations leaves a degree of indeterminacy of 2.
+REF: GATE CE: Structural Analysis
+
+Q: As per IS 456, the limiting ratio of the depth of the neutral axis to the effective depth (xu,max/d) for a singly reinforced section with Fe 415 steel is
+A) 0.48
+B) 0.53
+C) 0.46
+D) 0.44
+ANS: A
+EXP: IS 456 gives xu,max/d as 0.53 for Fe 250, 0.48 for Fe 415 and 0.46 for Fe 500.
+REF: GATE CE: Concrete Structures
+
+Q: In the limit state of collapse in flexure as per IS 456, the maximum design compressive stress in concrete is taken as
+A) 0.36 fck
+B) 0.67 fck
+C) 0.446 fck
+D) 0.87 fck
+ANS: C
+EXP: The characteristic value 0.67 fck divided by the partial safety factor 1.5 gives 0.446 fck; 0.36 fck is the average stress used to find the total compressive force.
+REF: GATE CE: Concrete Structures
+
+Q: The shape factor (plastic modulus divided by elastic modulus) of a solid circular cross-section is closest to
+A) 1.50
+B) 1.27
+C) 2.00
+D) 1.70
+ANS: D
+EXP: For a solid circle Zp = d³/6 and Ze = πd³/32, so the shape factor is 16/(3π) ≈ 1.70.
+REF: GATE CE: Steel Structures
+
+Q: Among the following clay minerals, the one showing the greatest swelling on wetting is
+A) montmorillonite
+B) kaolinite
+C) illite
+D) chlorite
+ANS: A
+EXP: Montmorillonite has very weak bonds between its sheets and a large specific surface, so water enters between the layers and it swells the most; kaolinite swells the least.
+REF: GATE CE: Soil Mechanics
+
+Q: For a soil with specific gravity of solids G and void ratio e, the critical hydraulic gradient for upward seepage (onset of the quick condition) is
+A) (G + e)/(1 + e)
+B) (G − 1)/(1 + e)
+C) (G − 1)/e
+D) (1 + e)/(G − 1)
+ANS: B
+EXP: The quick condition starts when the upward seepage force equals the submerged weight, giving ic = γ′/γw = (G − 1)/(1 + e).
+REF: GATE CE: Soil Mechanics
+
+Q: According to Terzaghi's bearing capacity theory, the ultimate bearing capacity of a strip footing resting on the surface of a saturated clay with undrained cohesion c (φ = 0) is
+A) 5.14c
+B) 6.2c
+C) 5.7c
+D) 9.0c
+ANS: C
+EXP: For φ = 0, Terzaghi's factors are Nc = 5.7, Nq = 1 and Nγ = 0; at the surface q = 0, so qu = 5.7c. The value 5.14 belongs to the Prandtl and Skempton solution.
+REF: GATE CE: Foundation Engineering
+
+Q: For flow at the critical state in a wide rectangular channel, the ratio of the critical depth to the minimum specific energy is
+A) 1/2
+B) 3/4
+C) 1
+D) 2/3
+ANS: D
+EXP: At critical flow in a rectangular channel the velocity head is yc/2, so E_min = 1.5yc and yc/E_min = 2/3.
+REF: GATE CE: Fluid Mechanics and Hydraulics
+
+Q: For an irrigated crop, the duty D (hectares per cumec), the base period B (days) and the delta Δ (metres) are related by
+A) Δ = 8.64B/D
+B) Δ = 864B/D
+C) Δ = 8.64D/B
+D) Δ = B/(8.64D)
+ANS: A
+EXP: One cumec flowing for B days delivers 86 400B m³ over D hectares (10⁴D m²), so Δ = 86 400B/(10⁴D) = 8.64B/D metres.
+REF: GATE CE: Hydrology and Irrigation
+
+Q: When water is chlorinated, the chemical species that is the most effective disinfectant is
+A) hypochlorite ion (OCl⁻)
+B) hypochlorous acid (HOCl)
+C) monochloramine (NH₂Cl)
+D) chloride ion (Cl⁻)
+ANS: B
+EXP: Hypochlorous acid is neutral and penetrates cell walls easily, making it far more germicidal than the hypochlorite ion; chloramines are weaker and chloride has no disinfecting action.
+REF: GATE CE: Environmental Engineering
+
+Q: A chimney plume that swings up and down in large loops, touching the ground close to the stack, is typically seen when the environmental lapse rate is
+A) super-adiabatic throughout
+B) an inversion at all heights
+C) an inversion below the stack top with unstable air above
+D) neutral throughout
+ANS: A
+EXP: Looping occurs in strongly unstable (super-adiabatic) air with vigorous vertical mixing; an inversion everywhere gives fanning, an inversion below with unstable air above gives lofting, and neutral air gives coning.
+REF: GATE CE: Environmental Engineering
+
+Q: In Greenshields' linear speed–density model of a traffic stream, the maximum flow occurs when the stream speed equals
+A) the free-flow speed
+B) one-quarter of the free-flow speed
+C) half the free-flow speed
+D) two-thirds of the free-flow speed
+ANS: C
+EXP: With v = vf(1 − k/kj), the flow q = kv is a parabola in k with its peak at k = kj/2, where the speed is vf/2.
+REF: GATE CE: Transportation Engineering
+
+Q: The sum of the interior angles of a closed traverse having 7 sides is
+A) 1260°
+B) 900°
+C) 720°
+D) 1080°
+ANS: B
+EXP: The sum of interior angles is (2n − 4) × 90° = (14 − 4) × 90° = 900°.
+REF: GATE CE: Surveying and Geomatics
+
+Q: In critical path method (CPM) scheduling, the total float of an activity is given by
+A) earliest start of the following activity minus earliest finish of the activity
+B) latest finish minus earliest start of the activity
+C) earliest finish minus earliest start of the activity
+D) latest start minus earliest start of the activity
+ANS: D
+EXP: Total float is the time an activity can be delayed without delaying the project, LST − EST (equal to LFT − EFT); the difference between the following activity's EST and this activity's EFT is the free float.
+REF: GATE CE: Construction Materials and Management

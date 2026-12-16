@@ -1,0 +1,41 @@
+# GATE ME Mock 1: Mechanical Engineering, 2-mark NAT (8)
+
+Q: The 2 × 2 matrix A has rows (6, 2) and (2, 3). The sum of the eigenvalues of the matrix A² − 3A is ____.
+ANS: 26
+EXP: A has eigenvalues 2 and 7 (trace 9, determinant 14). The eigenvalues of A² − 3A are 4 − 6 = −2 and 49 − 21 = 28, whose sum is 26.
+REF: GATE ME: Engineering Mathematics
+
+Q: A continuous random variable X has probability density function f(x) = kx² for 0 ≤ x ≤ 2 and f(x) = 0 elsewhere. The probability P(X ≤ 1) is ____.
+ANS: 0.125
+EXP: ∫₀² kx² dx = 8k/3 = 1 gives k = 3/8; then P(X ≤ 1) = (3/8)(1/3) = 1/8 = 0.125.
+REF: GATE ME: Engineering Mathematics
+
+Q: In an epicyclic gear train, a sun gear with 40 teeth and an internal ring gear with 100 teeth both mesh with planet gears carried on an arm, all sharing a common axis. The ring gear is held fixed and the sun gear is driven at 700 rpm. The speed of the arm, in rpm, is ____.
+ANS: 200
+EXP: Locking the arm and turning the sun gives ring/sun ratio −40/100. With the ring fixed, arm speed = Ns × Zs/(Zs + Zr) = 700 × 40/140 = 200 rpm in the direction of the sun.
+REF: GATE ME: Theory of Machines
+
+Q: A machine of mass 25 kg is mounted on springs of total stiffness 250 kN/m. A rotating unbalance produces a harmonic force of amplitude 800 N at a frequency of 300 rad/s. Neglecting damping, the amplitude of the force transmitted to the foundation, in N, is ____.
+ANS: 100
+EXP: ωn = √(250 000/25) = 100 rad/s, so r = 3 and TR = 1/(r² − 1) = 1/8; the transmitted force is 800/8 = 100 N.
+REF: GATE ME: Vibrations and Control
+
+Q: A water jet of cross-sectional area 0.002 m² and velocity 20 m/s strikes a flat plate held normal to the jet. The plate moves away from the nozzle, along the jet direction, at a steady 5 m/s. Taking the density of water as 1000 kg/m³, the force exerted by the jet on the plate, in N, is ____.
+ANS: 450
+EXP: For a single moving plate the mass striking it per second is ρA(V − u), and its relative velocity V − u is destroyed, so F = ρA(V − u)² = 1000 × 0.002 × 15² = 450 N.
+REF: GATE ME: Fluid Mechanics
+
+Q: Heat of 1600 kJ flows directly from a thermal reservoir at 800 K to another reservoir at 400 K. The surroundings are at 300 K. The exergy destroyed in this heat transfer, in kJ, is ____.
+ANS: 600
+EXP: Entropy generated = 1600/400 − 1600/800 = 2 kJ/K, and exergy destroyed = T₀Sgen = 300 × 2 = 600 kJ.
+REF: GATE ME: Thermodynamics
+
+Q: For a turning operation, Taylor's tool life exponent is n = 0.25. Changing a tool takes 2 minutes, each cutting edge costs Rs 60, and the machine-and-operator cost is Rs 5 per minute. The tool life that gives the minimum cost per component, in minutes, is ____.
+ANS: 42
+EXP: T = (1/n − 1)(Tc + Ct/M) = (4 − 1)(2 + 60/5) = 3 × 14 = 42 minutes.
+REF: GATE ME: Machining and Machine Tools
+
+Q: A small project has six activities, with durations in days: A (3) and B (5) start the project; C (4) and D (7) both follow A; E (2) follows both B and C; F (3) follows both D and E and ends the project. The total float of activity B, in days, is ____.
+ANS: 3
+EXP: The longest path A–D–F takes 13 days. E can start at day 7 at the earliest and must finish by day 10 (latest start of F), so its latest start is 8; B (earliest finish 5, latest finish 8) has a total float of 3 days.
+REF: GATE ME: Operations Research

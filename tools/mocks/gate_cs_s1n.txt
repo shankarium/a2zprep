@@ -1,0 +1,36 @@
+# GATE CS Mock 1: Computer Science and IT, 1-mark NAT (7)
+
+Q: The number of relations on a set of 4 elements that are both reflexive and symmetric is ____.
+ANS: 64
+EXP: Reflexivity fixes all 4 diagonal pairs. Symmetry pairs up the 12 off-diagonal pairs into 6 two-way choices, giving 2⁶ = 64 relations.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: The 8-bit 2's complement representation of −45, read as an unsigned binary integer, has the decimal value ____.
+ANS: 211
+EXP: In n-bit 2's complement, −x is stored as 2ⁿ − x. Here 256 − 45 = 211 (binary 11010011).
+REF: GATE CS: Digital Logic
+
+Q: A cache has a hit time of 2 ns, a miss rate of 5% and a miss penalty of 80 ns. The average memory access time, in ns, is ____.
+ANS: 6
+EXP: AMAT = hit time + miss rate × miss penalty = 2 + 0.05 × 80 = 6 ns.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: The postfix expression 6 2 3 + * 8 4 / − is evaluated using a stack. The final value is ____.
+ANS: 28
+EXP: 2 + 3 = 5 and 6 × 5 = 30; then 8 / 4 = 2 and 30 − 2 = 28.
+REF: GATE CS: Programming and Data Structures
+
+Q: A hash table has 11 slots numbered 0 to 10, uses h(k) = k mod 11 and resolves collisions by linear probing. The keys 25, 36, 47, 14 and 58 are inserted in that order into the empty table. The slot number in which 58 is stored is ____.
+ANS: 7
+EXP: All five keys hash to slot 3. They fill slots 3, 4, 5 and 6 in order, so 58 probes 3 to 6 and lands in slot 7.
+REF: GATE CS: Algorithms
+
+Q: A system uses 32-bit logical addresses, 4 KB pages and 4-byte page-table entries with a single-level page table. The size of one process's page table, in MB, is ____.
+ANS: 4
+EXP: There are 2³²/2¹² = 2²⁰ pages. At 4 bytes each, the table takes 2²² bytes = 4 MB.
+REF: GATE CS: Operating System
+
+Q: A host has the IPv4 address 172.16.9.100 with prefix length /26. The last octet of the broadcast address of its subnet is ____.
+ANS: 127
+EXP: A /26 leaves 6 host bits, so subnets in the last octet start at multiples of 64. 100 lies in the block 64 to 127, so the broadcast address ends in 127.
+REF: GATE CS: Computer Networks

@@ -1,0 +1,163 @@
+# GATE EC Mock 1: Electronics and Communication, One-Mark MCQs (18)
+
+Q: A real 3 × 3 matrix A has eigenvalues 1, −2 and 3. The determinant of the matrix A² + I, where I is the 3 × 3 identity matrix, is
+A) 100
+B) 14
+C) 50
+D) 36
+ANS: A
+EXP: The eigenvalues of A² + I are λ² + 1, that is 2, 5 and 10. The determinant is their product, 2 × 5 × 10 = 100.
+REF: GATE EC: Engineering Mathematics
+
+Q: The residue of f(z) = e^(2z)/(z − 1)² at its pole z = 1 is
+A) e²
+B) e²/2
+C) 2e²
+D) 4e²
+ANS: C
+EXP: z = 1 is a pole of order 2, so the residue is the first derivative of e^(2z) evaluated at z = 1, which is 2e².
+REF: GATE EC: Engineering Mathematics
+
+Q: A two-port network has open-circuit impedance parameters z₁₁ = 10 Ω, z₁₂ = z₂₁ = 4 Ω and z₂₂ = 6 Ω. Its short-circuit admittance parameter y₁₁ is
+A) 1/10 S
+B) 3/22 S
+C) 5/22 S
+D) 2/11 S
+ANS: B
+EXP: Δz = 10 × 6 − 4 × 4 = 44, and y₁₁ = z₂₂/Δz = 6/44 = 3/22 S. The value 5/22 S is y₂₂, and 1/10 S wrongly inverts z₁₁ alone.
+REF: GATE EC: Networks
+
+Q: A series RLC circuit has R = 10 Ω, L = 10 mH and C = 1 μF. The quality factor of the circuit at resonance is
+A) 100
+B) 1
+C) 0.1
+D) 10
+ANS: D
+EXP: Q = (1/R)√(L/C) = (1/10)√(10⁻²/10⁻⁶) = (1/10) × 100 = 10.
+REF: GATE EC: Networks
+
+Q: A continuous-time system produces the output y(t) = x(t)·cos(100t) for input x(t). The system is
+A) non-linear, time-invariant and causal
+B) linear, time-invariant and non-causal
+C) linear, time-variant, causal and BIBO stable
+D) linear, time-variant and BIBO unstable
+ANS: C
+EXP: Scaling and adding inputs scale and add outputs, so it is linear. A delayed input is multiplied by an undelayed cosine, so it is time-variant. The output uses only the present input, so it is causal, and |y| ≤ |x| makes it stable.
+REF: GATE EC: Signals and Systems
+
+Q: The signal x(t) = cos(200πt) + sin(500πt)·cos(100πt), with t in seconds, is to be sampled without aliasing. The Nyquist rate is
+A) 600 Hz
+B) 500 Hz
+C) 300 Hz
+D) 1200 Hz
+ANS: A
+EXP: The product sin(500πt)cos(100πt) contains frequencies 600π and 400π rad/s, that is 300 Hz and 200 Hz. The highest frequency is 300 Hz, so the Nyquist rate is 600 Hz.
+REF: GATE EC: Signals and Systems
+
+Q: A silicon sample at 300 K is uniformly doped with donors at N_D = 10¹⁶ cm⁻³ (fully ionised). Take the intrinsic concentration nᵢ = 10¹⁰ cm⁻³. The equilibrium hole concentration is
+A) 10^10 cm^-3
+B) 10^6 cm^-3
+C) 10^16 cm^-3
+D) 10^4 cm^-3
+ANS: D
+EXP: By the mass-action law, p = nᵢ²/n = 10²⁰/10¹⁶ = 10⁴ cm⁻³.
+REF: GATE EC: Electronic Devices
+
+Q: A MOSFET technology is scaled by ideal constant-field scaling with factor κ > 1: all dimensions and supply voltages are divided by κ and the doping is multiplied by κ. The power dissipated per transistor changes as follows:
+A) it is divided by κ
+B) it is divided by κ squared
+C) it stays the same
+D) it is divided by κ cubed
+ANS: B
+EXP: Voltage and current each fall by κ, so power per device V × I falls by κ². Device area also falls by κ², so power density stays constant.
+REF: GATE EC: Electronic Devices
+
+Q: The input 5 sin(ωt) V is applied to a series capacitor. The output is taken at the node after the capacitor, and an ideal diode is connected from this output node to ground with its anode at ground and its cathode at the output node. The time constant with the load is much longer than the period. In steady state, the output swings between
+A) 0 V and +10 V
+B) −10 V and 0 V
+C) −5 V and +5 V
+D) 0 V and +5 V
+ANS: A
+EXP: The diode conducts whenever the output tries to go below 0 V, so the capacitor charges to 5 V and pins the negative peak at 0 V. The waveform shifts up by 5 V and swings from 0 V to +10 V.
+REF: GATE EC: Analog Circuits
+
+Q: An op-amp comparator has its output saturating at ±12 V. The input signal goes to the inverting terminal. The non-inverting terminal is connected to the output through a 20 kΩ resistor and to ground through a 10 kΩ resistor. The width of the hysteresis band, the difference between the upper and lower switching thresholds, is
+A) 4 V
+B) 12 V
+C) 8 V
+D) 6 V
+ANS: C
+EXP: The thresholds are ±12 × 10/(10 + 20) = ±4 V, so the hysteresis width is 4 − (−4) = 8 V.
+REF: GATE EC: Analog Circuits
+
+Q: The Boolean function F(A, B, C) = Σm(0, 2, 4, 5, 6), with A as the most significant bit, has the minimal sum-of-products form
+A) A + C'
+B) C' + AB'
+C) B' + C'
+D) AB' + BC'
+ANS: B
+EXP: Minterms 0, 2, 4 and 6 all have C = 0 and group to C'. Minterms 4 and 5 (A = 1, B = 0) group to AB'. So F = C' + AB'.
+REF: GATE EC: Digital Circuits
+
+Q: The 32-bit pattern C1480000 (hexadecimal) is interpreted as an IEEE 754 single-precision floating-point number. Its value is
+A) −25.0
+B) −1.5625
+C) −6.25
+D) −12.5
+ANS: D
+EXP: The sign bit is 1. The exponent bits are 10000010 = 130, giving 2^(130 − 127) = 2³. The fraction gives 1.1001 in binary, which is 1.5625. So the value is −1.5625 × 8 = −12.5.
+REF: GATE EC: Digital Circuits
+
+Q: A unity-feedback system has open-loop transfer function G(s) = 10/[s(s + 2)]. The steady-state error for a unit ramp input is
+A) 0.2
+B) 0
+C) 5
+D) infinite
+ANS: A
+EXP: The system is type 1 with K_v = lim sG(s) as s → 0 = 10/2 = 5, so the ramp error is 1/K_v = 0.2.
+REF: GATE EC: Control Systems
+
+Q: A closed-loop system has characteristic equation s³ + 2s² + 3s + K = 0. The system is stable for
+A) K > 6
+B) 0 < K < 3
+C) 0 < K < 6
+D) 0 < K < 2
+ANS: C
+EXP: The Routh array's first column is 1, 2, (6 − K)/2, K. All entries are positive only when 0 < K < 6.
+REF: GATE EC: Control Systems
+
+Q: A carrier is amplitude modulated (standard AM with full carrier) by a single tone with modulation index 0.5. The fraction of the total transmitted power carried by the two sidebands is about
+A) 20.0%
+B) 33.3%
+C) 25.0%
+D) 11.1%
+ANS: D
+EXP: The efficiency is μ²/(2 + μ²) = 0.25/2.25 = 1/9, which is about 11.1%.
+REF: GATE EC: Communications
+
+Q: A known pulse s(t) of energy E, lasting from 0 to T, is received in additive white Gaussian noise of two-sided power spectral density N₀/2. A filter matched to s(t) is sampled at t = T. The maximum output signal-to-noise ratio is
+A) E/N₀
+B) 2E/N₀
+C) E/(2N₀)
+D) the square root of 2E/N₀
+ANS: B
+EXP: The matched filter h(t) = s(T − t) gives the largest possible output SNR at the sampling instant, which equals 2E/N₀.
+REF: GATE EC: Communications
+
+Q: The skin depth of a certain good conductor is 20 μm at 25 MHz. Its skin depth at 100 MHz, with the material properties unchanged, is
+A) 5 μm
+B) 40 μm
+C) 10 μm
+D) 80 μm
+ANS: C
+EXP: Skin depth varies as 1/√f. Raising the frequency four times halves the skin depth, from 20 μm to 10 μm.
+REF: GATE EC: Electromagnetics
+
+Q: The electric field of a plane wave in free space is E = x̂·3cos(ωt − βz) + ŷ·3cos(ωt − βz + π) V/m. The wave is
+A) linearly polarized along the line y = −x
+B) circularly polarized
+C) linearly polarized along the x axis
+D) elliptically polarized with an axial ratio of 3
+ANS: A
+EXP: The y component equals −3cos(ωt − βz), so at every instant Ey = −Ex. The field stays on the line y = −x, which is linear polarization.
+REF: GATE EC: Electromagnetics

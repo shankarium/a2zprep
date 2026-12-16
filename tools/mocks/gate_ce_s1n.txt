@@ -1,0 +1,36 @@
+# GATE CE Mock 1: Civil Engineering 1-mark NAT (7)
+
+Q: The integral ∫₀⁴ x³ dx is evaluated by Simpson's 1/3 rule using two equal sub-intervals (h = 2). The value obtained is ____.
+ANS: 64
+EXP: Ordinates are 0, 8 and 64, so the estimate is (2/3)(0 + 4 × 8 + 64) = 64. Simpson's rule is exact for a cubic, and the true value 4⁴/4 is also 64.
+REF: GATE CE: Engineering Mathematics
+
+Q: A horizontal cantilever beam 3 m long is fixed at its left end and free at its right end. It carries a uniformly distributed load of 4 kN/m over its full length and a vertical point load of 5 kN at the free end. The magnitude of the bending moment at the fixed support, in kN·m, is ____.
+ANS: 33
+EXP: The UDL gives wL²/2 = 4 × 9/2 = 18 kN·m and the end load gives 5 × 3 = 15 kN·m, a total of 33 kN·m.
+REF: GATE CE: Engineering Mechanics and Solid Mechanics
+
+Q: A fully saturated clay sample has a void ratio of 0.81 and a specific gravity of solids of 2.70. Its water content, in percent, is ____.
+ANS: 30
+EXP: For a saturated soil Se = wG with S = 1, so w = e/G = 0.81/2.70 = 0.30, that is 30 %.
+REF: GATE CE: Soil Mechanics
+
+Q: Oil flows through a long straight pipe in the laminar regime at a Reynolds number of 1600. The Darcy friction factor for this flow is ____.
+ANS: 0.04
+EXP: For laminar pipe flow f = 64/Re = 64/1600 = 0.04.
+REF: GATE CE: Fluid Mechanics and Hydraulics
+
+Q: A groundwater sample contains 40 mg/L of calcium ions and 24 mg/L of magnesium ions and no other hardness-causing ions. Taking equivalent weights of 20 for Ca²⁺, 12 for Mg²⁺ and 50 for CaCO₃, the total hardness of the water, in mg/L as CaCO₃, is ____.
+ANS: 200
+EXP: Calcium contributes 40 × 50/20 = 100 mg/L and magnesium 24 × 50/12 = 100 mg/L as CaCO₃, giving 200 mg/L.
+REF: GATE CE: Environmental Engineering
+
+Q: A car travels on a level road at 72 km/h. Taking a driver reaction time of 2.5 s, a longitudinal friction coefficient of 0.40 and g = 9.81 m/s², the stopping sight distance, in metres rounded to the nearest integer, is ____.
+ANS: 101
+EXP: The speed is 20 m/s, so the lag distance is 20 × 2.5 = 50 m and the braking distance is 20²/(2 × 9.81 × 0.40) ≈ 50.97 m; the total is about 100.97 m, which rounds to 101 m.
+REF: GATE CE: Transportation Engineering
+
+Q: A level is set up and a backsight of 1.250 m is taken on a benchmark of reduced level 100.000 m. A foresight of 2.735 m is then taken on a peg. The reduced level of the peg, in metres, is ____.
+ANS: 98.515
+EXP: Height of instrument = 100.000 + 1.250 = 101.250 m, and the peg's reduced level = 101.250 − 2.735 = 98.515 m.
+REF: GATE CE: Surveying and Geomatics
