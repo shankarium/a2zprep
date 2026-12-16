@@ -49,7 +49,7 @@ self.addEventListener('fetch', function (e) {
   }
   if (NO_CACHE.test(u.pathname)) return;
   if (r.mode === 'navigate') {
-    if (u.searchParams.get('source') === 'app') e.waitUntil(autoSync());
+    if (/^(app|play)$/.test(u.searchParams.get('source') || '')) e.waitUntil(autoSync());
     e.respondWith(networkFirst(e, r, keyOf(u), true));
     return;
   }

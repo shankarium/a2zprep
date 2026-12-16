@@ -486,7 +486,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 (function(){
 var sw=navigator.serviceWorker;if(!sw||location.protocol!=='https:')return;
 var hi=document.documentElement.lang==='hi',app=false;
-try{if(/[?&]source=app/.test(location.search))sessionStorage.setItem('a2zdev-app','1');
+try{if(/[?&]source=(app|play)/.test(location.search))sessionStorage.setItem('a2zdev-app','1');
 app=sessionStorage.getItem('a2zdev-app')==='1'||matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0;
 if(app)localStorage.setItem('a2zdev-app','1')}catch(e){}
 document.documentElement.classList.toggle('a2z-app',app);

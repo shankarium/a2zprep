@@ -491,7 +491,7 @@ def home_share():
     text = (f"Free preparation for government jobs and entrance exams: {c['exam guides']} exam guides, {c['free full mock tests']} full mock tests, "
             f"{indian(c['practice questions'])} practice questions with solutions, study notes and a daily quiz. All free on A2Z Prep: {SITE}/")
     return (f'<section class="hshare"><div class="wrap"><div class="share-box"><h2 class="sb-h">All of this is free. Pass it on.</h2>'
-            f'<ul class="hsn">{li}</ul><p class="hsl">Everything on A2Z Prep is free to use, from Class 1 lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
+            f'<ul class="hsn">{li}</ul><p class="hsl">Everything on A2Z Prep is free to use, from <span class="web-only">Class 1</span><span class="app-only">school</span> lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
             f'<div data-share="{e(text)}" data-lead="" data-shc="home"></div></div></div></section>')
 
 
@@ -1320,7 +1320,7 @@ def build_home():
     gbtns = ''.join(f'<a class="gbtn" href="#g-{g}" data-goal="{g}"><span class="gi" aria-hidden="true">{ic}</span><b>{t}</b><small>{d}</small></a>' for g, ic, t, d, _ in goals)
     gpanels = ''.join(f'<div class="gpanel" id="g-{g}" data-panel="{g}"><h2>{t}: start here</h2>{c}</div>' for g, ic, t, d, c in goals)
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
-<p class="eyebrow">Free for every student, from Class 1 to your first job</p>
+<p class="eyebrow">Free for every student, from <span class="web-only">Class 1</span><span class="app-only">school</span> to your first job</p>
 <h1>What are you <em>preparing for</em>?</h1>
 <p class="hsub">Pick one and we'll show you where to start.</p>
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
@@ -3187,6 +3187,31 @@ def build_login():
 # ---------------------------------------------------------------- APP, OFFLINE USE, PRIVACY POLICY, ACCOUNT DELETION
 POLICY_DATE = '16 December 2026'
 
+
+# The Google Play app opens /?source=play. Pages opened there get the class a2z-play (kept for the visit, and on later
+# visits when the app is opened full screen), which hides Class 1 to 5: the Play listing is for ages 13 and over.
+# The website, and the app installed from the browser, keep Class 1 to 5.
+PLAY_JS = ("<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;"
+           "if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}"
+           "if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||"
+           "(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');"
+           "if(/^\\/kids(\\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>")
+def mark_play_app():
+    n = 0
+    for dp, dns, fns in os.walk(ROOT):
+        rel = os.path.relpath(dp, ROOT)
+        if rel.split(os.sep)[0] in ('.git', 'tools', 'admin', 'social', '.github'):
+            dns[:] = []; continue
+        for fn in fns:
+            if not fn.endswith('.html'): continue
+            fp = os.path.join(dp, fn)
+            t = open(fp, encoding='utf-8').read()
+            if '/*a2z-play*/' in t: continue
+            m = re.search(r'<meta charset="?utf-8"?\s*/?>', t, re.I)
+            if not m: continue
+            t = t[:m.end()] + '\n' + PLAY_JS + t[m.end():]
+            open(fp, 'w', encoding='utf-8').write(t); n += 1
+    print(f'Play app marker added to {n} pages')
 
 def build_app_pages():
     # /app/: install the app and save the whole site for offline use (status and buttons are run by site.js and sw.js)
@@ -5232,5 +5257,6 @@ if __name__ == '__main__':
         print('pool refresh skipped:', ex)
     import puc_commerce; puc_commerce.build(globals())
     build_meta()
+    mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
     import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use
     print(f'Built {len(PAGES)} pages')

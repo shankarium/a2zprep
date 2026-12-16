@@ -1032,3 +1032,7 @@ div.chlist{margin-left:0}
 .offbar[hidden]{display:none}
 #ap progress{width:100%;height:10px;margin-top:10px;accent-color:#1d2a6b}
 #ap .btns{margin-top:12px}
+/* Google Play app (ages 13+): Class 1 to 5 is left out; the website keeps it */
+.app-only{display:none}
+.a2z-play .app-only{display:inline}
+.a2z-play .web-only,.a2z-play a[href^="/kids"],.a2z-play .d-kid,.a2z-play [data-goal="kid"],.a2z-play [data-panel="kid"],.a2z-play li:has(>a[href^="/kids"]),.a2z-play .gtile:has(>a[href^="/kids"]){display:none!important}
