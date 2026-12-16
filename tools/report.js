@@ -117,9 +117,9 @@
     var h = '';
     if (X.n < GOAL) {
       h += '<div class="panel rhero"><h2>' + (X.n ? 'Keep going: ' + (GOAL - X.n) + ' more answers for a full report' : 'Not sure what to study? Start with a quick skill check') + '</h2>' +
-        '<p>Answer 20 questions: 5 each from Maths, Reasoning, English and General Awareness. You will see your strongest and weakest areas, the topics to study first, and exams that suit your strengths.</p>' +
+        '<p>Tell us your education and interests, answer up to 10 questions on the subjects that matter for you, and get your strong and weak areas, the topics to study first and exams to look at.</p>' +
         '<div class="rprog">' + bar(Math.min(100, X.n / GOAL * 100)) + ' <b>' + X.n + ' / ' + GOAL + '</b></div>' +
-        '<p style="margin-top:10px"><button type="button" class="btn" data-skill>Take the 20-question skill check</button> <a class="btn ghost" href="/practice/">Practise by exam</a></p></div><div id="rquiz"></div>';
+        '<p style="margin-top:10px"><button type="button" class="btn" data-skill>Find out what to study</button> <a class="btn ghost" href="/practice/">Practise by exam</a></p></div><div id="rquiz"></div>';
     }
     if (!X.n) h += mockHtml();
     if (X.n) {
@@ -202,34 +202,75 @@
     }).catch(function () { box.innerHTML = '<p class="panel">Could not load questions. Check your connection and try again.</p>'; });
   }
 
-  /* ---------- 20-question skill check: 5 each from Maths, Reasoning, English, General Awareness ---------- */
-  var SK = [['Quantitative Aptitude', 'Maths'], ['Reasoning', 'Reasoning'], ['English', 'English'], ['General Awareness & Science', 'General Awareness']];
+  /* ---------- skill check: a few questions about you, then up to 10 questions, then advice ---------- */
+  var QA = 'Quantitative Aptitude', RE = 'Reasoning', EN = 'English', GA = 'General Awareness & Science';
+  var INT = {
+    rail: ['Railway jobs', [QA, RE, GA]], ssc: ['SSC jobs', [QA, RE, EN, GA]], bank: ['Bank jobs', [QA, RE, EN]],
+    def: ['Defence and police', [QA, RE, GA, EN]], psc: ['UPSC and state PSC', [GA, RE, QA]], teach: ['Teaching jobs', ['Child Development & Pedagogy', RE, GA]],
+    med: ['Medical (NEET)', ['Biology', 'Chemistry', 'Physics']], eng: ['Engineering (JEE)', ['Mathematics', 'Physics', 'Chemistry']],
+    law: ['Law (CLAT)', ['Legal Reasoning', EN, RE]], mba: ['MBA (CAT and others)', [QA, RE, EN]], school: ['School studies', [GA, QA, EN]]
+  };
+  var SHORT = { 'Quantitative Aptitude': 'Maths', 'General Awareness & Science': 'General Awareness', 'Child Development & Pedagogy': 'Child Development' };
+  var EX = {
+    rail: { 10: [['RRB Group D', '/rrb-group-d/']], 12: [['RRB NTPC (12th level)', '/rrb-ntpc/'], ['RRB Group D', '/rrb-group-d/']], g: [['RRB NTPC (Graduate)', '/rrb-ntpc/'], ['RRB Group D', '/rrb-group-d/']] },
+    ssc: { 10: [['SSC GD Constable', '/ssc-gd/'], ['SSC MTS', '/ssc-mts/']], 12: [['SSC CHSL', '/ssc-chsl/'], ['SSC GD Constable', '/ssc-gd/']], g: [['SSC CGL', '/ssc-cgl/'], ['SSC CHSL', '/ssc-chsl/']] },
+    bank: { g: [['IBPS PO', '/ibps-po/'], ['SBI PO', '/sbi-po/'], ['IBPS Clerk', '/ibps-clerk/']] },
+    def: { 10: [['Agniveer', '/agniveer/'], ['SSC GD Constable', '/ssc-gd/']], 12: [['NDA', '/nda/'], ['Agniveer', '/agniveer/']], g: [['CDS', '/cds/'], ['SSC CGL (CPO)', '/ssc-cgl/']] },
+    psc: { g: [['UPSC Civil Services', '/upsc-civil-services/'], ['State PSC exams', '/exams/']] },
+    teach: { 12: [['CTET', '/ctet/'], ['KTET', '/ktet/']], g: [['CTET', '/ctet/'], ['KTET', '/ktet/']] },
+    med: { 12: [['NEET UG', '/neet-ug/']] }, eng: { 12: [['JEE Main', '/jee-main/']] }, law: { 12: [['CLAT', '/clat/']], g: [['CLAT', '/clat/']] },
+    mba: { g: [['CAT', '/cat/']] }, school: {}
+  };
+  function prof() { try { return JSON.parse(localStorage.getItem('a2z-profile') || '{}') || {}; } catch (e) { return {}; } }
   function skill() {
-    var box = document.getElementById('rquiz') || root; box.innerHTML = '<p class="panel">Building your skill check…</p>';
-    var plan = [];
-    SK.forEach(function (s) {
-      var si = R.sj.indexOf(s[0]); if (si < 0) return;
-      var ts = []; R.tp.forEach(function (t, i) { if (t[1] === si) ts.push(i); });
-      ts.sort(function () { return Math.random() - .5; });
-      ts.slice(0, 8).forEach(function (t) { plan.push([t, s[1]]); });
+    var box = document.getElementById('rquiz') || root, P = prof(), sel = P.int || [];
+    var ed = [['s', 'Studying in school (Class 6–10)'], ['10', 'Passed Class 10'], ['12', 'Passed Class 12'], ['g', 'Graduate or above']];
+    box.innerHTML = '<form class="panel rq skf"><h2>First, a little about you</h2><p class="small muted">Two quick questions so we pick the right questions for you. Saved only on this device.</p>' +
+      '<fieldset><legend><b>1. Your education</b></legend>' + ed.map(function (x) { return '<label class="skopt"><input type="radio" name="ed" value="' + x[0] + '"' + (P.ed === x[0] ? ' checked' : '') + ' required> ' + x[1] + '</label>'; }).join('') + '</fieldset>' +
+      '<fieldset><legend><b>2. What are you interested in?</b> <span class="small muted">(pick up to 3)</span></legend><div class="skgrid">' + Object.keys(INT).map(function (k) { return '<label class="skopt"><input type="checkbox" name="int" value="' + k + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + INT[k][0] + '</label>'; }).join('') + '</div></fieldset>' +
+      '<p class="skerr small" hidden style="color:var(--bad,#dc2626)">Please pick your education and at least one interest.</p><p style="margin-top:10px"><button class="btn" type="submit">Start my 10 questions</button></p></form>';
+    var f = box.querySelector('form');
+    f.addEventListener('change', function (ev) { var c = f.querySelectorAll('input[name=int]:checked'); if (c.length > 3 && ev.target.name === 'int') ev.target.checked = false; });
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var e1 = f.querySelector('input[name=ed]:checked'), ints = [].map.call(f.querySelectorAll('input[name=int]:checked'), function (x) { return x.value; });
+      if (!e1 || !ints.length) { f.querySelector('.skerr').hidden = false; return; }
+      var p = { ed: e1.value, int: ints }; try { localStorage.setItem('a2z-profile', JSON.stringify(p)); } catch (e) { }
+      if (p.ed === 's' && ints.indexOf('school') < 0) ints.push('school');
+      skillQs(box, p, ints);
     });
-    Promise.all(plan.map(function (p) { return bank(p[0]).catch(function () { return []; }); })).then(function (banks) {
-      var qs = [], got = {}, A = ans();
-      plan.forEach(function (p, i) {
-        if ((got[p[1]] || 0) >= 5) return;
-        var b = banks[i].filter(function (q) { return q[5] === 1 && !A[q[0]] && q[2].length >= 2; }); if (!b.length) b = banks[i];
-        if (!b.length) return; var q = b[Math.floor(Math.random() * b.length)];
-        qs.push({ q: q, t: p[0], area: p[1] }); got[p[1]] = (got[p[1]] || 0) + 1;
+    box.scrollIntoView({ behavior: 'smooth' });
+  }
+  function skillQs(box, p, ints) {
+    var areas = [];
+    for (var r = 0; r < 4 && areas.length < 4; r++) ints.forEach(function (k) { var a = INT[k][1][r]; if (a && areas.indexOf(a) < 0 && R.sj.indexOf(a) >= 0 && areas.length < 4) areas.push(a); });
+    var per = areas.length === 1 ? [10] : areas.length === 2 ? [5, 5] : areas.length === 3 ? [4, 3, 3] : [3, 3, 2, 2];
+    box.innerHTML = '<p class="panel">Picking your questions…</p>';
+    var plan = [];
+    if (p.ed === 's') {  // school students: only the class-level topics, grouped as Maths, Science, Social Science and GK
+      var G3 = [['Maths', ['Mathematics'], 4], ['Science', ['Physics', 'Chemistry', 'Biology'], 3], ['Social Science and GK', [GA], 3]];
+      G3.forEach(function (g) {
+        var ts = []; R.tp.forEach(function (t, i) { if (/^Class \d/.test(t[0]) && g[1].indexOf(R.sj[t[1]]) >= 0) ts.push(i); });
+        ts.sort(function () { return Math.random() - .5; }); ts.slice(0, g[2] + 3).forEach(function (t) { plan.push([t, g[0], g[2]]); });
       });
-      var h = '<div class="panel rq"><h2>Skill check: ' + qs.length + ' questions</h2><p class="small muted">5 questions each from Maths, Reasoning, English and General Awareness, at a medium level. Answer them all and we\'ll show what to study first.</p>';
+    } else areas.forEach(function (a, ai) {
+      var si = R.sj.indexOf(a), ts = []; R.tp.forEach(function (t, i) { if (t[1] === si && !/^Class \d/.test(t[0])) ts.push(i); });
+      ts.sort(function () { return Math.random() - .5; }); ts.slice(0, per[ai] + 3).forEach(function (t) { plan.push([t, a, per[ai]]); });
+    });
+    Promise.all(plan.map(function (x) { return bank(x[0]).catch(function () { return []; }); })).then(function (banks) {
+      var qs = [], got = {}, A = ans();
+      plan.forEach(function (x, i) {
+        var nm = SHORT[x[1]] || x[1]; if ((got[nm] || 0) >= x[2]) return;
+        var b = banks[i].filter(function (q) { return q[5] === 1 && !A[q[0]] && q[2].length >= 2; }); if (!b.length) b = banks[i]; if (!b.length) return;
+        qs.push({ q: b[Math.floor(Math.random() * b.length)], t: x[0], area: nm }); got[nm] = (got[nm] || 0) + 1;
+      });
+      var h = '<div class="panel rq"><h2>Your ' + qs.length + ' questions</h2><p class="small muted">From ' + esc(Object.keys(got).join(', ')) + ', the subjects that matter for what you picked.</p>';
       qs.forEach(function (x, k) {
         var q = x.q;
         h += '<article class="q" data-i="' + k + '"><p class="muted small">' + esc(x.area) + ' · ' + esc(R.tp[x.t][0]) + '</p><p><b>Q' + (k + 1) + '.</b> ' + txt(q[1]) + '</p><ol class="opts">' +
-          q[2].map(function (o, j) { return '<li><button type="button" class="opt" data-j="' + j + '"><span class="k">' + 'ABCDE'[j] + '</span> ' + txt(o) + '</button></li>'; }).join('') +
-          '</ol><div class="ans" hidden></div></article>';
+          q[2].map(function (o, j) { return '<li><button type="button" class="opt" data-j="' + j + '"><span class="k">' + 'ABCDE'[j] + '</span> ' + txt(o) + '</button></li>'; }).join('') + '</ol><div class="ans" hidden></div></article>';
       });
-      h += '<div id="rqres"></div></div>';
-      box.innerHTML = h; box.scrollIntoView({ behavior: 'smooth' });
+      h += '<div id="rqres"></div></div>'; box.innerHTML = h; box.scrollIntoView({ behavior: 'smooth' });
       var done = 0, res = {};
       box.querySelectorAll('article.q').forEach(function (art) {
         var x = qs[+art.getAttribute('data-i')], q = x.q;
@@ -240,27 +281,27 @@
             var r = art.querySelector('.ans'); r.hidden = false; r.innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Not quite.</b> Answer: ' + 'ABCDE'[q[3]] + '. ') + txt(q[4]);
             var A2 = ans(); A2[q[0]] = { pick: j, ok: ok, d: Date.now() }; saveAns(A2);
             var o = res[x.area] = res[x.area] || { c: 0, n: 0, miss: [] }; o.n++; if (ok) o.c++; else o.miss.push(x.t);
-            if (++done === qs.length) skillDone(res);
+            if (++done === qs.length) skillDone(res, p, ints);
           });
         });
       });
     }).catch(function () { box.innerHTML = '<p class="panel">Could not load questions. Check your connection and try again.</p>'; });
   }
-  function skillDone(res) {
+  function skillDone(res, p, ints) {
     var areas = Object.keys(res).map(function (k) { return { a: k, p: pc(res[k].c, res[k].n), o: res[k] }; }).sort(function (x, y) { return x.p - y.p; });
-    var weak = areas[0], best = areas[areas.length - 1], P = {}; areas.forEach(function (x) { P[x.a] = x.p; });
-    var fit = [];
-    if ((P.Maths || 0) >= 60 && (P.Reasoning || 0) >= 60) fit.push('<a href="/bank-exams/">Bank exams</a>, <a href="/rrb-ntpc/">Railways (RRB NTPC)</a> and <a href="/ssc-cgl/">SSC CGL</a>, where Maths and Reasoning carry many marks');
-    if ((P.English || 0) >= 60) fit.push('<a href="/ssc-cgl/">SSC CGL</a>, <a href="/ssc-chsl/">SSC CHSL</a> and <a href="/bank-exams/">bank exams</a>, which have an English section');
-    if ((P['General Awareness'] || 0) >= 60) fit.push('<a href="/upsc-civil-services/">UPSC</a> and <a href="/exams/">state PSC exams</a>, where General Awareness is the core');
+    var weak = areas[0], best = areas[areas.length - 1];
+    var lvl = p.ed === 'g' ? ['g', '12', '10'] : p.ed === '12' ? ['12', '10'] : p.ed === '10' ? ['10'] : [];
+    var ex = [], seen = {};
+    ints.forEach(function (k) { var m = EX[k] || {}; for (var i = 0; i < lvl.length; i++) if (m[lvl[i]]) { m[lvl[i]].forEach(function (e) { if (!seen[e[1] + e[0]]) { seen[e[1] + e[0]] = 1; ex.push('<a href="' + e[1] + '">' + esc(e[0]) + '</a>'); } }); break; } });
     var miss = []; areas.forEach(function (x) { x.o.miss.forEach(function (t) { if (miss.indexOf(t) < 0) miss.push(t); }); });
-    var h = '<div class="panel" style="margin-top:12px"><h2>Your skill check result</h2><ul class="clean rlist">' +
+    var h = '<div class="panel" style="margin-top:12px"><h2>Your result and what to do next</h2><ul class="clean rlist">' +
       areas.slice().reverse().map(function (x) { return '<li><div class="rrow"><b>' + esc(x.a) + '</b> <span>' + x.o.c + ' / ' + x.o.n + '</span></div>' + bar(x.p) + '</li>'; }).join('') + '</ul>' +
-      '<h3 style="margin-top:14px">What to study first</h3><p><b>' + esc(weak.a) + '</b> needs the most work (' + weak.p + '%). Your strongest area is <b>' + esc(best.a) + '</b> (' + best.p + '%).</p>' +
-      (miss.length ? '<p>Start with these topics you missed:</p><ul>' + miss.slice(0, 6).map(function (t) { var T = R.tp[t]; return '<li>' + esc(T[0]) + ': ' + (T[3] ? '<a href="' + esc(T[3]) + '">read the notes</a> · ' : '') + '<a href="' + esc(T[2]) + '">practise</a></li>'; }).join('') + '</ul>' : '<p>You got everything right. Try a full mock test to find harder gaps.</p>') +
-      (fit.length ? '<h3 style="margin-top:14px">Exams where your strengths count</h3><ul>' + fit.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '') +
-      '<p class="small muted">A short 20-question check is only a starting point. Your full report gets sharper as you practise more.</p>' +
-      '<p style="margin-top:10px"><button type="button" class="btn" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Take another skill check</button></p></div>';
+      '<h3 style="margin-top:14px">Study first</h3>' + (areas.length > 1 ? '<p><b>' + esc(weak.a) + '</b> needs the most work. Your strongest area is <b>' + esc(best.a) + '</b>.</p>' : '') +
+      (miss.length ? '<ul>' + miss.slice(0, 5).map(function (t) { var T = R.tp[t]; return '<li>' + esc(T[0]) + ': ' + (T[3] ? '<a href="' + esc(T[3]) + '">read the notes</a> · ' : '') + '<a href="' + esc(T[2]) + '">practise</a></li>'; }).join('') + '</ul>' : '<p>All correct. Take a full mock test to find harder gaps.</p>') +
+      (ex.length ? '<h3 style="margin-top:14px">Exams to look at</h3><p class="small muted">Based on your education and interests. Check the eligibility on each exam page.</p><ul>' + ex.slice(0, 6).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'
+        : (p.ed === 's' ? '<h3 style="margin-top:14px">For your class</h3><p><a href="/school/">Class 6 to 12 lessons and practice</a> · <a href="/kids/">Class 1 to 5 games</a></p>' : '')) +
+      '<p class="small muted">Ten questions are only a starting point. Your report gets sharper as you practise more.</p>' +
+      '<p style="margin-top:10px"><button type="button" class="btn" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Try again</button></p></div>';
     var el = document.getElementById('rqres'); el.innerHTML = h; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.querySelector('[data-upd]').addEventListener('click', function () { render(); window.scrollTo(0, 0); });
     el.querySelector('[data-again]').addEventListener('click', function () { skill(); });
@@ -282,5 +323,6 @@
 
   fetch('/assets/report.json').then(function (r) { return r.json(); }).then(function (j) { R = j; render(); if (location.hash === '#skill-check') skill(); })
     .catch(function () { root.innerHTML = '<p class="panel">Could not load your report. Please refresh the page.</p>'; });
+  window.addEventListener('hashchange', function () { if (R && location.hash === '#skill-check') skill(); });
   window.addEventListener('a2z-synced', function () { if (R) render(); });
 })();

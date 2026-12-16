@@ -1042,3 +1042,5 @@ div.chlist{margin-left:0}
 .gbtn-rep{border-style:dashed}
 .gsub{font-size:1rem;margin:14px 0 8px}.gpanel .gsub:first-of-type{margin-top:0}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}.gchips a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;color:var(--ink);text-decoration:none}
+.skf fieldset{border:0;padding:0;margin:12px 0 0}.skf legend{margin-bottom:6px}.skopt{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}@media (max-width:480px){.skgrid{grid-template-columns:minmax(0,1fr)}}
