@@ -1,108 +1,12 @@
 # GRPD bank model paper 1: General Intelligence & Reasoning (30)
 
-Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
-A) Niece
-B) Daughter
-C) Sister
+Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
+A) Maternal grandmother
+B) Paternal grandmother
+C) Aunt
 D) Mother
 ANS: B
-EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
-
-Q: A clock is placed on a table so that at 12 noon its minute hand points towards the north-east. In which direction will its hour hand point at 1:30 PM?
-A) East
-B) North
-C) South-east
-D) North-east
-ANS: A
-EXP: At 12 noon both hands point to the 12 mark, which faces north-east. By 1:30 the hour hand has moved 1.5 hours × 30° = 45° clockwise from 12. Turning 45° clockwise from north-east gives east.
-
-Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
-A) Only conclusion II follows
-B) Both I and II follow
-C) Only conclusion I follows
-D) Neither I nor II follows
-ANS: B
-EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
-
-Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
-A) Either I or II follows
-B) Only conclusion I follows
-C) Only conclusion II follows
-D) Both I and II follow
-ANS: A
-EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
-
-Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
-A) Neither I nor II follows
-B) Only conclusion II follows
-C) Only conclusion I follows
-D) Both I and II follow
-ANS: C
-EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
-
-Q: Find the odd one out: 27, 64, 125, 144
-A) 27
-B) 64
-C) 125
-D) 144
-ANS: D
-EXP: 27 = 3³, 64 = 4³, 125 = 5³ are perfect cubes. 144 = 12² is a square but not a cube.
-
-Q: A clock shows 4:50. What time does its image in a vertical mirror show?
-A) 7:50
-B) 7:10
-C) 8:10
-D) 6:10
-ANS: B
-EXP: Mirror time = 11:60 − 4:50 = 7:10.
-
-Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either I or II follows
-D) Both I and II follow
-ANS: C
-EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
-
-Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
-A) P is the brother of S
-B) P is the nephew of S
-C) S is the son of P
-D) P is the son of S
-ANS: D
-EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
-
-Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
-A) 2:30
-B) 2:21 9/11
-C) 2:25
-D) 2:27 3/11
-ANS: D
-EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
-
-Q: In a certain code language, "rail track is long" is written as "pa ki to na", "long train is late" is written as "su na ki re", and "late rail service" is written as "re to mo". What is the code for "track"?
-A) to
-B) pa
-C) ki
-D) na
-ANS: B
-EXP: Sentences 1 and 2 share "is" and "long", and their codes share "ki" and "na". Sentences 2 and 3 share "late" and the code "re", so late = re. Sentences 1 and 3 share "rail" and the code "to", so rail = to. In sentence 1, the remaining word "track" gets the remaining code "pa".
-
-Q: Find the next number in the series: 29, 36, 43, 50, ?
-A) 71
-B) 50
-C) 57
-D) 64
-ANS: C
-EXP: The series increases by a constant difference of 7; next term = 50 + 7 = 57.
-
-Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
-A) Brother
-B) Son
-C) Nephew
-D) Cousin
-ANS: C
-EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
 
 Q: How many odd days are there in 300 years?
 A) 0
@@ -112,53 +16,13 @@ D) 3
 ANS: C
 EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
 
-Q: 1 January 2026 is a Thursday. What day of the week will 1 January 2027 be?
-A) Thursday
-B) Wednesday
-C) Saturday
-D) Friday
-ANS: D
-EXP: 2026 is not a leap year, so it has 365 days = 52 weeks + 1 day. The day moves forward by one: Friday.
-
-Q: Find the next number in the series: 10, 15, 20, 25, 30, 35, 40, ?
-A) 45
-B) 50
-C) 55
-D) 40
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
 ANS: A
-EXP: The series increases by a constant difference of 5; next term = 40 + 5 = 45.
-
-Q: AZ, BY, CX, ?
-A) DV
-B) DX
-C) EW
-D) DW
-ANS: D
-EXP: The first letter goes forward (A, B, C, D); the second goes backward (Z, Y, X, W). Each pair adds up to 27 in position. Next: DW.
-
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
-ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
-
-Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
-A) Maternal grandmother
-B) Paternal grandmother
-C) Aunt
-D) Mother
-ANS: B
-EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
-
-Q: Statements: Some A are B. All B are C. Conclusions: I. Some A are C. II. All C are A.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: The A's that are B are also C, so some A are C: I follows. Nothing says every C is an A, so II does not follow.
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
 
 Q: A is the brother of B. B is the daughter of C. C is the wife of D. E is the father of D. How is A related to E?
 A) Son
@@ -168,53 +32,37 @@ D) Brother
 ANS: B
 EXP: C is the wife of D, and B is their daughter. A is B's brother, so A is the son of D. E is D's father, so A is E's son's son, i.e. E's grandson.
 
-Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: D
-EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
-
-Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
-A) 3:20 p.m.
-B) 3:04 p.m.
-C) 3:30 p.m.
-D) 3:24 p.m.
-ANS: D
-EXP: In 6 hours it gains 6 × 4 = 24 minutes.
-
-Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
-A) Grandmother
-B) Aunt
-C) Mother
-D) Sister
-ANS: C
-EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
-
-Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
-A) Only conclusion I follows
-B) Neither I nor II follows
-C) Both I and II follow
-D) Only conclusion II follows
+Q: Statements: Some A are B. All B are C. Conclusions: I. Some A are C. II. All C are A.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
 ANS: A
-EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
+EXP: The A's that are B are also C, so some A are C: I follows. Nothing says every C is an A, so II does not follow.
 
-Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
+A) Niece
+B) Daughter
+C) Sister
+D) Mother
+ANS: B
+EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
+
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
 A) Neither I nor II follows
 B) Only conclusion II follows
 C) Only conclusion I follows
 D) Both I and II follow
-ANS: D
-EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+ANS: C
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
 
-Q: If × means +, + means ÷, − means × and ÷ means −, find 20 × 12 + 4 − 3 ÷ 5.
-A) 24
-B) 22
-C) 26
-D) 28
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
 ANS: A
-EXP: Becomes 20 + 12 ÷ 4 × 3 − 5 = 20 + 3 × 3 − 5 = 20 + 9 − 5 = 24.
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
 
 Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
 A) Tuesday
@@ -224,6 +72,118 @@ D) Wednesday
 ANS: C
 EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
 
+Q: 1 January 2026 is a Thursday. What day of the week will 1 January 2027 be?
+A) Thursday
+B) Wednesday
+C) Saturday
+D) Friday
+ANS: D
+EXP: 2026 is not a leap year, so it has 365 days = 52 weeks + 1 day. The day moves forward by one: Friday.
+
+Q: A clock is placed on a table so that at 12 noon its minute hand points towards the north-east. In which direction will its hour hand point at 1:30 PM?
+A) East
+B) North
+C) South-east
+D) North-east
+ANS: A
+EXP: At 12 noon both hands point to the 12 mark, which faces north-east. By 1:30 the hour hand has moved 1.5 hours × 30° = 45° clockwise from 12. Turning 45° clockwise from north-east gives east.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
+A) Only conclusion II follows
+B) Both I and II follow
+C) Only conclusion I follows
+D) Neither I nor II follows
+ANS: B
+EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+
+Q: In a certain code language, "rail track is long" is written as "pa ki to na", "long train is late" is written as "su na ki re", and "late rail service" is written as "re to mo". What is the code for "track"?
+A) to
+B) pa
+C) ki
+D) na
+ANS: B
+EXP: Sentences 1 and 2 share "is" and "long", and their codes share "ki" and "na". Sentences 2 and 3 share "late" and the code "re", so late = re. Sentences 1 and 3 share "rail" and the code "to", so rail = to. In sentence 1, the remaining word "track" gets the remaining code "pa".
+
+Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
+A) P is the brother of S
+B) P is the nephew of S
+C) S is the son of P
+D) P is the son of S
+ANS: D
+EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
+
+Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
+A) Grandmother
+B) Aunt
+C) Mother
+D) Sister
+ANS: C
+EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
+
+Q: If × means +, + means ÷, − means × and ÷ means −, find 20 × 12 + 4 − 3 ÷ 5.
+A) 24
+B) 22
+C) 26
+D) 28
+ANS: A
+EXP: Becomes 20 + 12 ÷ 4 × 3 − 5 = 20 + 3 × 3 − 5 = 20 + 9 − 5 = 24.
+
+Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
+A) 3:20 p.m.
+B) 3:04 p.m.
+C) 3:30 p.m.
+D) 3:24 p.m.
+ANS: D
+EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
+Q: A clock shows 4:50. What time does its image in a vertical mirror show?
+A) 7:50
+B) 7:10
+C) 8:10
+D) 6:10
+ANS: B
+EXP: Mirror time = 11:60 − 4:50 = 7:10.
+
+Q: Find the next number in the series: 29, 36, 43, 50, ?
+A) 71
+B) 50
+C) 57
+D) 64
+ANS: C
+EXP: The series increases by a constant difference of 7; next term = 50 + 7 = 57.
+
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
+
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
+ANS: C
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
 Q: A is B's sister. C is B's mother. D is C's father. How is A related to D?
 A) Daughter
 B) Grandmother
@@ -231,6 +191,46 @@ C) Niece
 D) Granddaughter
 ANS: D
 EXP: A and B are children of C. D is C's father, so D is A's grandfather. A is female (sister), so A is D's granddaughter.
+
+Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
+A) 2:30
+B) 2:21 9/11
+C) 2:25
+D) 2:27 3/11
+ANS: D
+EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+
+Q: Find the odd one out: 27, 64, 125, 144
+A) 27
+B) 64
+C) 125
+D) 144
+ANS: D
+EXP: 27 = 3³, 64 = 4³, 125 = 5³ are perfect cubes. 144 = 12² is a square but not a cube.
+
+Q: Find the next number in the series: 10, 15, 20, 25, 30, 35, 40, ?
+A) 45
+B) 50
+C) 55
+D) 40
+ANS: A
+EXP: The series increases by a constant difference of 5; next term = 40 + 5 = 45.
+
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
+ANS: C
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+
+Q: AZ, BY, CX, ?
+A) DV
+B) DX
+C) EW
+D) DW
+ANS: D
+EXP: The first letter goes forward (A, B, C, D); the second goes backward (Z, Y, X, W). Each pair adds up to 27 in position. Next: DW.
 
 Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
 A) Neither I nor II follows

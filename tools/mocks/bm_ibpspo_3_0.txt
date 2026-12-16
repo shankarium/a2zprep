@@ -1,283 +1,285 @@
 # IBPSPO bank model paper 3: Quantitative Aptitude (35)
 
-Q: Simplify: 48 ÷ 6 × 3 + 15 − 7
-A) 30
-B) 28
-C) 34
-D) 32
+Q: What is 35% of 240?
+A) 84
+B) 72
+C) 96
+D) 78
+ANS: A
+EXP: 35% of 240 = 0.35 × 240 = 84 (10% = 24, so 30% = 72 and 5% = 12; 72 + 12 = 84).
+
+Q: ₹5,850 is divided among A, B and C such that 2 times A's share = 3 times B's share = 4 times C's share. What is C's share?
+A) ₹1,350
+B) ₹1,800
+C) ₹1,200
+D) ₹1,460
+ANS: A
+EXP: Let 2A = 3B = 4C = k. Then A : B : C = k/2 : k/3 : k/4 = 6 : 4 : 3 (multiply by 12). Total parts = 13, so one part = 5,850 ÷ 13 = ₹450. C = 3 × 450 = ₹1,350.
+
+Q: Find the missing term: 7, 15, 31, 63, ?, 255
+A) 125
+B) 126
+C) 127
+D) 128
+E) 129
+ANS: C
+EXP: Each term = previous × 2 + 1. 63 × 2 + 1 = 127, and 127 × 2 + 1 = 255 ✓.
+
+Q: A train passes a pole in 15 seconds and passes a man walking at 6 km/h in the same direction as the train in 18 seconds. What is the length of the train?
+A) 120 m
+B) 180 m
+C) 150 m
+D) 135 m
+ANS: C
+EXP: Let the train's speed be v m/s, so its length is 15v. The man walks at 6 × 5/18 = 5/3 m/s, so 15v = 18(v − 5/3), giving v = 10 m/s and a length of 150 m.
+
+Q: What is the remainder when 3⁵⁰ is divided by 8?
+A) 1
+B) 3
+C) 5
+D) 7
+ANS: A
+EXP: 3² = 9 leaves remainder 1 when divided by 8. So 3⁵⁰ = (3²)²⁵ leaves remainder 1²⁵ = 1.
+
+Q: Find the value of sin²30° + cos²60° + tan²45°.
+A) 1
+B) 5/4
+C) 3/2
+D) 2
+ANS: C
+EXP: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1. So 1/4 + 1/4 + 1 = 3/2.
+
+Q: A rectangle has perimeter 46 cm and diagonal 17 cm. What is its area?
+A) 100 cm²
+B) 110 cm²
+C) 120 cm²
+D) 132 cm²
+ANS: C
+EXP: l + w = 23 and l² + w² = 289. (l + w)² = l² + w² + 2lw → 529 = 289 + 2lw → lw = 120 cm².
+
+Q: A rectangular field 40 m long and 30 m wide has a path 2 m wide running all round it on the inside. What is the cost of gravelling the path at ₹20 per m²?
+A) ₹5,920
+B) ₹5,440
+C) ₹4,960
+D) ₹5,280
 ANS: D
-EXP: Division and multiplication first, from left to right: 48 ÷ 6 = 8, 8 × 3 = 24. Then 24 + 15 − 7 = 32.
+EXP: Field area = 40 × 30 = 1,200 m². Area inside the path = 36 × 26 = 936 m². Path area = 264 m². Cost = 264 × 20 = ₹5,280.
 
-Q: A 3 × 3 real matrix A has eigenvalues 1, 2 and 4. What is det(A² + I)?
-A) 24
-B) 170
-C) 64
-D) 65
-ANS: B
-EXP: The eigenvalues of A² + I are 1 + 1, 4 + 1 and 16 + 1, that is 2, 5 and 17. The determinant is their product, 170.
+Q: Find the missing number: 1, 8, 27, 64, ?, 216
+A) 100
+B) 120
+C) 125
+D) 144
+ANS: C
+EXP: Cubes: 5³ = 125.
 
-Q: At how many points is the function f(x) = |x − 1| + |x − 3| not differentiable?
+Q: If each value in a data set is multiplied by 3, the standard deviation:
+A) stays the same
+B) is multiplied by 9
+C) is multiplied by 3
+D) increases by 3
+ANS: C
+EXP: SD is unaffected by a change of origin but changes with scale: it is multiplied by |3|. The variance is multiplied by 9.
+
+Q: Find the value of tan 1° × tan 2° × tan 3° × … × tan 89°.
 A) 0
-B) 1
-C) 2
-D) 3
-ANS: C
-EXP: Each modulus term has a corner where its inside is zero. At x = 1 the slope changes from −2 to 0 and at x = 3 from 0 to 2, so f is not differentiable at exactly 2 points.
+B) Not defined
+C) √3
+D) 1
+ANS: D
+EXP: Pair tan θ with tan(90° − θ) = cot θ: tan θ × cot θ = 1. The pairs (1°, 89°), (2°, 88°) … each give 1, and tan 45° = 1. Product = 1.
 
-Q: A man buys 12 pens for ₹96 and sells 10 pens for ₹100. What is his profit percentage?
-A) 20%
-B) 25%
-C) 15%
-D) 12.5%
-ANS: B
-EXP: CP per pen = ₹8; SP per pen = ₹10. Profit = 2/8 = 25%.
+Q: What is the derivative of x² sin x?
+A) 2x cos x
+B) 2x sin x − x² cos x
+C) x² cos x
+D) 2x sin x + x² cos x
+ANS: D
+EXP: Product rule: (uv)′ = u′v + uv′ = 2x · sin x + x² · cos x.
 
-Q: In how many ways can the letters of the word "LEAD" be arranged?
-A) 24
-B) 16
-C) 12
-D) 48
-ANS: A
-EXP: Four different letters can be arranged in 4! = 24 ways.
-
-Q: What value should come in place of the question mark (?)? ?% of 650 = 13² + 156
-A) 60
-B) 45
-C) 55
-D) 40
-E) 50
-ANS: E
-EXP: 13² + 156 = 169 + 156 = 325. 325 is 50% of 650.
-
-Q: A train running at 54 km/h passes a man walking at 6 km/h in the same direction in 18 seconds. What is the length of the train?
-A) 240 m
-B) 200 m
-C) 225 m
-D) 270 m
-ANS: A
-EXP: Relative speed = 54 − 6 = 48 km/h = 48 × 5/18 = 40/3 m/s. Length = 40/3 × 18 = 240 m.
-
-Q: Find the next term: AZ, BY, CX, DW, ?
-A) EV
-B) EU
-C) FV
-D) EX
-ANS: A
-EXP: The first letter moves forward and the second moves backward: E and V.
-
-Q: The solution of 3x − 7 > 2 is:
-A) x > 3
-B) x < 3
-C) x > 5/3
-D) x ≥ 3
-ANS: A
-EXP: 3x > 9, so x > 3.
-
-Q: For two positive numbers, the arithmetic mean is 25 and the harmonic mean is 16. Their geometric mean is:
-A) 20.5
-B) 20
-C) 41
-D) 400
-ANS: B
-EXP: For two positive numbers, GM² = AM × HM = 25 × 16 = 400, so GM = 20. (The numbers are 40 and 10: AM 25, GM 20, HM 16.)
-
-Q: sec⁴θ − sec²θ is equal to
-A) tan⁴θ − tan²θ
-B) sec²θ − tan²θ
-C) tan⁴θ + tan²θ
-D) 1 + tan²θ
-ANS: C
-EXP: sec⁴θ − sec²θ = sec²θ(sec²θ − 1) = (1 + tan²θ) tan²θ = tan²θ + tan⁴θ.
-
-Q: A's salary is 20% less than B's salary. By what percentage is B's salary more than A's?
-A) 20%
-B) 22%
+Q: An article costing ₹750 is marked at ₹1,200 and sold at a discount of 25%. What is the profit percentage?
+A) 15%
+B) 20%
 C) 25%
 D) 30%
-ANS: C
-EXP: Let B's salary be 100; then A's is 80. B's salary is 20 more than A's, so the percentage = 20 ÷ 80 × 100 = 25%.
+ANS: B
+EXP: Selling price = 1,200 × 75/100 = ₹900. Profit = 900 − 750 = ₹150, which is 150/750 × 100 = 20%.
 
-Q: A can finish a piece of work in 12 days and B in 18 days. In how many days can they finish it working together?
-A) 7.2 days
-B) 7.5 days
-C) 8 days
-D) 15 days
+Q: Pipes A and B can fill a tank in 6 hours and 12 hours. Together they fill it in:
+A) 3 hours
+B) 5 hours
+C) 4 hours
+D) 9 hours
+ANS: C
+EXP: 1/6 + 1/12 = 1/4.
+
+Q: A train running at 72 km/h crosses a 300 m long platform in 27 seconds. What is the length of the train?
+A) 240 m
+B) 300 m
+C) 200 m
+D) 540 m
 ANS: A
-EXP: Together they do 1/12 + 1/18 = (3 + 2) ÷ 36 = 5/36 of the work a day, so they need 36 ÷ 5 = 7.2 days.
+EXP: Speed = 72 × 5/18 = 20 m/s. In 27 seconds the train covers 20 × 27 = 540 m, which is the length of the train plus the platform. Length of the train = 540 − 300 = 240 m.
 
-Q: What is the largest four-digit number that is exactly divisible by 88?
-A) 9900
-B) 9988
-C) 9944
-D) 9856
-ANS: C
-EXP: 9999 ÷ 88 gives quotient 113 and remainder 55. So the largest four-digit multiple of 88 is 9999 − 55 = 9944 (= 88 × 113).
-
-Q: In a triangle ABC, ∠A = 65° and ∠B = 55°. What is the exterior angle at C?
-A) 60°
-B) 115°
-C) 120°
-D) 125°
-ANS: C
-EXP: The exterior angle at C equals the sum of the two opposite interior angles: 65° + 55° = 120°.
-
-Q: What is the maximum value of 3 sin x + 4 cos x + 2?
+Q: What is the mode of 2, 3, 3, 5, 5, 5, 7?
 A) 3
 B) 5
 C) 7
-D) 9
-ANS: C
-EXP: a sin x + b cos x has maximum √(a² + b²) = √(9 + 16) = 5. So the maximum of the expression is 5 + 2 = 7.
+D) 4.3
+ANS: B
+EXP: 5 occurs most often (three times).
 
-Q: A number when divided by 136 leaves a remainder of 36. What will be the remainder when the same number is divided by 17?
-A) 2
-B) 36
-C) 0
-D) 19
-ANS: A
-EXP: Number = 136k + 36. Since 136 = 17 × 8, 136k is divisible by 17. So the remainder is 36 ÷ 17 → remainder 2.
-
-Q: 12 men can complete a work in 18 days. In how many days will 27 men complete the same work?
-A) 6
-B) 12
+Q: 12 men can finish a work in 15 days. In how many days can 20 men finish it?
+A) 8
+B) 10
 C) 9
-D) 8
-ANS: D
-EXP: Men × days is constant. 12 × 18 = 216 man-days. 216 ÷ 27 = 8 days.
-
-Q: What is the smallest number that must be added to 1000 so that the sum is exactly divisible by 23?
-A) 11
-B) 13
-C) 10
 D) 12
+ANS: C
+EXP: Work = 12 × 15 = 180 man-days; 180 ÷ 20 = 9 days.
+
+Q: Two trains, 180 m and 220 m long, run on parallel tracks in the same direction at 72 km/h and 54 km/h. How many seconds will the faster train take to pass the slower train completely?
+A) 60
+B) 72
+C) 80
+D) 90
+E) 100
+ANS: C
+EXP: Same direction, so relative speed = 72 − 54 = 18 km/h = 18 × 5/18 = 5 m/s. Distance to cover = sum of lengths = 400 m. Time = 400 ÷ 5 = 80 seconds.
+
+Q: The average age of 30 students in a class is 14 years. When the age of the teacher is also included, the average increases by 1 year. What is the age of the teacher?
+A) 45 years
+B) 44 years
+C) 46 years
+D) 40 years
+ANS: A
+EXP: Total age of the students = 30 × 14 = 420 years. With the teacher, the total is 31 × 15 = 465 years. So the teacher is 465 − 420 = 45 years old.
+
+Q: The average of 10, 20, 30 and 40 is:
+A) 25
+B) 20
+C) 30
+D) 35
+ANS: A
+EXP: 100 ÷ 4 = 25.
+
+Q: What is the ratio of 2 hours to 30 minutes?
+A) 1 : 15
+B) 2 : 30
+C) 4 : 1
+D) 1 : 4
+ANS: C
+EXP: 2 hours = 120 minutes; 120 : 30 = 4 : 1.
+
+Q: The range of 12, 18, 20, 27, 31 is:
+A) 12
+B) 19
+C) 20
+D) 31
+ANS: B
+EXP: Range = maximum − minimum = 31−12 = 19.
+
+Q: The perimeter of a rectangle is 46 cm and its diagonal is 17 cm. What is the area of the rectangle?
+A) 120 cm²
+B) 112 cm²
+C) 126 cm²
+D) 132 cm²
+ANS: A
+EXP: Length + breadth = 23 and length² + breadth² = 17² = 289. Then 2 × length × breadth = 23² − 289 = 529 − 289 = 240, so the area is 120 cm² (the sides are 15 cm and 8 cm).
+
+Q: What is 18% of 650?
+A) 126
+B) 108
+C) 117
+D) 112
+ANS: C
+EXP: 650 × 0.18 = 117.
+
+Q: For f(x) = x|x| on ℝ, which statement is correct at x = 0?
+A) f is not differentiable at 0
+B) f is twice differentiable at 0
+C) f is not continuous at 0
+D) f is differentiable at 0 but not twice differentiable at 0
 ANS: D
-EXP: 23 × 43 = 989, so 1000 leaves a remainder of 11 when divided by 23. The number to be added is 23 − 11 = 12 (1012 = 23 × 44).
+EXP: f′(0) = lim h|h|/h = 0 and f′(x) = 2|x| everywhere, which is continuous but has a corner at 0, so f″(0) does not exist.
 
-Q: A family has two children. Given that at least one of them is a boy, what is the probability that both are boys? (Assume each child is equally likely to be a boy or a girl.)
-A) 1/2
-B) 1/4
-C) 1/3
-D) 2/3
+Q: Ramesh and Suresh start a dairy business with ₹60,000 and ₹40,000 respectively. After 4 months Ramesh withdraws ₹20,000 and Suresh adds ₹20,000. Out of a profit of ₹54,000 at the end of the year, what is Suresh's share?
+A) ₹25,200
+B) ₹27,000
+C) ₹28,800
+D) ₹30,000
+E) ₹32,400
 ANS: C
-EXP: The equally likely cases are BB, BG, GB, GG. 'At least one boy' leaves BB, BG, GB, and only BB has two boys. Probability = 1/3.
+EXP: Capital × months (in ₹ thousand): Ramesh = 60 × 4 + 40 × 8 = 560; Suresh = 40 × 4 + 60 × 8 = 640. Ratio = 560 : 640 = 7 : 8. Suresh's share = 54,000 × 8/15 = ₹28,800.
 
-Q: A number increases by 20% to become 120. What was the original number?
-A) 90
-B) 96
-C) 100
-D) 110
-ANS: C
-EXP: Original × 1.20 = 120; original = 100.
-
-Q: If x = 5 + 2√6, what is the value of √x + 1/√x?
+Q: If x = √3 + √2, what is x + 1/x?
 A) 2√2
 B) 2√3
-C) 10
-D) 2√6
+C) 2
+D) √3
 ANS: B
-EXP: 5 + 2√6 = (√3 + √2)², so √x = √3 + √2 and 1/√x = 1/(√3 + √2) = √3 − √2. Their sum is 2√3.
+EXP: 1/x = √3 − √2 (rationalise). x + 1/x = 2√3.
 
-Q: Find the next term: 5, 11, 23, 47, 95, ?
-A) 189
-B) 190
-C) 191
-D) 193
-ANS: C
-EXP: Each term = previous × 2 + 1. 95 × 2 + 1 = 191.
+Q: In triangle ABC, ∠A = 70°. The bisectors of ∠B and ∠C meet at I. What is ∠BIC?
+A) 110°
+B) 125°
+C) 120°
+D) 140°
+ANS: B
+EXP: ∠BIC = 90° + ∠A/2 = 90° + 35° = 125°.
 
-Q: A train 140 m long crosses a platform 260 m long in 16 seconds. What is the speed of the train?
-A) 90 km/h
-B) 80 km/h
-C) 100 km/h
-D) 85 km/h
+Q: Find the median of the distribution: class 0–10 (frequency 5), 10–20 (8), 20–30 (12), 30–40 (10), 40–50 (5).
+A) 25.83
+B) 26.25
+C) 24.17
+D) 25.00
 ANS: A
-EXP: Distance covered = 140 + 260 = 400 m in 16 s, so speed = 25 m/s = 25 × 18/5 = 90 km/h.
+EXP: N = 40, N/2 = 20. Cumulative frequencies: 5, 13, 25, 35, 40, so the median class is 20–30 (L = 20, cf before it = 13, f = 12, h = 10). Median = 20 + [(20 − 13)/12] × 10 = 20 + 5.83 = 25.83.
 
-Q: A invests ₹24,000 for 12 months and B invests ₹36,000 for 8 months in a business. Out of a profit of ₹18,000, what is A's share?
-A) ₹9,000
-B) ₹7,200
-C) ₹10,800
-D) ₹8,000
-ANS: A
-EXP: Ratio = 24,000 × 12 : 36,000 × 8 = 2,88,000 : 2,88,000 = 1 : 1. A's share = ₹9,000.
+Q: What is the unit digit of 7⁸³?
+A) 7
+B) 3
+C) 9
+D) 1
+ANS: B
+EXP: Powers of 7 end in the cycle 7, 9, 3, 1. 83 ÷ 4 leaves 3, so the unit digit is 3.
 
-Q: If a − b = 4 and ab = 21, what is the value of a³ − b³?
-A) 252
-B) 340
-C) 64
-D) 316
-ANS: D
-EXP: a³ − b³ = (a − b)³ + 3ab(a − b) = 64 + 3 × 21 × 4 = 64 + 252 = 316.
-
-Q: For which values of p does the series Σ 1/(n (log n)ᵖ), n ≥ 2, converge?
-A) p greater than or equal to 1
-B) p greater than 0
-C) all real values of p
-D) p greater than 1
-ANS: D
-EXP: By Cauchy condensation the series behaves like Σ 2ᵏ/(2ᵏ (k log 2)ᵖ), a constant multiple of Σ 1/kᵖ, which converges exactly when p > 1.
-
-Q: ₹6,250 पर 8% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज कितना होगा, यदि ब्याज वार्षिक रूप से संयोजित होता है?
-A) ₹1,000
-B) ₹1,080
-C) ₹7,290
-D) ₹1,040
-ANS: D
-EXP: मिश्रधन = 6,250 × (1.08)² = 6,250 × 1.1664 = ₹7,290। चक्रवृद्धि ब्याज = 7,290 − 6,250 = ₹1,040।
-
-Q: The number of candidates who passed the physical test at a centre in four years was: Year 1: 240, Year 2: 300, Year 3: 360, Year 4: 420. What is the ratio of the total of the first two years to the total of the last two years?
-A) 4 : 7
-B) 13 : 9
-C) 3 : 5
-D) 9 : 13
-ANS: D
-EXP: First two years: 240 + 300 = 540. Last two years: 360 + 420 = 780. Ratio = 540 : 780 = 9 : 13 (dividing by 60).
-
-Q: The table shows enrolment (in thousands, hypothetical figures) in four districts. <table><tr><th>District</th><th>2022</th><th>2024</th></tr><tr><td>P</td><td>80</td><td>92</td></tr><tr><td>Q</td><td>120</td><td>132</td></tr><tr><td>R</td><td>50</td><td>60</td></tr><tr><td>S</td><td>150</td><td>168</td></tr></table> Which district had the highest percentage increase in enrolment from 2022 to 2024?
-A) P
-B) S
-C) Q
-D) R
-ANS: D
-EXP: Increases: P 12/80 = 15%, Q 12/120 = 10%, R 10/50 = 20%, S 18/150 = 12%. R is highest.
-
-Q: What is the value of log₂ 3 × log₃ 4 × log₄ 5 × … × log₁₅ 16?
-A) 8
-B) 15
-C) 16
-D) 4
-ANS: D
-EXP: By the change-of-base rule the product telescopes: (log 3/log 2)(log 4/log 3)…(log 16/log 15) = log 16/log 2 = log₂ 16 = 4.
-
-Q: What is the value of 1.2 × 0.25 ÷ 0.06?
-A) 0.5
-B) 50
-C) 5
-D) 0.05
+Q: If the radius of a sphere increases by 10%, by what percentage does its surface area increase?
+A) 10%
+B) 20%
+C) 21%
+D) 33.1%
 ANS: C
-EXP: 1.2 × 0.25 = 0.3, and 0.3 ÷ 0.06 = 30 ÷ 6 = 5.
+EXP: Surface area ∝ r². New area = (1.1)² = 1.21 times the old one, an increase of 21%.
 
-Q: A hemispherical bowl of internal radius 9 cm is full of a liquid. The liquid is poured into cylindrical bottles, each of radius 1.5 cm and height 4 cm. How many bottles are needed to empty the bowl?
-A) 48
-B) 54
-C) 60
-D) 72
-ANS: B
-EXP: Volume of the bowl = (2/3)π × 9³ = 486π cm³. Volume of one bottle = π × 1.5² × 4 = 9π cm³. Number of bottles = 486π ÷ 9π = 54.
-
-Q: A vessel contains 60 litres of pure milk. 6 litres of milk are taken out and replaced with water. This process is done once more. How much milk is left in the vessel now?
-A) 48 litres
-B) 48.6 litres
-C) 50.4 litres
-D) 47.4 litres
-ANS: B
-EXP: Each time one-tenth of the mixture is replaced, so the milk left is 60 × (1 − 6/60)² = 60 × 0.9 × 0.9 = 48.6 litres.
-
-Q: A ladder 10 m long leans against a vertical wall and makes an angle of 60° with the ground. How high up the wall does it reach?
-A) 5 m
-B) 10√3 m
-C) 5√2 m
-D) 5√3 m
+Q: The table shows a company's revenue and cost (₹ crore) by quarter. Q1: revenue 120, cost 90. Q2: revenue 150, cost 105. Q3: revenue 135, cost 108. Q4: revenue 180, cost 117.  In which quarter was profit as a percentage of revenue the highest?
+A) Q1
+B) Q2
+C) Q3
+D) Q4
 ANS: D
-EXP: Height = 10 × sin 60° = 10 × √3/2 = 5√3 m (about 8.66 m).
+EXP: Profit/revenue: Q1 30/120 = 25%; Q2 45/150 = 30%; Q3 27/135 = 20%; Q4 63/180 = 35%.
+
+Q: A car covers 240 km in 4 hours. Its speed in metres per second is:
+A) 15
+B) 20
+C) 18
+D) 16.67
+ANS: D
+EXP: 60 km/h × 5/18 = 16.67 m/s.
+
+Q: A sum of ₹6,000 amounts to ₹7,260 in 3 years at simple interest. What is the rate of interest per annum?
+A) 6%
+B) 8%
+C) 6.5%
+D) 7%
+ANS: D
+EXP: Interest = 7,260 − 6,000 = ₹1,260. Rate = (1,260 × 100) ÷ (6,000 × 3) = 7% per annum.
+
+Q: The average of 6 numbers is 43. If one number, 49, is removed, what is the average of the remaining numbers?
+A) 44
+B) 41.8
+C) 42
+D) 51.6
+ANS: B
+EXP: Original sum = 6 × 43 = 258. New average = (258 − 49)/5 = 41.8.
 

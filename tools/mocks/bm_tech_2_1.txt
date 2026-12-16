@@ -1,205 +1,206 @@
 # TECH bank model paper 2: General Intelligence & Reasoning (25)
 
-Q: Five people A, B, C, D and E live on different floors of a five-storey building (floor 1 is the bottom). D lives on floor 2. B lives immediately above D. A lives on the top floor. C does not live on floor 1.  Who lives on floor 1?
-A) B
-B) C
+Q: एक निश्चित कूट भाषा में BOX को YLC लिखा जाता है। उसी कूट भाषा में CUP को कैसे लिखा जाएगा?
+A) XGK
+B) XFK
+C) DVQ
+D) WFK
+ANS: B
+EXP: प्रत्येक अक्षर को उसके विपरीत अक्षर से बदला गया है (A↔Z, B↔Y, ...): B→Y, O→L, X→C। इसी प्रकार C→X, U→F, P→K, अतः CUP का कूट XFK है।
+
+Q: In a code language: 'plan your exam well' is written as 'zo ki mu ta' 'exam well done' is written as 'ki ta pe' 'your plan done' is written as 'mu zo pe'  What is the code for 'done'?
+A) mu
+B) pe
+C) ki
+D) zo
+E) ta
+ANS: B
+EXP: 'done' appears in sentences 2 and 3; the only common code is 'pe'.
+
+Q: If CAT is coded as DBU, how is DOG coded?
+A) CNF
+B) FQI
+C) EOH
+D) EPH
+ANS: D
+EXP: Each letter moves 1 forward: C→D, A→B, T→U. DOG → EPH.
+
+Q: In a certain code language, BREAD is written as CQFZE. How is STORM written in that code language?
+A) TUPSN
+B) RSNQL
+C) TSPQL
+D) TSPQN
+E) TSPSN
+ANS: D
+EXP: The letters are shifted +1, −1, +1, −1, +1 in turn (B→C, R→Q, E→F, A→Z, D→E). So S→T, T→S, O→P, R→Q, M→N, giving TSPQN.
+
+Q: Statements: All start-ups are companies. Some companies are profitable. No profitable entity is bankrupt. Conclusions: I. Some start-ups are profitable. II. Some companies are not bankrupt. Which conclusion(s) follow?
+A) Only I
+B) Only II
+C) Both I and II
+D) Neither I nor II
+ANS: B
+EXP: The profitable companies cannot be bankrupt, so at least those companies are not bankrupt — II follows. The profitable companies may or may not include any start-ups, so I does not follow.
+
+Q: Kavita is the plant head of a component maker that supplies brake pads to a car manufacturer. A batch due to be shipped tomorrow has failed the safety test in 3 of 50 samples. The contract carries a penalty of ₹20 lakh for late delivery, and the car maker is an important customer.  What is the most appropriate course of action for Kavita?
+A) Ship the batch on time and replace any pads that the customer later finds faulty
+B) Hold the batch, tell the customer about the test failure and the likely delay, and arrange full testing or replacement
+C) Ship only the 47 samples that passed, since they meet the standard
+D) Ship the batch but quietly lower the price on the next order to compensate
+ANS: B
+EXP: Brake pads are safety-critical; a 6% failure rate in samples means faulty units are almost certainly in the batch, and shipping them puts drivers at risk and exposes both firms to far larger losses than ₹20 lakh. Holding the batch and being open with the customer protects safety and the relationship; the customer can then plan around a short delay.
+
+Q: A is the father of B. B is the brother of C. C is the daughter of D. How is D related to A?
+A) Wife
+B) Sister
+C) Mother
+D) Daughter
+ANS: A
+EXP: B and C are siblings, so their parents are A and D. D is A's wife.
+
+Q: Find the next term: Z1A, Y2B, X3C, ?
+A) X4D
+B) V4D
+C) W5D
+D) W4D
+ANS: D
+EXP: The first letter goes back (Z, Y, X, W), the number goes up (1, 2, 3, 4) and the last letter goes forward (A, B, C, D).
+
+Q: Select the number that does not belong to the group: 121, 144, 169, 190, 225
+A) 144
+B) 169
+C) 190
+D) 225
+ANS: C
+EXP: 121, 144, 169 and 225 are perfect squares (11², 12², 13², 15²). 190 is not.
+
+Q: Five friends A, B, C, D and E sit in a row facing north. C sits in the middle. A sits immediately to the left of C. E sits at the right end. B does not sit at the left end. Who sits at the left end?
+A) A
+B) B
 C) D
 D) E
-ANS: D
-EXP: D = 2, so B = 3. A = 5. Floors 1 and 4 remain for C and E. C is not on floor 1, so C = 4 and E = 1.
-
-Q: Statements: Some chairs are tables. No table is a bed. Conclusions: I. Some chairs are not beds. II. No chair is a bed.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: The chairs that are tables cannot be beds, so some chairs are not beds. Other chairs may still be beds, so II does not follow.
-
-Q: Select the option that is related to the third letter-cluster in the same way as the second letter-cluster is related to the first letter-cluster. MAKE : NZPV :: GOLD : ?
-A) TLPW
-B) TLOW
-C) SLOW
-D) TMOW
-ANS: B
-EXP: Each letter is replaced by its opposite letter in the alphabet (positions add up to 27): M-N, A-Z, K-P, E-V. In the same way G-T, O-L, L-O and D-W, giving TLOW.
-
-Q: Select the odd number: 3, 5, 9, 11, 13
-A) 3
-B) 5
-C) 9
-D) 13
 ANS: C
-EXP: 9 is not a prime number; 3, 5, 11 and 13 are primes.
+EXP: From the left, C is third, A is second and E is fifth. B and D take the first and fourth seats, and since B is not at the left end, D sits there.
 
-Q: Which Sultan of Delhi introduced the Persian court customs of sijda (prostration) and paibos (kissing the Sultan's feet) to raise the prestige of the Crown?
-A) Iltutmish
-B) Balban
-C) Alauddin Khalji
-D) Muhammad bin Tughluq
+Q: Kiran walks 6 km towards the north and then 8 km towards the east. How far is she from her starting point?
+A) 14 km
+B) 10 km
+C) 12 km
+D) 2 km
 ANS: B
-EXP: Balban held that the Sultan was the shadow of God on earth (zil-i-ilahi) and introduced strict court etiquette, including sijda and paibos.
+EXP: The two walks are at right angles, so the distance is √(6² + 8²) = √100 = 10 km.
 
-Q: In a certain code language, MANGO is written as NZOFP. How is APPLE written in that code language?
-A) BQQKF
-B) BOQMF
-C) ZQOMD
-D) BOQKF
-ANS: D
-EXP: The letters are shifted +1, −1, +1, −1, +1 in turn: M→N, A→Z, N→O, G→F, O→P. In the same way A→B, P→O, P→Q, L→K, E→F gives BOQKF.
+Q: निम्नलिखित में से कौन-सा वेन आरेख 'पुरुष', 'पिता' और 'शिक्षक' के बीच संबंध को सबसे अच्छी तरह दर्शाता है?
+A) तीन अलग-अलग वृत्त, जो एक-दूसरे को नहीं काटते
+B) 'पिता' का वृत्त 'पुरुष' के वृत्त के अंदर, और 'शिक्षक' का वृत्त दोनों को आंशिक रूप से काटता हुआ
+C) तीनों वृत्त एक-दूसरे के अंदर: शिक्षक, पिता के अंदर और पिता, पुरुष के अंदर
+D) 'पुरुष' का वृत्त 'पिता' के वृत्त के अंदर, और 'शिक्षक' का वृत्त अलग
+ANS: B
+EXP: सभी पिता पुरुष होते हैं, इसलिए 'पिता' का वृत्त 'पुरुष' के वृत्त के अंदर होगा। कुछ शिक्षक पुरुष और कुछ पिता होते हैं, पर सभी नहीं, इसलिए 'शिक्षक' का वृत्त दोनों को आंशिक रूप से काटेगा।
 
-Q: Select the number that is related to the third number in the same way as the second number is related to the first number. 12 : 78 :: 15 : ?
-A) 105
-B) 136
-C) 120
-D) 112
+Q: Select the odd one out.
+A) Mercury
+B) Venus
+C) Moon
+D) Mars
 ANS: C
-EXP: 78 = 12 × 13 ÷ 2, the sum of the first 12 natural numbers. In the same way, 15 × 16 ÷ 2 = 120.
+EXP: Mercury, Venus and Mars are planets. The Moon is a satellite of the Earth.
 
-Q: Study the series and answer the question. B 4 % K @ 7 R 2 # M 9 $ 3 E & T * 5 P 8 = J 6 + D How many symbols in the series are each immediately preceded by a number and immediately followed by a letter?
-A) Two
-B) Three
-C) Five
-D) Four
-E) One
+Q: A is the brother of B. B is the daughter of C. D is the father of C. How is A related to D?
+A) Son
+B) Brother
+C) Nephew
+D) Grandson
 ANS: D
-EXP: Check every symbol: % (4 before, K after) ✓; @ (K before) ✗; # (2 before, M after) ✓; $ (9 before, 3 after) ✗; & (E before) ✗; * (T before) ✗; = (8 before, J after) ✓; + (6 before, D after) ✓. Four symbols qualify.
+EXP: C is D's child, and A is C's son (B's brother), so A is D's grandson.
 
-Q: The Uttaramerur inscriptions of the Chola period are an important source for the study of:
-A) the working of village assemblies and the selection of their members by lot
-B) the naval expeditions of the Cholas to South-East Asia
-C) the land revenue system of the Mughals
-D) the dhamma of Ashoka
+Q: A cube painted on all faces is cut into 64 identical smaller cubes. How many small cubes have no face painted?
+A) 4
+B) 8
+C) 16
+D) 24
+ANS: B
+EXP: Inner cubes = (n − 2)³ = 2³ = 8 for n = 4.
+
+Q: If NORTH is shifted one letter forward for each character, it becomes:
+A) OPSUI
+B) OPSUJ
+C) MPSUI
+D) OPSTI
 ANS: A
-EXP: These inscriptions of the time of Parantaka I describe the sabha of a Brahmin village, the qualifications of its members and their selection by drawing names from a pot (kudavolai).
+EXP: N-O, O-P, R-S, T-U, H-I.
 
-Q: Consider the following statements about the Constitution (132nd Amendment) Bill, 2026, passed by Parliament in December 2026: 1. It provides for 33% reservation for women. 2. It provides for raising the maximum strength of the Lok Sabha to 850, from 2029. 3. It needs ratification by the legislatures of at least half of the States before it goes to the President for assent. Which of the statements given above are correct?
-A) 1 and 2 only
-B) 2 and 3 only
-C) 1 and 3 only
-D) 1, 2 and 3
-ANS: D
-EXP: The Bill, passed with the Delimitation (Second) Bill, 2026, provides for women's reservation and a larger Lok Sabha from 2029. Under Article 368 it must be ratified by at least half of the 28 States, that is 14, before Presidential assent.
-
-Q: A, B का भाई है। B, C की बहन है। C, D का पुत्र है। A का D से क्या संबंध है?
-A) भाई
-B) भतीजा
-C) पिता
-D) पुत्र
-ANS: D
-EXP: A, B और C आपस में भाई-बहन हैं और C, D का पुत्र है, इसलिए A भी D की संतान है। A पुरुष है (B का भाई), अतः A, D का पुत्र है।
-
-Q: In a code, BAT = 23 and CAT = 24. What is RAT?
-A) 37
-B) 38
-C) 40
-D) 39
-ANS: D
-EXP: The code is the sum of letter positions: B(2) + A(1) + T(20) = 23. R(18) + A(1) + T(20) = 39.
-
-Q: Find the next number in the series: 4, 6, 10, 18, 34, ?
-A) 66
-B) 62
-C) 68
-D) 50
+Q: Asha walks 10 m south, turns left and walks 15 m, turns left and walks 10 m, then turns right and walks 5 m. How far and in which direction is she from the start?
+A) 20 m east
+B) 20 m west
+C) 15 m east
+D) 25 m east
 ANS: A
-EXP: Each term is twice the previous term minus 2: 4 × 2 − 2 = 6, 6 × 2 − 2 = 10, and so on. So 34 × 2 − 2 = 66.
+EXP: South 10, then left (east) 15, then left (north) 10 — back on the starting line, 15 m east. Then right (east) 5 → 20 m east.
 
-Q: 1 January 2027 is a Friday. What day of the week is 1 March 2027?
-A) Sunday
-B) Tuesday
-C) Saturday
-D) Monday
-ANS: D
-EXP: From 1 January to 1 March 2027 is 31 + 28 = 59 days. 59 leaves a remainder of 3 when divided by 7, and three days after Friday is Monday.
+Q: The city council banned single-use plastic bags in 2022. Within a year, the number of plastic bags found in the city's drains fell by 60%. The council has credited the ban for the improvement. Critics point out that in the same year the city also launched door-to-door waste collection and began fining shops that dumped waste into drains. They argue that the fall cannot be put down to the ban alone.  The council's conclusion assumes that:
+A) the fall was not mainly due to other measures
+B) plastic bags block drains more than other waste
+C) the ban will be permanent
+D) critics are politically motivated
+ANS: A
+EXP: Crediting the ban alone requires assuming that the other measures did not cause most of the fall.
 
-Q: Starting from point K, Meera walks 12 m west, turns right and walks 5 m, turns right and walks 24 m, then turns right again and walks 5 m. Where is she now with respect to K?
-A) 12 m west
-B) 13 m north-east
-C) 24 m east
-D) 12 m east
-ANS: D
-EXP: She goes 12 m west, 5 m north, then 24 m east (12 m beyond K) and finally 5 m south, back to K's line. She is 12 m east of K.
+Q: Meena starts from her house and walks 8 m north. She turns right and walks 6 m, then turns right again and walks 16 m. How far and in which direction is she now from her house?
+A) 10 m north-east
+B) 14 m south-east
+C) 10 m south-west
+D) 12 m south-east
+E) 10 m south-east
+ANS: E
+EXP: She ends 6 m east and 16 − 8 = 8 m south of her house. Distance = √(6² + 8²) = 10 m, in the south-east direction.
 
-Q: Select the number that will come next in the series. 3, 8, 15, 24, 35, ?
-A) 46
-B) 47
-C) 48
-D) 50
+Q: उस विकल्प का चयन कीजिए जो तीसरी संख्या से उसी प्रकार संबंधित है, जिस प्रकार दूसरी संख्या पहली संख्या से संबंधित है।<br>6 : 222 :: 7 : ?
+A) 343
+B) 336
+C) 350
+D) 356
 ANS: C
-EXP: The differences are 5, 7, 9 and 11, rising by 2. The next difference is 13, so 35 + 13 = 48. (Each term is n² − 1 for n = 2, 3, 4 …)
+EXP: 6³ + 6 = 216 + 6 = 222। उसी प्रकार 7³ + 7 = 343 + 7 = 350।
 
-Q: In a class of 40, Ravi ranks 9th from the top. What is his rank from the bottom?
-A) 31st
-B) 32nd
-C) 33rd
-D) 30th
-ANS: B
-EXP: Rank from the bottom = 40 − 9 + 1 = 32.
-
-Q: Pointing to a man, Neha said, "His mother is the only daughter of my mother." How is Neha related to the man?
-A) Sister
-B) Mother
-C) Aunt
-D) Grandmother
-ANS: B
-EXP: The only daughter of Neha's mother is Neha herself. So the man's mother is Neha, and Neha is his mother.
-
-Q: Five friends K, L, M, N and O sit around a round table, equally spaced and facing the centre. L sits immediately to the left of K. M is not a neighbour of K. O sits immediately to the right of M. Who sits immediately to the right of K?
-A) L
-B) M
-C) O
-D) N
+Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
+A) 3:20 p.m.
+B) 3:04 p.m.
+C) 3:30 p.m.
+D) 3:24 p.m.
 ANS: D
-EXP: Going clockwise from K, L comes next (it is on K's left), then three more seats. M cannot be next to K, so M takes the middle one of those three, and O, on M's right, is the seat just anticlockwise of M, between L and M. The clockwise order is K, L, O, M, N, so N is immediately to the right of K.
+EXP: In 6 hours it gains 6 × 4 = 24 minutes.
 
-Q: Select the option that is related to the third letter-cluster in the same way as the second letter-cluster is related to the first letter-cluster. FIRE : GKUI :: COLD : ?
-A) DPOH
-B) DQNH
-C) EQOH
-D) DQOH
-ANS: D
-EXP: The letters move forward by 1, 2, 3 and 4 places: F+1 = G, I+2 = K, R+3 = U, E+4 = I. In the same way C+1 = D, O+2 = Q, L+3 = O, D+4 = H, giving DQOH.
-
-Q: If MONDAY is written as NPOEBZ, how is TUESDAY written?
-A) UVFTEBZ
-B) UVFTEAZ
-C) SVFTEBZ
-D) UWFTEBZ
-ANS: A
-EXP: Each letter moves one place forward.
-
-Q: Six constables P, Q, R, S, T and U sit in a row facing north. Q sits third from the left end. P sits second to the right of Q. R sits at one of the ends. T is an immediate neighbour of both Q and S. U does not sit next to R. Who sits exactly between Q and P?
-A) T
-B) S
-C) R
-D) U
-ANS: D
-EXP: Q is at seat 3 (from the left) and P at seat 5. T must touch both Q and S, so T is at seat 2 or 4. If T is at 4, S would need seat 5 (taken by P) — impossible; so T is at 2 and S at 1. R is at an end, so R is at 6. U takes seat 4. The row is S T Q U P R, and U sits between Q and P.
-
-Q: "Every time I wear my blue shirt, my team wins. So my blue shirt causes my team to win." This argument commits which informal fallacy?
-A) Ad hominem
-B) Post hoc ergo propter hoc (false cause)
-C) Begging the question
-D) Composition
-ANS: B
-EXP: The arguer assumes that because one event follows or accompanies another, it causes it. This is the false cause fallacy (post hoc ergo propter hoc).
-
-Q: In a row of children, Anu is 17th from the left end and Bala is 12th from the right end. When they interchange their places, Anu becomes 25th from the left end. How many children are there in the row?
-A) 34
-B) 35
-C) 37
-D) 36
-E) 38
-ANS: D
-EXP: After the interchange Anu is in Bala's old place, which is 25th from the left and 12th from the right. Total = 25 + 12 − 1 = 36.
-
-Q: Statement: J ≤ K = L ≥ M Conclusions: I. J > M   II. J ≤ M
-A) Only I follows
-B) Only II follows
-C) Either I or II follows
-D) Both I and II follow
-E) Neither I nor II follows
+Q: Find the odd one out: Mercury, Venus, Moon, Mars
+A) Mercury
+B) Venus
+C) Moon
+D) Mars
 ANS: C
-EXP: J and M are both compared with L in opposite directions, so no definite relation exists. The two conclusions together cover all possibilities (J > M or J ≤ M), so either I or II follows.
+EXP: Mercury, Venus and Mars are planets. The Moon is a natural satellite of the Earth.
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+
+Q: What comes next in the series 5, 11, 23, 47, 95, ?
+A) 191
+B) 189
+C) 190
+D) 193
+ANS: A
+EXP: Each term is the previous term × 2 + 1: 95 × 2 + 1 = 191.
+
+Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits second to the left of U?
+A) R
+B) V
+C) P
+D) Q
+E) W
+ANS: B
+EXP: Facing the centre, 'left' runs clockwise. Put P at seat 0. T is 3 to the left → seat 3. Q is opposite P → seat 4. Q is between T and U → U at 5. R is 2 to the right of P → seat 6. V is next to R; seat 5 is taken, so V = 7. S and W fill seats 1 and 2; S is not next to T (seat 3), so S = 1 and W = 2. Clockwise from P: P, S, W, T, Q, U, R, V. Second to the left of U (seat 5 + 2 = 7) is V.
 

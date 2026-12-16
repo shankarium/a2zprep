@@ -1,44 +1,36 @@
 # BPSC bank model paper 1: General Mental Ability (10)
 
-Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
-A) 3:20 p.m.
-B) 3:04 p.m.
-C) 3:30 p.m.
-D) 3:24 p.m.
-ANS: D
-EXP: In 6 hours it gains 6 × 4 = 24 minutes.
-
-Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
-A) 5 km
-B) 6 km
-C) 7 km
-D) 8 km
-ANS: A
-EXP: The path forms a 3-4-5 right triangle.
-
-Q: A statement followed by a conclusion that necessarily follows is tested under:
-A) Syllogistic reasoning
-B) Mensuration
-C) Profit and loss
-D) Map reading
-ANS: A
-EXP: Syllogisms test whether conclusions logically follow from given premises.
-
-Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
-A) 2:30
-B) 2:21 9/11
-C) 2:25
-D) 2:27 3/11
-ANS: D
-EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
-
-Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
-A) Only conclusion II follows
-B) Both I and II follow
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
 C) Only conclusion I follows
-D) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: 1 January 2027 is a Friday. What day of the week will 26 January 2027 be?
+A) Monday
+B) Tuesday
+C) Wednesday
+D) Thursday
 ANS: B
-EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+EXP: 26 January is 25 days after 1 January. 25 = 3 × 7 + 4, so count 4 days forward from Friday: Saturday, Sunday, Monday, Tuesday.
+
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: If GAYA is coded as 7–1–25–1, how is PATNA coded?
+A) 16–1–20–14–1
+B) 15–1–20–14–1
+C) 16–2–20–14–1
+D) 16–1–21–14–1
+ANS: A
+EXP: Each letter is replaced by its position in the alphabet: P = 16, A = 1, T = 20, N = 14, A = 1.
 
 Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
 A) Only conclusion II follows
@@ -48,13 +40,13 @@ D) Both I and II follow
 ANS: D
 EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
 
-Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either I or II follows
-D) Both I and II follow
-ANS: C
-EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+Q: A statement followed by a conclusion that necessarily follows is tested under:
+A) Syllogistic reasoning
+B) Mensuration
+C) Profit and loss
+D) Map reading
+ANS: A
+EXP: Syllogisms test whether conclusions logically follow from given premises.
 
 Q: Statements: All pens are books. Some books are copies. Conclusions: I. Some copies are pens. II. Some books are pens. Which conclusion(s) follow?
 A) Only I follows
@@ -64,19 +56,27 @@ D) Neither I nor II follows
 ANS: B
 EXP: "All pens are books" implies "Some books are pens", so II follows. The copies that are books need not include any pens, so I does not necessarily follow.
 
-Q: Ravi walks 5 km towards the north, then turns right and walks 12 km. How far is he now from his starting point?
-A) 7 km
-B) 12 km
-C) 13 km
-D) 17 km
-ANS: C
-EXP: Turning right from north means facing east. The two legs are at right angles, so distance = √(5² + 12²) = √169 = 13 km (towards the north-east).
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: A
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
 
-Q: Was the year 2100 (or will it be) a leap year?
-A) Yes, every century year is a leap year
-B) No, because it is divisible by 100 and 4
-C) No, because a century year must be divisible by 400
-D) Yes, because it is divisible by 4
+Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
+A) 2:30
+B) 2:21 9/11
+C) 2:25
+D) 2:27 3/11
+ANS: D
+EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
 ANS: C
-EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
 

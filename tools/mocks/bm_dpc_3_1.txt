@@ -1,206 +1,202 @@
 # DPC bank model paper 3: Reasoning (25)
 
-Q: Find the next term in the series: BDF, HJL, NPR, ?
-A) SUW
-B) TVX
-C) TUV
-D) UWY
-ANS: B
-EXP: Within each term the letters move +2 (B, D, F). Each term starts 2 letters after the previous term ends (F → H, L → N), i.e. every letter moves +6 from term to term. After NPR comes R + 2 = T, then V, X: TVX.
-
-Q: In a certain code language, 'sky is blue' is written as 'ka lo mi', 'blue sea water' is written as 'ri mi tu' and 'water is cold' is written as 'tu ka zo'. What is the code for 'sky'?
-A) ka
-B) lo
-C) mi
-D) tu
-ANS: B
-EXP: 'blue' is common to the first two sentences, so blue = mi. 'is' is common to the first and third, so is = ka. The remaining word of the first sentence, sky, is lo.
-
-Q: A man walks 4 km north, then 3 km east. How far is he from the start?
-A) 5 km
-B) 6 km
-C) 7 km
-D) 1 km
-ANS: A
-EXP: √(4² + 3²) = √25 = 5 km.
-
-Q: Select the odd one out.
-A) Ohm
-B) Volt
-C) Ampere
-D) Kelvin
+Q: The Doppler effect is the apparent change in the frequency of a wave when its source and the observer move relative to each other. It is used in which of the following? 1. Radar guns used by traffic police to measure the speed of vehicles 2. Doppler weather radars that track the movement of rain and wind 3. Medical ultrasound used to measure the speed of blood flow Select the correct answer using the code given below.
+A) 1 and 2 only
+B) 2 and 3 only
+C) 1 and 3 only
+D) 1, 2 and 3
 ANS: D
-EXP: Ohm, volt and ampere are units of electrical quantities (resistance, potential difference and current). Kelvin is a unit of temperature.
+EXP: In all three, the shift in frequency of the reflected wave (radio waves in radar, sound waves in ultrasound) reveals how fast the target is moving towards or away from the instrument.
 
-Q: Statements: A ≥ B = C > D ≥ E; F > C Conclusions: I. F > E II. A > F
-A) Only conclusion I is true
-B) Only conclusion II is true
-C) Either conclusion I or II is true
-D) Neither conclusion I nor II is true
-E) Both conclusions I and II are true
+Q: If MADRAS is written as NBESBT, how is BHOPAL written in the same code?
+A) CIPQBM
+B) CIQPBM
+C) AGNOZK
+D) CIPQAM
 ANS: A
-EXP: F > C > D ≥ E gives F > E, so I is true. A ≥ B = C and F > C: both A and F are greater than or equal to C, but there is no link between A and F, so II is not definitely true. Only I is true.
+EXP: Each letter is replaced by the next letter of the alphabet: B to C, H to I, O to P, P to Q, A to B and L to M.
 
-Q: A man is facing east. He turns 90° clockwise, then 180° anticlockwise, and then 45° clockwise. Which direction is he facing now?
-A) South-east
-B) North-west
-C) North-east
-D) South-west
-ANS: C
-EXP: From east, 90° clockwise makes him face south. Turning 180° anticlockwise makes him face north. A further 45° clockwise turns him to the north-east.
-
-Q: In a row of 35 students, Neha is 14th from the left. What is her position from the right?
-A) 20th
-B) 21st
-C) 22nd
-D) 23rd
-ANS: C
-EXP: Position from right = 35 − 14 + 1 = 22.
-
-Q: In each row, the third number is obtained from the first two by the same rule. Find the missing number. Row 1: 8, 5, 39<br>Row 2: 6, 4, 20<br>Row 3: 9, 3, ?
-A) 54
-B) 27
-C) 72
-D) 78
-ANS: C
-EXP: The rule is (first number)² − (second number)²: 64 − 25 = 39 and 36 − 16 = 20. So 81 − 9 = 72.
-
-Q: Seema starts from a point and walks 15 m towards the west. Seema then turns right and walks 8 m, turns right again and walks 9 m. How far is Seema now from the starting point, and in which direction?
-A) 10 m, north-east
-B) 10 m, north-west
-C) 17 m, north-west
-D) 6 m, west
-E) 8 m, north
+Q: The average weight of 8 crates in a godown is 45 kg. One crate weighing 38 kg is replaced by a new crate, and the average weight becomes 47.5 kg. What is the weight of the new crate?
+A) 48 kg
+B) 58 kg
+C) 55.5 kg
+D) 66 kg
 ANS: B
-EXP: Facing west, a right turn means facing north, and another right turn means facing east. Seema ends 15 − 9 = 6 m west and 8 m north of the start, so the distance is √(6² + 8²) = 10 m, towards the north-west.
+EXP: The total weight rises by 8 × 2.5 = 20 kg, so the new crate weighs 38 + 20 = 58 kg.
 
-Q: A boat covers 36 km downstream in 3 hours and 24 km upstream in 4 hours. What is the speed of the boat in still water?
-A) 8 km/h
-B) 3 km/h
-C) 9 km/h
-D) 10 km/h
-ANS: C
-EXP: Downstream speed = 36/3 = 12 km/h and upstream speed = 24/4 = 6 km/h. Speed in still water = (12 + 6)/2 = 9 km/h (the stream flows at 3 km/h).
-
-Q: Which number comes next in the series 2, 3, 10, 15, 26, 35, ... ?
-A) 48
-B) 50
-C) 49
-D) 51
+Q: Which of the following numbers is the largest? (Use log₁₀ 2 ≈ 0.301, log₁₀ 3 ≈ 0.477, log₁₀ 5 ≈ 0.699, log₁₀ 7 ≈ 0.845.)
+A) 2⁶⁰
+B) 3⁴⁰
+C) 5²⁵
+D) 7²⁰
 ANS: B
-EXP: The terms are n² + 1 and n² − 1 alternately: 1² + 1 = 2, 2² − 1 = 3, 3² + 1 = 10, 4² − 1 = 15, 5² + 1 = 26, 6² − 1 = 35. The next term is 7² + 1 = 50.
+EXP: Compare the logarithms: 60 × 0.301 ≈ 18.06, 40 × 0.477 ≈ 19.08, 25 × 0.699 ≈ 17.48 and 20 × 0.845 = 16.9. The largest is 3⁴⁰.
 
-Q: In a certain code language, PLANET is written as BMQUFO. How is MARKET written in that code language?
-A) SBNULF
-B) TBNUFL
-C) RAMTEK
-D) SBNUFL
-E) SBMUFL
+Q: A man walks 4 km east, then 3 km north. How far is he from the starting point?
+A) 6 km
+B) 7 km
+C) 1 km
+D) 5 km
 ANS: D
-EXP: The word is split into two halves, each half is reversed and every letter is moved one place forward: PLA NET → ALP TEN → BMQ UFO. So MAR KET → RAM TEK → SBN UFL, giving SBNUFL.
+EXP: The two walks are at right angles, so the distance is √(4² + 3²) = 5 km.
 
-Q: In a certain code, "sky is blue" is "ta na pa", "blue and green" is "ka pa ri", and "green is fresh" is "ri na lo". What is the code for "blue"?
-A) ta
-B) na
-C) pa
-D) ri
-ANS: C
-EXP: "blue" is common to the first two sentences, and the only common code there is "pa".
-
-Q: Which letter is seventh to the right of the twelfth letter from the left end of the English alphabet?
-A) R
-B) S
-C) T
-D) Q
-ANS: B
-EXP: The 12th letter is L; 12 + 7 = 19th letter, S.
-
-Q: In a certain code, PLANET is written as QNDRJZ. How is GARDEN written in that code?
-A) HCUHJT
-B) HBSEFO
-C) HCTGIS
-D) ICUHJT
-ANS: A
-EXP: Each letter is shifted forward by its position: P+1 = Q, L+2 = N, A+3 = D, N+4 = R, E+5 = J, T+6 = Z. Applying the same rule to GARDEN: G+1 = H, A+2 = C, R+3 = U, D+4 = H, E+5 = J, N+6 = T, giving HCUHJT.
-
-Q: The Gayatri Mantra is found in the:
-A) Rigveda
-B) Samaveda
-C) Yajurveda
-D) Atharvaveda
-ANS: A
-EXP: The Gayatri Mantra, addressed to Savitri (the sun god), occurs in the third mandala of the Rigveda.
-
-Q: "To reduce road accidents, the state should make helmets compulsory for pillion riders too." This argument assumes that:
-A) all riders already wear helmets
-B) pillion riders are always at fault
-C) cars cause most accidents
-D) helmets reduce injuries to pillion riders in accidents
-E) helmets are expensive
+Q: The HCF of 72 and 108 is:
+A) 12
+B) 18
+C) 24
+D) 36
 ANS: D
-EXP: The proposal makes sense only if helmets protect pillion riders.
+EXP: 72 = 2³ × 3² and 108 = 2² × 3³. HCF = 2² × 3² = 36.
 
-Q: Which word looks exactly the same in a mirror placed to its right (a vertical mirror)?
-A) DAD
-B) NUN
-C) POP
-D) MOM
-ANS: D
-EXP: A vertical mirror reverses left and right. A word looks the same if it is a palindrome and every letter is left-right symmetric. M and O are symmetric, so MOM stays MOM. D, N and P are not symmetric.
-
-Q: Pointing to a man, a woman said, "His mother is the only daughter of my mother." How is the woman related to the man?
-A) Sister
-B) Mother
-C) Aunt
-D) Grandmother
-ANS: B
-EXP: The only daughter of the woman's mother is the woman herself. So the man's mother is the woman, i.e. she is his mother.
-
-Q: A trader sells two radios for ₹990 each. On one he gains 10% and on the other he loses 10%. What is his overall result?
-A) No profit, no loss
-B) A gain of 1%
-C) A loss of 1%
-D) A loss of 2%
-ANS: C
-EXP: The cost prices are 990/1.1 = ₹900 and 990/0.9 = ₹1,100, a total of ₹2,000. He sells both for ₹1,980, so he loses ₹20, which is 1%.
-
-Q: One of four colleagues, Anil, Bina, Chetan and Divya, left the office door unlocked. When asked, Anil said, "It was Chetan." Bina said, "It was not me." Chetan said, "Divya did it." Divya said, "Chetan is lying." If exactly one of the four statements is true, who left the door unlocked?
-A) Anil
-B) Chetan
-C) Divya
-D) Bina
-ANS: D
-EXP: If Bina did it, only Divya's statement is true, because Chetan's claim about Divya is false. If Anil did it, Bina and Divya speak the truth; if Chetan did it, Anil, Bina and Divya do; if Divya did it, Bina and Chetan do.
-
-Q: A cube painted on all faces is cut into 64 identical smaller cubes. How many small cubes have no face painted?
-A) 4
-B) 8
-C) 16
-D) 24
-ANS: B
-EXP: Inner cubes = (n − 2)³ = 2³ = 8 for n = 4.
-
-Q: Find the next term: 1, 2, 6, 24, 120, ?
-A) 240
-B) 600
-C) 720
-D) 840
-ANS: C
-EXP: Multiply by 2, 3, 4, 5, then 6: 120 × 6 = 720. These are factorials: 1!, 2!, 3!, 4!, 5!, 6!.
-
-Q: Statements: Some A are B. All B are C. Conclusions: I. Some A are C. II. All C are A.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: The A's that are B are also C, so some A are C: I follows. Nothing says every C is an A, so II does not follow.
-
-Q: Five people A, B, C, D and E sit in a row facing north. C is in the middle. A is to the immediate left of C. B is at the right end. E is not next to B. Who is at the left end?
-A) A
-B) D
+Q: Six friends A, B, C, D, E and F sit around a round table, equally spaced and facing the centre. A sits directly opposite D. B sits immediately to the left of A. C sits immediately to the right of D. E does not sit next to D. Who sits directly opposite B?
+A) F
+B) C
 C) E
-D) B
+D) A
+ANS: A
+EXP: Going clockwise from A (each person's left neighbour is the next one clockwise): A, B, C, D, then the two seats between D and A. E cannot be next to D, so the order is A, B, C, D, F, E. B and F are three seats apart, so F is opposite B.
+
+Q: In a certain code language, 'GOLD' is written as 'TLOW'. How will 'SILK' be written in that code language?
+A) HRPO
+B) HROP
+C) GROP
+D) HSOP
+ANS: B
+EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y and so on): G→T, O→L, L→O, D→W. So S→H, I→R, L→O, K→P, giving HROP.
+
+Q: In the morning after sunrise, Ravi and Mohan stand facing each other. Ravi's shadow falls exactly to his right. Which direction is Ravi facing?
+A) North
+B) West
+C) East
+D) South
+ANS: D
+EXP: In the morning the sun is in the east, so shadows fall to the west. Ravi's right is west, which means he faces south.
+
+Q: A man walks 4 km east and then 3 km north. How far is he from the starting point, and in which direction?
+A) 7 km, North-East
+B) 1 km, North
+C) 5 km, North-West
+D) 5 km, North-East
+ANS: D
+EXP: The legs form a right triangle: distance = √(4² + 3²) = 5 km. He is east and north of the start, so North-East.
+
+Q: The Indian Association, an important political body formed in Calcutta in 1876 before the Indian National Congress, was founded by:
+A) Dadabhai Naoroji
+B) A. O. Hume
+C) Pherozeshah Mehta
+D) Surendranath Banerjea
+ANS: D
+EXP: Surendranath Banerjea founded the Indian Association with Anandamohan Bose in 1876. It campaigned on issues such as the age limit for the Indian Civil Service examination.
+
+Q: The time on a wall clock is 3:40. What time does its mirror image show?
+A) 9:20
+B) 8:20
+C) 8:40
+D) 7:20
+ANS: B
+EXP: For a mirror image of a clock, subtract the time from 11:60 (that is, 12:00): 11:60 − 3:40 = 8:20.
+
+Q: Ravi walks 6 km towards the north, turns right and walks 8 km, then turns right again and walks 6 km. How far and in which direction is he now from his starting point?
+A) 10 km North-East
+B) 14 km East
+C) 8 km East
+D) 8 km West
 ANS: C
-EXP: C is third and A is second. B is fifth, so D and E take the first and fourth places. E is not next to B, so E is first and D is fourth.
+EXP: Facing north, a right turn makes him face east; another right turn makes him face south. The 6 km north and 6 km south cancel out, so he ends 8 km due east of where he started.
+
+Q: Five persons A, B, C, D and E live on the five floors of a building, one on each floor. The lowest floor is floor 1 and the top floor is floor 5. C lives on an even-numbered floor, higher than B. A lives on the floor immediately above D. E does not live on floor 1 or floor 5. Who lives on the floor immediately above C?
+A) D
+B) A
+C) B
+D) E
+ANS: D
+EXP: C is on floor 2 or 4. Suppose C is on 4: floors 1, 2, 3 and 5 are left. D and A need two consecutive floors, either 1–2 or 2–3. With D–A on 1–2, E must take 3 and B goes to 5, above C, which is not allowed. With D–A on 2–3, E (which must be on 2, 3 or 4) has no floor. So C is on 2, and B, being lower, is on 1. Floors 3, 4, 5 remain; E cannot be on 5, and A must be just above D, so E = 3, D = 4, A = 5. The person above C (floor 2) is E.
+
+Q: Find the next pair: BY, DW, FU, ?
+A) HS
+B) GT
+C) HT
+D) IS
+ANS: A
+EXP: The first letter moves forward by 2 (B, D, F, H) and the second moves back by 2 (Y, W, U, S).
+
+Q: Find the next number in the series: 17, 26, 35, 44, 53, 62, 71, ?
+A) 80
+B) 98
+C) 71
+D) 89
+ANS: A
+EXP: The series increases by a constant difference of 9; next term = 71 + 9 = 80.
+
+Q: A drawer holds 4 white, 3 black and 2 grey socks. Two socks are taken out at random. What is the probability that they are of different colours?
+A) 5/18
+B) 13/18
+C) 2/3
+D) 7/9
+ANS: B
+EXP: There are 9C2 = 36 possible pairs. Same-colour pairs: 4C2 + 3C2 + 2C2 = 6 + 3 + 1 = 10. Different colours: 26/36 = 13/18.
+
+Q: अगली संख्या कौन-सी होगी: 2, 3, 5, 7, 11, 13, ?
+A) 17
+B) 15
+C) 19
+D) 16
+ANS: A
+EXP: ये अभाज्य संख्याएँ हैं; 13 के बाद अगली अभाज्य संख्या 17 है।
+
+Q: Which two signs must be interchanged to make the equation correct? 16 ÷ 4 + 3 × 2 − 5 = 9
+A) ÷ and ×
+B) ÷ and −
+C) + and −
+D) + and ×
+ANS: D
+EXP: Swap + and ×: 16 ÷ 4 × 3 + 2 − 5 = 12 + 2 − 5 = 9. ✓ Others: ÷/× gives 60.5, +/− gives 3, ÷/− gives 13.2.
+
+Q: Select the letter-cluster that does not belong to the group.
+A) KP
+B) LO
+C) JR
+D) MN
+ANS: C
+EXP: In KP, LO and MN the two letters are opposites in the alphabet, with positions adding to 27 (11+16, 12+15, 13+14). In JR they add to 10 + 18 = 28.
+
+Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
+A) Grandmother
+B) Aunt
+C) Mother
+D) Sister
+ANS: C
+EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
+
+Q: In a class, Kavin ranks 12th from the top and 18th from the bottom. How many students are there in the class?
+A) 28
+B) 29
+C) 30
+D) 31
+ANS: B
+EXP: Total = 12 + 18 − 1 = 29 (Kavin is counted in both positions).
+
+Q: In a code, "P F Q" means P is the father of Q, "P S Q" means P is the sister of Q, and "P M Q" means P is the mother of Q. Which of the following means that A is the paternal aunt (father's sister) of C?
+A) A S B F C
+B) A S B M C
+C) A F B S C
+D) A M B S C
+ANS: A
+EXP: A S B F C: A is the sister of B, and B is the father of C, so A is C's father's sister, the paternal aunt. A S B M C makes B the mother of C, so A would be the maternal aunt. A F B S C makes A the father of C, and A M B S C makes A the mother of C.
+
+Q: Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, decide which of the given conclusions logically follow(s) from the statements. Statements: No chair is a table. All tables are desks. Conclusions: I. Some desks are not chairs. II. No desk is a chair.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: The desks that are tables cannot be chairs, so some desks are not chairs (I follows). Desks that are not tables may or may not be chairs, so II does not follow.
+
+Q: Prakash walks 10 m west, turns right and walks 5 m, then turns right again and walks 10 m. Where is he now from his starting point?
+A) 5 m north
+B) 5 m south
+C) 10 m east
+D) At the start
+ANS: A
+EXP: West 10, north 5, east 10: he is 5 m north of the start.
 

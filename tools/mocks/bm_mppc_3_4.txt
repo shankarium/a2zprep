@@ -1,124 +1,124 @@
 # MPPC bank model paper 3: Simple Arithmetic (15)
 
-Q: A can tile a floor in 14 days and B in 21 days. In how many days can they tile it together?
-A) 17.5 days
-B) 8 days
-C) 9 days
-D) 8.4 days
+Q: At what rate of simple interest does ₹11,250 earn ₹2,700 in 3 years?
+A) 9%
+B) 7.5%
+C) 12%
+D) 8%
 ANS: D
-EXP: 14 × 21 ÷ 35 = 8.4 days.
+EXP: R = 100 × SI ÷ (P × T) = 100 × 2,700 ÷ (11,250 × 3) = 8%.
 
-Q: What should come in place of the question mark? (24 × 18) ÷ 9 + 56 = ?
-A) 104
-B) 100
-C) 96
-D) 108
-E) 112
-ANS: A
-EXP: 24 × 18 = 432; 432 ÷ 9 = 48; 48 + 56 = 104.
-
-Q: What is the product (1011)₂ × (101)₂, written in binary?
-A) (111011)₂
-B) (101111)₂
-C) (110101)₂
-D) (110111)₂
-ANS: D
-EXP: (1011)₂ = 11 and (101)₂ = 5, so the product is 55. 55 = 32 + 16 + 4 + 2 + 1 = (110111)₂.
-
-Q: If n is any odd integer greater than 1, which is the largest number that always divides n² − 1?
-A) 4
-B) 8
-C) 6
-D) 24
+Q: If f(x) = (2x + 3)/(x − 1), x ≠ 1, then f⁻¹(x) is:
+A) (x − 3)/(x + 2)
+B) (x + 3)/(x − 2)
+C) (x + 2)/(x − 3)
+D) (x − 1)/(2x + 3)
 ANS: B
-EXP: n² − 1 = (n − 1)(n + 1), a product of two consecutive even numbers, one of which is a multiple of 4, so 8 always divides it. For n = 3, n² − 1 = 8 itself, so no larger number always divides it.
+EXP: Put y = (2x + 3)/(x − 1). Then xy − y = 2x + 3, so x(y − 2) = y + 3 and x = (y + 3)/(y − 2). Hence f⁻¹(x) = (x + 3)/(x − 2), x ≠ 2.
 
-Q: If 2ˣ = 32, then x is:
-A) 4
-B) 16
-C) 6
-D) 5
-ANS: D
-EXP: 32 = 2⁵, so x = 5.
-
-Q: In an election between two candidates, 10% of the voters on the list did not vote and 200 votes cast were invalid. The winner got 52% of the valid votes and won by 280 votes. How many voters were on the list?
-A) 7,000
-B) 7,200
-C) 7,800
-D) 8,000
-ANS: D
-EXP: Winner 52% and loser 48% of valid votes, so the margin is 4% of valid votes = 280, giving valid votes = 7,000. Votes cast = 7,000 + 200 = 7,200. These are 90% of the list, so total voters = 7,200 ÷ 0.9 = 8,000.
-
-Q: ₹7,800 is divided among A, B and C in the ratio 1/2 : 1/3 : 1/4. What is B's share?
-A) ₹2,600
-B) ₹1,800
-C) ₹3,600
-D) ₹2,400
-E) ₹2,200
-ANS: D
-EXP: Multiplying 1/2 : 1/3 : 1/4 by 12 gives 6 : 4 : 3, a total of 13 parts. B's share = 4/13 × 7,800 = ₹2,400.
-
-Q: What is the median of the data 12, 7, 15, 9, 21, 18, 10, 14?
-A) 13
-B) 12
-C) 14
-D) 13.25
-ANS: A
-EXP: In order: 7, 9, 10, 12, 14, 15, 18, 21. With 8 values, the median is the mean of the 4th and 5th values: (12 + 14)/2 = 13.
-
-Q: [[bars|Students enrolled by branch|CSE=240;ECE=180;ME=150;CE=130;EE=100]] If the same data were drawn as a pie chart, what would be the central angle of the ME sector?
-A) 60°
-B) 72°
-C) 75°
-D) 67.5°
-ANS: D
-EXP: The total is 240 + 180 + 150 + 130 + 100 = 800, so ME's angle = 150/800 × 360° = 67.5°.
-
-Q: What is the compound interest on ₹10,000 at 10% a year for 2 years, compounded yearly?
-A) ₹2,000
-B) ₹2,010
-C) ₹2,200
-D) ₹2,100
-ANS: D
-EXP: Amount = 10,000 × 1.1 × 1.1 = ₹12,100, so the interest is ₹2,100.
-
-Q: What is 75° in radian measure?
-A) 7π/12
-B) 5π/12
-C) 5π/6
-D) 3π/8
+Q: What is the value of 125 ÷ 5 × 4 − 36 + 9?
+A) 63
+B) 73
+C) 55
+D) 81
 ANS: B
-EXP: 1° = π/180 radian, so 75° = 75π/180 = 5π/12.
+EXP: Divide and multiply from left to right first: 125 ÷ 5 = 25, 25 × 4 = 100. Then 100 − 36 + 9 = 73.
 
-Q: The focus of the parabola y² = 8x is:
-A) (2, 0)
-B) (0, 2)
-C) (4, 0)
-D) (8, 0)
-ANS: A
-EXP: y² = 4ax with a = 2, so the focus is (2, 0).
-
-Q: If sec θ + tan θ = 3, what is the value of sec θ − tan θ?
-A) 3
-B) 1/3
-C) 2/3
-D) 1/2
-ANS: B
-EXP: Since sec²θ − tan²θ = 1, (sec θ + tan θ)(sec θ − tan θ) = 1, so sec θ − tan θ = 1/3.
-
-Q: The sides of a right-angled triangle are 9 cm and 12 cm, enclosing the right angle. Its hypotenuse is:
-A) 13 cm
-B) 21 cm
-C) 17 cm
-D) 15 cm
-ANS: D
-EXP: √(81 + 144) = √225 = 15 cm.
-
-Q: A train travels at 71 km/h for 2 hours 20 minutes. Find the distance travelled.
-A) 331.34
-B) 163.67
-C) 165.67
-D) 168.67
+Q: The angle in a semicircle is:
+A) 45°
+B) 60°
+C) 90°
+D) 180°
 ANS: C
-EXP: Time = 2+20/60 = 2.33333 h; distance = 71×2.33333 = 165.667 km.
+EXP: An angle subtended by a diameter at any point on the circle is a right angle.
+
+Q: A train travels at 47 km/h for 2 hours 20 minutes. Find the distance travelled.
+A) 219.34
+B) 112.67
+C) 107.67
+D) 109.67
+ANS: D
+EXP: Time = 2+20/60 = 2.33333 h; distance = 47×2.33333 = 109.667 km.
+
+Q: 40% of 250 is:
+A) 80
+B) 100
+C) 120
+D) 150
+ANS: B
+EXP: 250 × 0.4 = 100.
+
+Q: If n(A)=20, n(B)=15 and n(A∩B)=5, then n(A∪B) is:
+A) 25
+B) 30
+C) 35
+D) 40
+ANS: B
+EXP: n(A∪B)=n(A)+n(B)−n(A∩B)=20+15−5=30.
+
+Q: 40% of a number is 120 more than 25% of the same number. What is the number?
+A) 480
+B) 600
+C) 800
+D) 900
+ANS: C
+EXP: 40% − 25% = 15% of the number = 120. So the number = 120 × 100 ÷ 15 = 800.
+
+Q: If A : B = 2 : 3 and B : C = 4 : 5, and A + B + C = ₹1,750, find C's share.
+A) ₹600
+B) ₹700
+C) ₹750
+D) ₹800
+ANS: C
+EXP: Make B equal: A : B = 8 : 12 and B : C = 12 : 15, so A : B : C = 8 : 12 : 15 (total 35 parts). C = 1,750 × 15/35 = ₹750.
+
+Q: A sum of money doubles itself in 8 years at simple interest. What is the rate of interest per annum?
+A) 10%
+B) 8%
+C) 15%
+D) 12.5%
+ANS: D
+EXP: The interest in 8 years equals the principal, i.e. 100% of it. Rate = 100 ÷ 8 = 12.5% per annum.
+
+Q: What approximate value should come in place of the question mark? 44.98% of 1,199.7 − 12.02 × 15.97 ≈ ?
+A) 348
+B) 368
+C) 388
+D) 328
+E) 308
+ANS: A
+EXP: Take 45% of 1,200 = 540 and 12 × 16 = 192. ? ≈ 540 − 192 = 348.
+
+Q: A batsman has an average of 42 runs after 15 innings. He scores 90 runs in the 16th innings. What is his new average?
+A) 44
+B) 45.5
+C) 45
+D) 46
+E) 44.5
+ANS: C
+EXP: Total after 15 innings = 15 × 42 = 630. New total = 630 + 90 = 720, and 720 ÷ 16 = 45.
+
+Q: A 45-litre mixture has milk and water in the ratio 4 : 1. How much water must be added to make the ratio 3 : 2?
+A) 15 litres
+B) 12 litres
+C) 18 litres
+D) 9 litres
+ANS: A
+EXP: Milk = 36 L, water = 9 L. For 3 : 2, water must be 36 × 2/3 = 24 L, so add 15 L.
+
+Q: ₹1,250 अंकित मूल्य वाली वस्तु ₹1,050 में बेची गई। छूट प्रतिशत क्या है?
+A) 15%
+B) 20%
+C) 16%
+D) 18%
+ANS: C
+EXP: छूट = ₹200, जो ₹1,250 का 16% है।
+
+Q: A reservoir was 64% full on 1 June. By 1 July the water stored had risen by 25%, and by 1 August it rose by a further 20% of the 1 July level. What percentage of its capacity was filled on 1 August?
+A) 89%
+B) 109%
+C) 96%
+D) 90%
+ANS: C
+EXP: 64 × 1.25 = 80% on 1 July, and 80 × 1.2 = 96% on 1 August.
 

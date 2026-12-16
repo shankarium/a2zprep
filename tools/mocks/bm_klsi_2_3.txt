@@ -1,44 +1,28 @@
 # KLSI bank model paper 2: Reasoning (10)
 
-Q: Find the next term in the series: 3, 7, 15, 31, 63, ?
-A) 127
-B) 95
-C) 126
-D) 129
+Q: What is the angle between the hour and minute hands at 8:40?
+A) 20°
+B) 40°
+C) 10°
+D) 30°
 ANS: A
-EXP: Each term is double the previous term plus 1: 3 x 2 + 1 = 7, 7 x 2 + 1 = 15, and so on, so 63 x 2 + 1 = 127. Equivalently, the terms are 2^n - 1.
+EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
 
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
+Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
+A) Maternal grandmother
+B) Paternal grandmother
+C) Aunt
+D) Mother
 ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
+EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
 
-Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
-A) Grandmother
-B) Aunt
-C) Mother
-D) Sister
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
 ANS: C
-EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
-
-Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
-A) Tuesday
-B) Friday
-C) Thursday
-D) Wednesday
-ANS: C
-EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
-
-Q: A clock shows 4:50. What time does its image in a vertical mirror show?
-A) 7:50
-B) 7:10
-C) 8:10
-D) 6:10
-ANS: B
-EXP: Mirror time = 11:60 − 4:50 = 7:10.
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
 
 Q: What is the smaller angle between the clock hands at 10:15?
 A) 142.5°
@@ -48,13 +32,13 @@ D) 150°
 ANS: A
 EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
 
-Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
-A) 3:20 p.m.
-B) 3:04 p.m.
-C) 3:30 p.m.
-D) 3:24 p.m.
-ANS: D
-EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
 
 Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
 A) Niece
@@ -64,20 +48,35 @@ D) Mother
 ANS: B
 EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
 
-Q: यदि किसी कूट भाषा में GOOD को TLLW लिखा जाता है, तो उसी भाषा में SAFE को कैसे लिखा जाएगा?
-A) HZVU
-B) IZUV
-C) HZUV
-D) HYUV
-ANS: C
-EXP: प्रत्येक अक्षर को वर्णमाला के उसके विपरीत अक्षर से बदला गया है (A↔Z, B↔Y, ...): S→H, A→Z, F→U, E→V।
+Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
+A) P is the brother of S
+B) P is the nephew of S
+C) S is the son of P
+D) P is the son of S
+ANS: D
+EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
 
-Q: Who is the tallest among P, Q and R? I. P is taller than Q but is not the tallest. II. R is taller than Q.
-A) Statement I alone is sufficient
-B) Statement II alone is sufficient
-C) Either statement alone is sufficient
-D) Both statements together are needed
-E) Both statements together are not sufficient
-ANS: A
-EXP: From I, P > Q and P is not the tallest, so R is the tallest. II alone does not compare R with P.
+Q: In a certain code, POLICE is written as QNMHDD. How is CRIME written in that code?
+A) DSJNF
+B) BQHLD
+C) DQJNF
+D) DQJLF
+ANS: D
+EXP: Letters are changed alternately by +1 and −1: P+1=Q, O−1=N, L+1=M, I−1=H, C+1=D, E−1=D. Applying the same to CRIME: C+1=D, R−1=Q, I+1=J, M−1=L, E+1=F, giving DQJLF.
+
+Q: A man walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. Where is he from the start?
+A) 3 km west
+B) 3 km east
+C) 5 km north
+D) 8 km east
+ANS: B
+EXP: North and south cancel, leaving him 3 km east.
+
+Q: Sunil walks 5 km south, turns left and walks 12 km, then turns left again and walks 5 km. How far and in which direction is he now from his starting point?
+A) 12 km west
+B) 12 km east
+C) 13 km east
+D) 22 km north
+ANS: B
+EXP: Facing south, a left turn faces east; he walks 12 km east. Facing east, a left turn faces north; 5 km north cancels the first 5 km south. He is 12 km east of the start.
 

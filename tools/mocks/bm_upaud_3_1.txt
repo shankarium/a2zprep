@@ -1,36 +1,12 @@
 # UPAUD bank model paper 3: Computer and information technology (15)
 
-Q: Investigators record the hash value of a seized hard disk mainly to:
-A) speed up copying
-B) recover deleted files
-C) find the owner's password
-D) prove that the evidence has not been altered
-ANS: D
-EXP: Matching hash values show the image is identical to the original.
-
-Q: A program that translates a whole high-level program into machine code at once is a:
-A) interpreter
-B) loader
-C) assembler
-D) compiler
-ANS: D
-EXP: A compiler translates the whole program; an interpreter translates line by line.
-
-Q: In cyber crime investigation, police obtain IPDR from telecom and internet service providers. IPDR stands for:
-A) Internet Protocol Detail Record
-B) Internet Packet Data Register
-C) Intercepted Phone Data Report
-D) IP Device Registration
-ANS: A
-EXP: An Internet Protocol Detail Record shows the IP addresses allotted to a subscriber's connection with session times and ports, so investigators can link an online act to a device and subscriber. A CDR (Call Detail Record) does the same for calls and SMS.
-
-Q: The default file extension of an MS Word document (2007 onwards) is:
-A) .doc
-B) .txt
-C) .docx
-D) .xls
+Q: Software whose source code is freely available to study and modify is called:
+A) freeware
+B) shareware
+C) open-source software
+D) firmware
 ANS: C
-EXP: Word 2007 and later save as .docx.
+EXP: Open-source software, such as Linux, publishes its source code.
 
 Q: Which protocol is primarily used to transfer web pages securely?
 A) POP3
@@ -40,83 +16,107 @@ D) HTTPS
 ANS: D
 EXP: HTTPS uses TLS to secure HTTP communication.
 
-Q: Rajasthan's single sign-on portal used to apply for RSSB exams is called:
-A) SSO Rajasthan
-B) DigiLocker
-C) UMANG
-D) e-Mitra Plus only
-ANS: A
-EXP: Candidates apply through the SSO (single sign-on) portal, sso.rajasthan.gov.in.
-
-Q: The full form of ATM in banking is:
-A) Automated Teller Machine
-B) Automatic Transfer Mode
-C) Any Time Money
-D) Automated Transaction Medium
-ANS: A
-EXP: ATMs dispense cash and offer basic banking services.
-
-Q: Which protocol is used to send e-mail?
-A) SMTP
-B) FTP
-C) HTTP
-D) DNS
-ANS: A
-EXP: SMTP sends mail; POP3 and IMAP receive it.
-
-Q: A fraudulent email that tricks people into giving their bank password is called:
-A) spamming
-B) phishing
-C) hacking a firewall
-D) cookies
-ANS: B
-EXP: Phishing uses fake messages or websites to steal credentials.
-
-Q: The RBI's system for real-time transfer of large-value funds, with a minimum of ₹2 lakh, is:
-A) NEFT
-B) RTGS
-C) IMPS
-D) UPI
-ANS: B
-EXP: RTGS settles transactions individually in real time; ₹2 lakh is the minimum.
-
-Q: The system that converts domain names into IP addresses is:
-A) DNS
-B) DHCP
-C) FTP
-D) ISP
-ANS: A
-EXP: The Domain Name System maps names like rbi.org.in to IP addresses.
-
-Q: Sending a copy of an e-mail without other recipients knowing is done through the:
-A) To field
-B) CC field
-C) BCC field
-D) Subject field
-ANS: C
-EXP: BCC (blind carbon copy) hides recipients from each other.
-
-Q: A firewall is used to:
-A) cool the CPU
-B) block unauthorised network access
-C) speed up the internet
-D) store backups
-ANS: B
-EXP: A firewall filters traffic according to security rules.
-
-Q: Which of these is an operating system?
-A) Google Chrome
-B) MS Word
-C) Linux
-D) Photoshop
-ANS: C
-EXP: Linux is an operating system; the others are application software.
-
-Q: An IPv6 address is how many bits long?
-A) 32
-B) 48
-C) 64
-D) 128
+Q: In MS Word, Ctrl + B is used to:
+A) go back
+B) open the bookmarks
+C) insert a break
+D) bold the selected text
 ANS: D
-EXP: IPv6 addresses have 128 bits; IPv4 has 32 and a MAC address 48.
+EXP: Ctrl + B applies bold formatting.
+
+Q: What does HTTP stand for?
+A) HyperText Transfer Protocol
+B) High Transfer Text Protocol
+C) HyperText Transmission Program
+D) Home Tool Transfer Protocol
+ANS: A
+EXP: HTTP is HyperText Transfer Protocol, used to transfer web pages. HTTPS is its secure, encrypted version.
+
+Q: The Internet service that translates a domain name such as upsc.gov.in into an IP address is:
+A) DHCP
+B) FTP
+C) SMTP
+D) DNS
+ANS: D
+EXP: The Domain Name System (DNS) resolves names to IP addresses. DHCP assigns IP addresses to devices, FTP transfers files and SMTP sends e-mail.
+
+Q: Which is the fastest memory?
+A) Cache
+B) RAM
+C) Hard disk
+D) DVD
+ANS: A
+EXP: Cache memory sits closest to the CPU and is faster than RAM.
+
+Q: Cell C2 of an Excel sheet contains the formula =$A1+B$1. If this formula is copied to cell D3, what will the formula in D3 be?
+A) =$A1+C$1
+B) =$A2+B$1
+C) =$B2+C$1
+D) =$A2+C$1
+ANS: D
+EXP: Copying from C2 to D3 moves one column right and one row down. In $A1 the column is fixed and the row changes: $A2. In B$1 the row is fixed and the column changes: C$1. Result: =$A2+C$1.
+
+Q: URL stands for:
+A) Uniform Resource Locator
+B) Universal Reference Link
+C) Unified Routing Line
+D) User Resource Locator
+ANS: A
+EXP: A URL is the address of a resource on the web.
+
+Q: The keyboard shortcut Ctrl + Z is used to:
+A) redo
+B) cut
+C) undo
+D) save
+ANS: C
+EXP: Ctrl + Z undoes the last action; Ctrl + Y redoes it.
+
+Q: The file extension of a default PowerPoint presentation is:
+A) .docx
+B) .xlsx
+C) .pptx
+D) .pdf
+ANS: C
+EXP: PowerPoint saves presentations as .pptx by default.
+
+Q: Which memory loses its contents when power is switched off?
+A) ROM
+B) Flash drive
+C) Hard disk
+D) RAM
+ANS: D
+EXP: RAM is volatile memory.
+
+Q: The full form of URL is:
+A) Uniform Resource Locator
+B) Universal Resource Link
+C) Uniform Routing Locator
+D) Unified Resource Language
+ANS: A
+EXP: A URL is the address of a resource on the web.
+
+Q: What is the decimal equivalent of the binary number 110101?
+A) 45
+B) 53
+C) 52
+D) 106
+ANS: B
+EXP: 110101 = 1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 1×1 = 32 + 16 + 4 + 1 = 53.
+
+Q: A network uses the subnet mask 255.255.255.192 (/26) for IPv4. How many usable host addresses does each subnet have?
+A) 30
+B) 62
+C) 64
+D) 126
+ANS: B
+EXP: A /26 mask leaves 32 − 26 = 6 host bits, giving 2⁶ = 64 addresses per subnet. Two are reserved, the network address and the broadcast address, so 64 − 2 = 62 are usable.
+
+Q: Which of these is NOT an operating system?
+A) Linux
+B) Android
+C) Oracle
+D) macOS
+ANS: C
+EXP: Oracle is best known for its database software.
 

@@ -1,5 +1,29 @@
 # CPO bank model paper 1: General Intelligence & Reasoning (25)
 
+Q: Find the odd letter-cluster: BDGK, CEHL, DFIM, EGJP
+A) BDGK
+B) CEHL
+C) EGJP
+D) DFIM
+ANS: C
+EXP: In BDGK, CEHL and DFIM the gaps between letters are +2, +3, +4 (e.g. B→D→G→K). In EGJP the gaps are +2, +3, +6 (J→P), so it is the odd one; following the pattern it should be EGJN.
+
+Q: Find the odd one out: Inspector, Constable, Sub-Inspector, Judge
+A) Inspector
+B) Constable
+C) Sub-Inspector
+D) Judge
+ANS: D
+EXP: The other three are police ranks; a judge belongs to the judiciary.
+
+Q: In the morning after sunrise, Ravi and Mohan stand facing each other. Ravi's shadow falls exactly to his right. Which direction is Ravi facing?
+A) North
+B) West
+C) East
+D) South
+ANS: D
+EXP: In the morning the sun is in the east, so shadows fall to the west. Ravi's right is west, which means he faces south.
+
 Q: Find the next number in the series: 29, 36, 43, 50, 57, 64, 71, 78, ?
 A) 92
 B) 85
@@ -16,29 +40,13 @@ D) 81
 ANS: D
 EXP: Differences are 5, 10, 15, 20, so the next difference is 25. 56 + 25 = 81.
 
-Q: In the morning after sunrise, Ravi and Mohan stand facing each other. Ravi's shadow falls exactly to his right. Which direction is Ravi facing?
-A) North
-B) West
-C) East
-D) South
-ANS: D
-EXP: In the morning the sun is in the east, so shadows fall to the west. Ravi's right is west, which means he faces south.
-
-Q: Five officers P, Q, R, S and T are ranked from 1 (highest) to 5 (lowest). P is above R but below Q. S is below R. T is above Q. Which officer must be ranked first?
-A) T
-B) Q
-C) S
-D) P
+Q: ACEG : ZXVT :: BDFH : ?
+A) YWUS
+B) YXVT
+C) ZWUS
+D) YWUT
 ANS: A
-EXP: The constraints give T above Q, Q above P, P above R, and R above S. Thus the only possible order is T, Q, P, R, S. T must be first. Watch out: Translate each comparison into a directed order; do not infer that an unconstrained person can be first.
-
-Q: 8 : 64 :: 11 : ?
-A) 111
-B) 121
-C) 132
-D) 88
-ANS: B
-EXP: The second number is the square of the first: 11² = 121.
+EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, C↔X, E↔V, G↔T). So B↔Y, D↔W, F↔U, H↔S, giving YWUS.
 
 Q: Find the next number in the series: 16, 19, 22, 25, 28, 31, ?
 A) 40
@@ -48,13 +56,13 @@ D) 37
 ANS: C
 EXP: The series increases by a constant difference of 3; next term = 31 + 3 = 34.
 
-Q: Find the odd one out: Inspector, Constable, Sub-Inspector, Judge
-A) Inspector
-B) Constable
-C) Sub-Inspector
-D) Judge
-ANS: D
-EXP: The other three are police ranks; a judge belongs to the judiciary.
+Q: Question: How is M related to N? Statement I: M is the son of P, who is the sister of N. Statement II: N's only sister P has two children. Which statement(s) are sufficient to answer the question?
+A) Statement I alone is sufficient
+B) Statement II alone is sufficient
+C) Both statements together are needed
+D) Neither statement is sufficient
+ANS: A
+EXP: From I: M is P's son and P is N's sister, so M is N's sister's son, i.e. N's nephew. I alone answers the question. II says nothing about M, so it alone is not enough.
 
 Q: In a group of 100 aspirants, 60 opted for Hindi, 50 opted for English and 20 opted for neither language. How many opted for both?
 A) 10
@@ -64,139 +72,131 @@ D) 30
 ANS: D
 EXP: Aspirants who opted for at least one language = 100 − 20 = 80. By n(H ∪ E) = n(H) + n(E) − n(H ∩ E): 80 = 60 + 50 − both, so both = 30.
 
-Q: Question: How is M related to N? Statement I: M is the son of P, who is the sister of N. Statement II: N's only sister P has two children. Which statement(s) are sufficient to answer the question?
-A) Statement I alone is sufficient
-B) Statement II alone is sufficient
-C) Both statements together are needed
-D) Neither statement is sufficient
-ANS: A
-EXP: From I: M is P's son and P is N's sister, so M is N's sister's son, i.e. N's nephew. I alone answers the question. II says nothing about M, so it alone is not enough.
-
-Q: Find the odd letter-cluster: BDGK, CEHL, DFIM, EGJP
-A) BDGK
-B) CEHL
-C) EGJP
-D) DFIM
-ANS: C
-EXP: In BDGK, CEHL and DFIM the gaps between letters are +2, +3, +4 (e.g. B→D→G→K). In EGJP the gaps are +2, +3, +6 (J→P), so it is the odd one; following the pattern it should be EGJN.
-
-Q: ACEG : ZXVT :: BDFH : ?
-A) YWUS
-B) YXVT
-C) ZWUS
-D) YWUT
-ANS: A
-EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, C↔X, E↔V, G↔T). So B↔Y, D↔W, F↔U, H↔S, giving YWUS.
-
-Q: The monthly incomes of two persons are in the ratio 5 : 4 and their monthly expenditures are in the ratio 3 : 2. If each of them saves ₹2,000 a month, what is the monthly income of the first person?
-A) ₹5,000
-B) ₹4,000
-C) ₹6,000
-D) ₹10,000
-ANS: A
-EXP: Let incomes be 5x and 4x and expenditures 3y and 2y. Then 5x − 3y = 2,000 and 4x − 2y = 2,000, which give x = 1,000 and y = 1,000. The first income is ₹5,000.
-
-Q: Consider the following pairs: (common name: chemical name) 1. Baking soda: Sodium hydrogen carbonate 2. Washing soda: Sodium carbonate decahydrate 3. Quicklime: Calcium hydroxide 4. Bleaching powder: Calcium oxychloride Which of the pairs given above are correctly matched?
-A) 1 and 2 only
-B) 1, 2 and 4 only
-C) 2, 3 and 4 only
-D) 1, 2, 3 and 4
+Q: 8 : 64 :: 11 : ?
+A) 111
+B) 121
+C) 132
+D) 88
 ANS: B
-EXP: Quicklime is calcium oxide (CaO); calcium hydroxide is slaked lime. The other three pairs are correct.
+EXP: The second number is the square of the first: 11² = 121.
 
-Q: Consider the following statements about the Constitution (132nd Amendment) Bill, 2026, passed by Parliament in December 2026: 1. It provides for 33% reservation for women. 2. It provides for raising the maximum strength of the Lok Sabha to 850, from 2029. 3. It needs ratification by the legislatures of at least half of the States before it goes to the President for assent. Which of the statements given above are correct?
-A) 1 and 2 only
-B) 2 and 3 only
-C) 1 and 3 only
-D) 1, 2 and 3
-ANS: D
-EXP: The Bill, passed with the Delimitation (Second) Bill, 2026, provides for women's reservation and a larger Lok Sabha from 2029. Under Article 368 it must be ratified by at least half of the 28 States, that is 14, before Presidential assent.
-
-Q: In a Venn diagram showing Doctors, Women and Mothers, which region represents women doctors who are mothers?
-A) The region common to all three circles
-B) The region common to Women and Mothers only
-C) The Doctors circle only
-D) The region outside all circles
-ANS: A
-EXP: Women doctors who are mothers belong to all three classes, so they are in the region where all three circles overlap.
-
-Q: 1 January 2027 is a Friday. What day of the week will 26 January 2027 be?
-A) Monday
-B) Tuesday
-C) Wednesday
-D) Thursday
-ANS: B
-EXP: 26 January is 25 days after 1 January. 25 = 3 × 7 + 4, so count 4 days forward from Friday: Saturday, Sunday, Monday, Tuesday.
-
-Q: लुप्त संख्या ज्ञात कीजिए: 4, 16, 36, 64, ?
-A) 100
-B) 81
-C) 96
-D) 121
-ANS: A
-EXP: ये सम संख्याओं के वर्ग हैं: 2², 4², 6², 8², इसलिए अगला 10² = 100।
-
-Q: A is the father of B. C is the sister of A. D is the son of C. How is D related to B?
-A) Brother
-B) Cousin
-C) Nephew
-D) Uncle
-ANS: B
-EXP: C is B's aunt (father's sister), so C's son D is B's cousin.
-
-Q: Statement: The railway administration has decided to install CCTV cameras in all coaches of passenger trains. Conclusions: I. The safety of passengers is a concern of the railway administration. II. There was no theft in passenger trains before this decision.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: B
-EXP: Installing CCTV cameras shows concern for passenger safety, so I follows. Nothing in the statement says there were no thefts earlier; if anything it suggests the opposite, so II does not follow.
-
-Q: The "Ring of Fire", a belt of frequent earthquakes and active volcanoes, lies mainly around the margins of the:
-A) Atlantic Ocean
-B) Arctic Ocean
-C) Indian Ocean
-D) Pacific Ocean
-ANS: D
-EXP: Most of the world's active volcanoes and large earthquakes occur where oceanic plates sink beneath other plates around the edges of the Pacific Ocean.
-
-Q: Select the number that can replace the question mark (?) in the given table. The numbers in each row follow the same rule. <table><tr><td>5</td><td>3</td><td>34</td></tr><tr><td>6</td><td>2</td><td>40</td></tr><tr><td>7</td><td>4</td><td>?</td></tr></table>
-A) 56
-B) 65
-C) 60
-D) 53
-ANS: B
-EXP: The third number is the sum of the squares of the first two: 5² + 3² = 34 and 6² + 2² = 40. So 7² + 4² = 49 + 16 = 65.
-
-Q: A bus operator runs a 40-seat bus. At a fare of ₹500, 30 seats are filled. For every ₹50 cut in fare, 4 more seats are filled (up to the bus capacity). Which fare gives the highest revenue per trip?
-A) ₹500
-B) ₹450
-C) ₹400
-D) ₹350
-ANS: B
-EXP: ₹500 × 30 = 15,000; ₹450 × 34 = 15,300; ₹400 × 38 = 15,200; ₹350 × 40 (capped) = 14,000. The highest is ₹450.
-
-Q: In a certain code language, 'TABLE' is written as 'ELBAT'. How will 'CHAIR' be written in that code language?
-A) RIAHC
-B) RAIHC
-C) RIHAC
-D) CRIAH
-ANS: A
-EXP: The word is written in reverse order. CHAIR reversed is RIAHC.
-
-Q: Select the letter that will come next in the series. A, C, F, J, O, ?
+Q: Five officers P, Q, R, S and T are ranked from 1 (highest) to 5 (lowest). P is above R but below Q. S is below R. T is above Q. Which officer must be ranked first?
 A) T
-B) U
-C) V
-D) W
-ANS: B
-EXP: The letters move forward by 2, 3, 4 and 5 places (A, C, F, J, O). The next step is 6 places, and O (15) + 6 = 21, which is U.
-
-Q: Statements: No cat is a dog. All dogs are animals. Conclusions: I. Some animals are not cats. II. No animal is a cat.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
+B) Q
+C) S
+D) P
 ANS: A
-EXP: All dogs are animals, and no dog is a cat. So at least the dogs are animals that are not cats: I follows. Cats may still be animals, so II does not follow.
+EXP: The constraints give T above Q, Q above P, P above R, and R above S. Thus the only possible order is T, Q, P, R, S. T must be first. Watch out: Translate each comparison into a directed order; do not infer that an unconstrained person can be first.
+
+Q: In a code, "bank loan rate" is "ka pi ze", "loan is low" is "pi mo ra" and "rate is high" is "ze mo lu". What is the code for "bank"?
+A) pi
+B) ze
+C) ka
+D) mo
+ANS: C
+EXP: loan = pi (common to 1 and 2), rate = ze (1 and 3), is = mo (2 and 3). So bank = ka.
+
+Q: If P > Q, Q ≥ R and R > S, which of these is definitely true? I. P > S II. Q > S
+A) Only I is true
+B) Only II is true
+C) Both I and II are true
+D) Neither is true
+ANS: C
+EXP: The chain reads P > Q ≥ R > S, so P is greater than S and Q is greater than S.
+
+Q: In a certain code, "go home now" is written as "ka la ma", "come home soon" as "pa la ra" and "go now fast" as "ka ta ma". What is the code for "home"?
+A) ka
+B) la
+C) ma
+D) pa
+ANS: B
+EXP: "home" appears in the first two sentences and "la" is the only code common to both.
+
+Q: Select the option that gives the order in which the given words will appear in an English dictionary. 1. Mandate 2. Manifest 3. Mango 4. Mandible 5. Manner
+A) 1, 4, 3, 2, 5
+B) 1, 4, 2, 3, 5
+C) 4, 1, 3, 2, 5
+D) 1, 3, 4, 2, 5
+ANS: A
+EXP: The order is Mandate, Mandible, Mango, Manifest, Manner.
+
+Q: In a code, "P F Q" means P is the father of Q, "P S Q" means P is the sister of Q, and "P M Q" means P is the mother of Q. Which of the following means that A is the paternal aunt (father's sister) of C?
+A) A S B F C
+B) A S B M C
+C) A F B S C
+D) A M B S C
+ANS: A
+EXP: A S B F C: A is the sister of B, and B is the father of C, so A is C's father's sister, the paternal aunt. A S B M C makes B the mother of C, so A would be the maternal aunt. A F B S C makes A the father of C, and A M B S C makes A the mother of C.
+
+Q: Pune : Maharashtra :: Indore : ?
+A) Gujarat
+B) Rajasthan
+C) Madhya Pradesh
+D) Chhattisgarh
+ANS: C
+EXP: Indore is in Madhya Pradesh, as Pune is in Maharashtra.
+
+Q: रात 11 बजे के बाद एक विवाह समारोह में तेज़ आवाज़ में डीजे बजने की शिकायत मिलती है। आयोजक एक प्रभावशाली व्यक्ति है। आपकी उचित कार्यवाही क्या होगी?
+A) आयोजक से विनम्र किंतु दृढ़ता से नियमों के अनुसार ध्वनि बंद या नियंत्रित करवाना और आवश्यकता होने पर वरिष्ठ अधिकारी को सूचित करना
+B) आयोजक के प्रभाव को देखते हुए शिकायत को अनदेखा करना
+C) शिकायतकर्ता को ही समझाना कि वह सहन कर ले
+D) समारोह में घुसकर उपकरण तोड़ देना
+ANS: A
+EXP: नियम सब पर समान रूप से लागू होते हैं; बिना पक्षपात और बिना अनावश्यक बल-प्रयोग के नियमों का पालन कराना ही जनहित में उचित कार्यवाही है।
+
+Q: Find the next term in the series: BY, DW, FU, HS, ?
+A) JR
+B) JQ
+C) IQ
+D) KQ
+ANS: B
+EXP: The first letters move 2 steps forward (B, D, F, H, J) and the second letters move 2 steps back (Y, W, U, S, Q). The next term is JQ.
+
+Q: Five gears are meshed in a simple chain. If the first gear turns clockwise, the fifth gear turns:
+A) anticlockwise
+B) clockwise
+C) not at all
+D) alternately in both directions
+ANS: B
+EXP: Adjacent gears turn in opposite directions, so gears 1, 3 and 5 turn the same way: clockwise.
+
+Q: Which one of the following best describes a blockchain?
+A) A shared digital ledger in which records are grouped into blocks linked by cryptographic hashes, so that past entries are very hard to alter
+B) A type of computer virus that locks a user's files
+C) A hardware device that blocks unauthorised network traffic
+D) A method of compressing video files
+ANS: A
+EXP: Each block carries a hash of the previous block, so changing an old record would break the chain, and copies of the ledger are kept by many participants. A device that blocks unauthorised traffic is a firewall.
+
+Q: Statement: Several passengers fell ill after drinking water from the taps at a station. Courses of action: I. Water samples from the station should be tested and the supply cleaned at once. II. The station should be closed permanently.
+A) Only course I follows
+B) Only course II follows
+C) Both courses I and II follow
+D) Neither course I nor II follows
+ANS: A
+EXP: Testing and cleaning the water deals directly with the problem. Closing the station permanently is an extreme step that is not justified.
+
+Q: Find the odd pair: (3, 9), (4, 16), (5, 25), (6, 30)
+A) (3, 9)
+B) (4, 16)
+C) (5, 25)
+D) (6, 30)
+ANS: D
+EXP: In the first three pairs the second number is the square of the first. 6² = 36, not 30.
+
+Q: Statements: No car is a bus. All buses are trucks. Conclusions: I. No car is a truck. II. Some trucks are not cars.
+A) Only I follows
+B) Neither follows
+C) Both follow
+D) Only II follows
+ANS: D
+EXP: All buses are trucks and no bus is a car, so those trucks (the buses) are not cars: II follows. Cars could still be trucks that are not buses, so I does not follow.
+
+Q: Which one of the following pairs of vitamin and deficiency disease is NOT correctly matched?
+A) Vitamin A: Night blindness
+B) Vitamin D: Rickets
+C) Vitamin B1: Beriberi
+D) Vitamin B12: Scurvy
+ANS: D
+EXP: Scurvy is caused by a lack of vitamin C; a deficiency of vitamin B12 causes pernicious anaemia. The other three pairs are correct.
 

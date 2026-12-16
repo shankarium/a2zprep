@@ -1,12 +1,36 @@
 # UPAUD bank model paper 2: Computer and information technology (15)
 
-Q: The device that connects different networks and directs data packets between them is a:
-A) hub
-B) router
-C) repeater
-D) modem
+Q: A device used during forensic imaging so that the original disk cannot be altered is a:
+A) write blocker
+B) firewall
+C) router
+D) keylogger
+ANS: A
+EXP: A write blocker allows reading but blocks any writing to the original drive.
+
+Q: Which MS Word feature sends the same letter to many people with their own names and addresses?
+A) Track changes
+B) Mail merge
+C) Macro
+D) Thesaurus
 ANS: B
-EXP: Routers forward packets between networks.
+EXP: Mail merge combines a main document with a data list.
+
+Q: In a database table, the field that uniquely identifies each record and cannot be left blank is called the:
+A) Foreign key
+B) Query
+C) Primary key
+D) Report
+ANS: C
+EXP: A primary key holds a unique, non-null value for every record. A foreign key is a field that refers to the primary key of another table; queries and reports are database objects, not keys.
+
+Q: Which protocol is used to send email?
+A) HTTP
+B) FTP
+C) SMTP
+D) DNS
+ANS: C
+EXP: SMTP sends email; POP3 and IMAP receive it.
 
 Q: Everyday objects such as smart meters and sensors connected to the internet form the:
 A) Internet of Things
@@ -16,30 +40,38 @@ D) mainframe
 ANS: A
 EXP: The Internet of Things connects physical devices that collect and share data.
 
-Q: Which of these is the fastest to access?
-A) Cache memory
-B) RAM
-C) Hard disk
-D) DVD
+Q: In the OSI reference model, routers that forward packets using IP addresses work mainly at the:
+A) network layer
+B) data link layer
+C) transport layer
+D) physical layer
 ANS: A
-EXP: Cache sits between the CPU and RAM and stores frequently used data, so it is faster than RAM. Hard disks and DVDs are much slower.
+EXP: Routing on logical (IP) addresses is a layer 3 (network layer) function. Switches work at layer 2 with MAC addresses and hubs at layer 1.
 
-Q: A fraudulent SMS asking you to click a link and enter bank details is an example of:
-A) vishing
-B) smishing
-C) spoofing a MAC address
-D) a DDoS attack
+Q: The binary equivalent of the decimal number 45 is:
+A) 110101
+B) 101101
+C) 101011
+D) 100111
 ANS: B
-EXP: Phishing by SMS is called smishing; by voice call it is vishing.
+EXP: 45 = 32 + 8 + 4 + 1 = 2⁵ + 2³ + 2² + 2⁰, giving 101101.
 
-Q: Which of the following is the fastest storage in a computer's memory hierarchy?
-A) Cache memory
-B) Main memory (RAM)
-C) Solid-state drive
-D) Hard disk drive
-E) CPU registers
+Q: The online portal used by central government departments to buy common goods and services is:
+A) GeM
+B) UMANG
+C) DigiLocker
+D) BHIM
+ANS: A
+EXP: Government e-Marketplace (GeM) is the public procurement platform; UMANG offers citizen services, DigiLocker stores documents and BHIM is a UPI app.
+
+Q: How many bits make up an IPv4 address?
+A) 16 bits
+B) 48 bits
+C) 64 bits
+D) 128 bits
+E) 32 bits
 ANS: E
-EXP: Speed decreases (and capacity increases) as we move down the hierarchy: CPU registers → cache → main memory (RAM) → secondary storage such as SSD and hard disk. Registers sit inside the processor and are the fastest.
+EXP: An IPv4 address is 32 bits long, usually written as four 8-bit numbers (0–255) separated by dots, e.g. 192.168.1.1. IPv6 uses 128 bits and a MAC address uses 48 bits.
 
 Q: Computers of which generation used transistors in place of vacuum tubes?
 A) Second generation
@@ -49,75 +81,44 @@ D) Fourth generation
 ANS: A
 EXP: First generation used vacuum tubes, second transistors, third integrated circuits and fourth microprocessors.
 
-Q: In MS Excel, the intersection of a row and a column is called a:
-A) cell
-B) field
-C) record
-D) table
-ANS: A
-EXP: Each cell has an address such as B4.
-
-Q: What does CPU stand for?
-A) Central Processing Unit
-B) Computer Personal Unit
-C) Central Program Utility
-D) Control Processing Unit
-ANS: A
-EXP: CPU stands for Central Processing Unit. It carries out instructions and is called the brain of the computer.
-
-Q: Which device connects different networks and forwards data packets between them?
-A) Router
-B) Monitor
-C) Scanner
-D) Plotter
-ANS: A
-EXP: A router directs data between networks, such as a home network and the internet.
-
-Q: The hexadecimal number 2F is equal to which decimal number?
-A) 32
-B) 47
-C) 45
-D) 215
-ANS: B
-EXP: In hexadecimal, F stands for 15. So 2F = 2 × 16 + 15 × 1 = 32 + 15 = 47.
-
-Q: A network covering a single office building is a:
-A) WAN
-B) MAN
-C) LAN
-D) PAN
-ANS: C
-EXP: A local area network covers a small area such as an office or campus.
-
-Q: A documented record of who handled a piece of evidence, when and why is called the:
-A) case diary
-B) chain of custody
-C) seizure mahazar
-D) hash log
-ANS: B
-EXP: The chain of custody shows the evidence was not tampered with between seizure and trial.
-
-Q: Which of these is volatile memory (loses data when power is off)?
-A) ROM
-B) Pen drive
-C) Hard disk
-D) RAM
+Q: BIOS is usually stored in:
+A) RAM
+B) Hard disk
+C) Cache
+D) ROM (firmware chip)
 ANS: D
-EXP: RAM is volatile.
+EXP: The BIOS or UEFI firmware sits on a non-volatile chip on the motherboard.
 
-Q: Which of these is an output device?
-A) Keyboard
-B) Mouse
-C) Printer
-D) Scanner
+Q: In MS Excel, a formula contains the reference $B4. What happens to this reference when the formula is copied to another cell?
+A) Both the column and the row stay fixed
+B) The column stays fixed but the row can change
+C) The row stays fixed but the column can change
+D) Both the column and the row change
+E) The formula shows a circular reference error
+ANS: B
+EXP: A $ sign locks whatever immediately follows it. In $B4 the column letter B is locked and the row number 4 is relative, so on copying the column stays B while the row adjusts. This is a mixed reference.
+
+Q: In an email, the BCC field means:
+A) both copies
+B) basic carbon copy
+C) blind carbon copy
+D) blank carbon copy
 ANS: C
-EXP: A printer produces output; the others are input devices.
+EXP: Recipients in BCC are hidden from the other recipients.
 
-Q: The online portal used by central government departments to buy common goods and services is:
-A) GeM
-B) UMANG
-C) DigiLocker
-D) BHIM
-ANS: A
-EXP: Government e-Marketplace (GeM) is the public procurement platform; UMANG offers citizen services, DigiLocker stores documents and BHIM is a UPI app.
+Q: Malware that demands payment to unlock encrypted files is:
+A) adware
+B) ransomware
+C) spyware
+D) a worm
+ANS: B
+EXP: Ransomware encrypts data and demands a ransom.
+
+Q: Malware that encrypts the files on a victim's computer and demands payment for the key to unlock them is called:
+A) Spyware
+B) Ransomware
+C) Adware
+D) Worm
+ANS: B
+EXP: Ransomware locks or encrypts data and demands a ransom. Spyware secretly gathers information, adware shows unwanted advertisements and a worm copies itself across networks without needing a host file.
 

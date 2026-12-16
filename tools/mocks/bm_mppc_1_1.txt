@@ -1,92 +1,12 @@
 # MPPC bank model paper 1: Reasoning (20)
 
-Q: How many odd days are there in 300 years?
-A) 0
-B) 5
-C) 1
-D) 3
-ANS: C
-EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
-
-Q: If today is Monday, what day will it be after 10 days?
-A) Wednesday
-B) Friday
-C) Thursday
-D) Tuesday
-ANS: C
-EXP: 10 days = 1 week + 3 days; Monday + 3 = Thursday.
-
-Q: Statements: All constables are trained. Some trained persons are athletes. Conclusions: I. Some constables are athletes. II. Some athletes are trained. Which conclusion(s) follow?
-A) Only I follows
-B) Both I and II follow
-C) Neither I nor II follows
-D) Only II follows
-ANS: D
-EXP: 'Some trained persons are athletes' converts to 'some athletes are trained', so II follows. Constables are inside the trained group, but the athletes may be among trained persons who are not constables, so I does not necessarily follow.
-
-Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
-A) Only conclusion I follows
-B) Neither I nor II follows
-C) Both I and II follow
-D) Only conclusion II follows
+Q: A is the father of B. B is the sister of C. How is C related to A?
+A) Son or daughter
+B) Father
+C) Brother
+D) Uncle
 ANS: A
-EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
-
-Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either I or II follows
-D) Both I and II follow
-ANS: C
-EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
-
-Q: If in a code GUN is written as HVO, then FIR is written as:
-A) EHQ
-B) GHS
-C) GJS
-D) GJT
-ANS: C
-EXP: Each letter moves one place forward.
-
-Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
-A) Niece
-B) Daughter
-C) Sister
-D) Mother
-ANS: B
-EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
-
-Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
-A) Either I or II follows
-B) Only conclusion I follows
-C) Only conclusion II follows
-D) Both I and II follow
-ANS: A
-EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
-
-Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
-A) Neither I nor II follows
-B) Only conclusion II follows
-C) Only conclusion I follows
-D) Both I and II follow
-ANS: D
-EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
-
-Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: D
-EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
-
-Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
-A) 2:30
-B) 2:21 9/11
-C) 2:25
-D) 2:27 3/11
-ANS: D
-EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+EXP: C is B's sibling, so C is A's child; the gender is not given.
 
 Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
 A) Tuesday
@@ -96,45 +16,69 @@ D) Wednesday
 ANS: C
 EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
 
-Q: Police : Law :: Doctor : ?
-A) Hospital
-B) Medicine
-C) Health
-D) Patient
-ANS: C
-EXP: Police protect law and order; doctors protect health.
-
-Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
-A) Neither I nor II follows
-B) Only conclusion I follows
-C) Both I and II follow
-D) Only conclusion II follows
+Q: A man walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. Where is he from the start?
+A) 3 km west
+B) 3 km east
+C) 5 km north
+D) 8 km east
 ANS: B
-EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+EXP: North and south cancel, leaving him 3 km east.
 
-Q: What is the angle between the hour and minute hands at 8:40?
-A) 20°
-B) 40°
-C) 10°
-D) 30°
+Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
+A) 3:20 p.m.
+B) 3:04 p.m.
+C) 3:30 p.m.
+D) 3:24 p.m.
+ANS: D
+EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+
+Q: Statements: All constables are trained. Some trained persons are athletes. Conclusions: I. Some constables are athletes. II. Some athletes are trained. Which conclusion(s) follow?
+A) Only I follows
+B) Both I and II follow
+C) Neither I nor II follows
+D) Only II follows
+ANS: D
+EXP: 'Some trained persons are athletes' converts to 'some athletes are trained', so II follows. Constables are inside the trained group, but the athletes may be among trained persons who are not constables, so I does not necessarily follow.
+
+Q: Find the next number: 5, 10, 20, 40, ?
+A) 60
+B) 70
+C) 100
+D) 80
+ANS: D
+EXP: Each number is doubled.
+
+Q: In a row of 25 people, Ravi is 9th from the left. What is his position from the right?
+A) 17th
+B) 16th
+C) 15th
+D) 18th
 ANS: A
-EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
+EXP: 25 − 9 + 1 = 17.
 
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
-ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
-
-Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
-A) Neither I nor II follows
-B) Only conclusion II follows
-C) Only conclusion I follows
-D) Both I and II follow
+Q: How many odd days are there in 300 years?
+A) 0
+B) 5
+C) 1
+D) 3
 ANS: C
-EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
+
+Q: In a code, 'A + B' means A is the father of B, 'A − B' means A is the sister of B, and 'A × B' means A is the wife of B. If P × Q + R − S, how is P related to S?
+A) Sister
+B) Mother
+C) Grandmother
+D) Aunt
+ANS: B
+EXP: P × Q: P is the wife of Q. Q + R: Q is the father of R. R − S: R is the sister of S, so S is also a child of Q. Since P is Q's wife, P is the mother of S.
+
+Q: A wall clock shows the time 4:20. What time does its image in a plane mirror placed in front of it appear to show?
+A) 8:40
+B) 7:40
+C) 7:20
+D) 8:20
+ANS: B
+EXP: For a mirror image of a clock, subtract the actual time from 11:60 (that is, 12:00). 11:60 − 4:20 = 7:40.
 
 Q: Find the odd one out: Pistol, Rifle, Revolver, Helmet
 A) Pistol
@@ -144,6 +88,46 @@ D) Helmet
 ANS: D
 EXP: The others are firearms; a helmet is protective gear.
 
+Q: If in a code GUN is written as HVO, then FIR is written as:
+A) EHQ
+B) GHS
+C) GJS
+D) GJT
+ANS: C
+EXP: Each letter moves one place forward.
+
+Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
+A) Only conclusion II follows
+B) Both I and II follow
+C) Only conclusion I follows
+D) Neither I nor II follows
+ANS: B
+EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+
+Q: Find the next number in the series: 3, 8, 15, 24, 35, ?
+A) 48
+B) 49
+C) 46
+D) 50
+ANS: A
+EXP: The terms are 2² − 1, 3² − 1, 4² − 1, 5² − 1, 6² − 1. The next term is 7² − 1 = 48. (The differences 5, 7, 9, 11 also give the next difference 13: 35 + 13 = 48.)
+
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
+ANS: C
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
 Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
 A) P is the brother of S
 B) P is the nephew of S
@@ -152,6 +136,14 @@ D) P is the son of S
 ANS: D
 EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
 
+Q: What is the smaller angle between the clock hands at 10:15?
+A) 142.5°
+B) 127.5°
+C) 137.5°
+D) 150°
+ANS: A
+EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
+
 Q: Was the year 2100 (or will it be) a leap year?
 A) Yes, every century year is a leap year
 B) No, because it is divisible by 100 and 4
@@ -159,4 +151,12 @@ C) No, because a century year must be divisible by 400
 D) Yes, because it is divisible by 4
 ANS: C
 EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
+
+Q: How many days are there in four weeks and three days?
+A) 29
+B) 31
+C) 30
+D) 32
+ANS: B
+EXP: 4 × 7 + 3 = 31.
 

@@ -1,207 +1,206 @@
 # TECH bank model paper 3: General Intelligence & Reasoning (25)
 
-Q: दिए गए विकल्पों में से विषम अक्षर-समूह का चयन कीजिए।
-A) DFH
-B) KMP
-C) PRT
-D) UWY
+Q: Find the missing number. Row 1: 3, 5, 34. Row 2: 4, 6, 52. Row 3: 2, 7, ?
+A) 45
+B) 49
+C) 53
+D) 63
+ANS: C
+EXP: In each row, the third number is the sum of the squares of the first two: 3² + 5² = 9 + 25 = 34; 4² + 6² = 16 + 36 = 52. So 2² + 7² = 4 + 49 = 53.
+
+Q: अगला पद ज्ञात कीजिए: 1, 8, 27, 64, ?
+A) 81
+B) 100
+C) 125
+D) 216
+ANS: C
+EXP: ये घन हैं: 5³ = 125।
+
+Q: A is the sister of B. C is the mother of B. D is the father of C. How is A related to D?
+A) Daughter
+B) Niece
+C) Granddaughter
+D) Sister
+ANS: C
+EXP: A and B are children of C, so A is C's daughter. C is D's child, so A is D's granddaughter.
+
+Q: A kitchen-appliance maker learns that a batch of 5,000 pressure cookers has a safety valve that may fail after heavy use. No accident has been reported yet. A full recall will cost about ₹2 crore, roughly one-third of the year's expected profit. What should the company do?
+A) Wait until an accident is reported and then decide on a recall
+B) Replace the valve only for customers who complain
+C) Recall the batch, inform buyers directly and publicly, and fix the quality check that let the fault through
+D) Offer buyers of the batch a discount on their next purchase
+ANS: C
+EXP: A known safety defect puts customers at risk of injury; the company must act before harm occurs. A full recall with direct notice reaches every buyer, and fixing the quality check prevents a repeat. Waiting or acting only on complaints leaves most users at risk, and a discount does nothing about the faulty valve.
+
+Q: Consider the following statements: 1. In the First Battle of Panipat (1526), Babur defeated Ibrahim Lodi. 2. In the Battle of Khanwa (1527), Babur defeated Rana Sanga. 3. Akbar's forces defeated Hemu in the Battle of Haldighati. Which of the statements given above is/are correct?
+A) 1 only
+B) 1 and 2 only
+C) 2 and 3 only
+D) 1, 2 and 3
 ANS: B
-EXP: DFH, PRT और UWY में प्रत्येक अगला अक्षर 2 स्थान आगे है। KMP में K से M दो स्थान आगे है, पर M से P तीन स्थान आगे है।
+EXP: Hemu was defeated in the Second Battle of Panipat in 1556. Haldighati (1576) was fought between Akbar's army and Maharana Pratap, so statement 3 is wrong.
 
-Q: Simplify: 25% of 480 + 40% of 150
-A) 160
-B) 200
-C) 190
-D) 180
+Q: Six people A, B, C, D, E and F were born in different years: 1990, 1993, 1996, 1999, 2002 and 2005. Ages are calculated as on 2025 (birth year subtracted from 2025). • B was born in 1999. • The age difference between B and D is 6 years. • E is older than B but younger than D. • A's age is a multiple of 5. • F is younger than C. • C is not the oldest.  How many people are older than B?
+A) Two
+B) Three
+C) Four
+D) One
+E) None
+ANS: B
+EXP: B was born in 1999. Born earlier: A (1990), D (1993), E (1996). Three people.
+
+Q: Meena walks 10 m towards the south, turns left and walks 6 m, turns left again and walks 18 m, and then turns right and walks 9 m. How far and in which direction is she now from her starting point?
+A) 15 m, North-East
+B) 17 m, North-East
+C) 17 m, South-East
+D) 13 m, North-West
+ANS: B
+EXP: Start at (0, 0). South 10 m: (0, −10). Left of south is east, 6 m: (6, −10). Left of east is north, 18 m: (6, 8). Right of north is east, 9 m: (15, 8). Distance = √(15² + 8²) = √289 = 17 m. She is east and north of the start, so North-East.
+
+Q: शृंखला में प्रश्नचिह्न (?) के स्थान पर क्या आएगा?<br>AZ, BY, CX, DW, ?
+A) DV
+B) EU
+C) FV
+D) EV
 ANS: D
-EXP: 25% of 480 = 120 and 40% of 150 = 60, so the total is 180.
+EXP: पहला अक्षर एक-एक स्थान आगे और दूसरा अक्षर एक-एक स्थान पीछे जाता है: D के बाद E और W के पहले V, अतः EV।
 
-Q: Which of these capital letters looks exactly the same when you see it in a mirror held upright beside it?
-A) M
-B) F
-C) J
+Q: Five people sit in a row. A is immediately left of B. Which statement must be true?
+A) B is immediately left of A
+B) A and B are adjacent
+C) A is at an end
+D) B is at an end
+ANS: B
+EXP: The condition itself means A and B are adjacent, with A to B's left.
+
+Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Eye : See :: Ear : ?
+A) Smell
+B) Speak
+C) Touch
+D) Hear
+ANS: D
+EXP: The eye is used to see; in the same way the ear is used to hear.
+
+Q: Select the letter that will come next in the series. A, C, F, J, O, ?
+A) T
+B) U
+C) V
 D) S
-ANS: A
-EXP: M has a vertical line of symmetry, so its mirror image is the same M. F, J and S appear reversed in the mirror.
+ANS: B
+EXP: The letters move forward by 2, 3, 4 and 5 places, so the next move is 6: O (15) + 6 = U (21).
 
-Q: In the question, some statements are followed by two conclusions. Take the statements to be true even if they seem to differ from known facts, and decide which conclusion(s) logically follow. Statements: No doctor is a singer. Some singers are pilots. Conclusions: I. All pilots are doctors.   II. Some doctors are pilots.
-A) Only I follows
-B) Only II follows
-C) Either I or II follows
-D) Neither I nor II follows
-E) Both I and II follow
+Q: A can finish a work in 12 days and B in 18 days. Working together, they will finish it in:
+A) 6 days
+B) 15 days
+C) 7.5 days
+D) 7.2 days
 ANS: D
-EXP: Some pilots are singers and no singer is a doctor, so not all pilots are doctors; I is false. Doctors and pilots may or may not overlap, so II is only a possibility. Neither follows.
+EXP: One day's work = 1/12 + 1/18 = 3/36 + 2/36 = 5/36. Time = 36/5 = 7.2 days.
 
-Q: In the question, two statements are followed by two conclusions. Take the statements to be true even if they seem to differ from known facts, and decide which conclusion(s) logically follow. Statements: All pens are books. Some books are bags. Conclusions: I. Some bags are pens.   II. Some books are pens.
+Q: Statements: Some flowers are red. Some red things are cars. Conclusions: I. Some flowers are cars. II. No flower is a car.
 A) Only conclusion I follows
 B) Only conclusion II follows
 C) Either conclusion I or II follows
 D) Neither conclusion I nor II follows
-E) Both conclusions I and II follow
-ANS: B
-EXP: Since all pens are books, some books are certainly pens, so II follows. The bags that are books need not include any pens, so I does not follow.
+ANS: C
+EXP: Neither conclusion is certain on its own, because the statements do not link flowers and cars directly. But the two conclusions are a complementary pair (some are / none is), and one of them must be true, so either I or II follows.
 
-Q: P, Q का पुत्र है। R, Q की पत्नी है। S, R का भाई है। S का P से क्या संबंध है?
-A) चाचा
-B) नाना
-C) भाई
-D) मामा
+Q: Find the odd one out: Rupee, Dollar, Yen, Kilogram
+A) Rupee
+B) Dollar
+C) Yen
+D) Kilogram
 ANS: D
-EXP: Q, P का पिता है और R, Q की पत्नी अर्थात् P की माँ है। माँ का भाई मामा होता है, अतः S, P का मामा है।
+EXP: Rupee, Dollar and Yen are currencies. Kilogram is a unit of mass.
 
-Q: A committee of 5 is to be formed from 6 men and 4 women. In how many ways can it be formed if it must include at least 2 women?
-A) 180
-B) 210
-C) 186
-D) 246
-ANS: C
-EXP: 2 women: 4C2 × 6C3 = 120; 3 women: 4C3 × 6C2 = 60; 4 women: 4C4 × 6C1 = 6. Total = 186.
-
-Q: Starting from point M, Neha walks 12 m towards the north, turns right and walks 9 m, turns right again and walks 4 m, then turns left and walks 6 m, and finally turns right and walks 8 m to reach point Z. How far and in which direction is point Z from point M?
-A) 15 m east
-B) 17 m north-east
-C) 15 m west
-D) 8 m south
-E) 17 m east
-ANS: A
-EXP: Taking M as (0, 0): north 12 m to (0, 12), east 9 m to (9, 12), south 4 m to (9, 8), east 6 m to (15, 8), south 8 m to (15, 0). Z is 15 m due east of M.
-
-Q: The difference between compound interest and simple interest on a sum for 2 years at 10% per annum is ₹50. What is the sum?
-A) ₹4,000
-B) ₹5,000
-C) ₹5,500
-D) ₹6,000
+Q: Facing west, a girl turns 90° anticlockwise. Which direction does she face?
+A) North
+B) South
+C) East
+D) West
 ANS: B
-EXP: For 2 years, CI − SI = P(R/100)². So 50 = P × (0.1)² = P × 0.01, giving P = ₹5,000.
+EXP: Anticlockwise from west is south.
 
-Q: Five vehicles P, Q, R, S and T are parked in a row facing north. R is at the extreme left end. T is second to the right of R. Q is immediately to the right of T. S is not next to R. Which vehicle is parked exactly in the middle of the row?
-A) P
-B) Q
-C) S
-D) T
+Q: A man is facing north. He turns 135° clockwise and then 270° anticlockwise. Which direction is he facing now?
+A) North-east
+B) North-west
+C) West
+D) South-west
+E) South-east
 ANS: D
-EXP: Numbering from the left, R is 1st, T is 3rd and Q is 4th. S cannot be 2nd because it would be next to R, so S is 5th and P is 2nd. The middle (3rd) place has T.
+EXP: After 135° clockwise from north he faces south-east. Turning 270° anticlockwise is the same as 90° clockwise, which takes him from south-east to south-west.
 
-Q: In a certain code language, "rain brings fresh crops" is written as "ki lo mu pa", "fresh water brings life" is written as "mu se ki ta", and "life after rain" is written as "ta lo ne". What is the code for "crops"?
-A) ki
-B) lo
-C) mu
-D) ne
-E) pa
-ANS: E
-EXP: "brings fresh" is common to the first two sentences (ki, mu), and "rain" is common to the first and third (lo). The only code left in the first sentence, pa, stands for "crops".
+Q: If CAT is coded as 3-1-20, then DOG is coded as:
+A) 4-14-7
+B) 4-15-7
+C) 3-15-7
+D) 4-15-8
+ANS: B
+EXP: Each letter is replaced by its position in the alphabet: D = 4, O = 15, G = 7.
 
-Q: Six lectures P, Q, R, S, T and U are held from Monday to Saturday, one each day. P is on Wednesday. R is held on the day immediately before Q. S is held on a later day than Q. T is held on the day immediately before U. U is not held on a day next to P's day. S is not held on Saturday.  Which lecture is held on Thursday?
-A) S
-B) Q
-C) T
-D) U
+Q: Under the UGC (Promotion of Academic Integrity and Prevention of Plagiarism in Higher Educational Institutions) Regulations, 2018, a thesis with a similarity of 45% falls in which level of plagiarism?
+A) Level 2
+B) Level 1
+C) Level 0
+D) Level 3
 ANS: A
-EXP: R–Q can be Mon–Tue or Thu–Fri (Wed is P; Fri–Sat leaves no later day for S). If Thu–Fri, S must be Sat, which is not allowed. So R Mon, Q Tue. T–U must be Thu–Fri or Fri–Sat. Thu–Fri puts U on Friday (fine) but leaves S on Saturday, not allowed. So T Fri, U Sat, S Thu.
+EXP: Up to 10% is Level 0 (minor), above 10% to 40% is Level 1, above 40% to 60% is Level 2 (the student is debarred from submitting a revised script for one year), and above 60% is Level 3.
 
-Q: If P means '+', Q means '−', R means '×' and S means '÷', what is the value of 18 S 3 P 4 R 5 Q 6?
-A) 24
-B) 20
-C) 14
-D) 26
+Q: Ajay walks 15 m south, turns left and walks 20 m, then turns left again and walks 15 m. Where is he now with respect to his starting point?
+A) 20 m west
+B) 20 m east
+C) 15 m north
+D) 35 m east
 ANS: B
-EXP: Replacing the letters gives 18 ÷ 3 + 4 × 5 − 6. By BODMAS this is 6 + 20 − 6 = 20.
+EXP: Facing south, a left turn faces east (20 m); another left turn faces north (15 m), cancelling the 15 m south. He is 20 m east of the start.
 
-Q: Pointing to a boy in a photograph, Meena said, "His mother is the only daughter of my mother." How is the boy related to Meena?
-A) Son
-B) Brother
-C) Nephew
-D) Cousin
-ANS: A
-EXP: The only daughter of Meena's mother is Meena herself. So Meena is the boy's mother, and the boy is her son.
-
-Q: 1 January 2027 is a Friday. What day of the week will 1 January 2028 be?
-A) Sunday
-B) Saturday
-C) Friday
-D) Thursday
-ANS: B
-EXP: 2027 is not a leap year (2027 is not divisible by 4), so it has 365 days = 52 weeks + 1 day. The day moves forward by one: Friday → Saturday.
-
-Q: Consider the following statements regarding Article 22 of the Constitution: 1. A person arrested and detained in custody must be produced before the nearest magistrate within 24 hours of arrest, excluding the time needed for the journey. 2. The safeguards of being told the grounds of arrest and of production before a magistrate within 24 hours do not apply to a person arrested under a law providing for preventive detention. Which of the statements given above is/are correct?
-A) 1 only
-B) 2 only
-C) Both 1 and 2
-D) Neither 1 nor 2
-ANS: C
-EXP: Clause (2) of Article 22 sets the 24-hour rule. Clause (3) says that clauses (1) and (2) do not apply to an enemy alien or to a person arrested or detained under a preventive detention law; such detenus get the separate safeguards of clauses (4) to (7).
-
-Q: Select the number that will come next in the series. 3, 8, 18, 38, 78, ?
-A) 156
-B) 158
-C) 160
-D) 148
-ANS: B
-EXP: Each term is twice the one before plus 2: 78 × 2 + 2 = 158.
-
-Q: A patrol leaves post P and walks 6 km north. It then turns right and walks 8 km, then turns right again and walks 12 km. How far is the patrol now from post P, and in which direction?
-A) 8 km east
-B) 10 km north-east
-C) 10 km south-east
-D) 14 km south-east
-ANS: C
-EXP: Take P as (0, 0). After 6 km north: (0, 6). Turning right from north means facing east: 8 km to (8, 6). Turning right again means facing south: 12 km to (8, −6). Distance = √(8² + 6²) = 10 km. The point is east and south of P, so the direction is south-east.
-
-Q: उस संख्या का चयन कीजिए जो समूह में शेष संख्याओं से भिन्न है।
-A) 121
-B) 169
-C) 290
-D) 225
-ANS: C
-EXP: 121 = 11², 169 = 13² और 225 = 15² पूर्ण वर्ग हैं, जबकि 290 पूर्ण वर्ग नहीं है।
-
-Q: Among five friends P, Q, R, S and T, Q is heavier than R but lighter than T. P is the lightest of all. S is heavier than T. Who is the second heaviest?
-A) Q
-B) S
-C) R
-D) T
-E) P
+Q: Select the letter-cluster that does not belong to the group.
+A) ACE
+B) GIK
+C) MOQ
+D) SUX
 ANS: D
-EXP: R < Q < T < S, and P is the lightest, so the order from heaviest is S, T, Q, R, P. T is the second heaviest.
+EXP: In ACE, GIK and MOQ each letter is 2 places after the one before it. In SUX the gaps are 2 and 3 (S, U, X), so it does not belong.
 
-Q: Find the odd one out: 2, 3, 5, 9, 11
-A) 2
-B) 3
-C) 9
-D) 11
-ANS: C
-EXP: 2, 3, 5 and 11 are prime; 9 = 3 × 3 is not.
+Q: In a certain code language, STEAM is written as NBFUT. How is CLOUD written in that code language?
+A) EVPMD
+B) DVPME
+C) EVPNC
+D) BKNTC
+E) EUPMD
+ANS: A
+EXP: The word is reversed and each letter is moved one step forward: STEAM reversed is MAETS, which becomes NBFUT. CLOUD reversed is DUOLC, which becomes EVPMD.
 
-Q: Read the statement and decide which of the conclusions logically follow(s) from it. Statement: Only students who have scored more than 75% in Class 12 are eligible for the scholarship. Ravi is eligible for the scholarship. Conclusions: I. Ravi will certainly get the scholarship. II. Ravi scored more than 75% in Class 12.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Both conclusions I and II follow
-D) Neither conclusion I nor II follows
+Q: In a row of 40 students, Vikas is 15th from the left end. What is his position from the right end?
+A) 25th
+B) 26th
+C) 24th
+D) 27th
 ANS: B
-EXP: Since only students above 75% are eligible, Ravi's eligibility means Ravi scored above 75%, so II follows. Being eligible does not mean the scholarship will certainly be awarded, so I does not follow.
+EXP: Position from the right = total − position from the left + 1 = 40 − 15 + 1 = 26th.
 
-Q: Select the option that is related to the third letter-cluster in the same way as the second letter-cluster is related to the first letter-cluster. GOLD : TLOW :: IRON : ?
-A) RILM
-B) RIML
-C) SILM
-D) RJLM
+Q: Pointing to a woman, Arvind said, "Her mother's only daughter is my wife." How is the woman related to Arvind?
+A) Wife
+B) Sister
+C) Sister-in-law
+D) Daughter
+E) Mother-in-law
 ANS: A
-EXP: Each letter is replaced by its opposite letter in the alphabet (positions adding to 27): G-T, O-L, L-O, D-W. So I-R, R-I, O-L, N-M gives RILM.
+EXP: The only daughter of the woman's mother is the woman herself. So the woman is Arvind's wife.
 
-Q: Find the next term: 4, 6, 12, 30, 90, ?
-A) 315
-B) 270
-C) 360
-D) 450
-ANS: A
-EXP: Each term is multiplied by 1.5, 2, 2.5, 3 and then 3.5: 4 × 1.5 = 6, 6 × 2 = 12, 12 × 2.5 = 30, 30 × 3 = 90, 90 × 3.5 = 315.
+Q: What is the angle between the hour and minute hands of a clock at 3:40?
+A) 120°
+B) 150°
+C) 140°
+D) 130°
+ANS: D
+EXP: Angle = |30H − 5.5M| = |30 × 3 − 5.5 × 40| = |90 − 220| = 130°.
 
-Q: नीचे की श्रृंखला में ऐसे कितने 5 हैं जिनसे ठीक पहले 3 है, पर ठीक बाद 7 नहीं है? 3 5 7 2 3 5 4 3 5 1 5 3 5 7
-A) 2
-B) 3
-C) 1
-D) 4
+Q: दी गई अक्षर-शृंखला में अगला अक्षर कौन-सा होगा? Z, W, T, Q, ?
+A) N
+B) O
+C) M
+D) P
 ANS: A
-EXP: 3-5 के जोड़े चार जगह हैं; उनके बाद क्रमशः 7, 4, 1 और 7 आते हैं। केवल दो (4 और 1 वाले) शर्त पूरी करते हैं।
+EXP: प्रत्येक अक्षर पिछले अक्षर से 3 स्थान पीछे है: Z(26), W(23), T(20), Q(17), अतः अगला N(14) होगा।
 

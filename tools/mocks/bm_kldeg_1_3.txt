@@ -1,13 +1,5 @@
 # KLDEG bank model paper 1: Reasoning (10)
 
-Q: What is the smaller angle between the clock hands at 10:15?
-A) 142.5°
-B) 127.5°
-C) 137.5°
-D) 150°
-ANS: A
-EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
-
 Q: Ravi walks 8 km north, turns right and walks 4 km, turns right again and walks 14 km, then turns left and walks 4 km. How far is he from his starting point?
 A) 8 km
 B) 14 km
@@ -15,22 +7,6 @@ C) 10 km
 D) 6 km
 ANS: C
 EXP: Take the start as (0,0). After 8 km north: (0,8). Right (east) 4 km: (4,8). Right (south) 14 km: (4,−6). Left while facing south means east, 4 km: (8,−6). Distance = √(8² + 6²) = 10 km.
-
-Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
-A) 3:20 p.m.
-B) 3:04 p.m.
-C) 3:30 p.m.
-D) 3:24 p.m.
-ANS: D
-EXP: In 6 hours it gains 6 × 4 = 24 minutes.
-
-Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
-A) 2:30
-B) 2:21 9/11
-C) 2:25
-D) 2:27 3/11
-ANS: D
-EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
 
 Q: A clock shows 4:50. What time does its image in a vertical mirror show?
 A) 7:50
@@ -40,13 +16,13 @@ D) 6:10
 ANS: B
 EXP: Mirror time = 11:60 − 4:50 = 7:10.
 
-Q: If 1 January of a non-leap year is a Monday, then 1 January of the next year is a:
-A) Sunday
-B) Monday
-C) Wednesday
-D) Tuesday
-ANS: D
-EXP: A non-leap year has 365 days = 52 weeks + 1 day, so the day moves forward by one.
+Q: What is the angle between the hour and minute hands at 8:40?
+A) 20°
+B) 40°
+C) 10°
+D) 30°
+ANS: A
+EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
 
 Q: Was the year 2100 (or will it be) a leap year?
 A) Yes, every century year is a leap year
@@ -56,13 +32,37 @@ D) Yes, because it is divisible by 4
 ANS: C
 EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
 
-Q: What is the angle between the hour and minute hands at 8:40?
-A) 20°
-B) 40°
-C) 10°
-D) 30°
+Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
+A) 3:20 p.m.
+B) 3:04 p.m.
+C) 3:30 p.m.
+D) 3:24 p.m.
+ANS: D
+EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+
+Q: If 1 January of a non-leap year is a Monday, then 1 January of the next year is a:
+A) Sunday
+B) Monday
+C) Wednesday
+D) Tuesday
+ANS: D
+EXP: A non-leap year has 365 days = 52 weeks + 1 day, so the day moves forward by one.
+
+Q: What is the smaller angle between the clock hands at 10:15?
+A) 142.5°
+B) 127.5°
+C) 137.5°
+D) 150°
 ANS: A
-EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
+EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
+
+Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
+A) Tuesday
+B) Friday
+C) Thursday
+D) Wednesday
+ANS: C
+EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
 
 Q: How many odd days are there in 300 years?
 A) 0
@@ -72,11 +72,11 @@ D) 3
 ANS: C
 EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
 
-Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
-A) Tuesday
-B) Friday
-C) Thursday
-D) Wednesday
-ANS: C
-EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
+Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
+A) 2:30
+B) 2:21 9/11
+C) 2:25
+D) 2:27 3/11
+ANS: D
+EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
 

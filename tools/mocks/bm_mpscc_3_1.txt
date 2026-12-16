@@ -1,52 +1,28 @@
 # MPSCC bank model paper 3: Arithmetic (15)
 
-Q: Two pipes fill a cistern in 10 and 15 hours; an outlet empties it in 12 hours. All three are opened. How long to fill it?
-A) 15 hours
-B) 10 hours
-C) 8 hours
-D) 12 hours
+Q: What is the average of 13, 20, 27, 34, 41, 48 and 55?
+A) 41
+B) 33
+C) 35
+D) 34
 ANS: D
-EXP: Take 60 units: inlets 6 and 4, outlet −5. Net 5 an hour, so 60 ÷ 5 = 12 hours.
+EXP: The numbers are equally spaced, so the average is (13 + 55) ÷ 2 = 34.
 
-Q: The length of a rectangle is increased by 20% and its breadth is decreased by 10%. The area of the rectangle:
-A) increases by 10%
-B) increases by 8%
-C) decreases by 2%
-D) decreases by 8%
-ANS: B
-EXP: New area = 1.20 × 0.90 = 1.08 times the old area, an increase of 8%. By formula: 20 − 10 + (20 × −10)/100 = 8.
-
-Q: At simple interest, a sum becomes 1.6 times itself in 5 years. In how many years will it become 2.5 times itself at the same rate?
-A) 15 years
-B) 12.5 years
-C) 10 years
-D) 7.5 years
-ANS: B
-EXP: Interest of 0.6P in 5 years means 12% a year. To earn 1.5P takes 1.5 ÷ 0.12 = 12.5 years.
-
-Q: A car covers 150 km in 2.5 hours. Its average speed is:
-A) 50 km/h
-B) 75 km/h
-C) 65 km/h
-D) 60 km/h
-ANS: D
-EXP: 150 / 2.5 = 60 km/h.
-
-Q: What is the average of the first 40 even natural numbers?
-A) 42
-B) 40
-C) 20.5
-D) 41
-ANS: D
-EXP: The average of the first n even numbers is n + 1 = 41.
-
-Q: A shopkeeper marks his goods 30% above the cost price and gives a discount of 10% on the marked price. What is his profit percentage?
-A) 17%
-B) 20%
-C) 19%
-D) 13%
+Q: The ratio of the present ages of A and B is 5 : 7. Six years ago the ratio was 7 : 11. What is B's present age?
+A) 28 years
+B) 21 years
+C) 35 years
+D) 24 years
 ANS: A
-EXP: Take the cost price as ₹100. Marked price = ₹130. Selling price after a 10% discount = 130 × 0.90 = ₹117. Profit = ₹17 on ₹100, that is 17%.
+EXP: Let the ages be 5x and 7x. (5x − 6)/(7x − 6) = 7/11 gives 55x − 66 = 49x − 42, so 6x = 24 and x = 4. B = 28, A = 20. Check: six years ago 14 : 22 = 7 : 11.
+
+Q: The simple interest on ₹8,000 at 5% for 2 years is:
+A) ₹400
+B) ₹1,000
+C) ₹800
+D) ₹1,600
+ANS: C
+EXP: 8,000 × 5 × 2 / 100 = ₹800.
 
 Q: The average of 8, 12, 16 and 24 is:
 A) 15
@@ -56,67 +32,92 @@ D) 12
 ANS: A
 EXP: 60 / 4 = 15.
 
-Q: A father is now four times as old as his son. In 16 years he will be twice as old as his son. How old is the son now?
-A) 12 years
-B) 8 years
-C) 6 years
-D) 10 years
-ANS: B
-EXP: Let the son be x: 4x + 16 = 2(x + 16) → x = 8 years.
-
-Q: A batter scores 104 runs in her 21st innings and raises her average by 3. What is her average after the 21st innings?
-A) 44
-B) 41
-C) 47
-D) 43
-ANS: A
-EXP: Let the old average be a: 20a + 104 = 21(a + 3), so a = 41 and the new average is 44.
-
-Q: What is the simple interest on ₹13,500 at 8% a year for 2.5 years?
-A) ₹3,780
-B) ₹2,430
-C) ₹2,700
-D) ₹2,970
+Q: At what rate of simple interest does ₹4,800 earn ₹1,056 in 4 years?
+A) 8.25%
+B) 6.5%
+C) 5.5%
+D) 5%
 ANS: C
-EXP: SI = P × R × T ÷ 100 = 13,500 × 8 × 2.5 ÷ 100 = ₹2,700.
+EXP: R = 100 × SI ÷ (P × T) = 100 × 1,056 ÷ (4,800 × 4) = 5.5%.
 
-Q: A tank normally fills in 9 hours, but a leak makes it take 12 hours. How long would the leak take to empty the full tank?
-A) 36 hours
-B) 27 hours
-C) 21 hours
-D) 30 hours
+Q: The average of 9 numbers is 47. What is their sum?
+A) 423
+B) 432
+C) 413
+D) 470
 ANS: A
-EXP: Leak time = 9 × 12 ÷ (12 − 9) = 36 hours.
+EXP: Sum = average × count = 47 × 9 = 423.
 
-Q: What is the compound interest on ₹15,000 for 3 years at 10% per annum, compounded annually?
-A) ₹4,500
-B) ₹4,950
-C) ₹5,065
-D) ₹4,965
+Q: ₹20,000 is invested at compound interest for 3 years at 8%, 10% and 12% in the three years. What is the amount at the end?
+A) ₹26,000
+B) ₹26,611.2
+C) ₹26,620
+D) ₹26,311.2
+ANS: B
+EXP: A = 20,000 × 1.08 × 1.10 × 1.12 = ₹26,611.2.
+
+Q: The average age of 32 students is 13 years. When the class teacher is included, the average becomes 14 years. How old is the teacher?
+A) 42 years
+B) 45 years
+C) 46 years
+D) 47 years
+ANS: C
+EXP: New total = 33 × 14 = 462; old total = 416. Teacher = 46 years.
+
+Q: At what rate of simple interest does ₹11,250 earn ₹2,700 in 3 years?
+A) 9%
+B) 7.5%
+C) 12%
+D) 8%
 ANS: D
-EXP: Amount = 15,000 × (1.1)³ = 15,000 × 1.331 = ₹19,965. CI = 19,965 − 15,000 = ₹4,965.
+EXP: R = 100 × SI ÷ (P × T) = 100 × 2,700 ÷ (11,250 × 3) = 8%.
 
-Q: What is the value of ∫<sub>−1</sub><sup>1</sup> (x³ + x cos x + 1) dx?
-A) 0
-B) 2
-C) 1
-D) 4
-ANS: B
-EXP: x³ and x cos x are odd functions, so their integrals over [−1, 1] are 0. What is left is ∫<sub>−1</sub><sup>1</sup> 1 dx = 2.
-
-Q: At what rate of simple interest will ₹2,000 earn ₹480 in 3 years?
-A) 6%
-B) 7%
-C) 8%
-D) 9%
-ANS: C
-EXP: R = 480 × 100 ÷ (2,000 × 3) = 8%.
-
-Q: What is the value of √(0.0169 × 1.44) ÷ √0.0036?
-A) 2.6
-B) 0.26
-C) 26
-D) 0.026
+Q: Pipe A fills a tank in 8 hours and pipe B in 12 hours. How long do both together take?
+A) 4.8 hours
+B) 4 hours
+C) 5 hours
+D) 10 hours
 ANS: A
-EXP: √0.0169 = 0.13, √1.44 = 1.2 and √0.0036 = 0.06. So the value is (0.13 × 1.2) ÷ 0.06 = 0.156 ÷ 0.06 = 2.6.
+EXP: 8 × 12 ÷ 20 = 4.8 hours.
+
+Q: Two equal sums are lent: one at 9% simple interest for 4 years, the other at 7% simple interest for 6 years. The second earns ₹960 more. What is each sum?
+A) ₹19,200
+B) ₹16,000
+C) ₹9,600
+D) ₹12,000
+ANS: B
+EXP: Interest per ₹100: 36 and 42, a difference of 6 per ₹100. So P × 6/100 = 960 and P = ₹16,000.
+
+Q: For a moderately skewed distribution, if the mean is 40 and the median is 38, the mode is approximately:
+A) 34
+B) 36
+C) 42
+D) 44
+ANS: A
+EXP: Mode = 3 Median − 2 Mean = 114 − 80 = 34.
+
+Q: A shopkeeper marks an article 40% above its cost price and allows a discount of 15% on the marked price. If the cost price is ₹2,500, what is his profit?
+A) ₹475
+B) ₹500
+C) ₹525
+D) ₹425
+E) ₹375
+ANS: A
+EXP: Marked price = 2,500 × 1.4 = ₹3,500. Selling price = 3,500 × 0.85 = ₹2,975. Profit = 2,975 − 2,500 = ₹475.
+
+Q: If log 2 = 0.3010, then log 32 equals:
+A) 1.2040
+B) 1.8060
+C) 1.5050
+D) 0.9030
+ANS: C
+EXP: log 32 = 5 log 2 = 5 × 0.3010 = 1.5050.
+
+Q: The perimeter of a rectangle is 46 cm and its length is 15 cm. What is the length of its diagonal?
+A) 23 cm
+B) 16 cm
+C) 19 cm
+D) 17 cm
+ANS: D
+EXP: Breadth = 23 − 15 = 8 cm. Diagonal = √(15² + 8²) = √289 = 17 cm.
 

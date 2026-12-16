@@ -1,207 +1,79 @@
 # GRPD bank model paper 3: General Intelligence & Reasoning (30)
 
-Q: If NORTH is shifted one letter forward for each character, it becomes:
-A) OPSUI
-B) OPSUJ
-C) MPSUI
-D) OPSTI
-ANS: A
-EXP: N-O, O-P, R-S, T-U, H-I.
-
-Q: In the question below, some statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which of the conclusions logically follow. Statements: Only a few banks are lenders. All lenders are brokers. Conclusions: I. Some banks are brokers. II. All banks being brokers is a possibility.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either conclusion I or II follows
-D) Neither conclusion I nor II follows
-E) Both conclusions I and II follow
+Q: Meena starts from her house and walks 8 m north. She turns right and walks 6 m, then turns right again and walks 16 m. How far and in which direction is she now from her house?
+A) 10 m north-east
+B) 14 m south-east
+C) 10 m south-west
+D) 12 m south-east
+E) 10 m south-east
 ANS: E
-EXP: The banks that are lenders are brokers, so some banks are brokers (I follows). The banks that are not lenders may or may not be brokers, so all banks being brokers is possible (II follows).
+EXP: She ends 6 m east and 16 − 8 = 8 m south of her house. Distance = √(6² + 8²) = 10 m, in the south-east direction.
 
-Q: Select the letter-cluster that does not belong to the group.
-A) DHL
-B) FJN
-C) PTY
-D) KOS
-ANS: C
-EXP: In DHL (4, 8, 12), FJN (6, 10, 14) and KOS (11, 15, 19) each letter is 4 places after the one before it. In PTY (16, 20, 25) the last gap is 5, so it does not belong.
-
-Q: If P means '+', Q means '−', R means '×' and S means '÷', what is the value of 18 S 3 P 4 R 5 Q 6?
-A) 24
-B) 20
-C) 14
-D) 26
+Q: Which word will come third in the dictionary order? Station, Statue, Stately, Statement, Static
+A) Statement
+B) Static
+C) Station
+D) Statue
 ANS: B
-EXP: Replacing the letters gives 18 ÷ 3 + 4 × 5 − 6. By BODMAS this is 6 + 20 − 6 = 20.
+EXP: Dictionary order: Stately, Statement, Static, Station, Statue. The third word is Static.
 
-Q: Study the arrangement below and answer the question. R 4 % K 7 E @ 2 M J # 9 B 5 $ T 3 & W 8 H * 6 D How many numbers in the arrangement are immediately preceded by a letter and immediately followed by a symbol?
-A) None
-B) One
-C) Two
-D) Three
-E) More than three
+Q: In the question, some statements are followed by two conclusions. Take the statements to be true even if they seem to differ from known facts, and decide which conclusion(s) logically follow. Statements: All cups are plates. No plate is a bowl. Some bowls are jugs. Conclusions: I. No cup is a bowl.   II. Some jugs are not plates.
+A) Only I follows
+B) Only II follows
+C) Either I or II follows
+D) Neither I nor II follows
+E) Both I and II follow
+ANS: E
+EXP: Every cup is a plate and no plate is a bowl, so no cup is a bowl. The jugs that are bowls cannot be plates, so some jugs are not plates. Both follow.
+
+Q: Statement: W < X ≤ Y = Z > V Conclusions: I. Z > W   II. X > V
+A) Only I follows
+B) Only II follows
+C) Either I or II follows
+D) Both I and II follow
+E) Neither I nor II follows
+ANS: A
+EXP: W < X ≤ Y = Z gives Z > W. X and V are on opposite sides of Z, so II cannot be decided.
+
+Q: Four teams A, B, C and D played a football tournament in which each team played every other team exactly once. A win earned 3 points, a draw 1 point and a loss 0. The final points were: A 7, B 5, C 4, D 0.  How many matches did B win?
+A) 1
+B) 0
+C) 2
+D) 3
+ANS: A
+EXP: B has 5 points from 3 matches. 5 = 3 + 1 + 1, so 1 win and 2 draws.
+
+Q: If STATION is coded as TUBUJPO, how is PLATFORM coded?
+A) QMBUGPSN
+B) QMBUGQSN
+C) QLBUGPSN
+D) OKZSENQL
+ANS: A
+EXP: Each letter +1: P→Q, L→M, A→B, T→U, F→G, O→P, R→S, M→N → QMBUGPSN.
+
+Q: Select the odd number out: 121, 169, 225, 290, 361
+A) 169
+B) 225
+C) 290
+D) 361
+ANS: C
+EXP: 121, 169, 225 and 361 are perfect squares (11², 13², 15², 19²); 290 is not.
+
+Q: Assertion (A): Concrete is reinforced with steel bars in the tension zone. Reason (R): Concrete is strong in compression but weak in tension. Which is correct?
+A) Both A and R are true, and R explains A
+B) Both are true, but R does not explain A
+C) A is true but R is false
+D) A is false but R is true
+ANS: A
+EXP: Concrete has low tensile strength, so steel is placed where tension develops; R is the reason for A.
+
+Q: The Doppler effect is the apparent change in the frequency of a wave when its source and the observer move relative to each other. It is used in which of the following? 1. Radar guns used by traffic police to measure the speed of vehicles 2. Doppler weather radars that track the movement of rain and wind 3. Medical ultrasound used to measure the speed of blood flow Select the correct answer using the code given below.
+A) 1 and 2 only
+B) 2 and 3 only
+C) 1 and 3 only
+D) 1, 2 and 3
 ANS: D
-EXP: The numbers that fit are 4 (R 4 %), 5 (B 5 $) and 3 (T 3 &). The others fail: 7 and 8 are followed by letters, while 2, 9 and 6 are preceded by symbols.
-
-Q: In a certain code language, "monsoon brings heavy rain" is written as "ka lo mi tu", "heavy traffic slows buses" is written as "ri tu sa po" and "rain slows traffic" is written as "po mi ri". What is the code for "buses"?
-A) ri
-B) po
-C) sa
-D) tu
-ANS: C
-EXP: "heavy" is common to the first two sentences, so it is "tu"; "slows" and "traffic" are common to the last two, so they share "ri" and "po". The only code left for "buses" in the second sentence is "sa".
-
-Q: A's mother is B's sister. How is B related to A?
-A) Brother
-B) Cousin
-C) Uncle or aunt (maternal)
-D) Grandparent
-ANS: C
-EXP: B is the sibling of A's mother, so B is A's maternal uncle or aunt.
-
-Q: A man is facing north. He turns 135° clockwise, then 90° anticlockwise, and then 180° clockwise. Which direction is he facing now?
-A) North-East
-B) South-West
-C) South-East
-D) North-West
-E) West
-ANS: B
-EXP: Measuring clockwise from north: 0° + 135° = 135° (south-east); 135° − 90° = 45° (north-east); 45° + 180° = 225°, which is south-west.
-
-Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  How many persons attend between D and C?
-A) 3
-B) 2
-C) 4
-D) 1
-ANS: A
-EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E. Between January and May: B, F, A.
-
-Q: किसी बड़े मेले में भीड़ नियंत्रण ड्यूटी के दौरान आपकी टुकड़ी का एक नया आरक्षी भीड़ देखकर घबरा जाता है। टुकड़ी का नेतृत्व कर रहे आरक्षी के रूप में आप क्या करेंगे?
-A) सबके सामने उसे डाँटकर ड्यूटी से हटा देंगे
-B) उसकी घबराहट को अनदेखा करेंगे
-C) उसे तुरंत घर भेज देंगे
-D) उसे शांत करके स्पष्ट निर्देश देंगे और उसे किसी अनुभवी साथी के साथ तैनात करेंगे
-ANS: D
-EXP: अच्छा नेतृत्व साथियों का मनोबल बढ़ाता है; स्पष्ट निर्देश और अनुभवी साथी का सहयोग नए आरक्षी को ड्यूटी ठीक से निभाने में मदद करता है।
-
-Q: Four teams A, B, C and D played a football tournament in which each team played every other team exactly once. A win earned 3 points, a draw 1 point and a loss 0. The final points were: A 7, B 5, C 4, D 0.  What was the result of the match between A and C?
-A) A won
-B) C won
-C) Draw
-D) Cannot be determined
-ANS: A
-EXP: Six matches; 3w + 2d = 16 total points with w + d = 6 gives 4 wins and 2 draws. D lost all three. A (7) = 2 wins + 1 draw; B (5) = 1 win + 2 draws; C (4) = 1 win, 1 draw, 1 loss. B's only win is over D, so B drew with A and C. A's draw is with B, so A beat C.
-
-Q: Optical fibres, which carry telephone and internet signals over long distances, work mainly on the principle of:
-A) refraction through a prism
-B) total internal reflection
-C) diffraction
-D) dispersion
-ANS: B
-EXP: Light entering the fibre strikes the boundary between the core and the cladding at more than the critical angle, so it is totally reflected again and again and travels along the fibre with little loss.
-
-Q: The iron pillar at Mehrauli in Delhi, famous for not rusting over many centuries, bears an inscription of a king called Chandra, who is generally identified with:
-A) Ashoka
-B) Kanishka
-C) Chandragupta II
-D) Harshavardhana
-ANS: C
-EXP: The pillar's Sanskrit inscription, in the Brahmi script of the Gupta period, praises a king named Chandra, generally identified with the Gupta ruler Chandragupta II. It shows the high skill of ancient Indian metal workers.
-
-Q: If the English alphabet is written in reverse order (Z to A), which letter will be 7th to the right of the 10th letter from the left?
-A) I
-B) K
-C) J
-D) P
-ANS: C
-EXP: In reverse order, the nth letter from the left is the (27 − n)th letter of the normal alphabet. 7th to the right of the 10th letter is the 17th letter from the left: 27 − 17 = 10, i.e. J.
-
-Q: In a queue, A is 10th from the front and B is 15th from the back. There are 4 people between A and B, and A is ahead of B. How many people are in the queue?
-A) 27
-B) 28
-C) 29
-D) 30
-ANS: C
-EXP: Total = 10 (up to A) + 4 (between) + 15 (from B to the back) = 29.
-
-Q: Select the number that does not belong to the group.
-A) 21
-B) 35
-C) 49
-D) 64
-ANS: D
-EXP: 21, 35 and 49 are multiples of 7. 64 is not.
-
-Q: In a row of children, Meera is 7th from the left end and 12th from the right end. How many children are there in the row?
-A) 19
-B) 18
-C) 17
-D) 20
-ANS: B
-EXP: Total = position from left + position from right − 1 = 7 + 12 − 1 = 18.
-
-Q: Select the letter-cluster that will come next in the series. AZ, CX, EV, GT, ?
-A) HR
-B) IS
-C) IR
-D) JR
-ANS: C
-EXP: The first letters go A, C, E, G, I (two forward) and the second letters go Z, X, V, T, R (two back), so the next term is IR.
-
-Q: A clock shows 4:30. What time will its mirror image show?
-A) 7:30
-B) 8:30
-C) 7:00
-D) 6:30
-ANS: A
-EXP: Mirror time = 11:60 − 4:30 = 7:30.
-
-Q: निम्नलिखित में से विषम अक्षर-समूह को चुनिए।
-A) ACE
-B) GIK
-C) SUX
-D) MOQ
-ANS: C
-EXP: ACE, GIK और MOQ में अक्षर दो-दो स्थान के अंतर पर हैं; SUX में U के बाद X तीन स्थान पर है (W होना चाहिए था)।
-
-Q: In a certain code language, 'CAT' is coded as 24 and 'BAT' is coded as 23. How will 'DOG' be coded in that language?
-A) 24
-B) 26
-C) 25
-D) 28
-ANS: B
-EXP: The code is the sum of the alphabet positions of the letters: C(3) + A(1) + T(20) = 24 and B(2) + A(1) + T(20) = 23. So DOG = 4 + 15 + 7 = 26.
-
-Q: Select the related word: Bird : Nest :: Bee : ?
-A) Den
-B) Hive
-C) Burrow
-D) Stable
-ANS: B
-EXP: A bird lives in a nest; a bee lives in a hive.
-
-Q: Which one of the following is NOT a unit of energy?
-A) Joule
-B) Kilowatt-hour
-C) Watt
-D) Electron-volt
-ANS: C
-EXP: The watt is the unit of power (one joule per second). The joule, the kilowatt-hour and the electron-volt are all units of energy.
-
-Q: Point A is 4 m south of point B. Point C is 3 m east of point A. What is the distance between B and C?
-A) 5 m
-B) 7 m
-C) 6 m
-D) 1 m
-ANS: A
-EXP: The distances form a right triangle: √(4² + 3²) = 5 m.
-
-Q: If BOOK is coded as DQQM, how is DESK coded?
-A) FGUM
-B) EFTL
-C) FGTM
-D) CDRJ
-ANS: A
-EXP: Each letter moves two steps forward: D→F, E→G, S→U, K→M.
+EXP: In all three, the shift in frequency of the reflected wave (radio waves in radar, sound waves in ultrasound) reveals how fast the target is moving towards or away from the instrument.
 
 Q: Find the next term in the series: B, E, J, Q, ?
 A) X
@@ -211,36 +83,169 @@ D) Z
 ANS: D
 EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
 
-Q: Statement: The railways announced extra trains for the festival season. Conclusions: I. Many people travel during the festival season. II. The railways want to reduce rush on regular trains.
+Q: If INDORE is written as JOEPSF, how is BHOPAL written in the same code?
+A) CIQPBM
+B) DJQRCN
+C) AGNOZK
+D) CIPQBM
+ANS: D
+EXP: Each letter moves one place forward in the alphabet.
+
+Q: In the following, 'P @ Q' means P is greater than or equal to Q; 'P # Q' means P is greater than Q; 'P $ Q' means P is equal to Q; 'P % Q' means P is smaller than Q; 'P & Q' means P is smaller than or equal to Q. Statements: M # N, N $ O, O & K, R % O Conclusions: I. M # O II. K # N
 A) Only I follows
 B) Only II follows
-C) Both I and II follow
-D) Neither follows
+C) Either I or II follows
+D) Both I and II follow
+ANS: A
+EXP: Decode: M > N, N = O, O ≤ K, R < O, i.e. M > N = O ≤ K. I: M > O is true because M > N = O. II: K > N is not definite, since K ≥ O = N allows K = N. So only I follows.
+
+Q: How many edges does a triangular prism have?
+A) 6
+B) 8
+C) 9
+D) 12
 ANS: C
-EXP: Extra trains are run because demand rises in the festival season (I), and their purpose is to ease crowding on regular trains (II).
+EXP: Two triangular faces (3 edges each) plus 3 edges joining them: 9.
 
-Q: If RED is coded as 27, how will BLUE be coded?
+Q: In a row of girls, Meera is 12th from the left end and Tara is 18th from the right end. When they interchange their positions, Meera becomes 22nd from the left end. How many girls are there in the row?
 A) 38
-B) 44
-C) 42
-D) 40
-ANS: D
-EXP: RED = R(18) + E(5) + D(4) = 27, the sum of letter positions. BLUE = 2 + 12 + 21 + 5 = 40.
-
-Q: In a class, Ravi is 12th from the top and 29th from the bottom. How many students are there in the class?
-A) 41
-B) 40
-C) 39
-D) 42
+B) 39
+C) 40
+D) 41
+E) 37
 ANS: B
-EXP: Total = 12 + 29 − 1 = 40.
+EXP: After the interchange Meera takes Tara's place, so Tara's place is 22nd from the left and 18th from the right. Total = 22 + 18 − 1 = 39.
 
-Q: In a row of 40 students, Kiran is 14th from the left end and Aman is 17th from the right end. How many students sit between Kiran and Aman?
-A) 10
-B) 7
-C) 8
+Q: Find the next term in the series: AB, DF, HK, MQ, ?
+A) RW
+B) SX
+C) SW
+D) TX
+ANS: B
+EXP: First letters move +3, +4, +5, +6 (A, D, H, M, S). Second letters move +4, +5, +6, +7 (B, F, K, Q, X). The next term is SX.
+
+Q: A plant's output rose from 400 tonnes to 460 tonnes. The percentage increase is:
+A) 6%
+B) 15%
+C) 13%
+D) 60%
+ANS: B
+EXP: (460 − 400) / 400 × 100 = 15%.
+
+Q: A coaching institute advertises: "Of the students who secured the top 100 ranks in last year's entrance test, 70 had attended our classes. Clearly, our coaching is the main reason for their success."  Which of the following, if true, most seriously weakens the institute's conclusion?
+A) The institute charges higher fees than most of its competitors
+B) About 70% of all candidates who took last year's test had attended the institute's classes
+C) A few of the top 100 rankers also used free online study material
+D) The institute has been running for more than twenty years
+ANS: B
+EXP: If about 70% of all candidates attended the institute, then 70 of the top 100 is exactly what one would expect even if the coaching made no difference. This removes the support for the causal claim. Fees and the institute's age are irrelevant, and the use of online material by only "a few" rankers is a much weaker alternative explanation.
+
+Q: Which was the first open university established in India?
+A) Indira Gandhi National Open University
+B) Dr B. R. Ambedkar Open University, Hyderabad
+C) Yashwantrao Chavan Maharashtra Open University
+D) Netaji Subhas Open University
+ANS: B
+EXP: Andhra Pradesh Open University (now Dr B. R. Ambedkar Open University, Hyderabad) was set up in 1982. IGNOU, the national open university, came in 1985.
+
+Q: In a row of 40 girls facing the same direction, Kavita is 13th from the left end and Rina is 18th from the right end. How many girls are there between Kavita and Rina?
+A) 8
+B) 10
+C) 11
 D) 9
-E) 11
+E) 12
 ANS: D
-EXP: Aman's position from the left = 40 − 17 + 1 = 24. Students between positions 14 and 24 = 24 − 14 − 1 = 9.
+EXP: Rina's position from the left is 40 − 18 + 1 = 23. The girls between positions 13 and 23 number 23 − 13 − 1 = 9.
+
+Q: A is the brother of B. C is the father of A. D is the mother of C. How is B related to D?
+A) Son
+B) Grandson
+C) Granddaughter
+D) Grandchild
+ANS: D
+EXP: A and B are children of C, and D is C's mother, so B is D's grandchild. B's gender is not given, so "grandson" or "granddaughter" cannot be fixed; "grandchild" is the only certain answer.
+
+Q: If 'P + Q' means P is the brother of Q, and 'P × Q' means P is the father of Q, what does 'A × B + C' mean?
+A) A is the brother of C
+B) A is the father of C
+C) A is the uncle of C
+D) A is the son of C
+ANS: B
+EXP: A is the father of B, and B is the brother of C, so A is also the father of C.
+
+Q: Statements: Only a few pens are pencils. No pencil is an eraser. Conclusions: I. Some pens are not erasers. II. All pens being erasers is a possibility.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Neither I nor II follows
+E) Both I and II follow
+ANS: A
+EXP: 'Only a few pens are pencils' means some pens are pencils and some are not. Those pens that are pencils can never be erasers, so some pens are not erasers: I follows. For the same reason all pens can never be erasers, so II is not even possible.
+
+Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Eye : See :: Ear : ?
+A) Smell
+B) Speak
+C) Touch
+D) Hear
+ANS: D
+EXP: The eye is used to see; in the same way the ear is used to hear.
+
+Q: Statements: Some pens are pencils. All pencils are erasers. Conclusions: I. Some pens are erasers. II. Some erasers are pens. III. All erasers are pencils. Which conclusion(s) follow?
+A) Only I
+B) Only I and II
+C) Only II and III
+D) All of I, II and III
+ANS: B
+EXP: The pens that are pencils are also erasers (all pencils are erasers), so 'Some pens are erasers' follows. Its conversion, 'Some erasers are pens', also follows. 'All pencils are erasers' cannot be reversed into 'All erasers are pencils', so III does not follow.
+
+Q: In the question below, some statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which of the conclusions logically follow. Statements: All banks are offices. Some offices are branches. No branch is a counter. Conclusions: I. Some banks are branches. II. Some offices are not counters.
+A) Only I follows
+B) Only II follows
+C) Either I or II follows
+D) Neither I nor II follows
+E) Both I and II follow
+ANS: B
+EXP: The offices that are branches cannot be counters, so some offices are not counters and II follows. Banks and branches are linked only through "some offices", so I is not certain.
+
+Q: यदि किसी कूट भाषा में LUCKNOW को WONKCUL लिखा जाता है, तो उसी भाषा में KANPUR को कैसे लिखा जाएगा?
+A) RUPANK
+B) RUPNAK
+C) RPUNAK
+D) RUNPAK
+ANS: B
+EXP: शब्द के अक्षरों को उलटे क्रम में लिखा गया है; KANPUR का उलटा RUPNAK है।
+
+Q: Find the missing term: B, E, I, N, ?
+A) S
+B) U
+C) R
+D) T
+ANS: D
+EXP: The gaps are +3, +4, +5, so the next is +6: N (14) + 6 = T (20).
+
+Q: Five constables A, B, C, D and E are posted at five check-posts numbered 1 to 5 in a straight line, one at each post. C is at post 3. Neither A nor B is at a post next to C's post. A is at a lower-numbered post than B. D is not at post 4. Who is at post 4?
+A) E
+B) D
+C) B
+D) A
+ANS: A
+EXP: Posts next to C (post 3) are 2 and 4, so A and B must be at posts 1 and 5. Since A's post number is lower, A is at 1 and B at 5. Posts 2 and 4 remain for D and E; D is not at 4, so D is at 2 and E is at 4.
+
+Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits second to the left of U?
+A) R
+B) V
+C) P
+D) Q
+E) W
+ANS: B
+EXP: Facing the centre, 'left' runs clockwise. Put P at seat 0. T is 3 to the left → seat 3. Q is opposite P → seat 4. Q is between T and U → U at 5. R is 2 to the right of P → seat 6. V is next to R; seat 5 is taken, so V = 7. S and W fill seats 1 and 2; S is not next to T (seat 3), so S = 1 and W = 2. Clockwise from P: P, S, W, T, Q, U, R, V. Second to the left of U (seat 5 + 2 = 7) is V.
+
+Q: In a certain code, BOX is written as 41 and FAN is written as 21. How is JUG written in that code?
+A) 36
+B) 38
+C) 40
+D) 37
+E) 39
+ANS: B
+EXP: Each word's code is the sum of the alphabet positions of its letters: B(2) + O(15) + X(24) = 41 and F(6) + A(1) + N(14) = 21. So JUG = J(10) + U(21) + G(7) = 38.
 

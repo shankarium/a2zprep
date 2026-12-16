@@ -1,206 +1,207 @@
 # CPO bank model paper 3: General Intelligence & Reasoning (25)
 
-Q: Statements: Only a few doctors are engineers. All engineers are artists. Conclusions: I. Some doctors are artists. II. All doctors are engineers.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: "Only a few" means some are and some are not. The doctors who are engineers are artists, so I follows; II contradicts "only a few".
-
-Q: Five people sit in a row. A is immediately left of B. Which statement must be true?
-A) B is immediately left of A
-B) A and B are adjacent
-C) A is at an end
-D) B is at an end
-ANS: B
-EXP: The condition itself means A and B are adjacent, with A to B's left.
-
-Q: If FARM is coded as 6-1-18-13, how is CROP coded?
-A) 3-18-15-16
-B) 3-17-15-16
-C) 4-18-15-16
-D) 3-18-14-16
-ANS: A
-EXP: Each letter is replaced by its position in the alphabet: C 3, R 18, O 15, P 16.
-
-Q: Six people A, B, C, D, E and F were born in different years: 1990, 1993, 1996, 1999, 2002 and 2005. Ages are calculated as on 2025 (birth year subtracted from 2025). • B was born in 1999. • The age difference between B and D is 6 years. • E is older than B but younger than D. • A's age is a multiple of 5. • F is younger than C. • C is not the oldest.  How many people are older than B?
-A) Two
-B) Three
-C) Four
-D) One
-E) None
-ANS: B
-EXP: B was born in 1999. Born earlier: A (1990), D (1993), E (1996). Three people.
-
-Q: Point A is 7 m north of point B. Point C is 5 m west of point A. Point D is 3 m south of point C. Point E is 5 m east of point D. Where is point E with respect to point B?
-A) 4 m south
-B) 3 m north
-C) 4 m north
-D) 7 m north
-E) 5 m east
-ANS: C
-EXP: Taking B as the origin, A is (0, 7), C is (−5, 7), D is (−5, 4) and E is (0, 4). So E is 4 m north of B.
-
-Q: दिए गए विकल्पों में से संबंधित अक्षर-समूह चुनिए।<br>BDF : HJL :: MOQ : ?
-A) STV
-B) RTV
-C) SVX
-D) SUW
-ANS: D
-EXP: प्रत्येक अक्षर को 6 स्थान आगे बढ़ाया गया है: B→H, D→J, F→L; अतः M→S, O→U, Q→W।
-
-Q: In a row of 50 children, Ritu is 25th from the right end. What is her position from the left end?
-A) 26th
-B) 25th
-C) 24th
-D) 27th
-ANS: A
-EXP: Position from left = 50 − 25 + 1 = 26.
-
-Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', what is the value of the following expression? 18 − 3 + 4 ÷ 6 × 5
-A) 25
-B) 23
-C) 27
-D) 31
-ANS: A
-EXP: Replacing the signs gives 18 ÷ 3 × 4 + 6 − 5. Working left to right with division and multiplication first: 6 × 4 = 24, then 24 + 6 − 5 = 25.
-
-Q: If today is Monday, what day will it be after 10 days?
-A) Wednesday
-B) Friday
-C) Thursday
-D) Tuesday
-ANS: C
-EXP: 10 days = 1 week + 3 days; Monday + 3 = Thursday.
-
-Q: Statements: All kettles are vessels. Some vessels are fragile. Conclusions: I. Some kettles are fragile. II. Some fragile things are vessels.
-A) Only II follows
-B) Only I follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: "Some vessels are fragile" means some fragile things are vessels, so II follows. The fragile vessels may not include any kettles, so I does not necessarily follow.
-
-Q: If '+' means '×', '−' means '+', '×' means '÷' and '÷' means '−', what is the value of 18 × 3 + 4 − 6 ÷ 5?
+Q: In a queue, Priya is 9th from the front and 14th from the end. How many people are in the queue?
 A) 23
-B) 29
-C) 25
-D) 19
-ANS: C
-EXP: After replacing the signs: 18 ÷ 3 × 4 + 6 − 5 = 6 × 4 + 6 − 5 = 24 + 6 − 5 = 25.
-
-Q: Five friends P, Q, R, S and T are sitting in a row facing north. R is in the middle. P is at the extreme left. T is to the immediate right of R. Q is not next to P. Who is sitting second from the left?
-A) Q
-B) S
-C) T
-D) R
+B) 22
+C) 21
+D) 24
 ANS: B
-EXP: The seats from the left are 1 to 5. P is in seat 1, R in seat 3 and T in seat 4. Q and S take seats 2 and 5; Q is not next to P, so Q is in seat 5 and S in seat 2.
+EXP: 9 + 14 − 1 = 22.
 
-Q: A solid wooden cube of edge 5 cm is painted on all six faces and then cut into 125 cubes of edge 1 cm. How many of the small cubes have paint on exactly two faces?
-A) 24
-B) 48
-C) 36
-D) 54
+Q: Statements: All doctors are graduates. No graduate is illiterate. Conclusions: I. No doctor is illiterate. II. Some graduates are doctors. Which conclusion follows?
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both conclusions follow
+D) Neither conclusion follows
 ANS: C
-EXP: Cubes with exactly two painted faces lie along the 12 edges, excluding the corners: 12 × (5 − 2) = 36.
+EXP: Doctors lie inside graduates, and no graduate is illiterate, so no doctor is illiterate. "All doctors are graduates" also gives "some graduates are doctors".
 
-Q: Sunil walks 8 km towards south, turns left and walks 6 km, then turns left again and walks 16 km. How far and in which direction is he now from his starting point?
-A) 10 km, North-East
-B) 10 km, South-East
-C) 14 km, North-East
-D) 10 km, North-West
-ANS: A
-EXP: After the turns he walks 8 km south, 6 km east and 16 km north, so he is 8 km north and 6 km east of the start. Distance = √(8² + 6²) = 10 km, towards the north-east.
-
-Q: दिए गए कथनों को सत्य मानते हुए तय कीजिए कि कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं।<br>कथन: सभी गुलाब फूल हैं। सभी फूल सुंदर हैं।<br>निष्कर्ष: I. सभी गुलाब सुंदर हैं। II. कुछ सुंदर वस्तुएँ गुलाब हैं।
-A) केवल निष्कर्ष I अनुसरण करता है
-B) केवल निष्कर्ष II अनुसरण करता है
-C) निष्कर्ष I और II दोनों अनुसरण करते हैं
-D) न तो निष्कर्ष I और न ही II अनुसरण करता है
-ANS: C
-EXP: सभी गुलाब फूल हैं और सभी फूल सुंदर हैं, अतः सभी गुलाब सुंदर हैं (I)। 'सभी गुलाब सुंदर हैं' को पलटने पर 'कुछ सुंदर वस्तुएँ गुलाब हैं' (II) भी निकलता है।
-
-Q: Select the odd one out.
-A) Rose
-B) Lotus
-C) Marigold
-D) Mango
-ANS: D
-EXP: Rose, lotus and marigold are flowers; mango is a fruit.
-
-Q: What is the angle between the hour and minute hands of a clock at 3:40?
-A) 120°
-B) 150°
-C) 140°
-D) 130°
-ANS: D
-EXP: Angle = |30H − 5.5M| = |30 × 3 − 5.5 × 40| = |90 − 220| = 130°.
-
-Q: Five friends P, Q, R, S and T sit in a row facing north. P is at the left end. R is in the middle. Q sits immediately to the right of R. S does not sit next to P.  Who sits at the right end?
-A) Q
-B) S
-C) T
-D) R
+Q: The study of the use of space and distance between people during communication is called:
+A) Kinesics
+B) Proxemics
+C) Chronemics
+D) Haptics
 ANS: B
-EXP: Positions: P 1, R 3, Q 4. S cannot be at 2 (next to P), so S is at 5 and T at 2.
+EXP: Proxemics (Edward T. Hall) studies the use of space. Kinesics is body movement, chronemics is the use of time, and haptics is touch.
 
-Q: A train 180 m long passes a signal pole in 12 seconds. The speed of the train is:
-A) 54 km/h
-B) 48 km/h
-C) 15 km/h
-D) 60 km/h
+Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits immediately to the right of S?
+A) W
+B) P
+C) V
+D) T
+E) U
+ANS: B
+EXP: S is at seat 1. Right = anticlockwise, so immediately right of S is seat 0, which is P.
+
+Q: एक घन के सभी फलकों को रंगकर उसे 216 बराबर छोटे घनों में काटा गया। कितने छोटे घनों का कोई भी फलक रंगा नहीं है?
+A) 64
+B) 96
+C) 125
+D) 8
 ANS: A
-EXP: To pass a pole the train covers its own length. Speed = 180 ÷ 12 = 15 m/s = 15 × 18/5 = 54 km/h.
+EXP: बिना रंग वाले घन अंदर का (6 − 2)³ = 4³ = 64 घनों का खंड बनाते हैं।
 
-Q: How many edges does a triangular prism have?
-A) 6
-B) 8
-C) 9
-D) 12
+Q: If 1 January 2026 was a Thursday, what day of the week was 1 January 2027?
+A) Thursday
+B) Friday
+C) Saturday
+D) Wednesday
+ANS: B
+EXP: 2026 is not a leap year, so it has 365 days = 52 weeks + 1 odd day. 1 January 2027 is one day after Thursday: Friday.
+
+Q: Arrange in logical order: 1. Admission 2. Application 3. Interview 4. Result 5. Selection
+A) 2, 3, 5, 4, 1
+B) 2, 3, 4, 5, 1
+C) 3, 2, 5, 4, 1
+D) 2, 5, 3, 4, 1
+ANS: B
+EXP: Apply, attend the interview, see the result, get selected, then take admission.
+
+Q: If MONDAY is written as NPOEBZ, how is TUESDAY written?
+A) UVFTEBZ
+B) UVFTEAZ
+C) SVFTEBZ
+D) UWFTEBZ
+ANS: A
+EXP: Each letter moves one place forward.
+
+Q: Prakash walks 10 m west, turns right and walks 5 m, then turns right again and walks 10 m. Where is he now from his starting point?
+A) 5 m north
+B) 5 m south
+C) 10 m east
+D) At the start
+ANS: A
+EXP: West 10, north 5, east 10: he is 5 m north of the start.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits third to the right of E?
+A) C
+B) H
+C) G
+D) F
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Right = anticlockwise: from E, B (1), H (2), C (3).
+
+Q: Statements: Some pens are pencils. All pencils are erasers. Conclusions: I. Some pens are erasers. II. Some erasers are pens. III. All erasers are pencils. Which conclusion(s) follow?
+A) Only I
+B) Only I and II
+C) Only II and III
+D) All of I, II and III
+ANS: B
+EXP: The pens that are pencils are also erasers (all pencils are erasers), so 'Some pens are erasers' follows. Its conversion, 'Some erasers are pens', also follows. 'All pencils are erasers' cannot be reversed into 'All erasers are pencils', so III does not follow.
+
+Q: Find the next term: 2, 5, 10, 17, 26, ?
+A) 35
+B) 36
+C) 37
+D) 38
 ANS: C
-EXP: Two triangular faces (3 edges each) plus 3 edges joining them: 9.
+EXP: The terms are n² + 1: 6² + 1 = 37.
 
-Q: A clock shows 2:25. What time does its mirror image show?
-A) 9:35
-B) 10:35
-C) 9:25
-D) 10:25
+Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Eye : See :: Ear : ?
+A) Hear
+B) Sound
+C) Music
+D) Noise
 ANS: A
-EXP: Mirror time = 11:60 − 2:25 = 9:35.
+EXP: The eye is the organ used to see, and the ear is the organ used to hear.
 
-Q: Statements: All roses are flowers. No flower is a tree. Conclusions: I. No rose is a tree. II. Some trees being roses is a possibility.
+Q: If 'sky' is called 'sea', 'sea' is called 'water', 'water' is called 'air' and 'air' is called 'cloud', then in what do fish live?
+A) Water
+B) Sea
+C) Air
+D) Cloud
+ANS: C
+EXP: Fish live in water, and in this language water is called 'air'.
+
+Q: In a certain code language, 'CAT' is coded as 24 and 'DOG' is coded as 26. How will 'BIRD' be coded in that language?
+A) 31
+B) 35
+C) 33
+D) 37
+ANS: C
+EXP: Each word is coded as the sum of the alphabet positions of its letters: C + A + T = 3 + 1 + 20 = 24 and D + O + G = 4 + 15 + 7 = 26. So BIRD = 2 + 9 + 18 + 4 = 33.
+
+Q: Pointing to a woman in a photograph, Anil said, "Her mother is the only daughter of my father." How is the woman related to Anil?
+A) Aunt
+B) Sister
+C) Daughter
+D) Cousin
+E) Niece
+ANS: E
+EXP: The only daughter of Anil's father is Anil's sister. The woman's mother is Anil's sister, so the woman is Anil's niece.
+
+Q: Statements: Some books are pens. All pens are erasers. Conclusions: I. Some books are erasers. II. All erasers are pens.
 A) Only I follows
 B) Only II follows
 C) Both follow
 D) Neither follows
-E) Either I or II follows
 ANS: A
-EXP: Roses lie inside flowers, and flowers have no overlap with trees, so no rose is a tree: I follows. Since that is definite, a rose–tree overlap is impossible, so II does not follow.
+EXP: The books that are pens are erasers, so I follows. "All pens are erasers" does not reverse to "all erasers are pens".
 
-Q: Arrange the following in a logical sequence: 1. Admission 2. Examination 3. Result 4. Study 5. Certificate
-A) 1, 2, 4, 3, 5
-B) 1, 4, 2, 3, 5
-C) 4, 1, 2, 3, 5
-D) 1, 4, 3, 2, 5
+Q: Arrange the following words in the order in which they would appear in an English dictionary. 1. Police  2. Polish  3. Policy  4. Polite  5. Polar
+A) 5, 3, 1, 2, 4
+B) 5, 1, 3, 4, 2
+C) 1, 5, 3, 2, 4
+D) 5, 1, 3, 2, 4
+ANS: D
+EXP: Polar comes first (A comes before I). Then Police and Policy (POLIC-E before POLIC-Y), then Polish (S) and Polite (T). Order: Polar, Police, Policy, Polish, Polite = 5, 1, 3, 2, 4.
+
+Q: Eight persons K, M, N, P, R, S, T and W sit around a circular table. Some of them face the centre and the others face away from the centre. • M faces the centre. R sits opposite M and faces away from the centre. • N sits second to the right of R. • T sits third to the left of R. • S is an immediate neighbour of M and faces the same direction as M. • W sits second to the right of T. • S sits second to the left of K. • Only three persons face away from the centre. • P and W face the same direction.  Which of the following groups consists only of persons who face away from the centre?
+A) T, P, R
+B) N, S, R
+C) K, N, T
+D) T, N, R
+E) W, R, N
+ANS: D
+EXP: Place M and R opposite each other. R faces away from the centre, so R's right is clockwise and R's left anticlockwise: N is two seats clockwise from R, and T is three seats anticlockwise from R, i.e. next to M. S is M's other neighbour and faces the centre. If T faced the centre, 'W second to the right of T' would land on S's seat, so T faces outward and W is two seats clockwise from T. The two empty seats (between T and W, and between R and N) go to P and K. 'S is second to the left of K' works only if K sits between R and N and faces the centre, so P sits between T and W. R and T face outward; exactly one more person does. P and W face the same way, so they cannot both face outward; hence both face the centre and N faces outward. Clockwise from M: M (in), T (out), P (in), W (in), R (out), K (in), N (out), S (in). The three persons facing outward are T, R and N.
+
+Q: Starting from point K, Meera walks 12 m west, turns right and walks 5 m, turns right and walks 24 m, then turns right again and walks 5 m. Where is she now with respect to K?
+A) 12 m west
+B) 13 m north-east
+C) 24 m east
+D) 12 m east
+ANS: D
+EXP: She goes 12 m west, 5 m north, then 24 m east (12 m beyond K) and finally 5 m south, back to K's line. She is 12 m east of K.
+
+Q: In a certain code language, BREAD is written as CQFZE. How is STORM written in that code language?
+A) TUPSN
+B) RSNQL
+C) TSPQL
+D) TSPQN
+E) TSPSN
+ANS: D
+EXP: The letters are shifted +1, −1, +1, −1, +1 in turn (B→C, R→Q, E→F, A→Z, D→E). So S→T, T→S, O→P, R→Q, M→N, giving TSPQN.
+
+Q: If today is Monday, what day will it be after 15 days?
+A) Monday
+B) Tuesday
+C) Wednesday
+D) Sunday
 ANS: B
-EXP: A student first takes admission, then studies, writes the examination, gets the result and finally receives the certificate: 1, 4, 2, 3, 5.
+EXP: 15 = 2 weeks + 1 day, so Tuesday.
 
-Q: Machine A makes 40 parts per hour and machine B 60 parts per hour. For an order of 600 parts, A starts 2 hours before B. How long after B starts will the order be complete?
-A) 6 hours
-B) 5.2 hours
-C) 5 hours
-D) 4.8 hours
-ANS: B
-EXP: In the first 2 hours A makes 80 parts, leaving 520. Together they make 100 parts per hour, so 520/100 = 5.2 hours.
-
-Q: In the question, some statements are followed by two conclusions. Take the statements to be true even if they seem to differ from known facts, and decide which conclusion(s) logically follow. Statements: All tables are chairs. All chairs are stools. Some stools are benches. Conclusions: I. All tables are stools.   II. Some chairs are benches.
-A) Only I follows
-B) Only II follows
-C) Either I or II follows
-D) Neither I nor II follows
-E) Both I and II follow
+Q: Match the theory of mass communication in List I with its proponent in List II. List I: (a) Agenda-setting theory (b) Cultivation theory (c) Spiral of silence (d) Two-step flow of communication List II: (i) Elisabeth Noelle-Neumann (ii) Paul Lazarsfeld and Elihu Katz (iii) Maxwell McCombs and Donald Shaw (iv) George Gerbner
+A) a-iii, b-iv, c-i, d-ii
+B) a-iv, b-iii, c-ii, d-i
+C) a-iii, b-i, c-iv, d-ii
+D) a-ii, b-iv, c-i, d-iii
 ANS: A
-EXP: All tables are chairs and all chairs are stools, so all tables are stools. The benches that are stools need not include any chair, so II does not follow.
+EXP: Agenda-setting: McCombs and Shaw (1972); cultivation: Gerbner; spiral of silence: Noelle-Neumann; two-step flow: Lazarsfeld and Katz.
+
+Q: In the question below, some statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which of the conclusions logically follow. Statements: All cups are plates. Some plates are bowls. No bowl is a spoon. Conclusions: I. Some plates are not spoons. II. Some cups are bowls.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
+ANS: A
+EXP: The plates that are bowls cannot be spoons, so some plates are not spoons (I follows). The cups may or may not overlap the bowls, so II does not follow.
+
+Q: Select the related letters: ACE : BDF :: GIK : ?
+A) JKL
+B) HIJ
+C) HJL
+D) GHI
+ANS: C
+EXP: Each letter moves one place forward: G→H, I→J, K→L.
 

@@ -1,68 +1,12 @@
 # KLDEG bank model paper 2: Arithmetic (10)
 
-Q: A is 40% more efficient than B. If B takes 28 days to finish a job, how long will A take?
-A) 22 days
-B) 20 days
-C) 24 days
-D) 16.8 days
+Q: A and B earn ₹9,000 together for a job. A alone could do it in 9 days and B in 12 days. They work together. What is A's share?
+A) ₹4,500
+B) ₹5,142.86
+C) ₹3,857.14
+D) ₹5,400
 ANS: B
-EXP: A works 1.4 times as fast, so A takes 28 ÷ 1.4 = 20 days.
-
-Q: A can finish a job in 12 days and B in 18 days. Working together they finish it in:
-A) 15 days
-B) 7.2 days
-C) 6 days
-D) 8 days
-ANS: B
-EXP: 1/12 + 1/18 = 5/36, so 36/5 = 7.2 days.
-
-Q: ₹20,000 is invested at compound interest for 3 years at 8%, 10% and 12% in the three years. What is the amount at the end?
-A) ₹26,000
-B) ₹26,611.2
-C) ₹26,620
-D) ₹26,311.2
-ANS: B
-EXP: A = 20,000 × 1.08 × 1.10 × 1.12 = ₹26,611.2.
-
-Q: What is the difference between compound and simple interest on ₹25,000 for 2 years at 6% a year?
-A) ₹90
-B) ₹45
-C) ₹180
-D) ₹1,500
-ANS: A
-EXP: For 2 years, CI − SI = P(R/100)² = 25,000 × (6/100)² = ₹90.
-
-Q: 24 workers can lay a pipeline in 15 days. How many days will 20 workers take?
-A) 18 days
-B) 16 days
-C) 20 days
-D) 12 days
-ANS: A
-EXP: 24 × 15 = 360 worker-days; 360 ÷ 20 = 18 days.
-
-Q: What is the simple interest on ₹9,600 at 7.5% a year for 3 years?
-A) ₹2,160
-B) ₹2,376
-C) ₹2,880
-D) ₹1,944
-ANS: A
-EXP: SI = P × R × T ÷ 100 = 9,600 × 7.5 × 3 ÷ 100 = ₹2,160.
-
-Q: At simple interest, a sum becomes 1.6 times itself in 5 years. In how many years will it become 2.5 times itself at the same rate?
-A) 15 years
-B) 12.5 years
-C) 10 years
-D) 7.5 years
-ANS: B
-EXP: Interest of 0.6P in 5 years means 12% a year. To earn 1.5P takes 1.5 ÷ 0.12 = 12.5 years.
-
-Q: At what rate of simple interest does ₹11,250 earn ₹2,700 in 3 years?
-A) 9%
-B) 7.5%
-C) 12%
-D) 8%
-ANS: D
-EXP: R = 100 × SI ÷ (P × T) = 100 × 2,700 ÷ (11,250 × 3) = 8%.
+EXP: Shares are in the ratio of rates, 1/9 : 1/12 = 4 : 3. A gets 9,000 × 4/7 ≈ ₹5,142.86.
 
 Q: A sum doubles in 6 years at compound interest. In how many years will it become 8 times itself?
 A) 24 years
@@ -72,6 +16,30 @@ D) 48 years
 ANS: B
 EXP: The factor for 6 years is 2, so 8 = 2³ needs 3 × 6 = 18 years.
 
+Q: The simple interest on ₹8,000 at 6% a year for 3 years is:
+A) ₹1,440
+B) ₹1,200
+C) ₹1,560
+D) ₹480
+ANS: A
+EXP: 8,000 × 6 × 3 ÷ 100 = ₹1,440.
+
+Q: 16 men working 9 hours a day complete a job in 12 days. How many days will 18 men working 8 hours a day take for the same job?
+A) 13.5 days
+B) 14 days
+C) 12 days
+D) 10 days
+ANS: C
+EXP: 16 × 9 × 12 = 18 × 8 × D → D = 1,728 ÷ 144 = 12 days.
+
+Q: A, B and C can do a job in 12, 20 and 30 days. They start together, and A leaves after 2 days. How many more days do B and C need to finish?
+A) 7 days
+B) 8 days
+C) 9 days
+D) 10 days
+ANS: B
+EXP: Take 60 units: A 5, B 3, C 2 per day. In 2 days they do 20 units; 40 remain. B and C do 5 a day, so 40 ÷ 5 = 8 more days.
+
 Q: The compound interest on a sum for 2 years at 10% per annum, compounded annually, is ₹420. What is the simple interest on the same sum for the same period at the same rate?
 A) ₹380
 B) ₹420
@@ -79,4 +47,36 @@ C) ₹410
 D) ₹400
 ANS: D
 EXP: CI for 2 years = P[(1.1)² − 1] = 0.21P = 420, so P = ₹2,000. SI = 2,000 × 10 × 2/100 = ₹400.
+
+Q: What is the effective rate of interest for 2 years at 12% a year compounded annually?
+A) 26.44%
+B) 25.44%
+C) 25%
+D) 24%
+ANS: B
+EXP: Effective rate = 2R + R²/100 = 24 + 1.44 = 25.44%.
+
+Q: A sum at compound interest amounts to ₹17,496 in 2 years and ₹18,895.68 in 3 years. What is the rate of interest?
+A) 9%
+B) 8%
+C) 7%
+D) 6%
+ANS: B
+EXP: R = (18,895.68 − 17,496) ÷ 17,496 × 100 = 1,399.68 ÷ 17,496 × 100 = 8%.
+
+Q: 24 workers can lay a pipeline in 15 days. How many days will 20 workers take?
+A) 18 days
+B) 16 days
+C) 20 days
+D) 12 days
+ANS: A
+EXP: 24 × 15 = 360 worker-days; 360 ÷ 20 = 18 days.
+
+Q: At what rate of simple interest does ₹4,800 earn ₹1,056 in 4 years?
+A) 8.25%
+B) 6.5%
+C) 5.5%
+D) 5%
+ANS: C
+EXP: R = 100 × SI ÷ (P × T) = 100 × 1,056 ÷ (4,800 × 4) = 5.5%.
 

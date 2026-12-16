@@ -1,205 +1,205 @@
 # NAVY bank model paper 2: Mathematics (25)
 
-Q: A bus travels 315 km in 4.5 hours. What is its average speed?
-A) 75 km/h
-B) 65 km/h
-C) 70 km/h
-D) 72 km/h
-ANS: C
-EXP: 315 ÷ 4.5 = 70 km/h.
-
-Q: A shopkeeper sells two articles for ₹1,200 each. On one he gains 20% and on the other he loses 20%. What is his overall result?
-A) No profit, no loss
-B) Profit of ₹100
-C) Loss of ₹50
-D) Loss of ₹100
-ANS: D
-EXP: CP of the first = 1,200 ÷ 1.2 = ₹1,000. CP of the second = 1,200 ÷ 0.8 = ₹1,500. Total CP = ₹2,500, total SP = ₹2,400. Loss = ₹100 (which is 4% of ₹2,500).
-
-Q: Machines A and B make 60% and 40% of a factory's output. 2% of A's items and 3% of B's items are defective. An item picked at random is found defective. The probability that it was made by machine B is:
-A) 2/5
-B) 3/5
-C) 1/3
-D) 1/2
-ANS: D
-EXP: Bayes' theorem: P(B | D) = (0.40 × 0.03) / (0.60 × 0.02 + 0.40 × 0.03) = 0.012 / (0.012 + 0.012) = 0.012 / 0.024 = 1/2.
-
-Q: What is the exact value of tan 75°?
-A) 2 − √3
-B) √3 + 1
-C) 2 + √3
-D) (√3 + 1)/2
-ANS: C
-EXP: tan 75° = tan(45° + 30°) = (1 + 1/√3)/(1 − 1/√3) = (√3 + 1)/(√3 − 1) = (√3 + 1)²/2 = (4 + 2√3)/2 = 2 + √3.
-
-Q: 25 × 16 ÷ 8 + 44 = ?
-A) 94
-B) 84
-C) 104
-D) 50
+Q: A shopkeeper buys a fan for ₹1,500 and sells it for ₹1,725. What is his profit percentage?
+A) 15%
+B) 12%
+C) 18%
+D) 20%
 ANS: A
-EXP: 25 × 16 = 400; ÷ 8 = 50; + 44 = 94.
+EXP: Profit = 1,725 − 1,500 = ₹225. Profit % = 225 ÷ 1,500 × 100 = 15%.
 
-Q: The value of 2⁵ × 2³ ÷ 2⁴ is:
-A) 8
-B) 16
-C) 32
-D) 64
+Q: A bag contains 4 red, 5 blue and 3 green balls. Two balls are drawn at random together. What is the probability that both are blue?
+A) 5/12
+B) 5/33
+C) 25/144
+D) 10/33
 ANS: B
-EXP: 2^(5 + 3 − 4) = 2⁴ = 16.
+EXP: P = C(5,2)/C(12,2) = 10/66 = 5/33.
 
-Q: A rectangle is 12 cm long and 5 cm wide. What is the length of its diagonal?
-A) 13 cm
-B) 17 cm
-C) 15 cm
-D) 11 cm
-ANS: A
-EXP: √(144 + 25) = √169 = 13 cm.
+Q: What is 15% of 240?
+A) 32
+B) 36
+C) 40
+D) 24
+ANS: B
+EXP: 0.15 × 240 = 36.
 
-Q: The product of two numbers is 2,940 and their HCF is 7. What is their LCM?
-A) 210
-B) 490
-C) 420
-D) 380
+Q: What is the value of sin 60° × cos 30° + sin 30° × cos 60°?
+A) 1/2
+B) √3/2
+C) 1
+D) 3/4
 ANS: C
-EXP: LCM = product ÷ HCF = 2,940 ÷ 7 = 420.
+EXP: sin 60° × cos 30° = (√3/2)(√3/2) = 3/4 and sin 30° × cos 60° = (1/2)(1/2) = 1/4. The total is 3/4 + 1/4 = 1.
 
-Q: In the question, two equations I and II are given. Solve both and choose the correct relation between x and y. I. x² − 5x + 6 = 0 II. y² − 7y + 12 = 0
+Q: Table: Cars produced by a company (in thousands) — 2019: 120, 2020: 90, 2021: 135, 2022: 150, 2023: 165.  The average annual production for 2021–2023 is what percentage more than the average annual production for 2019–2020?
+A) 30%
+B) 42 6/7%
+C) 45%
+D) 50%
+ANS: B
+EXP: Average for 2021–2023 = (135 + 150 + 165) ÷ 3 = 150 thousand. Average for 2019–2020 = (120 + 90) ÷ 2 = 105 thousand. Percentage more = (150 − 105) ÷ 105 × 100 = 45 ÷ 105 × 100 = 300/7 = 42 6/7%.
+
+Q: What is the least number which, when divided by 12, 16 and 18, leaves a remainder of 5 in each case?
+A) 144
+B) 139
+C) 293
+D) 149
+ANS: D
+EXP: LCM of 12, 16 and 18 = 144. The number is 144 + 5 = 149.
+
+Q: A linear transformation T from ℝ⁵ to ℝ³ is onto. What is the dimension of its null space?
+A) 3
+B) 2
+C) 5
+D) 0
+ANS: B
+EXP: Onto means rank T = 3, and the rank-nullity theorem gives nullity = 5 − 3 = 2.
+
+Q: A cube has a volume of 216 cm³. Its total surface area is:
+A) 144 cm²
+B) 180 cm²
+C) 216 cm²
+D) 256 cm²
+E) 36 cm²
+ANS: C
+EXP: Side = 6 cm; surface area = 6 × 36 = 216 cm².
+
+Q: In the following question, two equations numbered I and II are given. Solve both equations and choose the correct relation between x and y. I. x² − 13x + 42 = 0 II. y² − 15y + 56 = 0
 A) x > y
 B) x < y
 C) x ≥ y
 D) x ≤ y
-E) x = y or the relationship cannot be established
+E) x = y or the relation cannot be established
 ANS: D
-EXP: x = 2 or 3, and y = 3 or 4. x is less than y except when both are 3, so x ≤ y.
+EXP: x² − 13x + 42 = (x − 6)(x − 7), so x = 6 or 7. y² − 15y + 56 = (y − 7)(y − 8), so y = 7 or 8. Every x is less than or equal to every y (both can be 7), so x ≤ y.
 
-Q: The two lines of regression of a bivariate distribution are 3x + 2y = 26 and 6x + y = 31. What are the means of x and y?
-A) x̄ = 7, ȳ = 4
-B) x̄ = 4, ȳ = 7
-C) x̄ = 2, ȳ = 10
-D) x̄ = 5, ȳ = 1
+Q: A train 200 m long crosses a platform 300 m long in 25 seconds. What is the speed of the train in km/h?
+A) 72
+B) 48
+C) 60
+D) 80
+ANS: A
+EXP: Distance covered = train + platform = 500 m. Speed = 500/25 = 20 m/s = 20 × 18/5 = 72 km/h.
+
+Q: Two circles of radii 9 cm and 4 cm touch each other externally. What is the length of their direct common tangent (between the two points of contact)?
+A) 12 cm
+B) 13 cm
+C) 10 cm
+D) √97 cm
+ANS: A
+EXP: Distance between centres d = 9 + 4 = 13. Direct common tangent = √(d² − (r₁ − r₂)²) = √(169 − 25) = √144 = 12 cm. For circles that touch externally this equals 2√(r₁r₂) = 2√36 = 12.
+
+Q: Two successive discounts of 10% and 20% are equal to a single discount of:
+A) 30%
+B) 28%
+C) 25%
+D) 32%
 ANS: B
-EXP: Both regression lines pass through (x̄, ȳ). Solving 3x + 2y = 26 and 6x + y = 31: y = 31 − 6x, so 3x + 62 − 12x = 26, giving x = 4 and y = 7.
+EXP: Single discount = 10 + 20 − (10 × 20)/100 = 28%.
 
-Q: What is the locus of a point that is equidistant from two intersecting straight lines?
-A) A single line parallel to one of them
-B) A circle through their point of intersection
-C) The pair of lines bisecting the angles between them
-D) The perpendicular to one line at their point of intersection
+Q: A sum grows to ₹13,310 in 3 years at 10% compound interest a year. What is the sum?
+A) ₹10,000
+B) ₹9,000
+C) ₹10,500
+D) ₹11,000
+ANS: A
+EXP: P × 1.331 = 13,310, so P = ₹10,000.
+
+Q: The average age of the 30 partners of a law firm is 48 years. Five partners whose average age is 62 years retire, and five new partners join. The average age of the 30 partners is now 45 years. What is the average age of the new partners?
+A) 47 years
+B) 44 years
+C) 40 years
+D) 59 years
+ANS: B
+EXP: Total age before = 30 × 48 = 1,440. After the 5 retire, the remaining 25 total 1,440 − 5 × 62 = 1,130. New total = 30 × 45 = 1,350, so the 5 new partners total 1,350 − 1,130 = 220 years, an average of 44 years.
+
+Q: What is 15% of 640?
+A) 96
+B) 86
+C) 106
+D) 116
+ANS: A
+EXP: 640 × 15/100 = 96.
+
+Q: A sum of 420 is divided in the ratio 8:6. What is the first share?
+A) 238
+B) 480
+C) 240
+D) 243
 ANS: C
-EXP: A point equidistant from two lines lies on a bisector of an angle between them; both bisectors (which are perpendicular to each other) make up the locus.
+EXP: First share = 420×8/(8+6) = 240.
 
-Q: A and B start a business with ₹30,000 and ₹45,000. After 4 months A adds ₹10,000 more. At the end of the year the profit is ₹49,000. What is B's share?
-A) ₹22,000
-B) ₹24,500
-C) ₹27,000
-D) ₹29,400
-E) ₹25,000
-ANS: C
-EXP: A: 30,000 × 4 + 40,000 × 8 = 1,20,000 + 3,20,000 = 4,40,000. B: 45,000 × 12 = 5,40,000. Ratio 44 : 54 = 22 : 27. B's share = 49,000 × 27/49 = ₹27,000.
-
-Q: A right circular cone has a height of 24 cm and a base radius of 7 cm. What is its curved surface area? (Take π = 22/7)
-A) 528 cm²
-B) 704 cm²
-C) 1,232 cm²
-D) 550 cm²
+Q: What is the circumradius of a triangle with sides 7 cm, 24 cm and 25 cm?
+A) 12 cm
+B) 14 cm
+C) 13 cm
+D) 12.5 cm
 ANS: D
-EXP: Slant height l = √(24² + 7²) = √625 = 25 cm. Curved surface area = πrl = (22/7) × 7 × 25 = 550 cm².
+EXP: 7² + 24² = 49 + 576 = 625 = 25², so it is right-angled. In a right triangle the circumradius is half the hypotenuse: 25 ÷ 2 = 12.5 cm.
 
-Q: What is the angle, in radians, between the hour hand and the minute hand of a clock at 4:20?
-A) π/9
-B) π/18
-C) π/12
-D) π/36
-ANS: B
-EXP: At 4:20 the hour hand is at 4 × 30° + 20 × 0.5° = 130° and the minute hand at 20 × 6° = 120°. The angle is 10° = π/18 radian.
+Q: A solid metal cylinder of radius 7 cm and height 20 cm is melted and recast into solid cones, each of radius 3.5 cm and height 10 cm. How many cones are made?
+A) 20
+B) 12
+C) 16
+D) 24
+E) 32
+ANS: D
+EXP: Number of cones = πr²h ÷ (⅓πR²H) = (49 × 20) ÷ (⅓ × 12.25 × 10) = 980 ÷ (122.5/3) = 2,940 ÷ 122.5 = 24.
 
-Q: If 15% of x is 45, then x is:
-A) 200
-B) 250
-C) 300
-D) 350
+Q: A bank branch opened 600 accounts last year: savings, current and fixed deposit (FD). Savings accounts were 55% of the total and current accounts were one-third of the savings accounts. Women opened 40% of the savings accounts, 30% of the current accounts and 50% of the FD accounts.  How many FD accounts were opened?
+A) 110
+B) 140
+C) 160
+D) 180
 ANS: C
-EXP: x = 45 × 100/15 = 300.
+EXP: Savings 330; current 110; FD = 600 − 440 = 160.
 
-Q: The average of five consecutive odd numbers is 27. What is the largest of these numbers?
-A) 29
-B) 33
-C) 31
-D) 35
-E) 27
-ANS: C
-EXP: For consecutive odd numbers the average is the middle number, so the numbers are 23, 25, 27, 29 and 31. The largest is 31.
+Q: Pipes A and B can fill a tank in 20 minutes and 30 minutes respectively. Both are opened together, but A is closed after 5 minutes. How many more minutes will B take to fill the rest of the tank?
+A) 17.5 minutes
+B) 22.5 minutes
+C) 15 minutes
+D) 25 minutes
+ANS: A
+EXP: Together they fill 1/20 + 1/30 = 1/12 of the tank per minute. In 5 minutes they fill 5/12, leaving 7/12. B alone fills 1/30 per minute, so it needs (7/12) ÷ (1/30) = 17.5 minutes.
 
-Q: The range of 12, 18, 20, 27, 31 is:
-A) 12
-B) 19
-C) 20
-D) 31
-ANS: B
-EXP: Range = maximum − minimum = 31−12 = 19.
+Q: A is twice as efficient as B, and together they finish a piece of work in 12 days. In how many days can A alone finish it?
+A) 18 days
+B) 24 days
+C) 36 days
+D) 16 days
+ANS: A
+EXP: If B does 1 unit a day, A does 2, so together they do 3 units a day. The work is 3 × 12 = 36 units, and A alone needs 36 ÷ 2 = 18 days.
 
-Q: If 5x + 3 = 3x + 15, what is x?
-A) 6
-B) 5
-C) 4
+Q: A branch records income of ₹48 lakh and operating expenses of ₹30 lakh. Another branch records income of ₹60 lakh and expenses of ₹39 lakh. Which branch has the lower cost-to-income ratio, and by how many percentage points?
+A) Branch 1 by 2.5 points
+B) Branch 2 by 2.5 points
+C) Branch 1 by 5 points
+D) Both are equal
+ANS: A
+EXP: Branch 1 ratio=30/48=62.5%. Branch 2=39/60=65%. Branch 1 is lower by 2.5 percentage points. Watch out: Compare ratios, not absolute expenses.
+
+Q: A father is three times as old as his son. After 12 years he will be twice as old. The son's present age is:
+A) 10 years
+B) 16 years
+C) 14 years
+D) 12 years
+ANS: D
+EXP: 3x + 12 = 2(x + 12) gives x = 12.
+
+Q: A salary of ₹40,000 is raised by 15%. The new salary is:
+A) ₹46,500
+B) ₹45,000
+C) ₹44,000
+D) ₹46,000
+ANS: D
+EXP: 15% of 40,000 = 6,000, so the new salary is ₹46,000.
+
+Q: If A is a 3 × 3 identity matrix, what is det A?
+A) 1
+B) 0
+C) 3
 D) 9
 ANS: A
-EXP: 2x = 12, so x = 6.
-
-Q: In how many ways can the letters of the word "LEAD" be arranged?
-A) 24
-B) 16
-C) 12
-D) 48
-ANS: A
-EXP: Four different letters can be arranged in 4! = 24 ways.
-
-Q: Which substitution turns the Bernoulli equation dy/dx + y = x y³ into a linear equation?
-A) v = 1/y^2
-B) v = 1/y^3
-C) v = y^2
-D) v = y^3
-ANS: A
-EXP: For y′ + Py = Qyⁿ the substitution is v = y^(1 − n); with n = 3 this is v = y⁻².
-
-Q: The ratio of men to women in a battalion camp is 7 : 3. If there are 420 men, how many women are there?
-A) 180
-B) 150
-C) 210
-D) 240
-ANS: A
-EXP: One part = 420 ÷ 7 = 60, so women = 3 × 60 = 180.
-
-Q: The speed of a boat in still water is 12 km/h and the speed of the stream is 3 km/h. How long will the boat take to go 45 km downstream and come back?
-A) 6 hours
-B) 7.5 hours
-C) 8 hours
-D) 9 hours
-ANS: C
-EXP: Downstream speed = 15 km/h and upstream speed = 9 km/h. Time = 45/15 + 45/9 = 3 + 5 = 8 hours.
-
-Q: A sum of money lent at simple interest becomes 7/5 of itself in 5 years. What is the rate of interest per annum?
-A) 6%
-B) 7%
-C) 10%
-D) 8%
-ANS: D
-EXP: Interest in 5 years = 7/5 − 1 = 2/5 of the principal = 40%. Rate = 40% ÷ 5 = 8% per annum.
-
-Q: Pipe A fills a tank in 12 hours and pipe B empties it in 18 hours. If both are opened together, the empty tank fills in:
-A) 30 hours
-B) 36 hours
-C) 24 hours
-D) 6 hours
-ANS: B
-EXP: 1/12 − 1/18 = 1/36.
-
-Q: What is the remainder when 2³¹ is divided by 5?
-A) 1
-B) 2
-C) 3
-D) 4
-ANS: C
-EXP: Powers of 2 mod 5 repeat every 4: 2, 4, 3, 1. 31 ÷ 4 leaves remainder 3, so 2³¹ leaves the same remainder as 2³ = 8, which is 3.
+EXP: The determinant of an identity matrix of any size is 1 (the product of its diagonal entries).
 

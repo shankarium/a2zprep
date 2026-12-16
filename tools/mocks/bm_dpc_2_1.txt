@@ -1,76 +1,37 @@
 # DPC bank model paper 2: Reasoning (25)
 
-Q: A shopkeeper gives you ₹500 extra change by mistake. What is the right thing to do?
-A) Return the extra money
-B) Keep it, since it was his mistake
-C) Keep it and buy something from him later
-D) Donate it to charity without telling him
-ANS: A
-EXP: The money belongs to the shopkeeper; returning it is the honest course.
-
-Q: In a certain code language, 'sky is blue' is written as 'ta pa ro', 'blue water flows' as 'ki ro me', and 'water is clean' as 'ki pa su'. What is the code for 'sky'?
-A) ta
-B) pa
-C) ro
-D) ki
-ANS: A
-EXP: 'blue' is common to the first two sentences and 'ro' to their codes, so blue = ro. 'is' is common to the first and third, with 'pa' common, so is = pa. From the first sentence, sky = ta.
-
-Q: Which of the following best describes the Venn diagram that represents the relationship between Mammals, Bats and Birds?
-A) Three separate circles
-B) Bats wholly inside Birds, with Mammals separate
-C) Bats wholly inside Mammals, with Birds separate from both
-D) Bats in the overlap of two intersecting circles for Mammals and Birds
-ANS: C
-EXP: Every bat is a mammal, so the Bats circle lies wholly inside the Mammals circle. No bird is a mammal or a bat, so the Birds circle is separate from both.
-
-Q: In a certain code, ROAD is written as ILZW. How will FAST be written in that code?
-A) UZHG
-B) GBTU
-C) UZGH
-D) TZHG
-ANS: A
-EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y, ...): R→I, O→L, A→Z, D→W. So F→U, A→Z, S→H, T→G, giving UZHG.
-
-Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  In which month does B attend?
-A) January
-B) May
-C) March
-D) February
+Q: In a row of 40 girls facing the same direction, Kavita is 13th from the left end and Rina is 18th from the right end. How many girls are there between Kavita and Rina?
+A) 8
+B) 10
+C) 11
+D) 9
+E) 12
 ANS: D
-EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
+EXP: Rina's position from the left is 40 − 18 + 1 = 23. The girls between positions 13 and 23 number 23 − 13 − 1 = 9.
 
-Q: Find the next number in the series: 3, 14, 25, 36, 47, 58, ?
-A) 69
-B) 58
-C) 91
-D) 80
+Q: If ARMY is written as BSNZ, how is NAVY written?
+A) OBWZ
+B) MZUX
+C) OBXZ
+D) PCWA
 ANS: A
-EXP: The series increases by a constant difference of 11; next term = 58 + 11 = 69.
+EXP: Each letter moves one place forward.
 
-Q: A constable walks 6 km north and then 8 km west. How far is he from the starting point?
-A) 10 km
-B) 14 km
-C) 2 km
-D) 12 km
+Q: A is the father of B. B is the sister of C. C is the son of D. How is D related to A?
+A) Sister
+B) Wife
+C) Mother
+D) Daughter
+ANS: B
+EXP: B and C are siblings; A is their father and D their mother, so D is A's wife.
+
+Q: Amit walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far and in which direction is he from his starting point?
+A) 3 km east
+B) 3 km west
+C) 5 km south
+D) 8 km east
 ANS: A
-EXP: √(36 + 64) = 10 km.
-
-Q: Find the next term in the series: AZ, CX, EV, GT, ?
-A) HS
-B) IR
-C) IS
-D) JR
-ANS: B
-EXP: The first letters move forward by two (A, C, E, G, I) and the second letters move backward by two (Z, X, V, T, R). The next term is IR.
-
-Q: In a certain code, BAD is written as 7 and CAGE is written as 16. How will FACE be written in that code?
-A) 14
-B) 15
-C) 16
-D) 17
-ANS: B
-EXP: The code is the sum of the alphabet positions: B+A+D = 2+1+4 = 7 and C+A+G+E = 3+1+7+5 = 16. So FACE = 6+1+3+5 = 15.
+EXP: North 5, then east 3, then south 5: he ends 3 km east of the start.
 
 Q: If CAT is coded as 24 (the sum of the alphabet positions of its letters), how is DOG coded?
 A) 24
@@ -80,124 +41,166 @@ D) 30
 ANS: B
 EXP: C = 3, A = 1, T = 20 gives 24. D = 4, O = 15, G = 7 gives 26.
 
-Q: In the question below, some statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which of the conclusions logically follow. Statements: Only a few rivers are lakes. No lake is a pond. Conclusions: I. All rivers being ponds is a possibility. II. Some ponds being rivers is a possibility.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either conclusion I or II follows
-D) Neither conclusion I nor II follows
-E) Both conclusions I and II follow
+Q: Find the next number in the series: 3, 8, 15, 24, 35, ?
+A) 48
+B) 49
+C) 46
+D) 50
+ANS: A
+EXP: The terms are 2² − 1, 3² − 1, 4² − 1, 5² − 1, 6² − 1. The next term is 7² − 1 = 48. (The differences 5, 7, 9, 11 also give the next difference 13: 35 + 13 = 48.)
+
+Q: Five friends P, Q, R, S and T sit in a row facing north. P is at the left end. R is in the middle. Q sits immediately to the right of R. S does not sit next to P.  Who sits at the right end?
+A) Q
+B) S
+C) T
+D) R
 ANS: B
-EXP: Some rivers are lakes, and no lake is a pond, so those rivers can never be ponds; all rivers being ponds is impossible (I does not follow). The rivers that are not lakes may be ponds, so II follows.
+EXP: Positions: P 1, R 3, Q 4. S cannot be at 2 (next to P), so S is at 5 and T at 2.
 
-Q: 11 : 121 :: 15 : ?
-A) 225
-B) 215
-C) 230
-D) 255
+Q: A man says, 'She is the wife of my father's only son.' How is the woman related to him?
+A) Wife
+B) Mother
+C) Sister
+D) Sister-in-law
 ANS: A
-EXP: Square: 11² = 121, so 15² = 225.
+EXP: His father's only son is himself, so she is his wife.
 
-Q: Statements: No mango in the basket is sour. Some fruits in the basket are mangoes. Conclusions: I. Some fruits in the basket are not sour. II. No fruit in the basket is sour. Which of the conclusions follow?
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Both conclusions I and II follow
-D) Neither conclusion I nor conclusion II follows
-ANS: A
-EXP: The fruits that are mangoes are not sour, so some fruits are not sour and I follows. Other fruits in the basket may be sour, so II does not follow.
-
-Q: Statements: Some cars are buses. All buses are trucks. Conclusions: I. Some cars are trucks. II. All trucks are buses.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: The cars that are buses are also trucks, so I follows. "All buses are trucks" does not make all trucks buses, so II does not follow.
-
-Q: In a certain code language: 'crop loan for farmers' is written as 'zi ta mo ku', 'farmers repay loan early' is written as 'mo ku pa le', 'early crop needs rain' is written as 'ta pa ri so'. What is the code for 'repay'?
-A) pa
-B) ku
-C) le
-D) zi
-ANS: C
-EXP: crop is common to sentences 1 and 3, whose only common code is ta. early is common to 2 and 3: pa. farmers and loan are common to 1 and 2: mo and ku (in some order). In sentence 2 (mo ku pa le), with mo, ku and pa used, repay = le.
-
-Q: Find the next number: 4, 10, 22, 46, ?
-A) 92
-B) 94
-C) 96
-D) 90
+Q: Facing west, a girl turns 90° anticlockwise. Which direction does she face?
+A) North
+B) South
+C) East
+D) West
 ANS: B
-EXP: Each term is double the previous plus 2: 46 × 2 + 2 = 94.
+EXP: Anticlockwise from west is south.
 
-Q: At sunrise, Mohan stands with his shadow falling to his right. Which direction is he facing?
-A) West
+Q: One morning after sunrise, Ravi was standing on the parade ground. His shadow fell exactly to his right. Which direction was Ravi facing?
+A) South
 B) North
 C) East
-D) South
-ANS: D
-EXP: At sunrise the shadow falls west. If west is on his right, he is facing south.
-
-Q: शृंखला में प्रश्नचिह्न (?) के स्थान पर कौन-सा अक्षर आएगा?<br>A, C, F, J, O, ?
-A) T
-B) U
-C) V
-D) S
-ANS: B
-EXP: अक्षरों के बीच का अंतर क्रमशः 2, 3, 4, 5 है; अगला अंतर 6 है, अतः O + 6 = U।
-
-Q: Find the next number: 3, 6, 12, 24, ?
-A) 36
-B) 42
-C) 48
-D) 30
-ANS: C
-EXP: Each number doubles.
-
-Q: Find the odd one out: Inspector, Constable, Sub-Inspector, Judge
-A) Inspector
-B) Constable
-C) Sub-Inspector
-D) Judge
-ANS: D
-EXP: The other three are police ranks; a judge belongs to the judiciary.
-
-Q: Statements: All rifles are weapons. No weapon is a toy. Conclusions: I. No rifle is a toy. II. Some weapons are rifles. Which of the conclusions follow from the statements?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: C
-EXP: All rifles lie inside the class of weapons, which has nothing in common with toys, so no rifle is a toy. "All rifles are weapons" also gives "Some weapons are rifles" by conversion. Both conclusions follow.
-
-Q: In a certain code language, 'BOOK' is written as 'CPPL'. How will 'DESK' be written in that code language?
-A) EFTL
-B) CDRJ
-C) EFTJ
-D) FGUM
+D) West
 ANS: A
-EXP: Each letter moves one place forward: D→E, E→F, S→T, K→L.
+EXP: In the morning the Sun is in the east, so shadows fall towards the west. The shadow is on Ravi's right, so his right side points west. A person whose right is west is facing south.
 
-Q: If TABLE is coded as UBCMF, then CHAIR is coded as:
-A) DJBJS
-B) DIBKS
-C) BGZHQ
-D) DIBJS
+Q: Which word comes first in a dictionary?
+A) Railway
+B) Rainbow
+C) Raisin
+D) Rail
 ANS: D
-EXP: Each letter moves one step forward: C→D, H→I, A→B, I→J, R→S.
+EXP: Rail is a prefix of railway, so "rail" comes first, then "railway", "rainbow", "raisin".
 
-Q: Select the letter-cluster that does not belong to the group.
-A) BEH
-B) KNQ
-C) TWZ
-D) FIM
-ANS: D
-EXP: In BEH, KNQ and TWZ each letter is three places after the one before it. In FIM the second gap is four.
+Q: A café owner says, "Since we started playing music, our sales have risen by 20%, so music increases sales." Which statement, if true, most weakens this?
+A) Customers say they like the music
+B) The café also cut its prices by 15% in the same month
+C) Many cafés play music
+D) Sales of tea rose more than sales of coffee
+ANS: B
+EXP: A price cut in the same period is another likely cause of higher sales, so the music may not be the reason.
 
-Q: If 3 * 4 = 25 and 5 * 12 = 169, then 6 * 8 = ?
-A) 14
-B) 48
-C) 96
-D) 100
+Q: Starting from point K, Meera walks 12 m west, turns right and walks 5 m, turns right and walks 24 m, then turns right again and walks 5 m. Where is she now with respect to K?
+A) 12 m west
+B) 13 m north-east
+C) 24 m east
+D) 12 m east
 ANS: D
-EXP: a * b = a² + b². 9 + 16 = 25 and 25 + 144 = 169. So 36 + 64 = 100.
+EXP: She goes 12 m west, 5 m north, then 24 m east (12 m beyond K) and finally 5 m south, back to K's line. She is 12 m east of K.
+
+Q: A bus operator runs a 40-seat bus. At a fare of ₹500, 30 seats are filled. For every ₹50 cut in fare, 4 more seats are filled (up to the bus capacity). Which fare gives the highest revenue per trip?
+A) ₹500
+B) ₹450
+C) ₹400
+D) ₹350
+ANS: B
+EXP: ₹500 × 30 = 15,000; ₹450 × 34 = 15,300; ₹400 × 38 = 15,200; ₹350 × 40 (capped) = 14,000. The highest is ₹450.
+
+Q: Statements: Only a few pens are pencils. No pencil is an eraser. Conclusions: I. Some pens are not erasers. II. All pens being erasers is a possibility.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Neither I nor II follows
+E) Both I and II follow
+ANS: A
+EXP: 'Only a few pens are pencils' means some pens are pencils and some are not. Those pens that are pencils can never be erasers, so some pens are not erasers: I follows. For the same reason all pens can never be erasers, so II is not even possible.
+
+Q: P is the mother of Q. Q is the brother of R. R is the father of S. How is P related to S?
+A) Mother
+B) Aunt
+C) Grandmother
+D) Sister
+E) Mother-in-law
+ANS: C
+EXP: Q and R are siblings, so P is also R's mother. R is S's father, so P is S's grandmother.
+
+Q: The price of an article is first increased by 20% and then decreased by 20%. The net change in price is:
+A) no change
+B) 4% increase
+C) 2% decrease
+D) 4% decrease
+ANS: D
+EXP: 100 → 120 → 120 × 0.8 = 96, which is a 4% decrease.
+
+Q: On an island every person either always tells the truth or always lies. Three islanders A, B and C are met together. A says, "All three of us are liars." B says, "Exactly one of us is truthful." C says nothing. Which of the following must be true?
+A) A is truthful; B and C are liars
+B) A and C are liars; B is truthful
+C) A and B are liars; C is truthful
+D) All three are liars
+ANS: B
+EXP: If A were truthful, his statement would make him a liar — a contradiction, so A lies and not all three are liars. If B lied, then the number of truthful people is not one; it cannot be zero (A's claim is false), and with A and B both liars only C could be truthful, making exactly one — which would make B's statement true, a contradiction. So B is truthful, exactly one person (B) is truthful, and C is a liar.
+
+Q: In a certain code language, 'PEN' is coded as 35. How will 'INK' be coded in that language?
+A) 32
+B) 33
+C) 34
+D) 36
+ANS: C
+EXP: The code is the sum of the letters' positions in the alphabet: P (16) + E (5) + N (14) = 35. So INK = I (9) + N (14) + K (11) = 34.
+
+Q: Find the next term in the series: AZ, CX, FU, JQ, ?
+A) OL
+B) ON
+C) NL
+D) OM
+ANS: A
+EXP: First letters: A(1), C(3), F(6), J(10) increase by 2, 3, 4, so the next is 10 + 5 = 15 = O. Second letters: Z(26), X(24), U(21), Q(17) decrease by 2, 3, 4, so the next is 17 − 5 = 12 = L. The next term is OL.
+
+Q: How many days are there in four weeks and three days?
+A) 29
+B) 31
+C) 30
+D) 32
+ANS: B
+EXP: 4 × 7 + 3 = 31.
+
+Q: Which word looks exactly the same in a mirror placed to its right (a vertical mirror)?
+A) DAD
+B) NUN
+C) POP
+D) MOM
+ANS: D
+EXP: A vertical mirror reverses left and right. A word looks the same if it is a palindrome and every letter is left-right symmetric. M and O are symmetric, so MOM stays MOM. D, N and P are not symmetric.
+
+Q: Question: On which day of the week was Ravi born? Statement I: His mother says he was born after Wednesday but before Saturday. Statement II: His father says he was born after Thursday but before Sunday. Which of the following is correct?
+A) Statement I alone is sufficient
+B) Statement II alone is sufficient
+C) Even both statements together are not sufficient
+D) Both statements together are needed to answer
+ANS: D
+EXP: Statement I gives Thursday or Friday; Statement II gives Friday or Saturday. Neither alone fixes the day, but together the only common day is Friday. So both statements together are needed.
+
+Q: In a certain code language: 'loan crop rain' is written as '4 7 2', 'rain good crop' is written as '2 9 7', and 'good loan seed' is written as '9 4 5'. What is the code for 'seed'?
+A) 2
+B) 4
+C) 5
+D) 7
+E) 9
+ANS: C
+EXP: 'crop' and 'rain' are common to the first two sentences, so they take 2 and 7; hence 'loan' = 4 and 'good' = 9. In 'good loan seed' = 9 4 5, the remaining code 5 is 'seed'.
+
+Q: Two numbers are in the ratio 3 : 5. If 9 is subtracted from each, the new numbers are in the ratio 12 : 23. What is the smaller number?
+A) 27
+B) 39
+C) 33
+D) 55
+ANS: C
+EXP: Let the numbers be 3k and 5k. Then (3k − 9)/(5k − 9) = 12/23, so 23(3k − 9) = 12(5k − 9): 69k − 207 = 60k − 108, giving 9k = 99 and k = 11. The smaller number is 3 × 11 = 33 (the larger is 55).
 

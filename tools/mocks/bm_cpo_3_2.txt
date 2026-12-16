@@ -1,207 +1,203 @@
 # CPO bank model paper 3: Quantitative Aptitude (25)
 
-Q: ∫ sec² x/(1 + tan x) dx equals
-A) log|sec x| + C
-B) (1 + tan x)²/2 + C
-C) −1/(1 + tan x) + C
-D) log|1 + tan x| + C
-ANS: D
-EXP: Put t = 1 + tan x, so dt = sec² x dx. The integral becomes ∫ dt/t = log|t| + C = log|1 + tan x| + C.
+Q: A train 300 m long running at 54 km/h crosses a platform in 40 seconds. What is the length of the platform?
+A) 200 m
+B) 250 m
+C) 300 m
+D) 350 m
+ANS: C
+EXP: 54 km/h = 15 m/s. Distance in 40 s = 600 m = train + platform, so platform = 600 − 300 = 300 m.
 
-Q: A chord of length 16 cm lies in a circle of radius 10 cm. Its distance from the centre is:
-A) 4 cm
-B) 5 cm
-C) 2 cm
-D) 8 cm
-E) 6 cm
-ANS: E
-EXP: √(10² − 8²) = 6 cm.
-
-Q: log (1/1000) to base 10 equals:
-A) −3
-B) 3
-C) 1/3
-D) −1/3
-ANS: A
-EXP: 1/1000 = 10⁻³, so the logarithm is −3.
-
-Q: What is the difference between the compound interest (compounded annually) and the simple interest on ₹15,000 for 2 years at 8% per annum?
-A) ₹96
-B) ₹84
-C) ₹108
-D) ₹120
-E) ₹144
-ANS: A
-EXP: For 2 years, CI − SI = P × (R/100)² = 15,000 × (0.08)² = 15,000 × 0.0064 = ₹96.
-
-Q: With r = |xi + yj + zk|, what is the Laplacian ∇²(r⁴)?
-A) 4r²
-B) 12r²
-C) 16r²
-D) 20r²
-ANS: D
-EXP: ∇²(rⁿ) = n(n + 1)rⁿ⁻², which for n = 4 is 20r².
-
-Q: For the matrix A with rows (3, 1) and (2, 2), the Cayley–Hamilton theorem gives A⁻¹ equal to:
-A) (5I − A)/4
-B) (A − 5I)/4
-C) (4I − A)/5
-D) (A − 4I)/5
-ANS: A
-EXP: The trace is 5 and the determinant is 4, so A² − 5A + 4I = 0. Multiplying by A⁻¹ gives A − 5I + 4A⁻¹ = 0, so A⁻¹ = (5I − A)/4.
-
-Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
-A) 3.9%
-B) 2.0%
-C) 4.0%
-D) 5.0%
-ANS: A
-EXP: Flagged and confirmed risky=0.05×0.40=0.02. Unflagged and later risky=0.95×0.02=0.019. Total=0.039=3.9%. Watch out: Add mutually exclusive flagged and unflagged pathways.
-
-Q: Caselet: College X has 1,200 students; arts and science students are in the ratio 5 : 7. College Y has 20% more students than College X, and 40% of College Y's students study science. Every student studies either arts or science.  Arts students in College Y are what percentage more than arts students in College X?
-A) 62.8%
-B) 72.8%
-C) 42.1%
-D) 58.0%
-E) 64.0%
+Q: Two fair dice are thrown together. What is the probability that the sum of the numbers shown is a perfect square?
+A) 1/6
+B) 7/36
+C) 5/36
+D) 2/9
 ANS: B
-EXP: Arts Y = 864, arts X = 500. Increase = 364. 364 ÷ 500 × 100 = 72.8%.
+EXP: Possible perfect-square sums are 4 and 9 (1 is impossible and 16 is too large). Sum 4: (1,3), (2,2), (3,1) = 3 outcomes. Sum 9: (3,6), (4,5), (5,4), (6,3) = 4 outcomes. Probability = 7/36.
 
-Q: A shopkeeper buys an article for ₹400 and sells it for ₹460. What is his profit percentage?
-A) 12%
-B) 13%
-C) 60%
-D) 15%
+Q: A sum of money doubles itself in 8 years at simple interest. What is the rate of interest per annum?
+A) 10%
+B) 8%
+C) 15%
+D) 12.5%
 ANS: D
-EXP: Profit = ₹60, and 60/400 × 100 = 15%.
+EXP: The interest in 8 years equals the principal, i.e. 100% of it. Rate = 100 ÷ 8 = 12.5% per annum.
 
-Q: What is the unit digit of 3⁴²?
+Q: A trader marks his goods 20% above the cost price and allows a discount of 10%. What is his profit percentage?
+A) 10%
+B) 6%
+C) 12%
+D) 8%
+ANS: D
+EXP: On a cost of 100, the marked price is 120 and the selling price is 120 × 0.9 = 108. Profit = 8%.
+
+Q: The ages of A and B are in the ratio 5 : 7. After 6 years the ratio will be 7 : 9. What is the sum of their present ages?
+A) 30
+B) 36
+C) 42
+D) 48
+E) 54
+ANS: B
+EXP: (5x + 6) ÷ (7x + 6) = 7/9 → 45x + 54 = 49x + 42 → x = 3. Ages 15 and 21. Sum 36.
+
+Q: A car covers the first half of a journey at 30 km/h and the second half at 45 km/h. What is its average speed for the whole journey?
+A) 36 km/h
+B) 37.5 km/h
+C) 38 km/h
+D) 35 km/h
+ANS: A
+EXP: For equal distances, average speed = 2ab/(a + b) = 2 × 30 × 45 ÷ 75 = 36 km/h.
+
+Q: What is the unit digit of 7^95 × 3^58?
 A) 1
 B) 3
 C) 7
 D) 9
-ANS: D
-EXP: The unit digits of powers of 3 repeat in the cycle 3, 9, 7, 1. 42 = 4 × 10 + 2, so the unit digit is the second in the cycle, 9.
-
-Q: By selling a table for Rs 1,140, a shopkeeper loses 5%. At what price should he sell it to gain 10%?
-A) Rs 1,320
-B) Rs 1,254
-C) Rs 1,300
-D) Rs 1,350
-ANS: A
-EXP: Cost price = 1,140 ÷ 0.95 = Rs 1,200. For a 10% gain, selling price = 1,200 × 1.10 = Rs 1,320.
-
-Q: If 35% of a number is 210, what is 60% of that number?
-A) 300
-B) 320
-C) 360
-D) 420
 ANS: C
-EXP: The number = 210 ÷ 0.35 = 600, and 60% of 600 = 360.
+EXP: Powers of 7 end in a cycle of 4: 7, 9, 3, 1. 95 ÷ 4 leaves remainder 3, so 7^95 ends in 3. Powers of 3 cycle 3, 9, 7, 1. 58 ÷ 4 leaves remainder 2, so 3^58 ends in 9. 3 × 9 = 27, unit digit 7.
 
-Q: What should come in place of the question mark in the series? 6, 7, 11, 20, 36, ?
-A) 56
-B) 61
-C) 58
+Q: A convoy 400 m long moving at 54 km/h overtakes another convoy 300 m long moving in the same direction at 36 km/h. How long does the faster convoy take to pass the slower one completely?
+A) 70 seconds
+B) 100 seconds
+C) 140 seconds
+D) 180 seconds
+ANS: C
+EXP: Relative speed (same direction) = 54 − 36 = 18 km/h = 18 × 5/18 = 5 m/s. To pass completely, the faster convoy must cover the sum of both lengths, 400 + 300 = 700 m. Time = 700 / 5 = 140 seconds.
+
+Q: 16 और 49 का मध्यानुपाती क्या है?
+A) 24
+B) 32
+C) 28
 D) 65
-E) 52
-ANS: B
-EXP: The differences are 1, 4, 9 and 16, the squares of 1 to 4. The next difference is 5² = 25, so ? = 36 + 25 = 61.
+ANS: C
+EXP: √(16 × 49) = 4 × 7 = 28।
 
-Q: Revisiting a mathematical concept in later classes at a deeper level is called the:
-A) linear approach
-B) spiral approach
-C) topical approach
-D) lecture approach
+Q: 40 litres of a mixture contain milk and water in the ratio 3 : 1. How much water must be added to make the ratio 3 : 2?
+A) 5 litres
+B) 10 litres
+C) 15 litres
+D) 20 litres
 ANS: B
-EXP: In a spiral curriculum, concepts are introduced early in a simple form and revisited with increasing depth in later classes.
+EXP: Milk = 30 L, water = 10 L. For 3 : 2, water must be 20 L, so add 10 L.
 
-Q: A boat goes 30 km upstream in 3 hours and 44 km downstream in 2 hours. What is the speed of the stream?
-A) 5 km/h
-B) 6 km/h
-C) 8 km/h
-D) 12 km/h
-ANS: B
-EXP: Upstream speed = 30 ÷ 3 = 10 km/h and downstream speed = 44 ÷ 2 = 22 km/h. Speed of stream = (22 − 10) ÷ 2 = 6 km/h.
-
-Q: If sec θ + tan θ = 3, what is the value of sec θ − tan θ?
-A) 3
-B) 1/3
-C) 2/3
-D) 1/2
-ANS: B
-EXP: Since sec²θ − tan²θ = 1, (sec θ + tan θ)(sec θ − tan θ) = 1, so sec θ − tan θ = 1/3.
-
-Q: The area of a circle of radius 7 cm is (take π = 22/7):
-A) 44 cm²
-B) 154 cm²
-C) 308 cm²
-D) 49 cm²
-ANS: B
-EXP: πr² = 22/7 × 49 = 154 cm².
-
-Q: A student scores 432 marks out of 600. What percentage of marks did she score?
-A) 70%
-B) 74%
-C) 76%
-D) 72%
+Q: What is the volume of a cylinder with radius 3.5 cm and height 8 cm? (π = 22/7)
+A) 616 cm³
+B) 280 cm³
+C) 154 cm³
+D) 308 cm³
 ANS: D
-EXP: 432 ÷ 600 × 100 = 72%.
+EXP: V = 22/7 × 3.5 × 3.5 × 8 = 308 cm³.
 
-Q: If 30% of a number is 90, the number is:
-A) 270
-B) 300
-C) 330
-D) 360
+Q: The perimeter of a square is equal to the perimeter of a rectangle measuring 22 cm by 12 cm. What is the area of the square?
+A) 264 cm²
+B) 289 cm²
+C) 272 cm²
+D) 256 cm²
 ANS: B
-EXP: 90 / 0.3 = 300.
+EXP: Perimeter of the rectangle = 2 × (22 + 12) = 68 cm. Side of the square = 68 ÷ 4 = 17 cm, so its area = 17² = 289 cm².
 
-Q: What is the compound interest on ₹10,000 for 2 years at 10% per year, compounded annually?
-A) ₹2,000
-B) ₹2,010
-C) ₹2,200
-D) ₹2,100
-ANS: D
-EXP: Amount = 10,000 × 1.1² = 12,100. CI = ₹2,100.
+Q: By selling 33 metres of cloth, a trader gains an amount equal to the selling price of 11 metres. What is his gain percentage?
+A) 50%
+B) 33⅓%
+C) 25%
+D) 40%
+ANS: A
+EXP: Gain = SP of 33 m − CP of 33 m = SP of 11 m. So SP of 22 m = CP of 33 m. Gain % = (33 − 22) ÷ 22 × 100 = 50%.
 
-Q: A 60-litre mixture contains milk and water in the ratio 7 : 3. How much water must be added to make the ratio of milk to water 3 : 2?
-A) 8 litres
+Q: A 45-litre mixture has milk and water in the ratio 4 : 1. How much water must be added to make the ratio 3 : 2?
+A) 15 litres
 B) 12 litres
-C) 6 litres
-D) 10 litres
-E) 15 litres
+C) 18 litres
+D) 9 litres
+ANS: A
+EXP: Milk = 36 L, water = 9 L. For 3 : 2, water must be 36 × 2/3 = 24 L, so add 15 L.
+
+Q: What is the volume of a cylinder with radius 7 cm and height 10 cm? (Take π = 22/7)
+A) 1,320 cm³
+B) 1,450 cm³
+C) 1,540 cm³
+D) 1,640 cm³
+ANS: C
+EXP: Volume = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1,540 cm³.
+
+Q: If sin θ = 5/13 and θ is acute, what is cot θ?
+A) 5/12
+B) 12/13
+C) 13/12
+D) 12/5
 ANS: D
-EXP: Milk = 42 litres and water = 18 litres. For 42 : (18 + x) = 3 : 2, we need 18 + x = 28, so x = 10 litres.
+EXP: Opposite = 5, hypotenuse = 13, so adjacent = 12 (5-12-13 triangle). cot θ = adjacent ÷ opposite = 12/5.
 
-Q: A clock is bought for ₹450 and sold at a loss of 12%. What is the selling price?
-A) ₹396
-B) ₹404
-C) ₹386
-D) ₹400
+Q: What is the compound interest on ₹8,000 for 3 years at 10% per annum, compounded annually?
+A) ₹2,648
+B) ₹2,400
+C) ₹2,560
+D) ₹2,662
 ANS: A
-EXP: SP = 450 × 0.88 = ₹396.
+EXP: Amount = 8000 × (1.1)³ = 8000 × 1.331 = ₹10,648. Compound interest = 10,648 − 8,000 = ₹2,648.
 
-Q: The quadratic equation whose roots are 4 and −3 is:
-A) x² − x − 12 = 0
-B) x² + x − 12 = 0
-C) x² − 7x + 12 = 0
-D) x² + x + 12 = 0
+Q: The value of ¹⁰C₈ is:
+A) 45
+B) 90
+C) 80
+D) 120
 ANS: A
-EXP: Sum = 1 and product = −12, so x² − (1)x + (−12) = 0.
+EXP: ¹⁰C₈ = ¹⁰C₂ = (10 × 9)/2 = 45.
 
-Q: What is the median of the data: 8, 3, 11, 6, 9, 4, 7?
-A) 6
-B) 9
-C) 8
-D) 7
+Q: What is the value of 2 1/3 + 1 1/4 − 1 5/6?
+A) 1 1/2
+B) 1 3/4
+C) 2 1/4
+D) 1 5/12
+ANS: B
+EXP: Write them as 7/3 + 5/4 − 11/6. With 12 as the common denominator: 28/12 + 15/12 − 22/12 = 21/12 = 7/4 = 1 3/4.
+
+Q: What is 20% of 350?
+A) 35
+B) 60
+C) 70
+D) 75
+ANS: C
+EXP: 350 ÷ 5 = 70.
+
+Q: Find the next number: 4, 9, 19, 39, 79, ?
+A) 149
+B) 158
+C) 159
+D) 160
+ANS: C
+EXP: Each term is ×2 + 1.
+
+Q: If tan θ = 1 (θ acute), find 2 sin²θ + 3 cos²θ.
+A) 2
+B) 5
+C) 3
+D) 2.5
 ANS: D
-EXP: Arrange in order: 3, 4, 6, 7, 8, 9, 11. Seven values, so the median is the 4th value = 7.
+EXP: tan θ = 1 → θ = 45°, sin²θ = cos²θ = 1/2. 2(1/2) + 3(1/2) = 1 + 1.5 = 2.5.
 
-Q: Statement: Many accidents happen on this road at night. Course of action: I. Street lights should be installed. II. The road should be closed permanently.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: Lighting addresses the problem practically; closing the road permanently is extreme.
+Q: A trader buys a batch for ₹179 and marks a profit target of 8%. Find the required selling price.
+A) 196.32
+B) 191.32
+C) 386.64
+D) 193.32
+ANS: D
+EXP: SP = CP×(100+8)/100 = ₹193.32.
+
+Q: What is the difference between compound interest and simple interest on ₹10,000 at 10% a year for 2 years?
+A) ₹50
+B) ₹100
+C) ₹150
+D) ₹200
+ANS: B
+EXP: For 2 years, CI − SI = P(r/100)² = 10,000 × 0.01 = ₹100.
+
+Q: Find the next number: 8, 12, 20, 36, 68, ?
+A) 100
+B) 124
+C) 132
+D) 136
+ANS: C
+EXP: Differences 4, 8, 16, 32, then 64: 68 + 64 = 132.
 

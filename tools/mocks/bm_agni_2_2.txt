@@ -1,28 +1,12 @@
 # AGNI bank model paper 2: Logical Reasoning (10)
 
-Q: In a line of 25 recruits, Ramesh is 7th from the front. What is his position from the back?
-A) 17th
-B) 18th
-C) 19th
-D) 20th
+Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
+A) Grandmother
+B) Aunt
+C) Mother
+D) Sister
 ANS: C
-EXP: 25 − 7 + 1 = 19.
-
-Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
-A) P is the brother of S
-B) P is the nephew of S
-C) S is the son of P
-D) P is the son of S
-ANS: D
-EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
-
-Q: A soldier faces east and turns left. Which direction is he facing now?
-A) North
-B) South
-C) West
-D) East
-ANS: A
-EXP: Turning left from east faces north.
+EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
 
 Q: In a certain code, FORT is written as UILG. How is CAMP written in that code?
 A) XZMK
@@ -32,51 +16,67 @@ D) XZNK
 ANS: D
 EXP: Each letter is replaced by its opposite letter in the alphabet (the pair adds up to 27): F(6)→U(21), O(15)→L(12), R(18)→I(9), T(20)→G(7). So C(3)→X(24), A(1)→Z(26), M(13)→N(14), P(16)→K(11): XZNK.
 
-Q: Pointing to a photograph of a soldier, Meera said, "His mother is the only daughter of my mother." How is Meera related to the soldier?
-A) Sister
-B) Mother
-C) Aunt
-D) Grandmother
-ANS: B
-EXP: The only daughter of Meera's mother is Meera herself. So the soldier's mother is Meera, i.e. Meera is his mother.
-
-Q: If the letters of the word PLANET are arranged in alphabetical order, how many letters will remain in their original positions?
-A) Two
-B) One
-C) None
-D) Three
-ANS: A
-EXP: In alphabetical order PLANET becomes AELNPT. Comparing position by position, N stays 4th and T stays 6th; all the other letters move. So two letters stay in place.
-
-Q: In a class of 52 students, Sneha's rank is 19th from the top. What is her rank from the bottom?
-A) 35th
-B) 33rd
-C) 34th
-D) 32nd
-ANS: C
-EXP: Rank from bottom = 52 − 19 + 1 = 34.
-
-Q: Rahul is 15th from the left end and 20th from the right end of a row. How many persons are in the row?
-A) 35
-B) 34
-C) 36
-D) 33
-ANS: B
-EXP: 15 + 20 − 1 = 34.
-
-Q: The four sentences below, labelled K, L, M and N, form a paragraph when put in the right order. Choose the most logical order. K: Within an hour, the error had reached every customer who had installed the update. L: A small software firm released an update to its billing program late on a Friday evening. M: By Monday morning, the firm had withdrawn the update and apologised to its customers. N: The update contained a mistake that doubled the amount on every invoice it printed.
-A) NLKM
-B) LNKM
-C) LKNM
-D) LNMK
-ANS: B
-EXP: L introduces the firm and the update, N describes the mistake in it, K tells how the error spread, and M gives the final response on Monday, so the order is LNKM.
-
-Q: Starting from point K, Meera walks 12 m west, turns right and walks 5 m, turns right and walks 24 m, then turns right again and walks 5 m. Where is she now with respect to K?
-A) 12 m west
-B) 13 m north-east
-C) 24 m east
-D) 12 m east
+Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
+A) P is the brother of S
+B) P is the nephew of S
+C) S is the son of P
+D) P is the son of S
 ANS: D
-EXP: She goes 12 m west, 5 m north, then 24 m east (12 m beyond K) and finally 5 m south, back to K's line. She is 12 m east of K.
+EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
+
+Q: Army : Soldier :: Navy : ?
+A) Sailor
+B) Ship
+C) Pilot
+D) Sea
+ANS: A
+EXP: Service : its member.
+
+Q: Find the next number: 5, 10, 20, 40, ?
+A) 60
+B) 70
+C) 80
+D) 100
+ANS: C
+EXP: Each term doubles: 80.
+
+Q: Find the next term: AZ, CX, FU, ?
+A) JQ
+B) IR
+C) JR
+D) KQ
+ANS: A
+EXP: First letters A(1), C(3), F(6), so +2, +3, +4 gives J(10). Second letters Z(26), X(24), U(21), so −2, −3, −4 gives Q(17). Next term: JQ.
+
+Q: Statement: "Use our toothpaste for whiter teeth in seven days." Assumption I: People want whiter teeth. Assumption II: Seven days is a short enough time to attract buyers.
+A) Only I is implicit
+B) Only II is implicit
+C) Both I and II are implicit
+D) Neither is implicit
+ANS: C
+EXP: The advertisement assumes people value whiter teeth and that a seven-day promise will appeal to them.
+
+Q: In a certain code language, CLOCK is written as LDPMD. How will WATCH be written in that language?
+A) IDUBX
+B) XBUDI
+C) IDUBW
+D) HDUBX
+ANS: A
+EXP: The word is written in reverse order and each letter is moved one place forward: CLOCK reversed is KCOLC, which becomes LDPMD. WATCH reversed is HCTAW, which becomes IDUBX.
+
+Q: Five constables A, B, C, D and E are posted at five check-posts numbered 1 to 5 in a straight line, one at each post. C is at post 3. Neither A nor B is at a post next to C's post. A is at a lower-numbered post than B. D is not at post 4. Who is at post 4?
+A) E
+B) D
+C) B
+D) A
+ANS: A
+EXP: Posts next to C (post 3) are 2 and 4, so A and B must be at posts 1 and 5. Since A's post number is lower, A is at 1 and B at 5. Posts 2 and 4 remain for D and E; D is not at 4, so D is at 2 and E is at 4.
+
+Q: Raju walks 10 m north, turns right and walks 6 m, then turns right again and walks 10 m. How far and in which direction is he from the start?
+A) 6 m West
+B) 10 m South
+C) 16 m East
+D) 6 m East
+ANS: D
+EXP: North 10, then right (east) 6, then right (south) 10. The north and south legs cancel. He is 6 m east of the start.
 

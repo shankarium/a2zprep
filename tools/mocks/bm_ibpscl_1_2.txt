@@ -1,45 +1,5 @@
 # IBPSCL bank model paper 1: Reasoning Ability (35)
 
-Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  In which month does B attend?
-A) January
-B) May
-C) March
-D) February
-ANS: D
-EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
-
-Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
-A) Brother
-B) Son
-C) Nephew
-D) Cousin
-ANS: C
-EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
-
-Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: D
-EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
-
-Q: In the series 7 K # 3 M @ 9 P % 2 Q, how many numbers are immediately followed by a letter?
-A) 2
-B) 3
-C) 4
-D) 5
-ANS: C
-EXP: 7K, 3M, 9P, 2Q: all four numbers are followed by a letter.
-
-Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  Who attends in January?
-A) B
-B) A
-C) F
-D) D
-ANS: D
-EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
-
 Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
 A) Niece
 B) Daughter
@@ -48,32 +8,6 @@ D) Mother
 ANS: B
 EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
 
-Q: In a code language: 'plan your exam well' is written as 'zo ki mu ta' 'exam well done' is written as 'ki ta pe' 'your plan done' is written as 'mu zo pe'  What is the code for 'done'?
-A) mu
-B) pe
-C) ki
-D) zo
-E) ta
-ANS: B
-EXP: 'done' appears in sentences 2 and 3; the only common code is 'pe'.
-
-Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
-A) Neither I nor II follows
-B) Only conclusion I follows
-C) Both I and II follow
-D) Only conclusion II follows
-ANS: B
-EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
-
-Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits immediately to the right of S?
-A) W
-B) P
-C) V
-D) T
-E) U
-ANS: B
-EXP: S is at seat 1. Right = anticlockwise, so immediately right of S is seat 0, which is P.
-
 Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
 A) Only conclusion I follows
 B) Neither I nor II follows
@@ -81,15 +15,6 @@ C) Both I and II follow
 D) Only conclusion II follows
 ANS: A
 EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
-
-Q: From point P, Ravi walks 15 m south, turns left and walks 20 m, turns left again and walks 30 m, and then turns right and walks 16 m to reach point Q. What is the shortest distance between P and Q, and in which direction is Q from P?
-A) 39 m, North-East
-B) 39 m, South-East
-C) 36 m, North-East
-D) 41 m, North-East
-E) 45 m, North-West
-ANS: A
-EXP: Take P = (0, 0). 15 m south → (0, −15). Left from south is east: 20 m → (20, −15). Left from east is north: 30 m → (20, 15). Right from north is east: 16 m → (36, 15). Distance = √(36² + 15²) = √1521 = 39 m. Q is east and north of P, i.e. North-East.
 
 Q: Statements: All roses are flowers. No flower is a tree. Conclusions: I. No rose is a tree. II. Some trees being roses is a possibility.
 A) Only I follows
@@ -100,22 +25,72 @@ E) Either I or II follows
 ANS: A
 EXP: Roses lie inside flowers, and flowers have no overlap with trees, so no rose is a tree: I follows. Since that is definite, a rose–tree overlap is impossible, so II does not follow.
 
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
-ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
-
-Q: If the letters of the word DEPOSIT are arranged in alphabetical order from left to right, how many letters will remain in the same position as in the original word?
-A) Four
-B) Two
-C) Three
-D) Five
-E) None
+Q: From point P, Ravi walks 15 m south, turns left and walks 20 m, turns left again and walks 30 m, and then turns right and walks 16 m to reach point Q. What is the shortest distance between P and Q, and in which direction is Q from P?
+A) 39 m, North-East
+B) 39 m, South-East
+C) 36 m, North-East
+D) 41 m, North-East
+E) 45 m, North-West
 ANS: A
-EXP: DEPOSIT → alphabetical order D, E, I, O, P, S, T. Compare position by position: D = D, E = E, P ≠ I, O = O, S ≠ P, I ≠ S, T = T. D, E, O and T stay in place: four letters.
+EXP: Take P = (0, 0). 15 m south → (0, −15). Left from south is east: 20 m → (20, −15). Left from east is north: 30 m → (20, 15). Right from north is east: 16 m → (36, 15). Distance = √(36² + 15²) = √1521 = 39 m. Q is east and north of P, i.e. North-East.
+
+Q: In a row of students, Arun is 14th from the left end and Bina is 9th from the right end. When they interchange their positions, Arun becomes 22nd from the left end. How many students are there in the row?
+A) 28
+B) 29
+C) 31
+D) 30
+E) 32
+ANS: D
+EXP: After the interchange Arun sits in Bina's old seat, which is 9th from the right. That seat is also 22nd from the left. Total = 22 + 9 − 1 = 30.
+
+Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
+A) Maternal grandmother
+B) Paternal grandmother
+C) Aunt
+D) Mother
+ANS: B
+EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
+
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
+ANS: C
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: Seven persons J, K, L, M, N, O and P sit in a straight row facing north. • Only three persons sit to the right of P. • N sits third to the left of P. • Two persons sit between P and M. • O sits immediately to the left of M. • K is an immediate neighbour of both P and O. • L is not an immediate neighbour of P.  How many persons sit between N and K?
+A) Two
+B) Four
+C) One
+D) Five
+E) Three
+ANS: E
+EXP: Seven seats: P has three persons to the right, so P is 4th from the left. N is third to the left of P → seat 1. Two between P and M → M is seat 7 (seat 1 is taken). O is immediately left of M → seat 6. K neighbours both P and O → seat 5. Seats 2 and 3 remain for J and L; L is not next to P, so L = 2, J = 3. Final (left to right): N, L, J, P, K, O, M. N is in seat 1 and K in seat 5; L, J and P (three persons) sit between them.
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+
+Q: A is the father of B. B is the brother of C. C is the daughter of D. How is D related to A?
+A) Wife
+B) Sister
+C) Mother
+D) Daughter
+ANS: A
+EXP: B and C are siblings, so their parents are A and D. D is A's wife.
 
 Q: Statement: M ≥ N = O > P ≤ Q Conclusions: I. M > P   II. Q > N
 A) Only II follows
@@ -126,13 +101,23 @@ E) Both I and II follow
 ANS: D
 EXP: M ≥ N = O > P gives M > P, so I follows. Q and N are both compared only with P (Q ≥ P and N > P), so no relation between Q and N can be fixed; II does not follow.
 
-Q: In a queue, R is 6th from the front and 3rd from the back. How many people are in the queue if R is counted once?
-A) 8
-B) 9
-C) 18
-D) 10
+Q: If the letters of the word DEPOSIT are arranged in alphabetical order from left to right, how many letters will remain in the same position as in the original word?
+A) Four
+B) Two
+C) Three
+D) Five
+E) None
 ANS: A
-EXP: Total = position from front + position from back − 1 = 6 + 3 − 1 = 8. R is counted in both positions, so subtract 1 once.
+EXP: DEPOSIT → alphabetical order D, E, I, O, P, S, T. Compare position by position: D = D, E = E, P ≠ I, O = O, S ≠ P, I ≠ S, T = T. D, E, O and T stay in place: four letters.
+
+Q: Seven persons J, K, L, M, N, O and P sit in a straight row facing north. • Only three persons sit to the right of P. • N sits third to the left of P. • Two persons sit between P and M. • O sits immediately to the left of M. • K is an immediate neighbour of both P and O. • L is not an immediate neighbour of P.  Who sits second to the right of L?
+A) J
+B) P
+C) K
+D) N
+E) O
+ANS: B
+EXP: Seven seats: P has three persons to the right, so P is 4th from the left. N is third to the left of P → seat 1. Two between P and M → M is seat 7 (seat 1 is taken). O is immediately left of M → seat 6. K neighbours both P and O → seat 5. Seats 2 and 3 remain for J and L; L is not next to P, so L = 2, J = 3. Final (left to right): N, L, J, P, K, O, M. L is in seat 2, so second to the right is seat 4: P.
 
 Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
 A) P is the brother of S
@@ -142,54 +127,55 @@ D) P is the son of S
 ANS: D
 EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
 
-Q: In a queue, R is 3rd from the front and 7th from the back. How many people are in the queue if R is counted once?
-A) 10
-B) 9
-C) 21
-D) 11
+Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits immediately to the right of S?
+A) W
+B) P
+C) V
+D) T
+E) U
 ANS: B
-EXP: Total = position from front + position from back − 1 = 3 + 7 − 1 = 9. R is counted in both positions, so subtract 1 once.
+EXP: S is at seat 1. Right = anticlockwise, so immediately right of S is seat 0, which is P.
 
-Q: A is the father of B. B is the brother of C. C is the daughter of D. How is D related to A?
-A) Wife
-B) Sister
-C) Mother
-D) Daughter
-ANS: A
-EXP: B and C are siblings, so their parents are A and D. D is A's wife.
-
-Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  How many persons attend between D and C?
-A) 3
-B) 2
-C) 4
-D) 1
-ANS: A
-EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E. Between January and May: B, F, A.
-
-Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
-A) Either I or II follows
-B) Only conclusion I follows
-C) Only conclusion II follows
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
 D) Both I and II follow
-ANS: A
-EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
 
-Q: Prakash walks 10 m west, turns right and walks 5 m, then turns right again and walks 10 m. Where is he now from his starting point?
-A) 5 m north
-B) 5 m south
-C) 10 m east
-D) At the start
-ANS: A
-EXP: West 10, north 5, east 10: he is 5 m north of the start.
+Q: In the series 7 K # 3 M @ 9 P % 2 Q, how many numbers are immediately followed by a letter?
+A) 2
+B) 3
+C) 4
+D) 5
+ANS: C
+EXP: 7K, 3M, 9P, 2Q: all four numbers are followed by a letter.
 
-Q: Seven persons J, K, L, M, N, O and P sit in a straight row facing north. • Only three persons sit to the right of P. • N sits third to the left of P. • Two persons sit between P and M. • O sits immediately to the left of M. • K is an immediate neighbour of both P and O. • L is not an immediate neighbour of P.  How many persons sit between N and K?
-A) Two
-B) Four
-C) One
-D) Five
-E) Three
-ANS: E
-EXP: Seven seats: P has three persons to the right, so P is 4th from the left. N is third to the left of P → seat 1. Two between P and M → M is seat 7 (seat 1 is taken). O is immediately left of M → seat 6. K neighbours both P and O → seat 5. Seats 2 and 3 remain for J and L; L is not next to P, so L = 2, J = 3. Final (left to right): N, L, J, P, K, O, M. N is in seat 1 and K in seat 5; L, J and P (three persons) sit between them.
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
+
+Q: In a code language: 'plan your exam well' is written as 'zo ki mu ta' 'exam well done' is written as 'ki ta pe' 'your plan done' is written as 'mu zo pe'  What is the code for 'done'?
+A) mu
+B) pe
+C) ki
+D) zo
+E) ta
+ANS: B
+EXP: 'done' appears in sentences 2 and 3; the only common code is 'pe'.
+
+Q: In a queue, R is 6th from the front and 3rd from the back. How many people are in the queue if R is counted once?
+A) 8
+B) 9
+C) 18
+D) 10
+ANS: A
+EXP: Total = position from front + position from back − 1 = 6 + 3 − 1 = 8. R is counted in both positions, so subtract 1 once.
 
 Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  What is the colour of box A?
 A) Red
@@ -208,6 +194,30 @@ D) 7
 ANS: C
 EXP: Total = position from front + position from back − 1 = 3 + 3 − 1 = 5. R is counted in both positions, so subtract 1 once.
 
+Q: Prakash walks 10 m west, turns right and walks 5 m, then turns right again and walks 10 m. Where is he now from his starting point?
+A) 5 m north
+B) 5 m south
+C) 10 m east
+D) At the start
+ANS: A
+EXP: West 10, north 5, east 10: he is 5 m north of the start.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
+Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  How many persons attend between D and C?
+A) 3
+B) 2
+C) 4
+D) 1
+ANS: A
+EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E. Between January and May: B, F, A.
+
 Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
 A) Only conclusion II follows
 B) Both I and II follow
@@ -215,14 +225,6 @@ C) Only conclusion I follows
 D) Neither I nor II follows
 ANS: B
 EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
-
-Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
-A) Neither I nor II follows
-B) Only conclusion II follows
-C) Only conclusion I follows
-D) Both I and II follow
-ANS: C
-EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
 
 Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  Who attends in March?
 A) F
@@ -232,31 +234,29 @@ D) C
 ANS: A
 EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
 
-Q: Seven persons J, K, L, M, N, O and P sit in a straight row facing north. • Only three persons sit to the right of P. • N sits third to the left of P. • Two persons sit between P and M. • O sits immediately to the left of M. • K is an immediate neighbour of both P and O. • L is not an immediate neighbour of P.  Who sits second to the right of L?
-A) J
-B) P
-C) K
-D) N
-E) O
+Q: In a queue, R is 3rd from the front and 7th from the back. How many people are in the queue if R is counted once?
+A) 10
+B) 9
+C) 21
+D) 11
 ANS: B
-EXP: Seven seats: P has three persons to the right, so P is 4th from the left. N is third to the left of P → seat 1. Two between P and M → M is seat 7 (seat 1 is taken). O is immediately left of M → seat 6. K neighbours both P and O → seat 5. Seats 2 and 3 remain for J and L; L is not next to P, so L = 2, J = 3. Final (left to right): N, L, J, P, K, O, M. L is in seat 2, so second to the right is seat 4: P.
+EXP: Total = position from front + position from back − 1 = 3 + 7 − 1 = 9. R is counted in both positions, so subtract 1 once.
 
-Q: In a row of students, Arun is 14th from the left end and Bina is 9th from the right end. When they interchange their positions, Arun becomes 22nd from the left end. How many students are there in the row?
-A) 28
-B) 29
-C) 31
-D) 30
-E) 32
-ANS: D
-EXP: After the interchange Arun sits in Bina's old seat, which is 9th from the right. That seat is also 22nd from the left. Total = 22 + 9 − 1 = 30.
-
-Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either I or II follows
-D) Both I and II follow
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
 ANS: C
-EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
+Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  In which month does B attend?
+A) January
+B) May
+C) March
+D) February
+ANS: D
+EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
 
 Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
 A) Grandmother
@@ -266,27 +266,27 @@ D) Sister
 ANS: C
 EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
 
-Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
 A) Neither I nor II follows
 B) Only conclusion II follows
 C) Only conclusion I follows
 D) Both I and II follow
-ANS: D
-EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
-
-Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
-A) Maternal grandmother
-B) Paternal grandmother
-C) Aunt
-D) Mother
-ANS: B
-EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
-
-Q: Find the missing term: 4, 12, 36, ?, 324
-A) 72
-B) 96
-C) 108
-D) 144
 ANS: C
-EXP: Each term is multiplied by 3: 36 × 3 = 108 and 108 × 3 = 324.
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: Six persons A, B, C, D, E and F attend a training programme in six different months from January to June. A attends in a month that has 30 days. Only one person attends between B and A, and B attends before A. C attends immediately after A. E attends in the last month. D attends before F.  Who attends in January?
+A) B
+B) A
+C) F
+D) D
+ANS: D
+EXP: E is in June. A must be in April (June is E's), so C is in May and B in February. D and F take January and March with D first. Order: Jan D, Feb B, Mar F, Apr A, May C, Jun E.
+
+Q: In a certain code, ROAD is written as ILZW. How will FAST be written in that code?
+A) UZHG
+B) GBTU
+C) UZGH
+D) TZHG
+ANS: A
+EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y, ...): R→I, O→L, A→Z, D→W. So F→U, A→Z, S→H, T→G, giving UZHG.
 

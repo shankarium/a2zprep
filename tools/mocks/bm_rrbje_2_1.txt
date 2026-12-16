@@ -1,5 +1,13 @@
 # RRBJE bank model paper 2: General Intelligence & Reasoning (25)
 
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: A
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
+
 Q: A clock shows 4:50. What time does its image in a vertical mirror show?
 A) 7:50
 B) 7:10
@@ -8,201 +16,192 @@ D) 6:10
 ANS: B
 EXP: Mirror time = 11:60 − 4:50 = 7:10.
 
-Q: From one vertex of a triangle, two straight lines are drawn to the opposite side, dividing the triangle into three smaller triangles. How many triangles are there in the figure in total?
-A) 3
-B) 4
-C) 5
-D) 6
+Q: If 3 * 4 = 25 and 5 * 12 = 169, then 6 * 8 = ?
+A) 14
+B) 48
+C) 96
+D) 100
 ANS: D
-EXP: The base is divided into 3 segments, and each triangle uses one or more consecutive segments with the top vertex. Count = 3 + 2 + 1 = 6.
+EXP: a * b = a² + b². 9 + 16 = 25 and 25 + 144 = 169. So 36 + 64 = 100.
 
-Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
-A) Only conclusion II follows
-B) Both I and II follow
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: On what day of the week did 15 August 1947 fall?
+A) Thursday
+B) Saturday
+C) Sunday
+D) Friday
+ANS: D
+EXP: Count odd days. 1600 years: 0. Next 300 years (1601–1900): 1. 1901–1946 (46 years, 11 leap years): 46 + 11 = 57, i.e. 1 odd day. 1947 up to 15 August: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 15 → 1, total 17 = 3 odd days. Total = 0 + 1 + 1 + 3 = 5, and 5 odd days = Friday (0 = Sunday).
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
 C) Only conclusion I follows
-D) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: Which of the following best describes the Venn diagram that represents the relationship between Doctors, Women and Mothers?
+A) Three separate circles
+B) Mothers circle inside the Women circle, with the Doctors circle overlapping both
+C) Women circle inside the Mothers circle, with the Doctors circle separate
+D) Doctors circle inside the Women circle, with the Mothers circle separate
 ANS: B
-EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+EXP: All mothers are women, so the Mothers circle lies inside the Women circle. Some doctors are women, some of them mothers, and some doctors are men, so the Doctors circle overlaps both.
 
-Q: What is the angle between the hour and minute hands at 8:40?
-A) 20°
-B) 40°
-C) 10°
-D) 30°
-ANS: A
-EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
-
-Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
-A) 3:20 p.m.
-B) 3:04 p.m.
-C) 3:30 p.m.
-D) 3:24 p.m.
+Q: Arrange the following steps of research in the correct sequence. (a) Formulating the hypothesis (b) Review of literature (c) Collection of data (d) Identification of the problem (e) Analysis and interpretation of data
+A) (b), (d), (a), (c), (e)
+B) (d), (a), (b), (c), (e)
+C) (d), (b), (c), (a), (e)
+D) (d), (b), (a), (c), (e)
 ANS: D
-EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+EXP: A problem is identified first, literature is reviewed to sharpen it, a hypothesis is formulated, data are collected, and then analysed and interpreted.
 
-Q: If in a code language BOOK = 43 (sum of letter positions), what is the code for PAGE?
-A) 29
-B) 28
-C) 30
-D) 31
-ANS: A
-EXP: BOOK: 2 + 15 + 15 + 11 = 43. PAGE: 16 + 1 + 7 + 5 = 29.
-
-Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
-A) Tuesday
-B) Friday
-C) Thursday
-D) Wednesday
+Q: P is the mother of Q. Q is the brother of R. R is the father of S. How is P related to S?
+A) Mother
+B) Aunt
+C) Grandmother
+D) Sister
+E) Mother-in-law
 ANS: C
-EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
+EXP: Q and R are siblings, so P is also R's mother. R is S's father, so P is S's grandmother.
 
-Q: If 5 March of a year is a Tuesday, what day of the week will 2 April of the same year be?
-A) Monday
-B) Wednesday
-C) Thursday
-D) Tuesday
-ANS: D
-EXP: March has 31 days, so from 5 March to 2 April there are 26 + 2 = 28 days, which is exactly 4 weeks. The day is therefore the same as on 5 March: Tuesday.
-
-Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: P ≤ Q < R = S ≥ T Conclusions: I. T > Q   II. S > P
-A) Only conclusion I is true
-B) Only conclusion II is true
-C) Either conclusion I or II is true
-D) Neither conclusion I nor II is true
-E) Both conclusions I and II are true
-ANS: B
-EXP: P ≤ Q < R = S gives S > P, so II is true. T and Q are both below S but have no fixed relation, so I is not definite.
-
-Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  Which combination is correct?
-A) E – Black
-B) C – White
-C) E – White
-D) A – Red
-E) D – Green
-ANS: C
-EXP: From the final stack, E is at 5 and is White.
-
-Q: Find the odd pair: (3, 9), (4, 16), (5, 25), (6, 30)
-A) (3, 9)
-B) (4, 16)
-C) (5, 25)
-D) (6, 30)
-ANS: D
-EXP: In the first three pairs the second number is the square of the first. 6² = 36, not 30.
-
-Q: How many Sustainable Development Goals (SDGs) were adopted by the United Nations in 2015?
-A) 8
-B) 12
-C) 17
-D) 169
-ANS: C
-EXP: The 2030 Agenda has 17 SDGs with 169 targets. The earlier Millennium Development Goals (2000–2015) were 8.
-
-Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: M ≥ N = O ≤ P < Q Conclusions: I. M > O   II. M = O
-A) Only conclusion I is true
-B) Only conclusion II is true
-C) Either conclusion I or II is true
-D) Neither conclusion I nor II is true
-E) Both conclusions I and II are true
-ANS: C
-EXP: M ≥ N = O gives M ≥ O. Neither M > O nor M = O is definite alone, but together they cover every possibility, so either I or II is true.
-
-Q: A cube painted red on all faces is cut into 27 equal small cubes. How many small cubes have exactly two faces painted?
-A) 8
-B) 12
-C) 6
-D) 1
-ANS: B
-EXP: Cubes with two painted faces lie on the edges, excluding corners: 12 edges × 1 = 12.
-
-Q: If DELHI is coded as EFMIJ, how is MUMBAI coded?
-A) NUNCBJ
-B) NVNCBH
-C) LTLAZH
-D) NVNCBJ
-ANS: D
-EXP: Each letter moves one step forward: M→N, U→V, M→N, B→C, A→B, I→J.
-
-Q: Eight persons K, M, N, P, R, S, T and W sit around a circular table. Some of them face the centre and the others face away from the centre. • M faces the centre. R sits opposite M and faces away from the centre. • N sits second to the right of R. • T sits third to the left of R. • S is an immediate neighbour of M and faces the same direction as M. • W sits second to the right of T. • S sits second to the left of K. • Only three persons face away from the centre. • P and W face the same direction.  Who sits third to the right of N?
-A) M
-B) P
-C) T
-D) W
-E) K
-ANS: C
-EXP: Place M and R opposite each other. R faces away from the centre, so R's right is clockwise and R's left anticlockwise: N is two seats clockwise from R, and T is three seats anticlockwise from R, i.e. next to M. S is M's other neighbour and faces the centre. If T faced the centre, 'W second to the right of T' would land on S's seat, so T faces outward and W is two seats clockwise from T. The two empty seats (between T and W, and between R and N) go to P and K. 'S is second to the left of K' works only if K sits between R and N and faces the centre, so P sits between T and W. R and T face outward; exactly one more person does. P and W face the same way, so they cannot both face outward; hence both face the centre and N faces outward. Clockwise from M: M (in), T (out), P (in), W (in), R (out), K (in), N (out), S (in). N faces away from the centre, so N's right is clockwise: three seats clockwise from N are S, M, T. Answer: T.
-
-Q: In a queue, R is 3rd from the front and 6th from the back. How many people are in the queue if R is counted once?
-A) 10
-B) 18
-C) 8
-D) 9
-ANS: C
-EXP: Total = position from front + position from back − 1 = 3 + 6 − 1 = 8. R is counted in both positions, so subtract 1 once.
-
-Q: 1 January 2027 is a Friday. What day of the week is 1 March 2027?
-A) Sunday
-B) Tuesday
-C) Saturday
-D) Monday
-ANS: D
-EXP: From 1 January to 1 March 2027 is 31 + 28 = 59 days. 59 leaves a remainder of 3 when divided by 7, and three days after Friday is Monday.
-
-Q: What is X's age? I. X is 5 years older than Y. II. Y's age is half of Z's age, and Z is 30.
-A) Statement I alone is sufficient
-B) Statement II alone is sufficient
-C) Either statement alone is sufficient
-D) Both statements together are needed
-E) Both together are not sufficient
-ANS: D
-EXP: II gives Y = 15; then I gives X = 20.
-
-Q: Ravi starts from his house and walks 9 km towards the south. He then turns to his left and walks 12 km. How far is he now from his house, and in which direction?
-A) 21 km, south-east
-B) 15 km, south-east
-C) 15 km, south-west
-D) 3 km, east
-E) 12 km, south-east
-ANS: B
-EXP: Turning left while facing south means facing east. He is 9 km south and 12 km east of his house, so the distance is √(9² + 12²) = 15 km, towards the south-east.
-
-Q: 15 August 2025 was a Friday. What day of the week was 15 August 2026?
+Q: In a certain year, 3 March falls on a Wednesday. On which day of the week does 25 December fall in the same year?
 A) Thursday
 B) Friday
 C) Saturday
 D) Sunday
 ANS: C
-EXP: From 15 Aug 2025 to 15 Aug 2026 is 365 days because February 2026 has 28 days. 365 = 52 weeks + 1 day, so the day moves forward by 1: Saturday.
+EXP: From 3 March to 25 December there are 28 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 25 = 297 days. 297 = 42 × 7 + 3, so the day is three days after Wednesday, a Saturday. February does not come in between, so leap years do not matter.
 
-Q: फल, आम और सेब का संबंध कौन-सा आरेख सबसे अच्छी तरह दर्शाता है?
-A) फल, आम के अंदर
-B) तीन अलग-अलग वृत्त
-C) सेब, आम के अंदर
-D) आम और सेब अलग-अलग वृत्त, दोनों फल के अंदर
-ANS: D
-EXP: आम और सेब दोनों फल हैं, पर एक-दूसरे से अलग हैं।
-
-Q: Find the wrong number in the series: 5, 10, 30, 120, 600, 3500
-A) 10
-B) 120
-C) 600
-D) 3500
-ANS: D
-EXP: Each term is multiplied by 2, 3, 4, 5 and 6 in turn. After 600 the term should be 600 × 6 = 3600, so 3500 is wrong.
-
-Q: In a certain code language, 'TABLE' is written as 'ELBAT'. How will 'CHAIR' be written in that code language?
-A) RIAHC
-B) RAIHC
-C) RIHAC
-D) CRIAH
+Q: Arrange the following international environmental agreements in chronological order. (a) Kyoto Protocol (b) Montreal Protocol (c) Paris Agreement (d) Ramsar Convention
+A) (d), (b), (a), (c)
+B) (b), (d), (a), (c)
+C) (d), (a), (b), (c)
+D) (b), (a), (d), (c)
 ANS: A
-EXP: The word is written in reverse order. CHAIR reversed is RIAHC.
+EXP: Ramsar Convention 1971, Montreal Protocol 1987, Kyoto Protocol 1997, Paris Agreement 2015.
 
-Q: Find the next number: 5, 10, 20, 40, ?
-A) 60
-B) 70
-C) 80
-D) 100
+Q: यदि 'A + B' का अर्थ है A, B का पिता है और 'A × B' का अर्थ है A, B की पत्नी है, तो P × Q + R का क्या अर्थ है?
+A) Q, R की माँ है
+B) P, R की बहन है
+C) P, R की दादी है
+D) P, R की माँ है
+ANS: D
+EXP: P, Q की पत्नी है और Q, R का पिता है, इसलिए P, R की माँ है।
+
+Q: In a certain code language, 'PEN' is coded as 35. How will 'INK' be coded in that language?
+A) 32
+B) 33
+C) 34
+D) 36
 ANS: C
-EXP: Each term doubles: 80.
+EXP: The code is the sum of the letters' positions in the alphabet: P (16) + E (5) + N (14) = 35. So INK = I (9) + N (14) + K (11) = 34.
+
+Q: How many numbers from 1 to 300 are divisible by 4 or by 6 but not by both?
+A) 75
+B) 100
+C) 50
+D) 125
+ANS: A
+EXP: Divisible by 4: 75; by 6: 50; by both (that is, by 12): 25. Exactly one of the two: (75 − 25) + (50 − 25) = 75.
+
+Q: In the question, two statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which conclusion(s) logically follow. Statements: Some trains are buses. No bus is a car. Conclusions: I. No train is a car. II. All cars are trains.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
+ANS: D
+EXP: The trains that are not buses may or may not be cars, so I is not definite. Nothing says every car is a train, so II is not definite either.
+
+Q: Select the WRONG number in the given series. 5, 7, 11, 19, 35, 69
+A) 11
+B) 69
+C) 35
+D) 19
+ANS: B
+EXP: The differences should double each time: +2, +4, +8, +16, +32. So after 35 the term should be 35 + 32 = 67, and 69 is wrong.
+
+Q: If 'A + B' means A is the father of B and 'A × B' means A is the wife of B, what does P × Q + R mean?
+A) Q is the mother of R
+B) P is the sister of R
+C) P is the grandmother of R
+D) P is the mother of R
+ANS: D
+EXP: P is Q's wife and Q is R's father, so P is R's mother.
+
+Q: Statement: M ≥ N = O > P ≤ Q Conclusions: I. M > P   II. Q > N
+A) Only II follows
+B) Either I or II follows
+C) Neither I nor II follows
+D) Only I follows
+E) Both I and II follow
+ANS: D
+EXP: M ≥ N = O > P gives M > P, so I follows. Q and N are both compared only with P (Q ≥ P and N > P), so no relation between Q and N can be fixed; II does not follow.
+
+Q: Ravi is facing south. He turns left, then turns left again, and then turns right. Which direction is he facing now?
+A) North
+B) East
+C) South
+D) West
+ANS: B
+EXP: Facing south, a left turn makes him face east; another left turn makes him face north; a right turn then makes him face east.
+
+Q: 1 January 2027 is a Friday. On which day of the week will 31 December 2028 fall?
+A) Saturday
+B) Monday
+C) Friday
+D) Sunday
+ANS: D
+EXP: 2027 has 365 days (1 odd day), so 1 January 2028 is a Saturday. 2028 is a leap year; 31 December 2028 is its 366th day, 365 days after 1 January 2028, which is 52 weeks + 1 day later: Saturday + 1 = Sunday.
+
+Q: Select the letter-cluster that will come next in the series. ZXU, WUR, TRO, ?
+A) QOL
+B) QPL
+C) ROL
+D) QOM
+ANS: A
+EXP: Each letter of a cluster moves back by 3 places in the next cluster: T−3 = Q, R−3 = O and O−3 = L, giving QOL.
+
+Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  How many boxes are between box B and the Green box?
+A) One
+B) Two
+C) Three
+D) Four
+E) None
+ANS: B
+EXP: B is at 1 and Green (C) is at 4. Between them are positions 2 and 3 (A and F): two boxes.
+
+Q: In a certain code language, RAIL is written as IZRO. How will TRACK be written in that code language?
+A) GIZWP
+B) GIZXP
+C) HJZXP
+D) GIAXP
+ANS: B
+EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y, ...): R→I, A→Z, I→R, L→O. So T→G, R→I, A→Z, C→X, K→P, giving GIZXP.
+
+Q: Starting from point A, Kiran walks 10 m towards the south, turns left and walks 6 m, turns left again and walks 18 m, and then turns right and walks 9 m to reach point B. How far and in which direction is point B from point A?
+A) 15 m, north-east
+B) 17 m, north
+C) 17 m, north-east
+D) 13 m, east
+E) 19 m, north-west
+ANS: C
+EXP: Facing south, a left turn means east: 6 m east. Another left turn means north: 18 m north, so Kiran is 8 m north and 6 m east of A. A right turn means east: 9 m more, so B is 15 m east and 8 m north of A. Distance = √(15² + 8²) = √289 = 17 m, towards the north-east.
 

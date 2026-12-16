@@ -94,15 +94,20 @@ for code, sy in D['syllabus'].items():
         rnd.shuffle(cand); cand.sort(key=lambda q: 0 if any(u.get('exam') == code for u in q.get('uses', [])) else 1)
         pools[sname] = cand
     used, papers = set(), 0
+    nt = lambda q: ' '.join(str(q['q']).lower().split())
     for n in range(1, 4):
         files, ok = [], True
         for i, (sname, nq, mk, s) in enumerate(secs):
-            pick = [q for q in pools[sname] if q['id'] not in used][:nq]
+            pick, seen_t = [], set()
+            for q in pools[sname]:
+                if q['id'] in used or nt(q) in used or nt(q) in seen_t: continue
+                pick.append(q); seen_t.add(nt(q)); used.add(q['id']); used.add(nt(q))
+                if len(pick) == nq: break
             if len(pick) < nq: ok = False; break
             files.append((sname, nq, mk, pick))
         if not ok: break
         for sname, nq, mk, pick in files:
-            for q in pick: used.add(q['id'])
+            for q in pick: used.add(q['id']); used.add(nt(q))
         papers += 1
         sec_reg = []
         for i, (sname, nq, mk, pick) in enumerate(files):

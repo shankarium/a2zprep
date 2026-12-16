@@ -1,29 +1,5 @@
 # BPSC bank model paper 2: Arithmetic (10)
 
-Q: A can tile a floor in 14 days and B in 21 days. In how many days can they tile it together?
-A) 17.5 days
-B) 8 days
-C) 9 days
-D) 8.4 days
-ANS: D
-EXP: 14 × 21 ÷ 35 = 8.4 days.
-
-Q: The price of sugar rises by 25%. By what percentage must a family reduce its consumption so that its expenditure on sugar remains the same?
-A) 25%
-B) 20%
-C) 16%
-D) 15%
-ANS: B
-EXP: Required reduction = r/(100 + r) × 100 = 25/125 × 100 = 20%. Check: price 100 → 125; consumption 100 → 80; expenditure 125 × 80 = 10,000 = 100 × 100.
-
-Q: Five years ago, a father was 3 times as old as his son. The father is now 35. How old is the son now?
-A) 10
-B) 12
-C) 15
-D) 20
-ANS: C
-EXP: Five years ago the father was 30, so the son was 10. The son is now 15.
-
 Q: What is the simple interest on ₹9,600 at 7.5% a year for 3 years?
 A) ₹2,160
 B) ₹2,376
@@ -31,22 +7,6 @@ C) ₹2,880
 D) ₹1,944
 ANS: A
 EXP: SI = P × R × T ÷ 100 = 9,600 × 7.5 × 3 ÷ 100 = ₹2,160.
-
-Q: What is the simple interest on ₹13,500 at 8% a year for 2.5 years?
-A) ₹3,780
-B) ₹2,430
-C) ₹2,700
-D) ₹2,970
-ANS: C
-EXP: SI = P × R × T ÷ 100 = 13,500 × 8 × 2.5 ÷ 100 = ₹2,700.
-
-Q: The LCM of 8, 12 and 18 is:
-A) 48
-B) 72
-C) 96
-D) 144
-ANS: B
-EXP: 8 = 2³, 12 = 2² × 3, 18 = 2 × 3². LCM = 2³ × 3² = 72.
 
 Q: A father is now four times as old as his son. In 16 years he will be twice as old as his son. How old is the son now?
 A) 12 years
@@ -56,13 +16,29 @@ D) 10 years
 ANS: B
 EXP: Let the son be x: 4x + 16 = 2(x + 16) → x = 8 years.
 
-Q: 24 workers can lay a pipeline in 15 days. How many days will 20 workers take?
-A) 18 days
-B) 16 days
-C) 20 days
-D) 12 days
-ANS: A
-EXP: 24 × 15 = 360 worker-days; 360 ÷ 20 = 18 days.
+Q: ₹20,000 is invested at compound interest for 3 years at 8%, 10% and 12% in the three years. What is the amount at the end?
+A) ₹26,000
+B) ₹26,611.2
+C) ₹26,620
+D) ₹26,311.2
+ANS: B
+EXP: A = 20,000 × 1.08 × 1.10 × 1.12 = ₹26,611.2.
+
+Q: The sum of the ages of three siblings is 57 years. Their ages are in the ratio 4 : 6 : 9. How old is the eldest?
+A) 18 years
+B) 24 years
+C) 27 years
+D) 30 years
+ANS: C
+EXP: 19 parts = 57, so one part = 3; the eldest is 9 × 3 = 27 years.
+
+Q: The average of 17 numbers is 60. The average of the first 9 is 57 and of the last 9 is 64. What is the 9th number?
+A) 72
+B) 69
+C) 63
+D) 66
+ANS: B
+EXP: First 9 total 513, last 9 total 576, all 17 total 1,020. The 9th is counted twice: 513 + 576 − 1,020 = 69.
 
 Q: In a class, 25 boys average 64 marks and 15 girls average 72 marks. What is the class average?
 A) 68
@@ -72,11 +48,35 @@ D) 67.5
 ANS: C
 EXP: (25 × 64 + 15 × 72) ÷ 40 = (1,600 + 1,080) ÷ 40 = 67.
 
-Q: What is the difference between compound and simple interest on ₹25,000 for 2 years at 6% a year?
-A) ₹90
-B) ₹45
-C) ₹180
-D) ₹1,500
+Q: The average age of 32 students is 13 years. When the class teacher is included, the average becomes 14 years. How old is the teacher?
+A) 42 years
+B) 45 years
+C) 46 years
+D) 47 years
+ANS: C
+EXP: New total = 33 × 14 = 462; old total = 416. Teacher = 46 years.
+
+Q: A sum doubles in 6 years at compound interest. In how many years will it become 8 times itself?
+A) 24 years
+B) 18 years
+C) 12 years
+D) 48 years
+ANS: B
+EXP: The factor for 6 years is 2, so 8 = 2³ needs 3 × 6 = 18 years.
+
+Q: A batter scores 104 runs in her 21st innings and raises her average by 3. What is her average after the 21st innings?
+A) 44
+B) 41
+C) 47
+D) 43
 ANS: A
-EXP: For 2 years, CI − SI = P(R/100)² = 25,000 × (6/100)² = ₹90.
+EXP: Let the old average be a: 20a + 104 = 21(a + 3), so a = 41 and the new average is 44.
+
+Q: The price of sugar rises by 25%. By what percentage must a family reduce its consumption so that its expenditure on sugar remains the same?
+A) 25%
+B) 20%
+C) 16%
+D) 15%
+ANS: B
+EXP: Required reduction = r/(100 + r) × 100 = 25/125 × 100 = 20%. Check: price 100 → 125; consumption 100 → 80; expenditure 125 × 80 = 10,000 = 100 × 100.
 

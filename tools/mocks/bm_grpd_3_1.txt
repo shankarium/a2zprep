@@ -1,211 +1,204 @@
 # GRPD bank model paper 3: Mathematics (25)
 
-Q: A and B together can finish a work in 12 days, B and C in 15 days, and C and A in 20 days. In how many days can A alone finish it?
-A) 30
-B) 40
-C) 24
-D) 60
-ANS: A
-EXP: Adding the three rates: 2(A + B + C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5, so A + B + C = 1/10 per day. A = 1/10 − 1/15 (B and C) = 1/30, so A alone takes 30 days.
-
-Q: The average of 4 observations is 42. If an observation of 22 is removed, find the new average.
-A) 48.67
-B) 51.67
-C) 97.34
-D) 46.67
-ANS: A
-EXP: New average = (4×42−22)/(4−1) = 48.6667.
-
-Q: A train running at 54 km/h passes a man walking at 6 km/h in the same direction in 18 seconds. What is the length of the train?
-A) 240 m
-B) 200 m
-C) 225 m
-D) 270 m
-ANS: A
-EXP: Relative speed = 54 − 6 = 48 km/h = 48 × 5/18 = 40/3 m/s. Length = 40/3 × 18 = 240 m.
-
-Q: ₹7,800 is divided among A, B and C in the ratio 1/2 : 1/3 : 1/4. What is B's share?
-A) ₹1,800
-B) ₹2,000
-C) ₹2,200
-D) ₹2,400
-E) ₹3,600
-ANS: D
-EXP: Multiplying by 12, the ratio is 6 : 4 : 3, total 13 parts. B's share = 7,800 × 4/13 = ₹2,400.
-
-Q: The quadratic equation whose roots are 4 and −3 is:
-A) x² − x − 12 = 0
-B) x² + x − 12 = 0
-C) x² − 7x + 12 = 0
-D) x² + x + 12 = 0
-ANS: A
-EXP: Sum = 1 and product = −12, so x² − (1)x + (−12) = 0.
-
-Q: A rectangle is 24 cm long and its diagonal is 25 cm. What is the area of the rectangle?
-A) 175 cm²
-B) 168 cm²
-C) 150 cm²
-D) 192 cm²
-ANS: B
-EXP: Breadth = √(25² − 24²) = √(625 − 576) = √49 = 7 cm. Area = 24 × 7 = 168 cm².
-
-Q: If 2^(x + 3) = 32^(x − 1), what is x?
-A) 1
-B) 3
-C) 4
-D) 2
-ANS: D
-EXP: 32^(x − 1) = 2^(5x − 5). Equating powers of 2: x + 3 = 5x − 5, so x = 2.
-
-Q: A sum of 196 is divided in the ratio 6:8. What is the first share?
-A) 87
-B) 84
-C) 168
-D) 82
-ANS: B
-EXP: First share = 196×6/(6+8) = 84.
-
-Q: The average weight of 10 students increases by 1.5 kg when a student weighing 45 kg is replaced by a new student. What is the weight of the new student?
-A) 55 kg
-B) 58 kg
-C) 60 kg
-D) 62 kg
+Q: What is the value of √1764 + ∛2744?
+A) 54
+B) 58
+C) 56
+D) 62
 ANS: C
-EXP: The total weight rises by 10 × 1.5 = 15 kg, so the new student weighs 45 + 15 = 60 kg.
+EXP: 42 × 42 = 1764, so √1764 = 42. 14 × 14 × 14 = 2744, so ∛2744 = 14. The sum is 42 + 14 = 56.
 
-Q: What approximate value should come in place of the question mark (?)? (√624.7 + 34.96% of 399.8) × 3.98 = ?
-A) 620
-B) 660
-C) 700
-D) 580
-E) 740
+Q: The 10th term of the AP 3, 7, 11, ... is:
+A) 35
+B) 39
+C) 43
+D) 47
 ANS: B
-EXP: Round to (√625 + 35% of 400) × 4 = (25 + 140) × 4 = 165 × 4 = 660.
+EXP: a10 = a + 9d = 3 + 9×4 = 39.
 
-Q: The length of a rectangle is increased by 20% and its breadth decreased by 20%. What is the change in its area?
-A) No change
-B) 4% decrease
-C) 4% increase
-D) 2% decrease
+Q: A and B start a business with ₹40,000 and ₹60,000. Six months later, C joins with ₹50,000. Out of a profit of ₹26,000 at the end of the year, what is C's share?
+A) ₹4,800
+B) ₹5,200
+C) ₹6,500
+D) ₹7,800
+E) ₹8,000
 ANS: B
-EXP: 1.2 × 0.8 = 0.96, so the area falls by 4%.
+EXP: The ratio is 40,000 × 12 : 60,000 × 12 : 50,000 × 6 = 8 : 12 : 5. C's share = 26,000 × 5/25 = ₹5,200.
 
-Q: [[bars|Students enrolled by branch|CSE=240;ECE=180;ME=150;CE=130;EE=100]] If the same data were drawn as a pie chart, what would be the central angle of the ME sector?
-A) 60°
-B) 72°
-C) 75°
-D) 67.5°
-ANS: D
-EXP: The total is 240 + 180 + 150 + 130 + 100 = 800, so ME's angle = 150/800 × 360° = 67.5°.
-
-Q: A person covers three equal distances at 10 km/h, 20 km/h and 30 km/h. What is the average speed for the whole journey?
-A) 20 km/h
-B) 18 km/h
-C) 16 4/11 km/h
-D) 15 km/h
-ANS: C
-EXP: Take each distance as 60 km. Times: 6 h, 3 h, 2 h = 11 h for 180 km. Average = 180 ÷ 11 = 16 4/11 km/h.
-
-Q: What approximate value should come in place of the question mark? √624 × 8.03 − 59.98 ≈ ?
-A) 120
-B) 160
-C) 180
-D) 140
-E) 200
-ANS: D
-EXP: Round to √625 × 8 − 60 = 25 × 8 − 60 = 200 − 60 = 140.
-
-Q: The length of a pole's shadow is √3 times the height of the pole. What is the angle of elevation of the Sun?
-A) 30°
-B) 45°
-C) 60°
-D) 90°
-ANS: A
-EXP: tan θ = height/shadow = 1/√3, so θ = 30°.
-
-Q: The salaries of A and B are in the ratio 3 : 4. If each gets a raise of ₹5,000, the ratio becomes 4 : 5. A's salary is:
-A) ₹12,000
-B) ₹20,000
-C) ₹18,000
-D) ₹10,000
-E) ₹15,000
-ANS: E
-EXP: (3x + 5,000)/(4x + 5,000) = 4/5 gives x = 5,000, so A earns ₹15,000.
-
-Q: What approximate value should come in place of the question mark (?)? 44.97% of 819.8 + ? ≈ 21.02 × 24.98
-A) 144
-B) 150
-C) 162
-D) 168
-E) 156
-ANS: E
-EXP: 45% of 820 = 369; 21 × 25 = 525; ? = 525 − 369 = 156.
-
-Q: A can do a job in 10 days and B in 15 days. Working together, they finish it in:
-A) 5 days
-B) 6 days
-C) 8 days
-D) 12.5 days
-ANS: B
-EXP: Together they do 1/10 + 1/15 = 1/6 of the job a day.
-
-Q: Solve both equations and choose the correct relation between x and y. I. x² − 13x + 42 = 0 II. y² − 12y + 35 = 0
-A) x is greater than y (x > y)
-B) x is less than y (x < y)
-C) x is greater than or equal to y (x ≥ y)
-D) x is less than or equal to y (x ≤ y)
-E) x = y or the relationship cannot be established
-ANS: E
-EXP: I: (x − 6)(x − 7) = 0 → x = 6 or 7. II: (y − 5)(y − 7) = 0 → y = 5 or 7. x = 6 is greater than y = 5 but less than y = 7, so no single relation holds: the relationship cannot be established.
-
-Q: What is 15% of 600?
-A) 90
-B) 75
-C) 60
-D) 120
-ANS: A
-EXP: 600 × 0.15 = 90.
-
-Q: In the question, two equations I and II are given. Solve both and choose the correct relation between x and y. I. x² − x − 6 = 0 II. y² − 2y − 3 = 0
-A) x > y
-B) x < y
-C) x ≥ y
-D) x ≤ y
-E) x = y or the relationship cannot be established
-ANS: E
-EXP: x² − x − 6 = (x − 3)(x + 2), so x = 3 or −2. y² − 2y − 3 = (y − 3)(y + 1), so y = 3 or −1. x = 3, y = −1 gives x > y, but x = −2, y = 3 gives x < y, so no single relation holds.
-
-Q: Given that x = 7 − 4√3, find the value of √x + 1/√x.
-A) 2√3
-B) 4
-C) 7
-D) 14
-ANS: B
-EXP: 7 − 4√3 = 4 + 3 − 2·2·√3 = (2 − √3)², so √x = 2 − √3. Then 1/√x = 1/(2 − √3) = 2 + √3, because (2 − √3)(2 + √3) = 1. Hence √x + 1/√x = (2 − √3) + (2 + √3) = 4.
-
-Q: The observations 12, 15, x, 19, 22, 25 are in ascending order, and their median is 18. What is the value of x?
-A) 17
-B) 18
-C) 16
-D) 19
-ANS: A
-EXP: There are 6 observations, so the median is the average of the 3rd and 4th: (x + 19)/2 = 18. So x + 19 = 36 and x = 17. It fits the order, since 15 ≤ 17 ≤ 19.
-
-Q: A shopkeeper buys 12 pens for ₹100 and sells 10 pens for ₹100. What is his profit percentage?
-A) 16⅔%
+Q: If the price of an item rises from ₹250 to ₹300, the percentage increase is:
+A) 16.67%
 B) 20%
 C) 25%
-D) 18%
-E) 22%
+D) 50%
 ANS: B
-EXP: Cost price per pen = ₹100/12 = ₹25/3 and selling price per pen = ₹10. Profit = 10 − 25/3 = 5/3, and (5/3) ÷ (25/3) × 100 = 20%.
+EXP: (300 − 250) / 250 × 100 = 20%.
 
-Q: What should come in place of the question mark? 5, 11, 24, 51, 106, ?
-A) 212
-B) 215
-C) 219
-D) 217
-E) 221
+Q: 25 × 16 ÷ 8 + 44 = ?
+A) 94
+B) 84
+C) 104
+D) 50
+ANS: A
+EXP: 25 × 16 = 400; ÷ 8 = 50; + 44 = 94.
+
+Q: A 150 m long train passes a man running at 6 km/h in the same direction in 10 seconds. What is the speed of the train?
+A) 54 km/h
+B) 48 km/h
+C) 66 km/h
+D) 60 km/h
 ANS: D
-EXP: The rule is ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, so next is 106 × 2 + 5 = 217.
+EXP: Relative speed = 150 ÷ 10 = 15 m/s = 15 × 18/5 = 54 km/h. Same direction, so train speed = 54 + 6 = 60 km/h.
+
+Q: For a group of goods, Σp₀q₀ = 400, Σp₁q₀ = 500, Σp₀q₁ = 480 and Σp₁q₁ = 588. Paasche's price index is:
+A) 122.5
+B) 125
+C) 123.7
+D) 117.6
+ANS: A
+EXP: Paasche's index uses current-year quantities: Σp₁q₁ / Σp₀q₁ × 100 = 588 / 480 × 100 = 122.5.
+
+Q: I. x² = 64   II. y² − 16y + 64 = 0. Find the relation between x and y.
+A) x > y
+B) x < y
+C) x ≤ y
+D) x = y
+ANS: C
+EXP: x = ±8; y = 8 (repeated). x is −8 or 8, so x ≤ y.
+
+Q: A shopkeeper sells rice at a loss of 10% on the cost price, but uses a weight of 800 g in place of 1 kg. What is his actual gain percentage?
+A) 10%
+B) 12.5%
+C) 12%
+D) 8%
+ANS: B
+EXP: Let 1 kg cost ₹100. He charges ₹90 for what he calls 1 kg, but gives only 800 g, which costs him ₹80. Gain = 10 ÷ 80 × 100 = 12.5%.
+
+Q: For a moderately skewed distribution, the mean is 20 and the median is 22. What is the approximate mode?
+A) 18
+B) 24
+C) 26
+D) 28
+ANS: C
+EXP: Empirical relation: Mode = 3 × Median − 2 × Mean = 66 − 40 = 26.
+
+Q: A solid metal cylinder of radius 7 cm and height 20 cm is melted and recast into solid cones, each of radius 3.5 cm and height 10 cm. How many cones are made?
+A) 20
+B) 12
+C) 16
+D) 24
+E) 32
+ANS: D
+EXP: Number of cones = πr²h ÷ (⅓πR²H) = (49 × 20) ÷ (⅓ × 12.25 × 10) = 980 ÷ (122.5/3) = 2,940 ÷ 122.5 = 24.
+
+Q: A shopkeeper sells a watch at a loss of 10%. Had he sold it for Rs 450 more, he would have made a profit of 5%. The cost price of the watch is:
+A) Rs 3,000
+B) Rs 2,500
+C) Rs 3,500
+D) Rs 4,500
+ANS: A
+EXP: The difference between a 5% profit and a 10% loss is 15% of the cost price. So 15% of CP = Rs 450 and CP = 450 x 100/15 = Rs 3,000. Check: 90% of 3,000 = 2,700; 105% = 3,150; difference 450.
+
+Q: A committee of 3 men and 2 women is to be chosen from 6 men and 5 women. In how many ways can it be formed if one particular man must be on it?
+A) 200
+B) 100
+C) 60
+D) 150
+ANS: B
+EXP: The particular man is already chosen, so pick 2 more men from the other 5 in C(5,2) = 10 ways and 2 women from 5 in C(5,2) = 10 ways: 10 × 10 = 100.
+
+Q: A bank branch opened 600 accounts last year: savings, current and fixed deposit (FD). Savings accounts were 55% of the total and current accounts were one-third of the savings accounts. Women opened 40% of the savings accounts, 30% of the current accounts and 50% of the FD accounts.  How many accounts in all were opened by women?
+A) 225
+B) 270
+C) 262
+D) 245
+ANS: D
+EXP: 40% of 330 + 30% of 110 + 50% of 160 = 132 + 33 + 80 = 245.
+
+Q: The average age of 30 students in a class is 14 years. When the age of the teacher is also included, the average increases by 1 year. What is the age of the teacher?
+A) 45 years
+B) 44 years
+C) 46 years
+D) 40 years
+ANS: A
+EXP: Total age of the students = 30 × 14 = 420 years. With the teacher, the total is 31 × 15 = 465 years. So the teacher is 465 − 420 = 45 years old.
+
+Q: The average of five consecutive odd numbers is 27. What is the largest of these numbers?
+A) 29
+B) 33
+C) 35
+D) 31
+ANS: D
+EXP: For consecutive odd numbers the average is the middle number, 27. The numbers are 23, 25, 27, 29, 31; the largest is 31.
+
+Q: The mean of the observations 4, 6, x, 9, 11 and 12 is 8. What is the median of the data?
+A) 6
+B) 9
+C) 7.5
+D) 8
+ANS: C
+EXP: Sum = 6 × 8 = 48, so 42 + x = 48 and x = 6. In order: 4, 6, 6, 9, 11, 12. With six values the median is the mean of the 3rd and 4th: (6 + 9)/2 = 7.5.
+
+Q: The mean of 4, 8, 12, 16 and 20 is:
+A) 12
+B) 10
+C) 14
+D) 15
+ANS: A
+EXP: 60 / 5 = 12.
+
+Q: A train 240 m long passes a pole in 12 seconds. Its speed is:
+A) 72 km/h
+B) 60 km/h
+C) 20 km/h
+D) 80 km/h
+ANS: A
+EXP: 240 ÷ 12 = 20 m/s = 20 × 18/5 = 72 km/h.
+
+Q: A 240 m long train running at 54 km/h crosses a bridge in 30 seconds. How long is the bridge?
+A) 180 m
+B) 210 m
+C) 240 m
+D) 450 m
+ANS: B
+EXP: 54 km/h = 15 m/s. Distance in 30 s = 450 m = train + bridge, so bridge = 210 m.
+
+Q: Which of the following is the smallest: √3 − √2, √5 − 2, √7 − √6, 3 − 2√2?
+A) √3 − √2
+B) √5 − 2
+C) √7 − √6
+D) 3 − 2√2
+ANS: D
+EXP: √(n + 1) − √n = 1/(√(n + 1) + √n), which falls as n grows. 3 − 2√2 = √9 − √8 has the largest n (8), so it is the smallest (about 0.17).
+
+Q: ₹7,000 is divided among A, B and C such that A : B = 2 : 3 and B : C = 4 : 5. What is C's share?
+A) ₹1,600
+B) ₹2,400
+C) ₹2,800
+D) ₹3,000
+ANS: D
+EXP: A : B : C = 8 : 12 : 15, total 35 parts. C's share = 7,000 × 15/35 = ₹3,000.
+
+Q: A and B start a business with ₹24,000 and ₹36,000 respectively. After 4 months, A puts in ₹12,000 more. At the end of the year the profit is ₹34,000. What is A's share?
+A) ₹16,000
+B) ₹18,000
+C) ₹15,000
+D) ₹17,000
+ANS: A
+EXP: A's investment-months = 24,000 × 4 + 36,000 × 8 = 3,84,000; B's = 36,000 × 12 = 4,32,000. The ratio is 8 : 9, so A's share = 34,000 × 8/17 = ₹16,000.
+
+Q: What is the least number that must be subtracted from 7,250 to make it a perfect square?
+A) 29
+B) 146
+C) 15
+D) 25
+ANS: D
+EXP: 85² = 7,225 and 86² = 7,396. The largest perfect square not exceeding 7,250 is 7,225, so 7,250 − 7,225 = 25 must be subtracted.
+
+Q: Two pipes can fill a tank in 20 minutes and 30 minutes respectively, and a third pipe can empty the full tank in 15 minutes. If all three are opened together on an empty tank, in how much time will it be filled?
+A) 30 minutes
+B) 45 minutes
+C) 50 minutes
+D) 60 minutes
+ANS: D
+EXP: Work per minute = 1/20 + 1/30 − 1/15 = 3/60 + 2/60 − 4/60 = 1/60. So the tank fills in 60 minutes.
 

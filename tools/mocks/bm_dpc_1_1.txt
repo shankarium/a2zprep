@@ -1,5 +1,29 @@
 # DPC bank model paper 1: Reasoning (25)
 
+Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', find the value of 15 + 4 − 2 ÷ 6 × 3.
+A) 27
+B) 30
+C) 33
+D) 36
+ANS: C
+EXP: Replace the signs: 15 × 4 ÷ 2 + 6 − 3. BODMAS: 60 ÷ 2 = 30, then 30 + 6 − 3 = 33.
+
+Q: Five people A, B, C, D and E live on different floors of a five-storey building (floor 1 is the bottom). D lives on floor 2. B lives immediately above D. A lives on the top floor. C does not live on floor 1.  Who lives on floor 1?
+A) B
+B) C
+C) D
+D) E
+ANS: D
+EXP: D = 2, so B = 3. A = 5. Floors 1 and 4 remain for C and E. C is not on floor 1, so C = 4 and E = 1.
+
+Q: A wooden cube painted on all its faces is cut into 216 identical smaller cubes. How many of the smaller cubes have exactly two faces painted?
+A) 36
+B) 48
+C) 64
+D) 96
+ANS: B
+EXP: 216 = 6³, so each edge is cut into 6 parts (n = 6). Cubes with exactly two faces painted lie along the 12 edges, excluding the corners: 12 × (n − 2) = 12 × 4 = 48.
+
 Q: If A means '+', B means '−', C means '×' and D means '÷', what is the value of 18 D 3 C 4 A 6 B 2?
 A) 24
 B) 26
@@ -8,21 +32,29 @@ D) 30
 ANS: C
 EXP: Replacing the letters: 18 ÷ 3 × 4 + 6 − 2. By BODMAS, division and multiplication from left to right: 18 ÷ 3 = 6, 6 × 4 = 24. Then 24 + 6 − 2 = 28.
 
-Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: D
-EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
-
-Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
-A) Only conclusion I follows
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
+A) Neither I nor II follows
 B) Only conclusion II follows
-C) Either I or II follows
+C) Only conclusion I follows
 D) Both I and II follow
 ANS: C
-EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: A person facing north turns 90° clockwise and then 135° anticlockwise. Which direction is he facing now?
+A) North-East
+B) South-West
+C) South-East
+D) North-West
+ANS: D
+EXP: North + 90° clockwise = East. East − 135° (anticlockwise) = 45° anticlockwise of North = North-West.
+
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
 
 Q: Find the next letter: Z, X, U, Q, L, ?
 A) G
@@ -40,13 +72,21 @@ D) 8:10
 ANS: A
 EXP: For a mirror image of a clock, actual time = 11:60 − time seen (for times between 1:00 and 11:00). 11:60 − 4:10 = 7:50.
 
-Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
+Q: In a row of 40 students, Amit is 12th from the left and Bina is 15th from the right. How many students are between them?
+A) 12
+B) 15
+C) 14
+D) 13
+ANS: D
+EXP: Bina is 40 − 15 + 1 = 26th from the left. Between positions 12 and 26 there are 26 − 12 − 1 = 13 students.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
 A) Only conclusion II follows
-B) Both I and II follow
-C) Only conclusion I follows
-D) Neither I nor II follows
-ANS: B
-EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
 
 Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
 A) Only conclusion I follows
@@ -64,37 +104,13 @@ D) Neither I nor II follows
 ANS: A
 EXP: Every police officer is inside the set of government employees, and that whole set is separate from traders. So no police officer is a trader (I follows), and II, which says the opposite, cannot follow.
 
-Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', find the value of 15 + 4 − 2 ÷ 6 × 3.
-A) 27
-B) 30
-C) 33
-D) 36
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
 ANS: C
-EXP: Replace the signs: 15 × 4 ÷ 2 + 6 − 3. BODMAS: 60 ÷ 2 = 30, then 30 + 6 − 3 = 33.
-
-Q: In a row of 40 students, Amit is 12th from the left and Bina is 15th from the right. How many students are between them?
-A) 12
-B) 15
-C) 14
-D) 13
-ANS: D
-EXP: Bina is 40 − 15 + 1 = 26th from the left. Between positions 12 and 26 there are 26 − 12 − 1 = 13 students.
-
-Q: A person facing north turns 90° clockwise and then 135° anticlockwise. Which direction is he facing now?
-A) North-East
-B) South-West
-C) South-East
-D) North-West
-ANS: D
-EXP: North + 90° clockwise = East. East − 135° (anticlockwise) = 45° anticlockwise of North = North-West.
-
-Q: Five people A, B, C, D and E live on different floors of a five-storey building (floor 1 is the bottom). D lives on floor 2. B lives immediately above D. A lives on the top floor. C does not live on floor 1.  Who lives on floor 1?
-A) B
-B) C
-C) D
-D) E
-ANS: D
-EXP: D = 2, so B = 3. A = 5. Floors 1 and 4 remain for C and E. C is not on floor 1, so C = 4 and E = 1.
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
 
 Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
 A) Neither I nor II follows
@@ -112,93 +128,75 @@ D) Only conclusion II follows
 ANS: B
 EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
 
-Q: A wooden cube painted on all its faces is cut into 216 identical smaller cubes. How many of the smaller cubes have exactly two faces painted?
-A) 36
-B) 48
-C) 64
-D) 96
-ANS: B
-EXP: 216 = 6³, so each edge is cut into 6 parts (n = 6). Cubes with exactly two faces painted lie along the 12 edges, excluding the corners: 12 × (n − 2) = 12 × 4 = 48.
-
-Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
-A) Neither I nor II follows
-B) Only conclusion II follows
+Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
+A) Only conclusion II follows
+B) Both I and II follow
 C) Only conclusion I follows
-D) Both I and II follow
+D) Neither I nor II follows
+ANS: B
+EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+
+Q: Seven persons J, K, L, M, N, O and P live on different floors of a 7-storey building (floor 1 is the lowest, floor 7 the top). L lives on the middle floor. M lives on the lowest floor and J lives immediately above M. N lives immediately above K. Only one person lives between K and L. P lives on a lower floor than O.  On which floor does N live?
+A) 5
+B) 6
+C) 7
+D) 3
 ANS: C
-EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+EXP: L 4, M 1, J 2. K is on floor 2 or 6 (one floor between K and L); floor 2 is J's, so K 6 and N 7. P and O take 3 and 5 with P lower: P 3, O 5.
 
-Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
-A) Either I or II follows
-B) Only conclusion I follows
-C) Only conclusion II follows
-D) Both I and II follow
-ANS: A
-EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+Q: Starting from her house, Aditi walks 6 km towards the north, turns right and walks 8 km, turns right again and walks 12 km, and then turns left and walks 4 km. How far is she now from her house, and in which direction?
+A) 12 km towards the east
+B) 10 km towards the south-east
+C) 6√5 km towards the north-east
+D) 6√5 km towards the south-east
+ANS: D
+EXP: She ends 8 + 4 = 12 km east and 12 − 6 = 6 km south of her house. The distance is √(12² + 6²) = √180 = 6√5 km, towards the south-east.
 
-Q: In the question below, some statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which of the conclusions logically follow. Statements: Some coins are tokens. No token is a receipt. Conclusions: I. Some coins are not receipts. II. Some receipts are coins.
+Q: Select the wrong number in the series. 2, 6, 12, 20, 31, 42, 56
+A) 12
+B) 20
+C) 31
+D) 42
+ANS: C
+EXP: The terms follow n(n + 1): 1 × 2, 2 × 3, 3 × 4, 4 × 5, 5 × 6, 6 × 7, 7 × 8. The fifth term should be 5 × 6 = 30, not 31.
+
+Q: Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All pens are books. Some books are bags. Conclusions: I. Some bags are pens. II. Some books are pens.
 A) Only conclusion I follows
-B) Only conclusion II follows
-C) Either conclusion I or II follows
-D) Neither conclusion I nor II follows
-E) Both conclusions I and II follow
-ANS: A
-EXP: The coins that are tokens cannot be receipts, so some coins are not receipts (I follows). Nothing links receipts to coins directly, so II does not follow.
-
-Q: A net of a cube is made of six squares. Squares 1, 2, 3 and 4 are joined in a vertical column from top to bottom. Square 5 is attached to the left side of square 2 and square 6 to the right side of square 2. When the net is folded into a cube, what is the sum of the numbers on the four faces that share an edge with face 5?
-A) 14
-B) 12
-C) 15
-D) 10
+B) Neither conclusion I nor II follows
+C) Both conclusions I and II follow
+D) Only conclusion II follows
 ANS: D
-EXP: In the column 1-2-3-4, faces 1 and 3 are opposite and so are 2 and 4; the side flaps 5 and 6 are opposite each other. Face 5 therefore touches faces 1, 2, 3 and 4, whose sum is 10.
+EXP: Since all pens are books, some books are certainly pens, so II follows. The bags that are books need not include any pen, so I does not follow.
 
-Q: Select the related number: 4 : 64 :: 6 : ?
-A) 36
-B) 196
-C) 144
-D) 216
-ANS: D
-EXP: Each number is followed by its cube: 6³ = 216.
-
-Q: Four officers Kiran, Lata, Mohan and Nisha head four different departments: Health, Revenue, Police and Education, one each. Kiran heads neither Health nor Police. Either Lata or Mohan heads Revenue. Nisha does not head Education. Mohan heads neither Revenue nor Health. Who heads the Health department?
-A) Kiran
-B) Lata
-C) Mohan
-D) Nisha
-ANS: D
-EXP: Mohan is not in Revenue, so Lata heads Revenue. Kiran, barred from Health and Police, must head Education. Mohan, barred from Health, heads Police, which leaves Health to Nisha.
-
-Q: In a certain code language, 'RED' is coded as 27. How will 'BLUE' be coded in that language?
-A) 38
-B) 40
-C) 42
-D) 44
-ANS: B
-EXP: The code is the sum of the letter positions: R + E + D = 18 + 5 + 4 = 27. BLUE = 2 + 12 + 21 + 5 = 40.
-
-Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Ornithology : Birds :: Entomology : ?
-A) Fossils
-B) Insects
-C) Fishes
-D) Words
-ANS: B
-EXP: Ornithology is the study of birds; entomology is the study of insects.
-
-Q: Eight people P, Q, R, S, T, U, V and W sit around a circular table facing the centre. • T sits third to the left of P. • Q sits opposite P. • Q sits between T and U. • R sits second to the right of P. • V is an immediate neighbour of R. • S is not an immediate neighbour of T.  Who sits immediately to the right of S?
-A) W
-B) P
-C) V
-D) T
-E) U
-ANS: B
-EXP: S is at seat 1. Right = anticlockwise, so immediately right of S is seat 0, which is P.
-
-Q: रवि अपने घर से 6 किमी पश्चिम की ओर चलता है, फिर बाएँ मुड़कर 8 किमी चलता है। अब वह अपने घर से कितनी दूरी पर और किस दिशा में है?
-A) 10 किमी, उत्तर-पश्चिम
-B) 14 किमी, दक्षिण-पश्चिम
-C) 10 किमी, दक्षिण-पश्चिम
-D) 10 किमी, दक्षिण-पूर्व
+Q: Consider the following statements about India's nuclear doctrine announced in 2003: 1. India follows a policy of No First Use. 2. Retaliation to a first strike will be massive and designed to inflict unacceptable damage. 3. India keeps the option of using nuclear weapons first against non-nuclear-weapon States. Which of the statements given above is/are correct?
+A) 1 only
+B) 2 and 3 only
+C) 1 and 2 only
+D) 1, 2 and 3
 ANS: C
-EXP: पश्चिम की ओर चलते हुए बाएँ मुड़ने पर दिशा दक्षिण हो जाती है। रवि घर से 6 किमी पश्चिम और 8 किमी दक्षिण में है, अतः दूरी = √(6² + 8²) = 10 किमी, दिशा दक्षिण-पश्चिम।
+EXP: The doctrine rests on credible minimum deterrence, No First Use and massive retaliation. It rules out use against non-nuclear-weapon States, so statement 3 is wrong.
+
+Q: In a row of 40 students, Ravi is 15th from the left. What is his position from the right?
+A) 25th
+B) 26th
+C) 27th
+D) 24th
+ANS: B
+EXP: Right position = 40 − 15 + 1 = 26.
+
+Q: Odometer : Distance :: Anemometer : ?
+A) Wind speed
+B) Humidity
+C) Air pressure
+D) Rainfall
+ANS: A
+EXP: An odometer measures the distance travelled by a vehicle, and an anemometer measures the speed of the wind.
+
+Q: Find the next number: 3, 7, 15, 31, 63, ?
+A) 126
+B) 129
+C) 127
+D) 125
+ANS: C
+EXP: Each term is doubled and then 1 is added: 63 × 2 + 1 = 127.
 

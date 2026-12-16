@@ -1,68 +1,12 @@
 # NAVY bank model paper 1: Mathematics (25)
 
-Q: What is sin 30° × cos 60°?
-A) 1/2
-B) 1/4
-C) √3/4
-D) 1
-ANS: B
-EXP: 1/2 × 1/2 = 1/4.
-
-Q: A value rises from 80 to 100. What is the percentage increase?
-A) 20%
-B) 25%
-C) 80%
-D) 125%
-ANS: B
-EXP: Increase 20 on 80 = 25%.
-
-Q: A ship covers 180 km in 3 hours. At the same speed, how long will it take to cover 300 km?
-A) 4 hours
-B) 5 hours
-C) 6 hours
-D) 4.5 hours
-ANS: B
-EXP: Speed 60 km/h; 300/60 = 5 hours.
-
-Q: A die is rolled. What is the probability of an even number?
-A) 1/6
-B) 1/3
-C) 1/2
-D) 2/3
-ANS: C
-EXP: 3 even numbers (2, 4, 6) out of 6.
-
-Q: Simplify: 12 + 18 ÷ 3 × 2 − 5
-A) 5
-B) 15
-C) 19
-D) 25
-ANS: C
-EXP: BODMAS: 18 ÷ 3 = 6; 6 × 2 = 12; 12 + 12 − 5 = 19.
-
-Q: What is the distance between the points (0, 0) and (6, 8)?
-A) 10
-B) 14
-C) 12
-D) 7
-ANS: A
-EXP: √(36 + 64) = 10.
-
-Q: If tan θ = 3/4 and θ is acute, what is the value of (sin θ + cos θ) ÷ (cos θ − sin θ)?
-A) 1/7
-B) 7
-C) 7/5
-D) 5
-ANS: B
-EXP: Divide numerator and denominator by cos θ: (tan θ + 1)/(1 − tan θ) = (3/4 + 1)/(1 − 3/4) = (7/4)/(1/4) = 7. (Check: sin θ = 3/5, cos θ = 4/5 gives (7/5)/(1/5) = 7.)
-
-Q: For what positive value of k does the equation 2x² + kx + 8 = 0 have equal (real) roots?
-A) 8
-B) 4
-C) 16
-D) 64
-ANS: A
-EXP: Equal roots need the discriminant b² − 4ac = 0: k² − 4 × 2 × 8 = 0, so k² = 64 and k = ±8. The positive value is 8. (The root is then x = −k/2a = −2.)
+Q: Two ships leave a port at the same time. One sails due north at 24 km/h and the other due east at 18 km/h. How far apart are they after 2 hours?
+A) 84 km
+B) 42 km
+C) 30 km
+D) 60 km
+ANS: D
+EXP: In 2 hours the first ship goes 48 km north and the second 36 km east. Their paths are at right angles, so the distance = √(48² + 36²) = √3,600 = 60 km.
 
 Q: What is the volume of a cube with side 5 cm?
 A) 25 cm³
@@ -71,6 +15,14 @@ C) 125 cm³
 D) 150 cm³
 ANS: C
 EXP: 5³ = 125 cm³.
+
+Q: A die is rolled. What is the probability of an even number?
+A) 1/6
+B) 1/3
+C) 1/2
+D) 2/3
+ANS: C
+EXP: 3 even numbers (2, 4, 6) out of 6.
 
 Q: The roots of x² − 5x + 6 = 0 are:
 A) 1 and 6
@@ -88,14 +40,6 @@ D) 5/13
 ANS: C
 EXP: P(king) = 4/52, P(heart) = 13/52, and the king of hearts is counted in both, P = 1/52. P(king or heart) = (4 + 13 − 1)/52 = 16/52 = 4/13.
 
-Q: Two ships leave a port at the same time. One sails due north at 24 km/h and the other due east at 18 km/h. How far apart are they after 2 hours?
-A) 84 km
-B) 42 km
-C) 30 km
-D) 60 km
-ANS: D
-EXP: In 2 hours the first ship goes 48 km north and the second 36 km east. Their paths are at right angles, so the distance = √(48² + 36²) = √3,600 = 60 km.
-
 Q: From the top of a lighthouse 60 m high, the angle of depression of a boat is 30°. How far is the boat from the foot of the lighthouse?
 A) 20√3 m
 B) 60√3 m
@@ -104,101 +48,156 @@ D) 120 m
 ANS: B
 EXP: The angle of depression equals the angle of elevation from the boat, 30°. tan 30° = height/distance, so 1/√3 = 60/d and d = 60√3 m (about 103.9 m).
 
-Q: In the following question, two equations numbered I and II are given. Solve both equations and choose the correct relation between x and y. I. x² + 7x + 12 = 0 II. y² + 5y + 6 = 0
-A) x > y
-B) x < y
-C) x ≥ y
-D) x ≤ y
-E) x = y or the relation cannot be established
-ANS: D
-EXP: x² + 7x + 12 = (x + 3)(x + 4), so x = −3 or −4. y² + 5y + 6 = (y + 2)(y + 3), so y = −2 or −3. Every x is less than or equal to every y (x = y = −3 is possible), so x ≤ y.
+Q: For what positive value of k does the equation 2x² + kx + 8 = 0 have equal (real) roots?
+A) 8
+B) 4
+C) 16
+D) 64
+ANS: A
+EXP: Equal roots need the discriminant b² − 4ac = 0: k² − 4 × 2 × 8 = 0, so k² = 64 and k = ±8. The positive value is 8. (The root is then x = −k/2a = −2.)
 
-Q: What approximate value should come in place of the question mark (?)? 24.98% of 639.9 + 15.02% of 480.1 = ?
-A) 248
-B) 216
-C) 232
-D) 256
-E) 208
-ANS: C
-EXP: Round to 25% of 640 + 15% of 480 = 160 + 72 = 232.
-
-Q: Which of the following letters of the English alphabet has exactly two lines of symmetry?
-A) A
-B) T
-C) M
-D) H
-ANS: D
-EXP: H has a vertical and a horizontal line of symmetry. A, M and T each have only one (vertical) line of symmetry.
-
-Q: A boat's speed in still water is 15 km/h and the stream flows at 3 km/h. How long will it take to go 54 km downstream and come back?
-A) 6 h
-B) 7 h
-C) 7.5 h
-D) 8 h
-ANS: C
-EXP: Downstream speed = 15 + 3 = 18 km/h → 54 ÷ 18 = 3 h. Upstream speed = 15 − 3 = 12 km/h → 54 ÷ 12 = 4.5 h. Total 7.5 h.
-
-Q: A shopkeeper marks goods 40% above cost and gives a 20% discount. His profit is:
-A) 10%
-B) 20%
-C) 15%
-D) 12%
-ANS: D
-EXP: Take CP = 100. MP = 140; SP = 140 × 0.8 = 112. Profit = 12%.
-
-Q: Find the wrong number in the series: 2, 6, 12, 20, 32, 42
-A) 12
-B) 20
-C) 32
-D) 42
-ANS: C
-EXP: The terms are n(n + 1): 1×2, 2×3, 3×4, 4×5, 5×6, 6×7 = 2, 6, 12, 20, 30, 42. So 32 should be 30.
-
-Q: A watch is bought for ₹800 and sold at a loss of 12%. What is its selling price?
-A) ₹688
-B) ₹712
-C) ₹704
-D) ₹896
-ANS: C
-EXP: Selling price = 800 × 88/100 = ₹704.
-
-Q: What is the compound interest on ₹8,000 for 2 years at 15% per year, compounded annually?
-A) ₹2,400
-B) ₹2,580
-C) ₹2,500
-D) ₹2,640
+Q: A ship covers 180 km in 3 hours. At the same speed, how long will it take to cover 300 km?
+A) 4 hours
+B) 5 hours
+C) 6 hours
+D) 4.5 hours
 ANS: B
-EXP: Amount = 8,000 × 1.15² = 10,580. CI = ₹2,580.
+EXP: Speed 60 km/h; 300/60 = 5 hours.
 
-Q: According to the van Hiele model, a student who can state that "all squares are rectangles because they have four right angles" is at the level of:
-A) visualisation
-B) analysis
-C) informal deduction
-D) rigour
+Q: Simplify: 12 + 18 ÷ 3 × 2 − 5
+A) 5
+B) 15
+C) 19
+D) 25
 ANS: C
-EXP: Seeing relationships between classes of shapes based on their properties is informal deduction (level 2).
+EXP: BODMAS: 18 ÷ 3 = 6; 6 × 2 = 12; 12 + 12 − 5 = 19.
 
-Q: ₹15,000 is lent in two parts, one at 6% and the other at 9% simple interest per annum. The total interest for one year is ₹1,170. How much was lent at 6%?
-A) ₹5,000
-B) ₹9,000
-C) ₹7,500
-D) ₹6,000
+Q: A value rises from 80 to 100. What is the percentage increase?
+A) 20%
+B) 25%
+C) 80%
+D) 125%
+ANS: B
+EXP: Increase 20 on 80 = 25%.
+
+Q: What is the distance between the points (0, 0) and (6, 8)?
+A) 10
+B) 14
+C) 12
+D) 7
+ANS: A
+EXP: √(36 + 64) = 10.
+
+Q: If tan θ = 3/4 and θ is acute, what is the value of (sin θ + cos θ) ÷ (cos θ − sin θ)?
+A) 1/7
+B) 7
+C) 7/5
+D) 5
+ANS: B
+EXP: Divide numerator and denominator by cos θ: (tan θ + 1)/(1 − tan θ) = (3/4 + 1)/(1 − 3/4) = (7/4)/(1/4) = 7. (Check: sin θ = 3/5, cos θ = 4/5 gives (7/5)/(1/5) = 7.)
+
+Q: What is sin 30° × cos 60°?
+A) 1/2
+B) 1/4
+C) √3/4
+D) 1
+ANS: B
+EXP: 1/2 × 1/2 = 1/4.
+
+Q: A machine costing ₹1,00,000 depreciates at 10% per annum on the reducing balance. Its value after 2 years is:
+A) ₹80,000
+B) ₹81,000
+C) ₹82,000
+D) ₹90,000
+ANS: B
+EXP: Value = 1,00,000 × 0.9² = ₹81,000.
+
+Q: What is the value of 0.25 × 0.4 + 1.2 ÷ 0.3?
+A) 0.41
+B) 0.5
+C) 4.01
+D) 4.1
 ANS: D
-EXP: Let ₹x be lent at 6%. Then 0.06x + 0.09(15,000 − x) = 1,170, i.e. 1,350 − 0.03x = 1,170, so 0.03x = 180 and x = ₹6,000 (and ₹9,000 at 9%).
+EXP: 0.25 × 0.4 = 0.1 and 1.2 ÷ 0.3 = 4. So the value is 0.1 + 4 = 4.1.
 
-Q: When a number is divided by 36, the remainder is 19. What is the remainder when the same number is divided by 12?
-A) 1
-B) 5
-C) 7
+Q: The number of candidates who passed the physical test at a centre in four years was: Year 1: 240, Year 2: 300, Year 3: 360, Year 4: 420. What is the ratio of the total of the first two years to the total of the last two years?
+A) 4 : 7
+B) 13 : 9
+C) 3 : 5
+D) 9 : 13
+ANS: D
+EXP: First two years: 240 + 300 = 540. Last two years: 360 + 420 = 780. Ratio = 540 : 780 = 9 : 13 (dividing by 60).
+
+Q: A merchant mixes tea costing ₹180 per kg with tea costing ₹240 per kg in the ratio 2 : 3 and sells the mixture at ₹270 per kg. What is the profit percentage?
+A) 20%
+B) 22.5%
+C) 27.5%
+D) 25%
+ANS: D
+EXP: Cost of 5 kg of the mixture = 2 × 180 + 3 × 240 = 360 + 720 = ₹1,080, that is ₹216 per kg. Profit = (270 − 216)/216 × 100 = 54/216 × 100 = 25%.
+
+Q: Each exterior angle of a regular polygon measures 40°. How many sides does the polygon have?
+A) 8
+B) 10
+C) 12
 D) 9
-ANS: C
-EXP: N = 36k + 19. 36k is divisible by 12, and 19 = 12 + 7. Remainder = 7.
-
-Q: From the top of a building 60 m high, the angles of depression of the top and the bottom of a tower are 30° and 60° respectively. What is the height of the tower?
-A) 20 m
-B) 30 m
-C) 45 m
-D) 40 m
 ANS: D
-EXP: The horizontal distance between them is 60/tan 60° = 60/√3 = 20√3 m. The top of the tower is 20√3 × tan 30° = 20 m below the top of the building, so the tower is 60 − 20 = 40 m high.
+EXP: The exterior angles of any polygon add up to 360°, so the number of sides = 360° ÷ 40° = 9.
+
+Q: In an examination, 65% of the candidates passed in English, 58% passed in Mathematics and 12% failed in both subjects. If 700 candidates passed in both subjects, how many candidates appeared in the examination?
+A) 1,800
+B) 2,000
+C) 2,200
+D) 2,500
+ANS: B
+EXP: 88% passed in at least one subject. Passed in both = 65% + 58% − 88% = 35%. So 35% of the total is 700, and the total is 700 ÷ 0.35 = 2,000.
+
+Q: What is the difference between the compound interest (compounded annually) and the simple interest on ₹25,000 for 2 years at 8% per annum?
+A) ₹128
+B) ₹200
+C) ₹320
+D) ₹160
+ANS: D
+EXP: For 2 years, CI − SI = P(r/100)² = 25,000 × (0.08)² = 25,000 × 0.0064 = ₹160.
+
+Q: What should come in place of the question mark? 7/9 of 3/5 of 2,700 = ?
+A) 1,180
+B) 1,260
+C) 1,320
+D) 1,215
+E) 1,350
+ANS: B
+EXP: 3/5 of 2,700 = 1,620, and 7/9 of 1,620 = 1,260.
+
+Q: The derivative of x³ with respect to x is:
+A) x²
+B) 2x
+C) 3x²
+D) 3x
+ANS: C
+EXP: By the power rule, d(x^n)/dx = nx^(n−1).
+
+Q: What is the square of 8?
+A) 72
+B) 16
+C) 64
+D) 56
+ANS: C
+EXP: 8 × 8 = 64.
+
+Q: A car covers the first half of a journey at 40 km/h and the second half at 60 km/h. What is its average speed for the whole journey?
+A) 45 km/h
+B) 52 km/h
+C) 50 km/h
+D) 48 km/h
+ANS: D
+EXP: For equal distances, average speed = 2ab/(a + b) = 2 × 40 × 60 / 100 = 48 km/h.
+
+Q: In a recruitment test, 35% of the candidates failed in Mathematics, 25% failed in General Knowledge and 10% failed in both. What percentage of candidates passed in both subjects?
+A) 50%
+B) 40%
+C) 60%
+D) 55%
+ANS: A
+EXP: Failed in at least one = 35 + 25 − 10 = 50%. Passed in both = 100 − 50 = 50%.
 

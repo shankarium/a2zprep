@@ -1,84 +1,36 @@
 # GRPD bank model paper 2: Mathematics (25)
 
-Q: What is the average of the first 40 even natural numbers?
-A) 42
-B) 40
-C) 20.5
-D) 41
+Q: If sin θ = 5/13 and θ is acute, what is cot θ?
+A) 5/12
+B) 12/13
+C) 13/12
+D) 12/5
 ANS: D
-EXP: The average of the first n even numbers is n + 1 = 41.
+EXP: Opposite = 5, hypotenuse = 13, so adjacent = 12 (5-12-13 triangle). cot θ = adjacent ÷ opposite = 12/5.
 
-Q: A tank normally fills in 9 hours, but a leak makes it take 12 hours. How long would the leak take to empty the full tank?
-A) 36 hours
-B) 27 hours
-C) 21 hours
-D) 30 hours
-ANS: A
-EXP: Leak time = 9 × 12 ÷ (12 − 9) = 36 hours.
-
-Q: Stations X and Y are 330 km apart. A train leaves X for Y at 8:00 AM at 60 km/h. Another train leaves Y for X at 9:00 AM at 75 km/h. At what time will the two trains meet?
-A) 10:30 AM
-B) 11:30 AM
-C) 11:00 AM
-D) 10:00 AM
+Q: A cyclist covers 18 km in 45 minutes. What is his speed in km/h?
+A) 20
+B) 22
+C) 24
+D) 27
 ANS: C
-EXP: By 9:00 AM the first train has covered 60 km, leaving 330 − 60 = 270 km between them. Moving towards each other, their relative speed is 60 + 75 = 135 km/h. Time to meet = 270 ÷ 135 = 2 hours after 9:00 AM, i.e. 11:00 AM.
+EXP: 45 minutes = 3/4 hour. Speed = 18 ÷ 3/4 = 24 km/h.
 
-Q: A trader buys a batch for ₹243 and marks a profit target of 22%. Find the required selling price.
-A) 296.46
-B) 592.92
-C) 294.46
-D) 299.46
-ANS: A
-EXP: SP = CP×(100+22)/100 = ₹296.46.
-
-Q: A can complete a job in 8 days and B in 24 days. How many days will they take working together?
-A) 32
-B) 6
-C) 192
-D) 16
-ANS: B
-EXP: Combined daily work = 1/8 + 1/24 = (32)/192; time = 192/32 = 6 days.
-
-Q: A, B and C can do a job in 12, 20 and 30 days. They start together, and A leaves after 2 days. How many more days do B and C need to finish?
-A) 7 days
-B) 8 days
-C) 9 days
-D) 10 days
-ANS: B
-EXP: Take 60 units: A 5, B 3, C 2 per day. In 2 days they do 20 units; 40 remain. B and C do 5 a day, so 40 ÷ 5 = 8 more days.
-
-Q: A number is first increased by 20%, then decreased by 20% and finally increased by 10%. What is the net change in the number?
-A) 10% increase
-B) 4% decrease
-C) No change
-D) 5.6% increase
+Q: A's income is 20% more than B's. B's income is 25% less than C's. If C earns ₹40,000, what does A earn?
+A) ₹30,000
+B) ₹40,000
+C) ₹38,000
+D) ₹36,000
 ANS: D
-EXP: Multiply the factors: 1.20 × 0.80 × 1.10 = 1.056. The final value is 105.6% of the original, a net increase of 5.6%.
+EXP: B = 40,000 × 0.75 = ₹30,000. A = 30,000 × 1.2 = ₹36,000.
 
-Q: In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture costs ₹50/kg?
-A) 1 : 2
-B) 2 : 1
-C) 2 : 3
-D) 3 : 2
-ANS: A
-EXP: Alligation: cheaper : dearer = (55 − 50) : (50 − 40) = 5 : 10 = 1 : 2.
-
-Q: The ratio of the present ages of P and Q is 4 : 7. Eight years ago it was 2 : 5. What is P's present age?
-A) 24 years
-B) 12 years
-C) 16 years
-D) 20 years
-ANS: C
-EXP: (4k − 8)/(7k − 8) = 2/5 → 20k − 40 = 14k − 16 → k = 4. P = 16 years.
-
-Q: A is 40% more efficient than B. If B takes 28 days to finish a job, how long will A take?
-A) 22 days
-B) 20 days
-C) 24 days
-D) 16.8 days
+Q: A and B together finish a job in 10 days; A alone takes 15 days. How long does B take alone?
+A) 20 days
+B) 30 days
+C) 25 days
+D) 35 days
 ANS: B
-EXP: A works 1.4 times as fast, so A takes 28 ÷ 1.4 = 20 days.
+EXP: 10 × 15 ÷ (15 − 10) = 30 days.
 
 Q: The present ages of A and B are in the ratio 5 : 7. Six years ago, their ages were in the ratio 7 : 11. What will be B's age 4 years from now?
 A) 28 years
@@ -88,53 +40,13 @@ D) 36 years
 ANS: B
 EXP: Let the ages be 5x and 7x. (5x − 6)/(7x − 6) = 7/11 gives 55x − 66 = 49x − 42, so 6x = 24 and x = 4. B is now 28, so after 4 years B will be 32. Check: six years ago 14 : 22 = 7 : 11.
 
-Q: The average weight of 14 players rises by 0.75 kg when one player of 61 kg is replaced. How much does the new player weigh?
-A) 70 kg
-B) 71.5 kg
-C) 68.5 kg
-D) 72.5 kg
-ANS: B
-EXP: Total rises by 14 × 0.75 = 10.5 kg, so the new player weighs 61 + 10.5 = 71.5 kg.
-
-Q: The sum of the ages of three siblings is 57 years. Their ages are in the ratio 4 : 6 : 9. How old is the eldest?
-A) 18 years
-B) 24 years
-C) 27 years
-D) 30 years
-ANS: C
-EXP: 19 parts = 57, so one part = 3; the eldest is 9 × 3 = 27 years.
-
-Q: In a class, 25 boys average 64 marks and 15 girls average 72 marks. What is the class average?
-A) 68
-B) 66
-C) 67
-D) 67.5
-ANS: C
-EXP: (25 × 64 + 15 × 72) ÷ 40 = (1,600 + 1,080) ÷ 40 = 67.
-
-Q: What is the average of 13, 20, 27, 34, 41, 48 and 55?
-A) 41
-B) 33
-C) 35
-D) 34
-ANS: D
-EXP: The numbers are equally spaced, so the average is (13 + 55) ÷ 2 = 34.
-
-Q: A can tile a floor in 14 days and B in 21 days. In how many days can they tile it together?
-A) 17.5 days
-B) 8 days
-C) 9 days
-D) 8.4 days
-ANS: D
-EXP: 14 × 21 ÷ 35 = 8.4 days.
-
-Q: A train travels at 47 km/h for 2 hours 20 minutes. Find the distance travelled.
-A) 219.34
-B) 112.67
-C) 107.67
-D) 109.67
-ANS: D
-EXP: Time = 2+20/60 = 2.33333 h; distance = 47×2.33333 = 109.667 km.
+Q: 24 workers can lay a pipeline in 15 days. How many days will 20 workers take?
+A) 18 days
+B) 16 days
+C) 20 days
+D) 12 days
+ANS: A
+EXP: 24 × 15 = 360 worker-days; 360 ÷ 20 = 18 days.
 
 Q: A hemispherical bowl of internal radius 9 cm is full of oil. The oil is poured into cylindrical bottles of radius 1.5 cm and height 4 cm. How many bottles are needed to empty the bowl?
 A) 27
@@ -144,60 +56,148 @@ D) 108
 ANS: C
 EXP: Volume of hemisphere = (2/3)πr³ = (2/3)π × 729 = 486π cm³. Volume of one bottle = πr²h = π × 2.25 × 4 = 9π cm³. Number of bottles = 486π ÷ 9π = 54.
 
-Q: The incomes of X and Y are in the ratio 5 : 4 and their expenditures are in the ratio 3 : 2. If each of them saves ₹4,000, what is X's income?
-A) ₹12,000
-B) ₹8,000
-C) ₹15,000
-D) ₹10,000
+Q: A number is first increased by 20%, then decreased by 20% and finally increased by 10%. What is the net change in the number?
+A) 10% increase
+B) 4% decrease
+C) No change
+D) 5.6% increase
 ANS: D
-EXP: Let incomes be 5k and 4k and expenditures 3m and 2m. Then 5k − 3m = 4,000 and 4k − 2m = 4,000, which give k = 2,000 and m = 2,000. X's income = 5k = ₹10,000.
+EXP: Multiply the factors: 1.20 × 0.80 × 1.10 = 1.056. The final value is 105.6% of the original, a net increase of 5.6%.
 
-Q: The product of two numbers is 2,940 and their HCF is 7. What is their LCM?
-A) 210
-B) 490
-C) 420
-D) 380
+Q: Pipe A fills a tank in 8 hours and pipe B in 12 hours. How long do both together take?
+A) 4.8 hours
+B) 4 hours
+C) 5 hours
+D) 10 hours
+ANS: A
+EXP: 8 × 12 ÷ 20 = 4.8 hours.
+
+Q: The average age of 32 students is 13 years. When the class teacher is included, the average becomes 14 years. How old is the teacher?
+A) 42 years
+B) 45 years
+C) 46 years
+D) 47 years
 ANS: C
-EXP: LCM = product ÷ HCF = 2,940 ÷ 7 = 420.
+EXP: New total = 33 × 14 = 462; old total = 416. Teacher = 46 years.
 
-Q: What should come in place of the question mark? 1 1/2 + 2 3/4 − 1 5/8 = ?
-A) 2 3/8
-B) 2 5/8
-C) 2 7/8
-D) 3 1/8
-E) 3 3/8
-ANS: B
-EXP: In eighths: 12/8 + 22/8 − 13/8 = 21/8 = 2 5/8.
-
-Q: The HCF of 18 and 42 is:
-A) 3
-B) 6
-C) 9
-D) 14
-ANS: B
-EXP: 18 = 2 × 3² and 42 = 2 × 3 × 7. HCF = 2 × 3 = 6.
-
-Q: What is the angle between the hour and minute hands of a clock at 2:40?
-A) 140°
-B) 160°
-C) 150°
-D) 170°
-ANS: B
-EXP: Angle = |30 × 2 − 5.5 × 40| = |60 − 220| = 160°.
-
-Q: If |a| = 2, |b| = 5 and |a × b| = 8, what is the value of |a · b|?
-A) 4
-B) 10
-C) 2
-D) 6
+Q: A shopkeeper marks goods 40% above cost price and gives a 15% discount. What is the profit percentage?
+A) 17%
+B) 25%
+C) 21%
+D) 19%
 ANS: D
-EXP: |a × b|² + (a · b)² = |a|²|b|² = 100. So (a · b)² = 100 − 64 = 36 and |a · b| = 6.
+EXP: Take CP = 100. Marked price = 140. Selling price = 140 × 0.85 = 119. Profit = 19 on 100, so 19%.
 
-Q: Directions: The table shows the total loans disbursed in 2025 by five branches of a Regional Rural Bank (in ₹ lakh) and the percentage of those loans given as Kisan Credit Card (KCC) loans. All other loans are non-KCC loans. Branch: P, Q, R, S, T Total loans (₹ lakh): 480, 560, 400, 640, 520 KCC share: 45%, 60%, 35%, 55%, 50% KCC loans of branch S are approximately what percent more than KCC loans of branch T?
-A) 26.1%
-B) 32.6%
-C) 35.4%
-D) 38.5%
+Q: A can complete a job in 12 days and B in 10 days. How many days will they take working together?
+A) 5.45
+B) 11
+C) 120
+D) 22
+ANS: A
+EXP: Combined daily work = 1/12 + 1/10 = (22)/120; time = 120/22 = 5.45 days.
+
+Q: A father is now four times as old as his son. In 16 years he will be twice as old as his son. How old is the son now?
+A) 12 years
+B) 8 years
+C) 6 years
+D) 10 years
+ANS: B
+EXP: Let the son be x: 4x + 16 = 2(x + 16) → x = 8 years.
+
+Q: In a class, 25 boys average 64 marks and 15 girls average 72 marks. What is the class average?
+A) 68
+B) 66
+C) 67
+D) 67.5
 ANS: C
-EXP: S: 55% of 640 = 352; T: 50% of 520 = 260. Excess = 92; 92/260 × 100 ≈ 35.4%.
+EXP: (25 × 64 + 15 × 72) ÷ 40 = (1,600 + 1,080) ÷ 40 = 67.
+
+Q: The average weight of 14 players rises by 0.75 kg when one player of 61 kg is replaced. How much does the new player weigh?
+A) 70 kg
+B) 71.5 kg
+C) 68.5 kg
+D) 72.5 kg
+ANS: B
+EXP: Total rises by 14 × 0.75 = 10.5 kg, so the new player weighs 61 + 10.5 = 71.5 kg.
+
+Q: A and B earn ₹9,000 together for a job. A alone could do it in 9 days and B in 12 days. They work together. What is A's share?
+A) ₹4,500
+B) ₹5,142.86
+C) ₹3,857.14
+D) ₹5,400
+ANS: B
+EXP: Shares are in the ratio of rates, 1/9 : 1/12 = 4 : 3. A gets 9,000 × 4/7 ≈ ₹5,142.86.
+
+Q: What is the average of 13, 20, 27, 34, 41, 48 and 55?
+A) 41
+B) 33
+C) 35
+D) 34
+ANS: D
+EXP: The numbers are equally spaced, so the average is (13 + 55) ÷ 2 = 34.
+
+Q: 16 men working 9 hours a day complete a job in 12 days. How many days will 18 men working 8 hours a day take for the same job?
+A) 13.5 days
+B) 14 days
+C) 12 days
+D) 10 days
+ANS: C
+EXP: 16 × 9 × 12 = 18 × 8 × D → D = 1,728 ÷ 144 = 12 days.
+
+Q: The radius of a cylinder is increased by 20% while its height is unchanged. By what percentage does its volume increase?
+A) 20%
+B) 40%
+C) 44%
+D) 72.8%
+ANS: C
+EXP: V ∝ r²h: 1.2² = 1.44, a 44% increase.
+
+Q: In parallelogram ABCD, ∠A = (3x + 10)° and ∠C = (5x − 30)°. What is ∠B?
+A) 70°
+B) 110°
+C) 100°
+D) 80°
+ANS: B
+EXP: Opposite angles are equal: 3x + 10 = 5x − 30, so x = 20 and ∠A = 70°. Adjacent angles are supplementary, so ∠B = 110°.
+
+Q: Worker A completes a task in 13 days and worker B in 15 days. Find their combined completion time.
+A) 13.92
+B) 4.96
+C) 6.96
+D) 9.96
+ANS: C
+EXP: Combined rate = 1/13+1/15; time = 195/28 = 6.96 days.
+
+Q: If a + b = 10 and ab = 21, what is the value of a³ + b³?
+A) 1,000
+B) 370
+C) 430
+D) 580
+ANS: B
+EXP: a³ + b³ = (a + b)³ − 3ab(a + b) = 10³ − 3 × 21 × 10 = 1,000 − 630 = 370. Check: a and b are 3 and 7, and 27 + 343 = 370.
+
+Q: What should come in place of the question mark in the series? 5, 8, 14, 26, 50, ?
+A) 92
+B) 96
+C) 100
+D) 98
+E) 102
+ANS: D
+EXP: The differences 3, 6, 12, 24 double each time; the next difference is 48, so ? = 50 + 48 = 98.
+
+Q: A sample is:
+A) The entire population
+B) A subset selected from a population
+C) Always larger than population
+D) A census
+ANS: B
+EXP: A sample is a subset observed to draw conclusions about a population.
+
+Q: A can finish a job in 12 days and B in 18 days. They work together for 4 days. What fraction of the job is left?
+A) 4/9
+B) 5/9
+C) 1/3
+D) 2/9
+ANS: A
+EXP: Together per day = 1/12 + 1/18 = 5/36. In 4 days: 20/36 = 5/9. Left = 4/9.
 

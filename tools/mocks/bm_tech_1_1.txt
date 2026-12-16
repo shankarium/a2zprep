@@ -1,36 +1,20 @@
 # TECH bank model paper 1: General Intelligence & Reasoning (25)
 
-Q: Statement: Regular exercise reduces the risk of heart disease. Conclusions: I. People who exercise regularly never get heart disease. II. Exercise is good for heart health.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: B
-EXP: 'Reduces the risk' does not mean 'removes the risk', so I is too strong. II restates the statement, so it follows.
+Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
+A) Grandmother
+B) Aunt
+C) Mother
+D) Sister
+ANS: C
+EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
 
-Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
-A) Maternal grandmother
-B) Paternal grandmother
-C) Aunt
-D) Mother
-ANS: B
-EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
-
-Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
-A) Niece
-B) Daughter
-C) Sister
-D) Mother
-ANS: B
-EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
-
-Q: In a code, "P F Q" means P is the father of Q, "P S Q" means P is the sister of Q, and "P M Q" means P is the mother of Q. Which of the following means that A is the paternal aunt (father's sister) of C?
-A) A S B F C
-B) A S B M C
-C) A F B S C
-D) A M B S C
-ANS: A
-EXP: A S B F C: A is the sister of B, and B is the father of C, so A is C's father's sister, the paternal aunt. A S B M C makes B the mother of C, so A would be the maternal aunt. A F B S C makes A the father of C, and A M B S C makes A the mother of C.
+Q: Find the odd one out: BDF, HJL, MOQ, RSU
+A) BDF
+B) HJL
+C) MOQ
+D) RSU
+ANS: D
+EXP: In BDF, HJL and MOQ the letters go +2, +2. In RSU they go +1, +2.
 
 Q: A man walks 4 km east and then 3 km north. How far is he from the starting point, and in which direction?
 A) 7 km, North-East
@@ -40,13 +24,13 @@ D) 5 km, North-East
 ANS: D
 EXP: The legs form a right triangle: distance = √(4² + 3²) = 5 km. He is east and north of the start, so North-East.
 
-Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
-A) P is the brother of S
-B) P is the nephew of S
-C) S is the son of P
-D) P is the son of S
-ANS: D
-EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
 
 Q: Five friends A, B, C, D and E sit in a row facing north. C sits in the middle. A sits second to the right of C. B sits immediately to the left of C. E is not an immediate neighbour of A.  Who sits between C and A?
 A) B
@@ -56,21 +40,13 @@ D) D
 ANS: D
 EXP: The arrangement is E B C D A (left to right). Between C (seat 3) and A (seat 5) sits D.
 
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
-ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
-
-Q: In a certain code, MANGO is written as OCPIQ. How is APPLE written in that code?
-A) BQQMF
-B) CRRMG
-C) CQRNG
-D) CRRNG
-ANS: D
-EXP: Each letter moves 2 forward: M→O, A→C, N→P, G→I, O→Q. APPLE → C R R N G.
+Q: On a standard die, the faces opposite each other add up to 7. Which face is opposite 2?
+A) 3
+B) 4
+C) 5
+D) 6
+ANS: C
+EXP: 2 + 5 = 7.
 
 Q: Statement: "Buy our phone for crystal-clear video calls," says an advertisement. Assumptions: I. People value clear video calls. II. No other phone offers video calls.
 A) Only I is implicit
@@ -80,21 +56,21 @@ D) Neither is implicit
 ANS: A
 EXP: The advert expects buyers to care about clear video calls, so I is assumed. It doesn't need to assume other phones lack video calls, so II is not implicit.
 
-Q: In a queue, Sunil is 9th from the front and 16th from the back. How many people are in the queue?
-A) 24
-B) 23
-C) 25
-D) 26
-ANS: A
-EXP: 9 + 16 − 1 = 24.
+Q: Statement: Regular exercise reduces the risk of heart disease. Conclusions: I. People who exercise regularly never get heart disease. II. Exercise is good for heart health.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: B
+EXP: 'Reduces the risk' does not mean 'removes the risk', so I is too strong. II restates the statement, so it follows.
 
-Q: Find the next term in the series: B, E, J, Q, ?
-A) X
-B) Y
-C) W
-D) Z
-ANS: D
-EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
+Q: In a code, "P F Q" means P is the father of Q, "P S Q" means P is the sister of Q, and "P M Q" means P is the mother of Q. Which of the following means that A is the paternal aunt (father's sister) of C?
+A) A S B F C
+B) A S B M C
+C) A F B S C
+D) A M B S C
+ANS: A
+EXP: A S B F C: A is the sister of B, and B is the father of C, so A is C's father's sister, the paternal aunt. A S B M C makes B the mother of C, so A would be the maternal aunt. A F B S C makes A the father of C, and A M B S C makes A the mother of C.
 
 Q: In a workshop of 100 workers, 60 can do welding, 45 can do fitting, and 20 can do neither. How many workers can do both welding and fitting?
 A) 15
@@ -112,30 +88,6 @@ D) One
 ANS: D
 EXP: Original: 5 2 9 6 3 8. Ascending: 2 3 5 6 8 9. Only the 4th digit (6) stays in place.
 
-Q: On a standard die, the faces opposite each other add up to 7. Which face is opposite 2?
-A) 3
-B) 4
-C) 5
-D) 6
-ANS: C
-EXP: 2 + 5 = 7.
-
-Q: Find the odd one out: BDF, HJL, MOQ, RSU
-A) BDF
-B) HJL
-C) MOQ
-D) RSU
-ANS: D
-EXP: In BDF, HJL and MOQ the letters go +2, +2. In RSU they go +1, +2.
-
-Q: Introducing a woman, Kiran says, "Her husband is the only son of my grandfather." How is the woman related to Kiran?
-A) Grandmother
-B) Aunt
-C) Mother
-D) Sister
-ANS: C
-EXP: The only son of Kiran's grandfather is Kiran's father (assuming the paternal side). His wife is Kiran's mother.
-
 Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
 A) Brother
 B) Son
@@ -144,61 +96,107 @@ D) Cousin
 ANS: C
 EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
 
-Q: Arrange the following in a logical sequence: 1. Admission 2. Examination 3. Result 4. Study 5. Certificate
-A) 1, 2, 4, 3, 5
-B) 1, 4, 2, 3, 5
-C) 4, 1, 2, 3, 5
-D) 1, 4, 3, 2, 5
-ANS: B
-EXP: A student first takes admission, then studies, writes the examination, gets the result and finally receives the certificate: 1, 4, 2, 3, 5.
-
-Q: In a row of 40 persons facing north, P is 12th from the left end and Q is 18th from the right end. How many persons sit between P and Q?
-A) 8
-B) 9
-C) 11
-D) 10
-E) 12
+Q: Find the next term in the series: B, E, J, Q, ?
+A) X
+B) Y
+C) W
+D) Z
 ANS: D
-EXP: Q's position from the left = 40 − 18 + 1 = 23. Persons between P (12th) and Q (23rd) = 23 − 12 − 1 = 10.
+EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
 
-Q: "To reduce road accidents, the state should make helmets compulsory for pillion riders too." This argument assumes that:
-A) all riders already wear helmets
-B) pillion riders are always at fault
-C) cars cause most accidents
-D) helmets reduce injuries to pillion riders in accidents
-E) helmets are expensive
+Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
+A) P is the brother of S
+B) P is the nephew of S
+C) S is the son of P
+D) P is the son of S
 ANS: D
-EXP: The proposal makes sense only if helmets protect pillion riders.
+EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
 
-Q: Introducing a woman, Arjun says, "She is the wife of the only grandson of my mother's father." How is the woman related to Arjun?
-A) Sister-in-law
-B) Cousin
-C) Daughter-in-law
-D) Wife
-ANS: D
-EXP: Arjun himself is a grandson of his mother's father. Since that man has only one grandson, it must be Arjun, so the woman is Arjun's wife.
-
-Q: In a certain code, DOG is written as 8-30-14. How will CAT be written in that code?
-A) 3-1-20
-B) 6-2-38
-C) 4-2-40
-D) 6-2-40
-ANS: D
-EXP: Each letter is replaced by twice its position in the alphabet: D(4) → 8, O(15) → 30, G(7) → 14. So C(3) → 6, A(1) → 2, T(20) → 40, giving 6-2-40.
-
-Q: Which two signs should be interchanged to make the following equation correct? 24 × 6 + 5 ÷ 3 − 7 = 12
-A) − and +
-B) × and ÷
-C) + and ×
-D) − and ÷
-ANS: B
-EXP: Interchanging × and ÷ gives 24 ÷ 6 + 5 × 3 − 7 = 4 + 15 − 7 = 12. The other choices give 149 1/3, 27 and 148 4/7.
-
-Q: भारत, उत्तर प्रदेश और लखनऊ के बीच के संबंध को कौन-सा वेन आरेख सर्वोत्तम रूप से दर्शाता है?
-A) एक वृत्त दूसरे के भीतर और दूसरा वृत्त तीसरे के भीतर (तीन संकेंद्रित वृत्त)
-B) तीनों वृत्त एक-दूसरे से पूरी तरह अलग
-C) दो वृत्त एक-दूसरे को आंशिक रूप से काटते हैं और तीसरा अलग है
-D) तीनों वृत्त एक-दूसरे को आंशिक रूप से काटते हैं
+Q: In a queue, Sunil is 9th from the front and 16th from the back. How many people are in the queue?
+A) 24
+B) 23
+C) 25
+D) 26
 ANS: A
-EXP: लखनऊ उत्तर प्रदेश का भाग है और उत्तर प्रदेश भारत का भाग है; अतः लखनऊ का वृत्त उत्तर प्रदेश के वृत्त के भीतर और वह भारत के वृत्त के भीतर होगा।
+EXP: 9 + 16 − 1 = 24.
+
+Q: In a certain code, MANGO is written as OCPIQ. How is APPLE written in that code?
+A) BQQMF
+B) CRRMG
+C) CQRNG
+D) CRRNG
+ANS: D
+EXP: Each letter moves 2 forward: M→O, A→C, N→P, G→I, O→Q. APPLE → C R R N G.
+
+Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
+A) Niece
+B) Daughter
+C) Sister
+D) Mother
+ANS: B
+EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
+
+Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
+A) Maternal grandmother
+B) Paternal grandmother
+C) Aunt
+D) Mother
+ANS: B
+EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
+
+Q: If FARM is coded as 6-1-18-13, how is CROP coded?
+A) 3-18-15-16
+B) 3-17-15-16
+C) 4-18-15-16
+D) 3-18-14-16
+ANS: A
+EXP: Each letter is replaced by its position in the alphabet: C 3, R 18, O 15, P 16.
+
+Q: A is taller than B. C is shorter than B. D is taller than A. Who is the tallest?
+A) A
+B) B
+C) C
+D) D
+ANS: D
+EXP: Order: D > A > B > C.
+
+Q: Select the letter that will come next in the series. C, F, J, O, ?
+A) T
+B) V
+C) W
+D) U
+ANS: D
+EXP: The positions are 3, 6, 10, 15, increasing by 3, 4, 5. The next position is 15 + 6 = 21, which is U.
+
+Q: Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some bags are books.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: B
+EXP: "Some books are bags" converts to "Some bags are books", so II follows. The bags that are books may not be the books that are pens, so I does not definitely follow.
+
+Q: Sunita heads a 40-person design firm and must fill a new team-lead post. Arjun, an in-house designer, has led two successful projects and is respected by the team, but he has never handled budgets. An outside candidate has eight years of budget experience but does not know the firm's clients. Two senior designers have told Sunita they may leave if an outsider is placed over Arjun. Which is the most appropriate course of action for Sunita?
+A) Hire the outside candidate, because budget skills cannot be learnt on the job
+B) Promote Arjun, have the finance manager coach him on budgets, and review his performance after six months
+C) Keep the post vacant until the senior designers withdraw their warning
+D) Promote Arjun and remove budget control from the role permanently
+ANS: B
+EXP: Arjun has the leadership record and the team's trust; his one gap (budgets) can be covered by coaching, and a review protects the firm if it does not work. Hiring the outsider ignores proven merit and risks losing two seniors; leaving the post empty avoids the decision; removing budget control weakens the role to suit one person.
+
+Q: Select the option that is related to the third number in the same way as the second number is related to the first number. 6 : 222 :: 4 : ?
+A) 66
+B) 70
+C) 68
+D) 72
+ANS: C
+EXP: The rule is n³ + n. 6³ + 6 = 216 + 6 = 222, so 4³ + 4 = 64 + 4 = 68.
+
+Q: Is Ravi older than Sita? I. Ravi is older than Mohan. II. Mohan is older than Sita.
+A) I alone is sufficient
+B) II alone is sufficient
+C) Both together are needed
+D) Neither is sufficient
+ANS: C
+EXP: Together they give Ravi > Mohan > Sita.
 

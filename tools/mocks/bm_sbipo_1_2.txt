@@ -1,30 +1,5 @@
 # SBIPO bank model paper 1: Reasoning Ability (30)
 
-Q: In a queue, R is 8th from the front and 3rd from the back. How many people are in the queue if R is counted once?
-A) 10
-B) 11
-C) 12
-D) 24
-ANS: A
-EXP: Total = position from front + position from back − 1 = 8 + 3 − 1 = 10. R is counted in both positions, so subtract 1 once.
-
-Q: Statement: 'To cut queues at its branches, a bank will now let customers deposit cheques by uploading a photograph of the cheque through its mobile app.' Which of the following is an assumption implicit in the statement?
-A) All customers prefer visiting the branch to deposit cheques.
-B) The number of cheques issued in India will rise sharply.
-C) The bank plans to close its branches soon.
-D) Other banks have already introduced such a facility.
-E) A good number of customers who deposit cheques can use the bank's mobile app.
-ANS: E
-EXP: The plan can reduce queues only if enough cheque-depositing customers are able to use the app; this is taken for granted, so it is the implicit assumption. The other options are either contrary to the plan's logic or not needed for it.
-
-Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
-A) Neither I nor II follows
-B) Only conclusion I follows
-C) Both I and II follow
-D) Only conclusion II follows
-ANS: B
-EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
-
 Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
 A) Only conclusion II follows
 B) Both I and II follow
@@ -33,62 +8,6 @@ D) Neither I nor II follows
 ANS: B
 EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
 
-Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
-A) Only conclusion II follows
-B) Only conclusion I follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: D
-EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
-
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits opposite F?
-A) E
-B) H
-C) D
-D) B
-ANS: A
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Opposite F (2nd seat) is E (6th seat).
-
-Q: Statement: P ≥ Q > R = S ≤ T < U Conclusions: I. P > S   II. U > S
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: C
-EXP: P ≥ Q > R = S gives P > S. S ≤ T < U gives S < U.
-
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  How many persons sit between A and D, counting clockwise from A?
-A) 3
-B) 4
-C) 5
-D) 6
-ANS: C
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Clockwise from A: F, C, H, B, E, then D: 5 persons.
-
-Q: In a queue, R is 6th from the front and 2nd from the back. How many people are in the queue if R is counted once?
-A) 8
-B) 9
-C) 7
-D) 12
-ANS: C
-EXP: Total = position from front + position from back − 1 = 6 + 2 − 1 = 7. R is counted in both positions, so subtract 1 once.
-
-Q: Statement: A > B ≥ C; D ≤ C < E Conclusions: I. A > D   II. E > B
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: A > B ≥ C ≥ D gives A > D. E > C and B ≥ C do not fix E against B.
-
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits immediately to the left of D?
-A) E
-B) B
-C) A
-D) G
-ANS: D
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. D's immediate left is G.
-
 Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
 A) Only conclusion I follows
 B) Neither I nor II follows
@@ -96,22 +15,6 @@ C) Both I and II follow
 D) Only conclusion II follows
 ANS: A
 EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
-
-Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
-A) Either I or II follows
-B) Only conclusion I follows
-C) Only conclusion II follows
-D) Both I and II follow
-ANS: A
-EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
-
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Which pair sits next to each other?
-A) F and C
-B) A and E
-C) H and D
-D) G and B
-ANS: A
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G.
 
 Q: Six people A, B, C, D, E and F were born in different years: 1990, 1993, 1996, 1999, 2002 and 2005. Ages are calculated as on 2025 (birth year subtracted from 2025). • B was born in 1999. • The age difference between B and D is 6 years. • E is older than B but younger than D. • A's age is a multiple of 5. • F is younger than C. • C is not the oldest.  Who is the youngest?
 A) C
@@ -130,15 +33,6 @@ D) W
 E) K
 ANS: C
 EXP: Place M and R opposite each other. R faces away from the centre, so R's right is clockwise and R's left anticlockwise: N is two seats clockwise from R, and T is three seats anticlockwise from R, i.e. next to M. S is M's other neighbour and faces the centre. If T faced the centre, 'W second to the right of T' would land on S's seat, so T faces outward and W is two seats clockwise from T. The two empty seats (between T and W, and between R and N) go to P and K. 'S is second to the left of K' works only if K sits between R and N and faces the centre, so P sits between T and W. R and T face outward; exactly one more person does. P and W face the same way, so they cannot both face outward; hence both face the centre and N faces outward. Clockwise from M: M (in), T (out), P (in), W (in), R (out), K (in), N (out), S (in). N faces away from the centre, so N's right is clockwise: three seats clockwise from N are S, M, T. Answer: T.
-
-Q: In a code language: 'plan your exam well' is written as 'zo ki mu ta' 'exam well done' is written as 'ki ta pe' 'your plan done' is written as 'mu zo pe'  What could be the code for 'well'?
-A) zo
-B) mu
-C) Either ki or ta
-D) pe
-E) Either mu or zo
-ANS: C
-EXP: Sentences 1 and 2 share 'exam well' and codes 'ki ta'. Nothing separates 'exam' from 'well', so 'well' is either ki or ta.
 
 Q: Statements: All banks are lenders. Some lenders are insurers. No insurer is a broker. Conclusions: I. Some banks are not brokers. II. All brokers being lenders is a possibility.
 A) Only conclusion I follows
@@ -166,13 +60,95 @@ E) W, R, N
 ANS: D
 EXP: Place M and R opposite each other. R faces away from the centre, so R's right is clockwise and R's left anticlockwise: N is two seats clockwise from R, and T is three seats anticlockwise from R, i.e. next to M. S is M's other neighbour and faces the centre. If T faced the centre, 'W second to the right of T' would land on S's seat, so T faces outward and W is two seats clockwise from T. The two empty seats (between T and W, and between R and N) go to P and K. 'S is second to the left of K' works only if K sits between R and N and faces the centre, so P sits between T and W. R and T face outward; exactly one more person does. P and W face the same way, so they cannot both face outward; hence both face the centre and N faces outward. Clockwise from M: M (in), T (out), P (in), W (in), R (out), K (in), N (out), S (in). The three persons facing outward are T, R and N.
 
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits third to the right of E?
-A) C
-B) H
-C) G
-D) F
+Q: Statement: A > B ≥ C; D ≤ C < E Conclusions: I. A > D   II. E > B
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
 ANS: A
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Right = anticlockwise: from E, B (1), H (2), C (3).
+EXP: A > B ≥ C ≥ D gives A > D. E > C and B ≥ C do not fix E against B.
+
+Q: Statement: 'To cut queues at its branches, a bank will now let customers deposit cheques by uploading a photograph of the cheque through its mobile app.' Which of the following is an assumption implicit in the statement?
+A) All customers prefer visiting the branch to deposit cheques.
+B) The number of cheques issued in India will rise sharply.
+C) The bank plans to close its branches soon.
+D) Other banks have already introduced such a facility.
+E) A good number of customers who deposit cheques can use the bank's mobile app.
+ANS: E
+EXP: The plan can reduce queues only if enough cheque-depositing customers are able to use the app; this is taken for granted, so it is the implicit assumption. The other options are either contrary to the plan's logic or not needed for it.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Which pair sits next to each other?
+A) F and C
+B) A and E
+C) H and D
+D) G and B
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits immediately to the left of D?
+A) E
+B) B
+C) A
+D) G
+ANS: D
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. D's immediate left is G.
+
+Q: In a queue, R is 6th from the front and 2nd from the back. How many people are in the queue if R is counted once?
+A) 8
+B) 9
+C) 7
+D) 12
+ANS: C
+EXP: Total = position from front + position from back − 1 = 6 + 2 − 1 = 7. R is counted in both positions, so subtract 1 once.
+
+Q: In a code language: 'plan your exam well' is written as 'zo ki mu ta' 'exam well done' is written as 'ki ta pe' 'your plan done' is written as 'mu zo pe'  What could be the code for 'well'?
+A) zo
+B) mu
+C) Either ki or ta
+D) pe
+E) Either mu or zo
+ANS: C
+EXP: Sentences 1 and 2 share 'exam well' and codes 'ki ta'. Nothing separates 'exam' from 'well', so 'well' is either ki or ta.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits opposite F?
+A) E
+B) H
+C) D
+D) B
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Opposite F (2nd seat) is E (6th seat).
+
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: C
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: Statement: P ≥ Q > R = S ≤ T < U Conclusions: I. P > S   II. U > S
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: C
+EXP: P ≥ Q > R = S gives P > S. S ≤ T < U gives S < U.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
 
 Q: Who is the tallest among P, Q, R, S and T? I. S is taller than P, and P is taller than both Q and R. II. T is shorter than R.
 A) Statement I alone is sufficient, but II alone is not
@@ -191,13 +167,45 @@ D) Both I and II follow
 ANS: C
 EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
 
-Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
-A) Neither I nor II follows
-B) Only conclusion II follows
-C) Only conclusion I follows
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
 D) Both I and II follow
-ANS: D
-EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: In a queue, R is 8th from the front and 3rd from the back. How many people are in the queue if R is counted once?
+A) 10
+B) 11
+C) 12
+D) 24
+ANS: A
+EXP: Total = position from front + position from back − 1 = 8 + 3 − 1 = 10. R is counted in both positions, so subtract 1 once.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  How many persons sit between A and D, counting clockwise from A?
+A) 3
+B) 4
+C) 5
+D) 6
+ANS: C
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Clockwise from A: F, C, H, B, E, then D: 5 persons.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits third to the right of E?
+A) C
+B) H
+C) G
+D) F
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Right = anticlockwise: from E, B (1), H (2), C (3).
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
 
 Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  How many boxes are between box B and the Green box?
 A) One
@@ -208,43 +216,37 @@ E) None
 ANS: B
 EXP: B is at 1 and Green (C) is at 4. Between them are positions 2 and 3 (A and F): two boxes.
 
-Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
-A) Neither I nor II follows
+Q: In the question, two statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which conclusion(s) logically follow. Statements: All rivers are lakes. No lake is a pond. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Only conclusion I follows
 B) Only conclusion II follows
-C) Only conclusion I follows
-D) Both I and II follow
-ANS: C
-EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
+ANS: B
+EXP: Every river is a lake and no lake is a pond, so no river is a pond, which also means no pond is a river. II follows and I is ruled out.
 
-Q: दी गई शृंखला में प्रश्नचिह्न (?) के स्थान पर कौन-सी संख्या आएगी? 2, 6, 12, 20, 30, ?
-A) 40
-B) 44
-C) 36
-D) 42
+Q: Which of the following is NOT one of the five parameters of the National Institutional Ranking Framework (NIRF)?
+A) Teaching, learning and resources
+B) Research and professional practice
+C) Graduation outcomes
+D) Fee structure and affordability
 ANS: D
-EXP: क्रमागत अंतर 4, 6, 8, 10 हैं, अतः अगला अंतर 12 होगा: 30 + 12 = 42।
+EXP: NIRF's five parameters are teaching, learning and resources; research and professional practice; graduation outcomes; outreach and inclusivity; and perception. Fee structure is not one of them.
 
-Q: Find the next term in the series: A2, C4, E6, G8, ?
-A) H9
-B) I10
-C) I9
-D) J10
+Q: Among P, Q, R, S and T, each has a different weight. P is heavier than only R. T is heavier than Q but lighter than S. Who is the heaviest?
+A) P
+B) Q
+C) S
+D) T
+E) Cannot be determined
+ANS: C
+EXP: P is heavier than only R, so R is the lightest and P second. Of the rest, T is heavier than Q and S is heavier than T. The order is R < P < Q < T < S, so S is the heaviest.
+
+Q: In a group of 120 candidates, 68 know Hindi, 54 know English and 20 know neither. How many know both Hindi and English?
+A) 24
+B) 22
+C) 18
+D) 20
 ANS: B
-EXP: The letters skip one each time (A, C, E, G, I) and the numbers go up by 2 (2, 4, 6, 8, 10).
-
-Q: If P × Q means P is the father of Q, and P + Q means P is the sister of Q, what does M × N + O mean?
-A) M is the father of O
-B) M is the uncle of O
-C) M is the brother of O
-D) N is the father of O
-ANS: A
-EXP: M is N's father, and N is O's sister, so M is the father of O as well.
-
-Q: A coaching institute advertises: "Of the students who secured the top 100 ranks in last year's entrance test, 70 had attended our classes. Clearly, our coaching is the main reason for their success."  Which of the following, if true, most seriously weakens the institute's conclusion?
-A) The institute charges higher fees than most of its competitors
-B) About 70% of all candidates who took last year's test had attended the institute's classes
-C) A few of the top 100 rankers also used free online study material
-D) The institute has been running for more than twenty years
-ANS: B
-EXP: If about 70% of all candidates attended the institute, then 70 of the top 100 is exactly what one would expect even if the coaching made no difference. This removes the support for the causal claim. Fees and the institute's age are irrelevant, and the use of online material by only "a few" rankers is a much weaker alternative explanation.
+EXP: At least one language = 120−20=100. By inclusion-exclusion, both = 68+54−100=22. Correct answer is 22. Watch out: Use the total who know at least one language, not the full group.
 

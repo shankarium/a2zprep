@@ -1,21 +1,52 @@
 # SBICL bank model paper 2: Reasoning Ability (35)
 
-Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  How many boxes are between box B and the Green box?
-A) One
-B) Two
-C) Three
-D) Four
-E) None
-ANS: B
-EXP: B is at 1 and Green (C) is at 4. Between them are positions 2 and 3 (A and F): two boxes.
+Q: Amit walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far and in which direction is he from his starting point?
+A) 3 km east
+B) 3 km west
+C) 5 km south
+D) 8 km east
+ANS: A
+EXP: North 5, then east 3, then south 5: he ends 3 km east of the start.
 
-Q: If 1 January 2025 was a Wednesday, what day of the week was 1 March 2025?
-A) Friday
-B) Saturday
-C) Sunday
-D) Thursday
-ANS: B
-EXP: January (31) + February (28) = 59 days later. 59 = 8 weeks + 3 days, so Wednesday + 3 = Saturday.
+Q: If GAYA is coded as 7–1–25–1, how is PATNA coded?
+A) 16–1–20–14–1
+B) 15–1–20–14–1
+C) 16–2–20–14–1
+D) 16–1–21–14–1
+ANS: A
+EXP: Each letter is replaced by its position in the alphabet: P = 16, A = 1, T = 20, N = 14, A = 1.
+
+Q: Find the odd one out: Debit, Credit, Ledger, Rainbow
+A) Debit
+B) Credit
+C) Ledger
+D) Rainbow
+ANS: D
+EXP: Debit, credit and ledger are accounting terms; rainbow is not.
+
+Q: If INDORE is written as JOEPSF, how is BHOPAL written in the same code?
+A) CIQPBM
+B) DJQRCN
+C) AGNOZK
+D) CIPQBM
+ANS: D
+EXP: Each letter moves one place forward in the alphabet.
+
+Q: Bird : Nest :: Bee : ?
+A) Honey
+B) Wax
+C) Flower
+D) Hive
+ANS: D
+EXP: The relation is creature : its home. A bird lives in a nest; a bee lives in a hive.
+
+Q: Consider the following statements: 1. Norwesters (called Kalbaisakhi in Bengal) are violent evening thunderstorms that occur in West Bengal and Assam in April and May. 2. "Mango showers" are pre-monsoon showers in Kerala and coastal Karnataka that help the early ripening of mangoes. Which of the statements given above is/are correct?
+A) 1 only
+B) 2 only
+C) Both 1 and 2
+D) Neither 1 nor 2
+ANS: C
+EXP: Both are hot-weather (pre-monsoon) local storms. Norwesters are useful for the tea, jute and rice crops of the north-east, and mango showers for the mango crop of the south-west coast.
 
 Q: In a certain code, FORT is written as UILG. How is CAMP written in that code?
 A) XZMK
@@ -25,261 +56,229 @@ D) XZNK
 ANS: D
 EXP: Each letter is replaced by its opposite letter in the alphabet (the pair adds up to 27): F(6)→U(21), O(15)→L(12), R(18)→I(9), T(20)→G(7). So C(3)→X(24), A(1)→Z(26), M(13)→N(14), P(16)→K(11): XZNK.
 
-Q: निम्नलिखित समीकरण को सही बनाने के लिए किन दो चिह्नों को आपस में बदलना होगा?<br>15 ÷ 5 + 6 × 4 − 3 = 19
-A) + और −
-B) − और ÷
-C) + और ×
-D) × और ÷
-ANS: C
-EXP: + और × को आपस में बदलने पर बायाँ पक्ष 15 ÷ 5 × 6 + 4 − 3 बनता है = 3 × 6 + 4 − 3 = 18 + 1 = 19, जो दाएँ पक्ष के बराबर है।
-
-Q: Select the missing number: 4, 16, 36, 64, ?
-A) 100
-B) 81
-C) 96
-D) 121
-ANS: A
-EXP: These are squares of even numbers: 2², 4², 6², 8², so the next is 10² = 100.
-
-Q: Point P is 6 m south of point Q. Point R is 8 m east of point P. Point S is 10 m north of point R. Point T is 5 m west of point S. How far is T from Q, and in which direction?
-A) 5 m, north-west
-B) 4 m, north
-C) 5 m, north-east
-D) 3 m, east
-E) 7 m, south-east
-ANS: C
-EXP: Take Q as (0, 0). Then P is (0, −6), R is (8, −6), S is (8, 4) and T is (3, 4). T is 3 m east and 4 m north of Q, so it is √(3² + 4²) = 5 m away, towards the north-east.
-
-Q: Question: Which day of the week is it today? Statements: I. Yesterday was Sunday. II. The day after tomorrow is Wednesday.
-A) Statement I alone is sufficient, but II alone is not
-B) Statement II alone is sufficient, but I alone is not
-C) Either statement I alone or statement II alone is sufficient
-D) Both statements together are needed
-ANS: C
-EXP: From I, today is Monday. From II, tomorrow is Tuesday, so today is Monday. Each statement alone answers the question.
-
-Q: Statement: Trains often run late during the fog season. Conclusions: I. Fog affects train schedules. II. Trains should not run in winter.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
-ANS: A
-EXP: I follows directly; II is an extreme step that the statement does not support.
-
-Q: Statement: A bank has launched a mobile app that lets customers open a savings account without visiting a branch. Assumptions: I. Many customers prefer to open accounts using their mobile phones. II. All customers own smartphones.
-A) Only I is implicit
-B) Only II is implicit
-C) Both I and II are implicit
-D) Neither is implicit
-ANS: A
-EXP: The bank expects demand for mobile account opening (I). It need not assume that every customer has a smartphone (II); branches remain for others.
-
-Q: What is the angle between the hour hand and the minute hand of a clock at 4:20?
-A) 20 degrees
-B) 0 degrees
-C) 10 degrees
-D) 30 degrees
-ANS: C
-EXP: Angle = |30H - 5.5M| = |30 x 4 - 5.5 x 20| = |120 - 110| = 10 degrees.
-
-Q: Which of the following best describes the Venn diagram that represents the relationship between Women, Mothers and Doctors?
-A) Three intersecting circles
-B) Mothers wholly inside Women, with Doctors intersecting both
-C) Women wholly inside Mothers, with Doctors separate from both
-D) Mothers and Doctors both wholly inside Women
+Q: A cube painted on all faces is cut into 64 identical smaller cubes. How many small cubes have no face painted?
+A) 4
+B) 8
+C) 16
+D) 24
 ANS: B
-EXP: Every mother is a woman, so the Mothers circle lies inside the Women circle. Some doctors are mothers, some are women who are not mothers and some are men, so the Doctors circle cuts across both circles and also goes outside Women.
+EXP: Inner cubes = (n − 2)³ = 2³ = 8 for n = 4.
 
-Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Doctor : Hospital :: Teacher : ?
-A) Office
-B) School
-C) Court
-D) Farm
-ANS: B
-EXP: A doctor works in a hospital; in the same way a teacher works in a school.
-
-Q: Which Harappan city in the Rann of Kutch, inscribed as a UNESCO World Heritage Site in 2021, is noted for its elaborate system of water reservoirs?
-A) Dholavira
-B) Lothal
-C) Rakhigarhi
-D) Banawali
-ANS: A
-EXP: Dholavira, on Khadir island in Kutch, Gujarat, stored rainwater in a series of large reservoirs. A large inscription of ten Harappan signs was also found there.
-
-Q: At 6 pm, the shadow of a pole falls exactly behind a man standing facing the pole. Which direction is he facing?
-A) East
-B) West
-C) North
-D) South
-ANS: B
-EXP: In the evening the sun is in the west and shadows fall to the east. If the shadow falls behind him, the sun is in front, so he faces west.
-
-Q: Arrange the following events in chronological order: 1. Poona Pact 2. Arrival of the Simon Commission in India 3. Passing of the Government of India Act, 1935 4. Dandi March Select the correct answer using the code given below.
-A) 4-2-1-3
-B) 2-4-1-3
-C) 2-1-4-3
-D) 4-2-3-1
-ANS: B
-EXP: The Simon Commission arrived in 1928, the Dandi March was in 1930, the Poona Pact was signed in 1932 and the Government of India Act was passed in 1935.
-
-Q: Pointing to a man, Rekha says, 'He is the only son of my mother's father.' How is the man related to Rekha?
-A) Maternal uncle
-B) Brother
-C) Father
-D) Cousin
-ANS: A
-EXP: Her mother's father is her maternal grandfather; his only son is her mother's brother, Rekha's maternal uncle.
-
-Q: Pointing to a woman, Arjun said, "Her father is the only son of my father's father." How is the woman related to Arjun?
-A) Sister
-B) Cousin
-C) Aunt
-D) Mother
-ANS: A
-EXP: The only son of Arjun's father's father is Arjun's own father. So the woman's father is Arjun's father, which makes her Arjun's sister.
-
-Q: Under the "one border, one force" principle, which one of the following pairs of force and border is NOT correctly matched?
-A) Border Security Force: India-Bangladesh border
-B) Indo-Tibetan Border Police: India-China border
-C) Sashastra Seema Bal: India-Bhutan border
-D) Assam Rifles: India-Nepal border
+Q: In a row of girls, Rita is 12th from the left and Mona is 18th from the right. When they interchange their positions, Rita becomes 20th from the left. How many girls are in the row?
+A) 34
+B) 35
+C) 36
+D) 37
 ANS: D
-EXP: The India-Nepal border, like the India-Bhutan border, is guarded by the Sashastra Seema Bal. Assam Rifles guards the India-Myanmar border.
+EXP: After the interchange, Rita stands where Mona stood. So Mona's original place is 20th from the left and 18th from the right. Total = 20 + 18 − 1 = 37.
 
-Q: How many diagonals does a convex polygon with 10 sides have?
-A) 45
-B) 40
-C) 70
-D) 35
-ANS: D
-EXP: Number of diagonals = n(n − 3)/2 = 10 × 7/2 = 35.
+Q: M is the sister of N. N is the son of O. O is the wife of P. Q is the father of P. How is M related to Q?
+A) Daughter
+B) Granddaughter
+C) Niece
+D) Sister
+ANS: B
+EXP: M and N are children of O and P. Q is P's father, so M is Q's granddaughter.
 
-Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', then what is the value of 16 − 4 + 3 × 5 ÷ 2?
-A) 9
-B) 7
-C) 10
-D) 11
+Q: What is the angle between the hands of a clock at 4:00?
+A) 120°
+B) 100°
+C) 90°
+D) 150°
 ANS: A
-EXP: After replacing signs: 16 ÷ 4 × 3 − 5 + 2 = 4 × 3 − 5 + 2 = 12 − 5 + 2 = 9.
+EXP: Each hour mark is 30°, so at 4:00 the angle is 4 × 30° = 120°.
 
-Q: कथन: "भारी बारिश के कारण कल स्कूल बंद रहेंगे।" कार्यवाही: I. माता-पिता बच्चों को घर पर रखें। II. स्कूल हमेशा के लिए बंद कर दिए जाएँ।
-A) केवल I अनुसरण करता है
-B) केवल II अनुसरण करता है
-C) दोनों अनुसरण करते हैं
-D) कोई भी अनुसरण नहीं करता
+Q: Statements: M < N ≤ O = P > Q. Conclusions: I. M < P II. Q < N
+A) Only conclusion I is true
+B) Only conclusion II is true
+C) Either I or II is true
+D) Neither I nor II is true
+E) Both I and II are true
 ANS: A
-EXP: कल बच्चों को घर पर रखना उचित है; स्कूल हमेशा के लिए बंद करना अनुचित है।
+EXP: M < N ≤ O = P gives M < P. Q and N cannot be compared because the signs point in opposite directions.
 
-Q: Match List I (missile) with List II (type) and select the correct answer using the code given below. List I: P. Nag Q. Akash R. Astra S. Prithvi List II: 1. Air-to-air missile 2. Anti-tank guided missile 3. Surface-to-surface ballistic missile 4. Surface-to-air missile
-A) P-4, Q-2, R-1, S-3
-B) P-2, Q-1, R-4, S-3
-C) P-2, Q-4, R-1, S-3
-D) P-3, Q-4, R-1, S-2
-ANS: C
-EXP: Nag is an anti-tank guided missile, Akash a surface-to-air missile, Astra a beyond-visual-range air-to-air missile and Prithvi a surface-to-surface ballistic missile.
-
-Q: If 5 March 2024 was a Tuesday, what day of the week was 5 March 2025?
-A) Tuesday
-B) Wednesday
-C) Thursday
-D) Monday
-ANS: B
-EXP: From 5 March 2024 to 5 March 2025 there are 365 days, because 29 February 2024 falls before 5 March 2024. 365 days is 52 weeks and 1 odd day, so the day moves on by one to Wednesday.
-
-Q: Find the next term: Z, X, U, Q, ?
-A) M
-B) N
-C) K
-D) L
+Q: Find the odd one out: Pistol, Rifle, Revolver, Helmet
+A) Pistol
+B) Rifle
+C) Revolver
+D) Helmet
 ANS: D
-EXP: The gaps are −2, −3, −4, so the next is −5: Q (17) − 5 = L (12).
+EXP: The others are firearms; a helmet is protective gear.
 
-Q: Select the option that gives the order in which the given words will appear in an English dictionary. 1. Precise 2. Preach 3. Predict 4. Precept 5. Precede
-A) 2, 4, 5, 1, 3
-B) 2, 5, 4, 1, 3
-C) 5, 2, 4, 1, 3
-D) 2, 5, 1, 4, 3
-ANS: B
-EXP: All begin with PRE. The fourth letters are A (Preach), C (Precede, Precept, Precise) and D (Predict). Among the C words, the fifth letters E, E, I and then sixth letters D (Precede) and P (Precept) give Precede, Precept, Precise. The order is Preach, Precede, Precept, Precise, Predict, that is 2, 5, 4, 1, 3.
+Q: पाँच मित्रों A, B, C, D और E में, B, D से लंबा है परंतु E से छोटा है। A, E से लंबा है। C, D से छोटा है। लंबाई में दूसरा सबसे लंबा मित्र कौन है?
+A) E
+B) B
+C) A
+D) D
+ANS: A
+EXP: दिए गए कथनों से क्रम बनता है: A > E > B > D > C। अतः दूसरा सबसे लंबा E है।
 
-Q: Select the number that is related to the third number in the same way as the second number is related to the first number. 5 : 130 :: 8 : ?
-A) 512
-B) 504
-C) 520
-D) 528
+Q: Two friends started a food-delivery app with equal shares. Two years later, one of them works on it full-time and has raised all the funding; the other has kept a full-time job elsewhere and gives a few hours a week. Before a new investor comes in, the full-time founder asks for a larger share. What is the main issue in this situation?
+A) Whether the app should move into grocery delivery
+B) Whether the investor's valuation is too low
+C) How ownership should reflect each founder's actual and future contribution
+D) Which of the two founders is the better friend
 ANS: C
-EXP: 5³ + 5 = 125 + 5 = 130, so 8³ + 8 = 512 + 8 = 520.
+EXP: The dispute is about equity versus contribution: equal shares were set when both were expected to contribute equally, and that is no longer true. The other options are about strategy, valuation or friendship, which the case does not raise.
 
-Q: In a certain code language, "rain feeds green fields" is written as "mo ka ti ru", "green trees need rain" is written as "ti zo ka pe", and "fields need clean water" is written as "pe ru lu fa". What is the code for "trees"?
-A) pe
-B) ka
-C) ti
-D) mo
-E) zo
-ANS: E
-EXP: "rain" and "green" are common to the first two sentences (ka and ti), and "need" is common to the second and third (pe). The only code left in the second sentence is zo, so "trees" is zo.
-
-Q: The city council banned single-use plastic bags in 2022. Within a year, the number of plastic bags found in the city's drains fell by 60%. The council has credited the ban for the improvement. Critics point out that in the same year the city also launched door-to-door waste collection and began fining shops that dumped waste into drains. They argue that the fall cannot be put down to the ban alone.  Which of the following, if true, most weakens the council's claim?
-A) The ban was widely publicised
-B) Other kinds of waste in the drains, such as bottles and food packets, also fell by about 60% that year
-C) Some shops ignored the ban
-D) The drains were cleaned in 2021
-ANS: B
-EXP: If all waste fell by the same proportion, a general improvement (collection and fines) is more likely than a bag-specific ban.
-
-Q: Select the number that will come next in the series. 3, 7, 15, 31, 63, ?
-A) 125
-B) 126
-C) 127
-D) 129
-ANS: C
-EXP: Each term is double the previous term plus 1: 3 × 2 + 1 = 7, 7 × 2 + 1 = 15, and so on. So 63 × 2 + 1 = 127.
-
-Q: In a row of boys, Mohan is 12th from the left end and 17th from the right end. How many boys are there in the row?
-A) 29
-B) 27
-C) 30
-D) 28
+Q: Several parents complain to Mr. Fernandes, a school principal, that a popular mathematics teacher gives paid private tuition to students of her own class, which school rules forbid, and that she awards higher internal marks to those students. The teacher's results have been among the best in the school.  What should Mr. Fernandes do first?
+A) Dismiss the teacher at once to send a strong message
+B) Ignore the complaints because the teacher's results are excellent
+C) Announce the complaint in the staff meeting and ask other teachers for their views
+D) Check the facts by reviewing the internal marks and speaking to the teacher, and then act as the rules require
 ANS: D
-EXP: Total = position from left + position from right − 1 = 12 + 17 − 1 = 28.
+EXP: The complaints allege both a rule violation and unfair marking, but they are not yet established. A fair first step is to verify: compare internal marks of tuition and non-tuition students and hear the teacher. Action under the rules can then follow. Dismissing at once denies a fair hearing; ignoring the complaint condones a possible breach; discussing it publicly harms the teacher's reputation before the facts are known.
 
-Q: विषम अक्षर-समूह चुनिए।
-A) CEG
-B) JLN
-C) PRT
-D) UWZ
-ANS: D
-EXP: बाकी समूहों में अक्षर हर बार 2 आगे बढ़ते हैं; UWZ में दूसरा अंतर 3 है।
-
-Q: Five friends P, Q, R, S and T are sitting in a row facing north. R is in the middle. P is at the extreme left. T is to the immediate right of R. Q is not next to P. Who is sitting second from the left?
-A) Q
-B) S
-C) T
-D) R
-ANS: B
-EXP: The seats from the left are 1 to 5. P is in seat 1, R in seat 3 and T in seat 4. Q and S take seats 2 and 5; Q is not next to P, so Q is in seat 5 and S in seat 2.
-
-Q: Statement: A large number of applicants for the junior engineer post this year hold postgraduate degrees. Conclusions: I. The post requires a postgraduate degree. II. Applicants without a postgraduate degree will not be selected.
+Q: Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: No cup is a plate. All plates are spoons. Conclusions: I. Some spoons are not cups. II. No spoon is a cup.
 A) Only conclusion I follows
 B) Only conclusion II follows
-C) Neither I nor II follows
-D) Both I and II follow
-ANS: C
-EXP: Many applicants having a postgraduate degree says nothing about the post's requirement or the selection rule, so neither conclusion follows.
-
-Q: Select the option that is related to the third term in the same way as the second term is related to the first term. Doctor : Hospital :: Teacher : ?
-A) Student
-B) Book
-C) School
-D) Lesson
-ANS: C
-EXP: A doctor works in a hospital; in the same way a teacher works in a school.
-
-Q: Statements: No apple is a mango. Some mangoes are bananas. Conclusions: I. Some bananas are not apples. II. No banana is an apple.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
+C) Both conclusions I and II follow
+D) Neither conclusion I nor II follows
 ANS: A
-EXP: The bananas that are mangoes cannot be apples; other bananas may be.
+EXP: The spoons that are plates cannot be cups, because no plate is a cup, so I follows. Spoons that are not plates may still be cups, so II does not follow.
+
+Q: Arrange in dictionary order: 1. Gaze 2. Gauge 3. Gather 4. Garden
+A) 4, 3, 2, 1
+B) 3, 4, 2, 1
+C) 4, 2, 3, 1
+D) 2, 4, 3, 1
+ANS: A
+EXP: Garden (gar), Gather (gat), Gauge (gau), Gaze (gaz).
+
+Q: Which arrangement of circles best represents the classes Mammals, Whales and Fishes?
+A) The Whales circle lies inside the Mammals circle, and the Fishes circle is separate from both
+B) All three circles are separate from one another
+C) The Whales circle overlaps both the Mammals circle and the Fishes circle
+D) The Mammals circle lies inside the Fishes circle, and the Whales circle lies inside the Mammals circle
+ANS: A
+EXP: Every whale is a mammal, so Whales lie inside Mammals. No fish is a mammal, so Fishes are separate.
+
+Q: शृंखला में प्रश्नचिह्न (?) के स्थान पर क्या आएगा?<br>2B, 4D, 8F, 16H, ?
+A) 32J
+B) 32I
+C) 24J
+D) 30J
+ANS: A
+EXP: संख्याएँ हर बार दोगुनी होती हैं (16 × 2 = 32) और अक्षर दो-दो स्थान आगे बढ़ते हैं (H के बाद J)।
+
+Q: Pointing to a man, Riya said, "He is the son of my paternal grandfather's only son." How is the man related to Riya?
+A) Father
+B) Uncle
+C) Cousin
+D) Brother
+ANS: D
+EXP: Riya's paternal grandfather's only son is Riya's father. The son of Riya's father is Riya's brother.
+
+Q: Seven people A, B, C, D, E, F and G sit in a row, all facing north. D sits at one end of the row. B sits third to the right of D. Exactly two people sit between B and F. C sits immediately to the left of E. A does not sit next to B. G sits somewhere to the right of E.  How many people sit between C and A?
+A) Two
+B) Four
+C) One
+D) Three
+ANS: D
+EXP: B is third to the right of D, so D must be at the left end (position 1) and B at position 4. F is three places from B, so F is at 7. C and E take positions 2–3 or 5–6. If C, E are at 5–6, A and G are at 2–3, but G must be right of E — impossible. So C = 2, E = 3; A cannot be next to B, so A = 6 and G = 5. Order: D C E B G A F. Between C (2) and A (6) sit E, B and G — three people.
+
+Q: Which diagram best represents: Fruits, Mangoes, Apples?
+A) Fruits inside Mangoes
+B) Three separate circles
+C) Apples inside Mangoes
+D) Mangoes and Apples as separate circles, both inside Fruits
+ANS: D
+EXP: Mangoes and apples are both fruits but different from each other.
+
+Q: Statement: The state government has decided to open 100 new primary health centres in tribal districts. Conclusions: I. Health facilities in tribal districts need to be improved. II. There are no doctors in tribal districts. Which conclusion follows?
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both conclusions follow
+D) Neither conclusion follows
+ANS: A
+EXP: Opening new centres implies the government sees a need for better health facilities. Nothing says there are no doctors at all, so II does not follow.
+
+Q: In a certain code, ROAD is written as ILZW. How will FAST be written in that code?
+A) UZHG
+B) GBTU
+C) UZGH
+D) TZHG
+ANS: A
+EXP: Each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y, ...): R→I, O→L, A→Z, D→W. So F→U, A→Z, S→H, T→G, giving UZHG.
+
+Q: Find the odd one out: 2, 3, 5, 9, 11
+A) 2
+B) 3
+C) 9
+D) 11
+ANS: C
+EXP: 2, 3, 5 and 11 are prime; 9 = 3 × 3 is not.
+
+Q: Assertion (A): A fuse wire is made of a material with a low melting point. Reason (R): A fuse is connected in parallel with the appliance it protects. Which is correct?
+A) Both A and R are true, and R explains A
+B) Both A and R are true, but R does not explain A
+C) A is true but R is false
+D) A is false but R is true
+ANS: C
+EXP: A fuse must melt quickly when excess current flows, so a low melting point is needed (A true). It is connected in series with the circuit so that melting breaks the current path (R false).
+
+Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Thermometer : Temperature :: Barometer : ?
+A) Humidity
+B) Wind speed
+C) Atmospheric pressure
+D) Rainfall
+ANS: C
+EXP: A thermometer measures temperature, and a barometer measures atmospheric pressure.
+
+Q: Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some bags are books. Which conclusion follows?
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both conclusions follow
+D) Neither conclusion follows
+ANS: B
+EXP: "Some books are bags" can be reversed to "some bags are books", so II follows. The bags that are books need not be pens, so I does not follow.
+
+Q: In a certain code, "A + B" means A is the father of B and "A − B" means A is the sister of B. If P + Q − R, how is R related to P?
+A) Son
+B) Daughter
+C) Child (son or daughter)
+D) Nephew
+ANS: C
+EXP: P is the father of Q, and Q is the sister of R, so R is P's child. R's gender is not given.
+
+Q: If the English alphabet is written in reverse order (Z to A), which letter will be 7th to the right of the 10th letter from the left?
+A) I
+B) K
+C) J
+D) P
+ANS: C
+EXP: In reverse order, the nth letter from the left is the (27 − n)th letter of the normal alphabet. 7th to the right of the 10th letter is the 17th letter from the left: 27 − 17 = 10, i.e. J.
+
+Q: Five friends Amit, Bhanu, Chaya, Dinesh and Esther live on different floors, numbered 1 (lowest) to 5 (top), of a building. Chaya lives above Bhanu but below Esther. Amit lives on an odd-numbered floor, and Dinesh lives on the floor immediately above Amit. Bhanu does not live on floor 1. Who lives on floor 3?
+A) Chaya
+B) Bhanu
+C) Dinesh
+D) Amit
+ANS: B
+EXP: Amit and Dinesh must take two adjacent floors with Amit on the odd one, and Bhanu, Chaya and Esther must go up in that order. The only fit is Amit 1, Dinesh 2, Bhanu 3, Chaya 4, Esther 5.
+
+Q: Statements: All tickets are passes. All passes are cards. Conclusions: I. All tickets are cards. II. Some cards are tickets.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both conclusions I and II follow
+D) Neither conclusion I nor II follows
+ANS: C
+EXP: Tickets lie inside passes, which lie inside cards, so all tickets are cards. Since every ticket is a card, some cards are certainly tickets. Both follow.
+
+Q: Four boxes P, Q, R and S weigh 10 kg, 20 kg, 30 kg and 40 kg, not necessarily in that order. P is heavier than Q, Q is not the lightest box, S is heavier than R, and R and S together weigh 50 kg. Which box weighs 30 kg?
+A) P
+B) Q
+C) R
+D) S
+ANS: A
+EXP: R + S = 50 with S heavier means R = 10 and S = 40, or R = 20 and S = 30. In the second case P and Q would be 10 and 40, making either Q lightest or Q heavier than P. So R = 10, S = 40, and P = 30, Q = 20.
+
+Q: In a certain code, "A + B" means A is the father of B, "A − B" means A is the sister of B, "A × B" means A is the wife of B and "A ÷ B" means A is the son of B. If T ÷ P × K + R − S, how is R related to T?
+A) Mother
+B) Cousin
+C) Daughter
+D) Aunt
+E) Sister
+ANS: E
+EXP: T is the son of P, P is the wife of K, and K is the father of R, so T and R are children of the same parents. R is the sister of S, so R is female and is T's sister.
 

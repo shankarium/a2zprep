@@ -1,84 +1,83 @@
 # KLSI bank model paper 3: Reasoning (10)
 
-Q: Find the next term in the series: AB, DF, HK, MQ, ?
-A) RW
-B) SX
-C) SW
-D) TX
-ANS: B
-EXP: First letters move +3, +4, +5, +6 (A, D, H, M, S). Second letters move +4, +5, +6, +7 (B, F, K, Q, X). The next term is SX.
-
-Q: Sita starts from her house and walks 12 m north. She turns right and walks 9 m, then turns right again and walks 4 m. Finally she turns left and walks 6 m. How far and in which direction is she now from her house?
-A) 15 m, north-east
-B) 17 m, north-west
-C) 13 m, east
-D) 17 m, north-east
+Q: A, B का भाई है। B, C की बहन है। C, D का पिता है। A का D से क्या संबंध है?
+A) मामा
+B) पिता
+C) भाई
+D) चाचा
 ANS: D
-EXP: Take the house as (0, 0). North 12 → (0, 12); right (east) 9 → (9, 12); right (south) 4 → (9, 8); left from facing south is east, 6 → (15, 8). Distance = √(15² + 8²) = √289 = 17 m, towards the north-east.
+EXP: A, B और C भाई-बहन हैं, और C, D का पिता है; अतः A, D के पिता का भाई अर्थात चाचा है।
 
-Q: In a certain code language, MARKET is written as NZSJFS. How is BRANCH written in that code language?
-A) ASZMBG
-B) CSBODI
-C) CQBMDG
-D) CQBODG
-E) DQCMEG
-ANS: C
-EXP: The letters are moved alternately one step forward and one step back: M+1 = N, A−1 = Z, R+1 = S, K−1 = J, E+1 = F, T−1 = S. So B→C, R→Q, A→B, N→M, C→D, H→G, giving CQBMDG.
-
-Q: Find the next number in the series: 29, 36, 43, 50, ?
-A) 71
-B) 50
-C) 57
-D) 64
-ANS: C
-EXP: The series increases by a constant difference of 7; next term = 50 + 7 = 57.
-
-Q: Which of the following Fundamental Rights are available to foreigners as well as to citizens of India? 1. Equality before the law (Article 14) 2. Protection of the freedoms of speech, assembly, movement and so on (Article 19) 3. Protection of life and personal liberty (Article 21) Select the correct answer using the code given below.
-A) 1 and 2 only
-B) 2 and 3 only
-C) 1 and 3 only
-D) 1, 2 and 3
-ANS: C
-EXP: Articles 14 and 21 apply to "any person", so foreigners are covered. The freedoms of Article 19 are available only to citizens.
-
-Q: Which of the following most strengthens the claim that a new teaching method improves learning?
-A) Students taught by the method scored higher than a similar group taught the old way, with the same tests.
-B) Teachers enjoyed using the method.
-C) The method was invented by a famous professor.
-D) The schools using it are in cities.
-E) The method uses tablets.
+Q: Find the next term: 3, 8, 15, 24, 35, ?
+A) 48
+B) 46
+C) 49
+D) 50
 ANS: A
-EXP: A fair comparison with a control group is the strongest support.
+EXP: The terms are n^2 − 1 for n = 2, 3, 4, 5, 6: 3, 8, 15, 24, 35. Next is 7^2 − 1 = 48. The differences 5, 7, 9, 11 confirm it: 35 + 13 = 48.
 
-Q: 15 August 1947 fell on which day of the week?
-A) Thursday
-B) Friday
-C) Saturday
-D) Sunday
-ANS: B
-EXP: India became independent on Friday, 15 August 1947.
+Q: Statements: All managers are graduates. No graduate is unemployed. Conclusion: No manager is unemployed. Does the conclusion follow?
+A) Yes, definitely
+B) No, it does not follow
+C) It follows only if some managers are graduates
+D) Cannot be decided
+ANS: A
+EXP: Managers are inside graduates, and graduates do not overlap with the unemployed, so no manager is unemployed.
 
-Q: Pen : Writer :: Brush : ?
-A) Paint
-B) Painter
-C) Canvas
-D) Colour
-ANS: B
-EXP: Tool : person who uses it.
+Q: In a group of 60 students, 35 like cricket, 30 like football and 10 like both. How many like neither?
+A) 15
+B) 10
+C) 5
+D) 20
+ANS: C
+EXP: Cricket or football = 35 + 30 − 10 = 55, so 60 − 55 = 5 like neither.
 
-Q: Ramesh's father is the only son of Mohan's father. How is Mohan related to Ramesh?
-A) Uncle
+Q: In the question below, a relationship between different elements is shown in the statement. Read it and decide which of the conclusions are definitely true. Statement: P < R ≤ S = T ≥ U > V Conclusions: I. T > U   II. T = U
+A) Only conclusion I is true
+B) Only conclusion II is true
+C) Either conclusion I or II is true
+D) Neither conclusion I nor II is true
+E) Both conclusions I and II are true
+ANS: C
+EXP: The statement gives T ≥ U. Neither T > U nor T = U is certain alone, but one of them must hold, so either I or II is true.
+
+Q: "Stagflation" describes an economy that has:
+A) fast growth with falling prices
+B) a continuous fall in the general price level
+C) prices rising by more than 50% a month
+D) slow or stagnant growth and high unemployment together with high inflation
+ANS: D
+EXP: Stagflation combines stagnation and inflation, as seen in many countries after the oil shocks of the 1970s. A falling price level is deflation, and extremely fast price rise is hyperinflation.
+
+Q: Select the related word: Wheat : Flour :: Milk : ?
+A) Glass
+B) Cow
+C) Curd
+D) Tea
+ANS: C
+EXP: Flour is made from wheat; curd is made from milk.
+
+Q: Pointing to a young man, Arjun said, "His mother is the only daughter of my mother." How is Arjun related to the young man?
+A) Maternal uncle
 B) Father
 C) Brother
 D) Grandfather
-ANS: B
-EXP: The only son of Mohan's father is Mohan himself, and he is Ramesh's father.
+ANS: A
+EXP: The only daughter of Arjun's mother is Arjun's sister (Arjun is male, so it cannot be Arjun himself). The young man's mother is Arjun's sister, so Arjun is his mother's brother, i.e. his maternal uncle.
 
-Q: If A means '÷', B means '×', C means '+' and D means '−', what is the value of 36 A 4 B 3 C 10 D 7?
-A) 24
-B) 30
-C) 27
-D) 33
-ANS: B
-EXP: The expression becomes 36 ÷ 4 × 3 + 10 − 7 = 9 × 3 + 10 − 7 = 27 + 10 − 7 = 30.
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits opposite F?
+A) E
+B) H
+C) D
+D) B
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Opposite F (2nd seat) is E (6th seat).
+
+Q: Find the next number in the series: 4, 7, 13, 25, 49, ?
+A) 73
+B) 85
+C) 97
+D) 98
+ANS: C
+EXP: The differences are 3, 6, 12, 24, so each difference doubles. The next difference is 48, and 49 + 48 = 97. (Another way: each number is double the previous one minus 1.)
 

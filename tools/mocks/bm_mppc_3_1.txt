@@ -1,163 +1,166 @@
 # MPPC bank model paper 3: Reasoning (20)
 
-Q: Statements: No river is a pond. All ponds are lakes. Conclusions: I. No pond is a river. II. Some lakes are rivers.
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
+Q: Find the next term: 3, 8, 15, 24, 35, ?
+A) 48
+B) 46
+C) 49
+D) 50
 ANS: A
-EXP: "No river is a pond" converts to "No pond is a river", so I follows. Nothing links lakes definitely with rivers, so II does not follow.
+EXP: The terms are n^2 − 1 for n = 2, 3, 4, 5, 6: 3, 8, 15, 24, 35. Next is 7^2 − 1 = 48. The differences 5, 7, 9, 11 confirm it: 35 + 13 = 48.
 
-Q: The city council banned single-use plastic bags in 2022. Within a year, the number of plastic bags found in the city's drains fell by 60%. The council has credited the ban for the improvement. Critics point out that in the same year the city also launched door-to-door waste collection and began fining shops that dumped waste into drains. They argue that the fall cannot be put down to the ban alone.  Which of the following, if true, most weakens the council's claim?
-A) The ban was widely publicised
-B) Other kinds of waste in the drains, such as bottles and food packets, also fell by about 60% that year
-C) Some shops ignored the ban
-D) The drains were cleaned in 2021
+Q: Six people A, B, C, D, E and F were born in different years: 1990, 1993, 1996, 1999, 2002 and 2005. Ages are calculated as on 2025 (birth year subtracted from 2025). • B was born in 1999. • The age difference between B and D is 6 years. • E is older than B but younger than D. • A's age is a multiple of 5. • F is younger than C. • C is not the oldest.  What is the sum of the ages of A and C in 2025?
+A) 55
+B) 58
+C) 61
+D) 49
+E) 52
 ANS: B
-EXP: If all waste fell by the same proportion, a general improvement (collection and fines) is more likely than a bag-specific ban.
+EXP: A was born in 1990 (age 35) and C in 2002 (age 23). Sum = 58.
 
-Q: In a queue, R is 5th from the front and 2nd from the back. How many people are in the queue if R is counted once?
-A) 10
-B) 8
-C) 7
+Q: A triangle has two straight lines drawn from its top vertex to its base, dividing it into three smaller triangles side by side. How many triangles are there in the figure in all?
+A) 3
+B) 4
+C) 5
 D) 6
 ANS: D
-EXP: Total = position from front + position from back − 1 = 5 + 2 − 1 = 6. R is counted in both positions, so subtract 1 once.
+EXP: There are 3 single triangles, 2 made of two adjacent pieces and 1 made of all three: 3 + 2 + 1 = 6.
 
-Q: In a row of 40 students, Kiran is 14th from the left end and Aman is 17th from the right end. How many students sit between Kiran and Aman?
-A) 10
-B) 7
-C) 8
-D) 9
-E) 11
-ANS: D
-EXP: Aman's position from the left = 40 − 17 + 1 = 24. Students between positions 14 and 24 = 24 − 14 − 1 = 9.
-
-Q: Find the odd one out: 64, 125, 144, 216
-A) 64
-B) 125
-C) 144
-D) 216
-ANS: C
-EXP: 64 = 4³, 125 = 5³ and 216 = 6³ are perfect cubes. 144 = 12² is a perfect square but not a cube.
-
-Q: A is taller than B but shorter than C. D is taller than C. E is shorter than B. Who is in the middle by height?
-A) A
-B) B
-C) C
-D) E
-ANS: A
-EXP: D > C > A > B > E, so A is third.
-
-Q: एक पंक्ति में राम बाएँ छोर से 12वें स्थान पर और श्याम दाएँ छोर से 15वें स्थान पर है। राम, श्याम के बाईं ओर है और दोनों के बीच 6 व्यक्ति हैं। पंक्ति में कुल कितने व्यक्ति हैं?
-A) 31
-B) 32
-C) 34
-D) 33
-ANS: D
-EXP: श्याम का स्थान बाएँ से = 12 + 6 + 1 = 19वाँ। कुल व्यक्ति = बाएँ से स्थान + दाएँ से स्थान − 1 = 19 + 15 − 1 = 33।
-
-Q: Select the option that is related to the third number in the same way as the second number is related to the first number. 4 : 64 :: 6 : ?
-A) 36
-B) 196
-C) 216
-D) 256
-ANS: C
-EXP: 4³ = 64, so 6³ = 216.
-
-Q: यदि '+' का अर्थ '÷', '−' का अर्थ '×', '×' का अर्थ '+' और '÷' का अर्थ '−' हो, तो निम्नलिखित व्यंजक का मान क्या होगा?<br>36 + 4 − 5 × 12 ÷ 7
-A) 50
-B) 45
-C) 55
-D) 40
-ANS: A
-EXP: चिह्न बदलने पर व्यंजक 36 ÷ 4 × 5 + 12 − 7 बनता है। = 9 × 5 + 12 − 7 = 45 + 12 − 7 = 50।
-
-Q: In a board game, a player throws two fair dice and wins a bonus if the larger of the two numbers shown is at least 5. What is the probability of winning the bonus?
-A) 5/9
-B) 1/3
-C) 4/9
-D) 2/3
-ANS: A
-EXP: The bonus is missed only if both dice show 4 or less, with probability (4/6)² = 4/9. So the probability of the bonus is 1 − 4/9 = 5/9.
-
-Q: विषम संख्या चुनिए: 14, 21, 35, 46, 56
-A) 21
-B) 35
-C) 46
-D) 56
-ANS: C
-EXP: बाकी सभी 7 के गुणज हैं; 46 नहीं है।
-
-Q: Select the number that does not belong to the group.
-A) 125
-B) 216
-C) 400
-D) 343
-ANS: C
-EXP: 125, 216 and 343 are perfect cubes (5³, 6³ and 7³). 400 is not a cube; it is a perfect square (20²).
-
-Q: Consider the following statements about the RBI's monetary policy decision of December 2026: 1. The Monetary Policy Committee raised the repo rate by a 5 to 1 vote. 2. The RBI raised its projection of GDP growth for 2026-27 to 7.5%. 3. The policy stance was changed to "accommodative". Which of the statements given above is/are correct?
-A) 1 only
-B) 1 and 2 only
-C) 2 and 3 only
-D) 1, 2 and 3
+Q: What is the next term in the series 3, 8, 15, 24, 35, ?
+A) 46
+B) 48
+C) 49
+D) 50
 ANS: B
-EXP: The MPC raised the repo rate by 50 basis points to 6% by a 5 to 1 vote and kept its stance at "calibrated tightening", so statement 3 is wrong. It also raised its CPI inflation projection to 5.3%.
+EXP: The terms are n² − 1 for n = 2, 3, 4, 5, 6: 3, 8, 15, 24, 35. The next is 7² − 1 = 48. (Differences 5, 7, 9, 11, 13 give the same answer.)
 
-Q: Criterion-referenced evaluation compares a student’s performance with…
-A) last year’s toppers
-B) the class average
-C) a fixed standard
-D) other students
+Q: Meera leads a 12-member sales team. The company has said that next year only 10 positions will remain in her team, and she must recommend two people to be moved to other departments. Arjun and Neha have the lowest sales this year. Neha joined only four months ago and her sales have risen every month. Kabir, a senior member, has average sales but trains every new joiner.  What is the most appropriate basis for Meera's recommendation?
+A) The two lowest annual sales figures, without exception
+B) Seniority, so that the most recent joiners are moved
+C) A documented mix of performance trend, total contribution to the team and fit with other departments
+D) Drawing lots, to avoid any accusation of bias
 ANS: C
-EXP: Norm-referenced compares with the group.
+EXP: Raw annual sales would unfairly penalise Neha, who has had only four months and is improving; seniority ignores performance; lots ignore merit. A documented, multi-factor basis is fair and defensible.
 
-Q: Pointing to a man, Rekha says, 'He is the only son of my mother's father.' How is the man related to Rekha?
-A) Maternal uncle
-B) Brother
-C) Father
-D) Cousin
+Q: In how many distinct ways can the six letters G, A, T, E, G, A be arranged in a row?
+A) 180
+B) 360
+C) 720
+D) 90
 ANS: A
-EXP: Her mother's father is her maternal grandfather; his only son is her mother's brother, Rekha's maternal uncle.
+EXP: Six letters with G repeated twice and A repeated twice give 6!/(2! × 2!) = 720/4 = 180 arrangements.
 
-Q: Statement: P ≥ Q > R = S ≤ T < U Conclusions: I. P > S   II. U > S
-A) Only I follows
-B) Only II follows
-C) Both follow
-D) Neither follows
+Q: Two numbers are in the ratio 3 : 5. If 9 is subtracted from each, the new numbers are in the ratio 12 : 23. What is the smaller number?
+A) 27
+B) 39
+C) 33
+D) 55
 ANS: C
-EXP: P ≥ Q > R = S gives P > S. S ≤ T < U gives S < U.
+EXP: Let the numbers be 3k and 5k. Then (3k − 9)/(5k − 9) = 12/23, so 23(3k − 9) = 12(5k − 9): 69k − 207 = 60k − 108, giving 9k = 99 and k = 11. The smaller number is 3 × 11 = 33 (the larger is 55).
 
-Q: Ramesh's father is the only son of Mohan's father. How is Mohan related to Ramesh?
-A) Uncle
-B) Father
-C) Brother
-D) Grandfather
+Q: Five boxes V, W, X, Y and Z are kept one above another (position 1 is the bottom). X is at the top. Two boxes are kept between X and W. Y is kept below W. V is kept immediately above Z.  Which box is in the middle?
+A) Z
+B) W
+C) V
+D) Y
+ANS: A
+EXP: X is 5th; W is 2nd (two boxes between). Y below W is 1st. Z and V take 3rd and 4th with V just above Z. Bottom to top: Y, W, Z, V, X.
+
+Q: ACE : FHJ :: BDF : ?
+A) FHJ
+B) GHJ
+C) GIK
+D) HJL
+ANS: C
+EXP: Each letter moves 5 places forward: A→F, C→H, E→J. Apply to BDF: B→G, D→I, F→K = GIK.
+
+Q: Five constables A, B, C, D and E are posted at five check-posts numbered 1 to 5 in a straight line, one at each post. C is at post 3. Neither A nor B is at a post next to C's post. A is at a lower-numbered post than B. D is not at post 4. Who is at post 4?
+A) E
+B) D
+C) B
+D) A
+ANS: A
+EXP: Posts next to C (post 3) are 2 and 4, so A and B must be at posts 1 and 5. Since A's post number is lower, A is at 1 and B at 5. Posts 2 and 4 remain for D and E; D is not at 4, so D is at 2 and E is at 4.
+
+Q: Six lectures P, Q, R, S, T and U are held from Monday to Saturday, one each day. P is on Wednesday. R is held on the day immediately before Q. S is held on a later day than Q. T is held on the day immediately before U. U is not held on a day next to P's day. S is not held on Saturday.  If the condition "S is not held on Saturday" were removed, how many valid schedules would there be?
+A) 1
+B) 4
+C) 3
+D) 2
+ANS: D
+EXP: With R–Q on Mon–Tue: T–U on Thu–Fri with S Sat, or T–U on Fri–Sat with S Thu: 2 schedules. With R–Q on Thu–Fri: S Sat, T–U must be Mon–Tue, but then U (Tue) is next to P (Wed), not allowed. Total 2.
+
+Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: K > L ≥ M = N < O ≤ P Conclusions: I. P > M   II. K < O
+A) Only I is true
+B) Only II is true
+C) Either I or II is true
+D) Neither I nor II is true
+E) Both I and II are true
+ANS: A
+EXP: P ≥ O > N = M gives P > M, so I is true. K > L ≥ M = N < O gives no relation between K and O, so II is not definite. Only I is true.
+
+Q: Find the next number: 1, 1, 2, 3, 5, 8, 13, ?
+A) 18
+B) 20
+C) 21
+D) 26
+ANS: C
+EXP: Each term is the sum of the previous two (Fibonacci): 8 + 13 = 21.
+
+Q: Select the odd one out.
+A) Rupee
+B) Dollar
+C) Yen
+D) Kilogram
+ANS: D
+EXP: Rupee, dollar and yen are currencies; kilogram is a unit of mass.
+
+Q: A café owner says, "Since we started playing music, our sales have risen by 20%, so music increases sales." Which statement, if true, most weakens this?
+A) Customers say they like the music
+B) The café also cut its prices by 15% in the same month
+C) Many cafés play music
+D) Sales of tea rose more than sales of coffee
 ANS: B
-EXP: The only son of Mohan's father is Mohan himself, and he is Ramesh's father.
+EXP: A price cut in the same period is another likely cause of higher sales, so the music may not be the reason.
 
-Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', what is the value of 8 + 3 − 6 × 2 ÷ 5?
-A) 7
-B) 9
-C) 11
-D) 13
-ANS: A
-EXP: Replacing the signs gives 8 × 3 ÷ 6 − 2 + 5. Then 8 × 3 = 24, 24 ÷ 6 = 4, and 4 − 2 + 5 = 7.
+Q: Which one of the following pairs of folk dance and State is NOT correctly matched?
+A) Bihu: Assam
+B) Garba: Gujarat
+C) Lavani: Maharashtra
+D) Ghoomar: Punjab
+ANS: D
+EXP: Ghoomar is a folk dance of Rajasthan. Bihu belongs to Assam, Garba to Gujarat and Lavani to Maharashtra.
 
-Q: Six people P, Q, R, S, T and U sit around a round table facing the centre. P is opposite S. Q is to the immediate left of P. R is to the immediate left of S. Who is opposite Q?
-A) R
-B) S
-C) T
+Q: Find the odd one out: Debit, Credit, Ledger, Rainbow
+A) Debit
+B) Credit
+C) Ledger
+D) Rainbow
+ANS: D
+EXP: Debit, credit and ledger are accounting terms; rainbow is not.
+
+Q: Study the arrangement below and answer the question. 7 G # 3 K M @ 9 P 2 & D Y 5 % T 8 R $ 4 B * J 6 How many symbols in the arrangement are immediately followed by a number?
+A) One
+B) Two
+C) Four
+D) Three
+E) None
+ANS: D
+EXP: The pairs are # 3, @ 9 and $ 4. The other symbols are followed by letters (& D, % T, * J), so the answer is three.
+
+Q: Which letter of the English alphabet is eighth to the right of the 15th letter from the left end?
+A) V
+B) W
+C) X
 D) U
-ANS: A
-EXP: Place P at seat 1, so S is at 4. Facing the centre, P's immediate left is seat 2, so Q is at 2; S's immediate left is seat 5, so R is at 5. Seat 2 is opposite seat 5, so R is opposite Q.
-
-Q: Find the next term of the series: 5, 11, 23, 47, 95, ____
-A) 189
-B) 191
-C) 190
-D) 193
+E) Y
 ANS: B
-EXP: Each term is twice the previous term plus 1: 95 × 2 + 1 = 191.
+EXP: The 15th letter from the left is O. Eighth to its right is the (15 + 8) = 23rd letter, W.
+
+Q: If 1 January 2025 was a Wednesday, what day of the week was 1 March 2025?
+A) Friday
+B) Saturday
+C) Sunday
+D) Thursday
+ANS: B
+EXP: January (31) + February (28) = 59 days later. 59 = 8 weeks + 3 days, so Wednesday + 3 = Saturday.
 

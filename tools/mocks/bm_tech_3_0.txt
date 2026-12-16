@@ -1,206 +1,205 @@
 # TECH bank model paper 3: Mathematics (25)
 
-Q: ₹15,000 is lent in two parts, one at 6% and the other at 9% simple interest per annum. The total interest for one year is ₹1,170. How much was lent at 6%?
-A) ₹5,000
-B) ₹9,000
-C) ₹7,500
-D) ₹6,000
-ANS: D
-EXP: Let ₹x be lent at 6%. Then 0.06x + 0.09(15,000 − x) = 1,170, i.e. 1,350 − 0.03x = 1,170, so 0.03x = 180 and x = ₹6,000 (and ₹9,000 at 9%).
-
-Q: Find the missing number: 3, 8, 18, 38, 78, ?
-A) 158
-B) 156
-C) 148
-D) 160
+Q: A tank normally fills in 9 hours, but a leak makes it take 12 hours. How long would the leak take to empty the full tank?
+A) 36 hours
+B) 27 hours
+C) 21 hours
+D) 30 hours
 ANS: A
-EXP: Each term is double the previous plus 2.
+EXP: Leak time = 9 × 12 ÷ (12 − 9) = 36 hours.
 
-Q: What should come in place of the question mark? √1296 × 5 − 11² + 64 ÷ 8 = ?
-A) 57
-B) 61
-C) 63
-D) 71
-E) 67
+Q: A thief escapes in a car at 40 km/h. Police set off in pursuit 30 minutes later at 50 km/h along the same road. How long after the police start will they catch the thief?
+A) 1.5 hours
+B) 2 hours
+C) 2.5 hours
+D) 3 hours
+ANS: B
+EXP: In 30 minutes the thief covers 40 × 0.5 = 20 km. Relative speed = 50 − 40 = 10 km/h. Time = 20 ÷ 10 = 2 hours.
+
+Q: A starts a business with ₹45,000. After 4 months, B joins with ₹60,000. At the end of the year, the total profit is ₹25,500. What is B's share of the profit?
+A) ₹12,000
+B) ₹11,000
+C) ₹13,500
+D) ₹12,750
+E) ₹14,000
+ANS: A
+EXP: Profit ratio A : B = 45,000 × 12 : 60,000 × 8 = 540 : 480 = 9 : 8. B's share = 25,500 × 8/17 = ₹12,000.
+
+Q: The perimeter of a square is equal to the perimeter of a rectangle measuring 18 cm by 12 cm. What is the area of the square?
+A) 225 cm²
+B) 216 cm²
+C) 144 cm²
+D) 240 cm²
+ANS: A
+EXP: Perimeter of the rectangle = 2(18 + 12) = 60 cm. Side of the square = 60/4 = 15 cm. Area = 15² = 225 cm².
+
+Q: If x² + xy + y² = 7, what is the value of dy/dx at the point (1, 2)?
+A) 4/5
+B) −5/4
+C) −4/5
+D) −1/2
+ANS: C
+EXP: Differentiating implicitly: 2x + y + x(dy/dx) + 2y(dy/dx) = 0, so dy/dx = −(2x + y)/(x + 2y). At (1, 2) this is −4/5.
+
+Q: What is the difference between compound interest and simple interest on ₹10,000 at 10% a year for 2 years?
+A) ₹50
+B) ₹100
+C) ₹150
+D) ₹200
+ANS: B
+EXP: For 2 years, CI − SI = P(r/100)² = 10,000 × 0.01 = ₹100.
+
+Q: The speed of a boat in still water is 15 km/h and the speed of the stream is 3 km/h. How long will the boat take to go 36 km downstream and come back to the starting point?
+A) 4 hours
+B) 4.5 hours
+C) 5.5 hours
+D) 6 hours
+E) 5 hours
 ANS: E
-EXP: √1296 = 36, so 36 × 5 = 180; 11² = 121; 64 ÷ 8 = 8. ? = 180 − 121 + 8 = 67.
+EXP: Downstream speed = 18 km/h, so 36 km takes 2 hours. Upstream speed = 12 km/h, so 36 km takes 3 hours. Total = 5 hours.
 
-Q: How many ordered pairs of integers (x, y) satisfy x² − y² = 60?
-A) 2
-B) 4
-C) 8
-D) 12
-ANS: C
-EXP: (x − y)(x + y) = 60. Since x − y and x + y differ by 2y, they have the same parity; their product 60 is even, so both must be even. The even factor pairs of 60 are (2, 30), (6, 10), (10, 6), (30, 2) and the same with both negative: 8 pairs. Each gives one integer solution: (±16, ±14) and (±8, ±2) in all sign combinations, i.e. 8 ordered pairs.
-
-Q: A shopkeeper marks an article 40% above its cost price and then allows two successive discounts of 10% each. What is his profit percentage?
-A) 13.4%
-B) 12%
-C) 14.6%
-D) 20%
+Q: Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower
+A) 1, 3, 4, 2
+B) 1, 4, 3, 2
+C) 3, 1, 4, 2
+D) 1, 2, 3, 4
 ANS: A
-EXP: Selling price = 1.40 × 0.90 × 0.90 = 1.134 of cost, so profit = 13.4%.
+EXP: A seed grows into a plant, which flowers and then bears fruit.
 
-Q: The table shows wheat production (in thousand tonnes) in four districts P, Q, R and S of a state. District | 2021 | 2022 | 2023 P | 120 | 135 | 145 Q | 90 | 108 | 117 R | 150 | 140 | 168 S | 80 | 96 | 100  Which district showed the highest percentage increase in production from 2021 to 2023?
-A) P
-B) R
-C) S
-D) Q
-ANS: D
-EXP: P: 25/120 = 20.8%. Q: 27/90 = 30%. R: 18/150 = 12%. S: 20/80 = 25%. The highest is Q at 30%.
-
-Q: What is the difference between the compound interest (compounded annually) and the simple interest on ₹25,000 for 2 years at 8% per annum?
-A) ₹128
-B) ₹200
-C) ₹320
-D) ₹160
-ANS: D
-EXP: For 2 years, CI − SI = P(r/100)² = 25,000 × (0.08)² = 25,000 × 0.0064 = ₹160.
-
-Q: Two trains, 150 m and 200 m long, are running in opposite directions at 40 km/h and 50 km/h. In how much time will they cross each other?
-A) 12 seconds
-B) 15 seconds
-C) 16 seconds
-D) 14 seconds
-ANS: D
-EXP: Relative speed = 40 + 50 = 90 km/h = 90 × 5/18 = 25 m/s. Total length = 350 m. Time = 350 ÷ 25 = 14 seconds.
-
-Q: What will ₹8,000 amount to in 2 years at 5% per annum compound interest, compounded annually?
-A) ₹8,800
-B) ₹8,840
-C) ₹8,410
-D) ₹8,820
-ANS: D
-EXP: Amount = 8,000 × (1.05)² = 8,000 × 1.1025 = ₹8,820.
-
-Q: If x − y = 3 and xy = 28, what is the value of x³ − y³?
-A) 243
-B) 297
-C) 261
-D) 279
-ANS: D
-EXP: x³ − y³ = (x − y)³ + 3xy(x − y) = 27 + 3 × 28 × 3 = 27 + 252 = 279.
-
-Q: In the following question, two equations numbered I and II are given. Solve both equations and choose the correct relation between x and y. I. x² − 16x + 64 = 0 II. y² − 13y + 40 = 0
-A) x > y
-B) x < y
-C) x ≥ y
-D) x ≤ y
-E) x = y or the relation cannot be established
-ANS: C
-EXP: x² − 16x + 64 = (x − 8)², so x = 8. y² − 13y + 40 = (y − 5)(y − 8), so y = 5 or 8. Hence x ≥ y.
-
-Q: What approximate value should come in place of the question mark? √1,443.8 × 6.98 + 24.97 ≈ ?
-A) 251
-B) 271
-C) 291
-D) 311
-E) 331
-ANS: C
-EXP: √1,444 = 38, so 38 × 7 = 266; 266 + 25 = 291.
-
-Q: A pie chart is most suitable for showing:
-A) A part-to-whole composition
-B) A continuous time series only
-C) A geographic route
-D) A written argument
-ANS: A
-EXP: Pie charts show how categories contribute to a whole.
-
-Q: A city's fleet of 800 buses has 35% electric buses. How many electric buses must be added to the fleet, without removing any bus, so that electric buses make up half of the fleet?
-A) 120
-B) 240
-C) 200
-D) 280
+Q: The average of five numbers is 24. If one number is removed, the average of the rest is 22. The number removed is:
+A) 30
+B) 32
+C) 28
+D) 26
 ANS: B
-EXP: There are 280 electric buses. If x are added, (280 + x)/(800 + x) = 1/2, so 560 + 2x = 800 + x and x = 240.
+EXP: Total 120; the remaining four total 88; 120 − 88 = 32.
 
-Q: What is the least number which, when divided by 12, 15 and 20, leaves a remainder of 7 in each case and is exactly divisible by 11?
-A) 127
-B) 247
-C) 367
-D) 187
-ANS: D
-EXP: LCM of 12, 15 and 20 is 60, so the number is 60k + 7. Trying k = 1, 2, 3 gives 67, 127, 187, and 187 = 11 × 17 is the first divisible by 11.
-
-Q: A sum of money invested at compound interest (compounded annually) amounts to ₹8,820 in 2 years and to ₹9,261 in 3 years. What is the sum invested?
-A) ₹7,500
-B) ₹8,000
-C) ₹8,400
-D) ₹7,938
+Q: A metal cuboid of size 12 cm × 9 cm × 8 cm is melted and recast into cubes of side 2 cm. How many cubes are formed?
+A) 96
+B) 108
+C) 144
+D) 216
 ANS: B
-EXP: The interest in the third year is 9,261 − 8,820 = ₹441, earned on ₹8,820, so the rate = 441/8,820 × 100 = 5%. Principal = 8,820/(1.05)² = 8,820/1.1025 = ₹8,000.
+EXP: Volume of cuboid = 12 × 9 × 8 = 864 cm³. Volume of one cube = 2³ = 8 cm³. Number of cubes = 864 ÷ 8 = 108.
 
-Q: A boat whose speed in still water is 15 km/h goes 36 km downstream and returns 36 km upstream in a total of 5 hours. What is the speed of the stream?
-A) 2 km/h
-B) 4 km/h
-C) 3 km/h
-D) 2.5 km/h
-E) 5 km/h
+Q: A and B together can complete a piece of work in 12 days. They work together for 4 days, after which A leaves and B completes the remaining work in 16 days. In how many days can A alone complete the whole work?
+A) 20
+B) 36
+C) 24
+D) 18
 ANS: C
-EXP: Let the stream speed be s. 36 ÷ (15 + s) + 36 ÷ (15 − s) = 5 gives 36 × 30 = 5(225 − s²), so 225 − s² = 216 and s = 3 km/h. Check: 36 ÷ 18 + 36 ÷ 12 = 2 + 3 = 5 hours.
+EXP: In 4 days, A and B together do 4/12 = 1/3 of the work. B does the remaining 2/3 in 16 days, so B alone takes 24 days (rate 1/24 per day). A's rate = 1/12 − 1/24 = 1/24, so A alone also takes 24 days.
 
-Q: The mean of 12 observations was found to be 20. Later it was noticed that one observation, 35, had been wrongly copied as 53. What is the correct mean?
-A) 21.5
-B) 17.5
-C) 19
-D) 18.5
+Q: A shopkeeper claims to sell rice at 10% below cost price, but he uses a weight of 800 g in place of 1 kg. What is his actual gain or loss per cent?
+A) 10% loss
+B) 8% loss
+C) 12.5% gain
+D) 2.5% gain
+ANS: C
+EXP: Let the cost price be ₹1 per gram, so 1 kg costs ₹1,000. He charges 90% of that, ₹900, but gives only 800 g, which cost him ₹800. Gain = 100 on 800 = 12.5%.
+
+Q: Find the wrong number: 3, 7, 15, 31, 64, 127
+A) 7
+B) 15
+C) 64
+D) 127
+ANS: C
+EXP: Each term is ×2 + 1: after 31 comes 63, not 64.
+
+Q: A sum of money at simple interest amounts to ₹6,600 in 2 years and to ₹7,200 in 4 years. What is the rate of interest per annum?
+A) 4%
+B) 5%
+C) 6%
+D) 8%
+E) 10%
+ANS: B
+EXP: Interest for 2 years = 7,200 − 6,600 = ₹600, so ₹300 a year. Principal = 6,600 − 600 = ₹6,000. Rate = 300/6,000 × 100 = 5%.
+
+Q: The angles of elevation of the top of a tower from two points on level ground, at distances 9 m and 16 m from its foot and on the same side of it, are complementary. What is the height of the tower?
+A) 12 m
+B) 7 m
+C) 12.5 m
+D) 25 m
+ANS: A
+EXP: If the angles are θ and 90° − θ, then tan θ = h/9 and tan(90° − θ) = cot θ = h/16. Multiplying, 1 = h²/144, so h = 12 m.
+
+Q: A sum of ₹6,000 amounts to ₹7,260 in 3 years at simple interest. What is the rate of interest per annum?
+A) 6%
+B) 8%
+C) 6.5%
+D) 7%
 ANS: D
-EXP: Wrong total = 12 × 20 = 240. Correct total = 240 − 53 + 35 = 222, so the correct mean is 222/12 = 18.5.
+EXP: Interest = 7,260 − 6,000 = ₹1,260. Rate = (1,260 × 100) ÷ (6,000 × 3) = 7% per annum.
 
-Q: Find the missing number: 7, 11, 19, 35, 67, ?
-A) 131
-B) 127
-C) 135
-D) 99
+Q: A chord of length 24 cm is at a distance of 5 cm from the centre of a circle. What is the radius of the circle?
+A) 12 cm
+B) 13 cm
+C) 15 cm
+D) 17 cm
+ANS: B
+EXP: The perpendicular from the centre bisects the chord, so radius = √(12² + 5²) = √169 = 13 cm.
+
+Q: A carton has 6 good and 2 defective bulbs. Two bulbs are taken out at random without replacement. What is the probability that at least one of them is defective?
+A) 1/4
+B) 15/28
+C) 13/28
+D) 3/7
+ANS: C
+EXP: P(none defective) = C(6,2)/C(8,2) = 15/28, so P(at least one defective) = 1 − 15/28 = 13/28.
+
+Q: The HCF of two numbers is 15 and their LCM is 450. If one of the numbers is 90, find the other.
+A) 45
+B) 60
+C) 75
+D) 150
+ANS: C
+EXP: Product of the numbers = HCF × LCM = 15 × 450 = 6,750; other number = 6,750 / 90 = 75. Check: HCF(90, 75) = 15 and LCM = 90 × 75 / 15 = 450.
+
+Q: ₹4,200 is divided among A, B and C in the ratio 2 : 3 : 2. What is B's share?
+A) ₹1,200
+B) ₹1,600
+C) ₹1,800
+D) ₹2,100
+ANS: C
+EXP: Total parts = 7. B's share = 3/7 × 4,200 = ₹1,800.
+
+Q: Loans disbursed (₹ crore) by five branches. 2023: A 120, B 90, C 150, D 80, E 60. 2024: A 150, B 108, C 135, D 100, E 84.  Which branch had the highest percentage increase from 2023 to 2024?
+A) A
+B) B
+C) D
+D) E
+ANS: D
+EXP: A 25%, B 20%, C −10%, D 25%, E 40%.
+
+Q: What is 20% of 35?
+A) 8
+B) 6
+C) 14
+D) 7
+ANS: D
+EXP: 20% of 35 = 35 × 20/100 = 7.
+
+Q: In 60 litres of a mixture, milk and water are in the ratio 7 : 3. How many litres of water must be added to make the ratio 7 : 5?
+A) 12 litres
+B) 10 litres
+C) 15 litres
+D) 18 litres
 ANS: A
-EXP: The differences double: 4, 8, 16, 32, 64.
+EXP: Milk = 42 L, water = 18 L. Milk stays 42, so for 7 : 5 the water must be 42 × 5/7 = 30 L. Water to be added = 30 − 18 = 12 L.
 
-Q: If x + 1/x = 4, what is the value of x³ + 1/x³?
-A) 52
-B) 56
-C) 60
-D) 64
+Q: If A : B = 2 : 3 and B : C = 4 : 5, then what is A : B : C?
+A) 8 : 12 : 15
+B) 2 : 3 : 5
+C) 8 : 12 : 10
+D) 6 : 9 : 10
 ANS: A
-EXP: x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = 64 − 12 = 52.
+EXP: Make B equal in both ratios: A : B = 8 : 12 and B : C = 12 : 15. So A : B : C = 8 : 12 : 15.
 
-Q: Simplify: 25 + 15 ÷ 3 × 4 − 12
+Q: Which number replaces the question mark: 4 : 16 :: 7 : ?
 A) 28
-B) 41
-C) 21
-D) 33
-ANS: D
-EXP: By BODMAS, division and multiplication come first, from left to right: 15 ÷ 3 = 5 and 5 × 4 = 20. Then 25 + 20 − 12 = 33.
-
-Q: Two cars start at the same time from towns A and B, 360 km apart, and move towards each other at 50 km/h and 70 km/h. After how many hours will they be 60 km apart for the second time?
-A) 2.5 hours
-B) 3 hours
-C) 3.5 hours
-D) 4 hours
+B) 14
+C) 49
+D) 21
 ANS: C
-EXP: They close the gap at 50 + 70 = 120 km/h. They are 60 km apart first after covering 300 km together (2.5 hours) and again after passing each other, when they have covered 360 + 60 = 420 km together: 420 ÷ 120 = 3.5 hours.
-
-Q: A right circular cone has a height of 24 cm and a base radius of 7 cm. What is its curved surface area? (Take π = 22/7)
-A) 528 cm²
-B) 704 cm²
-C) 1,232 cm²
-D) 550 cm²
-ANS: D
-EXP: Slant height l = √(24² + 7²) = √625 = 25 cm. Curved surface area = πrl = (22/7) × 7 × 25 = 550 cm².
-
-Q: The value of ⁸P₃ is:
-A) 56
-B) 336
-C) 512
-D) 24
-ANS: B
-EXP: ⁸P₃ = 8 × 7 × 6 = 336.
-
-Q: The population of a town increased by 10% in the first year and decreased by 10% in the second year. If the population at the end of the second year was 39,600, what was the population at the beginning?
-A) 39,600
-B) 40,000
-C) 38,000
-D) 41,000
-ANS: B
-EXP: The population becomes 1.1 × 0.9 = 0.99 times the starting value. Starting population = 39,600 ÷ 0.99 = 40,000.
+EXP: Each number is squared: 4² = 16 and 7² = 49.
 

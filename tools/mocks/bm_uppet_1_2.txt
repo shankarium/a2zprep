@@ -1,36 +1,20 @@
 # UPPET bank model paper 1: Reasoning (10)
 
-Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
-A) 2:30
-B) 2:21 9/11
-C) 2:25
-D) 2:27 3/11
+Q: In a row of 45 students, Ram is 18th from the left and Shyam is 20th from the right. How many students are there between Ram and Shyam?
+A) 8
+B) 6
+C) 9
+D) 7
 ANS: D
-EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+EXP: Shyam's position from the left = 45 − 20 + 1 = 26. Students between them = 26 − 18 − 1 = 7.
 
-Q: A is the brother of B. B is the daughter of C. D is the father of C. How is A related to D?
-A) Son
-B) Brother
-C) Nephew
-D) Grandson
-ANS: D
-EXP: C is D's child, and A is C's son (B's brother), so A is D's grandson.
-
-Q: If A % B means A is the son of B, A & B means A is the wife of B, and A ^ B means A is the brother of B, what does P ^ Q % R & S mean?
-A) P is the brother of S
-B) P is the nephew of S
-C) S is the son of P
-D) P is the son of S
-ANS: D
-EXP: P is Q's brother; Q is R's son; R is S's wife. So P and Q are children of R and S: P is S's son.
-
-Q: What is the smaller angle between the clock hands at 10:15?
-A) 142.5°
-B) 127.5°
-C) 137.5°
-D) 150°
-ANS: A
-EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
+Q: Was the year 2100 (or will it be) a leap year?
+A) Yes, every century year is a leap year
+B) No, because it is divisible by 100 and 4
+C) No, because a century year must be divisible by 400
+D) Yes, because it is divisible by 4
+ANS: C
+EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
 
 Q: What is the angle between the hour and minute hands at 8:40?
 A) 20°
@@ -40,29 +24,29 @@ D) 30°
 ANS: A
 EXP: |30 × 8 − 5.5 × 40| = |240 − 220| = 20°.
 
-Q: In a row of 45 students, Ram is 18th from the left and Shyam is 20th from the right. How many students are there between Ram and Shyam?
-A) 8
-B) 6
-C) 9
-D) 7
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
+ANS: C
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
+Q: A is the brother of B. B is the daughter of C. D is the father of C. How is A related to D?
+A) Son
+B) Brother
+C) Nephew
+D) Grandson
 ANS: D
-EXP: Shyam's position from the left = 45 − 20 + 1 = 26. Students between them = 26 − 18 − 1 = 7.
+EXP: C is D's child, and A is C's son (B's brother), so A is D's grandson.
 
-Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
-A) Maternal grandmother
-B) Paternal grandmother
-C) Aunt
-D) Mother
+Q: If CAT is coded as 3-1-20, then DOG is coded as:
+A) 4-14-7
+B) 4-15-7
+C) 3-15-7
+D) 4-15-8
 ANS: B
-EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
-
-Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
-A) Cousin
-B) Nephew or niece
-C) Brother
-D) Son
-ANS: B
-EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
+EXP: Each letter is replaced by its position in the alphabet: D = 4, O = 15, G = 7.
 
 Q: The Constitution of India came into force on 26 January 1950. What day of the week was it?
 A) Wednesday
@@ -72,11 +56,27 @@ D) Sunday
 ANS: C
 EXP: Taking 1 January 1950 as reference: 1 January 1900 was a Monday; from 1900 to 1949 there are 50 years with 12 leap years, giving 62 odd days = 6 odd days, so 1 January 1950 was a Sunday. 26 January is 25 days later; 25 = 3 weeks + 4 days, so it was a Thursday.
 
-Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
-A) Brother
-B) Son
-C) Nephew
-D) Cousin
+Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
+A) Niece
+B) Daughter
+C) Sister
+D) Mother
+ANS: B
+EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
+
+Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
+A) Tuesday
+B) Friday
+C) Thursday
+D) Wednesday
 ANS: C
-EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
+
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
 

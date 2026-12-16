@@ -1,206 +1,211 @@
 # ALP bank model paper 3: Mathematics (25)
 
-Q: Find the missing term: 7, 15, 31, 63, ?, 255
-A) 125
-B) 126
-C) 127
-D) 128
-E) 129
-ANS: C
-EXP: Each term = previous × 2 + 1. 63 × 2 + 1 = 127, and 127 × 2 + 1 = 255 ✓.
-
-Q: What is the simple interest on ₹8,000 at 6% a year for 3 years?
-A) ₹1,440
-B) ₹1,240
-C) ₹1,480
-D) ₹1,600
+Q: A shopkeeper marks goods 50% above the cost price and allows a discount of 20%. The shopkeeper also uses a weight of 900 g in place of 1 kg. What is the shopkeeper's overall profit percentage?
+A) 33⅓%
+B) 20%
+C) 30%
+D) 35%
+E) 28%
 ANS: A
-EXP: SI = P × R × T / 100 = 8,000 × 6 × 3 / 100 = ₹1,440.
+EXP: Take the cost of 1 kg as ₹100. The shopkeeper charges 150 × 0.8 = ₹120 for what is sold as 1 kg, but gives only 900 g, which costs ₹90. Profit = 30/90 × 100 = 33⅓%.
 
-Q: I. x² + 5x + 6 = 0 II. y² + 7y + 12 = 0
+Q: What is the largest number that divides 245 and 1,029 leaving a remainder of 5 in each case?
+A) 12
+B) 48
+C) 24
+D) 16
+ANS: D
+EXP: The number must divide 245 − 5 = 240 and 1,029 − 5 = 1,024 exactly. HCF of 240 (2⁴ × 3 × 5) and 1,024 (2¹⁰) is 2⁴ = 16. Check: 245 = 16 × 15 + 5 and 1,029 = 16 × 64 + 5.
+
+Q: One number in the series below is wrong. Find the wrong number. 5, 9, 18, 35, 59, 95
+A) 9
+B) 18
+C) 59
+D) 35
+E) 95
+ANS: D
+EXP: The differences should be 2², 3², 4², 5², 6² = 4, 9, 16, 25, 36: 5, 9, 18, 34, 59, 95. So 35 is wrong; it should be 34.
+
+Q: How many subsets does a set with 4 elements have?
+A) 8
+B) 12
+C) 16
+D) 4
+ANS: C
+EXP: A set with n elements has 2ⁿ subsets: 2⁴ = 16.
+
+Q: The compound interest on ₹5,000 at 10% per annum for 2 years, compounded annually, is:
+A) ₹1,000
+B) ₹1,050
+C) ₹1,100
+D) ₹1,150
+ANS: B
+EXP: Amount = 5,000 × 1.21 = ₹6,050, so CI = ₹1,050.
+
+Q: If f(x) = 2x + 3 and g(x) = x², find f(g(2)) + g(f(2)).
+A) 52
+B) 58
+C) 60
+D) 64
+ANS: C
+EXP: f(g(2)) = f(4) = 11. g(f(2)) = g(7) = 49. Sum = 60.
+
+Q: A starts a business with ₹45,000. Four months later, B joins with ₹60,000. If the profit at the end of the year is ₹34,000, what is B's share?
+A) ₹15,000
+B) ₹16,000
+C) ₹17,000
+D) ₹18,000
+ANS: B
+EXP: Capital × time: A = 45,000 × 12 = 5,40,000 and B = 60,000 × 8 = 4,80,000, a ratio of 9 : 8. B's share = 34,000 × 8/17 = ₹16,000.
+
+Q: A sum grows to ₹13,310 in 3 years at 10% compound interest a year. What is the sum?
+A) ₹10,000
+B) ₹9,000
+C) ₹10,500
+D) ₹11,000
+ANS: A
+EXP: P × 1.331 = 13,310, so P = ₹10,000.
+
+Q: What should come in place of the question mark (?) in the series? 4, 7, 12, 21, 38, ?
+A) 73
+B) 69
+C) 75
+D) 71
+E) 76
+ANS: D
+EXP: Each term is twice the previous term minus 1, 2, 3, 4, ... in turn: 4 × 2 − 1 = 7, 7 × 2 − 2 = 12, 12 × 2 − 3 = 21, 21 × 2 − 4 = 38, so the next term is 38 × 2 − 5 = 71.
+
+Q: Two trains, 180 m and 120 m long, run on parallel tracks in opposite directions at 54 km/h and 36 km/h. How long will they take to cross each other?
+A) 10 seconds
+B) 12 seconds
+C) 15 seconds
+D) 18 seconds
+E) 20 seconds
+ANS: B
+EXP: Relative speed = 54 + 36 = 90 km/h = 25 m/s. Distance = 180 + 120 = 300 m. Time = 300 ÷ 25 = 12 seconds.
+
+Q: In the following question, two equations numbered I and II are given. Solve both equations and choose the correct relation between x and y. I. x² + 13x + 42 = 0 II. 2y² + 9y + 10 = 0
 A) x > y
 B) x < y
 C) x ≥ y
 D) x ≤ y
-E) x = y, or no relation can be established
-ANS: C
-EXP: x = −2 or −3; y = −3 or −4. x is greater than y except when both are −3, so x ≥ y.
-
-Q: At what rate of simple interest per annum will a sum become three times itself in 20 years?
-A) 8%
-B) 10%
-C) 12%
-D) 15%
+E) x = y or the relation cannot be established
 ANS: B
-EXP: The interest equals twice the principal in 20 years, so R = 200/20 = 10% per annum.
+EXP: x² + 13x + 42 = (x + 6)(x + 7), so x = −6 or −7. 2y² + 9y + 10 = (2y + 5)(y + 2), so y = −2.5 or −2. Every x is less than every y, so x < y.
 
-Q: Which of the following fractions is the smallest?
-A) 2/3
-B) 3/5
-C) 5/8
-D) 4/7
+Q: A shopkeeper marks his goods 50% above the cost price and allows a discount of 20%. He also uses a weight of 900 g in place of 1 kg. What is his overall profit percentage?
+A) 20%
+B) 28%
+C) 30%
+D) 33⅓%
 ANS: D
-EXP: As decimals: 2/3 ≈ 0.667, 3/5 = 0.6, 5/8 = 0.625, 4/7 ≈ 0.571. The smallest is 4/7.
+EXP: Let the cost of 1 kg be ₹100. Marked price = ₹150; after 20% discount, he charges ₹120 for what he calls 1 kg. He actually gives 900 g, costing him ₹90. Profit % = (120 − 90) ÷ 90 × 100 = 33⅓%.
 
-Q: A teacher asks students to measure the angles of many triangles, find the sum each time, and then make a general statement. The teacher is using the:
-A) deductive method
-B) inductive method
-C) lecture method
-D) synthetic method
-ANS: B
-EXP: Moving from specific examples to a general rule is the inductive method, suitable for discovering results.
-
-Q: A company's sales were ₹40 lakh, ₹50 lakh and ₹65 lakh in three years. By what percentage did sales grow from the second year to the third?
-A) 30%
-B) 25%
-C) 15%
-D) 62.5%
-ANS: A
-EXP: (65 − 50) / 50 × 100 = 30%.
-
-Q: The angles of a quadrilateral are in the ratio 3 : 5 : 7 : 9. What is its largest angle?
-A) 120°
-B) 105°
-C) 135°
-D) 150°
+Q: Calculate simple interest on a principal of ₹1450 at 7% per annum for 4 years.
+A) 404
+B) 812
+C) 406
+D) 409
 ANS: C
-EXP: The angles add up to 360°, so one part = 360° ÷ 24 = 15°. The largest angle = 9 × 15° = 135°.
+EXP: SI = PRT/100 = 1450×7×4/100 = ₹406.
 
-Q: At what rate per cent per year will ₹10,000 amount to ₹11,881 in 2 years at compound interest?
-A) 8%
-B) 9%
-C) 10%
-D) 9.5%
-ANS: B
-EXP: 11,881 ÷ 10,000 = 1.1881 = (1.09)². So the rate is 9%.
-
-Q: एक नल टंकी को 6 घंटे में और दूसरा 12 घंटे में भरता है। दोनों साथ खोलने पर टंकी कितने समय में भरेगी?
-A) 3 घंटे
-B) 4 घंटे
-C) 9 घंटे
-D) 5 घंटे
-ANS: B
-EXP: 1/6 + 1/12 = 3/12 = 1/4, इसलिए 4 घंटे।
-
-Q: What is the value of sin²5° + sin²10° + sin²15° + … + sin²85°?
-A) 8
-B) 9
-C) 17/2
-D) 17/4
-ANS: C
-EXP: There are 17 terms. Since sin(90° − θ) = cos θ, the pairs (5°, 85°), (10°, 80°), …, (40°, 50°) each give sin² + cos² = 1, making 8, and the middle term sin²45° = 1/2. Total = 8½ = 17/2.
-
-Q: 40 litres of a mixture contain milk and water in the ratio 3 : 1. How much water must be added to make the ratio 3 : 2?
-A) 5 litres
-B) 10 litres
-C) 15 litres
-D) 20 litres
-ANS: B
-EXP: Milk = 30 L, water = 10 L. For 3 : 2, water must be 20 L, so add 10 L.
-
-Q: The average of 11 numbers is 36. The average of the first six numbers is 32 and the average of the last six numbers is 40. What is the sixth number?
-A) 32
-B) 40
-C) 36
-D) 38
-ANS: C
-EXP: Sum of all 11 = 11 × 36 = 396. Sum of first six = 192 and sum of last six = 240; the sixth number is counted in both, so it is 192 + 240 − 396 = 36.
-
-Q: Pipe A fills a tank in 12 hours and pipe B empties it in 18 hours. If both are opened together, the empty tank fills in:
-A) 30 hours
-B) 36 hours
-C) 24 hours
-D) 6 hours
-ANS: B
-EXP: 1/12 − 1/18 = 1/36.
-
-Q: Find the missing number: 2, 6, 12, 20, 30, ?
-A) 40
-B) 42
-C) 44
-D) 36
-ANS: B
-EXP: The differences are 4, 6, 8, 10, 12, so the next term is 42.
-
-Q: What is the total surface area of a cuboid measuring 6 cm × 4 cm × 3 cm?
-A) 72 cm²
-B) 108 cm²
-C) 54 cm²
-D) 96 cm²
-ANS: B
-EXP: Total surface area = 2(lb + bh + hl) = 2(24 + 12 + 18) = 108 cm².
-
-Q: What is the value of (1 + tan²θ)(1 − sin θ)(1 + sin θ)?
-A) 0
-B) 1
-C) sin²θ
-D) sec²θ
-ANS: B
-EXP: (1 + tan²θ) = sec²θ and (1 − sin θ)(1 + sin θ) = cos²θ, so the product is sec²θ × cos²θ = 1.
-
-Q: A and B together can do a piece of work in 20 days, B and C together in 30 days, and A and C together in 24 days. In how many days can A, B and C together finish the work?
-A) 12 days
-B) 16 days
-C) 18 days
-D) 15 days
-E) 14 days
-ANS: B
-EXP: Adding the three pairs: 2(A + B + C) = 1/20 + 1/30 + 1/24 = (6 + 4 + 5)/120 = 1/8 of the work per day. So A + B + C do 1/16 per day and finish in 16 days.
-
-Q: How many non-zero zero divisors does the ring ℤ₄₅ have?
-A) 24
-B) 21
-C) 20
-D) 44
-ANS: C
-EXP: A non-zero class is a unit if it is coprime to 45 and a zero divisor otherwise. There are φ(45) = 24 units, so 45 − 1 − 24 = 20 zero divisors.
-
-Q: If α and β are the roots of 2x² − 7x + 3 = 0, the value of α² + β² is:
-A) 49/4
-B) 43/4
-C) 25/4
-D) 37/4
-ANS: D
-EXP: α + β = −b/a = 7/2 and αβ = c/a = 3/2. α² + β² = (α + β)² − 2αβ = 49/4 − 3 = 37/4. (The roots are 3 and 1/2: 9 + 1/4 = 37/4.)
-
-Q: What is the value of tan 45° + cot 45° − sec 60°?
+Q: What is the value of (1 + tan 20°)(1 + tan 25°)?
 A) 0
 B) 1
 C) 2
-D) −1
-ANS: A
-EXP: 1 + 1 − 2 = 0.
+D) 3
+ANS: C
+EXP: Since 20° + 25° = 45°, tan(20° + 25°) = 1, so (tan 20° + tan 25°) ÷ (1 − tan 20° tan 25°) = 1, giving tan 20° + tan 25° + tan 20° tan 25° = 1. Expanding: (1 + tan 20°)(1 + tan 25°) = 1 + (tan 20° + tan 25° + tan 20° tan 25°) = 1 + 1 = 2.
 
-Q: If x = a cos³ t and y = a sin³ t, then dy/dx equals
-A) tan t
-B) −cot t
-C) cot t
-D) −tan t
+Q: Caselet: College X has 1,200 students; arts and science students are in the ratio 5 : 7. College Y has 20% more students than College X, and 40% of College Y's students study science. Every student studies either arts or science.  What is the ratio of science students in College X to science students in College Y?
+A) 175 : 144
+B) 144 : 175
+C) 7 : 5
+D) 5 : 4
+E) 35 : 24
+ANS: A
+EXP: Science X = 700, science Y = 576. 700 : 576 = 175 : 144 (dividing by 4).
+
+Q: A and B start a business with ₹30,000 and ₹45,000. After 4 months A adds ₹10,000 more. At the end of the year the profit is ₹49,000. What is B's share?
+A) ₹22,000
+B) ₹24,500
+C) ₹27,000
+D) ₹29,400
+E) ₹25,000
+ANS: C
+EXP: A: 30,000 × 4 + 40,000 × 8 = 1,20,000 + 3,20,000 = 4,40,000. B: 45,000 × 12 = 5,40,000. Ratio 44 : 54 = 22 : 27. B's share = 49,000 × 27/49 = ₹27,000.
+
+Q: What should come in place of the question mark? 5, 6, 14, 45, 184, ?
+A) 920
+B) 736
+C) 930
+D) 925
 ANS: D
-EXP: dx/dt = −3a cos² t sin t and dy/dt = 3a sin² t cos t. So dy/dx = (3a sin² t cos t)/(−3a cos² t sin t) = −tan t.
+EXP: ×1 + 1, ×2 + 2, ×3 + 3, ×4 + 4, so next = 184 × 5 + 5 = 925.
 
-Q: What approximate value should come in place of the question mark? 24.98% of 1,599.7 + 18.03 × 12.97 ≈ ?
-A) 590
-B) 610
-C) 670
-D) 700
-E) 634
+Q: The mean of 6 numbers is 18. If each number is multiplied by 3, what is the new mean?
+A) 54
+B) 21
+C) 18
+D) 36
+ANS: A
+EXP: Multiplying every value by 3 multiplies the mean by 3: 18 × 3 = 54.
+
+Q: In the following question, two equations numbered I and II are given. Solve both equations and choose the correct relation between x and y. I. 2x² − 13x + 21 = 0 II. 3y² − 5y − 2 = 0
+A) x > y
+B) x < y
+C) x ≥ y
+D) x ≤ y
+E) x = y or the relation cannot be established
+ANS: A
+EXP: 2x² − 13x + 21 = (2x − 7)(x − 3), so x = 3.5 or 3. 3y² − 5y − 2 = (3y + 1)(y − 2), so y = 2 or −1/3. Every x is greater than every y, so x > y.
+
+Q: A district's literacy rate rises from 60% to 69%. By what percentage has it increased?
+A) 15%
+B) 18%
+C) 9%
+D) 12%
+ANS: A
+EXP: The rise is 9 points on a base of 60, and 9/60 × 100 = 15%.
+
+Q: Solve both equations and choose the correct relation between x and y. I. x² − 11x + 28 = 0 II. y² − 15y + 56 = 0
+A) x > y
+B) x ≥ y
+C) x ≤ y
+D) No relation can be established
+ANS: C
+EXP: I: (x − 4)(x − 7) = 0, x = 4 or 7. II: (y − 7)(y − 8) = 0, y = 7 or 8. Comparing all pairs: 4 < 7, 4 < 8, 7 = 7, 7 < 8. So x ≤ y.
+
+Q: What should come in place of the question mark in the series? 5, 7, 13, 31, 85, ?
+A) 169
+B) 253
+C) 229
+D) 241
+E) 247
 ANS: E
-EXP: Round to 25% of 1600 + 18 × 13 = 400 + 234 = 634.
+EXP: The differences 2, 6, 18 and 54 are each three times the one before. The next difference is 162, so ? = 85 + 162 = 247.
 
-Q: By selling an article for ₹960, a man loses 20%. At what price should he sell it to gain 15%?
-A) ₹1,380
-B) ₹1,320
-C) ₹1,400
-D) ₹1,350
-ANS: A
-EXP: At a 20% loss, SP = 80% of CP, so CP = 960 ÷ 0.8 = ₹1,200. For a 15% gain, SP = 1,200 × 1.15 = ₹1,380.
+Q: 3/5 of 2/7 of 1,050 = ?
+A) 150
+B) 240
+C) 210
+D) 180
+ANS: D
+EXP: 2/7 of 1,050 = 300; 3/5 of 300 = 180.
 
-Q: What is the area of the region enclosed between the curves y = x² and y = x?
-A) 1/6 sq unit
-B) 1/3 sq unit
-C) 1/2 sq unit
-D) 1/12 sq unit
+Q: A committee of 3 men and 2 women is to be chosen from 6 men and 5 women. In how many ways can it be formed if one particular man must be on it?
+A) 200
+B) 100
+C) 60
+D) 150
+ANS: B
+EXP: The particular man is already chosen, so pick 2 more men from the other 5 in C(5,2) = 10 ways and 2 women from 5 in C(5,2) = 10 ways: 10 × 10 = 100.
+
+Q: A boat goes 36 km downstream in 3 hours and returns upstream in 4 hours. What is the speed of the stream?
+A) 1.5 km/h
+B) 2 km/h
+C) 3 km/h
+D) 10.5 km/h
 ANS: A
-EXP: The curves meet at x = 0 and x = 1, and y = x lies above y = x² there. Area = ∫<sub>0</sub><sup>1</sup> (x − x²) dx = 1/2 − 1/3 = 1/6.
+EXP: Downstream 12 km/h, upstream 9 km/h. Stream speed = (12 − 9) ÷ 2 = 1.5 km/h.
 

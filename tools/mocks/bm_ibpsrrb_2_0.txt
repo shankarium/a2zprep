@@ -50,280 +50,282 @@ E) Both I and II follow
 ANS: A
 EXP: 'Only a few pens are pencils' means some pens are pencils and some are not. Those pens that are pencils can never be erasers, so some pens are not erasers: I follows. For the same reason all pens can never be erasers, so II is not even possible.
 
-Q: Find the next term in the series: 3, 7, 15, 31, 63, ?
-A) 127
-B) 95
-C) 126
-D) 129
-ANS: A
-EXP: Each term is double the previous term plus 1: 3 x 2 + 1 = 7, 7 x 2 + 1 = 15, and so on, so 63 x 2 + 1 = 127. Equivalently, the terms are 2^n - 1.
-
-Q: Select the number that does not belong to the group.
-A) 21
-B) 35
-C) 49
-D) 64
-ANS: D
-EXP: 21, 35 and 49 are multiples of 7. 64 is not.
-
-Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: A ≥ B > C ≤ D < E Conclusions: I. A > C   II. D > B
-A) Only conclusion I is true
-B) Only conclusion II is true
-C) Either conclusion I or II is true
-D) Neither conclusion I nor II is true
-E) Both conclusions I and II are true
-ANS: A
-EXP: A ≥ B > C gives A > C. D and B are linked only through C (B > C ≤ D), so II is not definite.
-
-Q: A is B's son. C is B's mother. D is C's husband. How is A related to D?
-A) Son
-B) Grandson
-C) Nephew
-D) Brother
-ANS: B
-EXP: C and D are B's parents, and A is B's son, so A is D's grandson.
-
-Q: If the signs '+' and '×' are interchanged and the signs '−' and '÷' are interchanged, what is the value of 6 × 4 + 3 ÷ 8 − 2?
-A) 14
-B) 16
-C) 12
-D) 18
-ANS: A
-EXP: After interchanging the signs the expression becomes 6 + 4 × 3 − 8 ÷ 2 = 6 + 12 − 4 = 14.
-
-Q: "All politicians are speakers. Some speakers are dishonest. Therefore, some politicians are dishonest." This argument commits which fallacy?
-A) Illicit major
-B) Fallacy of four terms
-C) Undistributed middle
-D) Exclusive premises
-ANS: C
-EXP: The middle term "speakers" is the predicate of an A proposition (undistributed) and the subject of an I proposition (undistributed). Since it is not distributed even once, the syllogism commits the fallacy of the undistributed middle.
-
-Q: Statements: No soldier is lazy. Some lazy persons are rich. Conclusions: I. Some rich persons are not soldiers. II. No rich person is a soldier. Which of the conclusions follow from the statements?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: A
-EXP: The rich persons who are lazy cannot be soldiers, so some rich persons are not soldiers and I follows. Other rich persons may or may not be soldiers, so II does not follow.
-
-Q: In a certain code, DOG is written as 8-30-14. How will CAT be written in that code?
-A) 3-1-20
-B) 6-2-38
-C) 4-2-40
-D) 6-2-40
-ANS: D
-EXP: Each letter is replaced by twice its position in the alphabet: D(4) → 8, O(15) → 30, G(7) → 14. So C(3) → 6, A(1) → 2, T(20) → 40, giving 6-2-40.
-
-Q: In a queue of 35 people, Kiran is 10th from the front. What is her position from the back?
-A) 25th
-B) 27th
-C) 24th
-D) 26th
-ANS: D
-EXP: Position from the back = 35 − 10 + 1 = 26.
-
-Q: Choose the word that best fills the blank: Her argument was so ______ that even her critics conceded the point.
-A) frivolous
-B) vague
-C) cogent
-D) tedious
-E) obscure
-ANS: C
-EXP: Cogent means clear and convincing.
-
-Q: Arrange the following in a logical sequence: 1. Seed 2. Plant 3. Fruit 4. Flower 5. Sapling
-A) 1, 2, 5, 4, 3
-B) 5, 1, 2, 3, 4
-C) 1, 5, 2, 4, 3
-D) 1, 5, 4, 2, 3
-ANS: C
-EXP: A seed grows into a sapling, the sapling into a plant, the plant bears flowers, and flowers develop into fruits: 1, 5, 2, 4, 3.
-
-Q: Sita walks 6 m east, turns left and walks 5 m, turns right and walks 6 m, and then turns left and walks 4 m. How far and in which direction is Sita from the starting point?
-A) 15 m north-west
-B) 13 m north-east
-C) 15 m north-east
-D) 12 m east
-E) 9 m north
-ANS: C
-EXP: In all, Sita goes 6 + 6 = 12 m east and 5 + 4 = 9 m north. The distance is √(12² + 9²) = √225 = 15 m, towards the north-east.
-
-Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: X ≤ Y < Z < W Conclusions: I. W > Y   II. X < Z
-A) Only conclusion I is true
-B) Only conclusion II is true
-C) Either conclusion I or II is true
-D) Neither conclusion I nor II is true
-E) Both conclusions I and II are true
-ANS: E
-EXP: Y < Z < W gives W > Y, and X ≤ Y < Z gives X < Z. Both are true.
-
-Q: Statement: Every participant in a training workshop who completed the final assignment received a certificate. Asha, a participant, completed the final assignment. Conclusions: I. Asha received a certificate. II. Only those who completed the final assignment received certificates. Which of the conclusions follow?
+Q: In the question, two statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which conclusion(s) logically follow. Statements: Some trains are buses. No bus is a car. Conclusions: I. No train is a car. II. All cars are trains.
 A) Only conclusion I follows
 B) Only conclusion II follows
-C) Both conclusions I and II follow
-D) Neither conclusion I nor conclusion II follows
-ANS: A
-EXP: Asha completed the assignment, so by the rule she received a certificate and I follows. The statement does not say others could not get certificates in other ways, so II does not follow.
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
+ANS: D
+EXP: The trains that are not buses may or may not be cars, so I is not definite. Nothing says every car is a train, so II is not definite either.
 
-Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits third to the right of E?
-A) C
-B) H
-C) G
-D) F
-ANS: A
-EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Right = anticlockwise: from E, B (1), H (2), C (3).
+Q: Find the next term: Z1A, Y2B, X3C, ?
+A) X4D
+B) V4D
+C) W5D
+D) W4D
+ANS: D
+EXP: The first letter goes back (Z, Y, X, W), the number goes up (1, 2, 3, 4) and the last letter goes forward (A, B, C, D).
 
-Q: What is the angle between the hour and minute hands at 7:20?
-A) 100°
-B) 90°
-C) 110°
-D) 120°
-ANS: A
-EXP: |30 × 7 − 5.5 × 20| = |210 − 110| = 100°.
+Q: Select the odd one out.
+A) Rupee
+B) Dollar
+C) Yen
+D) Kilogram
+ANS: D
+EXP: Rupee, dollar and yen are currencies; kilogram is a unit of mass.
 
-Q: Select the number that will come next in the series. 3, 8, 18, 38, 78, ?
-A) 156
-B) 158
-C) 160
-D) 148
-ANS: B
-EXP: Each term is twice the one before plus 2: 78 × 2 + 2 = 158.
+Q: In a row of 45 students, Ram is 18th from the left and Shyam is 20th from the right. How many students are there between Ram and Shyam?
+A) 8
+B) 6
+C) 9
+D) 7
+ANS: D
+EXP: Shyam's position from the left = 45 − 20 + 1 = 26. Students between them = 26 − 18 − 1 = 7.
 
-Q: Two fair six-sided dice are thrown. What is the probability that the product of the two numbers shown is a perfect square?
-A) 1/6
-B) 5/36
-C) 2/9
-D) 1/4
+Q: Find the odd number: 27, 64, 144, 216
+A) 27
+B) 64
+C) 144
+D) 216
 ANS: C
-EXP: The product is a perfect square for (1,1), (2,2), (3,3), (4,4), (5,5), (6,6), (1,4) and (4,1): 8 of the 36 outcomes, so the probability is 8/36 = 2/9.
+EXP: 27 = 3³, 64 = 4³ and 216 = 6³ are perfect cubes. 144 = 12² is a perfect square but not a perfect cube, so it is the odd one out.
 
-Q: On what day of the week did 15 August 1947 fall?
-A) Thursday
-B) Saturday
-C) Sunday
-D) Friday
-ANS: D
-EXP: Count odd days. 1600 years: 0. Next 300 years (1601–1900): 1. 1901–1946 (46 years, 11 leap years): 46 + 11 = 57, i.e. 1 odd day. 1947 up to 15 August: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 15 → 1, total 17 = 3 odd days. Total = 0 + 1 + 1 + 3 = 5, and 5 odd days = Friday (0 = Sunday).
-
-Q: In a row of 35 students, Ramesh is 12th from the left. What is his position from the right?
-A) 22nd
-B) 23rd
-C) 24th
-D) 25th
-ANS: C
-EXP: Position from the right = 35 − 12 + 1 = 24.
-
-Q: Introducing a man, a woman says, "His mother is the only daughter of my mother." How is the woman related to the man?
-A) Sister
-B) Mother
-C) Aunt
-D) Grandmother
+Q: Eye : Ophthalmologist :: Skin : ?
+A) Cardiologist
+B) Dermatologist
+C) Neurologist
+D) Orthopaedist
 ANS: B
-EXP: The only daughter of the woman's mother is the woman herself. So she is the man's mother.
+EXP: An ophthalmologist is a doctor for the eyes; a dermatologist is a doctor for the skin.
 
-Q: In a class, Ravi is 12th from the top and 29th from the bottom. How many students are there in the class?
-A) 41
-B) 40
-C) 39
-D) 42
-ANS: B
-EXP: Total = 12 + 29 − 1 = 40.
-
-Q: यदि '+' का अर्थ '÷', '−' का अर्थ '×', '×' का अर्थ '+' और '÷' का अर्थ '−' हो, तो निम्नलिखित व्यंजक का मान क्या होगा? 24 + 6 − 3 × 5 ÷ 4
-A) 11
-B) 15
-C) 17
-D) 13
-ANS: D
-EXP: चिह्न बदलने पर: 24 ÷ 6 × 3 + 5 − 4 = 4 × 3 + 5 − 4 = 12 + 5 − 4 = 13।
-
-Q: Seven persons J, K, L, M, N, O and P live on different floors of a 7-storey building (floor 1 is the lowest, floor 7 the top). L lives on the middle floor. M lives on the lowest floor and J lives immediately above M. N lives immediately above K. Only one person lives between K and L. P lives on a lower floor than O.  Who lives on the fifth floor?
-A) K
-B) N
-C) P
-D) O
-ANS: D
-EXP: L 4, M 1, J 2. K is on floor 2 or 6 (one floor between K and L); floor 2 is J's, so K 6 and N 7. P and O take 3 and 5 with P lower: P 3, O 5.
-
-Q: Statements: Some pens are pencils. No pencil is an eraser. Conclusions: I. Some pens are not erasers. II. All erasers are pens.
+Q: Statement: Card-skimming devices were found on several ATMs in the city. Courses of action: I. Banks should inspect all their ATMs and alert customers. II. All ATMs in the country should be shut down permanently.
 A) Only I follows
 B) Only II follows
 C) Both follow
 D) Neither follows
-E) Either I or II follows
 ANS: A
-EXP: The pens that are pencils can never be erasers, so some pens are not erasers: I follows. Nothing links erasers to pens, so II does not follow.
+EXP: Inspecting ATMs and alerting customers is a practical response. Shutting all ATMs permanently is extreme and impractical.
 
-Q: If MANGO is coded as NBOHP, how is APPLE coded?
-A) BQQME
-B) ZOOKD
-C) BQQMF
-D) BPQMF
-ANS: C
-EXP: Each letter moves one step forward: A→B, P→Q, P→Q, L→M, E→F.
+Q: Pointing to a lady, Raj said, "She is the only daughter of my paternal grandmother's only son." How is the lady related to Raj?
+A) Mother
+B) Sister
+C) Aunt
+D) Cousin
+ANS: B
+EXP: Raj's paternal grandmother's only son is Raj's father, so the lady is his father's only daughter: Raj's sister.
 
-Q: Read the passage and answer the question. "A factory used to replace machine parts only after they failed. When it switched to replacing parts at fixed intervals, breakdowns fell sharply, but yearly spending on spare parts rose, because many parts were thrown away while still usable. The plant manager has now introduced weekly inspections, and only parts that show measurable wear are replaced." Which of the following is best supported by the passage?
-A) The inspection policy aims to keep breakdowns low without discarding usable parts.
-B) Replacing parts at fixed intervals increased the number of breakdowns.
-C) The price of each spare part rose after the switch to fixed intervals.
-D) Replacing parts only after they fail is the cheapest policy overall.
+Q: Find the next number in the series: 6, 11, 21, 41, 81, ?
+A) 161
+B) 162
+C) 121
+D) 151
 ANS: A
-EXP: The new policy keeps replacing worn parts before they fail (keeping breakdowns low) while avoiding the waste of usable parts. The passage says breakdowns fell, spending rose because more parts were discarded (not because prices rose), and it does not compare total costs.
+EXP: Each term is twice the one before minus 1: 81 × 2 − 1 = 161.
 
-Q: Find the next term: 2, 3, 5, 7, 11, 13, ?
-A) 15
-B) 16
-C) 17
-D) 19
-ANS: C
-EXP: These are consecutive prime numbers; the next prime after 13 is 17.
+Q: Select the number that will come next in the series. 5, 11, 24, 51, 106, ?
+A) 213
+B) 215
+C) 219
+D) 217
+ANS: D
+EXP: Each term is twice the previous term plus 1, 2, 3, 4 in turn: 5 × 2 + 1 = 11, 11 × 2 + 2 = 24, 24 × 2 + 3 = 51, 51 × 2 + 4 = 106. Next is 106 × 2 + 5 = 217.
 
-Q: A is the father of B. B is the sister of C. How is C related to A?
-A) Son or daughter
-B) Father
-C) Brother
-D) Uncle
+Q: After allowing a discount of 20% on the marked price, a trader still makes a profit of 12%. By what percentage above the cost price had he marked his goods?
+A) 40%
+B) 32%
+C) 35%
+D) 30%
 ANS: A
-EXP: C is B's sibling, so C is A's child; the gender is not given.
+EXP: If the cost price is 100, the selling price is 112, which is 80% of the marked price. The marked price is 112/0.8 = 140, that is 40% above cost.
 
-Q: Read the statements and decide which of the conclusions logically follow(s). Statements: All soldiers are brave. Ramesh is a soldier. Conclusions: I. Ramesh is brave. II. All brave persons are soldiers.
+Q: उस विकल्प का चयन कीजिए जो तीसरे अक्षर-समूह से उसी प्रकार संबंधित है, जिस प्रकार दूसरा अक्षर-समूह पहले अक्षर-समूह से संबंधित है।<br>CEG : IKM :: PRT : ?
+A) UWY
+B) VXZ
+C) VYZ
+D) WXZ
+ANS: B
+EXP: C, E, G के प्रत्येक अक्षर में 6 जोड़ने पर I, K, M मिलते हैं। उसी प्रकार P + 6 = V, R + 6 = X और T + 6 = Z, अतः उत्तर VXZ है।
+
+Q: Study the arrangement below. 7 R # 4 K @ M 2 % B 9 $ T & 5 Q 3 * L 8 D © 6 H How many symbols in the arrangement are immediately preceded by a number and immediately followed by a letter?
+A) Four
+B) Three
+C) Five
+D) One
+E) Two
+ANS: B
+EXP: Such symbols are %, in "2 % B", $, in "9 $ T", and *, in "3 * L". # is preceded by R, @ by K, & by T, and © is followed by 6. So there are three.
+
+Q: Facing north, Asha turns 90° clockwise and then 180° anticlockwise. Which direction is she facing now?
+A) North
+B) West
+C) South
+D) East
+ANS: B
+EXP: North → 90° clockwise = East → 180° anticlockwise = West.
+
+Q: Statements: Only a few bonds are shares. All shares are assets. No asset is a liability. Conclusions: I. Some bonds are not liabilities. II. All bonds being assets is a possibility.
 A) Only conclusion I follows
 B) Only conclusion II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: A
-EXP: Since every soldier is brave and Ramesh is a soldier, Ramesh is brave. The statements do not say that every brave person is a soldier, so II does not follow.
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
+ANS: E
+EXP: 'Only a few bonds are shares' means some bonds are shares (and some are not). Those bonds are shares, hence assets, hence not liabilities, so I follows. The bonds that are not shares may still be assets (nothing forbids it), so all bonds being assets is possible and II follows. Both follow.
 
-Q: Select the letter-cluster that is related to the third letter-cluster in the same way as the second is related to the first. ACE : FHJ :: LNP : ?
-A) QSU
-B) QRT
-C) RTV
-D) PRT
-ANS: A
-EXP: Each letter moves 5 places forward: A→F, C→H, E→J. So L→Q, N→S, P→U, giving QSU.
-
-Q: In Flanders' Interaction Analysis Category System, which category is an example of "indirect influence" by the teacher?
-A) Lecturing
-B) Giving directions
-C) Praising or encouraging students
-D) Criticising or justifying authority
-ANS: C
-EXP: Categories 1–4 (accepting feelings, praising or encouraging, accepting students' ideas, asking questions) are indirect influence. Categories 5–7 (lecturing, giving directions, criticising) are direct influence.
-
-Q: Rita starts from her house and walks 4 km towards the south. She then turns right and walks 3 km, and then turns right again and walks 8 km. How far and in which direction is she now from her house?
-A) 5 km South-West
-B) 7 km North-West
-C) 5 km North-East
-D) 5 km North-West
+Q: Statement: M ≥ N = O > P ≤ Q Conclusions: I. M > P   II. Q > N
+A) Only II follows
+B) Either I or II follows
+C) Neither I nor II follows
+D) Only I follows
+E) Both I and II follow
 ANS: D
-EXP: Walking south, a right turn faces west (3 km), and another right turn faces north (8 km). She ends 8 − 4 = 4 km north and 3 km west of her house, so the distance is √(4² + 3²) = 5 km towards the North-West.
+EXP: M ≥ N = O > P gives M > P, so I follows. Q and N are both compared only with P (Q ≥ P and N > P), so no relation between Q and N can be fixed; II does not follow.
 
-Q: Consider the following statements about the Monetary Policy Committee (MPC) of India: 1. It has six members, three of whom, including the Governor, are from the RBI. 2. In case of a tie, the RBI Governor has a second or casting vote. 3. The inflation target that it works to is fixed by the RBI on its own. Which of the statements given above is/are correct?
-A) 1 only
-B) 1 and 2 only
-C) 2 and 3 only
-D) 1, 2 and 3
+Q: Six friends P, Q, R, S, T and U sit around a circular table facing the centre. Q sits second to the right of P. T sits opposite Q. U sits immediately to the left of T. S is not an immediate neighbour of P. Who sits opposite R?
+A) P
+B) S
+C) T
+D) U
+ANS: D
+EXP: Going to P's right (anticlockwise for people facing the centre), the seats are P, 1, 2, 3, 4, 5. Q is at seat 2. T, opposite Q, is at seat 5 (immediately left of P). U, immediately left of T, is at seat 4. Seats 1 and 3 remain; S cannot be next to P, so S is at 3 and R at 1. Opposite seat 1 is seat 4, i.e. U.
+
+Q: In a queue, R is 6th from the front and 7th from the back. How many people are in the queue if R is counted once?
+A) 13
+B) 42
+C) 14
+D) 12
+ANS: D
+EXP: Total = position from front + position from back − 1 = 6 + 7 − 1 = 12. R is counted in both positions, so subtract 1 once.
+
+Q: A is taller than B but shorter than C. D is taller than C. E is shorter than B. Who is the tallest?
+A) A
+B) C
+C) D
+D) E
+ANS: C
+EXP: The order is D > C > A > B > E.
+
+Q: In a round-robin league of 8 teams, each pair plays once. How many matches are played?
+A) 16
+B) 56
+C) 32
+D) 28
+ANS: D
+EXP: n(n − 1)/2 = 8 × 7 / 2 = 28.
+
+Q: Five friends P, Q, R, S and T sit in a row facing north. R sits exactly in the middle. P sits at the left end. T sits immediately to the right of R. Q does not sit next to P. Who sits second from the left?
+A) Q
+B) T
+C) R
+D) S
+ANS: D
+EXP: Seats 1 to 5 from the left: P = 1, R = 3, T = 4. Q and S take seats 2 and 5. Q cannot be next to P, so Q = 5 and S = 2.
+
+Q: In the question, two statements are followed by two conclusions. Take the statements to be true even if they seem to be at variance with commonly known facts, and decide which conclusion(s) logically follow. Statements: All rivers are lakes. No lake is a pond. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either conclusion I or II follows
+D) Neither conclusion I nor II follows
+E) Both conclusions I and II follow
 ANS: B
-EXP: The inflation target (4% CPI inflation, with a band of 2% to 6%) is set by the Central Government in consultation with the RBI, so statement 3 is wrong. The other two statements are correct.
+EXP: Every river is a lake and no lake is a pond, so no river is a pond, which also means no pond is a river. II follows and I is ruled out.
+
+Q: Cardiologist : Heart :: Nephrologist : ?
+A) Nerve
+B) Liver
+C) Kidney
+D) Skin
+ANS: C
+EXP: A cardiologist treats diseases of the heart; a nephrologist treats diseases of the kidney. Nerves are a neurologist's field, the liver a hepatologist's and the skin a dermatologist's.
+
+Q: Every edge of a cube is increased by 50%. By what percentage does its total surface area increase?
+A) 50%
+B) 100%
+C) 225%
+D) 125%
+ANS: D
+EXP: Area scales as the square of length: 1.5² = 2.25, so the surface area becomes 2.25 times the original, an increase of 125%.
+
+Q: How many days are there in four weeks and three days?
+A) 29
+B) 31
+C) 30
+D) 32
+ANS: B
+EXP: 4 × 7 + 3 = 31.
+
+Q: On an island every person either always tells the truth or always lies. Three islanders X, Y and Z make these statements. X: "Y and Z are both liars." Y: "X and Z are of the same type." Z: "At least two of us three are liars." Who among them tell the truth?
+A) Only X
+B) X and Z
+C) Only Y
+D) Only Z
+ANS: D
+EXP: If X were truthful, Y and Z would both lie, making Z's claim true, a contradiction; so X lies. If Y were truthful, Z would be the same type as X (a liar), but then two liars make Z's claim true, again a contradiction; so Y lies. That leaves Z truthful, and indeed X and Y both lie, so only Z tells the truth.
+
+Q: Select the letter-cluster that does not belong to the group.
+A) ACE
+B) BDF
+C) GIK
+D) MNP
+ANS: D
+EXP: In ACE, BDF and GIK each letter is two places after the one before it. In MNP the gaps are one and two.
+
+Q: Find the next number in the series: 7, 12, 19, 28, 39, ?
+A) 50
+B) 54
+C) 48
+D) 52
+ANS: D
+EXP: The differences are 5, 7, 9, 11, increasing by 2. The next difference is 13, so 39 + 13 = 52.
+
+Q: A is the brother of B. B is the daughter of C. C is the husband of D. How is A related to D?
+A) Son
+B) Brother
+C) Nephew
+D) Husband
+E) Father
+ANS: A
+EXP: B is the daughter of C, and C is the husband of D, so B is the daughter of D. A is B's brother, so A is D's son.
+
+Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
+A) 5 km
+B) 6 km
+C) 7 km
+D) 8 km
+ANS: A
+EXP: The path forms a 3-4-5 right triangle.
+
+Q: निम्नलिखित में से कौन-सा वेन आरेख 'पुरुष', 'पिता' और 'शिक्षक' के बीच संबंध को सबसे अच्छी तरह दर्शाता है?
+A) तीन अलग-अलग वृत्त, जो एक-दूसरे को नहीं काटते
+B) 'पिता' का वृत्त 'पुरुष' के वृत्त के अंदर, और 'शिक्षक' का वृत्त दोनों को आंशिक रूप से काटता हुआ
+C) तीनों वृत्त एक-दूसरे के अंदर: शिक्षक, पिता के अंदर और पिता, पुरुष के अंदर
+D) 'पुरुष' का वृत्त 'पिता' के वृत्त के अंदर, और 'शिक्षक' का वृत्त अलग
+ANS: B
+EXP: सभी पिता पुरुष होते हैं, इसलिए 'पिता' का वृत्त 'पुरुष' के वृत्त के अंदर होगा। कुछ शिक्षक पुरुष और कुछ पिता होते हैं, पर सभी नहीं, इसलिए 'शिक्षक' का वृत्त दोनों को आंशिक रूप से काटेगा।
+
+Q: Which letter of the English alphabet is eighth to the right of the 15th letter from the left end?
+A) V
+B) W
+C) X
+D) U
+E) Y
+ANS: B
+EXP: The 15th letter from the left is O. Eighth to its right is the (15 + 8) = 23rd letter, W.
+
+Q: Statements: All start-ups are companies. Some companies are profitable. No profitable entity is bankrupt. Conclusions: I. Some start-ups are profitable. II. Some companies are not bankrupt. Which conclusion(s) follow?
+A) Only I
+B) Only II
+C) Both I and II
+D) Neither I nor II
+ANS: B
+EXP: The profitable companies cannot be bankrupt, so at least those companies are not bankrupt — II follows. The profitable companies may or may not include any start-ups, so I does not follow.
+
+Q: If 1 January 2027 is a Friday, what day of the week will 1 January 2030 be?
+A) Monday
+B) Tuesday
+C) Wednesday
+D) Thursday
+ANS: B
+EXP: From 1 Jan 2027 to 1 Jan 2030 we cross 2027 (ordinary, 1 odd day), 2028 (leap, 2 odd days) and 2029 (ordinary, 1 odd day): 4 odd days. Friday + 4 = Tuesday.
 

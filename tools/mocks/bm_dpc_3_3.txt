@@ -1,45 +1,5 @@
 # DPC bank model paper 3: Computer Fundamentals (MS Office, internet) (10)
 
-Q: UPI was launched in 2016 by:
-A) RBI
-B) NPCI
-C) SBI
-D) NABARD
-ANS: B
-EXP: The National Payments Corporation of India runs UPI, RuPay and IMPS.
-
-Q: Which of these is volatile memory (loses data when power is off)?
-A) ROM
-B) Pen drive
-C) Hard disk
-D) RAM
-ANS: D
-EXP: RAM is volatile.
-
-Q: A bank stores customer records in a relational database. Which feature best prevents two customers from being assigned the same customer ID?
-A) A view
-B) Index on the customer name
-C) Foreign key constraint
-D) Primary key constraint
-ANS: D
-EXP: A primary key uniquely identifies each row and cannot be duplicated or null. A foreign key enforces referential integrity between tables. Watch out: An index improves lookup performance; uniqueness is enforced by a primary key or unique constraint.
-
-Q: The system that converts domain names into IP addresses is:
-A) DNS
-B) DHCP
-C) FTP
-D) ISP
-ANS: A
-EXP: The Domain Name System maps names like rbi.org.in to IP addresses.
-
-Q: 1 GB is equal to:
-A) 1,000 MB
-B) 1,024 MB
-C) 1,024 KB
-D) 512 MB
-ANS: B
-EXP: In binary units, 1 GB = 1,024 MB.
-
 Q: In the OSI reference model, routers that forward packets using IP addresses work mainly at the:
 A) network layer
 B) data link layer
@@ -48,35 +8,75 @@ D) physical layer
 ANS: A
 EXP: Routing on logical (IP) addresses is a layer 3 (network layer) function. Switches work at layer 2 with MAC addresses and hubs at layer 1.
 
-Q: One gigabyte equals:
-A) 1,024 kilobytes
-B) 1,024 terabytes
-C) 1,000 bytes
-D) 1,024 megabytes
+Q: A field that uniquely identifies each record in a table is the:
+A) foreign key
+B) attribute
+C) index
+D) primary key
 ANS: D
-EXP: 1 GB = 1,024 MB in binary measure.
+EXP: The primary key must be unique for every record.
 
-Q: Which protocol is used to send e-mail from a client to a mail server and between mail servers?
-A) SMTP
+Q: RAM is a type of:
+A) permanent storage
+B) input device
+C) secondary storage
+D) volatile primary memory
+ANS: D
+EXP: RAM loses its contents when the power is switched off.
+
+Q: A computer's IP address under IPv4 has:
+A) 16 bits
+B) 32 bits
+C) 64 bits
+D) 128 bits
+ANS: B
+EXP: IPv4 addresses are 32 bits; IPv6 addresses are 128 bits.
+
+Q: In a database table, the field that uniquely identifies each record and cannot be left blank is called the:
+A) Foreign key
+B) Query
+C) Primary key
+D) Report
+ANS: C
+EXP: A primary key holds a unique, non-null value for every record. A foreign key is a field that refers to the primary key of another table; queries and reports are database objects, not keys.
+
+Q: In an email, the BCC field means:
+A) both copies
+B) basic carbon copy
+C) blind carbon copy
+D) blank carbon copy
+ANS: C
+EXP: Recipients in BCC are hidden from the other recipients.
+
+Q: Malware that encrypts the files on a victim's computer and demands payment for the key to unlock them is called:
+A) Spyware
+B) Ransomware
+C) Adware
+D) Worm
+ANS: B
+EXP: Ransomware locks or encrypts data and demands a ransom. Spyware secretly gathers information, adware shows unwanted advertisements and a worm copies itself across networks without needing a host file.
+
+Q: The file extension of a default PowerPoint presentation is:
+A) .docx
+B) .xlsx
+C) .pptx
+D) .pdf
+ANS: C
+EXP: PowerPoint saves presentations as .pptx by default.
+
+Q: In Microsoft Word, which keyboard shortcut turns the selected text into superscript (as in x²)?
+A) Ctrl + =
+B) Ctrl + Shift + =
+C) Ctrl + Shift + S
+D) Ctrl + U
+ANS: B
+EXP: Ctrl + Shift + = (that is, Ctrl + Shift + plus) makes selected text superscript. Ctrl + = makes it subscript, as in H₂O, and Ctrl + U underlines it.
+
+Q: The Internet service that translates a domain name such as upsc.gov.in into an IP address is:
+A) DHCP
 B) FTP
-C) POP3
-D) HTTP
-ANS: A
-EXP: SMTP (Simple Mail Transfer Protocol) sends mail. POP3 and IMAP are used to receive or read mail; FTP transfers files; HTTP transfers web pages.
-
-Q: An office network is given the address block 192.168.10.0/27. The broadcast address of this subnet is:
-A) 192.168.10.31
-B) 192.168.10.32
-C) 192.168.10.63
-D) 192.168.10.255
-ANS: A
-EXP: A /27 mask leaves 5 host bits, so the block holds 2⁵ = 32 addresses: 192.168.10.0 to 192.168.10.31. The last address, .31, is the broadcast address, and 30 addresses (.1 to .30) are usable by hosts.
-
-Q: The shortcut key to undo the last action is:
-A) Ctrl + Y
-B) Ctrl + A
-C) Ctrl + U
-D) Ctrl + Z
+C) SMTP
+D) DNS
 ANS: D
-EXP: Ctrl + Z undoes; Ctrl + Y redoes.
+EXP: The Domain Name System (DNS) resolves names to IP addresses. DHCP assigns IP addresses to devices, FTP transfers files and SMTP sends e-mail.
 
