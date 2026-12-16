@@ -56,3 +56,44 @@ def build(G):
                 f'<script src="/assets/vl.js?v={V}" defer></script>')
         G['write'](path, G['page'](path, f'{m.TITLE}: RRB NTPC Visual Lesson | A2Z Prep', f'Learn {m.TITLE} for RRB NTPC step by step: {m.LEAD}',
                                    body, crumbs=[('/', 'Home'), ('/rrb-ntpc/', 'RRB NTPC'), (base, 'Visual lessons'), (path, m.TITLE)]))
+    print('visual lessons linked into', link_into_study(G), 'study pages')
+
+
+def link_into_study(G):
+    """Show visual lessons inside the RRB NTPC study material: a panel on the book page, a column in its syllabus table,
+    and a 'Watch the visual lesson' box at the top of every study topic page that covers an NTPC syllabus point."""
+    e = G['e']; ROOT = G['ROOT']; base = '/rrb-ntpc/visual-lessons/'; AL = all_lessons()
+    def btns(t):
+        return ''.join(f'<a class="btn alt" href="{base}{s}/">▶ {e(m.TITLE)}</a>' for s, m in AL.get(t, []))
+    # topic pages
+    per_page = {}
+    for subj, items in G['PLAN'].get('NTPC', {}).get('subj', {}).items():
+        for it in items:
+            if it['t'] not in AL: continue
+            for h, url in it['l']:
+                per_page.setdefault(url.split('?')[0], []).append(it['t'])
+    for url, ts in per_page.items():
+        f = os.path.join(ROOT, url.strip('/'), 'index.html')
+        if not os.path.exists(f): continue
+        h = open(f, encoding='utf-8').read()
+        if 'vl-inline' in h: continue
+        box = ('<div class="panel vl-inline"><p class="eyebrow">Visual lesson · read aloud · works on slow internet</p><p style="margin:4px 0 10px">Prefer to watch and listen? This topic is also taught step by step on screen, read aloud by your phone.</p><div class="btns">'
+               + ''.join(btns(t) for t in dict.fromkeys(ts)) + '</div></div>')
+        h2 = re.sub(r'(</h1>)', r'\1' + box.replace('\\', '\\\\'), h, count=1)
+        open(f, 'w', encoding='utf-8').write(h2)
+    # book page
+    f = os.path.join(ROOT, 'study-material', 'rrb-ntpc', 'index.html')
+    h = open(f, encoding='utf-8').read()
+    if 'vl-book' not in h:
+        n = sum(len(v) for v in AL.values())
+        panel = (f'<div class="panel vl-book"><h2>▶ Visual lessons: watch and listen</h2><p>Every topic of the RRB NTPC syllabus is also taught as a visual lesson: the idea builds up on screen step by step while your phone reads it aloud, with "check yourself" questions as you go. Like a video class, but it works on slow internet. {n} lessons, all free.</p>'
+                 f'<div class="btns"><a class="btn alt" href="{base}">Open all visual lessons</a></div></div>')
+        h = h.replace('<div class="panel"><h2>Contents</h2>', panel + '<div class="panel"><h2>Contents</h2>', 1)
+        h = h.replace('<th>Read it here</th></tr>', '<th>Read it here</th><th>Visual lesson</th></tr>')
+        def row(m):
+            t = m.group(1); ls = ' '.join(f'<a href="{base}{s}/">▶ Watch{" part " + str(i + 1) if len(AL.get(G["html"].unescape(t), [])) > 1 else ""}</a>' for i, (s, _) in enumerate(AL.get(G['html'].unescape(t), [])))
+            return m.group(0) + f'<td>{ls}</td>'
+        h = re.sub(r'<tr><td>(.*?)</td><td>.*?</td>(?=</tr>)', row, h)
+        h = h.replace('<tr class="sub"><th colspan="2">', '<tr class="sub"><th colspan="3">')
+        open(f, 'w', encoding='utf-8').write(h)
+    return len(per_page)
