@@ -1,0 +1,288 @@
+# SBICL bank model paper 1: Numerical Ability (35)
+
+Q: A is 40% more efficient than B. If B takes 28 days to finish a job, how long will A take?
+A) 22 days
+B) 20 days
+C) 24 days
+D) 16.8 days
+ANS: B
+EXP: A works 1.4 times as fast, so A takes 28 ÷ 1.4 = 20 days.
+
+Q: At what rate of simple interest does ₹11,250 earn ₹2,700 in 3 years?
+A) 9%
+B) 7.5%
+C) 12%
+D) 8%
+ANS: D
+EXP: R = 100 × SI ÷ (P × T) = 100 × 2,700 ÷ (11,250 × 3) = 8%.
+
+Q: In how many different ways can the letters of the word APPLE be arranged?
+A) 120
+B) 60
+C) 24
+D) 30
+E) 48
+ANS: B
+EXP: 5 letters with P repeated twice: 5! ÷ 2! = 120 ÷ 2 = 60.
+
+Q: The sum of the ages of three siblings is 57 years. Their ages are in the ratio 4 : 6 : 9. How old is the eldest?
+A) 18 years
+B) 24 years
+C) 27 years
+D) 30 years
+ANS: C
+EXP: 19 parts = 57, so one part = 3; the eldest is 9 × 3 = 27 years.
+
+Q: 39.97 × 25.02 − 299.9 ≈ ?
+A) 600
+B) 800
+C) 750
+D) 700
+ANS: D
+EXP: ≈ 40 × 25 − 300 = 700.
+
+Q: Two trains, 180 m and 220 m long, run on parallel tracks in the same direction at 72 km/h and 54 km/h. How many seconds will the faster train take to pass the slower train completely?
+A) 60
+B) 72
+C) 80
+D) 90
+E) 100
+ANS: C
+EXP: Same direction, so relative speed = 72 − 54 = 18 km/h = 18 × 5/18 = 5 m/s. Distance to cover = sum of lengths = 400 m. Time = 400 ÷ 5 = 80 seconds.
+
+Q: Find the next term: 4, 6, 12, 30, 90, ?
+A) 270
+B) 315
+C) 300
+D) 360
+E) 324
+ANS: B
+EXP: Multipliers rise by 0.5: ×1.5, ×2, ×2.5, ×3, so next is ×3.5. 90 × 3.5 = 315.
+
+Q: 16 men working 9 hours a day complete a job in 12 days. How many days will 18 men working 8 hours a day take for the same job?
+A) 13.5 days
+B) 14 days
+C) 12 days
+D) 10 days
+ANS: C
+EXP: 16 × 9 × 12 = 18 × 8 × D → D = 1,728 ÷ 144 = 12 days.
+
+Q: A can finish a job in 20 days and B in 30 days. A works alone for 5 days and leaves. How many days will B take to finish the rest?
+A) 20
+B) 15
+C) 25
+D) 22.5
+ANS: D
+EXP: A does 5/20 = 1/4. Remaining 3/4 takes B 3/4 × 30 = 22.5 days.
+
+Q: At simple interest, a sum becomes 1.6 times itself in 5 years. In how many years will it become 2.5 times itself at the same rate?
+A) 15 years
+B) 12.5 years
+C) 10 years
+D) 7.5 years
+ANS: B
+EXP: Interest of 0.6P in 5 years means 12% a year. To earn 1.5P takes 1.5 ÷ 0.12 = 12.5 years.
+
+Q: In a class, 25 boys average 64 marks and 15 girls average 72 marks. What is the class average?
+A) 68
+B) 66
+C) 67
+D) 67.5
+ANS: C
+EXP: (25 × 64 + 15 × 72) ÷ 40 = (1,600 + 1,080) ÷ 40 = 67.
+
+Q: What is the simple interest on ₹7,200 at 6.5% a year for 4 years?
+A) ₹2,340
+B) ₹2,059.2
+C) ₹1,872
+D) ₹1,684.8
+ANS: C
+EXP: SI = P × R × T ÷ 100 = 7,200 × 6.5 × 4 ÷ 100 = ₹1,872.
+
+Q: What is the difference between compound and simple interest on ₹25,000 for 2 years at 6% a year?
+A) ₹90
+B) ₹45
+C) ₹180
+D) ₹1,500
+ANS: A
+EXP: For 2 years, CI − SI = P(R/100)² = 25,000 × (6/100)² = ₹90.
+
+Q: The average of 17 numbers is 60. The average of the first 9 is 57 and of the last 9 is 64. What is the 9th number?
+A) 72
+B) 69
+C) 63
+D) 66
+ANS: B
+EXP: First 9 total 513, last 9 total 576, all 17 total 1,020. The 9th is counted twice: 513 + 576 − 1,020 = 69.
+
+Q: What is the average of 13, 20, 27, 34, 41, 48 and 55?
+A) 41
+B) 33
+C) 35
+D) 34
+ANS: D
+EXP: The numbers are equally spaced, so the average is (13 + 55) ÷ 2 = 34.
+
+Q: A and B together finish a job in 10 days; A alone takes 15 days. How long does B take alone?
+A) 20 days
+B) 30 days
+C) 25 days
+D) 35 days
+ANS: B
+EXP: 10 × 15 ÷ (15 − 10) = 30 days.
+
+Q: Find the next number: 8, 12, 20, 36, 68, ?
+A) 100
+B) 124
+C) 132
+D) 136
+ANS: C
+EXP: Differences 4, 8, 16, 32, then 64: 68 + 64 = 132.
+
+Q: A branch opened 210 savings accounts and 290 current accounts in a month. What percentage of the total were savings accounts?
+A) 42.0%
+B) 37.0%
+C) 47.0%
+D) 58.0%
+ANS: A
+EXP: Total accounts = 210+290=500. Savings share = 210/500×100 = 42.0%.
+
+Q: What is the simple interest on ₹13,500 at 8% a year for 2.5 years?
+A) ₹3,780
+B) ₹2,430
+C) ₹2,700
+D) ₹2,970
+ANS: C
+EXP: SI = P × R × T ÷ 100 = 13,500 × 8 × 2.5 ÷ 100 = ₹2,700.
+
+Q: What value should come in place of the question mark (?)? 3 1/2 + 4 2/3 − 2 5/6 = ? × 2
+A) 2 1/3
+B) 2 1/2
+C) 3 1/3
+D) 2 2/3
+E) 1 5/6
+ANS: D
+EXP: Whole numbers: 3 + 4 − 2 = 5. Fractions: 1/2 + 2/3 − 5/6 = 3/6 + 4/6 − 5/6 = 2/6 = 1/3. Total = 5 1/3 = 16/3. So ? = 16/3 ÷ 2 = 8/3 = 2 2/3.
+
+Q: A can tile a floor in 14 days and B in 21 days. In how many days can they tile it together?
+A) 17.5 days
+B) 8 days
+C) 9 days
+D) 8.4 days
+ANS: D
+EXP: 14 × 21 ÷ 35 = 8.4 days.
+
+Q: What is the average of the first 40 even natural numbers?
+A) 42
+B) 40
+C) 20.5
+D) 41
+ANS: D
+EXP: The average of the first n even numbers is n + 1 = 41.
+
+Q: Find the next number: 120, 60, 40, 30, 24, ?
+A) 20
+B) 18
+C) 22
+D) 12
+ANS: A
+EXP: 120 ÷ 1, ÷ 2, ÷ 3, ÷ 4, ÷ 5, ÷ 6 = 20.
+
+Q: The average of 9 numbers is 47. What is their sum?
+A) 423
+B) 432
+C) 413
+D) 470
+ANS: A
+EXP: Sum = average × count = 47 × 9 = 423.
+
+Q: What is the simple interest on ₹9,600 at 7.5% a year for 3 years?
+A) ₹2,160
+B) ₹2,376
+C) ₹2,880
+D) ₹1,944
+ANS: A
+EXP: SI = P × R × T ÷ 100 = 9,600 × 7.5 × 3 ÷ 100 = ₹2,160.
+
+Q: A, B and C can do a job in 12, 20 and 30 days. They start together, and A leaves after 2 days. How many more days do B and C need to finish?
+A) 7 days
+B) 8 days
+C) 9 days
+D) 10 days
+ANS: B
+EXP: Take 60 units: A 5, B 3, C 2 per day. In 2 days they do 20 units; 40 remain. B and C do 5 a day, so 40 ÷ 5 = 8 more days.
+
+Q: Approximate value: 24.98% of 801.2 + 15.02² = ?
+A) 385
+B) 405
+C) 425
+D) 445
+E) 465
+ANS: C
+EXP: 25% of 800 = 200. 15² = 225. 200 + 225 = 425.
+
+Q: Two equal sums are lent: one at 9% simple interest for 4 years, the other at 7% simple interest for 6 years. The second earns ₹960 more. What is each sum?
+A) ₹19,200
+B) ₹16,000
+C) ₹9,600
+D) ₹12,000
+ANS: B
+EXP: Interest per ₹100: 36 and 42, a difference of 6 per ₹100. So P × 6/100 = 960 and P = ₹16,000.
+
+Q: At what rate of simple interest does ₹4,800 earn ₹1,056 in 4 years?
+A) 8.25%
+B) 6.5%
+C) 5.5%
+D) 5%
+ANS: C
+EXP: R = 100 × SI ÷ (P × T) = 100 × 1,056 ÷ (4,800 × 4) = 5.5%.
+
+Q: A sum at compound interest amounts to ₹17,496 in 2 years and ₹18,895.68 in 3 years. What is the rate of interest?
+A) 9%
+B) 8%
+C) 7%
+D) 6%
+ANS: B
+EXP: R = (18,895.68 − 17,496) ÷ 17,496 × 100 = 1,399.68 ÷ 17,496 × 100 = 8%.
+
+Q: What approximate value should come in place of the question mark (?)? 44.97% of 819.8 + ? ≈ 21.02 × 24.98
+A) 144
+B) 150
+C) 162
+D) 168
+E) 156
+ANS: E
+EXP: 45% of 820 = 369; 21 × 25 = 525; ? = 525 − 369 = 156.
+
+Q: A and B earn ₹9,000 together for a job. A alone could do it in 9 days and B in 12 days. They work together. What is A's share?
+A) ₹4,500
+B) ₹5,142.86
+C) ₹3,857.14
+D) ₹5,400
+ANS: B
+EXP: Shares are in the ratio of rates, 1/9 : 1/12 = 4 : 3. A gets 9,000 × 4/7 ≈ ₹5,142.86.
+
+Q: The average weight of 14 players rises by 0.75 kg when one player of 61 kg is replaced. How much does the new player weigh?
+A) 70 kg
+B) 71.5 kg
+C) 68.5 kg
+D) 72.5 kg
+ANS: B
+EXP: Total rises by 14 × 0.75 = 10.5 kg, so the new player weighs 61 + 10.5 = 71.5 kg.
+
+Q: 24 workers can lay a pipeline in 15 days. How many days will 20 workers take?
+A) 18 days
+B) 16 days
+C) 20 days
+D) 12 days
+ANS: A
+EXP: 24 × 15 = 360 worker-days; 360 ÷ 20 = 18 days.
+
+Q: The average age of 32 students is 13 years. When the class teacher is included, the average becomes 14 years. How old is the teacher?
+A) 42 years
+B) 45 years
+C) 46 years
+D) 47 years
+ANS: C
+EXP: New total = 33 × 14 = 462; old total = 416. Teacher = 46 years.
+

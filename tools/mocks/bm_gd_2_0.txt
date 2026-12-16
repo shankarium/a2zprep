@@ -1,0 +1,162 @@
+# GD bank model paper 2: General Intelligence & Reasoning (20)
+
+Q: Find the next number in the series: 25, 27, 29, 31, ?
+A) 31
+B) 33
+C) 35
+D) 37
+ANS: B
+EXP: The series increases by a constant difference of 2; next term = 31 + 2 = 33.
+
+Q: A clock gains 4 minutes every hour. It is set right at 9 a.m. What time does it show at 3 p.m. the same day?
+A) 3:20 p.m.
+B) 3:04 p.m.
+C) 3:30 p.m.
+D) 3:24 p.m.
+ANS: D
+EXP: In 6 hours it gains 6 × 4 = 24 minutes.
+
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
+ANS: C
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
+Q: What is the smaller angle between the clock hands at 10:15?
+A) 142.5°
+B) 127.5°
+C) 137.5°
+D) 150°
+ANS: A
+EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
+
+Q: In a family of six (U, V, W, X, Y, Z) with three generations and two married couples, Z is the only grandchild. Y is Z's mother. U is Y's father-in-law and has one son, X. W is U's wife. How is W related to Z?
+A) Maternal grandmother
+B) Paternal grandmother
+C) Aunt
+D) Mother
+ANS: B
+EXP: Y is U's daughter-in-law, so Y's husband is U's only son X, who is Z's father. U and W are Z's paternal grandparents.
+
+Q: If 4 January 2027 is a Monday, what day of the week is 4 March 2027?
+A) Tuesday
+B) Friday
+C) Thursday
+D) Wednesday
+ANS: C
+EXP: January has 31 days and February 2027 has 28, so 4 March is 59 days later: 8 weeks + 3 days. Monday + 3 = Thursday.
+
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: A
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
+
+Q: On a standard die, opposite faces add up to 7. If 3 is on the top face, which number is on the bottom face?
+A) 1
+B) 6
+C) 5
+D) 4
+ANS: D
+EXP: Opposite faces add to 7, so the bottom = 7 − 3 = 4.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
+Q: Six constables P, Q, R, S, T and U sit in a row facing north. Q sits third from the left end. P sits second to the right of Q. R sits at one of the ends. T is an immediate neighbour of both Q and S. U does not sit next to R. Who sits exactly between Q and P?
+A) T
+B) S
+C) R
+D) U
+ANS: D
+EXP: Q is at seat 3 (from the left) and P at seat 5. T must touch both Q and S, so T is at seat 2 or 4. If T is at 4, S would need seat 5 (taken by P) — impossible; so T is at 2 and S at 1. R is at an end, so R is at 6. U takes seat 4. The row is S T Q U P R, and U sits between Q and P.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: D is the brother of E. F is the father of D. G is the sister of F. How is E related to G?
+A) Cousin
+B) Nephew or niece
+C) Brother
+D) Son
+ANS: B
+EXP: E is a child of F, and G is F's sister, so E is G's nephew or niece; E's gender is not given.
+
+Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
+A) 2:30
+B) 2:21 9/11
+C) 2:25
+D) 2:27 3/11
+ANS: D
+EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+
+Q: Was the year 2100 (or will it be) a leap year?
+A) Yes, every century year is a leap year
+B) No, because it is divisible by 100 and 4
+C) No, because a century year must be divisible by 400
+D) Yes, because it is divisible by 4
+ANS: C
+EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
+
+Q: Statements: Some constables are athletes. All athletes are disciplined. Conclusions: I. Some constables are disciplined. II. All disciplined persons are athletes. Which conclusion(s) follow?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: The constables who are athletes must also be disciplined (all athletes are disciplined), so 'Some constables are disciplined' follows. 'All athletes are disciplined' cannot be reversed to 'All disciplined persons are athletes', so II does not follow.
+
+Q: X is the sister of Y. Y is the son of Z. W is the wife of Z. How is X related to W?
+A) Niece
+B) Daughter
+C) Sister
+D) Mother
+ANS: B
+EXP: Y is Z's son and W is Z's wife, so X and Y are W's children. X is female, so X is W's daughter.
+
+Q: Find the odd number: 17, 23, 27, 31
+A) 17
+B) 23
+C) 31
+D) 27
+ANS: D
+EXP: 17, 23 and 31 are prime numbers. 27 = 3 × 9 is not prime, so it is the odd one.
+
+Q: How many odd days are there in 300 years?
+A) 0
+B) 5
+C) 1
+D) 3
+ANS: C
+EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
+
+Q: If "+" means "×", "×" means "−", "−" means "÷" and "÷" means "+", what is the value of 18 − 3 + 4 × 6 ÷ 2?
+A) 16
+B) 20
+C) 22
+D) 12
+ANS: B
+EXP: Replace the signs: 18 ÷ 3 × 4 − 6 + 2. By BODMAS: 18 ÷ 3 = 6; 6 × 4 = 24; 24 − 6 + 2 = 20.
+
+Q: Find the next number in the series: 12, 14, 16, 18, 20, 22, ?
+A) 24
+B) 26
+C) 28
+D) 22
+ANS: A
+EXP: The series increases by a constant difference of 2; next term = 22 + 2 = 24.
+

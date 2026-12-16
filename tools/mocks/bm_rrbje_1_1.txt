@@ -1,0 +1,203 @@
+# RRBJE bank model paper 1: General Intelligence & Reasoning (25)
+
+Q: At what time between 2 and 3 o'clock are the hands of a clock at right angles?
+A) 2:30
+B) 2:21 9/11
+C) 2:25
+D) 2:27 3/11
+ANS: D
+EXP: Minutes past H for θ° apart = 2(30H ± θ) ÷ 11. With H = 2 and θ = 90: 2(60 + 90) ÷ 11 = 300/11 = 27 3/11 minutes (the minus case is negative).
+
+Q: Asha walks 10 m south, turns left and walks 15 m, turns left and walks 10 m, then turns right and walks 5 m. How far and in which direction is she from the start?
+A) 20 m east
+B) 20 m west
+C) 15 m east
+D) 25 m east
+ANS: A
+EXP: South 10, then left (east) 15, then left (north) 10 — back on the starting line, 15 m east. Then right (east) 5 → 20 m east.
+
+Q: Find the next number in the series: 4, 6, 12, 30, 90, ?
+A) 270
+B) 315
+C) 360
+D) 225
+ANS: B
+EXP: Each term is multiplied by 1.5, 2, 2.5, 3, 3.5 in turn: 4 × 1.5 = 6, 6 × 2 = 12, 12 × 2.5 = 30, 30 × 3 = 90, 90 × 3.5 = 315.
+
+Q: Statement: M < N ≤ O > P ≥ Q Conclusions: I. O > M  II. P > N
+A) Only I follows
+B) Only II follows
+C) Either I or II follows
+D) Neither follows
+E) Both follow
+ANS: A
+EXP: M < N ≤ O gives O > M, so I is true. Between N and P the signs are ≤ and >, which point opposite ways (N ≤ O > P), so no relation: II does not follow.
+
+Q: Find the odd one out: 121, 169, 225, 289, 324
+A) 169
+B) 225
+C) 289
+D) 324
+ANS: D
+EXP: 121 = 11², 169 = 13², 225 = 15², 289 = 17² are squares of odd numbers; 324 = 18² is the square of an even number.
+
+Q: Find the missing number: 2, 12, 36, 80, 150, ?
+A) 216
+B) 300
+C) 294
+D) 252
+ANS: D
+EXP: Terms are n³ + n²: 1+1 = 2, 8+4 = 12, 27+9 = 36, 64+16 = 80, 125+25 = 150, 216+36 = 252.
+
+Q: A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly two faces painted?
+A) 6
+B) 8
+C) 12
+D) 18
+ANS: C
+EXP: Exactly two faces painted are the edge cubes, excluding corners. A cube has 12 edges, and each edge of a 3 × 3 × 3 cube has 3 − 2 = 1 such cube. 12 × 1 = 12.
+
+Q: Find the next term: CEG, GIK, KMO, ?
+A) OQS
+B) NPR
+C) OPQ
+D) PRT
+ANS: A
+EXP: First letters C, G, K, O (+4); within each group +2. Next: OQS.
+
+Q: How many odd days are there in 300 years?
+A) 0
+B) 5
+C) 1
+D) 3
+ANS: C
+EXP: 100 years give 5 odd days, so 300 years give 15, which is 2 weeks + 1 day: 1 odd day.
+
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
+ANS: C
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+
+Q: Was the year 2100 (or will it be) a leap year?
+A) Yes, every century year is a leap year
+B) No, because it is divisible by 100 and 4
+C) No, because a century year must be divisible by 400
+D) Yes, because it is divisible by 4
+ANS: C
+EXP: Century years are leap years only if divisible by 400: 2000 was, 2100 will not be.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+
+Q: On what day of the week did 15 August 1947 fall?
+A) Thursday
+B) Saturday
+C) Sunday
+D) Friday
+ANS: D
+EXP: Count odd days. 1600 years: 0. Next 300 years (1601–1900): 1. 1901–1946 (46 years, 11 leap years): 46 + 11 = 57, i.e. 1 odd day. 1947 up to 15 August: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 15 → 1, total 17 = 3 odd days. Total = 0 + 1 + 1 + 3 = 5, and 5 odd days = Friday (0 = Sunday).
+
+Q: Statement: A notice at a railway station says, "Book your tickets online and avoid long queues at the booking counter." Assumptions: I. A facility for booking tickets online is available. II. There are, at least at times, long queues at the booking counter. Which assumption(s) is/are implicit?
+A) Only I is implicit
+B) Both I and II are implicit
+C) Only II is implicit
+D) Neither I nor II is implicit
+ANS: B
+EXP: The advice to book online makes sense only if online booking exists, so I is implicit. The reason given, avoiding long queues, assumes such queues do occur, so II is also implicit.
+
+Q: What is the smaller angle between the clock hands at 10:15?
+A) 142.5°
+B) 127.5°
+C) 137.5°
+D) 150°
+ANS: A
+EXP: |30 × 10 − 5.5 × 15| = |300 − 82.5| = 217.5°; the smaller angle is 360° − 217.5° = 142.5°.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: If 3 * 4 = 25 and 5 * 12 = 169, then 6 * 8 = ?
+A) 14
+B) 48
+C) 96
+D) 100
+ANS: D
+EXP: a * b = a² + b². 9 + 16 = 25 and 25 + 144 = 169. So 36 + 64 = 100.
+
+Q: Statements: Some stations are junctions. All junctions are busy. Conclusions: I. Some stations are busy. II. All busy places are junctions.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: A
+EXP: Some + All = Some: the stations that are junctions are busy, so I follows. "All junctions are busy" does not give "all busy places are junctions", so II does not.
+
+Q: What is the angle between the hour and minute hands at 7:20?
+A) 100°
+B) 90°
+C) 110°
+D) 120°
+ANS: A
+EXP: |30 × 7 − 5.5 × 20| = |210 − 110| = 100°.
+
+Q: A clock's mirror image shows 2:45. What is the actual time?
+A) 9:15
+B) 9:25
+C) 10:15
+D) 8:15
+ANS: A
+EXP: 11:60 − 2:45 = 9:15.
+
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: A
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
+
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: C
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: Five persons A, B, C, D and E live on the five floors of a building, one on each floor. The lowest floor is floor 1 and the top floor is floor 5. C lives on an even-numbered floor, higher than B. A lives on the floor immediately above D. E does not live on floor 1 or floor 5. Who lives on the floor immediately above C?
+A) D
+B) A
+C) B
+D) E
+ANS: D
+EXP: C is on floor 2 or 4. Suppose C is on 4: floors 1, 2, 3 and 5 are left. D and A need two consecutive floors, either 1–2 or 2–3. With D–A on 1–2, E must take 3 and B goes to 5, above C, which is not allowed. With D–A on 2–3, E (which must be on 2, 3 or 4) has no floor. So C is on 2, and B, being lower, is on 1. Floors 3, 4, 5 remain; E cannot be on 5, and A must be just above D, so E = 3, D = 4, A = 5. The person above C (floor 2) is E.
+

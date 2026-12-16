@@ -1,0 +1,202 @@
+# CGL bank model paper 1: General Intelligence & Reasoning (25)
+
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: C
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: How many pairs of letters in the word GARDEN have as many letters between them in the word as in the English alphabet?
+A) None
+B) One
+C) Two
+D) Three
+ANS: C
+EXP: Positions: G7, A1, R18, D4, E5, N14. Check each pair: G–D (word gap 3, alphabet gap 7 − 4 = 3 ✓) and D–E (adjacent in word and alphabet ✓). No other pair matches. Two pairs.
+
+Q: In a certain code language, GARDEN is written as HCUHJT. How will FLOWER be written in that language?
+A) GNRAJX
+B) GNRZJX
+C) GMRAJX
+D) GNQAJX
+ANS: A
+EXP: Each letter moves forward by its position number: G+1 = H, A+2 = C, R+3 = U, D+4 = H, E+5 = J, N+6 = T. Applying the same to FLOWER: F+1 = G, L+2 = N, O+3 = R, W+4 = A (counting past Z back to A), E+5 = J, R+6 = X. So FLOWER = GNRAJX.
+
+Q: Statements: Some apples are mangoes. Some mangoes are grapes. Conclusions: I. Some apples are grapes. II. No apple is a grape.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Both I and II follow
+ANS: C
+EXP: Two particular statements give no definite link, but I and II together cover every case, so either I or II follows.
+
+Q: Find the next number: 5, 11, 19, 29, 41, __.
+A) 51
+B) 53
+C) 55
+D) 57
+ANS: C
+EXP: The differences are 6, 8, 10 and 12; the next difference is 14, giving 55.
+
+Q: Statements: All rivers are lakes. Some lakes are ponds. Conclusions: I. Some rivers are ponds. II. No pond is a river.
+A) Either I or II follows
+B) Only conclusion I follows
+C) Only conclusion II follows
+D) Both I and II follow
+ANS: A
+EXP: Neither follows alone, but I and II are a complementary pair on the same terms (rivers, ponds), so either I or II follows.
+
+Q: Statements: All kettles are pots. All pots are jars. Conclusions: I. All kettles are jars. II. Some jars are kettles.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: D
+EXP: Kettles ⊂ pots ⊂ jars, so all kettles are jars, and so some jars are kettles.
+
+Q: Six friends P, Q, R, S, T and U sit around a circular table facing the centre. Q sits second to the right of P. T sits opposite Q. U sits immediately to the left of T. S is not an immediate neighbour of P. Who sits opposite R?
+A) P
+B) S
+C) T
+D) U
+ANS: D
+EXP: Going to P's right (anticlockwise for people facing the centre), the seats are P, 1, 2, 3, 4, 5. Q is at seat 2. T, opposite Q, is at seat 5 (immediately left of P). U, immediately left of T, is at seat 4. Seats 1 and 3 remain; S cannot be next to P, so S is at 3 and R at 1. Opposite seat 1 is seat 4, i.e. U.
+
+Q: Statements: All teachers are graduates. Some graduates are engineers. Conclusions: I. Some teachers are engineers. II. Some engineers are graduates.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: B
+EXP: 'Some graduates are engineers' reverses to 'some engineers are graduates', so II follows. The engineers may lie in the part of graduates outside teachers, so I does not follow.
+
+Q: Find the next term of the series: 3, 7, 16, 41, 90, ?
+A) 171
+B) 199
+C) 211
+D) 221
+ANS: C
+EXP: Differences: 7 − 3 = 4, 16 − 7 = 9, 41 − 16 = 25, 90 − 41 = 49. These are 2², 3², 5², 7² — squares of consecutive prime numbers. The next difference is 11² = 121, so the next term is 90 + 121 = 211.
+
+Q: Statements: Only a few desks are tables. All tables are boards. Conclusions: I. Some desks are not tables. II. All desks being boards is a possibility.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: D
+EXP: "Only a few desks are tables" means some desks are tables and some are not, so I follows. The desks that are not tables could still be boards, so II is possible.
+
+Q: Find the next number in the series: 26, 32, 38, 44, 50, 56, 62, 68, ?
+A) 86
+B) 68
+C) 74
+D) 80
+ANS: C
+EXP: The series increases by a constant difference of 6; next term = 68 + 6 = 74.
+
+Q: Statements: All stars are planets. No planet is a moon. Conclusions: I. No star is a moon. II. Some moons are stars.
+A) Neither I nor II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: B
+EXP: Stars are inside planets, and planets and moons are apart, so no star is a moon. II contradicts I.
+
+Q: Find the next number in the series: 3, 8, 13, 18, 23, ?
+A) 33
+B) 38
+C) 28
+D) 23
+ANS: C
+EXP: The series increases by a constant difference of 5; next term = 23 + 5 = 28.
+
+Q: Statements: All bottles are cups. No cup is a plate. Some plates are trays. Conclusions: I. Some trays are not bottles. II. No bottle is a plate.
+A) Only conclusion II follows
+B) Both I and II follow
+C) Only conclusion I follows
+D) Neither I nor II follows
+ANS: B
+EXP: Bottles are cups and cups are not plates, so no bottle is a plate (II). The trays that are plates cannot be bottles, so some trays are not bottles (I).
+
+Q: Statements: Some lamps are bulbs. No bulb is a fan. Conclusions: I. Some lamps are not fans. II. Some fans are lamps.
+A) Only conclusion I follows
+B) Neither I nor II follows
+C) Both I and II follow
+D) Only conclusion II follows
+ANS: A
+EXP: The lamps that are bulbs cannot be fans, so I follows. Fans and lamps need not overlap, so II does not follow.
+
+Q: Arrange in dictionary order: 1. Gaze 2. Gauge 3. Gather 4. Garden
+A) 4, 3, 2, 1
+B) 3, 4, 2, 1
+C) 4, 2, 3, 1
+D) 2, 4, 3, 1
+ANS: A
+EXP: Garden (gar), Gather (gat), Gauge (gau), Gaze (gaz).
+
+Q: How many times in a day are the hands of a clock at right angles?
+A) 24
+B) 48
+C) 22
+D) 44
+ANS: D
+EXP: The hands are at right angles 22 times in 12 hours, so 44 times in a day.
+
+Q: India has announced that it will reach net-zero emissions by:
+A) 2047
+B) 2050
+C) 2060
+D) 2070
+ANS: D
+EXP: India announced its net-zero target of 2070 at COP26 in Glasgow (2021), along with 500 GW of non-fossil capacity by 2030.
+
+Q: Which two signs should be interchanged to make the given equation correct? 56 + 8 ÷ 3 × 7 − 5 = 23
+A) + and ÷
+B) × and −
+C) + and ×
+D) ÷ and −
+ANS: A
+EXP: Interchanging + and ÷ gives 56 ÷ 8 + 3 × 7 − 5 = 7 + 21 − 5 = 23, which is correct. None of the other interchanges gives 23.
+
+Q: Find the next number in the series: 29, 36, 43, 50, ?
+A) 71
+B) 50
+C) 57
+D) 64
+ANS: C
+EXP: The series increases by a constant difference of 7; next term = 50 + 7 = 57.
+
+Q: A square sheet of paper is folded in half, and then in half again. One hole is punched through all the layers. How many holes are there when the sheet is unfolded?
+A) 2
+B) 3
+C) 4
+D) 8
+ANS: C
+EXP: Each fold doubles the layers. Two folds give 4 layers, so one punch makes 4 holes.
+
+Q: Arrange the words in dictionary order: 1. Purse 2. Pursue 3. Purpose 4. Pure
+A) 4, 3, 1, 2
+B) 4, 3, 2, 1
+C) 3, 4, 1, 2
+D) 4, 1, 3, 2
+ANS: A
+EXP: Pure, Purpose, Purse, Pursue.
+
+Q: राधा बिंदु P से 5 मीटर उत्तर की ओर चलती है, फिर दाएँ मुड़कर 3 मीटर चलती है, फिर दोबारा दाएँ मुड़कर 5 मीटर चलती है और अंत में बाएँ मुड़कर 4 मीटर चलती है। अब वह बिंदु P से कितनी दूरी पर और किस दिशा में है?
+A) 7 मीटर, पूर्व
+B) 3 मीटर, पूर्व
+C) 7 मीटर, पश्चिम
+D) 5 मीटर, उत्तर
+ANS: A
+EXP: 5 मीटर उत्तर, फिर 3 मीटर पूर्व, फिर 5 मीटर दक्षिण चलकर वह P से ठीक 3 मीटर पूर्व में पहुँचती है। दक्षिण की ओर मुँह करके बाएँ मुड़ने पर दिशा पूर्व होती है, अतः 4 मीटर और चलकर वह P से 3 + 4 = 7 मीटर पूर्व में है।
+
+Q: किसी कूट भाषा में 'MANGO' को 'OGNAM' लिखा जाता है। उसी कूट भाषा में 'APPLE' को कैसे लिखा जाएगा?
+A) ELPAP
+B) EPLPA
+C) ELPPA
+D) LEPPA
+ANS: C
+EXP: शब्द के अक्षरों को उलटे क्रम में लिखा गया है। APPLE को उलटने पर ELPPA मिलता है।
+

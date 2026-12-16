@@ -1,0 +1,288 @@
+# SBICL bank model paper 3: Numerical Ability (35)
+
+Q: What is cos 0° + sin 90° + tan 45°?
+A) 3
+B) 2
+C) 1
+D) 0
+ANS: A
+EXP: 1 + 1 + 1 = 3.
+
+Q: The ages of A and B are in the ratio 4 : 5. After 6 years the ratio will be 6 : 7. What is B's present age?
+A) 12 years
+B) 15 years
+C) 18 years
+D) 20 years
+ANS: B
+EXP: (4x + 6)/(5x + 6) = 6/7 gives x = 3, so B is 15.
+
+Q: The coefficient of correlation between x and y is 0.5. If u = 2x + 3 and v = −3y + 1, what is the coefficient of correlation between u and v?
+A) 0.5
+B) −0.5
+C) −0.25
+D) 0.25
+ANS: B
+EXP: Correlation does not change when the origin is shifted or when both variables are scaled by factors of the same sign; if the factors have opposite signs, only its sign changes. Here the factors are 2 and −3, so r(u, v) = −0.5.
+
+Q: The cube root of 2744 is:
+A) 12
+B) 13
+C) 14
+D) 16
+ANS: C
+EXP: 14 × 14 × 14 = 196 × 14 = 2744.
+
+Q: Six years ago, Ravi was twice as old as his sister Mini. Four years from now, the sum of their ages will be 50 years. What is Ravi's present age?
+A) 24 years
+B) 28 years
+C) 26 years
+D) 30 years
+ANS: C
+EXP: R − 6 = 2(M − 6) gives R = 2M − 6, and (R + 4) + (M + 4) = 50 gives R + M = 42. So 3M − 6 = 42, M = 16 and R = 26.
+
+Q: एक घड़ी का अंकित मूल्य ₹2,000 है। उस पर 10% और 5% की दो क्रमागत छूटें दी जाती हैं। घड़ी का विक्रय मूल्य क्या है?
+A) ₹1,700
+B) ₹1,750
+C) ₹1,710
+D) ₹1,720
+ANS: C
+EXP: विक्रय मूल्य = 2000 × 90/100 × 95/100 = 1800 × 0.95 = ₹1,710।
+
+Q: Two numbers are in the ratio 5 : 7. If 6 is added to each number, the ratio becomes 3 : 4. What is the larger number?
+A) 35
+B) 42
+C) 49
+D) 56
+E) 28
+ANS: B
+EXP: Let the numbers be 5k and 7k. (5k + 6) ÷ (7k + 6) = 3 ÷ 4 gives 20k + 24 = 21k + 18, so k = 6. The larger number is 7 × 6 = 42.
+
+Q: In the question, two equations I and II are given. Solve both and choose the correct relation between x and y. I. x² − 8x + 16 = 0 II. y² − 7y + 12 = 0
+A) x > y
+B) x < y
+C) x ≥ y
+D) x ≤ y
+E) x = y or the relationship cannot be established
+ANS: C
+EXP: x² − 8x + 16 = (x − 4)², so x = 4. y² − 7y + 12 = (y − 3)(y − 4), so y = 3 or 4. So x > y or x = y, that is, x ≥ y.
+
+Q: ₹5,850 is divided among A, B and C such that 2 times A's share = 3 times B's share = 4 times C's share. What is C's share?
+A) ₹1,350
+B) ₹1,800
+C) ₹1,200
+D) ₹1,460
+ANS: A
+EXP: Let 2A = 3B = 4C = k. Then A : B : C = k/2 : k/3 : k/4 = 6 : 4 : 3 (multiply by 12). Total parts = 13, so one part = 5,850 ÷ 13 = ₹450. C = 3 × 450 = ₹1,350.
+
+Q: In 4 independent trials, the probability of success in each trial is 1/3. What is the probability of at least one success?
+A) 16/81
+B) 65/81
+C) 1/81
+D) 80/81
+ANS: B
+EXP: P(no success) = (2/3)⁴ = 16/81. P(at least one success) = 1 − 16/81 = 65/81.
+
+Q: A farmer borrowed ₹40,000 from a bank: half of it at 10% per annum simple interest and the other half at 10% per annum compound interest, compounded annually. What total interest does he pay at the end of 3 years?
+A) ₹12,000
+B) ₹12,420
+C) ₹13,240
+D) ₹12,820
+E) ₹12,620
+ANS: E
+EXP: Simple interest on ₹20,000 = 20,000 × 10 × 3/100 = ₹6,000. Compound interest on ₹20,000 = 20,000 × (1.1³ − 1) = 20,000 × 0.331 = ₹6,620. Total = ₹12,620.
+
+Q: Approximate value: 39.97% of 649.8 + 24.02 × 15.01 = ?
+A) 580
+B) 600
+C) 620
+D) 660
+ANS: C
+EXP: Round each number: 40% of 650 = 260 and 24 × 15 = 360. 260 + 360 = 620.
+
+Q: A bag contains 5 red, 3 blue and 4 green balls. Three balls are drawn at random together. What is the probability that the three balls are of different colours?
+A) 3/11
+B) 2/11
+C) 1/4
+D) 5/22
+E) 3/22
+ANS: A
+EXP: Total ways = ¹²C₃ = 220. Favourable = one of each colour = 5 × 3 × 4 = 60. Probability = 60/220 = 3/11.
+
+Q: The differential equation of the family of curves y = Ae<sup>2x</sup> + Be<sup>−2x</sup>, where A and B are arbitrary constants, is
+A) d²y/dx² + 4y = 0
+B) d²y/dx² − 4y = 0
+C) dy/dx − 2y = 0
+D) d²y/dx² − 2(dy/dx) = 0
+ANS: B
+EXP: dy/dx = 2Ae<sup>2x</sup> − 2Be<sup>−2x</sup> and d²y/dx² = 4Ae<sup>2x</sup> + 4Be<sup>−2x</sup> = 4y. So d²y/dx² − 4y = 0.
+
+Q: What is the area of an equilateral triangle with side 12 cm?
+A) 36√3 cm²
+B) 72 cm²
+C) 48√3 cm²
+D) 24√3 cm²
+ANS: A
+EXP: Area = (√3/4) × side² = (√3/4) × 144 = 36√3 cm².
+
+Q: Which of the following is an open-ended question?
+A) What is 8 × 7?
+B) Write any three fractions that lie between 1/2 and 1.
+C) What is the sum of 25 and 35?
+D) How many sides does a triangle have?
+ANS: B
+EXP: An open-ended question has many correct answers and lets children show their understanding and reasoning.
+
+Q: What is the value of √1296 + ∛343?
+A) 41
+B) 45
+C) 43
+D) 49
+ANS: C
+EXP: √1296 = 36 (since 36 × 36 = 1296) and ∛343 = 7 (since 7 × 7 × 7 = 343). So the sum is 36 + 7 = 43.
+
+Q: Find the odd one out: Nagpur, Pune, Nashik, Indore
+A) Nagpur
+B) Pune
+C) Nashik
+D) Indore
+ANS: D
+EXP: Indore is in Madhya Pradesh; the others are in Maharashtra.
+
+Q: A speed of 54 km per hour is equal to how many metres per second?
+A) 15
+B) 12
+C) 18
+D) 20
+ANS: A
+EXP: Multiply by 5/18: 54 × 5/18 = 15 metres per second.
+
+Q: The mean proportional between 9 and 16 is:
+A) 12
+B) 12.5
+C) 13
+D) 25
+ANS: A
+EXP: Mean proportional = √(9 × 16) = √144 = 12.
+
+Q: The table shows units sold (in thousands) of a company's three products. Product X: 2022 – 40, 2023 – 50 Product Y: 2022 – 60, 2023 – 66 Product Z: 2022 – 50, 2023 – 45  By what percentage did the company's total sales of the three products rise from 2022 to 2023?
+A) 11%
+B) 8%
+C) 7.33%
+D) 6.83%
+ANS: C
+EXP: Total in 2022 = 40 + 60 + 50 = 150 thousand; in 2023 = 50 + 66 + 45 = 161 thousand. Increase = 11 thousand, so the rise is 11/150 × 100 = 7.33%.
+
+Q: A farmer sells 40% of his harvest and then 50% of what is left. He still has 600 kg. How much did he harvest?
+A) 1,500 kg
+B) 1,200 kg
+C) 2,400 kg
+D) 2,000 kg
+ANS: D
+EXP: Left = H × 0.6 × 0.5 = 0.3H = 600, so H = 2,000 kg.
+
+Q: What is the difference between compound and simple interest on ₹12,500 for 2 years at 6% per year?
+A) ₹54
+B) ₹36
+C) ₹90
+D) ₹45
+ANS: D
+EXP: For 2 years, CI − SI = P(R/100)² = 12,500 × 0.0036 = ₹45.
+
+Q: The number of distinct arrangements of the letters of the word LEVEL is:
+A) 120
+B) 60
+C) 20
+D) 30
+ANS: D
+EXP: 5!/(2! × 2!) = 30, since L and E each appear twice.
+
+Q: (4.5 × 12) + (36 ÷ 0.4) = ?
+A) 144
+B) 134
+C) 154
+D) 63
+ANS: A
+EXP: 54 + 90 = 144.
+
+Q: In how many ways can 5 people be seated around a round table?
+A) 120
+B) 60
+C) 12
+D) 24
+E) 5
+ANS: D
+EXP: Circular arrangements of n people: (n − 1)! = 24.
+
+Q: The value of 2³ × 2⁴ ÷ 2⁵ is:
+A) 2
+B) 4
+C) 8
+D) 16
+ANS: B
+EXP: 2^(3 + 4 − 5) = 2² = 4.
+
+Q: What is 3/5 of 2/3 of 450?
+A) 150
+B) 180
+C) 200
+D) 270
+ANS: B
+EXP: 2/3 of 450 = 300, and 3/5 of 300 = 180.
+
+Q: Five years ago, a father was 3 times as old as his son. The father is now 35. How old is the son now?
+A) 10
+B) 12
+C) 15
+D) 20
+ANS: C
+EXP: Five years ago the father was 30, so the son was 10. The son is now 15.
+
+Q: The perimeter of a square is equal to the perimeter of a rectangle measuring 22 cm by 12 cm. What is the area of the square?
+A) 264 cm²
+B) 289 cm²
+C) 272 cm²
+D) 256 cm²
+ANS: B
+EXP: Perimeter of the rectangle = 2 × (22 + 12) = 68 cm. Side of the square = 68 ÷ 4 = 17 cm, so its area = 17² = 289 cm².
+
+Q: If sin θ + cos θ = √2 cos θ, what is cot θ?
+A) √2 + 1
+B) √2 − 1
+C) √2
+D) 1/√2
+ANS: A
+EXP: sin θ = (√2 − 1) cos θ, so tan θ = √2 − 1 and cot θ = 1/(√2 − 1) = √2 + 1.
+
+Q: 3/5 of 450 + 2/3 of 360 = ?
+A) 480
+B) 500
+C) 510
+D) 540
+ANS: C
+EXP: 270 + 240 = 510.
+
+Q: (a + b)² − (a − b)² equals:
+A) 2ab
+B) 4ab
+C) a² + b²
+D) 0
+ANS: B
+EXP: The difference of the two expansions is 4ab.
+
+Q: A sum at compound interest amounts to ₹4,840 in 2 years and ₹5,324 in 3 years. What is the rate of interest?
+A) 8%
+B) 12%
+C) 11%
+D) 10%
+ANS: D
+EXP: The third year's interest is earned on ₹4,840. Interest = 5,324 − 4,840 = ₹484. Rate = 484 ÷ 4,840 × 100 = 10%.
+
+Q: What is the compound interest on ₹10,000 for 3 years at 10% per annum, compounded annually?
+A) ₹3,310
+B) ₹3,000
+C) ₹3,200
+D) ₹3,410
+E) ₹3,100
+ANS: A
+EXP: Amount = 10,000 × 1.1³ = 10,000 × 1.331 = ₹13,310, so the compound interest is 13,310 − 10,000 = ₹3,310.
+

@@ -4104,6 +4104,18 @@ MODEL_PAPERS = [
          sections=[('English Language', 'mp1_sbicl_en', 1, 0.25, 20), ('Numerical Ability', 'mp1_sbicl_qa', 1, 0.25, 20), ('Reasoning Ability', 'mp1_sbicl_rsn', 1, 0.25, 20)],
          setting='Set to the SBI Clerk prelims pattern: 100 questions for 100 marks in 60 minutes, 30 in English and 35 each in Numerical Ability and Reasoning, with 20 minutes for each section, 0.25 deducted for each wrong answer and five options to each question. ' + _MPNOTE, qual=None),
 ]
+# Question-bank model papers (tools/pool/make_models.py): up to 3 per exam, built from A2Z Prep's original question bank
+# on each exam's official first-stage pattern. Model papers, never previous-year papers.
+for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encoding='utf-8')):
+    _c = _b['code']
+    if _c not in SLUG: continue
+    _nq = sum(len([1 for _l in open(os.path.join(TOOLS, 'mocks', _x[1] + '.txt'), encoding='utf-8') if _l.startswith('Q: ')]) for _x in _b['sections'])
+    MODEL_PAPERS.append(dict(slug=f'{SLUG[_c]}-question-bank-model-paper-{_b["n"]}', code=_c, title=f'{SHORT[_c]} Model Paper: Question Bank Set {_b["n"]}',
+        mins=_b['mins'], sectional=False, model=True, alt=True, bank=True,
+        sections=[tuple(_x) for _x in _b['sections']],
+        setting=f'Set to the {SHORT[_c]} pattern ({_b["stage"]}): {_nq} questions in {_b["mins"]} minutes. Negative marking: {_b["neg"] or "as per the official notice"}. '
+                f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
+        qual=None))
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:

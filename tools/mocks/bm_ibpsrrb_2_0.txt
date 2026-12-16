@@ -1,0 +1,329 @@
+# IBPSRRB bank model paper 2: Reasoning (40)
+
+Q: Sita starts from her house and walks 12 m north. She turns right and walks 9 m, then turns right again and walks 4 m. Finally she turns left and walks 6 m. How far and in which direction is she now from her house?
+A) 15 m, north-east
+B) 17 m, north-west
+C) 13 m, east
+D) 17 m, north-east
+ANS: D
+EXP: Take the house as (0, 0). North 12 → (0, 12); right (east) 9 → (9, 12); right (south) 4 → (9, 8); left from facing south is east, 6 → (15, 8). Distance = √(15² + 8²) = √289 = 17 m, towards the north-east.
+
+Q: Pointing to a boy, Meera says, "He is the son of my mother's only son." How is the boy related to Meera?
+A) Brother
+B) Son
+C) Nephew
+D) Cousin
+ANS: C
+EXP: Meera's mother's only son is Meera's brother. His son is Meera's nephew.
+
+Q: In a certain code language: 'loan crop rain' is written as '4 7 2', 'rain good crop' is written as '2 9 7', and 'good loan seed' is written as '9 4 5'. What is the code for 'seed'?
+A) 2
+B) 4
+C) 5
+D) 7
+E) 9
+ANS: C
+EXP: 'crop' and 'rain' are common to the first two sentences, so they take 2 and 7; hence 'loan' = 4 and 'good' = 9. In 'good loan seed' = 9 4 5, the remaining code 5 is 'seed'.
+
+Q: Statements: No coin is a note. All notes are papers. Conclusions: I. Some papers are not coins. II. No coin is a paper.
+A) Neither I nor II follows
+B) Only conclusion II follows
+C) Only conclusion I follows
+D) Both I and II follow
+ANS: C
+EXP: The papers that are notes cannot be coins, so I follows. Coins may still be papers that are not notes, so II does not follow.
+
+Q: Five boxes V, W, X, Y and Z are kept one above another (position 1 is the bottom). X is at the top. Two boxes are kept between X and W. Y is kept below W. V is kept immediately above Z.  Which box is immediately below X?
+A) V
+B) Z
+C) W
+D) Y
+ANS: A
+EXP: X is 5th; W is 2nd (two boxes between). Y below W is 1st. Z and V take 3rd and 4th with V just above Z. Bottom to top: Y, W, Z, V, X.
+
+Q: Statements: Only a few pens are pencils. No pencil is an eraser. Conclusions: I. Some pens are not erasers. II. All pens being erasers is a possibility.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Either I or II follows
+D) Neither I nor II follows
+E) Both I and II follow
+ANS: A
+EXP: 'Only a few pens are pencils' means some pens are pencils and some are not. Those pens that are pencils can never be erasers, so some pens are not erasers: I follows. For the same reason all pens can never be erasers, so II is not even possible.
+
+Q: Find the next term in the series: 3, 7, 15, 31, 63, ?
+A) 127
+B) 95
+C) 126
+D) 129
+ANS: A
+EXP: Each term is double the previous term plus 1: 3 x 2 + 1 = 7, 7 x 2 + 1 = 15, and so on, so 63 x 2 + 1 = 127. Equivalently, the terms are 2^n - 1.
+
+Q: Select the number that does not belong to the group.
+A) 21
+B) 35
+C) 49
+D) 64
+ANS: D
+EXP: 21, 35 and 49 are multiples of 7. 64 is not.
+
+Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: A ≥ B > C ≤ D < E Conclusions: I. A > C   II. D > B
+A) Only conclusion I is true
+B) Only conclusion II is true
+C) Either conclusion I or II is true
+D) Neither conclusion I nor II is true
+E) Both conclusions I and II are true
+ANS: A
+EXP: A ≥ B > C gives A > C. D and B are linked only through C (B > C ≤ D), so II is not definite.
+
+Q: A is B's son. C is B's mother. D is C's husband. How is A related to D?
+A) Son
+B) Grandson
+C) Nephew
+D) Brother
+ANS: B
+EXP: C and D are B's parents, and A is B's son, so A is D's grandson.
+
+Q: If the signs '+' and '×' are interchanged and the signs '−' and '÷' are interchanged, what is the value of 6 × 4 + 3 ÷ 8 − 2?
+A) 14
+B) 16
+C) 12
+D) 18
+ANS: A
+EXP: After interchanging the signs the expression becomes 6 + 4 × 3 − 8 ÷ 2 = 6 + 12 − 4 = 14.
+
+Q: "All politicians are speakers. Some speakers are dishonest. Therefore, some politicians are dishonest." This argument commits which fallacy?
+A) Illicit major
+B) Fallacy of four terms
+C) Undistributed middle
+D) Exclusive premises
+ANS: C
+EXP: The middle term "speakers" is the predicate of an A proposition (undistributed) and the subject of an I proposition (undistributed). Since it is not distributed even once, the syllogism commits the fallacy of the undistributed middle.
+
+Q: Statements: No soldier is lazy. Some lazy persons are rich. Conclusions: I. Some rich persons are not soldiers. II. No rich person is a soldier. Which of the conclusions follow from the statements?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: The rich persons who are lazy cannot be soldiers, so some rich persons are not soldiers and I follows. Other rich persons may or may not be soldiers, so II does not follow.
+
+Q: In a certain code, DOG is written as 8-30-14. How will CAT be written in that code?
+A) 3-1-20
+B) 6-2-38
+C) 4-2-40
+D) 6-2-40
+ANS: D
+EXP: Each letter is replaced by twice its position in the alphabet: D(4) → 8, O(15) → 30, G(7) → 14. So C(3) → 6, A(1) → 2, T(20) → 40, giving 6-2-40.
+
+Q: In a queue of 35 people, Kiran is 10th from the front. What is her position from the back?
+A) 25th
+B) 27th
+C) 24th
+D) 26th
+ANS: D
+EXP: Position from the back = 35 − 10 + 1 = 26.
+
+Q: Choose the word that best fills the blank: Her argument was so ______ that even her critics conceded the point.
+A) frivolous
+B) vague
+C) cogent
+D) tedious
+E) obscure
+ANS: C
+EXP: Cogent means clear and convincing.
+
+Q: Arrange the following in a logical sequence: 1. Seed 2. Plant 3. Fruit 4. Flower 5. Sapling
+A) 1, 2, 5, 4, 3
+B) 5, 1, 2, 3, 4
+C) 1, 5, 2, 4, 3
+D) 1, 5, 4, 2, 3
+ANS: C
+EXP: A seed grows into a sapling, the sapling into a plant, the plant bears flowers, and flowers develop into fruits: 1, 5, 2, 4, 3.
+
+Q: Sita walks 6 m east, turns left and walks 5 m, turns right and walks 6 m, and then turns left and walks 4 m. How far and in which direction is Sita from the starting point?
+A) 15 m north-west
+B) 13 m north-east
+C) 15 m north-east
+D) 12 m east
+E) 9 m north
+ANS: C
+EXP: In all, Sita goes 6 + 6 = 12 m east and 5 + 4 = 9 m north. The distance is √(12² + 9²) = √225 = 15 m, towards the north-east.
+
+Q: In the question, a statement is followed by two conclusions. Assuming the statement to be true, decide which conclusion(s) definitely follow. Statement: X ≤ Y < Z < W Conclusions: I. W > Y   II. X < Z
+A) Only conclusion I is true
+B) Only conclusion II is true
+C) Either conclusion I or II is true
+D) Neither conclusion I nor II is true
+E) Both conclusions I and II are true
+ANS: E
+EXP: Y < Z < W gives W > Y, and X ≤ Y < Z gives X < Z. Both are true.
+
+Q: Statement: Every participant in a training workshop who completed the final assignment received a certificate. Asha, a participant, completed the final assignment. Conclusions: I. Asha received a certificate. II. Only those who completed the final assignment received certificates. Which of the conclusions follow?
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both conclusions I and II follow
+D) Neither conclusion I nor conclusion II follows
+ANS: A
+EXP: Asha completed the assignment, so by the rule she received a certificate and I follows. The statement does not say others could not get certificates in other ways, so II does not follow.
+
+Q: Eight persons A, B, C, D, E, F, G and H sit around a circular table facing the centre. B sits opposite A. C sits second to the left of A. H is an immediate neighbour of both C and B. D sits second to the left of B. G sits immediately to the right of A. E is not an immediate neighbour of A.  Who sits third to the right of E?
+A) C
+B) H
+C) G
+D) F
+ANS: A
+EXP: Fix A. B is opposite A; C is 2nd to A's left; H sits between C and B; D is 2nd to B's left; G is to A's immediate right. E and F take the two remaining seats, and E cannot be next to A. Going clockwise (each person's left): A, F, C, H, B, E, D, G. Right = anticlockwise: from E, B (1), H (2), C (3).
+
+Q: What is the angle between the hour and minute hands at 7:20?
+A) 100°
+B) 90°
+C) 110°
+D) 120°
+ANS: A
+EXP: |30 × 7 − 5.5 × 20| = |210 − 110| = 100°.
+
+Q: Select the number that will come next in the series. 3, 8, 18, 38, 78, ?
+A) 156
+B) 158
+C) 160
+D) 148
+ANS: B
+EXP: Each term is twice the one before plus 2: 78 × 2 + 2 = 158.
+
+Q: Two fair six-sided dice are thrown. What is the probability that the product of the two numbers shown is a perfect square?
+A) 1/6
+B) 5/36
+C) 2/9
+D) 1/4
+ANS: C
+EXP: The product is a perfect square for (1,1), (2,2), (3,3), (4,4), (5,5), (6,6), (1,4) and (4,1): 8 of the 36 outcomes, so the probability is 8/36 = 2/9.
+
+Q: On what day of the week did 15 August 1947 fall?
+A) Thursday
+B) Saturday
+C) Sunday
+D) Friday
+ANS: D
+EXP: Count odd days. 1600 years: 0. Next 300 years (1601–1900): 1. 1901–1946 (46 years, 11 leap years): 46 + 11 = 57, i.e. 1 odd day. 1947 up to 15 August: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 15 → 1, total 17 = 3 odd days. Total = 0 + 1 + 1 + 3 = 5, and 5 odd days = Friday (0 = Sunday).
+
+Q: In a row of 35 students, Ramesh is 12th from the left. What is his position from the right?
+A) 22nd
+B) 23rd
+C) 24th
+D) 25th
+ANS: C
+EXP: Position from the right = 35 − 12 + 1 = 24.
+
+Q: Introducing a man, a woman says, "His mother is the only daughter of my mother." How is the woman related to the man?
+A) Sister
+B) Mother
+C) Aunt
+D) Grandmother
+ANS: B
+EXP: The only daughter of the woman's mother is the woman herself. So she is the man's mother.
+
+Q: In a class, Ravi is 12th from the top and 29th from the bottom. How many students are there in the class?
+A) 41
+B) 40
+C) 39
+D) 42
+ANS: B
+EXP: Total = 12 + 29 − 1 = 40.
+
+Q: यदि '+' का अर्थ '÷', '−' का अर्थ '×', '×' का अर्थ '+' और '÷' का अर्थ '−' हो, तो निम्नलिखित व्यंजक का मान क्या होगा? 24 + 6 − 3 × 5 ÷ 4
+A) 11
+B) 15
+C) 17
+D) 13
+ANS: D
+EXP: चिह्न बदलने पर: 24 ÷ 6 × 3 + 5 − 4 = 4 × 3 + 5 − 4 = 12 + 5 − 4 = 13।
+
+Q: Seven persons J, K, L, M, N, O and P live on different floors of a 7-storey building (floor 1 is the lowest, floor 7 the top). L lives on the middle floor. M lives on the lowest floor and J lives immediately above M. N lives immediately above K. Only one person lives between K and L. P lives on a lower floor than O.  Who lives on the fifth floor?
+A) K
+B) N
+C) P
+D) O
+ANS: D
+EXP: L 4, M 1, J 2. K is on floor 2 or 6 (one floor between K and L); floor 2 is J's, so K 6 and N 7. P and O take 3 and 5 with P lower: P 3, O 5.
+
+Q: Statements: Some pens are pencils. No pencil is an eraser. Conclusions: I. Some pens are not erasers. II. All erasers are pens.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+E) Either I or II follows
+ANS: A
+EXP: The pens that are pencils can never be erasers, so some pens are not erasers: I follows. Nothing links erasers to pens, so II does not follow.
+
+Q: If MANGO is coded as NBOHP, how is APPLE coded?
+A) BQQME
+B) ZOOKD
+C) BQQMF
+D) BPQMF
+ANS: C
+EXP: Each letter moves one step forward: A→B, P→Q, P→Q, L→M, E→F.
+
+Q: Read the passage and answer the question. "A factory used to replace machine parts only after they failed. When it switched to replacing parts at fixed intervals, breakdowns fell sharply, but yearly spending on spare parts rose, because many parts were thrown away while still usable. The plant manager has now introduced weekly inspections, and only parts that show measurable wear are replaced." Which of the following is best supported by the passage?
+A) The inspection policy aims to keep breakdowns low without discarding usable parts.
+B) Replacing parts at fixed intervals increased the number of breakdowns.
+C) The price of each spare part rose after the switch to fixed intervals.
+D) Replacing parts only after they fail is the cheapest policy overall.
+ANS: A
+EXP: The new policy keeps replacing worn parts before they fail (keeping breakdowns low) while avoiding the waste of usable parts. The passage says breakdowns fell, spending rose because more parts were discarded (not because prices rose), and it does not compare total costs.
+
+Q: Find the next term: 2, 3, 5, 7, 11, 13, ?
+A) 15
+B) 16
+C) 17
+D) 19
+ANS: C
+EXP: These are consecutive prime numbers; the next prime after 13 is 17.
+
+Q: A is the father of B. B is the sister of C. How is C related to A?
+A) Son or daughter
+B) Father
+C) Brother
+D) Uncle
+ANS: A
+EXP: C is B's sibling, so C is A's child; the gender is not given.
+
+Q: Read the statements and decide which of the conclusions logically follow(s). Statements: All soldiers are brave. Ramesh is a soldier. Conclusions: I. Ramesh is brave. II. All brave persons are soldiers.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: Since every soldier is brave and Ramesh is a soldier, Ramesh is brave. The statements do not say that every brave person is a soldier, so II does not follow.
+
+Q: Select the letter-cluster that is related to the third letter-cluster in the same way as the second is related to the first. ACE : FHJ :: LNP : ?
+A) QSU
+B) QRT
+C) RTV
+D) PRT
+ANS: A
+EXP: Each letter moves 5 places forward: A→F, C→H, E→J. So L→Q, N→S, P→U, giving QSU.
+
+Q: In Flanders' Interaction Analysis Category System, which category is an example of "indirect influence" by the teacher?
+A) Lecturing
+B) Giving directions
+C) Praising or encouraging students
+D) Criticising or justifying authority
+ANS: C
+EXP: Categories 1–4 (accepting feelings, praising or encouraging, accepting students' ideas, asking questions) are indirect influence. Categories 5–7 (lecturing, giving directions, criticising) are direct influence.
+
+Q: Rita starts from her house and walks 4 km towards the south. She then turns right and walks 3 km, and then turns right again and walks 8 km. How far and in which direction is she now from her house?
+A) 5 km South-West
+B) 7 km North-West
+C) 5 km North-East
+D) 5 km North-West
+ANS: D
+EXP: Walking south, a right turn faces west (3 km), and another right turn faces north (8 km). She ends 8 − 4 = 4 km north and 3 km west of her house, so the distance is √(4² + 3²) = 5 km towards the North-West.
+
+Q: Consider the following statements about the Monetary Policy Committee (MPC) of India: 1. It has six members, three of whom, including the Governor, are from the RBI. 2. In case of a tie, the RBI Governor has a second or casting vote. 3. The inflation target that it works to is fixed by the RBI on its own. Which of the statements given above is/are correct?
+A) 1 only
+B) 1 and 2 only
+C) 2 and 3 only
+D) 1, 2 and 3
+ANS: B
+EXP: The inflation target (4% CPI inflation, with a band of 2% to 6%) is set by the Central Government in consultation with the RBI, so statement 3 is wrong. The other two statements are correct.
+

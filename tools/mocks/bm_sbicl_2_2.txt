@@ -1,0 +1,285 @@
+# SBICL bank model paper 2: Reasoning Ability (35)
+
+Q: Six boxes A, B, C, D, E and F are stacked one above another (position 1 is the bottom, 6 is the top). Each box has a different colour: Red, Blue, Green, Yellow, White and Black. • Box C is at position 4. • Exactly two boxes are between box C and the Red box. • Box A is immediately above the Red box. • The Black box is at the top. • Box E is immediately below the Black box. • Box F is not at the bottom, and box D is above box F. • Box F is Yellow. • The Green box is immediately below the White box.  How many boxes are between box B and the Green box?
+A) One
+B) Two
+C) Three
+D) Four
+E) None
+ANS: B
+EXP: B is at 1 and Green (C) is at 4. Between them are positions 2 and 3 (A and F): two boxes.
+
+Q: If 1 January 2025 was a Wednesday, what day of the week was 1 March 2025?
+A) Friday
+B) Saturday
+C) Sunday
+D) Thursday
+ANS: B
+EXP: January (31) + February (28) = 59 days later. 59 = 8 weeks + 3 days, so Wednesday + 3 = Saturday.
+
+Q: In a certain code, FORT is written as UILG. How is CAMP written in that code?
+A) XZMK
+B) YZNK
+C) XANK
+D) XZNK
+ANS: D
+EXP: Each letter is replaced by its opposite letter in the alphabet (the pair adds up to 27): F(6)→U(21), O(15)→L(12), R(18)→I(9), T(20)→G(7). So C(3)→X(24), A(1)→Z(26), M(13)→N(14), P(16)→K(11): XZNK.
+
+Q: निम्नलिखित समीकरण को सही बनाने के लिए किन दो चिह्नों को आपस में बदलना होगा?<br>15 ÷ 5 + 6 × 4 − 3 = 19
+A) + और −
+B) − और ÷
+C) + और ×
+D) × और ÷
+ANS: C
+EXP: + और × को आपस में बदलने पर बायाँ पक्ष 15 ÷ 5 × 6 + 4 − 3 बनता है = 3 × 6 + 4 − 3 = 18 + 1 = 19, जो दाएँ पक्ष के बराबर है।
+
+Q: Select the missing number: 4, 16, 36, 64, ?
+A) 100
+B) 81
+C) 96
+D) 121
+ANS: A
+EXP: These are squares of even numbers: 2², 4², 6², 8², so the next is 10² = 100.
+
+Q: Point P is 6 m south of point Q. Point R is 8 m east of point P. Point S is 10 m north of point R. Point T is 5 m west of point S. How far is T from Q, and in which direction?
+A) 5 m, north-west
+B) 4 m, north
+C) 5 m, north-east
+D) 3 m, east
+E) 7 m, south-east
+ANS: C
+EXP: Take Q as (0, 0). Then P is (0, −6), R is (8, −6), S is (8, 4) and T is (3, 4). T is 3 m east and 4 m north of Q, so it is √(3² + 4²) = 5 m away, towards the north-east.
+
+Q: Question: Which day of the week is it today? Statements: I. Yesterday was Sunday. II. The day after tomorrow is Wednesday.
+A) Statement I alone is sufficient, but II alone is not
+B) Statement II alone is sufficient, but I alone is not
+C) Either statement I alone or statement II alone is sufficient
+D) Both statements together are needed
+ANS: C
+EXP: From I, today is Monday. From II, tomorrow is Tuesday, so today is Monday. Each statement alone answers the question.
+
+Q: Statement: Trains often run late during the fog season. Conclusions: I. Fog affects train schedules. II. Trains should not run in winter.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: A
+EXP: I follows directly; II is an extreme step that the statement does not support.
+
+Q: Statement: A bank has launched a mobile app that lets customers open a savings account without visiting a branch. Assumptions: I. Many customers prefer to open accounts using their mobile phones. II. All customers own smartphones.
+A) Only I is implicit
+B) Only II is implicit
+C) Both I and II are implicit
+D) Neither is implicit
+ANS: A
+EXP: The bank expects demand for mobile account opening (I). It need not assume that every customer has a smartphone (II); branches remain for others.
+
+Q: What is the angle between the hour hand and the minute hand of a clock at 4:20?
+A) 20 degrees
+B) 0 degrees
+C) 10 degrees
+D) 30 degrees
+ANS: C
+EXP: Angle = |30H - 5.5M| = |30 x 4 - 5.5 x 20| = |120 - 110| = 10 degrees.
+
+Q: Which of the following best describes the Venn diagram that represents the relationship between Women, Mothers and Doctors?
+A) Three intersecting circles
+B) Mothers wholly inside Women, with Doctors intersecting both
+C) Women wholly inside Mothers, with Doctors separate from both
+D) Mothers and Doctors both wholly inside Women
+ANS: B
+EXP: Every mother is a woman, so the Mothers circle lies inside the Women circle. Some doctors are mothers, some are women who are not mothers and some are men, so the Doctors circle cuts across both circles and also goes outside Women.
+
+Q: Select the option that is related to the third word in the same way as the second word is related to the first word. Doctor : Hospital :: Teacher : ?
+A) Office
+B) School
+C) Court
+D) Farm
+ANS: B
+EXP: A doctor works in a hospital; in the same way a teacher works in a school.
+
+Q: Which Harappan city in the Rann of Kutch, inscribed as a UNESCO World Heritage Site in 2021, is noted for its elaborate system of water reservoirs?
+A) Dholavira
+B) Lothal
+C) Rakhigarhi
+D) Banawali
+ANS: A
+EXP: Dholavira, on Khadir island in Kutch, Gujarat, stored rainwater in a series of large reservoirs. A large inscription of ten Harappan signs was also found there.
+
+Q: At 6 pm, the shadow of a pole falls exactly behind a man standing facing the pole. Which direction is he facing?
+A) East
+B) West
+C) North
+D) South
+ANS: B
+EXP: In the evening the sun is in the west and shadows fall to the east. If the shadow falls behind him, the sun is in front, so he faces west.
+
+Q: Arrange the following events in chronological order: 1. Poona Pact 2. Arrival of the Simon Commission in India 3. Passing of the Government of India Act, 1935 4. Dandi March Select the correct answer using the code given below.
+A) 4-2-1-3
+B) 2-4-1-3
+C) 2-1-4-3
+D) 4-2-3-1
+ANS: B
+EXP: The Simon Commission arrived in 1928, the Dandi March was in 1930, the Poona Pact was signed in 1932 and the Government of India Act was passed in 1935.
+
+Q: Pointing to a man, Rekha says, 'He is the only son of my mother's father.' How is the man related to Rekha?
+A) Maternal uncle
+B) Brother
+C) Father
+D) Cousin
+ANS: A
+EXP: Her mother's father is her maternal grandfather; his only son is her mother's brother, Rekha's maternal uncle.
+
+Q: Pointing to a woman, Arjun said, "Her father is the only son of my father's father." How is the woman related to Arjun?
+A) Sister
+B) Cousin
+C) Aunt
+D) Mother
+ANS: A
+EXP: The only son of Arjun's father's father is Arjun's own father. So the woman's father is Arjun's father, which makes her Arjun's sister.
+
+Q: Under the "one border, one force" principle, which one of the following pairs of force and border is NOT correctly matched?
+A) Border Security Force: India-Bangladesh border
+B) Indo-Tibetan Border Police: India-China border
+C) Sashastra Seema Bal: India-Bhutan border
+D) Assam Rifles: India-Nepal border
+ANS: D
+EXP: The India-Nepal border, like the India-Bhutan border, is guarded by the Sashastra Seema Bal. Assam Rifles guards the India-Myanmar border.
+
+Q: How many diagonals does a convex polygon with 10 sides have?
+A) 45
+B) 40
+C) 70
+D) 35
+ANS: D
+EXP: Number of diagonals = n(n − 3)/2 = 10 × 7/2 = 35.
+
+Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', then what is the value of 16 − 4 + 3 × 5 ÷ 2?
+A) 9
+B) 7
+C) 10
+D) 11
+ANS: A
+EXP: After replacing signs: 16 ÷ 4 × 3 − 5 + 2 = 4 × 3 − 5 + 2 = 12 − 5 + 2 = 9.
+
+Q: कथन: "भारी बारिश के कारण कल स्कूल बंद रहेंगे।" कार्यवाही: I. माता-पिता बच्चों को घर पर रखें। II. स्कूल हमेशा के लिए बंद कर दिए जाएँ।
+A) केवल I अनुसरण करता है
+B) केवल II अनुसरण करता है
+C) दोनों अनुसरण करते हैं
+D) कोई भी अनुसरण नहीं करता
+ANS: A
+EXP: कल बच्चों को घर पर रखना उचित है; स्कूल हमेशा के लिए बंद करना अनुचित है।
+
+Q: Match List I (missile) with List II (type) and select the correct answer using the code given below. List I: P. Nag Q. Akash R. Astra S. Prithvi List II: 1. Air-to-air missile 2. Anti-tank guided missile 3. Surface-to-surface ballistic missile 4. Surface-to-air missile
+A) P-4, Q-2, R-1, S-3
+B) P-2, Q-1, R-4, S-3
+C) P-2, Q-4, R-1, S-3
+D) P-3, Q-4, R-1, S-2
+ANS: C
+EXP: Nag is an anti-tank guided missile, Akash a surface-to-air missile, Astra a beyond-visual-range air-to-air missile and Prithvi a surface-to-surface ballistic missile.
+
+Q: If 5 March 2024 was a Tuesday, what day of the week was 5 March 2025?
+A) Tuesday
+B) Wednesday
+C) Thursday
+D) Monday
+ANS: B
+EXP: From 5 March 2024 to 5 March 2025 there are 365 days, because 29 February 2024 falls before 5 March 2024. 365 days is 52 weeks and 1 odd day, so the day moves on by one to Wednesday.
+
+Q: Find the next term: Z, X, U, Q, ?
+A) M
+B) N
+C) K
+D) L
+ANS: D
+EXP: The gaps are −2, −3, −4, so the next is −5: Q (17) − 5 = L (12).
+
+Q: Select the option that gives the order in which the given words will appear in an English dictionary. 1. Precise 2. Preach 3. Predict 4. Precept 5. Precede
+A) 2, 4, 5, 1, 3
+B) 2, 5, 4, 1, 3
+C) 5, 2, 4, 1, 3
+D) 2, 5, 1, 4, 3
+ANS: B
+EXP: All begin with PRE. The fourth letters are A (Preach), C (Precede, Precept, Precise) and D (Predict). Among the C words, the fifth letters E, E, I and then sixth letters D (Precede) and P (Precept) give Precede, Precept, Precise. The order is Preach, Precede, Precept, Precise, Predict, that is 2, 5, 4, 1, 3.
+
+Q: Select the number that is related to the third number in the same way as the second number is related to the first number. 5 : 130 :: 8 : ?
+A) 512
+B) 504
+C) 520
+D) 528
+ANS: C
+EXP: 5³ + 5 = 125 + 5 = 130, so 8³ + 8 = 512 + 8 = 520.
+
+Q: In a certain code language, "rain feeds green fields" is written as "mo ka ti ru", "green trees need rain" is written as "ti zo ka pe", and "fields need clean water" is written as "pe ru lu fa". What is the code for "trees"?
+A) pe
+B) ka
+C) ti
+D) mo
+E) zo
+ANS: E
+EXP: "rain" and "green" are common to the first two sentences (ka and ti), and "need" is common to the second and third (pe). The only code left in the second sentence is zo, so "trees" is zo.
+
+Q: The city council banned single-use plastic bags in 2022. Within a year, the number of plastic bags found in the city's drains fell by 60%. The council has credited the ban for the improvement. Critics point out that in the same year the city also launched door-to-door waste collection and began fining shops that dumped waste into drains. They argue that the fall cannot be put down to the ban alone.  Which of the following, if true, most weakens the council's claim?
+A) The ban was widely publicised
+B) Other kinds of waste in the drains, such as bottles and food packets, also fell by about 60% that year
+C) Some shops ignored the ban
+D) The drains were cleaned in 2021
+ANS: B
+EXP: If all waste fell by the same proportion, a general improvement (collection and fines) is more likely than a bag-specific ban.
+
+Q: Select the number that will come next in the series. 3, 7, 15, 31, 63, ?
+A) 125
+B) 126
+C) 127
+D) 129
+ANS: C
+EXP: Each term is double the previous term plus 1: 3 × 2 + 1 = 7, 7 × 2 + 1 = 15, and so on. So 63 × 2 + 1 = 127.
+
+Q: In a row of boys, Mohan is 12th from the left end and 17th from the right end. How many boys are there in the row?
+A) 29
+B) 27
+C) 30
+D) 28
+ANS: D
+EXP: Total = position from left + position from right − 1 = 12 + 17 − 1 = 28.
+
+Q: विषम अक्षर-समूह चुनिए।
+A) CEG
+B) JLN
+C) PRT
+D) UWZ
+ANS: D
+EXP: बाकी समूहों में अक्षर हर बार 2 आगे बढ़ते हैं; UWZ में दूसरा अंतर 3 है।
+
+Q: Five friends P, Q, R, S and T are sitting in a row facing north. R is in the middle. P is at the extreme left. T is to the immediate right of R. Q is not next to P. Who is sitting second from the left?
+A) Q
+B) S
+C) T
+D) R
+ANS: B
+EXP: The seats from the left are 1 to 5. P is in seat 1, R in seat 3 and T in seat 4. Q and S take seats 2 and 5; Q is not next to P, so Q is in seat 5 and S in seat 2.
+
+Q: Statement: A large number of applicants for the junior engineer post this year hold postgraduate degrees. Conclusions: I. The post requires a postgraduate degree. II. Applicants without a postgraduate degree will not be selected.
+A) Only conclusion I follows
+B) Only conclusion II follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: C
+EXP: Many applicants having a postgraduate degree says nothing about the post's requirement or the selection rule, so neither conclusion follows.
+
+Q: Select the option that is related to the third term in the same way as the second term is related to the first term. Doctor : Hospital :: Teacher : ?
+A) Student
+B) Book
+C) School
+D) Lesson
+ANS: C
+EXP: A doctor works in a hospital; in the same way a teacher works in a school.
+
+Q: Statements: No apple is a mango. Some mangoes are bananas. Conclusions: I. Some bananas are not apples. II. No banana is an apple.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: A
+EXP: The bananas that are mangoes cannot be apples; other bananas may be.
+
