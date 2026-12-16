@@ -59,7 +59,7 @@ PAPERS = {
     'NEET': ([('NEET UG (official, NTA): archive', 'https://neet.nta.nic.in/archive/')],
              'NTA has made only the 2020 booklets public. For later years it publishes the final answer keys only.'),
     'CUET': ([], NTA_LOGIN), 'CUETPG': ([], NTA_LOGIN), 'UGCNET': ([('UGC NET Bureau (official, ugcnetonline.in): question papers with answer keys, June 2009 to July 2018', 'https://www.ugcnetonline.in/previous_question_papers.php')],
-               'These are the papers from before NTA took over the exam (sessions June 2009 to July 2018), on the UGC NET Bureau website, all subjects, Paper I and Paper II. For NTA sessions from December 2018 onwards, ' + NTA_LOGIN[0].lower() + NTA_LOGIN[1:]), 'CSIRNET': ([], NTA_LOGIN),
+               'These are the papers from before NTA took over the exam (sessions June 2009 to July 2018), on the UGC NET Bureau website, all subjects, Paper I and Paper II. For NTA sessions from December 2018 onwards: ' + NTA_LOGIN), 'CSIRNET': ([], NTA_LOGIN),
     'CMAT': ([], 'NTA does not publish recent CMAT papers. The official CMAT website has a free mock test.'),
     'AISSEE': ([('AISSEE 2019 Class IX question paper, Set A (official, NTA)', 'https://nta.ac.in/Download/ExamPaper/Paper_20201111094721.pdf')],
                'This is the only AISSEE booklet NTA has made public. For other years NTA publishes the final answer keys.'),
