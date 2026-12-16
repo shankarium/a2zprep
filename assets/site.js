@@ -479,6 +479,55 @@
 (function(){var n=document.querySelector('nav.main'),a=n&&n.querySelector('a[aria-current]');if(n&&a&&n.scrollWidth>n.clientWidth){n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}})();
 
+/* Offline use. In the installed app (opened from the home screen or the Play Store app) the service worker saves the
+   whole site on the phone in the background and keeps it updated; anyone can do the same from /app/.
+   A small bar shows the first download and tells you when you are offline. Mock scores, study plan and quiz streaks
+   are saved in this browser, so they work offline and sync to your account when you are back online. */
+(function(){
+var sw=navigator.serviceWorker;if(!sw||location.protocol!=='https:')return;
+var hi=document.documentElement.lang==='hi',app=false;
+try{if(/[?&]source=app/.test(location.search))sessionStorage.setItem('a2zdev-app','1');
+app=sessionStorage.getItem('a2zdev-app')==='1'||matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0;
+if(app)localStorage.setItem('a2zdev-app','1')}catch(e){}
+document.documentElement.classList.toggle('a2z-app',app);
+function mb(b){return b?Math.max(1,Math.round(b/1e6))+' MB':''}
+var bar=null,hideT=0,firstRun=false;
+function show(html,stay){if(!bar){bar=document.createElement('div');bar.className='offbar';bar.setAttribute('role','status');document.body.appendChild(bar)}
+bar.innerHTML=html+' <button type="button" aria-label="Close">×</button>';bar.hidden=false;bar.querySelector('button').onclick=function(){bar.hidden=true;try{sessionStorage.setItem('a2zdev-offbar','x')}catch(e){}};
+clearTimeout(hideT);if(!stay)hideT=setTimeout(function(){bar.hidden=true},5000)}
+function hidden(){try{return sessionStorage.getItem('a2zdev-offbar')==='x'}catch(e){return false}}
+function render(d){
+var box=document.getElementById('ap');if(box)paintApp(box,d);
+if(!app||hidden())return;
+if(d.s==='saving'&&(d.todo>60||firstRun)){firstRun=true;var pc=Math.floor(100*d.done/Math.max(1,d.total));
+show((hi?'ऑफ़लाइन इस्तेमाल के लिए A2Z Prep सेव हो रहा है: ':'Saving A2Z Prep for offline use: ')+'<b>'+pc+'%</b>',true)}
+else if(firstRun&&d.s==='done'){firstRun=false;show(hi?'सेव हो गया। अब A2Z Prep बिना इंटरनेट भी चलता है।':'Saved. A2Z Prep now works without internet.')}
+else if(firstRun&&(d.s==='partial'||d.s==='nonet')){firstRun=false;show(hi?'पूरा सेव नहीं हो पाया। इंटरनेट मिलने पर ऐप फिर कोशिश करेगा।':'Not everything was saved yet. The app tries again when you are online. <a href="/app/">Details</a>')}
+else if(d.s==='full'){show(hi?'फ़ोन में जगह कम है, इसलिए पूरी साइट सेव नहीं हुई।':'Your phone is low on space, so not everything was saved. <a href="/app/">Details</a>',true)}}
+function paintApp(box,d){
+var st=box.querySelector('#ap-st'),pr=box.querySelector('#ap-pr'),dl=box.querySelector('#ap-dl'),rm=box.querySelector('#ap-rm');
+var when=d.checked?new Date(d.checked).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+pr.hidden=d.s!=='saving';if(d.s==='saving'){pr.max=d.total;pr.value=d.done}
+dl.disabled=d.s==='saving';rm.hidden=d.s==='off'||d.s==='none';
+st.innerHTML=d.s==='saving'?'Saving: <b>'+d.done+' of '+d.total+'</b> pages and files…':
+d.s==='done'?'<b>Saved on this device.</b> All '+d.total+' pages and files ('+mb(d.bytes)+') open without internet. Last checked for updates '+when+'.':
+d.s==='partial'||d.s==='nonet'?'<b>Partly saved:</b> '+d.done+' of '+d.total+' pages and files. The rest are saved the next time you are online.':
+d.s==='full'?'<b>Not enough space</b> on this device to save everything. Free up some space and press Save again.':
+d.s==='off'?'The offline copy is turned off. Pages you open are still kept for a while.':
+'Not saved yet. Pages you open are kept on this device, but the rest of the site needs internet.';
+dl.textContent=d.s==='done'?'Check for updates now':d.s==='none'||d.s==='off'?'Save everything for offline use':'Finish saving'}
+sw.addEventListener('message',function(ev){var d=ev.data;if(d&&d.t==='offline')render(d)});
+sw.ready.then(function(reg){var w=reg.active;if(!w)return;
+var box=document.getElementById('ap');
+if(box){box.querySelector('#ap-dl').onclick=function(){w.postMessage({t:'save'});try{localStorage.removeItem('a2zdev-offline')}catch(e){}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()};
+box.querySelector('#ap-rm').onclick=function(){if(confirm('Remove the offline copy of A2Z Prep from this device? Your scores and study plan are kept.')){w.postMessage({t:'clear'});try{localStorage.setItem('a2zdev-offline','off')}catch(e){}}};
+w.postMessage({t:'status'})}
+var off=false;try{off=localStorage.getItem('a2zdev-offline')==='off'}catch(e){}
+if(app&&!off){w.postMessage({t:'sync'});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}});
+function net(){if(navigator.onLine===false){document.documentElement.classList.add('a2z-offline');if(app||document.getElementById('ap'))show(hi?'आप ऑफ़लाइन हैं। सेव किए गए पेज चलते रहेंगे।':'You are offline. Saved pages still work.')}else document.documentElement.classList.remove('a2z-offline')}
+addEventListener('offline',net);addEventListener('online',net);if(navigator.onLine===false)addEventListener('load',net);
+})();
+
 /* ---- share/follow block, recently opened pages (continue where you left off), exam countdowns ---- */
 (function(){
   var IG='https://www.instagram.com/a2zprep.in/',TG=window.A2Z_TG||'';
@@ -545,7 +594,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 
 /* reset saved data + refresh cached files */
 (function(){document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-reset]');if(!b)return;
-if(!confirm('Reset A2Z Prep on this device?\n\nThis clears your saved mock scores, study plan ticks, quiz streaks and recent pages, and reloads the latest version of the site.'))return;
+if(!confirm('Reset A2Z Prep on this device?\n\nThis clears your saved mock scores, study plan ticks, quiz streaks and recent pages, and the offline copy of the site, and reloads the latest version. The app saves the offline copy again the next time you open it online.'))return;
 b.disabled=true;b.textContent='Resetting…';
 try{Object.keys(localStorage).forEach(function(k){if(/^a2z|^mathsplay/.test(k))localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
 var jobs=[];

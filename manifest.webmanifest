@@ -1,1 +1,26 @@
-{"name":"A2Z Prep: free exam preparation","short_name":"A2Z Prep","start_url":"/?source=app","scope":"/","display":"standalone","background_color":"#f6f7fb","theme_color":"#1d2a6b","description":"Free government job and entrance exam prep: guides, study notes, mock tests, daily quiz, and Class 1–10 learning.","icons":[{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}
+{
+  "id": "/",
+  "name": "A2Z Prep: free exam preparation",
+  "short_name": "A2Z Prep",
+  "description": "Free government job and entrance exam prep: guides, study notes, practice, mock tests, model papers, daily quiz and school learning. Works offline once downloaded.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1d2a6b",
+  "categories": ["education"],
+  "icons": [
+    {"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mock tests", "short_name": "Mocks", "url": "/mock-tests/?source=app", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Daily quiz", "short_name": "Quiz", "url": "/daily-quiz/?source=app", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Free study material", "short_name": "Study", "url": "/study-material/?source=app", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "My preparation", "short_name": "My prep", "url": "/my-prep/?source=app", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

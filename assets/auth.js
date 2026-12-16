@@ -7,7 +7,7 @@
   var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   var ref = C.url.replace(/^https:\/\//, '').split('.')[0];
   var TOKEN = 'sb-' + ref + '-auth-token';
-  var client = null, loading = null, me = null, lastPushed = '';
+  var client = null, loading = null, me = null, lastPushed = '', pushing = '';
 
   function hasToken() { try { return !!localStorage.getItem(TOKEN); } catch (e) { return false; } }
   function sb() {
@@ -56,9 +56,12 @@
   function push() {
     if (!me || !client) return;
     var data = snapshot(), s = JSON.stringify(data);
-    if (s === lastPushed) return;
-    lastPushed = s;
-    client.from('progress').upsert({ user_id: me.id, data: data, updated_at: new Date().toISOString() }).then(function () { });
+    if (s === lastPushed || pushing === s) return;
+    if (navigator.onLine === false) return;   // offline: progress stays on this device and is sent when the phone is back online
+    pushing = s;
+    client.from('progress').upsert({ user_id: me.id, data: data, updated_at: new Date().toISOString() })
+      .then(function (r) { if (!r || !r.error) lastPushed = s; }, function () { })
+      .then(function () { pushing = ''; });
   }
   function startSync() {
     sb().then(function (c) {
@@ -67,6 +70,7 @@
         setInterval(push, 30000);
         document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') push(); });
         window.addEventListener('pagehide', push);
+        window.addEventListener('online', function () { pull(c).then(push, push); });
         if (changed && !sessionStorage.getItem('a2z-synced')) { sessionStorage.setItem('a2z-synced', '1'); location.reload(); }
       });
     }).catch(function () { });
@@ -80,8 +84,10 @@
     if (!me || !client) { if (actQ.length < 20) actQ.push([kind, detail]); return; }
     var row = { user_id: me.id, kind: String(kind).slice(0, 20), path: location.pathname.slice(0, 300) };
     if (detail) row.detail = detail;
+    if (navigator.onLine === false) { if (actQ.length < 20) actQ.push([kind, detail]); return; }
     client.from('activity').insert(row).then(function () { }, function () { });
   }
+  window.addEventListener('online', function () { if (me && client) actQ.splice(0).forEach(function (a) { act(a[0], a[1]); }); });
   function startActivity() {
     var k = 'a2z-v:' + location.pathname, seen = null;
     try { seen = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) { }
@@ -138,12 +144,40 @@
     }).catch(function () { show(null); msg.textContent = 'Sign-in is not reachable right now. Please try again later.'; });
   }
 
+  /* ---------- delete account page (needs tools/account-delete-setup.sql in Supabase) ---------- */
+  function deletePage() {
+    var box = document.getElementById('delacct'); if (!box) return;
+    var msg = document.getElementById('da-msg'), ok = document.getElementById('da-ok'), go = document.getElementById('da-go');
+    if (!me) { document.getElementById('da-out').hidden = false; document.getElementById('da-in').hidden = true; return; }
+    document.getElementById('da-out').hidden = true; document.getElementById('da-in').hidden = false;
+    document.getElementById('da-email').textContent = me.email || '';
+    ok.addEventListener('change', function () { go.disabled = !ok.checked; });
+    go.addEventListener('click', function () {
+      if (!ok.checked || !confirm('Delete your A2Z Prep account and all its data? This cannot be undone.')) return;
+      go.disabled = true; msg.textContent = 'Deleting…';
+      sb().then(function (c) {
+        return c.rpc('delete_my_account').then(function (r) {
+          if (r.error) throw r.error;
+          me = null; lastPushed = 'deleted';
+          return c.auth.signOut().catch(function () { });
+        });
+      }).then(function () {
+        document.documentElement.classList.remove('a2z-in'); acct(null);
+        document.getElementById('da-in').hidden = true;
+        msg.innerHTML = '<b>Your account and its data have been deleted.</b> Progress saved on this device stays here until you press "Reset saved data and refresh" at the bottom of the page.';
+      }).catch(function () {
+        go.disabled = false;
+        msg.innerHTML = 'Your account could not be deleted right now. Check your internet connection and try again, or send us a message on Instagram at <a href="https://www.instagram.com/a2zprep.in/">@a2zprep.in</a> and we will delete it for you.';
+      });
+    });
+  }
+
   /* ---------- start ---------- */
   var needLib = hasToken() || document.getElementById('login') || document.getElementById('admin') || /[?&]code=/.test(location.search);
-  if (!needLib) { acct(null); gateMocks(); loginPage(); return; }
+  if (!needLib) { acct(null); gateMocks(); loginPage(); deletePage(); return; }
   user().then(function (u) {
     me = u; acct(u);
     if (u) { document.documentElement.classList.add('a2z-in'); startSync(); startActivity(); }
-    gateMocks(); loginPage();
-  }).catch(function () { acct(null); gateMocks(); loginPage(); });
+    gateMocks(); loginPage(); deletePage();
+  }).catch(function () { acct(null); gateMocks(); loginPage(); deletePage(); });
 })();
