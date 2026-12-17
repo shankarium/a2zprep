@@ -742,7 +742,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">{AUTHHEAD}
-{ld_html}</head>
+{ld_html}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
@@ -3356,7 +3356,7 @@ def build_app_pages():
 <li>You can use everything on A2Z Prep without an account and without giving us any personal information.</li>
 <li>If you choose to sign in with Google, we keep your name, email address and saved progress so you can continue on any device.</li>
 <li>We use Google Analytics to count visits and see which pages help students. We show no ads.</li>
-<li>We do not sell your information or share it with anyone for advertising.</li>
+<li>We do not sell your information, and we do not give your account or progress to advertisers. Google shows ads on the site using its own cookies (see <a href="#ads">Advertising</a>).</li>
 <li>You can delete your account and its data at any time on the <a href="/delete-account/">delete account page</a>.</li></ul></div>
 <div class="panel"><h2>Information kept on your device</h2><p style="margin-top:8px">Your mock test scores and history, practice levels, study plan, daily quiz streak, recently opened pages and the state you pick are saved in your browser on your own device. Pages kept for offline use are saved there too. This stays on your device unless you sign in. You can clear it with <b>Reset saved data and refresh</b> at the bottom of any page, or by clearing the app's storage in your phone's settings.</p></div>
 <div class="panel"><h2>If you sign in with Google</h2><p style="margin-top:8px">Sign-in is optional. When you sign in, Google shares your name, email address and profile picture with us, and our sign-in provider gives you an account ID. We store:</p><ul class="clean" style="margin-top:8px">
@@ -3365,11 +3365,12 @@ def build_app_pages():
 <li><b>An activity log:</b> which A2Z Prep pages you open and which mock tests and daily quizzes you finish, with the time and score. We use it to understand how A2Z Prep is used and to improve it.</li></ul>
 <p style="margin-top:8px">Apart from you, only the site owner's account can see your account details, saved progress and activity log, to support students and improve A2Z Prep. We never use this information for advertising and never sell it.</p></div>
 <div class="panel"><h2>Analytics</h2><p style="margin-top:8px">We use Google Analytics, loaded through Google Tag Manager, to count visits and see which pages are used. It collects the pages you view, how long you stay, your device type, browser, screen size, language and approximate location (city level, from your IP address), using cookies or similar identifiers. Google processes this under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. You can block it with your browser's privacy settings or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p></div>
+<div class="panel" id="ads"><h2>Advertising</h2><p style="margin-top:8px">A2Z Prep is free because it shows ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>, or turn off many third-party ad cookies at <a href="https://www.aboutads.info/" target="_blank" rel="noopener">aboutads.info</a>. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">how Google uses information from sites that show its ads</a>. Ads are chosen by Google: A2Z Prep does not see who sees or clicks them, and does not share your account or progress with advertisers.</p></div>
 <div class="panel"><h2>Your location</h2><p style="margin-top:8px">The "Use my location" button on exam lists works only inside your browser: your position is matched to a state on your device and is never sent to us. See <a href="/about/#location">how it works</a>.</p></div>
 <div class="panel"><h2>Services we use</h2><ul class="clean" style="margin-top:8px">
 <li><b>GitHub Pages</b> hosts the website and receives your IP address and browser details when you load a page, as every web host does.</li>
 <li><b>Supabase</b> runs sign-in and stores accounts, saved progress and the activity log.</li>
-<li><b>Google</b> provides Google sign-in and Google Analytics.</li>
+<li><b>Google</b> provides Google sign-in, Google Analytics and the ads (Google AdSense).</li>
 <li><b>jsDelivr</b> and <b>cdnjs</b> deliver two code libraries (for sign-in and for the PDF tools) and receive your IP address when they load.</li>
 <li><b>Instagram</b>: when you use the request page or share a page, you choose to open Instagram, WhatsApp or another app, and that app's own privacy policy applies.</li></ul></div>
 <div class="panel"><h2>How long we keep information</h2><p style="margin-top:8px">Your account, saved progress and activity log are kept until you delete your account. When you delete it, they are removed from our database straight away. Google Analytics keeps visit data for the period set in our Analytics account, after which Google deletes it.</p></div>
@@ -3383,6 +3384,7 @@ def build_app_pages():
 <div class="panel"><h2>Changes to this policy</h2><p style="margin-top:8px">If we change how we handle information, we will update this page and its effective date.</p></div>
 <div class="panel"><h2>Contact</h2><p style="margin-top:8px">Message us on Instagram at <a href="{IG_URL}" target="_blank" rel="noopener">@a2zprep.in</a>, or use the <a href="/request/">request page</a>.</p></div>
 </div></section>'''
+    open(os.path.join(ROOT, 'ads.txt'), 'w').write('google.com, pub-5738682782440843, DIRECT, f08c47fec0942fa0\n')
     write('/privacy-policy/', page('/privacy-policy/', 'Privacy Policy | A2Z Prep',
                                    'How A2Z Prep handles your information: what stays on your device, what we keep if you sign in with Google, analytics, and how to delete your account.',
                                    body, crumbs=[('/', 'Home'), ('/privacy-policy/', 'Privacy policy')]))
