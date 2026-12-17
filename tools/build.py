@@ -464,7 +464,7 @@ def stbar():
             f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="Your state first, then national">{opt(STATES)}</optgroup>'
             f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select>'
             f'<button type="button" class="stloc" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button>'
-            f'<span class="stmsg small" aria-live="polite">Showing national exams only. Choose your state, or All India, from the list.</span></div>')
+            f'<span class="stmsg small" aria-live="polite">Showing national exams only. For state exams like Kerala PSC, TNPSC or BPSC, choose your state, or All India, from the list.</span></div>')
 
 
 
@@ -644,8 +644,8 @@ HI_CHROME = [
     ('>About A2Z Prep</a>', '>A2Z Prep के बारे में</a>'),
     ('title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button>',
      'title="इस डिवाइस पर सेव की गई प्रगति हटाता है और साइट का नया संस्करण लोड करता है">↻ सेव किया डेटा हटाएँ और रिफ़्रेश करें</button>'),
-    ('A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.',
-     'A2Z Prep एक स्वतंत्र, मुफ़्त संसाधन है। इसका SSC, RRB, IBPS, SBI, CBSE, किसी PSC या किसी सरकारी संस्था से कोई संबंध नहीं है। परीक्षा की जानकारी आधिकारिक अधिसूचनाओं से संक्षेप में ली गई है और बदल सकती है, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर जाँचें। अभ्यास प्रश्न मौलिक हैं और पिछले वर्षों के पैटर्न पर लिखे गए हैं।'),
+    ('A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.',
+     'A2Z Prep एक स्वतंत्र, मुफ़्त संसाधन है। इसका SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, किसी PSC या किसी सरकारी संस्था से कोई संबंध नहीं है। परीक्षा की जानकारी आधिकारिक अधिसूचनाओं से संक्षेप में ली गई है और बदल सकती है, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर जाँचें। अभ्यास प्रश्न मौलिक हैं और पिछले वर्षों के पैटर्न पर लिखे गए हैं।'),
 ]
 
 
@@ -764,7 +764,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/app/">App and offline use</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/app/">App and offline use</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 {AUTHJS}</body>
@@ -1413,8 +1413,8 @@ def build_home():
 <script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
-    write('/', page('/', 'A2Z Prep – Free Prep for Government Jobs and Entrance Exams',
-                    'Free preparation for government and bank job exams (SSC, Railway, Bank, UPSC, Defence, Teaching, State) and admission exams after 12th and graduation (NEET, JEE, CUET, CLAT, CAT, GATE). Guides, study material and practice.',
+    write('/', page('/', 'A2Z Prep – Free Mock Tests and Notes: Govt, Entrance and School Exams',
+                    'Free mock tests, notes and practice for govt and bank jobs (SSC, Railway, Bank, UPSC, State), entrance exams (NEET, JEE, CUET, CAT, GATE) and Class 1–12.',
                     body, jsonld=ld, nav='/'))
 
 
@@ -4375,7 +4375,7 @@ def build_mocks():
         nxt = (('<p class="small muted">Coming up: ' + ' · '.join(f'{e(u["event"])}, {e(u["when"])}' for u in ups) + '</p>') if len(ups) > 1
                else (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else ''))
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '') + '<div class="mk-list" style="margin-top:10px">'
-                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b>' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
+                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b> ' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
     soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
@@ -4406,7 +4406,7 @@ assert len({_t['slug'] for _t in SHORT_TESTS}) == len(SHORT_TESTS), 'duplicate s
 
 def short_tests_list(k):
     ts = [t for t in SHORT_TESTS if t['code'] == k]
-    return ''.join(f'<div class="mk-card"><b>{e(t["title"])}</b><span class="small muted">{SHORT_TYPES[t["type"]][1]} · {len(t["ids"])} questions · {t["mins"]} minutes</span>'
+    return ''.join(f'<div class="mk-card"><b>{e(t["title"])}</b> <span class="small muted">{SHORT_TYPES[t["type"]][1]} · {len(t["ids"])} questions · {t["mins"]} minutes</span>'
                    f'<a class="btn" href="/mock-tests/{t["slug"]}/">Take the test</a></div>' for t in ts)
 
 
@@ -4587,7 +4587,7 @@ def build_model_papers():
         if key_ not in hub:
             continue
         cards += f'<h2 style="margin-top:8px">{e(name)}</h2><div class="mk-list">' + ''.join(
-            f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{n} questions · {"%g" % mx} marks · {m["mins"]} minutes</span>'
+            f'<div class="mk-card"><b>{e(m["title"])}</b> <span class="small muted">{n} questions · {"%g" % mx} marks · {m["mins"]} minutes</span>'
             f'<span class="btns"><a class="btn" href="/model-papers/{m["slug"]}/">Read with answers</a><a class="btn ghost" href="/mock-tests/{m["slug"]}/">Timed test</a></span></div>'
             for m, n, mx in hub[key_]) + '</div>'
     total = sum(n for v in hub.values() for _, n, _ in v)

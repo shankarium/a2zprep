@@ -397,7 +397,7 @@
     if(natOn){var nh=document.createElement('h2');nh.className='sthead stnat';nh.textContent='National exams';box.appendChild(nh)}
     var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,pre=locNote&&locNote===cur?'Your location: <b>'+esc(cur)+'</b>. ':'',clr=' <button type="button" class="stclr">Show all India</button>';
     if(!cur)html='Showing national exams and every state\'s exams.';
-    else if(cur==='national')html='Showing national exams only. Choose your state, or All India, from the list.';
+    else if(cur==='national')html='Showing national exams only. For state exams like Kerala PSC, TNPSC or BPSC, choose your state, or All India, from the list.';
     else if(n&&here)html='Showing '+esc(cur)+(box&&!natOn?' exams.':' exams first, then national exams.')+clr;
     else if(n)html='There are no '+esc(cur)+' exams on this page yet, so national exams are shown.'+clr;
     else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
