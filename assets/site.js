@@ -479,8 +479,8 @@
 (function(){var n=document.querySelector('nav.main'),a=n&&n.querySelector('a[aria-current]');if(n&&a&&n.scrollWidth>n.clientWidth){n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}})();
 
-/* Offline use. In the installed app (opened from the home screen or the Play Store app) the service worker saves the
-   whole site on the phone in the background and keeps it updated; anyone can do the same from /app/.
+/* Offline use. In the installed app (opened from the home screen) the service worker saves the
+   whole site on the phone in the background and keeps it updated; 
    A small bar shows the first download and tells you when you are offline. Mock scores, study plan and quiz streaks
    are saved in this browser, so they work offline and sync to your account when you are back online. */
 (function(){
@@ -502,8 +502,8 @@ if(!app||hidden())return;
 if(d.s==='saving'&&(d.todo>60||firstRun)){firstRun=true;var pc=Math.floor(100*d.done/Math.max(1,d.total));
 show((hi?'ऑफ़लाइन इस्तेमाल के लिए A2Z Prep सेव हो रहा है: ':'Saving A2Z Prep for offline use: ')+'<b>'+pc+'%</b>',true)}
 else if(firstRun&&d.s==='done'){firstRun=false;show(hi?'सेव हो गया। अब A2Z Prep बिना इंटरनेट भी चलता है।':'Saved. A2Z Prep now works without internet.')}
-else if(firstRun&&(d.s==='partial'||d.s==='nonet')){firstRun=false;show(hi?'पूरा सेव नहीं हो पाया। इंटरनेट मिलने पर ऐप फिर कोशिश करेगा।':'Not everything was saved yet. The app tries again when you are online. <a href="/app/">Details</a>')}
-else if(d.s==='full'){show(hi?'फ़ोन में जगह कम है, इसलिए पूरी साइट सेव नहीं हुई।':'Your phone is low on space, so not everything was saved. <a href="/app/">Details</a>',true)}}
+else if(firstRun&&(d.s==='partial'||d.s==='nonet')){firstRun=false;show(hi?'पूरा सेव नहीं हो पाया। इंटरनेट मिलने पर A2Z Prep फिर कोशिश करेगा।':'Not everything was saved yet. A2Z Prep tries again when you are online.')}
+else if(d.s==='full'){show(hi?'फ़ोन में जगह कम है, इसलिए पूरी साइट सेव नहीं हुई।':'Your phone is low on space, so not everything was saved.',true)}}
 function paintApp(box,d){
 var st=box.querySelector('#ap-st'),pr=box.querySelector('#ap-pr'),dl=box.querySelector('#ap-dl'),rm=box.querySelector('#ap-rm');
 var when=d.checked?new Date(d.checked).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';

@@ -764,7 +764,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/app/">App and offline use</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 {AUTHJS}</body>
@@ -3339,37 +3339,11 @@ def mark_play_app():
     print(f'Play app marker added to {n} pages')
 
 def build_app_pages():
-    # /app/: install the app and save the whole site for offline use (status and buttons are run by site.js and sw.js)
-    body = '''<section><div class="wrap stack" style="max-width:820px">
-<div><h1>A2Z Prep App and Offline Use</h1><p class="lead">Use A2Z Prep like an app on your phone, and keep studying without internet. Exam guides, study material, practice questions, mock tests, model papers and school lessons all work offline once they are saved.</p></div>
-<div class="panel" id="ap"><h2>Offline copy on this device</h2><p id="ap-st" style="margin-top:8px" role="status">Checking what is saved on this device…</p>
-<progress id="ap-pr" hidden></progress>
-<div class="btns"><button class="btn" type="button" id="ap-dl">Save everything for offline use</button><button class="btn ghost" type="button" id="ap-rm" hidden>Remove offline copy</button></div>
-<p class="small muted" style="margin-top:10px">The first save downloads about 25 MB and takes about 70 MB of space on your phone. After that, only pages that change are downloaded. Wi-Fi is best for the first save.</p></div>
-<div class="panel"><h2>Install A2Z Prep on your phone</h2><ul class="clean" style="margin-top:8px">
-<li><b>Android, in Chrome:</b> open the menu (⋮) and tap <b>Add to Home screen</b> or <b>Install app</b>. A2Z Prep then opens full screen from your home screen and saves itself for offline use the first time you open it with internet.</li>
-<li><b>iPhone, in Safari:</b> tap the Share button and then <b>Add to Home Screen</b>.</li></ul></div>
-<div class="panel"><h2>What works without internet</h2><ul class="clean" style="margin-top:8px">
-<li>Every exam guide, syllabus, study material topic, visual lesson and model paper.</li>
-<li>Practice questions, topic-wise practice, mock tests and short tests, with answers and explanations.</li>
-<li>Class 1 to 12 lessons, worksheets, Kerala and CBSE board papers, and the kids learning games.</li>
-<li>Your scores, mock history, study plan and quiz streak. They are kept on this device and, if you are signed in, sent to your account when you are back online.</li>
-<li>Most free tools, such as the percentage, CGPA and negative marking calculators and the typing test.</li></ul></div>
-<div class="panel"><h2>What needs internet</h2><ul class="clean" style="margin-top:8px">
-<li><b>Signing in</b> with Google, and seeing your progress from another device.</li>
-<li><b>New updates:</b> latest jobs, exam news, current affairs and new questions reach your offline copy the next time you open A2Z Prep online. Exam dates in a saved copy can be out of date, so check the official website before you apply.</li>
-<li>Sharing pages, sending a request on Instagram, and opening official websites.</li></ul></div>
-<div class="panel"><h2>Privacy</h2><p style="margin-top:8px">The offline copy is stored only on your device. Read our <a href="/privacy-policy/">privacy policy</a>.</p></div>
-</div></section>'''
-    write('/app/', page('/app/', 'A2Z Prep App: Install and Study Offline | A2Z Prep',
-                        'Install A2Z Prep on your phone and save exam guides, study material, practice questions, mock tests and school lessons for offline use.',
-                        body, crumbs=[('/', 'Home'), ('/app/', 'App and offline use')]))
-
     # /offline/: shown by the service worker when a page is opened offline and was never saved
     body = '''<section><div class="wrap" style="max-width:640px"><h1>You are offline</h1>
 <p class="lead">This page is not saved on this device yet.</p>
-<p>Connect to the internet and open A2Z Prep once: the app saves the whole site so it works offline next time. Pages you have already opened, and everything in a saved offline copy, still work now.</p>
-<div class="btns" style="margin-top:14px"><a class="btn" href="/">Go to home</a><a class="btn ghost" href="/my-prep/">My preparation</a><a class="btn ghost" href="/app/">Offline copy status</a></div></div></section>'''
+<p>Connect to the internet and open this page again. Pages you have already opened on this device still work now.</p>
+<div class="btns" style="margin-top:14px"><a class="btn" href="/">Go to home</a><a class="btn ghost" href="/my-prep/">My preparation</a></div></div></section>'''
     html_ = page('/offline/', 'You Are Offline | A2Z Prep', 'This page is not saved on this device yet.', body)
     write('/offline/', html_.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1))
     PAGES.remove('/offline/')
@@ -3377,14 +3351,14 @@ def build_app_pages():
 
     # /privacy-policy/
     body = f'''<section><div class="wrap stack" style="max-width:820px">
-<div><h1>Privacy Policy</h1><p class="lead">How A2Z Prep (the website www.a2zprep.in and the A2Z Prep app for Android) handles your information.</p><p class="updated">Effective {POLICY_DATE}</p></div>
+<div><h1>Privacy Policy</h1><p class="lead">How A2Z Prep (www.a2zprep.in) handles your information.</p><p class="updated">Effective {POLICY_DATE}</p></div>
 <div class="panel"><h2>In short</h2><ul class="clean" style="margin-top:8px">
 <li>You can use everything on A2Z Prep without an account and without giving us any personal information.</li>
 <li>If you choose to sign in with Google, we keep your name, email address and saved progress so you can continue on any device.</li>
 <li>We use Google Analytics to count visits and see which pages help students. We show no ads.</li>
 <li>We do not sell your information or share it with anyone for advertising.</li>
 <li>You can delete your account and its data at any time on the <a href="/delete-account/">delete account page</a>.</li></ul></div>
-<div class="panel"><h2>Information kept on your device</h2><p style="margin-top:8px">Your mock test scores and history, practice levels, study plan, daily quiz streak, recently opened pages and the state you pick are saved in your browser or app on your own device. The offline copy of the site is saved there too. This stays on your device unless you sign in. You can clear it with <b>Reset saved data and refresh</b> at the bottom of any page, or by clearing the app's storage in your phone's settings.</p></div>
+<div class="panel"><h2>Information kept on your device</h2><p style="margin-top:8px">Your mock test scores and history, practice levels, study plan, daily quiz streak, recently opened pages and the state you pick are saved in your browser on your own device. Pages kept for offline use are saved there too. This stays on your device unless you sign in. You can clear it with <b>Reset saved data and refresh</b> at the bottom of any page, or by clearing the app's storage in your phone's settings.</p></div>
 <div class="panel"><h2>If you sign in with Google</h2><p style="margin-top:8px">Sign-in is optional. When you sign in, Google shares your name, email address and profile picture with us, and our sign-in provider gives you an account ID. We store:</p><ul class="clean" style="margin-top:8px">
 <li><b>Your account:</b> name, email address, profile picture link and when you signed up and last signed in.</li>
 <li><b>Your saved progress:</b> the same progress described above, so it is the same on all your devices.</li>
@@ -3413,9 +3387,9 @@ def build_app_pages():
                                    'How A2Z Prep handles your information: what stays on your device, what we keep if you sign in with Google, analytics, and how to delete your account.',
                                    body, crumbs=[('/', 'Home'), ('/privacy-policy/', 'Privacy policy')]))
 
-    # /delete-account/ (Google Play requires a web page where users can delete their account and data)
+    # /delete-account/: a web page where users can delete their account and data
     body = f'''<section><div class="wrap stack" style="max-width:720px">
-<div><h1>Delete Your A2Z Prep Account</h1><p class="lead">You can delete your A2Z Prep account and all the data linked to it at any time, from the website or the A2Z Prep app.</p></div>
+<div><h1>Delete Your A2Z Prep Account</h1><p class="lead">You can delete your A2Z Prep account and all the data linked to it at any time.</p></div>
 <div class="panel" id="delacct"><h2>Delete my account</h2>
 <div id="da-out"><p style="margin-top:8px">Sign in with the Google account you used for A2Z Prep, then come back to this page.</p><p style="margin-top:10px"><a class="btn" href="/login/?next=/delete-account/">Sign in to delete</a></p></div>
 <div id="da-in" hidden><p style="margin-top:8px">Signed in as <b id="da-email"></b>.</p>
@@ -3425,7 +3399,7 @@ def build_app_pages():
 <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="da-go" disabled>Delete my account</button></div></div>
 <p id="da-msg" class="small" role="status" style="margin-top:8px"></p></div>
 <div class="panel"><h2>Can't sign in?</h2><p style="margin-top:8px">Send us a message on Instagram at <a href="{IG_URL}" target="_blank" rel="noopener">@a2zprep.in</a> with the email address you used to sign in, and ask us to delete your account. We delete the account and its data within 7 days and reply to confirm.</p></div>
-<div class="panel"><h2>What is not deleted</h2><p style="margin-top:8px">Progress saved in the browser or app on your own device stays there until you clear it with <b>Reset saved data and refresh</b> at the bottom of any page. Google Analytics visit data is not linked to your account and is deleted by Google on its own schedule. See our <a href="/privacy-policy/">privacy policy</a>.</p></div>
+<div class="panel"><h2>What is not deleted</h2><p style="margin-top:8px">Progress saved in the browser on your own device stays there until you clear it with <b>Reset saved data and refresh</b> at the bottom of any page. Google Analytics visit data is not linked to your account and is deleted by Google on its own schedule. See our <a href="/privacy-policy/">privacy policy</a>.</p></div>
 </div></section>'''
     write('/delete-account/', page('/delete-account/', 'Delete Your Account | A2Z Prep',
                                    'Delete your A2Z Prep account and all its data: your Google name and email, saved progress and activity log.',

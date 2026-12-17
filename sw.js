@@ -1,6 +1,6 @@
 /* A2Z Prep service worker.
    - Online: pages and files always come fresh from the network, and every page you open is also saved on the phone.
-   - In the installed app (or after "Save for offline use" on /app/): the whole site is saved, using the list in
+   - In the installed app (opened from the home screen): the whole site is saved, using the list in
      /offline.json. Later checks fetch only the files whose hash changed and drop files that were removed.
    - Offline: saved pages and files open from the phone; a page that was never saved shows /offline/.
    Progress (mock scores, study plan) lives in the browser's own storage, so it works offline too; sign-in
@@ -14,7 +14,7 @@ var EXTRA = [
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 ];
-var SHELL = ['/', '/offline/', '/app/', '/assets/site.css', '/assets/site.js', '/assets/auth.js', '/assets/logo-h120.jpg', '/favicon.png', '/manifest.webmanifest'];
+var SHELL = ['/', '/offline/', '/assets/site.css', '/assets/site.js', '/assets/auth.js', '/assets/logo-h120.jpg', '/favicon.png', '/manifest.webmanifest'];
 var NO_CACHE = /^\/(admin\/|offline\.json$|sw\.js$|\.well-known\/)|\.(mp4|mp3|zip)$/;
 var PAGE_WAIT = 4000;       // ms to wait for the network before showing the saved copy of a page
 var FILE_WAIT = 2500;       // the same for scripts, styles and data files
@@ -84,7 +84,7 @@ function lookup(c, key) {
 function fallback(isPage) {
   if (!isPage) return Response.error();
   return caches.open(SITE).then(function (c) { return c.match(self.location.origin + '/offline/'); }).then(function (r) {
-    return r || new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | A2Z Prep</title><body style="font-family:sans-serif;padding:24px"><h1>You are offline</h1><p>This page is not saved on your phone yet. Connect to the internet once and open the A2Z Prep app to save everything for offline use.</p><p><a href="/">Go to home</a></p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    return r || new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | A2Z Prep</title><body style="font-family:sans-serif;padding:24px"><h1>You are offline</h1><p>This page is not saved on your phone yet. Connect to the internet and open this page again.</p><p><a href="/">Go to home</a></p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   });
 }
 
