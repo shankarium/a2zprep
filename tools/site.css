@@ -620,6 +620,8 @@ details.mk-passage{max-height:none}
 .rq-w{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;margin:0}
 .rq-w legend{font-weight:600;padding:0 4px}
 .rq-c{display:inline-flex;align-items:center;gap:6px;font-size:.93rem}
+.rq-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rq-igd summary{cursor:pointer}.rq-igd .f{margin-top:8px}#rq-st.ok{color:var(--ok,#15803d);font-weight:600}#rq-st.err{color:var(--err,#b91c1c)}
 .btn.ig{display:inline-flex;align-items:center;gap:8px;justify-self:start;background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:transparent;color:#fff}
 .fbstrip{padding-block:18px;border-top:1px solid var(--line);background:var(--surface);margin-top:28px}
 .fbstrip .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}

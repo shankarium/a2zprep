@@ -295,7 +295,7 @@
   }).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
 })();
 
-/* Request page: builds a message and opens an Instagram DM (Instagram cannot pre-fill text, so we copy it first) */
+/* Request page: saves the request to Supabase (table requests, tools/request-setup.sql), or builds a message and opens an Instagram DM (Instagram cannot pre-fill text, so we copy it first) */
 (function(){
   var f=document.getElementById('rq');if(!f)return;
   var sp=new URLSearchParams(location.search),need=sp.get('need'),from=sp.get('from');
@@ -312,10 +312,26 @@
     return t};
   var out=f.querySelector('#rq-msg'),st=f.querySelector('#rq-st');
   var upd=function(){out.value=msg()};f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
-  f.addEventListener('submit',function(ev){ev.preventDefault();var t=msg();
-    var go=function(ok){st.textContent=ok?'Message copied. In Instagram, paste it into the chat and send.':'Copy the message above, then paste it into the Instagram chat.';
+  var ig=function(){var t=msg();
+    var go=function(ok){st.className='small';st.textContent=ok?'Message copied. In Instagram, paste it into the chat and send.':'Copy the message below, then paste it into the Instagram chat.';
+      if(!ok){f.querySelector('.rq-igd').open=true;out.select()}
       window.open('https://ig.me/m/a2zprep.in','_blank','noopener')};
-    try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){out.select();go(false)})}catch(e){out.select();go(false)}});
+    try{navigator.clipboard.writeText(t).then(function(){go(true)},function(){go(false)})}catch(e){go(false)}};
+  f.querySelector('#rq-ig').addEventListener('click',ig);
+  var send=f.querySelector('#rq-send'),busy=false;
+  var say=function(c,t){st.className='small '+c;st.textContent=t};
+  f.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
+    var v=function(id){return f.querySelector(id).value.trim()},row={
+      exam:v('#rq-exam')||null,other:v('#rq-other')||null,note:v('#rq-note')||null,page:v('#rq-page')||null,
+      wants:[].slice.call(f.querySelectorAll('input[name=w]:checked')).map(function(c){return c.value})};
+    if(!row.exam&&!row.other&&!row.note){say('err','Choose an exam, or type an exam, topic or note, then send.');f.querySelector('#rq-exam').focus();return}
+    if(v('#rq-hp')){say('ok','Thank you. Your request has reached us.');f.reset();upd();return}
+    var fail=function(){busy=false;send.disabled=false;say('err','Your request could not be sent just now. Please try again in a minute, or use Send on Instagram instead.')};
+    if(!window.A2Z||!window.A2Z.sb)return fail();
+    busy=true;send.disabled=true;say('','Sending…');
+    window.A2Z.sb().then(function(c){return c.from('requests').insert(row)}).then(function(r){
+      if(r&&r.error)return fail();
+      busy=false;send.disabled=false;f.reset();upd();say('ok','Thank you. Your request has reached us. You can send another one.')},fail)});
 })();
 
 /* State filter on hub pages: All India (everything), National only, or one state's exams first and then national exams (choice kept in this browser) */

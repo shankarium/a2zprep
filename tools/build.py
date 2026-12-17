@@ -3190,21 +3190,24 @@ def build_request():
     chk = ''.join(f'<label class="rq-c"><input type="checkbox" name="w" value="{w}"> {w}</label>' for w in wants)
     body = f'''<section><div class="wrap" style="max-width:760px">
 <p class="eyebrow">Tell us what you need</p><h1>Request an Exam or Study Material</h1>
-<p class="lead">Missing your exam, a topic, more questions or a mock test? Pick what you need below and send it to us as an Instagram message. We read every one, and requests decide what we build next.</p>
+<p class="lead">Missing your exam, a topic, more questions or a mock test? Pick what you need below and press Send request. It comes straight to us, and you don't need an account. We read every one, and requests decide what we build next.</p>
 <form class="panel rq" id="rq">
 <label class="f" for="rq-exam">Exam<select id="rq-exam"><option value="">Choose an exam (or type below)</option>{opts}</select></label>
 <label class="f" for="rq-other">Exam not in the list, or a specific topic<input id="rq-other" type="text" maxlength="80" placeholder="e.g. Bihar Police Constable, or Trigonometry for NDA"></label>
 <fieldset class="rq-w"><legend>What do you need?</legend>{chk}</fieldset>
 <label class="f" for="rq-note">Anything else (optional)<textarea id="rq-note" rows="3" maxlength="400" placeholder="e.g. More Tamil grammar questions with explanations"></textarea></label>
 <input id="rq-page" type="hidden" value="">
-<label class="f" for="rq-msg">Your message<textarea id="rq-msg" rows="5" readonly></textarea></label>
-<button class="btn ig" type="submit">{IG_ICON}<span>Copy message and open Instagram</span></button>
-<p class="small muted" id="rq-st" aria-live="polite">The message is copied for you; Instagram opens the chat with @a2zprep.in, where you paste and send it. You need an Instagram account.</p>
+<label class="rq-hp" aria-hidden="true">Leave this empty<input id="rq-hp" type="text" tabindex="-1" autocomplete="off"></label>
+<div class="rq-act"><button class="btn" type="submit" id="rq-send">Send request</button>
+<button class="btn ig" type="button" id="rq-ig">{IG_ICON}<span>Send on Instagram instead</span></button></div>
+<p class="small" id="rq-st" aria-live="polite"></p>
+<details class="rq-igd"><summary class="small muted">Message for Instagram</summary>
+<label class="f" for="rq-msg">The Instagram button copies this message and opens the chat with @a2zprep.in, where you paste and send it. You need an Instagram account.<textarea id="rq-msg" rows="5" readonly></textarea></label></details>
 </form>
 <p class="muted small" style="margin-top:14px">Found a wrong answer or an outdated date? Tell us the page and we will check it against the official source.</p>
 </div></section>'''
     write('/request/', page('/request/', 'Request an Exam or Study Material | A2Z Prep',
-                            'Tell A2Z Prep which exam, study material, practice questions or mock test you need next. Send your request as an Instagram message.',
+                            'Tell A2Z Prep which exam, study material, practice questions or mock test you need next. Send your request here, no account needed, or as an Instagram message.',
                             body, crumbs=[('/', 'Home'), ('/request/', 'Request an exam')]))
 
 
@@ -3448,7 +3451,7 @@ def build_admin():
 .adm-det>td{background:var(--surface)}.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .adm-t td,.adm-t th{padding:7px 10px;vertical-align:top}
 </style>
-<section><div class="wrap"><h1>Users</h1><p class="lead" style="font-size:1rem">Who has signed up to A2Z Prep, how to reach them and what they use. Only the site owner's account can load this data.</p>
+<section><div class="wrap"><h1>Users</h1><p class="lead" style="font-size:1rem">Who has signed up to A2Z Prep, how to reach them, what they use and what visitors request. Only the site owner's account can load this data.</p>
 <div id="admin"><div class="panel"><p>Loading…</p></div></div>
 <script src="/assets/admin.js" defer></script></div></section>'''
     html = page('/admin/', 'Admin | A2Z Prep', 'A2Z Prep admin page.', body, crumbs=[('/', 'Home'), ('/admin/', 'Admin')])

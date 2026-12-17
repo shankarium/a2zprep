@@ -5,7 +5,7 @@
   'use strict';
   var box = document.getElementById('admin');
   if (!box) return;
-  var USERS = [], ACT = [], view = 'users', filt = 'all', q = '', open = null;
+  var USERS = [], ACT = [], REQ = null, REQ_ERR = '', view = 'users', filt = 'all', q = '', open = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function J(s) { if (s == null) return null; if (typeof s !== 'string') return s; try { return JSON.parse(s); } catch (e) { return null; } }
@@ -59,7 +59,7 @@
     ACT.forEach(function (a) { if (t(a.created_at) >= wk) ev7++; });
     function tile(n, l) { return '<div class="adm-tile"><b>' + n + '</b><span>' + l + '</span></div>'; }
     return '<div class="adm-tiles">' + tile(USERS.length, 'signed-up users') + tile(new7, 'new in the last 7 days') + tile(act7, 'active in the last 7 days') +
-      tile(prog, 'with saved progress') + tile(tests, 'mock tests taken (saved)') + tile(ev7, 'activity events, last 7 days') + '</div>';
+      tile(prog, 'with saved progress') + tile(tests, 'mock tests taken (saved)') + tile(ev7, 'activity events, last 7 days') + (REQ ? tile(REQ.filter(function (r) { return t(r.created_at) >= wk; }).length, 'requests, last 7 days') : '') + '</div>';
   }
 
   function usersView() {
@@ -116,11 +116,31 @@
       rows.map(function (a) { return '<tr><td>' + when(a.created_at) + '</td>' + (withUser ? '<td>' + esc(a.email) + '</td>' : '') + '<td>' + what(a) + '</td><td><a href="' + esc(a.path || '/') + '">' + esc(a.path || '') + '</a></td></tr>'; }).join('') + '</tbody></table></div>';
   }
 
+  /* Requests sent from /request/ (tools/request-setup.sql). */
+  function reqView() {
+    if (!REQ) return '<p class="small muted">' + esc(REQ_ERR || 'Loading requests…') + '</p>';
+    if (!REQ.length) return '<p class="small muted">No requests yet. Requests sent from the Request an exam page show here.</p>';
+    return '<div class="tscroll"><table class="adm-t"><thead><tr><th>When</th><th>Exam or topic</th><th>Needs</th><th>Note</th><th>Sent from</th></tr></thead><tbody>' +
+      REQ.map(function (r) {
+        var ex = [r.exam, r.other].filter(Boolean).join(' / ');
+        var pg = r.page && /^https:\/\/www\.a2zprep\.in\//.test(r.page) ? r.page.slice(22) : '';
+        return '<tr><td>' + when(r.created_at) + '</td><td>' + esc(ex || '—') + '</td><td>' + esc((r.wants || []).join(', ') || '—') + '</td><td>' + esc(r.note || '') + '</td><td>' +
+          (pg ? '<a href="' + esc(pg) + '">' + esc(pg) + '</a>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function loadReq() {
+    A2Z.sb().then(function (c) { return c.rpc('admin_requests', { p_limit: 1000 }); }).then(function (r) {
+      if (r.error) { REQ = null; REQ_ERR = /could not find|does not exist/i.test(r.error.message || '') || r.error.code === 'PGRST202' ? 'Requests are not set up yet. Run tools/request-setup.sql in the Supabase SQL editor, then reload this page.' : 'Could not load requests: ' + (r.error.message || 'unknown error'); }
+      else REQ = r.data || [];
+      if (USERS.length || view === 'req') render();
+    }, function () { REQ_ERR = 'Could not load requests.'; if (view === 'req') render(); });
+  }
+
   function render() {
     box.innerHTML = tiles() +
-      '<div class="adm-tabs"><button type="button" class="mk-tab' + (view === 'users' ? ' on' : '') + '" data-v="users">Users</button><button type="button" class="mk-tab' + (view === 'act' ? ' on' : '') + '" data-v="act">Recent activity</button>' +
+      '<div class="adm-tabs"><button type="button" class="mk-tab' + (view === 'users' ? ' on' : '') + '" data-v="users">Users</button><button type="button" class="mk-tab' + (view === 'act' ? ' on' : '') + '" data-v="act">Recent activity</button><button type="button" class="mk-tab' + (view === 'req' ? ' on' : '') + '" data-v="req">Requests' + (REQ ? ' (' + REQ.length + ')' : '') + '</button>' +
       '<span class="adm-sp"></span><button type="button" class="btn ghost" id="adm-csv">Download CSV</button><button type="button" class="btn ghost" id="adm-re">Refresh</button></div>' +
-      (view === 'users' ? usersView() : actTable(ACT, true));
+      (view === 'users' ? usersView() : view === 'req' ? reqView() : actTable(ACT, true));
     var f = document.getElementById('adm-f'); if (f) f.value = filt;
     var qi = document.getElementById('adm-q');
     if (qi) qi.addEventListener('input', function () { q = qi.value; var pos = qi.selectionStart; render(); var n = document.getElementById('adm-q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } });
@@ -170,6 +190,7 @@
       USERS = (r[0].data || []).map(function (u) { u.S = summary(u.progress); return u; });
       ACT = r[1].error ? [] : (r[1].data || []);
       render();
+      loadReq();
     }).catch(function () { msg('<h2>Could not reach the sign-in service</h2><p>Check your connection and reload the page.</p>'); });
   }
 
