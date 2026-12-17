@@ -4973,7 +4973,16 @@ def build_ca():
     mname = lambda k: f'{MN[int(k[5:]) - 1]} {k[:4]}'
     mpath = lambda k: f'{H}{MN[int(k[5:]) - 1].lower()}-{k[:4]}/'
     src = lambda i: (f' <a class="small" href="{e(i["src"][1])}" rel="nofollow noopener" target="_blank">Source: {e(i["src"][0])}</a>' if i.get('src') else '')
-    cats = lambda d: ''.join(f'<li class="ca"><span class="cacat">{e(i["cat"])}</span><p>{e(i["text"])}{src(i)}</p></li>' for i in d['items'])
+    # which exams usually ask this kind of news: a study guide by category (an item can override with 'for'), not a prediction
+    CA_FOR = {'Economy': 'Banking · UPSC · State PSC · SSC', 'Schemes': 'UPSC · State PSC · SSC · Railway', 'Polity': 'UPSC · State PSC · SSC',
+              'Summits and international': 'UPSC · State PSC · SSC · Banking', 'Science and defence': 'Defence (NDA, CDS, AFCAT) · UPSC · Railway',
+              'Internal security': 'UPSC · Defence · State PSC', 'Environment': 'UPSC · State PSC · SSC', 'Reports and rankings': 'Banking · UPSC · SSC',
+              'Important days': 'SSC · Railway · Banking', 'Sports': 'SSC · Railway · Banking', 'Appointments': 'Banking · SSC · Railway',
+              'Awards': 'SSC · Railway · Banking', 'Obituaries': 'SSC · Railway', 'States': 'State PSC · SSC'}
+    def ca_for(i):
+        f = i.get('for') or CA_FOR.get(i['cat'], '')
+        return f'<span class="cafor">Useful for: {e(f)}</span>' if f else ''
+    cats = lambda d: ''.join(f'<li class="ca"><span class="cacat">{e(i["cat"])}</span>{ca_for(i)}<p>{e(i["text"])}{src(i)}</p></li>' for i in d['items'])
     def quiz(qs, eid, share):
         data = json.dumps(qs, ensure_ascii=False).replace('<', '\\u003c')
         return (f'<div class="caq" id="{eid}"></div><script type="application/json" id="{eid}-data">{data}</script>'

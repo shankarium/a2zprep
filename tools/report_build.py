@@ -35,7 +35,28 @@ def build(G):
         qmap[k] = extra[key]
         eq[extra[key]].append(q)
     mk = {m['slug']: m['title'] for m in G['MOCKS']}
-    out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap, 'mk': mk}
+    # mock-test topic -> practice topic, so weak topics from a mock can be drilled with practice questions.
+    # Match only on the same name, the same study page, or when every word of the practice topic is in the mock topic name.
+    import glob, re
+    words = lambda s: set(re.findall(r'[a-z0-9]+', s.lower())) - {'and', 'of', 'the', 'a', 'for', 'in', 'with', 'to', 'basics', 'method', 'questions'}
+    byname = {t[0].lower(): i for i, t in enumerate(tp)}; bystudy = {}
+    for i, t in enumerate(tp):
+        if t[3]: bystudy.setdefault(t[3], i)
+    tw = [words(t[0]) for t in tp]; mm = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'assets', 'mocks', '*.json'))):
+        try: secs = json.load(open(f, encoding='utf-8')).get('sections', [])
+        except Exception: continue
+        for sec in secs:
+            for q in sec.get('qs', []):
+                t = q.get('t')
+                if not t or t in mm: continue
+                i = byname.get(t.lower())
+                if i is None: i = bystudy.get((q.get('r') or '').split('#')[0])
+                if i is None:
+                    w = words(t); c = [j for j, x in enumerate(tw) if len(x) >= 2 and x <= w]
+                    if c: i = max(c, key=lambda j: len(tw[j]))
+                if i is not None: mm[t] = i
+    out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap, 'mk': mk, 'mm': mm}
     d = os.path.join(ROOT, 'assets')
     open(os.path.join(d, 'report.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     qd = os.path.join(d, 'qb')

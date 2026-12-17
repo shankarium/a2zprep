@@ -31,7 +31,7 @@
 
   function weak(c) {
     var w = (ls('a2z-weak') || {})[c];
-    return w && w.length ? '<p class="small"><b>Revise first:</b> ' + w.slice(0, 4).map(esc).join(' · ') + '</p>' : '';
+    return w && w.length ? '<p class="small"><b>Revise first:</b> ' + w.slice(0, 4).map(esc).join(' · ') + ' <a href="/today/#fix">Fix them now →</a></p>' : '';
   }
 
   function dates() {

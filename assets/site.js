@@ -603,3 +603,16 @@ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(n
 ['/assets/site.css','/assets/site.js','/assets/tools.js','/assets/mock.js','/assets/planner.js','/assets/search.json','/assets/planner.json',location.pathname].forEach(function(u){jobs.push(fetch(u,{cache:'reload'}).catch(function(){}))});
 Promise.all(jobs.map(function(p){return p.catch(function(){})})).then(function(){location.reload()});
 })})();
+/* Report a question issue: copies the question details, then opens a DM to A2Z Prep on Instagram */
+(function(){
+function clean(s){return String(s||'').replace(/\s+/g,' ').trim().slice(0,160)}
+function report(qtext,ref,btn){
+  var msg='Question issue on A2Z Prep\nPage: '+location.origin+location.pathname+(ref?'#'+ref:'')+'\nQuestion: '+clean(qtext)+'\nWhat is wrong: ';
+  function done(ok){var t=btn.nextElementSibling&&btn.nextElementSibling.classList.contains('rq-note')?btn.nextElementSibling:document.createElement('span');t.className='rq-note small';t.textContent=ok?' Details copied. Paste them in the Instagram message and tell us what is wrong.':' Send us this page link and the question on Instagram.';if(!t.parentNode)btn.after(t)}
+  try{navigator.clipboard.writeText(msg).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  window.open('https://ig.me/m/a2zprep.in','_blank','noopener');
+}
+window.a2zRQ=function(btn){var b=btn.closest('article,.mk-s,.sq,.panel,.bq,li')||document.body,q=b.querySelector('.qtext,.mk-q,.sq-q,.bq-q')||b.querySelector('p'),m=b.querySelector('.muted');report((m&&b.classList.contains('mk-s')?m.textContent+' | ':'')+(q?q.textContent:''),b.id||'',btn)};
+function add(d){if(d.querySelector('.rq'))return;var p=document.createElement('p');p.className='rq-wrap';p.innerHTML='<button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button>';d.appendChild(p)}
+document.addEventListener('toggle',function(ev){var d=ev.target;if(d.open&&d.matches&&d.matches('details.sol,details.bq-a'))add(d)},true);
+})();

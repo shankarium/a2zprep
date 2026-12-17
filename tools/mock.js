@@ -65,7 +65,7 @@
     'Take the test again': 'टेस्ट फिर से दें', 'All mock tests': 'सभी मॉक टेस्ट', 'See all my progress': 'मेरी पूरी प्रगति देखें', 'Your score is saved on this device. <a href="/login/?next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.': 'आपका स्कोर इस डिवाइस पर सेव है। इसे हर डिवाइस पर रखने और अपना प्रदर्शन व अपनी परीक्षा के लिए किस पर ध्यान दें, यह देखने के लिए <a href="/login/?next=/my-prep/">मुफ़्त साइन इन करें</a>।', 'Study material': 'स्टडी मटेरियल',
     'Challenge your friends: share your score.': 'दोस्तों को चुनौती दें: अपना स्कोर शेयर करें।', 'Solutions': 'हल', 'All': 'सभी', 'Not attempted': 'बिना प्रयास',
     'Passage': 'गद्यांश', ' ✗ (your answer)': ' ✗ (आपका उत्तर)', 'Correct answer: {0}': 'सही उत्तर: {0}', ' · your answer: ': ' · आपका उत्तर: ',
-    'Explanation:': 'व्याख्या:', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।'
+    'Explanation:': 'व्याख्या:', 'Fix these topics now: short practice set': 'इन टॉपिक को अभी सुधारें: 12 अभ्यास प्रश्न', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।'
   };
   function L(s) { var a = arguments, t = (HI && D[s]) || s; return t.replace(/\{(\d)\}/g, function (_, k) { return a[+k + 1]; }); }
   // share the score right under it: people share most just after they see a score. The link carries utm tags (added in site.js).
@@ -313,7 +313,10 @@
     if (T.code) { var wk = ls('a2z-weak') || {}; wk[T.code] = weakT.slice(0, 20).map(function (x) { return x.t; }); ls('a2z-weak', wk);
       var ts = ls('a2z-tstat') || {}, tc = ts[T.code] || {};
       tps.forEach(function (x) { var o = tc[x.t] || [0, 0, 0, '']; o[0] += x.c; o[1] += x.w; o[2] += x.u; if (x.r) o[3] = x.r; tc[x.t] = o; });
-      ts[T.code] = tc; ls('a2z-tstat', ts); }
+      ts[T.code] = tc; ls('a2z-tstat', ts);
+      var th = ls('a2z-thist') || {}, hc = th[T.code] || {}, now = Date.now();
+      tps.forEach(function (x) { var l = hc[x.t] || []; l.push([now, x.c, x.c + x.w + x.u]); hc[x.t] = l.slice(-5); });
+      th[T.code] = hc; ls('a2z-thist', th); }
     var tips = [], accAll = ca + wa ? ca / (ca + wa) : 1, avail = (T.sectional ? T.sections.reduce(function (a, s) { return a + s.mins; }, 0) : T.mins) * 60;
     if (wa && negLost > 0) tips.push(L('Negative marking cost you <b>{0} marks</b> ({1} wrong answers).', num(negLost), wa) + (accAll < 0.7 ? L(' Your accuracy was {0}%: attempt a question only when you can rule out at least two options.', Math.round(accAll * 100)) : ''));
     if (ua > (ca + wa + ua) * 0.2 && tt < avail * 0.85) tips.push(L('You left {0} questions unattempted but had {1} unused. Make a second pass through the skipped questions before submitting.', ua, fmt(avail - tt)));
@@ -323,7 +326,7 @@
     var ana = '<div class="panel mk-ana"><h2>' + L('Your analysis') + '</h2>' + (tips.length ? '<ul class="clean">' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + L('Excellent: no wrong answers and nothing skipped. Try a harder pace next time.') + '</p>') +
       (weakT.length ? '<h3>' + L('Topics to revise first') + '</h3><ul class="mk-tl">' + weakT.slice(0, 8).map(function (x) { return '<li><a href="' + x.r + '">' + esc(x.t) + '</a> <span class="small muted">' + (x.w ? L('{0} wrong', x.w) : '') + (x.w && x.u ? ', ' : '') + (x.u ? L('{0} skipped', x.u) : '') + (x.c ? ', ' + L('{0} right', x.c) : '') + '</span></li>'; }).join('') + '</ul>' : '') +
       (strongT.length ? '<h3>' + L('Strong topics') + '</h3><p class="small">' + strongT.slice(0, 8).map(function (x) { return esc(x.t); }).join(' · ') + '</p>' : '') +
-      (T.plan && weakT.length ? '<div class="btns"><a class="btn" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a></div>' : '') + '</div>';
+      (weakT.length ? '<div class="btns"><a class="btn" href="/today/#fix">' + L('Fix these topics now: short practice set') + '</a>' + (T.plan ? '<a class="btn ghost" href="' + T.plan + '">' + L('Make a study plan with these topics first') + '</a>' : '') + '</div>' : '') + '</div>';
     var mxT = 1; flat.forEach(function (it, i) { if (S.time[i] > mxT) mxT = S.time[i]; });
     var strip = '<div class="mk-strip" role="img" aria-label="' + L('Time spent on each question') + '">' + flat.map(function (it, i) {
       var a2 = S.ans[i], k3 = a2 === null ? 'u' : right(it.q, a2) ? 'c' : 'w';
@@ -366,7 +369,7 @@
         box.querySelectorAll('.sq-o button').forEach(function (bt) { bt.onclick = function () {
           var j = +bt.getAttribute('data-j'), ok = j === q.a; if (ok) sc++;
           box.querySelectorAll('.sq-o button').forEach(function (x, k2) { x.disabled = true; if (k2 === q.a) x.classList.add('sq-ok'); else if (k2 === j) x.classList.add('sq-no'); });
-          box.querySelector('.sq-f').innerHTML = '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p><button class="btn" type="button" id="mk-rn">' + L('Next') + '</button>';
+          box.querySelector('.sq-f').innerHTML = '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p><p class="rq-wrap"><button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button></p><button class="btn" type="button" id="mk-rn">' + L('Next') + '</button>';
           n++; $('#mk-rn').onclick = nx;
         }; });
       }
@@ -387,7 +390,7 @@
       lastP = q.p === undefined ? -1 : q.p;
       h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + L(k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted') + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
         (q.n !== undefined ? '' : q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? L(' ✗ (your answer)') : '') + '</li>'; }).join('')) +
-        '</ol>' + (q.n !== undefined ? '<p class="small"><b>' + L('Correct answer: {0}', num(q.n)) + '</b>' + (a === null ? '' : L(' · your answer: ') + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p>' + (q.r ? '<p class="small"><a href="' + q.r + '">' + L('Study this topic →') + '</a></p>' : '') + '</div>';
+        '</ol>' + (q.n !== undefined ? '<p class="small"><b>' + L('Correct answer: {0}', num(q.n)) + '</b>' + (a === null ? '' : L(' · your answer: ') + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p><p class="rq-wrap"><button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button></p>' + (q.r ? '<p class="small"><a href="' + q.r + '">' + L('Study this topic →') + '</a></p>' : '') + '</div>';
     });
     $('#mk-sol').innerHTML = h || '<p class="muted">' + L('Nothing here.') + '</p>';
     if (T.lang) $('#mk-sol').querySelectorAll('.mk-q,ol,.mk-e').forEach(function (el) { el.setAttribute('lang', T.lang); });

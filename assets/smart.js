@@ -39,7 +39,7 @@
           box.querySelectorAll('.sq-o button').forEach(function (x, k) { x.disabled = true; if (k === q.a) x.classList.add('sq-ok'); else if (k === j) x.classList.add('sq-no'); });
           if (opt.onAnswer) opt.onAnswer(q, ok, j);
           $('.sq-f', box).innerHTML = '<p><b>' + (ok ? '✅ Correct.' : '❌ Not quite. The answer is: ' + (q.html ? q.o[q.a] : esc(q.o[q.a]))) + '</b></p>' + (q.e ? '<p class="small">' + (q.html ? q.e : txt(q.e)) + '</p>' : '') +
-            (!ok && opt.help ? opt.help(q) : '') +
+            (!ok && opt.help ? opt.help(q) : '') + '<p class="rq-wrap"><button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button></p>' +
             '<div class="btns"><button type="button" class="btn" id="sq-next">' + (opt.nextLabel || 'Next question') + '</button>' + (typeof items === 'function' ? '<button type="button" class="btn ghost" id="sq-stop">Finish</button>' : '') + '</div>';
           i++; var sim = $('#sq-sim', box); if (sim) sim.onclick = function () { show(opt.similar(q)); }; $('#sq-next', box).onclick = next; var st = $('#sq-stop', box); if (st) st.onclick = done; $('#sq-next', box).focus();
         };
@@ -73,6 +73,27 @@
     return Object.keys(T).map(function (t) { var l = T[t].sort(function (p, q) { return q[0] - p[0]; }).slice(0, 10), c = l.reduce(function (s, p) { return s + p[1]; }, 0); return { t: +t, n: l.length, p: Math.round(c / l.length * 100) }; })
       .filter(function (o) { return o.n >= 5 && o.p < 70; }).sort(function (p, q) { return p.p - q.p; });
   }
+  // weak topics from mock tests (newest mock first, mapped to practice topics) plus weak practice topics; up to 3
+  function fixTopics() {
+    var th = get('a2z-thist', {}), wk = get('a2z-weak', {}), a = ans(), out = [], seen = {}, mm = R.mm || {};
+    Object.keys(wk).map(function (c) { var h = th[c] || {}, last = 0; Object.keys(h).forEach(function (t) { var l = h[t]; if (l.length && l[l.length - 1][0] > last) last = l[l.length - 1][0]; }); return { c: c, last: last }; })
+      .sort(function (p, q) { return q.last - p.last; })
+      .forEach(function (x) { (wk[x.c] || []).forEach(function (nm) { var i = mm[nm]; if (i == null || seen[i] || out.length >= 3) return; seen[i] = 1; var h = (th[x.c] || {})[nm] || []; out.push({ t: i, nm: nm, m: h[h.length - 1] }); }); });
+    weakTopics().forEach(function (w) { if (out.length < 3 && !seen[w.t]) { seen[w.t] = 1; out.push({ t: w.t, w: w }); } });
+    out.forEach(function (o) { var since = o.m ? o.m[0] : 0, c = 0, n = 0; Object.keys(a).forEach(function (id) { var x = a[id]; if (R.q[id] === o.t && x && x.ok !== undefined && (x.d || 0) > since) { n++; if (x.ok) c++; } }); o.c = c; o.n = n; });
+    return out;
+  }
+  function fixLine(o) {
+    var nm = tname(o.t), tp = R.tp[o.t] || [];
+    var h = '<li><b>' + esc(o.nm || nm) + '</b>' + (o.nm && o.nm.toLowerCase() !== nm.toLowerCase() ? ' <span class="small muted">(practice: ' + esc(nm) + ')</span>' : '') + '<br><span class="small">';
+    if (o.m) {
+      var mp = o.m[2] ? Math.round(o.m[1] / o.m[2] * 100) : 0;
+      h += 'Last mock: ' + o.m[1] + ' of ' + o.m[2] + ' right';
+      if (o.n) { var pp = Math.round(o.c / o.n * 100); h += ' · Practice since: ' + o.c + ' of ' + o.n + ' (' + pp + '%)' + (o.n >= 3 ? (pp > mp ? ' <b class="fx-up">↑ improving</b>' : pp < mp ? ' <b class="fx-dn">↓ keep going</b>' : '') : ''); }
+      else h += ' · not practised since';
+    } else h += o.w.p + '% in your last ' + o.w.n + ' practice answers';
+    return h + (tp[3] ? ' · <a href="' + esc(tp[3]) + '">Read the lesson</a>' : '') + '</span></li>';
+  }
   function streakBump() {
     var s = get('a2z-plan-st', {}), d = today(), y = new Date(Date.parse(d) - DAY).toISOString().slice(0, 10);
     if (s.last === d) return s; s.streak = s.last === y ? (s.streak || 0) + 1 : 1; s.last = d; put('a2z-plan-st', s); return s;
@@ -83,7 +104,7 @@
     loadR().then(function () {
       var sr = srSync(), now = Date.now(), ids = Object.keys(sr).filter(function (id) { return !sr[id].x && sr[id].due <= now; }).sort(function (p, q) { return sr[p].due - sr[q].due; });
       var tom = Object.keys(sr).filter(function (id) { return !sr[id].x && sr[id].due > now && sr[id].due <= now + DAY; }).length;
-      var mastered = Object.keys(sr).filter(function (id) { return sr[id].x; }).length, W = weakTopics(), ex = get('a2z-exam', null), st = streakNow();
+      var mastered = Object.keys(sr).filter(function (id) { return sr[id].x; }).length, FX = fixTopics(), ex = get('a2z-exam', null), st = streakNow();
       var cd = '';
       if (ex && ex.d) { var left = Math.ceil((Date.parse(ex.d) - Date.parse(today())) / DAY); cd = left >= 0 ? '<b>' + left + ' day' + (left === 1 ? '' : 's') + '</b> to ' + esc(ex.n || 'your exam') + ' <button type="button" class="linkbtn" id="ex-clear">change</button>' : ''; }
       if (!cd) cd = '<form id="ex-f" class="st-ex"><label>Exam <input name="n" placeholder="e.g. SSC CGL" maxlength="40" required></label><label>Date <input name="d" type="date" required></label><button class="btn ghost">Start countdown</button></form>';
@@ -91,7 +112,7 @@
         '<div class="st-top"><div class="panel"><p class="small muted">Daily plan streak</p><p class="st-big">🔥 ' + st + ' day' + (st === 1 ? '' : 's') + '</p></div><div class="panel"><p class="small muted">Exam countdown</p><div>' + cd + '</div></div><div class="panel"><p class="small muted">Mistakes fixed for good</p><p class="st-big">✔ ' + mastered + '</p></div></div>' +
         '<div class="st-steps">' +
         '<div class="panel"><h2>1. Review your mistakes <span class="small muted">(' + ids.length + ' due)</span></h2><p class="small">Questions you got wrong come back after 1 day, then 3, then 7. Get one right three times and it is fixed for good.</p>' + (ids.length ? '<button class="btn" type="button" id="go-sr">Review ' + Math.min(ids.length, 10) + ' questions</button>' : '<p>Nothing due today. ' + (tom ? tom + ' come back tomorrow.' : 'Answer practice questions and any you miss will appear here.') + '</p>') + '</div>' +
-        '<div class="panel"><h2>2. Drill your weakest topic</h2>' + (W.length ? '<p><b>' + esc(tname(W[0].t)) + '</b>: ' + W[0].p + '% in your last ' + W[0].n + ' answers.</p><button class="btn" type="button" id="go-wk">Practise 5 questions</button>' : '<p class="small">No weak topic found yet. Answer at least 5 questions in a topic on any <a href="/practice/">practice page</a> and your weakest will show here.</p>') + '</div>' +
+        '<div class="panel" id="fix"><h2>2. Fix your weak topics</h2>' + (FX.length ? '<p class="small">From your latest mock tests and practice answers.</p><ul class="clean fx-l">' + FX.map(fixLine).join('') + '</ul><button class="btn" type="button" id="go-wk">Practise ' + (FX.length > 1 ? '12' : '6') + ' questions on ' + (FX.length > 1 ? 'these topics' : 'this topic') + '</button>' : '<p class="small">No weak topic found yet. Take a <a href="/mock-tests/">mock test</a>, or answer at least 5 questions in a topic on any <a href="/practice/">practice page</a>, and your weakest topics show here with a practice set.</p>') + '</div>' +
         '<div class="panel"><h2>3. Today\'s daily quiz</h2><p class="small">10 questions, the same for everyone today.</p><a class="btn ghost" href="/daily-quiz/">Take the daily quiz</a></div>' +
         '<div class="panel"><h2>4. Learn something new</h2><p class="small">Try fresh-number questions that never repeat, or plan your whole syllabus to your exam date.</p><a class="btn ghost" href="/practice/fresh-numbers/">Fresh-number practice</a> <a class="btn ghost" href="/tools/study-planner/">Study planner</a></div></div>' +
         '<div id="sp-q"></div><div class="panel"><h2>Share your progress with a parent</h2><p class="small">Makes a private summary link (topics and accuracy only, no name) that you can send on WhatsApp.</p><div id="par-make"></div></div>';
@@ -103,8 +124,14 @@
         Promise.all(ids.slice(0, 10).map(qById)).then(function (L) { L = L.filter(Boolean).map(function (q) { return Object.assign({ tag: 'Review · ' + tname(q.t) }, q); }); quiz(box, L, { onAnswer: srAnswer, onDone: finish, help: topicHelp }); box.scrollIntoView({ behavior: 'smooth' }); });
       };
       var w = $('#go-wk'); if (w) w.onclick = function () {
-        topicQs(W[0].t).then(function (L) { var a = ans(); var fresh = L.filter(function (q) { return !(a[q.id] && a[q.id].ok); }); var set = shuffle(fresh.length >= 5 ? fresh : L).slice(0, 5).map(function (q) { return Object.assign({ tag: tname(q.t) }, q); }); quiz(box, set, { onAnswer: srAnswer, onDone: finish, help: topicHelp }); box.scrollIntoView({ behavior: 'smooth' }); });
+        var per = FX.length > 1 ? Math.ceil(12 / FX.length) : 6;
+        Promise.all(FX.map(function (o) { return topicQs(o.t); })).then(function (LL) {
+          var a = ans(), set = [];
+          LL.forEach(function (L) { var fresh = L.filter(function (q) { return !(a[q.id] && a[q.id].ok); }); set = set.concat(shuffle(fresh.length >= per ? fresh : L).slice(0, per).map(function (q) { return Object.assign({ tag: 'Weak topic · ' + tname(q.t) }, q); })); });
+          quiz(box, shuffle(set).slice(0, 12), { onAnswer: srAnswer, onDone: finish, help: topicHelp }); box.scrollIntoView({ behavior: 'smooth' });
+        });
       };
+      if (w && location.hash === '#fix') w.click();
       parentMaker($('#par-make'));
     }).catch(function () { root.innerHTML = '<p class="panel">Could not load your plan. Please refresh the page.</p>'; });
   }
