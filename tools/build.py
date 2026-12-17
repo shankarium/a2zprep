@@ -1462,7 +1462,7 @@ def imp_links(k):
     if off and off[1] != site_url:
         rows.append((e(off[0]), f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Open</a>'))
     if notice:
-        rows.append(('Latest official notice', f'<a href="{e(notice["src"][1])}" rel="nofollow noopener" target="_blank">{e(notice["event"])}</a>'))
+        rows.append(('Official dates notice', f'<a href="{e(notice["src"][1])}" rel="nofollow noopener" target="_blank">{e(notice["src"][0])}</a>'))
     rows.append(('Syllabus and exam pattern', f'<a href="/{slug}/syllabus/">Open</a>' if k not in ENT else f'<a href="/{slug}/#pattern">Open</a>'))
     if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">Open</a>'))
     if k in NEWS: rows.append(('Exam updates (official)', ' · '.join(f'<a href="/{slug}/{s_}/">{l_}</a>' for s_, l_ in XN.STAGES)))
