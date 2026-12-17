@@ -21,6 +21,13 @@ D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
 UPD = D.get('updates', {})
+# Date the exam trackers were last really checked: the newest 'updated' date across exams (shown on the jobs page and calendar)
+def _fresh():
+    ds = []
+    for _u in UPD.values():
+        try: ds.append(_dt.datetime.strptime(_u.get('updated', ''), '%d %B %Y').date())
+        except Exception: pass
+    return max(ds).isoformat() if ds else UPDATED_ISO
 
 ORDER = ['CGL', 'CHSL', 'MTS', 'GD', 'SELPOST', 'CPO', 'DPC', 'NTPC', 'GRPD', 'ALP', 'TECH', 'RRBJE',
          'IBPSPO', 'IBPSCL', 'SBIPO', 'SBICL', 'IBPSRRB', 'UPSC', 'CTET', 'KTET', 'KSET', 'NDA', 'CDS', 'AGNI', 'NAVY', 'IAF',
@@ -1018,7 +1025,7 @@ def build_upcoming():
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">Exam calendar</p><h1>Upcoming Government and Entrance Exams: {RANGE}</h1>
 <p class="lead">Exam dates, application deadlines and expected notifications for the next six months, for every exam on A2Z Prep, including NEET, JEE, CUET and CLAT. Each entry links to its source and to our free guide.</p>
-<p class="updated">Last updated {UPDATED}</p>
+<p class="updated">Exam dates last checked {_dnice(_fresh())}</p>
 <p class="small" style="margin-top:8px">This calendar also opens the <a href="/exam-news/">Latest exams</a> page, followed by admit card, answer key and result updates for each exam.</p>
 {legend}</div>
 {cal}
@@ -4913,8 +4920,8 @@ def build_latest():
     apps_h = ''.join(item(u['code'], u['event'], u['when'], app_badge(u)[0], app_badge(u)[1], cal_link(u), [u.get('src')]) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
     n_open = sum(1 for u in apps if app_badge(u)[0] == 'Apply now')
     wk = (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=7)).isoformat()
-    closing = [u for u in apps if u.get('end') and u['end'] <= wk]
-    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')]) for u in sorted(closing, key=lambda u: u['end']))
+    closing = [u for u in apps if app_badge(u)[0] == 'Apply now' and (u.get('end') or u['d']) <= wk]
+    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')]) for u in sorted(closing, key=lambda u: u.get('end') or u['d']))
     soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
     soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u), [u.get('src')]) for u in sorted(soon, key=lambda u: u['d']))
     nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
@@ -4929,7 +4936,7 @@ def build_latest():
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Each item names its source: the official notice where there is one, or the news site that reported it until the official notice is out.</p>
 <p style="margin-top:8px"><b>Only official notices?</b> <a href="/exam-news/">Latest exams</a> has one page for each stage of {len(NEWS)} exams, taken only from the exam bodies' own websites.</p>
-<p class="updated">Last updated {_dnice(TODAY_ISO if TODAY_ISO <= UPDATED_ISO else UPDATED_ISO)}</p>
+<p class="updated">Exam dates last checked {_dnice(_fresh())}</p>
 <div class="ljcount"><a href="#now"><b>{live.count('class="lj"')}</b><span>happening now</span></a><a href="#apply"><b>{n_open}</b><span>applications open now</span></a><a href="#closing"><b>{len(closing)}</b><span>closing this week</span></a><a href="#soon"><b>{soon_h.count('class="lj"')}</b><span>exams in 30 days</span></a></div>
 <div class="panel ljf" id="ljf"><div class="ufg" role="group" aria-label="Qualification"><span class="ufl">Qualification</span>{''.join(f'<button type="button" class="chip" data-q="{v}" aria-pressed="{"true" if not v else "false"}">{l}</button>' for v, l in [('', 'All'), ('10', '10th pass'), ('12', '12th pass'), ('grad', 'Graduate'), ('ent', 'Entrance exams')])}</div>
 <label class="ljst"><span class="ufl">State</span><select id="ljs"><option value="">All India and all states</option><option value="all">All India (central) only</option>{''.join(f'<option>{e(x)}</option>' for x in sorted(set(STATE_OF.values())))}</select></label><p class="small muted" id="ljn" aria-live="polite"></p></div>
