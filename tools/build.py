@@ -475,7 +475,9 @@ def distinct_q():
 def site_counts():
     """Honest numbers, counted from the site's own data at build time."""
     import glob as _g
-    mocks = sum(1 for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
+    _live = [m for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections'])]
+    mocks = sum(1 for m in _live if not m.get('model'))  # same split as /mock-tests/: full mocks and model papers are counted apart
+    models = sum(1 for m in _live if m.get('model'))
     _ls = [x for x in _g.glob(os.path.join(ROOT, 'school', 'class-*', '*', '*', 'index.html')) if os.sep + 'commerce' + os.sep not in x and os.sep + 'board-exam' + os.sep not in x]  # chapter lessons only (not subject hubs or board-revision copies)
     _ls += [x for x in _g.glob(os.path.join(ROOT, 'school', 'class-12', 'commerce', '*', '*', 'index.html')) if 'mock-paper' not in x and 'practice-test' not in x]
     _ls += _g.glob(os.path.join(ROOT, 'school', 'kerala-class-10', '*', '*', 'index.html'))
@@ -490,7 +492,7 @@ def site_counts():
             elif b.startswith('Q:'): seen.add((cur, re.sub(r'\s+', ' ', b.split('\nANS')[0])))
             elif cur and not b.startswith('#'): cur += b
     mq = len(seen)
-    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (mq, 'mock test questions'), (distinct_q(), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
+    return [(len(ALLX), 'exam guides'), (mocks, 'free full mock tests'), (models, 'model papers'), (mq, 'mock test questions'), (distinct_q(), 'practice questions'), (len(WEBBOOKS), 'study books'), (lessons, 'school lessons')]
 
 
 def hstats():
@@ -501,7 +503,7 @@ def home_share():
     """Home page: how much is free here, with buttons to pass the site on."""
     c = dict((t, n) for n, t in site_counts())
     li = ''.join(f'<li><b>{indian(n)}</b> {t}</li>' for n, t in site_counts() if n) + '<li><b>Daily</b> quiz and current affairs</li>'
-    text = (f"Free preparation for government jobs and entrance exams: {c['exam guides']} exam guides, {c['free full mock tests']} full mock tests, "
+    text = (f"Free preparation for government jobs and entrance exams: {c['exam guides']} exam guides, {c['free full mock tests']} full mock tests, {c['model papers']} model papers, "
             f"{indian(c['practice questions'])} practice questions with solutions, study notes and a daily quiz. All free on A2Z Prep: {SITE}/")
     return (f'<section class="hshare"><div class="wrap"><div class="share-box"><h2 class="sb-h">All of this is free. Pass it on.</h2>'
             f'<ul class="hsn">{li}</ul><p class="hsl">Everything on A2Z Prep is free to use, from <span class="web-only">Class 1</span><span class="app-only">school</span> lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
@@ -917,9 +919,27 @@ SCORE = ('<div class="score" id="score" aria-live="polite"><span>Attempted <b id
          '<button class="btn ghost" id="sc-reset" type="button" style="padding:2px 10px">Reset</button></div>')
 
 # ---------------------------------------------------------------- exam card
-def prep_links(k, cls='plinks'):
-    """Mock test and study material links for an exam, shown wherever the exam is listed (only those that exist)."""
-    a = (f'<a href="{MOCK_OF[k]}">📝 Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}">📖 Study material</a>' if k in BOOKS else '')
+# Posts that share an exam code but have no mock of their own yet: no mock link beside their dates.
+# IBPS RRB's mocks are Office Assistant mains and prelims-pattern sets; Officer Scale I/II/III have none.
+NO_MOCK_FOR = {'IBPSRRB': re.compile(r'Officer|Scale I', re.I)}
+
+
+# A line under an exam's group on /mock-tests/ saying which post each test fits (HTML, written here, not from data).
+MOCK_NOTE = {'IBPSRRB': 'Which test fits which post: Full Mock Test 1 is set to the Office Assistant mains pattern. Question Bank Sets 1 to 3 follow the prelims pattern. '
+                        'There is no Officer Scale I mains mock yet, so for that exam use the <a href="/ibps-rrb/syllabus/">syllabus and practice questions</a>.'}
+
+
+def mock_for(k, ev=''):
+    """The exam's mock link, or None when the event belongs to a post with no mock yet (NO_MOCK_FOR)."""
+    if k not in MOCK_OF or (ev and k in NO_MOCK_FOR and NO_MOCK_FOR[k].search(ev)): return None
+    return MOCK_OF[k]
+
+
+def prep_links(k, cls='plinks', ev=''):
+    """Mock test and study material links for an exam, shown wherever the exam is listed (only those that exist).
+    With ev (an upcoming event), the mock link is left out when that post has no mock."""
+    m = mock_for(k, ev)
+    a = (f'<a href="{m}">📝 Free mock test</a>' if m else '') + (f'<a href="{BOOKS[k]}">📖 Study material</a>' if k in BOOKS else '')
     return f'<span class="{cls}">{a}</span>' if a else ''
 
 
@@ -954,13 +974,14 @@ def up_row(u, show_exam=True, links=False):
     ex = f'<a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> · ' if show_exam else ''
     return (f'<li class="uprow"{fattr(u["code"], u)}><div class="upwhen num">{e(u["when"])}</div><div class="upwhat">{ex}{e(u["event"])}'
             f'<span class="upst {cls}">{lab}</span> <a class="upsrc" href="{e(u["src"][1])}" rel="nofollow noopener" target="_blank">source</a> {cal_link(u) if (u.get("end") or u["d"]) >= TODAY_ISO else ""}'
-            f'{uplinks(u["code"]) if links else prep_links(u["code"])}</div></li>')
+            f'{uplinks(u["code"], u["event"]) if links else prep_links(u["code"], ev=u["event"])}</div></li>')
 
 
-def uplinks(k):
+def uplinks(k, ev=''):
+    mk = mock_for(k, ev)
     act = [x for x in EXSUBJ[k] if x in ACTIVE]
     return (f'<div class="uplinks"><a href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; pattern</a>'
-            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="/{SLUG[k]}/admit-card/">Exam updates</a>' if k in NEWS else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
+            + (f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card &amp; result</a>' if k in UPD else '') + (f'<a href="/{SLUG[k]}/admit-card/">Exam updates</a>' if k in NEWS else '') + (f'<a href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a href="{mk}">Free mock test</a>' if mk else '') + (f'<a href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else '') + ('<a href="/eligibility-checker/">Am I eligible?</a>' if k not in ENT else f'<a href="{HUB[ENT[k]["level"]]}">{HUB_NAME[ENT[k]["level"]]}</a>') + '</div>')
 
 
 UPSEC = [('ssc', 'SSC'), ('rail', 'Railways'), ('bank', 'Banking'), ('civil', 'Civil services'), ('teach', 'Teaching'),
@@ -1299,7 +1320,8 @@ def home_highlight():
             if rest and (rest[0].isupper() or rest[0].isdigit()): ev = rest
         live = u['when'].startswith('Under way')
         when = u['when'].replace('Under way, until', 'Until') if live else u['when']
-        acts = (f'<a href="{MOCK_OF[k]}">Mock test</a>' if k in MOCK_OF else '') + (f'<a href="{BOOKS[k]}">Notes</a>' if k in BOOKS else '') + (f'<a href="{prac_url(k)}">Practice</a>' if k in SLUG and qcount(k) and k not in MOCK_OF else '')
+        mk = mock_for(k, u['event'])
+        acts = (f'<a href="{mk}">Mock test</a>' if mk else '') + (f'<a href="{BOOKS[k]}">Notes</a>' if k in BOOKS else '') + (f'<a href="{prac_url(k)}">Practice</a>' if k in SLUG and qcount(k) and not mk else '')
         cards.append(f'<div class="hl-card{" hl-live" if live else ""}" data-d="{u["d"]}"{" data-live=\"1\"" if live else ""}><span class="hl-left">{"Under way" if live else ""}</span>'
                      f'<a class="hl-ex" href="/{SLUG[k]}/">{e(SHORT[k])}</a><span class="hl-ev">{e(ev)}</span><span class="hl-when">{e(when)}</span>'
                      + (f'<span class="hl-acts">{acts}</span>' if acts else '') + '</div>')
@@ -1330,7 +1352,7 @@ def build_home():
         return w.strip()
     def nxt(pred, n=3):
         rows = [u for u in sorted(UPC, key=lambda u: u['d']) if pred(u['code'])][:n]
-        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b>{prep_links(u["code"])}</li>' for u in rows) + '</ul>') if rows else ''
+        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b>{prep_links(u["code"], ev=u["event"])}</li>' for u in rows) + '</ul>') if rows else ''
     sch_live = [c for c in range(6, 10) if os.path.exists(os.path.join(TOOLS, 'school', f'class{c}.py'))] + [10]
     sch_chips = ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live)
     nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
@@ -1353,7 +1375,7 @@ def build_home():
         up = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO), None)
         when = f'<span class="gt-when">Next: {e(shortwhen(up["when"]))}</span>' if up else '<span class="gt-when">Guide, syllabus, eligibility</span>'
         acts = []
-        if k in MOCK_OF: acts.append(f'<a href="{MOCK_OF[k]}">Mock test</a>')
+        if mock_for(k, up['event'] if up else ''): acts.append(f'<a href="{MOCK_OF[k]}">Mock test</a>')
         if k in SLUG and qcount(k): acts.append(f'<a href="{prac_url(k)}">Practice</a>')
         if k in BOOKS: acts.append(f'<a href="{BOOKS[k]}">Notes</a>')
         return f'<div class="gtile"><a class="gt-name" href="/{sl}/">{e(nm_)}</a>{when}<div class="gt-acts">{"".join(acts)}</div></div>'
@@ -4119,7 +4141,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
     if _c not in SLUG: continue
     _nq = sum(len([1 for _l in open(os.path.join(TOOLS, 'mocks', _x[1] + '.txt'), encoding='utf-8') if _l.startswith('Q: ')]) for _x in _b['sections'])
     MODEL_PAPERS.append(dict(slug=f'{SLUG[_c]}-question-bank-model-paper-{_b["n"]}', code=_c, title=f'{SHORT[_c]} Model Paper: Question Bank Set {_b["n"]}',
-        mins=_b['mins'], sectional=False, model=True, alt=True, bank=True,
+        mins=_b['mins'], sectional=False, model=True, alt=True, bank=True, stage=_b['stage'],
         sections=[tuple(_x) for _x in _b['sections']],
         setting=f'Set to the {SHORT[_c]} pattern ({_b["stage"]}): {_nq} questions in {_b["mins"]} minutes. Negative marking: {_b["neg"] or "as per the official notice"}. '
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
@@ -4256,9 +4278,10 @@ SCORE_EX = []
 
 def build_mocks():
     os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
-    upc_by = {}
+    upc_by, upc_all = {}, {}
     for u in sorted(UPC, key=lambda u: u['d']):
         upc_by.setdefault(u['code'], u)
+        upc_all.setdefault(u['code'], []).append(u)
     cards = {}
     live = [m for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections'])]
     for m in MOCKS:
@@ -4348,8 +4371,11 @@ def build_mocks():
     html_ = ''
     for k in order:
         up = upc_by.get(k)
-        html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else '') + '<div class="mk-list" style="margin-top:10px">'
-                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b><span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
+        ups = upc_all.get(k, [])[:3]
+        nxt = (('<p class="small muted">Coming up: ' + ' · '.join(f'{e(u["event"])}, {e(u["when"])}' for u in ups) + '</p>') if len(ups) > 1
+               else (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else ''))
+        html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '') + '<div class="mk-list" style="margin-top:10px">'
+                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b>' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
                   + '</div></div>')
     soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
@@ -4904,27 +4930,27 @@ def build_latest():
             what = what[:110].rsplit(' ', 1)[0].rstrip(',') + '…'
         text = f'{name}: {what}. Details and free preparation on A2Z Prep: {SITE}{url}'
         return f'<p class="small shx" data-shx="{e(text)}" data-shc="job-alert"></p>'
-    def item(k, stage, detail, badge, cls, extra='', srcs=None):
+    def item(k, stage, detail, badge, cls, extra='', srcs=None, ev=''):
         off = UPD.get(k, {}).get('official')
         upd = f'<a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card and result page</a>' if k in UPD else ''
         offl = f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Official site</a>' if off else ''
-        pl = re.findall(r'<a [^>]*>.*?</a>', prep_links(k))
+        pl = re.findall(r'<a [^>]*>.*?</a>', prep_links(k, ev=ev))
         links = ' · '.join(x for x in [upd, offl] + [x for x in pl if not (extra and 'mock' in x)] + [extra] if x)
         qa = 'ent' if k in ENT else G.get(k, {}).get('q', 'grad')
         sl = src_line(srcs if srcs is not None else UPD.get(k, {}).get('src'), off)
         return (f'<li class="lj" data-q="{qa}" data-st="{STATE_OF.get(k, "all")}"><div class="lj-h"><span class="ljx">{ex_link(k)}</span><span class="upst {cls}">{badge}</span></div>'
                 f'<p class="lj-s"><b>{e(stage)}</b>: {e(detail)}</p>' + (f'<p class="small ljsrc">{sl}</p>' if sl else '') + (f'<p class="small">{links}</p>' if links else '') + shx(k, f'{stage}. {detail}') + '</li>')
     upd_sorted = sorted(UPD.items(), key=lambda kv: _dt.datetime.strptime(kv[1]['updated'], '%d %B %Y') if re.match(r'\d+ \w+ \d{4}$', kv[1]['updated']) else _dt.datetime(2000, 1, 1), reverse=True)
-    live = ''.join(item(k, a, b, 'Happening now', 'up-t') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
+    live = ''.join(item(k, a, b, 'Happening now', 'up-t', ev=a) for k, u in upd_sorted for a, b, c in u['stages'] if c == 'live')
     apps = [u for u in UPC if up_kind(u['event']) == 'app' and (u.get('end') or u['d']) >= TODAY_ISO]
-    apps_h = ''.join(item(u['code'], u['event'], u['when'], app_badge(u)[0], app_badge(u)[1], cal_link(u), [u.get('src')]) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
+    apps_h = ''.join(item(u['code'], u['event'], u['when'], app_badge(u)[0], app_badge(u)[1], cal_link(u), [u.get('src')], u['event']) for u in sorted(apps, key=lambda u: u.get('end') or u['d']))
     n_open = sum(1 for u in apps if app_badge(u)[0] == 'Apply now')
     wk = (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=7)).isoformat()
     closing = [u for u in apps if app_badge(u)[0] == 'Apply now' and (u.get('end') or u['d']) <= wk]
-    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')]) for u in sorted(closing, key=lambda u: u.get('end') or u['d']))
+    closing_h = ''.join(item(u['code'], u['event'], u['when'], 'Closing soon', 'up-t', cal_link(u), [u.get('src')], u['event']) for u in sorted(closing, key=lambda u: u.get('end') or u['d']))
     soon = [u for u in UPC if up_kind(u['event']) != 'app' and TODAY_ISO <= (u.get('end') or u['d']) and u['d'] <= (_dt.date.fromisoformat(TODAY_ISO) + _dt.timedelta(days=30)).isoformat()]
-    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{MOCK_OF[u["code"]]}">Free mock test</a> · ' if u['code'] in MOCK_OF else '') + cal_link(u), [u.get('src')]) for u in sorted(soon, key=lambda u: u['d']))
-    nxt = ''.join(item(k, a, b, 'Coming up', 'up-e') for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
+    soon_h = ''.join(item(u['code'], u['event'], u['when'], 'Exam soon', 'up-e', (f'<a href="{mock_for(u["code"], u["event"])}">Free mock test</a> · ' if mock_for(u['code'], u['event']) else '') + cal_link(u), [u.get('src')], u['event']) for u in sorted(soon, key=lambda u: u['d']))
+    nxt = ''.join(item(k, a, b, 'Coming up', 'up-e', ev=a) for k, u in upd_sorted for a, b, c in u['stages'] if c == 'next')
     aw = ''.join(f'<li class="lj" data-q="{"ent" if a["code"] in ENT else G.get(a["code"], {}).get("q", "grad")}" data-st="{STATE_OF.get(a["code"], "all")}"><div class="lj-h"><span class="ljx">{ex_link(a["code"])}</span><span class="upst up-o">Awaited</span></div><p class="lj-s">{e(a["note"])}</p><p class="small ljsrc">{src_line([a.get("src")], UPD.get(a["code"], {}).get("official"))}</p></li>' for a in AWAIT)
     def sec(id_, h, sub, items):
         li = re.findall(r'<li class="lj"[^>]*>.*?</li>', items, re.S)
@@ -5069,9 +5095,9 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
             r += 1
         wq = wq[:15]
         recent = ('<h2 id="earlier">Past two weeks</h2>'
-                  f'<p class="muted">All {sum(len(d["items"]) for d in wk)} news items from the two weeks before the latest news, in one place, grouped by topic.</p>'
+                  f'<p class="muted">All {sum(len(d["items"]) for d in wk)} news items from the two weeks before the latest news, in one place, grouped by topic. The date is above each item.</p>'
                   f'<nav class="ctoc" aria-label="Topics">' + ''.join(f'<a href="#{wid(c)}">{e(c)} ({len(wcat[c])})</a>' for c in word) + (f'<a href="#quiz2">Quiz</a>' if wq else '') + '</nav>'
-                  + ''.join(f'<h3 id="{wid(c)}">{e(c)}</h3><ul class="cal">' + ''.join(f'<li class="ca"><p>{e(it["text"])}{src(it)}</p></li>' for iso, it in wcat[c]) + '</ul>' for c in word)
+                  + ''.join(f'<h3 id="{wid(c)}">{e(c)}</h3><ul class="cal">' + ''.join(f'<li class="ca"><span class="cacat">{e(dlong(iso))}</span><p>{e(it["text"])}{src(it)}</p></li>' for iso, it in wcat[c]) + '</ul>' for c in word)
                   + (f'<h2 id="quiz2">Revision quiz: {len(wq)} questions</h2>' + quiz(wq, 'caq2', f'in the two-week current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/') if wq else '')
                   + '<p class="small muted" style="margin-top:10px">Every day also has its own page with its quiz: open them from the monthly round-ups below.</p>')
     mlinks = ''.join(f'<a href="{mpath(k)}"><span class="n" aria-hidden="true">📅</span><b>{e(mname(k))}</b><small>{sum(len(d["items"]) for d in months[k])} news items, {len(months[k])} days, with a quiz</small></a>' for k in mkeys)
@@ -5081,8 +5107,9 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs</p><h1>Daily Current Affairs for Government Exams</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Past two weeks</a><a href="#months">Monthly round-ups</a></nav>
-<h2 id="latest">Latest news</h2><ul class="cal">{cats(latest)}</ul>
-<p><a href="{dpath(latest["date"])}">Open the latest news as its own page →</a></p>
+<p class="updated">News up to <time datetime="{latest["date"]}">{e(dlong(latest["date"]))}</time></p>
+<h2 id="latest">Latest news: {e(dlong(latest["date"]))}</h2><ul class="cal">{cats(latest)}</ul>
+<p><a href="{dpath(latest["date"])}">Open {e(dlong(latest["date"]))} as its own page →</a></p>
 {f'<h2 id="quiz">Quick quiz: {len(lq)} questions</h2>' + quiz(lq, 'caq', 'in the latest current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/') if lq else ''}
 {recent}
 <h2 id="months">Monthly round-ups</h2><p class="muted">Every news item of the month, grouped by topic, with a revision quiz.</p><div class="chlist">{mlinks}</div>
