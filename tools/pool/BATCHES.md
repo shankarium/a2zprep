@@ -10,7 +10,7 @@ before it goes live. Pick the next "planned" batch below, mark it "drafted" with
 |---|---|---|
 | 1 | Simple and compound interest · Average and ages · Time and work, pipes · Syllogism · Blood relations · Clock and calendar | live (15 Dec 2026) |
 | 2 | English: Synonyms and antonyms · One-word substitution · Idioms and phrases · Active and passive voice · Direct and indirect speech · Spelling | live (17 Dec 2026) |
-| 3 | English: Sentence improvement · Sentence rearrangement · Cloze test · Word swap · Reading comprehension strategy · Error spotting (advanced) | planned |
+| 3 | English: Sentence improvement · Sentence rearrangement · Cloze test · Word swap · Reading comprehension strategy · Error spotting (advanced) | drafted (branch pool-batch/3) |
 | 4 | Computer: Basics and history · Input/output devices · Memory and storage · Operating systems and shortcuts · MS Office · Internet, email, networking and cyber security | planned |
 | 5 | Quant (bank): Quadratic equations · Number series · Data interpretation (table, bar, pie, line, caselet) · Approximation | planned |
 | 6 | Quant: Mixture and alligation · Boats and streams · Percentage (advanced) · Profit, loss and discount (advanced) · Surds, indices and logarithms | planned |
@@ -44,3 +44,6 @@ Re-check gaps any time: `python3 tools/pool/pool.py report` and tools/pool/topic
 - Batch 2, 16 Dec 2026: chapters pool_eng1 (synonyms and antonyms, one-word substitution, idioms and phrases), pool_eng2 (active and passive voice,
   direct and indirect speech, spelling); 63 questions to 27 exams. Also fixed pool.py filing English headings such as "One-Word Substitution" under
   Computer. Sources only (no auth.json in the drafting run, so the site build is left to the publishing step). Live (17 Dec 2026).
+- Batch 3, 17 Dec 2026: chapters pool_eng3 (sentence improvement, error spotting advanced, word swap and phrase replacement), pool_eng4 (para jumbles,
+  cloze test, reading comprehension strategy); 63 questions to 30 exams (793 exam copies). Reading and cloze passages are original. Sources only
+  (no auth.json in the drafting run, so the site build and the 390 px page check are left to the publishing step); audit 0 gaps. Waiting for approval.
