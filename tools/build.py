@@ -15,8 +15,8 @@ TOOLS = os.path.join(ROOT, 'tools')
 import hashlib as _hl
 ASSET_V = _hl.md5(b''.join(open(os.path.join(TOOLS, f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
 SITE = 'https://www.a2zprep.in'
-UPDATED_ISO = '2026-12-11'
-UPDATED = '11 December 2026'
+UPDATED_ISO = '2026-12-19'
+UPDATED = '19 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
