@@ -505,8 +505,8 @@ def home_share():
     li = ''.join(f'<li><b>{indian(n)}</b> {t}</li>' for n, t in site_counts() if n) + '<li><b>Daily</b> quiz and current affairs</li>'
     text = (f"Free preparation for government jobs and entrance exams: {c['exam guides']} exam guides, {c['free full mock tests']} full mock tests, {c['model papers']} model papers, "
             f"{indian(c['practice questions'])} practice questions with solutions, study notes and a daily quiz. All free on A2Z Prep: {SITE}/")
-    return (f'<section class="hshare"><div class="wrap"><div class="share-box"><h2 class="sb-h">All of this is free. Pass it on.</h2>'
-            f'<ul class="hsn">{li}</ul><p class="hsl">Everything on A2Z Prep is free to use, from <span class="web-only">Class 1</span><span class="app-only">school</span> lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
+    return (f'<section class="hshare"><div class="wrap"><div class="share-box"><h2 class="sb-h">Free for every student. Pass it on.</h2>'
+            f'<p class="hsl">Everything on A2Z Prep is free to use, from <span class="web-only">Class 1</span><span class="app-only">school</span> lessons to full mock tests. Know someone preparing for an exam? Send them the site.</p>'
             f'<div data-share="{e(text)}" data-lead="" data-shc="home"></div></div></div></section>')
 
 
@@ -1295,6 +1295,9 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-19', 'RRB NTPC CBT 1 exam-week guide', '/rrb-ntpc/exam-week/'),
+    ('2026-12-19', 'UGC NET and CTET score calculators', '/tools/score-calculator/ugc-net/'),
+    ('2026-12-19', 'IBPS Clerk mains last-week revision plan', '/ibps-clerk/mains-revision/'),
     ('2026-12-16', 'GATE 2027 full mocks for CS, EE, ME, CE and EC', '/mock-tests/#gate'),
     ('2026-12-16', 'CUET PG 2027 mocks for 6 papers', '/mock-tests/#cuetpg'),
     ('2026-12-16', 'UPSC Prelims GS mock 2 and CSAT mock', '/mock-tests/#upsc'),
@@ -1306,8 +1309,10 @@ WHATSNEW = [
 
 def home_highlight():
     """Band under the home hero: what's new on the site, then the next exam dates as cards with days left (counted in the browser)."""
-    cut = (_dt.date.fromisoformat(TODAY_ISO) - _dt.timedelta(days=45)).isoformat()
-    news = [x for x in WHATSNEW if x[0] >= cut][:5]
+    cut = (_dt.date.fromisoformat(TODAY_ISO) - _dt.timedelta(days=7)).isoformat()
+    _cad = sorted(d['date'] for d in json.load(open(os.path.join(ROOT, 'tools', 'current_affairs.json'), encoding='utf-8'))['days'])[-1]
+    news = ([(_cad, f'Current affairs for {_dnice(_cad)}, with a quiz', f'/current-affairs/{_cad}/')] if _cad >= cut else []) + [x for x in WHATSNEW if x[0] >= cut]
+    news = news[:3]
     new_html = ('<div class="hl-new"><span class="hl-tag">New</span><div class="hl-newl">' + ''.join(f'<a href="{u}">{e(t)}</a>' for d, t, u in news) + '</div></div>') if news else ''
     seen, cards = set(), []
     for u in sorted(UPC, key=lambda u: u['d']):
@@ -1350,7 +1355,7 @@ def build_home():
     job_chips = chips([(lab, f'/{CAT[c][0]}/') for c, lab in [('SSC', 'SSC'), ('Banking', 'Banks'), ('Railways', 'Railways'), ('Defence', 'Defence'),
                                                               ('Civil', 'UPSC'), ('Teaching', 'Teaching'), ('State', 'State jobs')]])
     kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
-    tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day <span class="act-x" id="hd-streak"></span>'),
+    tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day'),
              ('/practice/', 'Practice', f'{indian(distinct_q())} solved questions'), ('/my-report/', 'My report', 'Your strong and weak topics'), ('/study-material/', 'Study material', 'Free notes, read online'),
              ('/eligibility-checker/', 'Career & exam finder', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
     tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
@@ -1365,10 +1370,10 @@ def build_home():
     nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
     doors = f'''<div class="doors">
 <div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers · after 10th, 12th or graduation</p><h2><a href="/exams/">Government job exams</a></h2>
-<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div>{nxt_job}<a class="dgo" href="/exams/">See all job exams →</a></div>
+<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div><a class="dgo" href="/exams/">See all job exams →</a></div>
 <div class="door d-ent"><p class="dtag"><span aria-hidden="true">🎓</span> For students · after 12th and graduation</p><h2><a href="/admission-exams/">Entrance exams</a></h2>
 <p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
-{nxt_ent}<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
+<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
 <div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 12</p><h2><a href="/school/">School lessons and practice</a></h2>
 <p>NCERT chapter lessons with diagrams, practice that adapts to you and step-by-step solutions in Maths and Science.</p><div class="dchips">{sch_chips}</div><a class="dgo" href="/school/">Open school section →</a></div>
 <div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
@@ -1387,6 +1392,22 @@ def build_home():
         if k in BOOKS: acts.append(f'<a href="{BOOKS[k]}">Notes</a>')
         return f'<div class="gtile"><a class="gt-name" href="/{sl}/">{e(nm_)}</a>{when}<div class="gt-acts">{"".join(acts)}</div></div>'
     def tiles(ks): return '<div class="gtiles">' + ''.join(tile(k) for k in ks) + '</div>'
+    _hx = {}
+    for _k in SLUG:
+        _up = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == _k and (u.get('end') or u['d']) >= TODAY_ISO), None)
+        _mk = mock_for(_k, _up['event'] if _up else '')
+        _hx[SLUG[_k]] = {'n': SHORT[_k], 'u': f'/{SLUG[_k]}/', 'w': shortwhen(_up['when']) if _up else '', 'd': _up['d'] if _up else '', 'e': _up['event'] if _up else '',
+                         'm': _mk or '', 'p': prac_url(_k) if qcount(_k) else '', 'b': BOOKS.get(_k, '')}
+    _code2slug = {k: SLUG[k] for k in SLUG}
+    MYEX_JS = ('<script>(function(){var X=' + json.dumps(_hx, ensure_ascii=False).replace('<', '\\u003c') + ',C=' + json.dumps(_code2slug) + ';'
+      'function g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}'
+      'var s=null,th=g("a2z-thist")||{},best=0;Object.keys(th).forEach(function(c){var h=th[c];Object.keys(h).forEach(function(t){var l=h[t];if(l.length&&l[l.length-1][0]>best&&C[c]){best=l[l.length-1][0];s=C[c]}})});'
+      'if(!s){(g("a2z-recent")||[]).some(function(r){var m=(r.p||"").split("/")[1];if(X[m]){s=m;return true}})}'
+      'var x=s&&X[s],box=document.getElementById("myex");if(!x||!box)return;'
+      'var n="",q="";if(x.d){var p=x.d.split("-"),t=new Date();t.setHours(0,0,0,0);var dd=Math.round((new Date(+p[0],p[1]-1,+p[2])-t)/864e5);n=dd>1?"in "+dd+" days":dd===1?"tomorrow":dd===0?"today":"under way"}'
+      'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
+      'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
+      'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.d?\'<p class="mx-w">Next: \'+esc(x.w)+" <b>("+n+")</b></p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
     goals = [
         ('job', '💼', 'A government job', 'SSC, Railways, Banks, Police, Teaching',
          tiles(['CGL', 'NTPC', 'IBPSPO', 'GD', 'CHSL', 'CTET']) + '<p class="gmore"><a href="/exams/">All job exams →</a> <a href="/eligibility-checker/">Which exams can I apply for? →</a></p>'),
@@ -1406,22 +1427,23 @@ def build_home():
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 </div></section>
-{home_highlight()}
-<section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
-<section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div class="tgrid">
-<a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions, 5 minutes</span></a>
+<section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
+<a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
 <a class="tcard" href="{CA_LATEST}"><b>📰 Current affairs</b><span>Latest: {CA_LATEST_D}</span></a>
 <a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
-{WEEK_CARDS}</div></div></section>
-<section class="popsec"><div class="wrap"><h2 class="sech">Popular right now</h2><div class="chips poprow"><a href="/rrb-ntpc/">RRB NTPC</a><a href="/ssc-cgl/">SSC CGL</a><a href="/ugc-net/">UGC NET</a><a href="/previous-year-papers/">Previous year papers</a><a href="/mock-tests/">Free mock tests</a><a href="/latest-jobs/">Latest jobs</a><a href="/current-affairs/">Current affairs</a><a href="/daily-quiz/">Daily quiz</a></div></div></section>
+{WEEK_CARDS}</div></div></section>{MYEX_JS}
+{home_highlight()}
+<section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
+
+
 <section id="resume" class="resume-sec" hidden></section>
-<section class="today-sec"><div class="wrap"><h2 class="sech">Your 15 minutes today</h2><div class="today today5"><a href="/today/"><span>📅</span><b>Today's plan</b><small>Revise your mistakes at the right time</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions <span class="act-x" id="hd-streak"></span></small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Applications, admit cards, results</small></a><a href="/challenge/"><span>⚔️</span><b>Challenge a friend</b><small>Same questions, compare scores</small></a></div></div></section>
+
 <section class="doors-sec"><div class="wrap"><h2 class="sech">Browse everything</h2>{doors}</div></section>
 <section class="asked"><div class="wrap"><div class="askbox"><div><p class="eyebrow">You asked, we added</p><h2>We are building A2Z Prep with you</h2><p>We add new content to A2Z Prep every day, and your suggestions help us improve it. Here are some things we added recently:</p>
 <ul class="asklist"><li><a href="{prac_url('UGCNET')}">UGC NET Paper I</a>: 84 more practice questions</li><li><a href="/school/class-12/commerce/">Class 12 Commerce</a>: all five subjects</li><li><a href="/ktet/">KTET</a>, <a href="/kerala-set/">Kerala SET</a> and <a href="/ctet/">CTET</a> guides</li><li><a href="/study-material/ca-foundation/">CA Foundation</a> study material</li></ul></div>
 <div class="askcta"><p><b>Have a suggestion?</b></p><p class="small">Tell us which exam, topic or questions you need, or what we could do better. Follow <b>@a2zprep.in</b> on Instagram and send us a message. We read every message and add the most-asked ones first.</p><a class="btn" href="{IG_URL}" target="_blank" rel="noopener">Follow and message on Instagram</a></div></div></div></section>
 {home_share()}
-<section class="hnext"><div class="wrap"><a class="igline" href="{IG_URL}" target="_blank" rel="noopener"><span class="igic">{IG_ICON}</span><span>A quiz Reel every evening at 7 pm. Follow <b>@a2zprep.in</b> on Instagram.</span></a></div></section>
+
 <script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
