@@ -1335,6 +1335,13 @@ def home_highlight():
 
 
 def build_home():
+    _cad = sorted(d['date'] for d in json.load(open(os.path.join(ROOT, 'tools', 'current_affairs.json'), encoding='utf-8'))['days'])[-1]
+    CA_LATEST, CA_LATEST_D = f'/current-affairs/{_cad}/', _dnice(_cad)
+    _wk = [('/rrb-ntpc/exam-week/', '🚆 RRB NTPC exam week', 'CBT 1 from 23 December: plan and status', '2026-12-31'),
+           ('/ibps-clerk/mains-revision/', '🏦 IBPS Clerk mains', '27 December: last-week revision plan', '2026-12-27'),
+           ('/tools/score-calculator/ugc-net/', '🧮 UGC NET score', 'Calculate marks from the answer key', '2027-01-31'),
+           ('/tools/score-calculator/ctet/', '🧮 CTET score', 'Calculate marks from the answer key', '2027-01-31')]
+    WEEK_CARDS = ''.join(f'<a class="tcard tw" href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d, till in _wk if TODAY_ISO <= till)
     nm = sum(all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for m in MOCKS)
     nent = len(ENT_ORDER) + len(PG_ORDER) + len(SCH_ORDER)
     def chips(items):
@@ -1401,6 +1408,11 @@ def build_home():
 </div></section>
 {home_highlight()}
 <section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
+<section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div class="tgrid">
+<a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions, 5 minutes</span></a>
+<a class="tcard" href="{CA_LATEST}"><b>📰 Current affairs</b><span>Latest: {CA_LATEST_D}</span></a>
+<a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
+{WEEK_CARDS}</div></div></section>
 <section class="popsec"><div class="wrap"><h2 class="sech">Popular right now</h2><div class="chips poprow"><a href="/rrb-ntpc/">RRB NTPC</a><a href="/ssc-cgl/">SSC CGL</a><a href="/ugc-net/">UGC NET</a><a href="/previous-year-papers/">Previous year papers</a><a href="/mock-tests/">Free mock tests</a><a href="/latest-jobs/">Latest jobs</a><a href="/current-affairs/">Current affairs</a><a href="/daily-quiz/">Daily quiz</a></div></div></section>
 <section id="resume" class="resume-sec" hidden></section>
 <section class="today-sec"><div class="wrap"><h2 class="sech">Your 15 minutes today</h2><div class="today today5"><a href="/today/"><span>📅</span><b>Today's plan</b><small>Revise your mistakes at the right time</small></a><a href="/daily-quiz/"><span>✅</span><b>Daily quiz</b><small>10 new questions <span class="act-x" id="hd-streak"></span></small></a><a href="/current-affairs/"><span>📰</span><b>Current affairs</b><small>This week, with a quiz</small></a><a href="/latest-jobs/"><span>🔔</span><b>Latest jobs</b><small>Applications, admit cards, results</small></a><a href="/challenge/"><span>⚔️</span><b>Challenge a friend</b><small>Same questions, compare scores</small></a></div></div></section>
@@ -4249,12 +4261,17 @@ def build_score():
              dict(code='CHSL', name='SSC CHSL', title='SSC CHSL Tier 1', max=200, secs=[S('English Language', 25, 2, .5), S('General Intelligence', 25, 2, .5), S('Quantitative Aptitude', 25, 2, .5), S('General Awareness', 25, 2, .5)]),
              dict(code='GD', name='SSC GD', title='SSC GD Constable CBT', max=160, secs=[S('General Intelligence and Reasoning', 20, 2, .25), S('General Knowledge and Awareness', 20, 2, .25), S('Elementary Mathematics', 20, 2, .25), S('English or Hindi', 20, 2, .25)]),
              dict(code='IBPSPO', name='IBPS PO', title='IBPS PO Prelims', max=100, secs=[S('English Language', 30, 1, .25), S('Quantitative Aptitude', 35, 1, .25), S('Reasoning Ability', 35, 1, .25)]),
-             dict(code='UPSC', name='UPSC CSE', title='UPSC Civil Services Prelims GS Paper I', max=200, secs=[S('General Studies Paper I', 100, 2, .6667)])]
+             dict(code='UPSC', name='UPSC CSE', title='UPSC Civil Services Prelims GS Paper I', max=200, secs=[S('General Studies Paper I', 100, 2, .6667)]),
+             dict(code='UGCNET', name='UGC NET', title='UGC NET (Paper I + Paper II)', max=300, secs=[S('Paper I: Teaching and Research Aptitude', 50, 2, 0), S('Paper II: your subject', 100, 2, 0)]),
+             dict(code='CTET', name='CTET', title='CTET Paper I (Classes 1–5)', max=150, secs=[S('Child Development and Pedagogy', 30, 1, 0), S('Language I', 30, 1, 0), S('Language II', 30, 1, 0), S('Mathematics', 30, 1, 0), S('Environmental Studies', 30, 1, 0)],
+                  cut=dict(t='CTET qualifying marks (out of 150)', rows=[['General: 60%', '90'], ['Reserved categories: up to 5% relaxation where the employing government allows it (55%)', '82.5']], same=True)),
+             dict(code='CTET', name='CTET', title='CTET Paper II (Classes 6–8)', max=150, secs=[S('Child Development and Pedagogy', 30, 1, 0), S('Language I', 30, 1, 0), S('Language II', 30, 1, 0), S('Mathematics and Science, or Social Studies', 60, 1, 0)],
+                  cut=dict(t='CTET qualifying marks (out of 150)', rows=[['General: 60%', '90'], ['Reserved categories: up to 5% relaxation where the employing government allows it (55%)', '82.5']], same=True))]
     seen = {x['title'] for x in SCORE_EX}
     ex = []
     for x in sorted(SCORE_EX + [y for y in extra if y['title'] not in seen and y['code'] in SLUG], key=lambda x: x['title']):
         c = UPD.get(x['code'], {}).get('cutoff')
-        if c:
+        if c and 'cut' not in x:
             mm = re.search(r'out of (\d+)', c['title'])
             x = dict(x, cut=dict(t=c['title'], rows=[[a, b.split(' · ')[0]] for a, b in c['rows']], same=bool(mm and abs(float(mm.group(1)) - x['max']) < .01)))
         ex.append(x)
@@ -4269,7 +4286,83 @@ def build_score():
                 ('Will I clear the cut-off?', 'Compare your raw score with the last official cut-off for your category. If you are comfortably above it, your chances are good, but cut-offs change each year with difficulty and vacancies.')],
                'Exam Score Calculator: RRB NTPC, SSC CHSL, GD, IBPS with Cut-Off | A2Z Prep',
                'Free score calculator for RRB NTPC, SSC CHSL, SSC GD, IBPS and other exams: enter correct and wrong answers section-wise to get your score with negative marking and compare it with the last cut-off.')
+    ONE = {'UGCNET': ('/tools/score-calculator/ugc-net/', 'UGC NET score calculator', 'UGC NET December 2026 Score Calculator',
+                      'Work out your UGC NET marks from the NTA answer key: 2 marks for each correct answer, no negative marking, out of 300 (Paper I 100 + Paper II 200).',
+                      [('How are UGC NET marks calculated?', 'Each question carries 2 marks and there is no negative marking. Paper I has 50 questions (100 marks) and Paper II has 100 questions (200 marks), so the total is 300.'),
+                       ('What marks do I need to qualify UGC NET?', 'Minimum marks are 40% for General and 35% for reserved categories (both papers together), but the final cut-off for JRF and Assistant Professor is decided subject-wise by NTA and UGC, usually much higher.')],
+                      'UGC NET Score Calculator December 2026: Calculate Marks from Answer Key | A2Z Prep',
+                      'Free UGC NET December 2026 score calculator. Enter correct answers in Paper I and Paper II from the NTA answer key to get your marks out of 300.'),
+           'CTET': ('/tools/score-calculator/ctet/', 'CTET score calculator', 'CTET December 2026 Score Calculator',
+                    'Work out your CTET Paper I or Paper II marks from the CBSE answer key: 1 mark per correct answer, no negative marking, out of 150. Qualifying is 60% (90 marks) for General.',
+                    [('How are CTET marks calculated?', 'Each of the 150 questions carries 1 mark and there is no negative marking, so your score is simply the number of correct answers.'),
+                     ('What are the CTET pass marks?', 'You need 60% (90 out of 150) to qualify. Schools and governments may give reserved categories up to 5% relaxation (55%, about 83 marks) as per their rules.')],
+                    'CTET Score Calculator December 2026: Paper I and II Marks from Answer Key | A2Z Prep',
+                    'Free CTET December 2026 score calculator for Paper I and Paper II. Enter correct answers from the CBSE answer key to check your marks and if you qualify (90 out of 150).')}
+    for code, (path, tt, h1, lead, faqs, st, ds) in ONE.items():
+        sub = [x for x in ex if x['code'] == code]
+        if not sub: continue
+        d1 = json.dumps(sub, ensure_ascii=False).replace('<', '\\u003c')
+        b1 = (f'<div class="panel tool" data-tool="cutscore"><label class="f">Paper<select id="xs-ex"></select></label><p class="small muted" id="xs-pat"></p>'
+              f'<div id="xs-rows"></div><div class="tres" id="xs-res" aria-live="polite"></div><script type="application/json" id="xs-data">{d1}</script></div>'
+              '<div class="panel"><h2>How to use it</h2><p style="margin-top:8px">When the official answer key is out, open your response sheet, count your correct answers in each section and enter them above. '
+              'This gives your raw score from the provisional key; the final key and result can differ slightly.</p></div>')
+        _tool_page(path, tt, h1, lead, b1, faqs, st, ds)
 
+
+
+def build_exam_week():
+    """Exam-week pages for exams happening in the next days: dates and status from the tracker, pattern and top topics from the syllabus, a 7-day plan, links."""
+    def stage_rows(k):
+        u = UPD.get(k, {}); lab = {'done': '✓ Done', 'live': '● Now', 'next': 'Next', 'wait': 'Later'}
+        return ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{lab.get(c, c)}</td></tr>' for a, b, c in u.get('stages', []))
+    def pat(k, i):
+        st = S[k]['stages'][i]; q = sum(r[1] for r in st['rows']); m = sum(r[2] for r in st['rows'])
+        rows = ''.join(f'<tr><td>{e(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in st['rows'])
+        return f'<table class="tbl"><thead><tr><th>Section</th><th>Questions</th><th>Marks</th></tr></thead><tbody>{rows}<tr><td><b>Total</b></td><td><b>{q}</b></td><td><b>{m}</b></td></tr></tbody></table><p class="small muted">{e(st["time"])} · {e(st["neg"])}. Pattern as in the official notice; always follow the instructions on your call letter.</p>'
+    def top(k, n=8):
+        rows = [(sub, t, a) for sub, L in S[k].get('weight', {}).items() for t, a, b in L]
+        rows.sort(key=lambda x: -x[2])
+        return '<ol class="clean">' + ''.join(f'<li><b>{e(t)}</b> <span class="small muted">({e(sub)})</span></li>' for sub, t, a in rows[:n]) + '</ol>'
+    def links(k):
+        a = [f'<a class="btn" href="{MOCK_OF[k]}">Take a full mock test</a>'] if k in MOCK_OF else []
+        a += [f'<a class="btn ghost" href="{prac_url(k)}">Practice questions</a>', f'<a class="btn ghost" href="/{SLUG[k]}/syllabus/">Syllabus and topic weightage</a>', '<a class="btn ghost" href="/today/#fix">Fix my weak topics</a>']
+        return '<div class="btns">' + ''.join(a) + '</div>'
+    upd = lambda k: f'/{SLUG[k]}/admit-card-answer-key-result/'
+    P = lambda h, t: f'<div class="panel"><h2>{h}</h2><div style="margin-top:8px">{t}</div></div>'
+    PAGES = [
+        ('NTPC', 0, '/rrb-ntpc/exam-week/', 'RRB NTPC Graduate CBT 1: Exam Week Guide (23–31 December 2026)',
+         'RRB NTPC Graduate CBT 1 (CEN 06/2026) runs on 23, 24, 28, 29, 30 and 31 December 2026. Here is your status, the pattern, the topics that carry the most marks and a 7-day revision plan.',
+         ['Day 1–2: one full mock each morning in exam conditions (90 minutes, 100 questions). Note every wrong answer by topic.',
+          'Day 3: Mathematics: percentages, ratio, time and work, speed and distance, simple interest. 30 practice questions.',
+          'Day 4: Reasoning: coding, series, analogy, syllogism, seating. 30 practice questions.',
+          'Day 5: General Awareness: current affairs of the last 6 months, polity, railways and science basics.',
+          'Day 6: one more full mock, then revise only your weak topics.',
+          'Day before the exam: light revision, check the reporting time and centre on your e-call letter, sleep early.'],
+         [('Is there negative marking in RRB NTPC CBT 1?', 'Yes. One-third of a mark is deducted for each wrong answer. Unanswered questions get zero.'),
+          ('When will the RRB NTPC CBT 1 answer key come?', 'RRB publishes a provisional answer key with an objection window after all shifts end. We add the link on our NTPC updates page when it is out.')]),
+        ('IBPSCL', 1, '/ibps-clerk/mains-revision/', 'IBPS Clerk Mains 2026: Last-Week Revision Plan (Exam on 27 December)',
+         'The IBPS Clerk (CSA-XVI) mains is on 27 December 2026 and it alone decides your merit. Here is your status, the section pattern, the topics that score most and a 7-day revision plan.',
+         ['Day 1: one full mains mock; time yourself section by section.',
+          'Day 2: Reasoning and computer aptitude: puzzles and seating, inequality, coding, computer basics.',
+          'Day 3: Quantitative aptitude: data interpretation, arithmetic, number series, quadratic equations.',
+          'Day 4: General and financial awareness: banking terms, RBI policy, current affairs of the last 6 months.',
+          'Day 5: English: reading comprehension, error spotting, fillers, para jumbles.',
+          'Day 6: second full mock, then fix weak topics only.',
+          'Day before the exam: revise banking awareness notes, check the call letter for reporting time and documents, sleep early.'],
+         [('Does the IBPS Clerk mains have negative marking?', 'Yes. A quarter of the marks for a question is deducted for each wrong answer.'),
+          ('Is there an interview for IBPS Clerk?', 'No. Final selection is on mains marks, subject to the language proficiency test in the state official language.')]),
+    ]
+    for k, si, path, h1, lead, plan, faqs in PAGES:
+        if k not in S or k not in SLUG: continue
+        u = UPD.get(k, {})
+        body = (f'<section><div class="wrap stack" style="max-width:860px"><div><h1>{e(h1)}</h1><p class="lead">{e(lead)}</p>{links(k)}</div>'
+                + P('Where things stand', f'<table class="tbl"><thead><tr><th>Stage</th><th>Status</th><th></th></tr></thead><tbody>{stage_rows(k)}</tbody></table><p class="small muted">Last checked {e(u.get("updated", UPDATED))}. Full details and official links: <a href="{upd(k)}">admit card, answer key and result</a>.</p>')
+                + P('Exam pattern', pat(k, si))
+                + P('Topics that carry the most marks', top(k) + f'<p class="small muted">Based on our analysis of the syllabus and recent papers; see the <a href="/{SLUG[k]}/syllabus/">full topic weightage</a>.</p>')
+                + P('Your last 7 days', '<ol class="clean">' + ''.join(f'<li>{e(x)}</li>' for x in plan) + '</ol>')
+                + P('After the exam', f'When the official answer key is out, count your correct and wrong answers and use our <a href="/tools/score-calculator/">score calculator</a> to work out your marks with negative marking.')
+                + faq_block(faqs)[0] + '</div></section>')
+        write(path, page(path, f'{h1} | A2Z Prep', lead[:155], body, crumbs=[('/', 'Home'), (f'/{SLUG[k]}/', SHORT[k]), (path, 'Exam week')], jsonld=faq_block(faqs)[1]))
 
 SCORE_EX = []
 
@@ -5542,7 +5635,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
