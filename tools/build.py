@@ -172,6 +172,7 @@ PG_ORDER[PG_ORDER.index(EM.PG_AFTER) + 1:PG_ORDER.index(EM.PG_AFTER) + 1] = [k f
 PG_OTHERS[:] = [x for x in PG_OTHERS if x[0] not in EM.PG_OTHERS_DROP]
 PG_COURSE_MAP[[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1:[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1] = EM.PG_COURSE_ADD
 from papers_official import PAPERS as _PAPERS
+import prof_courses as _PC; _PC.hook(globals())  # CA Inter, CS Executive, CMA Inter (tools/prof_courses.py)
 for _k, (_l, _n) in _PAPERS.items():
     if _k in G: G[_k]['papers'], G[_k]['papersNote'] = list(_l), _n
 ENT_HUB = '/entrance-exams-after-12th/'
@@ -188,6 +189,7 @@ TODAY_ISO = max(UPDATED_ISO, _dt.date.today().isoformat())
 # date the facts on each guide were last checked against official sources (tools/checked.json)
 CHECKED = json.load(open(os.path.join(TOOLS, 'checked.json')))
 CHECKED.update(TCH.CHECKED)
+CHECKED.update(_PC.CHECKED)
 
 
 def checked_line(code):
@@ -1346,6 +1348,9 @@ WHATSNEW = [
     ('2026-12-20', 'RBI Assistant, RBI Grade B, NABARD, SEBI and LIC AAO: guides, practice and mocks', '/bank-exams/'),
     ('2026-12-20', 'JAIIB and CAIIB notes and practice for all four papers', '/study-material/jaiib-caiib/'),
     ('2026-12-20', 'Teacher exams: HTET, REET, UPTET, MAHA TET, Bihar STET, KVS/NVS and DSSSB pages with practice and mocks', '/teaching-exams/'),
+    ('2026-12-20', 'CA Intermediate: notes for all six papers, 120 questions and MCQ tests', '/ca-intermediate/'),
+    ('2026-12-20', 'CMA Intermediate: notes for all eight papers, 160 questions and MCQ tests', '/cma-intermediate/'),
+    ('2026-12-20', 'CS Executive: notes for all seven papers and 140 practice questions', '/cs-executive/'),
     ('2026-12-20', 'CLAT 2027 result, final answer key and counselling dates', '/clat/result/'),
     ('2026-12-20', 'Latest exams re-checked on official sites (20 Dec)', '/exam-news/'),
     ('2026-12-19', 'RRB NTPC CBT 1 exam-week guide', '/rrb-ntpc/exam-week/'),
@@ -1740,6 +1745,8 @@ def build_syllabus():
                 label = {'General Awareness': 'Current issues and engineering topics', 'Mathematics': 'Engineering Mathematics and Numerical Analysis', 'Reasoning': 'Engineering Aptitude and Logical Reasoning', 'Computer': 'ICT tools in engineering'}.get(s, label)
             if k == 'CAPF':
                 label = {'General Awareness': 'Paper I: General Studies (science, history, geography, polity, economy, current events)', 'Quantitative Aptitude': 'Paper I: General Mental Ability (quantitative aptitude)', 'Reasoning': 'Paper I: General Mental Ability (reasoning)', 'English': 'Paper II Part B: comprehension, précis and grammar'}.get(s, label)
+            if k in _PC.LABELS:
+                label = _PC.LABELS[k].get(s, label)
             if k == 'CAF':
                 label = {'Commerce & Accountancy': 'Paper 1: Accounting (concept checks)', 'Legal Reasoning': 'Paper 2: Business Laws (concept checks)', 'General Awareness': 'Paper 4: Business Economics', 'Quantitative Aptitude': 'Paper 3: Business Mathematics and Statistics', 'Reasoning': 'Paper 3: Logical Reasoning'}.get(s, label)
             if k in ('KLDC', 'TNG4', 'BPSC') and s == 'General Awareness':
@@ -1947,6 +1954,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('ca-foundation-past-papers-2027', 'CA Foundation: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['caf_pyq']),
 ]
 READER += TCH.READER
+READER += _PC.READER
 HINDI_SLUG = {'रस: नौ रस, स्थायी भाव और रस के अंग': 'ras-nau-ras-aur-sthayi-bhav', 'छंद: मात्रिक और वर्णिक छंद, दोहा से सवैया तक': 'chhand-matrik-aur-varnik', 'अलंकार: शब्दालंकार और अर्थालंकार के मानक उदाहरण': 'alankar-shabdalankar-arthalankar', 'हिंदी साहित्य का इतिहास: आदिकाल से आधुनिक काल तक': 'hindi-sahitya-ka-itihas', 'प्रमुख हिंदी रचनाएँ और उनके रचनाकार': 'pramukh-hindi-rachnayen-aur-rachnakar', 'अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण': 'apathit-gadyansh-hal-karne-ki-vidhi',
               'संज्ञा, सर्वनाम, विशेषण और क्रिया': 'sangya-sarvanam-visheshan-kriya', 'लिंग और वचन': 'ling-aur-vachan', 'कारक': 'karak',
               'संधि': 'sandhi', 'समास': 'samas', 'उपसर्ग और प्रत्यय': 'upsarg-aur-pratyay', 'पर्यायवाची शब्द': 'paryayvachi-shabd',
@@ -1991,6 +1999,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('bank-exams', 'Bank Exams: IBPS and SBI', ['IBPSCL', 'IBPSPO', 'SBICL', 'SBIPO', 'IBPSRRB'], None),
 ]
 WEBBOOKS += TCH.WEBBOOKS
+WEBBOOKS += _PC.WEBBOOKS
 STUDY = {}
 
 # Chapters written for the common pool (tools/pool/new_study.json): added to the library, and to the
@@ -2401,6 +2410,7 @@ WEB_COVER.update({
   'Education policy: NEP 2020, RTE Act': ['Inclusive Education: Concept, Laws and Classroom Practice', 'Paper I Part B: Teaching Aptitude for Kerala SET']}})
 # Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
 FIN.apply_books(globals())
+WEB_PARTS.update(_PC.WEB_PARTS); WEB_COVER.update(_PC.WEB_COVER); WEB_SCOPE.update(_PC.WEB_SCOPE)
 WEB_PYQ = {'upsc-prelims': dict(
     years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
     rows=[('Polity', [14, 5, 22, 15, 13, 15, 18, 11, 15, 19, 14, 11]), ('Economy', [17, 17, 18, 20, 21, 22, 14, 16, 16, 13, 18, 11]),
@@ -4316,6 +4326,7 @@ for _m in MODEL_PAPERS:
         MODEL_OF.setdefault(_m['code'], []).append(_m)
 
 
+MOCKS += _PC.MOCKS  # CA Inter and CMA Inter 30-mark MCQ tests
 MOCK_OF = {}
 for _m in [_x for _x in MOCKS if not _x.get('model') and all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _x['sections'])]:
     MOCK_OF[_m['code']] = '/mock-tests/#' + _m['code'].lower() if _m['code'] in MOCK_OF else f'/mock-tests/{_m["slug"]}/'

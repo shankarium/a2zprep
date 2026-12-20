@@ -1,0 +1,272 @@
+[
+ {
+  "t": "Residential status",
+  "l": "E",
+  "q": "Meena is a non-resident for the year. She earns rent from a flat in Pune, interest on a deposit in a London bank credited in London, and salary for work done in Singapore paid in Singapore. Which income is taxable in India?",
+  "o": [
+   "The rent and the London interest",
+   "None, because she is a non-resident",
+   "Only the rent from the Pune flat",
+   "All three incomes"
+  ],
+  "a": 2,
+  "m": "A non-resident is taxed only on income received in India or accruing, arising or deemed to accrue or arise in India. The Pune rent arises from property in India, so it is taxable. The London interest and the Singapore salary arise and are received outside India, so they are not taxable. Taxing all three would be correct only for a resident and ordinarily resident person.",
+  "sc": "Non-resident: Indian income only."
+ },
+ {
+  "t": "Taxation of firms and partners",
+  "l": "M",
+  "q": "A partner receives from a firm a share of profit of ₹2,00,000, interest on capital of ₹50,000 and salary of ₹1,20,000, both of which were allowed as deductions to the firm. How much is taxable in the partner's hands?",
+  "o": [
+   "₹3,70,000",
+   "₹50,000",
+   "₹2,00,000",
+   "₹1,70,000"
+  ],
+  "a": 3,
+  "m": "The share of profit from a firm is exempt in the partner's hands because the firm has already paid tax on it. Interest and remuneration allowed as a deduction to the firm are taxable in the partner's hands as business income: ₹50,000 + ₹1,20,000 = ₹1,70,000. ₹3,70,000 wrongly taxes the exempt share of profit too.",
+  "tr": "Share of profit is exempt; interest and salary are not."
+ },
+ {
+  "t": "House rent allowance",
+  "l": "M",
+  "q": "An employee in a metro city has basic salary of ₹4,80,000 a year (no dearness allowance), receives HRA of ₹1,80,000 and pays rent of ₹1,50,000. Assume the HRA exemption is the least of: HRA received, rent paid minus 10% of salary, and 50% of salary. What is the taxable HRA?",
+  "o": [
+   "₹1,02,000",
+   "₹30,000",
+   "₹78,000",
+   "Nil"
+  ],
+  "a": 2,
+  "m": "The three amounts are: HRA received ₹1,80,000; rent paid minus 10% of salary = ₹1,50,000 − ₹48,000 = ₹1,02,000; 50% of salary = ₹2,40,000. The exemption is the least, ₹1,02,000. Taxable HRA = ₹1,80,000 − ₹1,02,000 = ₹78,000. ₹1,02,000 is the exempt portion, not the taxable portion."
+ },
+ {
+  "t": "Salary basis of charge",
+  "l": "E",
+  "q": "In March, an employee receives salary for April and May of the following year as an advance. When is this advance salary taxed?",
+  "o": [
+   "In the year in which it is received",
+   "Only when the employee leaves the job",
+   "In the year to which it relates",
+   "It is never taxed, being an advance"
+  ],
+  "a": 0,
+  "m": "Salary is taxed on the due basis or receipt basis, whichever is earlier. Advance salary is received before it falls due, so it is taxed in the year of receipt. Taxing it in the year to which it relates is the tempting answer, but that would apply only if it fell due before receipt."
+ },
+ {
+  "t": "Income from house property",
+  "l": "H",
+  "q": "A house is let out at ₹25,000 a month for the whole year. Its expected rent is ₹3,30,000. The owner paid municipal taxes of ₹30,000 and interest on a housing loan of ₹60,000. Assume a standard deduction of 30% of net annual value. What is the income from house property?",
+  "o": [
+   "₹1,29,000",
+   "₹2,10,000",
+   "₹1,50,000",
+   "₹1,41,000"
+  ],
+  "a": 2,
+  "m": "Actual rent = ₹3,00,000. Gross annual value is the higher of expected rent ₹3,30,000 and actual rent ₹3,00,000, so ₹3,30,000. Net annual value = ₹3,30,000 − ₹30,000 = ₹3,00,000. Standard deduction = ₹90,000. Income = ₹3,00,000 − ₹90,000 − ₹60,000 = ₹1,50,000. ₹1,29,000 uses actual rent instead of the higher expected rent; ₹1,41,000 wrongly applies 30% to gross annual value.",
+  "tr": "Standard deduction is on net annual value, after municipal taxes."
+ },
+ {
+  "t": "House property used for business",
+  "l": "E",
+  "q": "A trader owns a building and uses it entirely as his own shop. Under which head is the annual value of the building taxed?",
+  "o": [
+   "It is not taxed as house property, since the property is used for his own business",
+   "Income from house property, at its expected rent",
+   "Capital gains, at its market value",
+   "Income from other sources, at its fair rent"
+  ],
+  "a": 0,
+  "m": "The house property head excludes property occupied by the owner for his own business or profession, because its benefit is already reflected in business profits. So no notional annual value is taxed. Taxing it at expected rent under house property is the common mistake."
+ },
+ {
+  "t": "Business income computation",
+  "l": "M",
+  "q": "A proprietor's net profit as per books is ₹5,00,000 after debiting income tax of ₹25,000 and his personal household expenses of ₹15,000. All other expenses are allowable. What is the income from business?",
+  "o": [
+   "₹5,25,000",
+   "₹5,40,000",
+   "₹4,60,000",
+   "₹5,15,000"
+  ],
+  "a": 1,
+  "m": "Income tax is never an allowable business deduction, and personal expenses are not laid out wholly and exclusively for business. Both must be added back: ₹5,00,000 + ₹25,000 + ₹15,000 = ₹5,40,000. ₹4,60,000 wrongly deducts them a second time instead of adding them back."
+ },
+ {
+  "t": "CSR expenditure",
+  "l": "E",
+  "q": "A company spends on corporate social responsibility activities as required by the Companies Act, 2013. How is this expenditure treated when computing business income?",
+  "o": [
+   "It is allowed at double the amount spent",
+   "It is allowed in full as a business expense",
+   "It is not allowed as a business deduction",
+   "It is treated as a capital asset and depreciated"
+  ],
+  "a": 2,
+  "m": "The income tax law specifically provides that CSR expenditure required under company law is not expenditure incurred for the purposes of business, so it is not deductible under the business head. Some CSR spending may qualify separately as a deductible donation if the specific conditions are met, but not as a business expense."
+ },
+ {
+  "t": "Capital gains computation",
+  "l": "M",
+  "q": "Kiran sells a long-term capital asset for ₹25,00,000 and pays brokerage of ₹25,000. Assume the cost of acquisition to be adopted under the law for the year is ₹12,00,000 and the cost of improvement to be adopted is ₹1,75,000. What is the long-term capital gain?",
+  "o": [
+   "₹12,75,000",
+   "₹11,25,000",
+   "₹11,00,000",
+   "₹13,00,000"
+  ],
+  "a": 2,
+  "m": "Capital gain = Full value of consideration − Expenses on transfer − Cost of acquisition − Cost of improvement = ₹25,00,000 − ₹25,000 − ₹12,00,000 − ₹1,75,000 = ₹11,00,000. ₹11,25,000 forgets to deduct the brokerage, which is an expense on transfer."
+ },
+ {
+  "t": "Capital asset",
+  "l": "E",
+  "q": "Which of the following is NOT a capital asset for income tax purposes?",
+  "o": [
+   "A residential house owned by an individual",
+   "Stock in trade held by a dealer for sale",
+   "Shares held by an individual as an investment",
+   "Gold jewellery owned by an individual"
+  ],
+  "a": 1,
+  "m": "The definition of capital asset excludes stock in trade, consumable stores and raw materials held for business, and personal effects other than jewellery, archaeological collections, drawings, paintings, sculptures and works of art. Jewellery is specifically treated as a capital asset even though it is a personal possession, so it is the tempting wrong choice."
+ },
+ {
+  "t": "Gifts as other income",
+  "l": "H",
+  "q": "During the year Arun receives cash gifts of ₹80,000 from a friend and ₹1,00,000 from his sister, not on his marriage. Assume gifts from non-relatives are taxed in full if their aggregate exceeds ₹50,000, and gifts from relatives are exempt. How much is taxable as income from other sources?",
+  "o": [
+   "₹1,80,000",
+   "₹1,30,000",
+   "₹30,000",
+   "₹80,000"
+  ],
+  "a": 3,
+  "m": "A sister is a relative, so the ₹1,00,000 gift is exempt. The friend's gift of ₹80,000 exceeds the assumed limit of ₹50,000, and once the limit is crossed the whole aggregate is taxable, not just the excess. So ₹80,000 is taxable. ₹30,000 taxes only the excess over the limit, which is the common trap.",
+  "tr": "Once the limit is crossed, the whole amount is taxed, not just the excess."
+ },
+ {
+  "t": "Clubbing of income",
+  "l": "M",
+  "q": "A minor child earns ₹40,000 from singing in stage shows and ₹20,000 as interest on a fixed deposit made from money gifted by her father. Ignore the small exemption available per child. How much is clubbed in the parent's income?",
+  "o": [
+   "Nil",
+   "₹60,000",
+   "₹40,000",
+   "₹20,000"
+  ],
+  "a": 3,
+  "m": "Income of a minor is clubbed with the parent's income, except income earned by the minor from manual work or from activity involving the minor's own skill, talent or specialised knowledge. Singing income is from her own talent, so it is not clubbed. The interest of ₹20,000 is clubbed. Clubbing the full ₹60,000 ignores the talent exception."
+ },
+ {
+  "t": "Set-off and carry forward",
+  "l": "H",
+  "q": "Divya has salary income of ₹6,00,000, a non-speculative business loss of ₹1,50,000 and a short-term capital gain of ₹1,00,000. What is her gross total income, and how much loss is carried forward?",
+  "o": [
+   "₹6,00,000, with ₹50,000 business loss carried forward",
+   "₹5,50,000, with no loss carried forward",
+   "₹4,50,000, with no loss carried forward",
+   "₹7,00,000, with ₹1,50,000 business loss carried forward"
+  ],
+  "a": 0,
+  "m": "A business loss cannot be set off against salary income, but can be set off against other heads such as capital gains. So ₹1,00,000 of the loss is set off against the short-term capital gain, and the balance of ₹50,000 is carried forward (if the return is filed on time). Gross total income = salary ₹6,00,000. ₹5,50,000 wrongly sets off part of the business loss against salary.",
+  "tr": "Business loss never reduces salary income."
+ },
+ {
+  "t": "Minimum alternate tax",
+  "l": "M",
+  "q": "A company under the normal tax regime has tax on normal total income of ₹8,00,000 and book profit of ₹80,00,000. Assume a MAT rate of 15% and ignore surcharge and cess. How much tax does the company pay for the year?",
+  "o": [
+   "₹8,00,000, the tax on normal income",
+   "₹20,00,000, the total of both amounts",
+   "₹4,00,000, the difference between the two",
+   "₹12,00,000, the tax on book profit"
+  ],
+  "a": 3,
+  "m": "Tax on book profit = 15% × ₹80,00,000 = ₹12,00,000. A company pays the higher of tax on normal income and MAT, so it pays ₹12,00,000. The two amounts are never added together. The rules on whether the excess over normal tax becomes a MAT credit, and how such credit is used, have been changed recently, so check the law for your exam session.",
+  "sc": "Pay the higher of normal tax and MAT.",
+  "tr": "Paying only the normal tax because the company is under the normal regime."
+ },
+ {
+  "t": "Tax deduction at source",
+  "l": "E",
+  "q": "A company credits professional fees payable to a consultant to the consultant's account in its books on 31 March and pays the amount on 15 April. When must tax be deducted at source?",
+  "o": [
+   "On 31 March, at the time of credit",
+   "On 15 April, at the time of payment",
+   "When the consultant raises a reminder",
+   "At the end of the following quarter"
+  ],
+  "a": 0,
+  "m": "For most payments, TDS must be deducted at the time of credit to the payee's account or at the time of payment, whichever is earlier. Credit on 31 March comes first, so tax is deducted then. Deducting only at payment is the tempting but wrong answer."
+ },
+ {
+  "t": "Advance tax",
+  "l": "M",
+  "q": "A company estimates its tax for the year at ₹10,00,000. Assume the cumulative advance tax schedule is 15%, 45%, 75% and 100% by the four due dates. By the second due date it has paid only ₹3,00,000 in all. What is the shortfall on which interest may arise?",
+  "o": [
+   "₹4,50,000",
+   "₹1,50,000",
+   "₹3,00,000",
+   "₹6,00,000"
+  ],
+  "a": 1,
+  "m": "By the second due date, the company should have paid 45% of ₹10,00,000 = ₹4,50,000 cumulatively. It paid ₹3,00,000, so the shortfall is ₹1,50,000. ₹4,50,000 is the required cumulative amount, not the shortfall."
+ },
+ {
+  "t": "Composite and mixed supply",
+  "l": "M",
+  "q": "A manufacturer sells a television with its packing, transport and insurance arranged by itself, all charged at one price. How is this taxed under GST?",
+  "o": [
+   "As an exempt supply, because transport is a service",
+   "As a composite supply, at the rate applicable to the television",
+   "As a mixed supply, at the highest rate among the items",
+   "Each element is taxed separately at its own rate"
+  ],
+  "a": 1,
+  "m": "Packing, transport and insurance are naturally bundled with the supply of goods in the ordinary course of business, and the television is the principal supply. So it is a composite supply taxed at the rate applicable to the television. A mixed supply applies only where items are not naturally bundled, such as a gift hamper of unrelated goods.",
+  "sc": "Natural bundle: composite. Artificial bundle: mixed."
+ },
+ {
+  "t": "Value and place of supply",
+  "l": "M",
+  "q": "A dealer in Karnataka sells goods to a customer in Karnataka for ₹50,000, and separately charges packing of ₹1,000 and transport of ₹1,500 arranged by itself. A trade discount of ₹2,500 is shown on the invoice. Assume GST at 18%. What tax is charged?",
+  "o": [
+   "CGST ₹4,725 and SGST ₹4,725",
+   "CGST ₹4,500 and SGST ₹4,500",
+   "IGST ₹9,000",
+   "CGST ₹4,275 and SGST ₹4,275"
+  ],
+  "a": 1,
+  "m": "Value = ₹50,000 + ₹1,000 + ₹1,500 − ₹2,500 = ₹50,000, since incidental charges by the supplier are included and an invoice discount at the time of supply is excluded. The supplier and place of supply are both in Karnataka, so the supply is intra-state: CGST 9% = ₹4,500 and SGST 9% = ₹4,500. ₹4,725 each ignores the discount; ₹4,275 each leaves out packing and transport."
+ },
+ {
+  "t": "Input tax credit utilisation",
+  "l": "H",
+  "q": "A registered person has output liability of CGST ₹40,000 and SGST ₹40,000. Its credit balances are IGST ₹30,000, CGST ₹25,000 and SGST ₹60,000. Using credit in the best permitted way, what is the minimum cash payment?",
+  "o": [
+   "Nil",
+   "₹10,000",
+   "₹30,000",
+   "₹15,000"
+  ],
+  "a": 0,
+  "m": "IGST credit must be used first and can be applied against CGST and SGST in any order. Use all ₹30,000 IGST credit against CGST, leaving CGST liability of ₹10,000, paid from CGST credit (₹15,000 CGST credit left). SGST liability of ₹40,000 is paid from SGST credit of ₹60,000. Cash needed is nil. If IGST credit were used against SGST instead, CGST liability of ₹40,000 would exceed CGST credit of ₹25,000, and since SGST credit cannot pay CGST, ₹15,000 cash would be needed.",
+  "tr": "CGST and SGST credits can never be cross-used."
+ },
+ {
+  "t": "Customs valuation",
+  "l": "M",
+  "q": "Goods are imported at a price of USD 5,000, with freight of USD 400 and insurance of USD 100 to the Indian port. Assume an exchange rate of ₹80 per USD and a basic customs duty rate of 10%. What is the basic customs duty?",
+  "o": [
+   "₹48,400",
+   "₹40,000",
+   "₹4,40,000",
+   "₹44,000"
+  ],
+  "a": 3,
+  "m": "Assessable value includes freight and insurance up to the place of importation: USD 5,500 × ₹80 = ₹4,40,000. Basic customs duty at the assumed 10% = ₹44,000. ₹40,000 applies the rate to the price alone and leaves out freight and insurance.",
+  "sc": "Assessable value = cost + freight + insurance, converted to rupees."
+ }
+]

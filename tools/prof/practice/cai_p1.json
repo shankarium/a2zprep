@@ -1,0 +1,277 @@
+[
+ {
+  "t": "AS applicability",
+  "l": "E",
+  "q": "Under ICAI's scheme for non-company entities, a partnership firm with modest turnover but bank borrowings above the Level I limit is classified as:",
+  "o": [
+   "Level IV, because turnover is modest",
+   "Level I, because crossing either limit is enough",
+   "Level II, as an average of the two criteria",
+   "Not covered, because firms need not follow AS"
+  ],
+  "a": 1,
+  "m": "An entity falls into a level if it crosses either the turnover limit or the borrowing limit. Borrowings above the Level I limit alone make it a Level I entity. Level IV is tempting because turnover is small, but turnover is only one of the two criteria; there is no averaging.",
+  "sc": "Either limit crossed means the higher level.",
+  "tr": "Looking only at turnover."
+ },
+ {
+  "t": "Cash flow statement",
+  "l": "E",
+  "q": "For a manufacturing company, dividend received on its investment in shares is classified in the cash flow statement under AS 3 as:",
+  "o": [
+   "Operating activities",
+   "Financing activities",
+   "Cash equivalents",
+   "Investing activities"
+  ],
+  "a": 3,
+  "m": "For an enterprise that is not a financial enterprise, interest and dividends received are investing cash flows because they are returns on investments. Financing is tempting because dividends paid are financing, but dividend received is the return side of an investment.",
+  "sc": "Received means investing, paid means financing (non-financial enterprise)."
+ },
+ {
+  "t": "EPS",
+  "l": "H",
+  "q": "A company's profit for the year is ₹30,00,000. It had 10,00,000 equity shares. On 1 October (mid-year) it made a rights issue of 1 share for every 4 held at ₹20; the fair value just before the rights was ₹30. Basic EPS (to two decimals) is:",
+  "o": [
+   "₹2.67",
+   "₹2.40",
+   "₹3.00",
+   "₹2.58"
+  ],
+  "a": 3,
+  "m": "TERP = (4 × ₹30 + 1 × ₹20) / 5 = ₹28. Adjustment factor = 30/28. Weighted shares = 10,00,000 × 30/28 × 6/12 + 12,50,000 × 6/12 = 5,35,714 + 6,25,000 = 11,60,714. EPS = ₹30,00,000 / 11,60,714 = ₹2.58. ₹2.67 is tempting: it uses 11,25,000 time-weighted shares but ignores the bonus element in the rights issue.",
+  "sc": "Rights below fair value: multiply old shares by FV/TERP for the period before the issue.",
+  "tr": "Treating the rights issue as a plain fresh issue."
+ },
+ {
+  "t": "Segment reporting",
+  "l": "M",
+  "q": "Total revenue (external plus inter-segment) of all segments of an enterprise is ₹200 lakh: Segment A ₹120 lakh, B ₹50 lakh, C ₹18 lakh, D ₹12 lakh. On the revenue test alone, which segments are reportable under AS 17?",
+  "o": [
+   "A only",
+   "A, B and C",
+   "A and B only",
+   "All four segments"
+  ],
+  "a": 2,
+  "m": "10% of ₹200 lakh = ₹20 lakh. A (₹120 lakh) and B (₹50 lakh) meet it; C (₹18 lakh) and D (₹12 lakh) do not. C is tempting because it is close, but 9% is below the threshold. (C or D may still qualify under the result or asset tests or the 75% rule.)",
+  "sc": "10% of combined segment revenue."
+ },
+ {
+  "t": "Inventories",
+  "l": "M",
+  "q": "A company holds 1,000 units of finished goods costing ₹500 each. Estimated selling price is ₹540 per unit and estimated costs to sell are ₹60 per unit. Value of this inventory under AS 2 is:",
+  "o": [
+   "₹5,00,000",
+   "₹5,40,000",
+   "₹4,40,000",
+   "₹4,80,000"
+  ],
+  "a": 3,
+  "m": "NRV = ₹540 − ₹60 = ₹480, which is below cost of ₹500. Inventory is valued at the lower figure: 1,000 × ₹480 = ₹4,80,000. ₹5,00,000 is tempting because the selling price exceeds cost, but NRV must deduct costs to sell before comparing.",
+  "tr": "Comparing cost with selling price instead of NRV."
+ },
+ {
+  "t": "Borrowing costs",
+  "l": "H",
+  "q": "A company has general borrowings all year: ₹40,00,000 at 10% and ₹60,00,000 at 12%. It spends ₹20,00,000 on a qualifying asset on 1 July; the asset is under construction till the year end on 31 March. No specific loan was taken. Borrowing cost to capitalise is:",
+  "o": [
+   "₹2,24,000",
+   "₹1,80,000",
+   "₹1,68,000",
+   "₹1,50,000"
+  ],
+  "a": 2,
+  "m": "Capitalisation rate = (₹4,00,000 + ₹7,20,000) / ₹1,00,00,000 = 11.2%. The expenditure is outstanding for 9 months: ₹20,00,000 × 11.2% × 9/12 = ₹1,68,000. ₹2,24,000 is tempting but applies the rate for a full year, though the money was spent only on 1 July.",
+  "sc": "Weighted average rate × expenditure × months outstanding / 12."
+ },
+ {
+  "t": "PPE revaluation",
+  "l": "M",
+  "q": "Land was earlier revalued upwards, creating a revaluation surplus of ₹2,00,000. It is now revalued downwards by ₹3,00,000. Under AS 10 the decrease is accounted for by:",
+  "o": [
+   "Debiting ₹3,00,000 to the statement of profit and loss",
+   "Debiting ₹3,00,000 to revaluation surplus",
+   "Debiting ₹1,00,000 to revaluation surplus and ₹2,00,000 to profit and loss",
+   "Debiting ₹2,00,000 to revaluation surplus and ₹1,00,000 to profit and loss"
+  ],
+  "a": 3,
+  "m": "A revaluation decrease is first set against any surplus on the same asset (₹2,00,000), and the balance (₹1,00,000) is charged to profit or loss. Debiting the full ₹3,00,000 to surplus is tempting but would create a negative surplus, which is not allowed."
+ },
+ {
+  "t": "Impairment",
+  "l": "M",
+  "q": "An asset has a carrying amount of ₹15,00,000, net selling price of ₹11,00,000 and value in use of ₹12,50,000. The impairment loss under AS 28 is:",
+  "o": [
+   "₹4,00,000",
+   "₹1,50,000",
+   "Nil",
+   "₹2,50,000"
+  ],
+  "a": 3,
+  "m": "Recoverable amount is the higher of net selling price and value in use, that is ₹12,50,000. Impairment loss = ₹15,00,000 − ₹12,50,000 = ₹2,50,000. ₹4,00,000 is tempting because it uses net selling price, but the higher of the two figures must be used.",
+  "sc": "Recoverable amount = higher of NSP and VIU."
+ },
+ {
+  "t": "Intangible assets",
+  "l": "E",
+  "q": "Under AS 26, expenditure incurred in the research phase of an internal project is:",
+  "o": [
+   "Capitalised if the project is likely to succeed",
+   "Deferred and amortised over five years",
+   "Recognised as an expense when incurred",
+   "Capitalised and tested for impairment yearly"
+  ],
+  "a": 2,
+  "m": "Research expenditure is always expensed, because at that stage the entity cannot show that an asset exists that will generate probable future benefits. Capitalisation on likely success is tempting, but that test applies only to development expenditure meeting all the criteria."
+ },
+ {
+  "t": "Leases",
+  "l": "E",
+  "q": "Under a finance lease, the asset's fair value is ₹10,00,000 and the present value of minimum lease payments is ₹9,60,000. The lessee initially recognises the asset at:",
+  "o": [
+   "₹9,60,000",
+   "₹10,00,000",
+   "₹9,80,000",
+   "Nil, since lease payments are expensed"
+  ],
+  "a": 0,
+  "m": "AS 19 requires the lessee to recognise a finance lease asset and liability at the lower of fair value and present value of minimum lease payments, here ₹9,60,000. Expensing payments is tempting but is the treatment for operating leases."
+ },
+ {
+  "t": "Provisions",
+  "l": "E",
+  "q": "A company has a claim against an insurer that it expects, but is not virtually certain, to win. Under AS 29 this is:",
+  "o": [
+   "Recognised as income",
+   "A contingent asset that is not recognised",
+   "Recognised as a receivable and deferred income",
+   "Shown as a provision"
+  ],
+  "a": 1,
+  "m": "A possible inflow whose existence depends on uncertain future events is a contingent asset. It is not recognised, because it could lead to recording income that may never be realised. Recognising income is tempting but would break prudence."
+ },
+ {
+  "t": "Employee benefits",
+  "l": "M",
+  "q": "Under AS 15, actuarial gains and losses on a defined benefit gratuity plan are:",
+  "o": [
+   "Recognised in other comprehensive income",
+   "Recognised immediately in the statement of profit and loss",
+   "Deferred and spread over employees' remaining service",
+   "Adjusted directly in general reserve"
+  ],
+  "a": 1,
+  "m": "AS 15 requires actuarial gains and losses to be recognised immediately in the statement of profit and loss. Other comprehensive income is tempting because that is the treatment under Ind AS 19, which does not apply here."
+ },
+ {
+  "t": "Construction contracts",
+  "l": "M",
+  "q": "A fixed price contract is for ₹50,00,000. Costs to date are ₹20,00,000 and estimated costs to complete are ₹35,00,000. The loss to be recognised in the current year under AS 7 is:",
+  "o": [
+   "₹5,00,000",
+   "₹1,81,818",
+   "₹2,00,000",
+   "Nil, since the contract is incomplete"
+  ],
+  "a": 0,
+  "m": "Total estimated cost is ₹55,00,000, so the expected loss is ₹5,00,000. AS 7 requires the whole expected loss to be recognised immediately. ₹1,81,818 (the loss times stage of completion 20/55) is tempting but only profits are recognised by stage; losses are recognised in full.",
+  "tr": "Applying percentage of completion to a loss."
+ },
+ {
+  "t": "Foreign exchange",
+  "l": "M",
+  "q": "A company took a foreign currency loan of USD 50,000 when the rate was ₹80. At the year end the loan is outstanding and the closing rate is ₹83. Ignoring any special option for long-term items, the exchange difference is:",
+  "o": [
+   "Loss of ₹1,50,000 in profit or loss",
+   "Gain of ₹1,50,000 in profit or loss",
+   "Loss of ₹1,50,000 added to an asset's cost",
+   "No difference, as the loan stays at ₹40,00,000"
+  ],
+  "a": 0,
+  "m": "A loan is a monetary item, so it is restated at the closing rate: 50,000 × ₹83 = ₹41,50,000. The liability rises by ₹1,50,000, which is a loss charged to profit or loss. Keeping it at ₹40,00,000 is tempting but that treatment is for non-monetary items at historical cost."
+ },
+ {
+  "t": "Taxes on income",
+  "l": "M",
+  "q": "A company with carry forward business losses can recognise a deferred tax asset on those losses under AS 22 only if:",
+  "o": [
+   "Future taxable income is reasonably certain",
+   "There is virtual certainty supported by convincing evidence of future taxable income",
+   "The losses are less than one year old",
+   "The tax rate is expected to rise"
+  ],
+  "a": 1,
+  "m": "For unabsorbed depreciation and carry forward losses, AS 22 requires virtual certainty supported by convincing evidence of sufficient future taxable income. Reasonable certainty is tempting but is the test only for other timing differences."
+ },
+ {
+  "t": "Schedule III",
+  "l": "E",
+  "q": "A term loan of ₹60,00,000 has ₹12,00,000 repayable within the next twelve months. Under Division I of Schedule III, the ₹12,00,000 is shown as:",
+  "o": [
+   "Long-term borrowings",
+   "Other long-term liabilities",
+   "Current maturities under short-term borrowings",
+   "Trade payables"
+  ],
+  "a": 2,
+  "m": "The part due within twelve months is current. Schedule III requires current maturities of long-term borrowings to be shown under short-term borrowings; the remaining ₹48,00,000 stays under long-term borrowings. Showing the whole loan as long-term is tempting but ignores the twelve-month test."
+ },
+ {
+  "t": "Buy-back",
+  "l": "H",
+  "q": "A company has equity share capital of ₹20,00,000 (2,00,000 shares of ₹10) and free reserves including securities premium of ₹30,00,000. It has no borrowings. If it buys back at ₹40 per share with a special resolution, the maximum number of shares it can buy back is:",
+  "o": [
+   "50,000",
+   "31,250",
+   "12,500",
+   "75,000"
+  ],
+  "a": 1,
+  "m": "Share test: 25% of 2,00,000 = 50,000 shares. Resources test: 25% of (₹20,00,000 + ₹30,00,000) = ₹12,50,000, which buys ₹12,50,000 / ₹40 = 31,250 shares. With no debt, the 2:1 test is met. The lower figure, 31,250, applies. 50,000 is tempting but ignores the amount limit; 12,500 is the board-only (10%) limit.",
+  "sc": "Take the lowest of the share test, amount test and debt test.",
+  "tr": "Stopping at the 25%-of-shares test."
+ },
+ {
+  "t": "Amalgamation",
+  "l": "M",
+  "q": "In an amalgamation in the nature of purchase, net assets taken over at fair value are ₹80,00,000. The transferee issues 6,00,000 equity shares of ₹10 each at ₹14 each as consideration. The transferee records:",
+  "o": [
+   "Goodwill of ₹4,00,000",
+   "Capital reserve of ₹4,00,000",
+   "Goodwill of ₹20,00,000",
+   "Capital reserve of ₹20,00,000"
+  ],
+  "a": 0,
+  "m": "Purchase consideration = 6,00,000 × ₹14 = ₹84,00,000. It exceeds net assets of ₹80,00,000 by ₹4,00,000, which is goodwill. Capital reserve of ₹20,00,000 is tempting if the shares are taken at face value (₹60,00,000), but consideration is measured at the issue price."
+ },
+ {
+  "t": "Consolidation",
+  "l": "H",
+  "q": "H Ltd acquired 75% of S Ltd for ₹30,00,000 when S's share capital was ₹20,00,000 and reserves ₹12,00,000. Since then S has earned ₹4,00,000 and paid no dividend. Minority interest in the consolidated balance sheet now is:",
+  "o": [
+   "₹9,00,000",
+   "₹8,00,000",
+   "₹7,50,000",
+   "₹1,00,000"
+  ],
+  "a": 0,
+  "m": "S's equity now = ₹20,00,000 + ₹12,00,000 + ₹4,00,000 = ₹36,00,000. Minority interest = 25% × ₹36,00,000 = ₹9,00,000. ₹8,00,000 is tempting but is the minority interest at acquisition and leaves out the minority's share of post-acquisition profit (₹1,00,000).",
+  "sc": "Minority interest = minority % × subsidiary's equity on the reporting date."
+ },
+ {
+  "t": "Branch accounts",
+  "l": "M",
+  "q": "Goods are sent to a branch at cost plus 25%. Closing stock at the branch at invoice price is ₹1,50,000. The stock reserve required is:",
+  "o": [
+   "₹37,500",
+   "₹20,000",
+   "₹30,000",
+   "₹1,20,000"
+  ],
+  "a": 2,
+  "m": "Loading on invoice price = 25/125 = one-fifth. ₹1,50,000 × 1/5 = ₹30,000, so stock is shown at cost of ₹1,20,000. ₹37,500 is tempting but takes 25% of invoice price, while the 25% is on cost.",
+  "sc": "Cost plus x%: loading = x/(100 + x) of invoice price.",
+  "tr": "Taking the mark-up percentage of invoice price."
+ }
+]

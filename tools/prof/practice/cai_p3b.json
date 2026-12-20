@@ -1,0 +1,142 @@
+[
+ {
+  "t": "GST structure",
+  "l": "E",
+  "q": "A registered supplier in New Delhi sells goods to a customer in New Delhi. Which taxes apply?",
+  "o": [
+   "IGST",
+   "UTGST alone",
+   "CGST and UTGST",
+   "CGST and SGST"
+  ],
+  "a": 3,
+  "m": "The supply is intra-State, so CGST plus the State or Union territory tax applies. Delhi is a Union territory with its own legislature, so it levies SGST, not UTGST. UTGST applies only in Union territories without a legislature.",
+  "tr": "Assuming every Union territory uses UTGST."
+ },
+ {
+  "t": "Exemptions",
+  "l": "E",
+  "q": "A supply of goods has been absolutely exempted from GST by notification. What is the position of the supplier?",
+  "o": [
+   "He must charge GST but can claim a refund later",
+   "He may charge GST only on inter-State sales",
+   "He must not collect GST on that supply",
+   "He may charge GST if the buyer agrees to pay it"
+  ],
+  "a": 2,
+  "m": "Where an exemption is absolute (unconditional), the supplier cannot collect tax on the exempted supply. Charging tax with the buyer's consent is not allowed.",
+  "sc": "Absolute exemption means no tax can be charged."
+ },
+ {
+  "t": "Supply without consideration",
+  "l": "M",
+  "q": "Patel Industries, registered in Gujarat, sends goods worth ₹5,00,000 to its own branch in Rajasthan, which is separately registered. No price is charged. What is the GST position?",
+  "o": [
+   "It is an exempt supply because it is a stock transfer",
+   "It is a supply between distinct persons and IGST is payable",
+   "It is not a supply because there is no consideration",
+   "It is a supply, but only CGST and SGST of Gujarat are payable"
+  ],
+  "a": 1,
+  "m": "Establishments of one person registered in different States are distinct persons. Supply between them in the course of business is treated as supply even without consideration. Since goods move from Gujarat to Rajasthan, it is inter-State, so IGST is payable on a value determined under the valuation rules.",
+  "tr": "Thinking that no consideration means no supply."
+ },
+ {
+  "t": "Reverse charge",
+  "l": "E",
+  "q": "Which of the following supplies to a registered company is taxed under reverse charge?",
+  "o": [
+   "Services of a director to the company",
+   "Audit services of a chartered accountant firm",
+   "Renting of a shop by a registered landlord",
+   "Supply of cement by a registered dealer"
+  ],
+  "a": 0,
+  "m": "Services supplied by a director to the company are notified under reverse charge, so the company pays the tax. The other supplies are under forward charge, with the supplier paying tax.",
+  "tr": "Assuming all professional services are under reverse charge."
+ },
+ {
+  "t": "Place of supply",
+  "l": "M",
+  "q": "A company registered in Maharashtra books rooms in a hotel located in Goa for its staff. The hotel is registered in Goa. What taxes does the hotel charge?",
+  "o": [
+   "CGST and SGST of Goa, because place of supply is Goa",
+   "IGST, because the booking was made online",
+   "CGST and SGST of Maharashtra",
+   "IGST, because the recipient is in Maharashtra"
+  ],
+  "a": 0,
+  "m": "For accommodation services, which relate to immovable property, place of supply is the location of the property, Goa. The supplier is also in Goa, so it is an intra-State supply: CGST and SGST of Goa. The recipient-location rule applies only to services not covered by a specific rule.",
+  "tr": "Applying the general recipient-location rule to immovable property services."
+ },
+ {
+  "t": "Time of supply",
+  "l": "H",
+  "q": "A consultant completes a service on 10 August, issues the invoice on 25 September and receives payment on 5 October. Assume the prescribed period for issuing an invoice is 30 days from supply. What is the time of supply?",
+  "o": [
+   "9 September",
+   "10 August",
+   "5 October",
+   "25 September"
+  ],
+  "a": 1,
+  "m": "The invoice was not issued within 30 days of supply, so time of supply is the earlier of the date of provision of service (10 August) and the date of payment (5 October), which is 10 August. The invoice date counts only when the invoice is issued in time.",
+  "sc": "Late invoice: compare service date with payment date."
+ },
+ {
+  "t": "Value of supply",
+  "l": "M",
+  "q": "List price ₹2,00,000; trade discount 5% shown on the invoice; packing ₹4,000 charged by the supplier; interest of ₹2,000 later received for delayed payment; a subsidy of ₹10,000 from the State Government linked to the price. What is the value of supply?",
+  "o": [
+   "₹1,86,000",
+   "₹1,94,000",
+   "₹1,96,000",
+   "₹2,06,000"
+  ],
+  "a": 2,
+  "m": "Value = ₹2,00,000 less discount ₹10,000 shown on the invoice = ₹1,90,000; add packing ₹4,000 and late payment interest ₹2,000 = ₹1,96,000. Subsidies from the Central or State Government are excluded, so the ₹10,000 is not added. ₹2,06,000 wrongly includes the government subsidy.",
+  "tr": "Adding government subsidies to value."
+ },
+ {
+  "t": "ITC utilisation",
+  "l": "H",
+  "q": "For a month, output tax is IGST ₹10,000, CGST ₹40,000 and SGST ₹20,000. Credit available is IGST ₹10,000, CGST ₹10,000 and SGST ₹40,000. What is the minimum cash payment?",
+  "o": [
+   "₹20,000",
+   "₹30,000",
+   "₹10,000",
+   "₹40,000"
+  ],
+  "a": 1,
+  "m": "IGST credit pays IGST ₹10,000 first. CGST credit ₹10,000 pays part of CGST, leaving ₹30,000. SGST credit pays SGST ₹20,000; the remaining ₹20,000 SGST credit could pay only IGST (already paid) and can never pay CGST, so it is carried forward. Cash payable = ₹30,000. ₹10,000 simply nets total credit against total tax, ignoring the bar on SGST credit paying CGST.",
+  "sc": "CGST and SGST credits never cross."
+ },
+ {
+  "t": "Aggregate turnover",
+  "l": "M",
+  "q": "Which of the following is excluded while computing aggregate turnover for GST registration?",
+  "o": [
+   "Inter-State supplies between distinct persons with the same PAN",
+   "Exempt supplies",
+   "Exports of goods",
+   "Inward supplies on which tax is paid under reverse charge"
+  ],
+  "a": 3,
+  "m": "Aggregate turnover includes taxable, exempt, export and inter-State supplies of persons having the same PAN, but excludes taxes and inward supplies on which the recipient pays tax under reverse charge.",
+  "tr": "Leaving out exempt supplies, which are in fact included."
+ },
+ {
+  "t": "Credit note",
+  "l": "M",
+  "q": "Goods supplied on 10 February 2026 are returned in March 2026. The supplier files the annual return for 2025-26 on 15 October 2026. By when must the credit note be declared to reduce output tax?",
+  "o": [
+   "15 October 2026",
+   "31 December 2026",
+   "31 March 2026",
+   "30 November 2026"
+  ],
+  "a": 0,
+  "m": "A credit note must be declared by 30 November following the end of the financial year of supply or the date of furnishing the annual return, whichever is earlier. The annual return was filed on 15 October 2026, which is earlier than 30 November 2026.",
+  "tr": "Taking 30 November without checking the earlier date."
+ }
+]

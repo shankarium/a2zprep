@@ -1,0 +1,269 @@
+[
+ {
+  "t": "Primary and secondary market",
+  "l": "E",
+  "q": "Anita buys 200 shares of a listed company on the stock exchange from another investor. Which statement about this transaction is correct?",
+  "o": [
+   "It is a private placement made by the company to Anita",
+   "It is a primary market issue and raises fresh capital for the company",
+   "It is a secondary market trade and brings no new money to the company",
+   "It is a money market transaction in a short-term instrument"
+  ],
+  "a": 2,
+  "m": "When existing shares change hands between investors on an exchange, the trade is in the secondary market. The company receives nothing; only ownership changes. A primary market transaction is one where the company itself issues new securities and receives the money, which is the tempting but wrong choice here."
+ },
+ {
+  "t": "Free-float market capitalisation",
+  "l": "M",
+  "q": "A company has 20 crore shares, of which promoters hold 13 crore. The share price is ₹50. What is its free-float market capitalisation for index purposes?",
+  "o": [
+   "₹1,000 crore",
+   "₹350 crore",
+   "₹650 crore",
+   "₹700 crore"
+  ],
+  "a": 1,
+  "m": "Free float excludes promoter holdings. Free-float shares = 20 crore − 13 crore = 7 crore. Free-float market capitalisation = 7 crore × ₹50 = ₹350 crore. ₹1,000 crore is the full market capitalisation, which counts promoter shares that are not available for trading.",
+  "sc": "Free float = shares available to the public × price."
+ },
+ {
+  "t": "Clearing and settlement",
+  "l": "E",
+  "q": "Which entity acts as the central counterparty to trades on Indian stock exchanges, becoming the buyer to every seller and the seller to every buyer?",
+  "o": [
+   "The clearing corporation",
+   "The stock broker of the buyer",
+   "The registrar and share transfer agent",
+   "The depository participant"
+  ],
+  "a": 0,
+  "m": "The clearing corporation novates every trade and becomes the counterparty to both sides, guaranteeing settlement and removing counterparty risk. A depository participant only maintains demat accounts and does not guarantee trades."
+ },
+ {
+  "t": "Minimum public shareholding",
+  "l": "E",
+  "q": "Under the Securities Contracts (Regulation) Rules, 1957, what is the minimum public shareholding that a listed company must maintain?",
+  "o": [
+   "10%",
+   "35%",
+   "25%",
+   "26%"
+  ],
+  "a": 2,
+  "m": "The Securities Contracts (Regulation) Rules require every listed company to maintain at least 25% public shareholding, with time allowed after listing to reach it. 26% is the minimum open offer size under the Takeover Regulations, a figure often confused with this one.",
+  "tr": "Do not mix up 25% public shareholding with the 26% open offer size."
+ },
+ {
+  "t": "Securities Appellate Tribunal",
+  "l": "E",
+  "q": "A stock broker is aggrieved by a penalty order passed by a SEBI adjudicating officer. Where does the first appeal lie?",
+  "o": [
+   "The High Court having jurisdiction",
+   "National Company Law Tribunal",
+   "The Central Government",
+   "Securities Appellate Tribunal"
+  ],
+  "a": 3,
+  "m": "Under section 15T of the SEBI Act, any person aggrieved by an order of SEBI or its adjudicating officer may appeal to the Securities Appellate Tribunal. NCLT deals with company law and insolvency matters, not appeals against SEBI orders."
+ },
+ {
+  "t": "Appeal from SAT",
+  "l": "M",
+  "q": "A party is dissatisfied with an order of the Securities Appellate Tribunal. Which of the following is correct about a further appeal?",
+  "o": [
+   "It lies to the Supreme Court on a question of law",
+   "No further appeal is possible from SAT",
+   "It lies to the High Court on any question of fact",
+   "It lies to SEBI's whole-time members for review"
+  ],
+  "a": 0,
+  "m": "Section 15Z of the SEBI Act provides an appeal from SAT to the Supreme Court on any question of law arising from the order. There is no general appeal on facts to the High Court, and SEBI cannot sit in review over SAT."
+ },
+ {
+  "t": "Fraudulent and unfair trade practices",
+  "l": "H",
+  "q": "Three related traders repeatedly buy and sell the same illiquid stock among themselves at rising prices, with no real change in ownership, to show heavy volume and attract other investors. How is this best described?",
+  "o": [
+   "Permitted arbitrage between buyers and sellers on one exchange",
+   "Manipulative synchronised and circular trading prohibited under PFUTP",
+   "Insider trading, because the traders know one another",
+   "A block deal that only needs disclosure by the exchange"
+  ],
+  "a": 1,
+  "m": "Trades arranged among connected persons to create a false appearance of trading or to move prices, without real change in beneficial ownership, are manipulative and deceptive devices prohibited by the PFUTP Regulations. It is not insider trading, because the wrong does not depend on unpublished price sensitive information; knowing each other does not make them insiders.",
+  "tr": "Manipulation does not need UPSI; insider trading does."
+ },
+ {
+  "t": "Depository system",
+  "l": "E",
+  "q": "In the depository system under the Depositories Act, 1996, who is the beneficial owner of dematerialised shares?",
+  "o": [
+   "The depository such as NSDL or CDSL",
+   "The investor in whose demat account the shares are held",
+   "The depository participant that opened the account",
+   "The registrar and share transfer agent"
+  ],
+  "a": 1,
+  "m": "The depository is treated as the registered owner for effecting transfers, but the investor is the beneficial owner with all rights and liabilities, such as voting and dividends. The DP is only the depository's agent and owns nothing."
+ },
+ {
+  "t": "Reconciliation of share capital audit",
+  "l": "M",
+  "q": "How often must a listed company get a reconciliation of share capital audit done, and by whom?",
+  "o": [
+   "Only at the time of a public issue, by the merchant banker",
+   "Every year, by the statutory auditor of the company",
+   "Every half year, by the depository itself",
+   "Every quarter, by a practising Company Secretary or Chartered Accountant"
+  ],
+  "a": 3,
+  "m": "A reconciliation of share capital audit is required every quarter to reconcile the total issued and listed capital with holdings in NSDL, CDSL and physical form, and it is done by a practising Company Secretary or Chartered Accountant. The statutory auditor's annual audit is a different exercise."
+ },
+ {
+  "t": "Market intermediaries",
+  "l": "M",
+  "q": "A company issues secured listed debentures to the public. Which SEBI-registered intermediary is responsible for protecting the interests of the debenture holders and monitoring the security?",
+  "o": [
+   "Debenture trustee",
+   "Banker to the issue",
+   "Registrar to the issue",
+   "Credit rating agency"
+  ],
+  "a": 0,
+  "m": "The debenture trustee acts for debenture holders, monitors the security and covenants, and takes action on default. A credit rating agency only rates the credit risk of the instrument and does not represent investors."
+ },
+ {
+  "t": "IFSCA",
+  "l": "M",
+  "q": "Which statement about the International Financial Services Centres Authority (IFSCA) is correct?",
+  "o": [
+   "It is a department of SEBI that regulates only stock brokers",
+   "It is a self-regulatory body formed by stock exchanges",
+   "It is the unified regulator for financial services in an IFSC such as GIFT City",
+   "It regulates foreign direct investment into all Indian companies"
+  ],
+  "a": 2,
+  "m": "IFSCA was set up under the IFSCA Act, 2019 as a single regulator for financial products, services and institutions in an International Financial Services Centre, taking over the relevant powers of SEBI, RBI, IRDAI and PFRDA there. It is a statutory authority, not a part of SEBI."
+ },
+ {
+  "t": "Qualified institutions placement",
+  "l": "M",
+  "q": "Which feature distinguishes a qualified institutions placement (QIP) from a preferential issue under the ICDR Regulations?",
+  "o": [
+   "A QIP is made only to promoters at a price they choose",
+   "A QIP is offered to all existing shareholders in proportion to holdings",
+   "A QIP is made by a listed company only to qualified institutional buyers",
+   "A QIP can be made by an unlisted company to any investor"
+  ],
+  "a": 2,
+  "m": "A QIP is a fund raising route for listed companies under which securities are allotted only to qualified institutional buyers, priced with reference to market prices. A preferential issue may go to any selected persons, including promoters. An offer to all existing holders in proportion to holdings is a rights issue."
+ },
+ {
+  "t": "Collective investment schemes",
+  "l": "E",
+  "q": "Which feature is typical of a collective investment scheme as described in the SEBI Act?",
+  "o": [
+   "Each investor personally manages the property bought with the money",
+   "The scheme is run by the investors' own elected board of directors",
+   "Investors pool money but do not have day-to-day control of the operation",
+   "Only a single investor contributes all the money"
+  ],
+  "a": 2,
+  "m": "A collective investment scheme pools contributions from investors for a common purpose, with returns from property or activity managed on their behalf, and investors do not have day-to-day control. If investors managed the property themselves, it would not be a collective scheme."
+ },
+ {
+  "t": "Rights issue",
+  "l": "H",
+  "q": "A share trades at ₹240 cum-rights. The company offers 1 new share for every 5 held at ₹180. What is the theoretical value of one rights entitlement (the right to buy one new share)?",
+  "o": [
+   "₹10",
+   "₹230",
+   "₹60",
+   "₹50"
+  ],
+  "a": 3,
+  "m": "TERP = (5 × ₹240 + 1 × ₹180) ÷ 6 = ₹1,380 ÷ 6 = ₹230. The right to buy one new share at ₹180 is worth TERP − issue price = ₹230 − ₹180 = ₹50. ₹10 is the value of rights attached to each existing share (₹240 − ₹230), which is one-fifth of the entitlement value.",
+  "tr": "Value per existing share differs from value per entitlement."
+ },
+ {
+  "t": "Listing obligations",
+  "l": "M",
+  "q": "Under the SEBI LODR Regulations, who must a listed entity appoint as its compliance officer?",
+  "o": [
+   "A qualified Company Secretary",
+   "The chief executive officer of the company",
+   "The statutory auditor of the company",
+   "Any independent director of the company"
+  ],
+  "a": 0,
+  "m": "LODR require a listed entity to appoint a qualified Company Secretary as compliance officer, responsible for compliance with the regulations and coordination with exchanges and SEBI. An independent director has a governance role but is not the compliance officer."
+ },
+ {
+  "t": "Creeping acquisition",
+  "l": "H",
+  "q": "An acquirer holds 27% of a listed company. During the financial year it buys another 6% from the market. What is the position under the Takeover Regulations, 2011?",
+  "o": [
+   "No open offer is needed because it already held more than 25%",
+   "It needs an open offer only if its holding crosses 51%",
+   "It needs only to disclose, because market purchases are exempt",
+   "It must make an open offer, because it exceeded the 5% creeping limit"
+  ],
+  "a": 3,
+  "m": "An acquirer holding 25% or more (but below the maximum non-public shareholding) can acquire up to 5% in a financial year without an open offer. Buying 6% exceeds that limit, so an open offer is triggered. Holding more than 25% already does not give a free pass; the creeping limit still applies.",
+  "sc": "25% initial trigger; then 5% a year creeping."
+ },
+ {
+  "t": "Open offer size",
+  "l": "M",
+  "q": "An acquirer holding 18% of a listed company buys 8% more, reaching 26%. What is the minimum size of the open offer it must make?",
+  "o": [
+   "25% of the total shares of the target",
+   "26% of the total shares of the target",
+   "8% of the total shares of the target",
+   "All of the remaining 74% of the shares"
+  ],
+  "a": 1,
+  "m": "Crossing 25% triggers an open offer, and the Takeover Regulations require the offer to be for at least 26% of the total shares of the target company. 25% is the trigger level, not the offer size, and there is no requirement to offer for all remaining shares.",
+  "tr": "25% triggers; 26% is the minimum offer size."
+ },
+ {
+  "t": "Insider trading",
+  "l": "H",
+  "q": "A finance manager of a listed company learns that the company will report a large loss next week. She tells her friend, who sells his shares before the announcement. Which statement is correct?",
+  "o": [
+   "Only the friend breached the regulations, since she did not trade herself",
+   "Only she breached the regulations, since the friend is not a connected person",
+   "Neither breached the regulations, because a loss is not price sensitive",
+   "She has communicated UPSI and he has traded while in possession of UPSI, both breaching the regulations"
+  ],
+  "a": 3,
+  "m": "Expected financial results are unpublished price sensitive information. Communicating UPSI other than for legitimate purposes is itself prohibited, so the manager is liable even without trading. An insider includes any person in possession of UPSI, so the friend is an insider and his trade breaches the prohibition. Not being a connected person does not protect him."
+ },
+ {
+  "t": "Voluntary delisting",
+  "l": "M",
+  "q": "In a voluntary delisting with exit opportunity under the SEBI Delisting Regulations, 2021, how is the exit price normally discovered?",
+  "o": [
+   "By the promoters fixing any price they think fair",
+   "By reverse book building, in which public shareholders bid the price at which they will sell",
+   "By the statutory auditor certifying the book value",
+   "By the stock exchange fixing the last traded price"
+  ],
+  "a": 1,
+  "m": "The regulations use reverse book building, where public shareholders tender shares at prices they choose and the discovered price is based on the bids, subject to a floor price. Promoters cannot simply fix a price, and the auditor does not set it. A 2024 amendment added a fixed price route as an option for frequently traded shares, but reverse book building remains the usual route."
+ },
+ {
+  "t": "Net asset value",
+  "l": "M",
+  "q": "A mutual fund scheme holds investments worth ₹80 crore and other assets of ₹3 crore, with liabilities of ₹5 crore and 6 crore units outstanding. What is the NAV per unit?",
+  "o": [
+   "₹13.00",
+   "₹13.83",
+   "₹14.00",
+   "₹12.50"
+  ],
+  "a": 0,
+  "m": "NAV = (Investments + Other assets − Liabilities) ÷ Units = (80 + 3 − 5) ÷ 6 = 78 ÷ 6 = ₹13.00. ₹13.83 ignores liabilities (83 ÷ 6), which overstates what each unitholder owns.",
+  "sc": "NAV = net assets ÷ units outstanding."
+ }
+]

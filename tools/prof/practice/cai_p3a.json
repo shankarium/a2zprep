@@ -1,0 +1,143 @@
+[
+ {
+  "t": "Residential status",
+  "l": "M",
+  "q": "Leena, a foreign national, came to India for the first time this year and stayed for 190 days. Assume none of the special or deemed residency rules applies. What is her residential status for the year?",
+  "o": [
+   "Non-resident",
+   "Resident but not ordinarily resident",
+   "Resident and ordinarily resident",
+   "Resident only for income received in India"
+  ],
+  "a": 1,
+  "m": "190 days is 182 days or more, so she meets a basic condition and is resident. She was non-resident in all 10 preceding years (she had never been to India), so she satisfies the 9 out of 10 years test and is resident but not ordinarily resident. The tempting answer, resident and ordinarily resident, ignores the second-stage test.",
+  "sc": "First decide resident or not; only then test ordinarily resident.",
+  "tr": "Stopping after the 182-day test."
+ },
+ {
+  "t": "Choice of regime",
+  "l": "E",
+  "q": "Under the Income-tax Act, 1961, Mohan is a salaried employee with no business or professional income. Which statement about his choice of tax regime is correct?",
+  "o": [
+   "He must stay in the new regime permanently because it is the default",
+   "Once he chooses the old regime he can return to the new regime only once",
+   "He can choose the old regime only if his income is below the basic exemption limit",
+   "He can choose between the old and new regimes every year while filing his return"
+  ],
+  "a": 3,
+  "m": "For an individual without business or professional income, the choice is made year by year at the time of filing the return. The once-only return applies to a person who has business or professional income and opts out of the new regime, so the second option is the trap.",
+  "tr": "Applying the business-income rule to a salaried person."
+ },
+ {
+  "t": "Salaries",
+  "l": "E",
+  "q": "In March 2026 Ramesh received ₹80,000 as advance salary for April and May 2026. Under the 1961 Act, in which previous year is this ₹80,000 taxed?",
+  "o": [
+   "Previous year 2025-26, when it is received",
+   "Half in 2025-26 and half in 2026-27",
+   "Previous year 2026-27, when the salary falls due",
+   "It is not salary because it is an advance"
+  ],
+  "a": 0,
+  "m": "Salary is taxed on the due or receipt basis, whichever is earlier. The advance is received in March 2026, before it falls due, so it is taxed in previous year 2025-26. It is not taxed again when it falls due.",
+  "sc": "Salary: due or receipt, whichever comes first."
+ },
+ {
+  "t": "House property",
+  "l": "M",
+  "q": "A let out house has municipal value ₹1,80,000, fair rent ₹2,10,000 and standard rent ₹2,00,000. Actual rent received is ₹1,95,000 for the year. The owner paid municipal tax of ₹18,000 and interest on the housing loan of ₹40,000. Assume the standard deduction is 30% of net annual value. What is the income from house property?",
+  "o": [
+   "₹94,400",
+   "₹83,900",
+   "₹87,400",
+   "₹82,000"
+  ],
+  "a": 2,
+  "m": "Expected rent = higher of ₹1,80,000 and ₹2,10,000, limited to standard rent ₹2,00,000, so ₹2,00,000. GAV = higher of ₹2,00,000 and actual rent ₹1,95,000 = ₹2,00,000. NAV = ₹2,00,000 less ₹18,000 = ₹1,82,000. Standard deduction 30% = ₹54,600. Income = ₹1,82,000 less ₹54,600 less ₹40,000 = ₹87,400. ₹94,400 wrongly takes fair rent ₹2,10,000 without the standard rent cap.",
+  "tr": "Forgetting that standard rent caps expected rent."
+ },
+ {
+  "t": "Depreciation",
+  "l": "M",
+  "q": "A block of plant (assume rate 15%) has opening WDV ₹5,00,000. A machine costing ₹2,00,000 is bought and put to use on 1 November, and an old machine from the block is sold for ₹50,000. What is the depreciation for the year?",
+  "o": [
+   "₹82,500",
+   "₹90,000",
+   "₹67,500",
+   "₹97,500"
+  ],
+  "a": 0,
+  "m": "Assets used for 180 days or more: ₹5,00,000 less ₹50,000 = ₹4,50,000 at 15% = ₹67,500. The new machine is used from 1 November to 31 March, which is less than 180 days, so it gets half the rate: ₹2,00,000 at 7.5% = ₹15,000. Total = ₹82,500. ₹97,500 gives the full rate on the new machine.",
+  "sc": "Under 180 days in the year of purchase: half rate on that asset only."
+ },
+ {
+  "t": "Capital asset",
+  "l": "E",
+  "q": "Which of the following is a capital asset for income-tax purposes?",
+  "o": [
+   "A car used by the owner for personal travel",
+   "Furniture used in the owner's home",
+   "Shares held as stock-in-trade by a share dealer",
+   "Gold jewellery held for personal use"
+  ],
+  "a": 3,
+  "m": "Personal effects such as a car and household furniture are excluded from capital assets, but jewellery is specifically not treated as a personal effect, so gold jewellery is a capital asset. Shares held as stock-in-trade are business stock, not capital assets.",
+  "tr": "Treating jewellery as a personal effect."
+ },
+ {
+  "t": "Gifts",
+  "l": "M",
+  "q": "During the year Pooja received ₹40,000 from a friend, ₹30,000 from her sister's husband and ₹20,000 from a colleague. Assume the aggregate limit for taxing gifts from non-relatives is ₹50,000. How much is taxable as income from other sources?",
+  "o": [
+   "Nil",
+   "₹10,000",
+   "₹60,000",
+   "₹90,000"
+  ],
+  "a": 2,
+  "m": "A sister's husband is a relative, so ₹30,000 is exempt. Gifts from non-relatives are ₹40,000 + ₹20,000 = ₹60,000. Since this exceeds ₹50,000, the whole ₹60,000 is taxable, not just the ₹10,000 above the limit.",
+  "tr": "Taxing only the excess over the limit."
+ },
+ {
+  "t": "Clubbing",
+  "l": "H",
+  "q": "Tara, a minor, earns ₹20,000 interest on a deposit gifted by her grandfather and ₹50,000 from selling her own paintings. Her father's income is higher than her mother's and the parents live together. Assume an exemption of ₹1,500 per minor child under the old regime, which the father follows. What is clubbed, and with whom?",
+  "o": [
+   "₹18,500 with the father",
+   "₹18,500 with the mother",
+   "₹20,000 with the father",
+   "₹68,500 with the father"
+  ],
+  "a": 0,
+  "m": "Income from the minor's own skill or talent (sale of paintings) is never clubbed. Interest of ₹20,000 is clubbed with the parent whose income is higher, the father, after the assumed exemption of ₹1,500: ₹18,500. Clubbing ₹68,500 wrongly includes the skill-based income.",
+  "tr": "Clubbing income earned from the minor's own talent."
+ },
+ {
+  "t": "Set-off of losses",
+  "l": "H",
+  "q": "Kunal has salary ₹5,00,000, income from house property ₹60,000, short-term capital gain ₹80,000, a current-year business loss of ₹2,00,000 and a current-year long-term capital loss of ₹50,000. What is his gross total income and what is carried forward?",
+  "o": [
+   "GTI ₹5,00,000; business loss ₹1,10,000 carried forward",
+   "GTI ₹5,00,000; business loss ₹60,000 and long-term capital loss ₹50,000 carried forward",
+   "GTI ₹4,40,000; long-term capital loss ₹50,000 carried forward",
+   "GTI ₹3,90,000; nothing carried forward"
+  ],
+  "a": 1,
+  "m": "Business loss cannot be set off against salary. It is set off against house property ₹60,000 and short-term capital gain ₹80,000, using ₹1,40,000; the balance ₹60,000 is carried forward. Long-term capital loss can be set off only against long-term gains, so it cannot touch the short-term gain and is carried forward. GTI = salary ₹5,00,000. The first option wrongly sets the long-term loss against the short-term gain; the last option also sets the business loss against salary.",
+  "sc": "Business loss never touches salary; long-term capital loss only meets long-term gains."
+ },
+ {
+  "t": "Advance tax",
+  "l": "M",
+  "q": "Farah, a salaried professional below 60 with no business income, estimates her tax for the year at ₹3,00,000. Her employer will deduct ₹60,000 as TDS. What is the cumulative advance tax she should have paid by 15 December?",
+  "o": [
+   "₹1,08,000",
+   "₹1,80,000",
+   "₹1,20,000",
+   "₹2,25,000"
+  ],
+  "a": 1,
+  "m": "Advance tax is computed on tax after TDS: ₹3,00,000 less ₹60,000 = ₹2,40,000. By 15 December, 75% must have been paid cumulatively: ₹1,80,000. ₹2,25,000 wrongly applies 75% to the tax before TDS.",
+  "tr": "Ignoring TDS while computing advance tax."
+ }
+]

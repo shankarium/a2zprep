@@ -1,0 +1,293 @@
+[
+ {
+  "t": "Forfeiture of shares",
+  "l": "M",
+  "q": "500 shares of ₹10 each, ₹9 called up, are forfeited. The holder had paid ₹6 per share. What amount is credited to share forfeiture account?",
+  "o": [
+   "₹4,500",
+   "₹3,000",
+   "₹1,500",
+   "₹5,000"
+  ],
+  "a": 1,
+  "m": "On forfeiture, share capital is debited with the called-up amount (500 × ₹9 = ₹4,500), calls in arrears are credited with the unpaid amount (500 × ₹3 = ₹1,500), and share forfeiture is credited with the amount received (500 × ₹6 = ₹3,000). Option A is the debit to share capital, not the forfeiture credit.",
+  "sc": "Forfeiture account = money actually received.",
+  "tr": "Crediting forfeiture with the called-up amount."
+ },
+ {
+  "t": "Reissue of forfeited shares",
+  "l": "H",
+  "q": "200 shares of ₹10 each were forfeited after the holder had paid ₹4 per share. They are reissued as fully paid for ₹8 per share. How much is transferred to capital reserve?",
+  "o": [
+   "₹800",
+   "₹1,600",
+   "₹400",
+   "₹200"
+  ],
+  "a": 2,
+  "m": "Share forfeiture on these shares is 200 × ₹4 = ₹800. On reissue as fully paid ₹10 shares for ₹8, the discount is 200 × ₹2 = ₹400, which is debited to share forfeiture. The balance of ₹800 − ₹400 = ₹400 is transferred to capital reserve. Option A ignores the discount on reissue.",
+  "sc": "Capital reserve = forfeited amount − reissue discount.",
+  "tr": "Transferring the whole forfeited amount to capital reserve."
+ },
+ {
+  "t": "Buy-back",
+  "l": "M",
+  "q": "A company has paid-up capital of ₹40 lakh and free reserves of ₹60 lakh. With a special resolution of shareholders, what is the maximum amount of buy-back permitted under the overall limit of the Companies Act, 2013 (ignoring the separate limits on equity shares and debt-equity ratio)?",
+  "o": [
+   "₹10 lakh",
+   "₹15 lakh",
+   "₹40 lakh",
+   "₹25 lakh"
+  ],
+  "a": 3,
+  "m": "The overall limit is 25% of paid-up capital plus free reserves when authorised by a special resolution: 25% × (₹40 lakh + ₹60 lakh) = ₹25 lakh. Option A (₹10 lakh) is the 10% limit that applies when the buy-back is authorised only by the board.",
+  "sc": "Board alone: 10%; special resolution: 25% of capital plus free reserves.",
+  "tr": "Applying the board-only limit to a shareholder-approved buy-back."
+ },
+ {
+  "t": "Capital redemption reserve",
+  "l": "H",
+  "q": "A company redeems preference shares of ₹8,00,000 at par. For this purpose it issues 30,000 equity shares of ₹10 each at ₹12 per share. What amount must be transferred to capital redemption reserve?",
+  "o": [
+   "₹4,40,000",
+   "₹8,00,000",
+   "₹5,00,000",
+   "₹4,60,000"
+  ],
+  "a": 2,
+  "m": "The nominal value of preference shares redeemed not covered by the proceeds of a fresh issue must be transferred to CRR. Following the usual view that only the face value of the fresh issue counts, the fresh issue covers 30,000 × ₹10 = ₹3,00,000. CRR = ₹8,00,000 − ₹3,00,000 = ₹5,00,000. Option A wrongly counts the full proceeds of ₹3,60,000, including the premium.",
+  "sc": "CRR = nominal value redeemed − face value of fresh issue.",
+  "tr": "Treating securities premium on the fresh issue as covering redemption."
+ },
+ {
+  "t": "Underwriting",
+  "l": "H",
+  "q": "An issue of 50,000 shares is underwritten 60% by A and 40% by B. Applications total 42,000: marked for A 15,000, marked for B 12,000, and unmarked 15,000. What is A's net liability?",
+  "o": [
+   "6,000 shares",
+   "15,000 shares",
+   "9,000 shares",
+   "4,800 shares"
+  ],
+  "a": 0,
+  "m": "Gross liability: A 30,000, B 20,000. Unmarked applications of 15,000 are shared 60:40, A 9,000 and B 6,000. Net liability: A = 30,000 − 9,000 − 15,000 = 6,000 shares; B = 20,000 − 6,000 − 12,000 = 2,000 shares. Together 8,000 shares, equal to the shortfall of 50,000 − 42,000. Option D (4,800) shares the 8,000 shortfall in the 60:40 ratio and ignores the marked applications.",
+  "sc": "Deduct unmarked in gross ratio, then each one's own marked.",
+  "tr": "Splitting the total shortfall in the underwriting ratio."
+ },
+ {
+  "t": "Schedule III",
+  "l": "E",
+  "q": "An unlisted manufacturing company that follows Ind AS prepares its financial statements as per which part of Schedule III to the Companies Act, 2013?",
+  "o": [
+   "Division I",
+   "Division III",
+   "Division II",
+   "Part II of Schedule II"
+  ],
+  "a": 2,
+  "m": "Division I is for companies following Accounting Standards, Division II is for companies following Ind AS other than NBFCs, and Division III is for NBFCs following Ind AS. Schedule II deals with depreciation, not financial statement formats.",
+  "sc": "I = AS; II = Ind AS; III = Ind AS NBFCs."
+ },
+ {
+  "t": "Cash flow statement",
+  "l": "M",
+  "q": "Profit before tax ₹3,00,000; depreciation ₹50,000; loss on sale of machinery ₹10,000; trade receivables decreased by ₹20,000; trade payables decreased by ₹15,000; income tax paid ₹60,000. What is net cash from operating activities?",
+  "o": [
+   "₹3,05,000",
+   "₹3,35,000",
+   "₹2,85,000",
+   "₹3,65,000"
+  ],
+  "a": 0,
+  "m": "Operating profit before working capital changes = ₹3,00,000 + ₹50,000 + ₹10,000 = ₹3,60,000. Add decrease in receivables ₹20,000 and deduct decrease in payables ₹15,000: ₹3,65,000. Deduct tax paid ₹60,000: ₹3,05,000. Option D stops before deducting tax.",
+  "sc": "Fall in a current asset adds cash; fall in a current liability uses cash.",
+  "tr": "Treating a decrease in payables as a source of cash."
+ },
+ {
+  "t": "Banking company accounts",
+  "l": "M",
+  "q": "A bank discounts a bill of ₹2,00,000 on 1 February for 4 months at 9% a year. What is the rebate on bills discounted at 31 March?",
+  "o": [
+   "₹1,500",
+   "₹3,000",
+   "₹6,000",
+   "₹4,500"
+  ],
+  "a": 1,
+  "m": "Total discount = ₹2,00,000 × 9% × 4/12 = ₹6,000. By 31 March, 2 months have expired (February and March), so ₹3,000 is income of the year and the unexpired ₹3,000 is carried forward as rebate on bills discounted, a liability. Option C is the total discount, not the unexpired part.",
+  "sc": "Rebate = discount for the months after the balance sheet date."
+ },
+ {
+  "t": "Insurance company accounts",
+  "l": "M",
+  "q": "A general insurer's net premium written is ₹80 lakh. The opening reserve for unexpired risk is ₹35 lakh, and the closing reserve is to be kept at an assumed 50% of net premium. What is the premium earned?",
+  "o": [
+   "₹80 lakh",
+   "₹85 lakh",
+   "₹45 lakh",
+   "₹75 lakh"
+  ],
+  "a": 3,
+  "m": "Closing reserve = 50% × ₹80 lakh = ₹40 lakh. Premium earned = premium written + opening reserve − closing reserve = ₹80 lakh + ₹35 lakh − ₹40 lakh = ₹75 lakh. Option B reverses the opening and closing reserves.",
+  "sc": "Earned = written + opening reserve − closing reserve.",
+  "tr": "Swapping opening and closing unexpired risk reserves."
+ },
+ {
+  "t": "Inventories",
+  "l": "E",
+  "q": "An item costs ₹300. Its estimated selling price is ₹320, further cost to complete is ₹25 and selling cost is ₹10. At what value is it carried under Ind AS 2?",
+  "o": [
+   "₹300",
+   "₹320",
+   "₹285",
+   "₹310"
+  ],
+  "a": 2,
+  "m": "Net realisable value = ₹320 − ₹25 − ₹10 = ₹285. Inventory is carried at the lower of cost (₹300) and NRV (₹285), so ₹285. Option A ignores the costs to complete and sell.",
+  "sc": "Lower of cost and NRV; NRV deducts completion and selling costs."
+ },
+ {
+  "t": "Earnings per share",
+  "l": "H",
+  "q": "Profit after tax is ₹9,00,000 and preference dividend is ₹1,00,000. The company had 2,00,000 equity shares at the start of the year and issued bonus shares in the ratio 1:4 on 1 October. What is basic EPS?",
+  "o": [
+   "₹4.00",
+   "₹3.56",
+   "₹3.20",
+   "₹4.50"
+  ],
+  "a": 2,
+  "m": "Bonus shares (2,00,000 ÷ 4 = 50,000) involve no fresh resources, so they are treated as outstanding from the start of the period. Weighted shares = 2,50,000. Earnings for equity = ₹9,00,000 − ₹1,00,000 = ₹8,00,000. EPS = ₹8,00,000 ÷ 2,50,000 = ₹3.20. Option B (₹3.56) time-weights the bonus shares (2,25,000 shares) as if they were issued for cash.",
+  "sc": "Bonus issue: adjust as if issued at the start.",
+  "tr": "Time-weighting bonus shares."
+ },
+ {
+  "t": "Events after reporting period",
+  "l": "E",
+  "q": "After the reporting date but before approval of the financial statements, a major customer is declared insolvent; its financial position had been deteriorating before the year end. How is this treated?",
+  "o": [
+   "As an adjusting event, by providing for the debt",
+   "As a non-adjusting event, disclosed only",
+   "Ignored, because it happened after year end",
+   "Shown as a contingent asset"
+  ],
+  "a": 0,
+  "m": "The insolvency gives evidence of a condition (the customer's weak position) that existed at the reporting date, so it is an adjusting event and the receivable is written down. A non-adjusting event is one arising from conditions after the reporting date, such as a fire.",
+  "sc": "Evidence of year-end condition: adjust."
+ },
+ {
+  "t": "Audit evidence",
+  "l": "E",
+  "q": "Which of these audit evidences is generally the most reliable?",
+  "o": [
+   "A photocopy of a supplier's invoice provided by the client",
+   "A balance confirmation received directly by the auditor from the client's bank",
+   "An oral explanation from the accountant",
+   "An internal memo prepared by the client's staff"
+  ],
+  "a": 1,
+  "m": "Evidence obtained directly by the auditor from an independent external source, such as a bank confirmation sent straight to the auditor, is more reliable than evidence produced internally, given orally or supplied as photocopies by the client.",
+  "sc": "External, direct, documentary and original beats internal, indirect, oral and copied."
+ },
+ {
+  "t": "Audit risk",
+  "l": "M",
+  "q": "An auditor assesses inherent risk and control risk for inventory as high. What should the auditor do?",
+  "o": [
+   "Accept a higher detection risk and do less testing",
+   "Reduce inherent risk by advising management",
+   "Lower the acceptable detection risk by doing more and better substantive testing",
+   "Rely more on internal controls"
+  ],
+  "a": 2,
+  "m": "Audit risk depends on the risk of material misstatement (inherent × control risk) and detection risk. The auditor cannot change inherent or control risk, so when they are high, the auditor must lower detection risk through more extensive, better-timed and more effective substantive procedures. Relying on controls is unsuitable when control risk is high.",
+  "sc": "High risk of misstatement means low acceptable detection risk.",
+  "tr": "Thinking the auditor can reduce inherent risk."
+ },
+ {
+  "t": "Internal check",
+  "l": "E",
+  "q": "In a small firm, one clerk receives customer cheques, deposits them in the bank and posts the debtors ledger. What is the main weakness?",
+  "o": [
+   "Lack of segregation of duties",
+   "Lack of an audit trail in the software",
+   "Absence of an audit committee",
+   "Excessive physical verification"
+  ],
+  "a": 0,
+  "m": "When one person handles custody of cash, banking and recording, he can steal a cheque and hide it with a false ledger entry. Internal check requires that these incompatible duties be split so that one person's work is checked by another.",
+  "sc": "Custody, recording and authorisation should be in different hands."
+ },
+ {
+  "t": "Auditor eligibility",
+  "l": "M",
+  "q": "CA Rao, a practising chartered accountant, is proposed as statutory auditor of PQR Ltd. He currently writes up PQR's books of account for a fee. Which statement is correct?",
+  "o": [
+   "He can accept, since book keeping is a routine service",
+   "He can accept if the audit committee approves the book keeping",
+   "He can accept only if the company is private",
+   "He cannot provide book keeping services to PQR if he is its statutory auditor"
+  ],
+  "a": 3,
+  "m": "Accounting and book keeping services are among the services that the statutory auditor cannot provide to the company, whether directly or indirectly. CA Rao must give up the book keeping work to accept the audit. Audit committee approval does not cure a prohibited service.",
+  "sc": "Prohibited: book keeping, internal audit, IT systems design, actuarial, investment advisory and banking, outsourced financial and management services.",
+  "tr": "Thinking board or audit committee approval permits a prohibited service."
+ },
+ {
+  "t": "Removal of auditor",
+  "l": "M",
+  "q": "A listed company wants to remove its statutory auditor before the end of the five-year term. What is required?",
+  "o": [
+   "An ordinary resolution only",
+   "A board resolution and intimation to the Registrar",
+   "A special resolution and prior approval of the Central Government",
+   "Approval of NFRA only"
+  ],
+  "a": 2,
+  "m": "An auditor appointed under the Companies Act, 2013 can be removed before the expiry of the term only by a special resolution of the company, after obtaining the prior approval of the Central Government, and after giving the auditor a reasonable opportunity of being heard.",
+  "sc": "Early removal: special resolution plus Central Government."
+ },
+ {
+  "t": "Cost audit",
+  "l": "E",
+  "q": "Who can be appointed to conduct the cost audit of a company?",
+  "o": [
+   "The statutory auditor of the company",
+   "A cost accountant in practice who is not the company's statutory auditor",
+   "Any chartered accountant in practice",
+   "The company's internal auditor"
+  ],
+  "a": 1,
+  "m": "A cost audit must be conducted by a cost accountant in practice (or a firm of cost accountants). The person appointed as the company's statutory auditor cannot be appointed as its cost auditor.",
+  "sc": "Cost audit: practising cost accountant, never the statutory auditor."
+ },
+ {
+  "t": "Audit report",
+  "l": "M",
+  "q": "The auditor could not obtain sufficient appropriate evidence for most of the company's balances because the records were destroyed in a flood. The possible effects are material and pervasive. What opinion should be issued?",
+  "o": [
+   "Qualified opinion",
+   "Disclaimer of opinion",
+   "Adverse opinion",
+   "Unmodified opinion with emphasis of matter"
+  ],
+  "a": 1,
+  "m": "When the auditor cannot obtain sufficient appropriate evidence and the possible effects are both material and pervasive, the auditor disclaims an opinion. An adverse opinion is for misstatements that are material and pervasive, and a qualified opinion is for effects that are material but not pervasive.",
+  "sc": "No evidence + pervasive = disclaimer; misstatement + pervasive = adverse.",
+  "tr": "Choosing adverse when the problem is lack of evidence."
+ },
+ {
+  "t": "Bank audit",
+  "l": "M",
+  "q": "During a branch audit, an auditor finds a loan that is non-performing under RBI norms, but the branch has credited unrealised interest on it to income. What should the auditor require?",
+  "o": [
+   "Keep the interest, since it is legally due",
+   "Transfer the interest to a reserve",
+   "Disclose the interest in notes only",
+   "Reverse the unrealised interest, classify the loan as an NPA and make the required provision"
+  ],
+  "a": 3,
+  "m": "Under RBI income recognition norms, interest on non-performing assets is recognised only on realisation. The auditor must see that unrealised interest is reversed, the loan is classified as non-performing and the prescribed provision is made, reporting the effect if management does not correct it.",
+  "sc": "NPA income: only when received."
+ }
+]

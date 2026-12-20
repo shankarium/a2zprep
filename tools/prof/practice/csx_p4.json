@@ -1,0 +1,276 @@
+[
+ {
+  "t": "Schedule III",
+  "l": "E",
+  "q": "A company has a term loan repayable in yearly instalments. Under Schedule III to the Companies Act, 2013, how is the instalment falling due within 12 months after the balance sheet date shown?",
+  "o": [
+   "As current maturities of long-term borrowings under short-term borrowings",
+   "Under other non-current liabilities as a provision",
+   "Only as a contingent liability in the notes",
+   "In full under long-term borrowings with a footnote"
+  ],
+  "a": 0,
+  "m": "Schedule III splits liabilities into current and non-current using the 12-month or operating cycle test. The part of a long-term loan payable within 12 months is a current liability and is shown as current maturities of long-term borrowings under short-term borrowings. The rest stays under long-term borrowings. Showing the whole loan as long-term is the tempting wrong answer, but it ignores the current portion.",
+  "sc": "Due within 12 months means current, even for a long-term loan."
+ },
+ {
+  "t": "Forfeiture of shares",
+  "l": "M",
+  "q": "200 equity shares of ₹10 each, ₹9 called up, are forfeited. The holder had paid ₹6 per share. What amount is credited to Forfeited Shares account?",
+  "o": [
+   "₹1,200",
+   "₹1,800",
+   "₹600",
+   "₹2,000"
+  ],
+  "a": 0,
+  "m": "On forfeiture, Share Capital is debited with the called-up amount (200 × ₹9 = ₹1,800), Calls in Arrears is credited with the unpaid amount (200 × ₹3 = ₹600), and Forfeited Shares is credited with the amount actually received (200 × ₹6 = ₹1,200). ₹1,800 is the called-up amount debited to share capital, not the forfeited amount.",
+  "tr": "Do not credit Forfeited Shares with the called-up or nominal value."
+ },
+ {
+  "t": "Reissue of forfeited shares",
+  "l": "M",
+  "q": "100 shares of ₹10 each, fully called up, were forfeited after the holder paid ₹4 per share. They are reissued as fully paid at ₹8 per share. How much is transferred to Capital Reserve?",
+  "o": [
+   "₹800",
+   "₹400",
+   "₹600",
+   "₹200"
+  ],
+  "a": 3,
+  "m": "Forfeited Shares account holds 100 × ₹4 = ₹400. On reissue at ₹8 as fully paid, the discount is ₹2 per share, so ₹200 of the forfeited amount is used to make up the paid-up value of ₹1,000. The remaining ₹400 − ₹200 = ₹200 goes to Capital Reserve. ₹400 is the full forfeited amount, which wrongly ignores the discount allowed on reissue.",
+  "sc": "Capital Reserve = Forfeited amount − Discount on reissue."
+ },
+ {
+  "t": "Securities premium",
+  "l": "E",
+  "q": "Under the Companies Act, 2013, which of the following is NOT a permitted use of the securities premium account?",
+  "o": [
+   "Writing off preliminary expenses",
+   "Paying a dividend to equity shareholders",
+   "Issuing fully paid bonus shares",
+   "Providing premium payable on redemption of debentures"
+  ],
+  "a": 1,
+  "m": "Securities premium may be used for issuing fully paid bonus shares, writing off preliminary expenses, writing off expenses, commission or discount on issue of shares or debentures, providing premium on redemption of preference shares or debentures, and buy-back. Dividends must come out of profits, never out of securities premium. Bonus shares are a permitted use, so that option is a distractor."
+ },
+ {
+  "t": "Redemption of preference shares",
+  "l": "H",
+  "q": "A company redeems preference shares of ₹8,00,000 at par. For this purpose it issues equity shares of ₹3,00,000 face value at a 20% premium (proceeds ₹3,60,000) and uses profits for the balance. How much must be transferred to Capital Redemption Reserve?",
+  "o": [
+   "₹3,00,000",
+   "₹4,40,000",
+   "₹5,00,000",
+   "₹8,00,000"
+  ],
+  "a": 2,
+  "m": "CRR equals the nominal value of shares redeemed out of profits. Only the face value of the fresh issue counts as proceeds for reducing the CRR requirement; the premium does not. So CRR = ₹8,00,000 − ₹3,00,000 = ₹5,00,000. ₹4,40,000 is the tempting answer that wrongly deducts the full proceeds including premium.",
+  "tr": "Premium on the fresh issue does not reduce the CRR transfer."
+ },
+ {
+  "t": "Issue of debentures",
+  "l": "E",
+  "q": "500 debentures of ₹100 each are issued at a 4% discount and are redeemable at a 5% premium. What is the loss on issue of debentures?",
+  "o": [
+   "₹2,500",
+   "₹4,500",
+   "₹500",
+   "₹2,000"
+  ],
+  "a": 1,
+  "m": "Loss on issue = discount on issue + premium on redemption = 500 × (₹4 + ₹5) = ₹4,500. ₹2,000 is only the discount and ₹2,500 only the premium; both must be combined because both are costs of raising the debt.",
+  "sc": "Loss on issue = discount + redemption premium."
+ },
+ {
+  "t": "Goodwill on consolidation",
+  "l": "M",
+  "q": "H Ltd buys 75% of the shares of S Ltd for ₹6,50,000. On that date S Ltd has share capital of ₹5,00,000 and reserves of ₹2,00,000. What is the goodwill on consolidation?",
+  "o": [
+   "₹1,75,000",
+   "₹2,75,000",
+   "₹1,25,000",
+   "₹50,000 capital reserve"
+  ],
+  "a": 2,
+  "m": "Net assets of S at acquisition = ₹5,00,000 + ₹2,00,000 = ₹7,00,000. H's share = 75% × ₹7,00,000 = ₹5,25,000. Goodwill = ₹6,50,000 − ₹5,25,000 = ₹1,25,000. ₹2,75,000 compares cost only with 75% of share capital and ignores pre-acquisition reserves, which are capital and must be included."
+ },
+ {
+  "t": "Non-controlling interest",
+  "l": "H",
+  "q": "Continuing the case where H Ltd holds 75% of S Ltd (share capital ₹5,00,000, reserves ₹2,00,000 at acquisition), S Ltd's reserves are ₹3,20,000 at the reporting date. Using the proportionate method, what is the non-controlling interest at the reporting date?",
+  "o": [
+   "₹2,05,000",
+   "₹30,000",
+   "₹2,35,000",
+   "₹1,75,000"
+  ],
+  "a": 0,
+  "m": "NCI = 25% × (share capital + all reserves at reporting date) = 25% × (₹5,00,000 + ₹3,20,000) = ₹2,05,000. This equals NCI at acquisition (25% × ₹7,00,000 = ₹1,75,000) plus 25% of post-acquisition profit of ₹1,20,000 (₹30,000). ₹1,75,000 stops at the acquisition date and misses NCI's share of later profits."
+ },
+ {
+  "t": "Liquidity ratios",
+  "l": "E",
+  "q": "Current assets are ₹4,80,000, including inventory of ₹1,20,000 and prepaid expenses of ₹20,000. Current liabilities are ₹2,40,000. What is the quick ratio?",
+  "o": [
+   "1.92 : 1",
+   "1.42 : 1",
+   "2.00 : 1",
+   "1.50 : 1"
+  ],
+  "a": 1,
+  "m": "Quick assets exclude both inventory and prepaid expenses: ₹4,80,000 − ₹1,20,000 − ₹20,000 = ₹3,40,000. Quick ratio = ₹3,40,000 ÷ ₹2,40,000 = 1.42 : 1. The 1.50 answer removes inventory but forgets prepaid expenses, which cannot be turned into cash.",
+  "tr": "Prepaid expenses are not quick assets."
+ },
+ {
+  "t": "DuPont analysis",
+  "l": "M",
+  "q": "A company has a net profit margin of 5%, an asset turnover of 2.4 times and an equity multiplier (total assets ÷ equity) of 1.5. What is its return on equity?",
+  "o": [
+   "12%",
+   "8.4%",
+   "18%",
+   "7.5%"
+  ],
+  "a": 2,
+  "m": "ROE = Net profit margin × Asset turnover × Equity multiplier = 0.05 × 2.4 × 1.5 = 0.18, or 18%. 12% is return on assets (0.05 × 2.4); it leaves out the effect of leverage captured by the equity multiplier.",
+  "sc": "ROA × equity multiplier = ROE."
+ },
+ {
+  "t": "Cash flow statement",
+  "l": "M",
+  "q": "Net profit before tax is ₹3,00,000. Depreciation is ₹50,000, profit on sale of investments ₹20,000, inventory increased by ₹40,000 and creditors increased by ₹25,000. What is cash generated from operations before tax (indirect method)?",
+  "o": [
+   "₹3,15,000",
+   "₹2,65,000",
+   "₹3,55,000",
+   "₹3,95,000"
+  ],
+  "a": 0,
+  "m": "Start at ₹3,00,000, add depreciation ₹50,000, deduct profit on sale of investments ₹20,000 (an investing item): ₹3,30,000. Deduct increase in inventory ₹40,000 and add increase in creditors ₹25,000: ₹3,15,000. ₹3,55,000 wrongly adds the investment profit instead of deducting it.",
+  "tr": "Gains on sale of investments are deducted, not added."
+ },
+ {
+  "t": "Capital budgeting",
+  "l": "M",
+  "q": "A project costs ₹3,00,000 and gives ₹1,50,000 a year for 3 years. The cost of capital is 12% and the present value annuity factor for 3 years at 12% is 2.402. What is the NPV?",
+  "o": [
+   "₹54,000",
+   "₹3,60,300",
+   "₹1,50,000",
+   "₹60,300"
+  ],
+  "a": 3,
+  "m": "PV of inflows = ₹1,50,000 × 2.402 = ₹3,60,300. NPV = ₹3,60,300 − ₹3,00,000 = ₹60,300, so the project is acceptable. ₹1,50,000 is the undiscounted surplus (₹4,50,000 − ₹3,00,000), which ignores time value; ₹3,60,300 is the PV of inflows, not the NPV."
+ },
+ {
+  "t": "Efficient market hypothesis",
+  "l": "E",
+  "q": "If a market is efficient in the semi-strong form, which statement is correct?",
+  "o": [
+   "Analysing published annual reports cannot consistently earn abnormal returns",
+   "Share prices reflect only past prices and volumes",
+   "Only insiders with private information lose money in it",
+   "Past price charts can still consistently beat the market"
+  ],
+  "a": 0,
+  "m": "Semi-strong efficiency means prices already reflect all publicly available information, including published accounts, so fundamental analysis of public data cannot consistently beat the market. It includes weak-form efficiency, so chart analysis of past prices also fails. A market where prices reflect only past prices and volumes is efficient only in the weak form.",
+  "sc": "Weak: past prices. Semi-strong: all public info. Strong: all info."
+ },
+ {
+  "t": "Cost of debt",
+  "l": "M",
+  "q": "A company issues 10% irredeemable debentures of ₹100 each at ₹95. Assume a tax rate of 30% and no flotation cost. What is the after-tax cost of debt?",
+  "o": [
+   "10.53%",
+   "10.00%",
+   "7.00%",
+   "7.37%"
+  ],
+  "a": 3,
+  "m": "Kd = I(1 − t) ÷ Net proceeds = ₹10 × 0.70 ÷ ₹95 = 7.37%. 7.00% divides by face value instead of the ₹95 actually received; 10.53% forgets the tax shield on interest.",
+  "tr": "Divide by net proceeds, not face value."
+ },
+ {
+  "t": "CAPM",
+  "l": "E",
+  "q": "The risk-free rate is 7%, the expected market return is 13% and a share's beta is 0.8. What is the cost of equity under CAPM?",
+  "o": [
+   "10.4%",
+   "12.6%",
+   "11.8%",
+   "17.4%"
+  ],
+  "a": 2,
+  "m": "Ke = Rf + β(Rm − Rf) = 7% + 0.8 × (13% − 7%) = 7% + 4.8% = 11.8%. 17.4% wrongly multiplies beta by the full market return (7% + 0.8 × 13%) instead of the market risk premium."
+ },
+ {
+  "t": "Dividend growth model",
+  "l": "M",
+  "q": "A company has just paid a dividend of ₹5 per share. Dividends are expected to grow at 6% a year and the share price is ₹106. What is the cost of equity?",
+  "o": [
+   "10.72%",
+   "11.00%",
+   "5.00%",
+   "11.30%"
+  ],
+  "a": 1,
+  "m": "D1 = ₹5 × 1.06 = ₹5.30. Ke = D1 ÷ P0 + g = 5.30 ÷ 106 + 6% = 5% + 6% = 11%. 10.72% uses the dividend just paid (D0) instead of next year's dividend D1.",
+  "tr": "Use D1, the next dividend, not D0."
+ },
+ {
+  "t": "Walter model",
+  "l": "H",
+  "q": "Under Walter's model, a company has EPS of ₹12, pays a dividend of ₹6, earns 10% on retained earnings and has a cost of equity of 12%. What is the market price per share, and what would be the optimum payout?",
+  "o": [
+   "₹100.00, with zero payout as optimum",
+   "₹95.83, with zero payout as optimum",
+   "₹83.33, with 50% payout as optimum",
+   "₹91.67, with 100% payout as optimum"
+  ],
+  "a": 3,
+  "m": "P = [D + (r ÷ Ke)(E − D)] ÷ Ke = [6 + (0.10 ÷ 0.12) × 6] ÷ 0.12 = (6 + 5) ÷ 0.12 = ₹91.67. Because r (10%) is less than Ke (12%), the firm should distribute all earnings; at 100% payout P = 12 ÷ 0.12 = ₹100. Pairing ₹100 with zero payout is wrong: ₹100 is the price at full payout, and zero payout is optimal only when r > Ke.",
+  "sc": "r > Ke retain; r < Ke pay out; r = Ke indifferent."
+ },
+ {
+  "t": "Leverage",
+  "l": "H",
+  "q": "Sales are ₹20,00,000, variable costs ₹12,00,000, fixed costs ₹4,00,000 and interest ₹1,00,000. What is the degree of combined leverage?",
+  "o": [
+   "1.33",
+   "2.00",
+   "3.00",
+   "2.67"
+  ],
+  "a": 3,
+  "m": "Contribution = ₹8,00,000; EBIT = ₹4,00,000; EBT = ₹3,00,000. DOL = 8 ÷ 4 = 2; DFL = 4 ÷ 3 = 1.33; DCL = 2 × 1.33 = 2.67, or directly Contribution ÷ EBT = 8 ÷ 3 = 2.67. 2.00 is only the operating leverage.",
+  "sc": "DCL = Contribution ÷ EBT."
+ },
+ {
+  "t": "Economic order quantity",
+  "l": "M",
+  "q": "Annual demand is 4,000 units, ordering cost is ₹400 per order and carrying cost is ₹20 per unit a year. What is the economic order quantity?",
+  "o": [
+   "283 units",
+   "566 units",
+   "400 units",
+   "200 units"
+  ],
+  "a": 2,
+  "m": "EOQ = √(2AO ÷ C) = √(2 × 4,000 × 400 ÷ 20) = √1,60,000 = 400 units. 283 units comes from leaving out the 2 in the formula (√80,000), a common slip."
+ },
+ {
+  "t": "Breakeven analysis",
+  "l": "M",
+  "q": "Selling price is ₹80 per unit, variable cost ₹50 per unit and fixed costs ₹3,60,000. How many units must be sold to earn a profit of ₹90,000?",
+  "o": [
+   "18,000 units",
+   "15,000 units",
+   "9,000 units",
+   "12,000 units"
+  ],
+  "a": 1,
+  "m": "Contribution per unit = ₹30. Required units = (Fixed cost + Target profit) ÷ Contribution per unit = (₹3,60,000 + ₹90,000) ÷ ₹30 = 15,000 units. 12,000 units is only the breakeven point, which ignores the target profit.",
+  "sc": "Target units = (FC + profit) ÷ contribution per unit."
+ }
+]
