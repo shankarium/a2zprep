@@ -1079,7 +1079,7 @@ def build_updates():
                 (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
                 (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
         faq_html, faq_ld = faq_block(faqs)
-        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result and Cut-off</h1>
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result and Cut-off</h1>{('<p class="small">Separate pages: ' + ' · '.join(f'<a href="{pp}">{SHORT[k]} {ll}</a>' for pp, ll in evt_paths(k)) + '</p>') if evt_paths(k) else ''}
 <p class="lead">{e(u["intro"])}</p><p class="updated">Last updated {e(u["updated"])}</p>
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(u["official"][1])}" rel="nofollow noopener" target="_blank">Go to {e(u["official"][0])}</a>{book}</div></div>
 <div class="panel"><h2>Status: every stage at a glance</h2><ul class="uplist">{rows}</ul>{('<p class="small" style="margin-top:10px"><b>Official exam news, one page per stage:</b></p>' + news_links(k)) if k in NEWS else ''}</div>
@@ -4351,6 +4351,7 @@ def _mbars(mo):
 def build_score():
     """Score calculator: correct/wrong per section -> score with the exam's negative marking, compared with the last official cut-off."""
     S = lambda n, q, m, w: dict(n=n, q=q, m=m, w=w)
+    S_ = S
     extra = [dict(code='CGL', name='SSC CGL', title='SSC CGL Tier 1', max=200, secs=[S('General Intelligence and Reasoning', 25, 2, .5), S('General Awareness', 25, 2, .5), S('Quantitative Aptitude', 25, 2, .5), S('English Comprehension', 25, 2, .5)]),
              dict(code='CHSL', name='SSC CHSL', title='SSC CHSL Tier 1', max=200, secs=[S('English Language', 25, 2, .5), S('General Intelligence', 25, 2, .5), S('Quantitative Aptitude', 25, 2, .5), S('General Awareness', 25, 2, .5)]),
              dict(code='GD', name='SSC GD', title='SSC GD Constable CBT', max=160, secs=[S('General Intelligence and Reasoning', 20, 2, .25), S('General Knowledge and Awareness', 20, 2, .25), S('Elementary Mathematics', 20, 2, .25), S('English or Hindi', 20, 2, .25)]),
@@ -4361,6 +4362,34 @@ def build_score():
                   cut=dict(t='CTET qualifying marks (out of 150)', rows=[['General: 60%', '90'], ['Reserved categories: up to 5% relaxation where the employing government allows it (55%)', '82.5']], same=True)),
              dict(code='CTET', name='CTET', title='CTET Paper II (Classes 6–8)', max=150, secs=[S('Child Development and Pedagogy', 30, 1, 0), S('Language I', 30, 1, 0), S('Language II', 30, 1, 0), S('Mathematics and Science, or Social Studies', 60, 1, 0)],
                   cut=dict(t='CTET qualifying marks (out of 150)', rows=[['General: 60%', '90'], ['Reserved categories: up to 5% relaxation where the employing government allows it (55%)', '82.5']], same=True))]
+    # more exams, built from each exam's official pattern in data.json
+    from fractions import Fraction as F
+    SY = globals()['S']
+    def negv(t, per):
+        t = (t or '').replace('−', '-').lower()
+        if 'none' in t or 'no negative' in t: return 0
+        fr = {'¼': F(1, 4), '⅓': F(1, 3), '1/3': F(1, 3), '1/4': F(1, 4), '½': F(1, 2)}
+        if 'of the marks' in t:
+            for kx, v in fr.items():
+                if kx in t: return float(v * per)
+            return None
+        mm = re.search(r'-\s*(\d+(?:\.\d+)?|¼|⅓|1/3|1/4|½)\s*per', t)
+        if not mm: return None
+        g = mm.group(1)
+        return float(fr[g]) if g in fr else float(g)
+    for k, si in [('IBPSCL', 0), ('IBPSCL', 1), ('IBPSRRB', 0)]:  # exams not yet in the calculator list
+        if k not in SY or k not in SLUG: continue
+        stages = SY[k]['stages'] if si is None else [SY[k]['stages'][si]]
+        secs = []; ok = True
+        for st in stages:
+            for r in st['rows']:
+                if not r[1] or not r[2]: ok = False; break
+                per = F(r[2]) / r[1]; w = negv(st.get('neg'), per)
+                if w is None: ok = False; break
+                secs.append(S_(r[0], r[1], float(per), round(w, 4)))
+        if not ok or not secs: continue
+        ttl = SHORT[k] + ('' if len(SY[k]['stages']) == 1 else ' ' + (stages[0]['name'] if si is not None else 'full paper'))
+        extra.append(dict(code=k, name=SHORT[k], title=ttl, max=sum(x['q'] * x['m'] for x in secs), secs=secs))
     seen = {x['title'] for x in SCORE_EX}
     ex = []
     for x in sorted(SCORE_EX + [y for y in extra if y['title'] not in seen and y['code'] in SLUG], key=lambda x: x['title']):
@@ -4457,6 +4486,100 @@ def build_exam_week():
                 + P('After the exam', f'When the official answer key is out, count your correct and wrong answers and use our <a href="/tools/score-calculator/">score calculator</a> to work out your marks with negative marking.')
                 + faq_block(faqs)[0] + '</div></section>')
         write(path, page(path, f'{h1} | A2Z Prep', lead[:155], body, crumbs=[('/', 'Home'), (f'/{SLUG[k]}/', SHORT[k]), (path, 'Exam week')], jsonld=faq_block(faqs)[1]))
+
+
+# ---------- separate admit card / answer key / result pages for the biggest exams (built from the trackers) ----------
+EVT_EXAMS = ['NTPC', 'GRPD', 'ALP', 'CGL', 'CHSL', 'GD', 'MTS', 'CPO', 'IBPSCL', 'IBPSPO', 'IBPSRRB', 'SBIPO', 'SBICL', 'UPPC']
+EVT_KINDS = [('admit-card', 'Admit Card', ('admit card', 'call letter', 'city intimation', 'e-call')),
+             ('answer-key', 'Answer Key', ('answer key',)),
+             ('result', 'Result', ('result', 'cut-off', 'allotment'))]
+EVT_PAGES = {}  # code -> [(path, label)]
+
+def evt_paths(k):
+    """[(path, label)] of the separate admit card / answer key / result pages for an exam"""
+    u = UPD.get(k)
+    if k not in EVT_EXAMS or not u or k not in SLUG: return []
+    out = []
+    for kind, label, keys in EVT_KINDS:
+        stg = [st for st in u['stages'] if any(w in st[0].lower() for w in keys)]
+        if not stg: continue
+        years = [int(y) for st in stg for y in re.findall(r'\b(202[5-9])\b', st[0] + ' ' + st[1])]
+        yr = max(years) if years else int(TODAY_ISO[:4])
+        out.append((f'/{SLUG[k]}/{kind}-{yr}/', f'{label} {yr}'))
+    return out
+
+def build_events():
+    import hindi as _hi
+    HI_NAMES = {'admit-card': 'एडमिट कार्ड', 'answer-key': 'आंसर की', 'result': 'रिजल्ट'}
+    ST = {'done': ('Out', '✓ जारी'), 'live': ('Now open', '● अभी चालू'), 'next': ('Expected next', 'अगला'), 'wait': ('Later', 'बाद में')}
+    P = lambda h, t: f'<div class="panel"><h2>{h}</h2><div style="margin-top:8px">{t}</div></div>'
+    for k in EVT_EXAMS:
+        u = UPD.get(k)
+        if not u or k not in SLUG: continue
+        for kind, label, keys in EVT_KINDS:
+            stg = [st for st in u['stages'] if any(w in st[0].lower() for w in keys)]
+            if not stg: continue
+            years = [int(y) for st in stg for y in re.findall(r'\b(202[5-9])\b', st[0] + ' ' + st[1])]
+            yr = max(years) if years else int(TODAY_ISO[:4])
+            path = f'/{SLUG[k]}/{kind}-{yr}/'
+            EVT_PAGES.setdefault(k, []).append((path, f'{label} {yr}'))
+            name = SHORT[k]
+            out = [st for st in stg if st[2] == 'done']; nxt = [st for st in stg if st[2] != 'done']
+            status = ('Out' if out and not nxt else 'Partly out' if out else 'Not out yet')
+            rows = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{ST.get(c, (c, c))[0]}</td></tr>' for a, b, c in stg)
+            srcs = u.get('src') or []
+            if srcs and isinstance(srcs[0], str): srcs = [srcs]
+            off = ''.join(f'<li><a href="{e(x[1])}" target="_blank" rel="noopener">{e(x[0])}</a></li>' for x in srcs[:3])
+            how = {'admit-card': ['Open the official website listed below (never a link from a message or social media post).', 'Find the admit card or call letter link for this exam.',
+                                  'Log in with your registration number and date of birth or password.', 'Download it, check your name, photo, exam date, shift and centre, and print it.',
+                                  'Carry the printout and the original photo ID named on it to the exam centre.'],
+                   'answer-key': ['Open the official website listed below.', 'Find the answer key or response sheet link for this exam.', 'Log in with your registration number and password.',
+                                  'Match your responses with the official key and count correct and wrong answers.', 'If you disagree with an answer, raise an objection with proof before the deadline (a fee may apply).'],
+                   'result': ['Open the official website listed below.', 'Find the result or cut-off notice for this exam.', 'Download the PDF or log in to see your marks.',
+                              'Search the PDF for your roll number (Ctrl + F on a computer, "Find in page" on a phone).', 'Check the next stage and its dates in the notice.']}[kind]
+            nexts = []
+            if kind == 'answer-key' or kind == 'result':
+                nexts.append('<a class="btn" href="/tools/score-calculator/">Work out your score</a>')
+                if UPD[k].get('cutoff'): nexts.append('<a class="btn ghost" href="/cut-off/">Previous cut-offs</a>')
+            if k in MOCK_OF: nexts.append(f'<a class="btn{" ghost" if nexts else ""}" href="{MOCK_OF[k]}">Free mock test</a>')
+            nexts.append(f'<a class="btn ghost" href="/{SLUG[k]}/syllabus/">Syllabus and pattern</a>')
+            faqs = {'admit-card': [(f'When will the {name} admit card {yr} come?', 'See the status table above: it shows what is out and what is expected next, from the official notices. Admit cards usually come a few days before each exam date.'),
+                                   (f'Where can I download the {name} admit card?', 'Only from the official website listed on this page. Avoid links shared on social media.'),
+                                   ('What if I lose my admit card?', 'You can download it again from the same login until the exam date.')],
+                    'answer-key': [(f'Is the {name} answer key {yr} out?', 'The status table above shows the latest position from the official notices.'),
+                                   ('Can I challenge an answer?', 'Yes, during the objection window given in the notice, usually with a fee per question that is refunded if the objection is accepted.')],
+                    'result': [(f'Is the {name} result {yr} declared?', 'The status table above shows the latest position from the official notices.'),
+                               ('Where can I see the cut-off?', 'The official result notice gives category-wise cut-offs; our cut-off page lists the latest official figures.')]}[kind]
+            fh, fld = faq_block(faqs)
+            body = (f'<section><div class="wrap stack" style="max-width:860px"><div><h1>{e(name)} {label} {yr}</h1>'
+                    f'<p class="lead"><b>Status: {status}.</b> Last checked {e(u.get("updated", UPDATED))} against the official notices. This page lists only what the exam body has announced.</p><div class="btns">{"".join(nexts)}</div></div>'
+                    + P('Latest status', f'<table class="tbl"><thead><tr><th>Stage</th><th>Details</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>')
+                    + P(f'How to {"download the admit card" if kind == "admit-card" else "check the answer key" if kind == "answer-key" else "check the result"}', '<ol class="clean">' + ''.join(f'<li>{e(x)}</li>' for x in how) + '</ol>')
+                    + (P('Official links', f'<ul class="clean">{off}</ul><p class="small muted">Always confirm dates on the official website.</p>') if off else '')
+                    + P(f'All {e(name)} updates', f'<p>Every stage in one place: <a href="/{SLUG[k]}/admit-card-answer-key-result/">{e(name)} admit card, answer key and result tracker</a>. Also: '
+                        + ' · '.join(f'<a href="{pp}">{e(name)} {ll}</a>' for pp, ll in EVT_PAGES.get(k, []) if pp != path) + '</p>')
+                    + fh + '</div></section>')
+            desc = f'{name} {label.lower()} {yr}: latest status from the official notices, how to download it, official links and what comes next.'
+            write(path, page(path, f'{name} {label} {yr}: Status, Date and How to Check | A2Z Prep', desc[:158], body,
+                             crumbs=[('/', 'Home'), (f'/{SLUG[k]}/', name), (path, f'{label} {yr}')], jsonld=fld))
+            # Hindi version for exams with a Hindi guide
+            if k in getattr(_hi, 'HI_EXAMS', {}):
+                hp = f'/hi{path}'
+                hl = HI_NAMES[kind]
+                hstat = 'जारी' if out and not nxt else ('आंशिक रूप से जारी' if out else 'अभी जारी नहीं')
+                hrows = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{ST.get(c, (c, c))[1]}</td></tr>' for a, b, c in stg)
+                hhow = {'admit-card': ['नीचे दी गई आधिकारिक वेबसाइट खोलें (सोशल मीडिया या मैसेज के लिंक पर भरोसा न करें)।', 'इस परीक्षा के एडमिट कार्ड या कॉल लेटर लिंक पर जाएँ।', 'रजिस्ट्रेशन नंबर और जन्मतिथि या पासवर्ड से लॉग इन करें।', 'एडमिट कार्ड डाउनलोड करें, नाम, फोटो, तारीख, शिफ्ट और केंद्र जाँचें और प्रिंट लें।', 'परीक्षा केंद्र पर प्रिंट और उसमें लिखा मूल फोटो पहचान पत्र साथ ले जाएँ।'],
+                        'answer-key': ['नीचे दी गई आधिकारिक वेबसाइट खोलें।', 'आंसर की या रिस्पॉन्स शीट का लिंक खोजें।', 'रजिस्ट्रेशन नंबर और पासवर्ड से लॉग इन करें।', 'अपने उत्तर आधिकारिक आंसर की से मिलाकर सही और गलत उत्तर गिनें।', 'किसी उत्तर पर आपत्ति हो तो समय सीमा से पहले प्रमाण के साथ आपत्ति दर्ज करें।'],
+                        'result': ['नीचे दी गई आधिकारिक वेबसाइट खोलें।', 'रिजल्ट या कट-ऑफ नोटिस खोजें।', 'PDF डाउनलोड करें या लॉग इन करके अंक देखें।', 'PDF में अपना रोल नंबर खोजें।', 'नोटिस में अगले चरण और उसकी तारीखें देखें।']}[kind]
+                hbody = (f'<section><div class="wrap stack" style="max-width:860px" lang="hi"><div><h1>{e(name)} {hl} {yr}</h1>'
+                         f'<p class="lead"><b>स्थिति: {hstat}।</b> आधिकारिक नोटिस से जाँचा गया: {e(u.get("updated", UPDATED))}। चरणों का विवरण आधिकारिक नोटिस के अनुसार अंग्रेज़ी में दिया गया है।</p>'
+                         f'<div class="btns">{"".join(x.replace("Work out your score", "अपना स्कोर निकालें").replace("Previous cut-offs", "पिछले कट-ऑफ").replace("Free mock test", "फ्री मॉक टेस्ट").replace("Syllabus and pattern", "सिलेबस और पैटर्न") for x in nexts)}</div></div>'
+                         + P('ताज़ा स्थिति', f'<table class="tbl"><thead><tr><th>चरण</th><th>विवरण (आधिकारिक)</th><th>स्थिति</th></tr></thead><tbody>{hrows}</tbody></table>')
+                         + P('कैसे देखें', '<ol class="clean">' + ''.join(f'<li>{x}</li>' for x in hhow) + '</ol>')
+                         + (P('आधिकारिक लिंक', f'<ul class="clean">{off}</ul><p class="small muted">तारीखें हमेशा आधिकारिक वेबसाइट पर जाँचें।</p>') if off else '')
+                         + P('सभी अपडेट', f'<p><a href="/hi/{SLUG[k]}/">{e(name)} हिंदी गाइड</a> · <a href="{path}">English page</a></p>') + '</div></section>')
+                write(hp, page(hp, f'{name} {hl} {yr}: स्थिति, तारीख और कैसे देखें | A2Z Prep', f'{name} {hl} {yr}: आधिकारिक नोटिस के अनुसार ताज़ा स्थिति, कैसे देखें और आधिकारिक लिंक।', hbody,
+                               crumbs=[('/hi/', 'हिंदी'), (f'/hi/{SLUG[k]}/', name), (hp, f'{hl} {yr}')]))
 
 SCORE_EX = []
 
@@ -5729,7 +5852,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
