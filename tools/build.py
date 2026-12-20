@@ -2390,7 +2390,7 @@ def _pyq_panel(bslug):
         out += (f'<div class="panel"><h2>Past papers: {e(p["label"])}, questions per topic</h2>'
                 f'<p style="margin-top:6px">How many questions came from each topic in each past paper. Use it to decide where to spend your time; the mix changes every year, so cover everything. '
                 f'A dash means the source did not count that topic separately.</p>{_pyq_table(p["years"], p["rows"])}'
-                f'<details class="small muted"><summary>How these counts were made</summary><p>{e(p["note"])}</p></details>'
+                f'<details class="small muted"><summary>How these counts were made</summary><p>{e(re.sub(r'\bnull = ', 'A dash (—) means ', p["note"]))}</p></details>'
                 f'<p class="small muted">Sources: {srcs}. These are coaching and A2Z Prep counts of past papers, not official figures.</p></div>')
     return out
 

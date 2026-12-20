@@ -624,3 +624,10 @@ b('l','‹','Scroll menu left',-1);b('r','›','More menu items',1);
 function up(){var m=n.scrollWidth-n.clientWidth;w.classList.toggle('more-r',n.scrollLeft<m-4);w.classList.toggle('more-l',n.scrollLeft>4)}
 n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
 var cur=n.querySelector('[aria-current="page"]');if(cur&&cur.offsetLeft>n.clientWidth-60)n.scrollLeft=cur.offsetLeft-40;})();
+/* arrows on sideways chip rows (section menus, practice tabs) */
+(function(){document.querySelectorAll('nav.ctoc, .picks.psecs').forEach(function(n){if(n.parentNode.classList.contains('hsw'))return;
+var w=document.createElement('div');w.className='hsw';n.parentNode.insertBefore(w,n);w.appendChild(n);n.classList.add('hsx');
+function b(c,t,lab,d){var x=document.createElement('button');x.type='button';x.className='navarr '+c;x.textContent=t;x.setAttribute('aria-label',lab);x.onclick=function(){n.scrollBy({left:d*Math.max(160,n.clientWidth*.7),behavior:'smooth'})};w.appendChild(x)}
+b('l','‹','Scroll left',-1);b('r','›','More',1);
+function up(){var m=n.scrollWidth-n.clientWidth;w.classList.toggle('more-r',m>4&&n.scrollLeft<m-4);w.classList.toggle('more-l',n.scrollLeft>4)}
+n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();setTimeout(up,400)})})();
