@@ -140,7 +140,7 @@ AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"]})};</script>\n'
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
-WEBBOOK_OF = {'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
@@ -171,6 +171,7 @@ ENT.update(EM.ENT_NEW)
 PG_ORDER[PG_ORDER.index(EM.PG_AFTER) + 1:PG_ORDER.index(EM.PG_AFTER) + 1] = [k for k in EM.PG_ADD if k not in PG_ORDER]
 PG_OTHERS[:] = [x for x in PG_OTHERS if x[0] not in EM.PG_OTHERS_DROP]
 PG_COURSE_MAP[[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1:[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1] = EM.PG_COURSE_ADD
+import gx_mba_olymp as _GX  # CAT/MBA and SOF olympiad additions (notes, mocks, coverage)
 from papers_official import PAPERS as _PAPERS
 import prof_courses as _PC; _PC.hook(globals())  # CA Inter, CS Executive, CMA Inter (tools/prof_courses.py)
 for _k, (_l, _n) in _PAPERS.items():
@@ -178,7 +179,7 @@ for _k, (_l, _n) in _PAPERS.items():
 ENT_HUB = '/entrance-exams-after-12th/'
 ENT_HUB_PG = '/entrance-exams-after-graduation/'
 HUB = {'12': ENT_HUB, 'pg': ENT_HUB_PG, 'sch': '/admission-exams/#school-entrance'}
-HUB_NAME = {'12': 'Entrance exams after 12th', 'pg': 'Exams after graduation', 'sch': 'School entrance exams'}
+HUB_NAME = {'12': 'Entrance exams after 12th', 'pg': 'Exams after graduation', 'sch': 'School entrance exams and olympiads'}
 for _k, _v in ENT.items():
     SLUG[_k], SHORT[_k], BODY[_k] = _v['slug'], _v['short'], 'Entrance'
 UPC = UPC + ENT_UPC
@@ -219,6 +220,7 @@ EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
                'CSIRNET': [RE, QA, PH, CH, BI, MA], 'JAM': [PH, CH, MA, BI], 'CLATPG': [LR], 'AISSEE': [MA, RE, EN, GA, PH, CH, BI]})
 EXSUBJ.update({_k: [MS] for _k in EM.EXSUBJ_ENT})
+EXSUBJ.update({'MAT': [EN, RE, QA, GA], 'IMO': [MA, RE], 'ISO': [PH, CH, BI, RE]})  # gaps-cat-olympiads
 SYEAR = {}
 for _k, _x in ENT.items():
     _ex = S.get(_k, {})
@@ -1342,6 +1344,8 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-20', 'SOF maths and science olympiads: practice tests for Classes 1–10', '/sof-imo-maths-olympiad/'),
+    ('2026-12-20', 'CAT, CMAT and MAT full mock tests, and 160 new CAT practice questions', '/mock-tests/cat-2027-mock-test-1/'),
     ('2026-12-20', 'NEET MDS, INI-CET and FMGE: new pages and full mocks; NEET PG mock and notes', '/neet-mds/'),
     ('2026-12-20', 'AIIMS NORCET nursing officer: notes, practice and Stage I mock', '/aiims-norcet/'),
     ('2026-12-20', 'SSC JE Paper 2 mocks for civil, electrical and mechanical', '/ssc-je/'),
@@ -1781,7 +1785,7 @@ def build_syllabus():
             f'<h2 style="margin-top:24px">Government job exams</h2><div class="toc" style="margin-top:12px">{_items(ORDER)}</div>'
             f'<h2 style="margin-top:24px">Entrance exams after 12th</h2><div class="toc" style="margin-top:12px">{_items(ENT_ORDER)}</div>'
             f'<h2 style="margin-top:24px">Exams after graduation</h2><div class="toc" style="margin-top:12px">{_items(PG_ORDER)}</div>'
-            f'<h2 style="margin-top:24px">School entrance exams</h2><div class="toc" style="margin-top:12px">{_items(SCH_ORDER)}</div></div></section>')
+            f'<h2 style="margin-top:24px">School entrance exams and olympiads</h2><div class="toc" style="margin-top:12px">{_items(SCH_ORDER)}</div></div></section>')
     write('/syllabus/', page('/syllabus/', 'Syllabus & Exam Pattern for All Exams | A2Z Prep',
                              'Latest syllabus and exam pattern for SSC, RRB, bank, UPSC, CTET, defence and state exams, NEET, JEE, CUET, CLAT, CAT, GATE, UGC NET and more.',
                              body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus')], nav='/syllabus/'))
@@ -1955,6 +1959,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
 ]
 READER += TCH.READER
 READER += _PC.READER
+READER += _GX.READER
 HINDI_SLUG = {'रस: नौ रस, स्थायी भाव और रस के अंग': 'ras-nau-ras-aur-sthayi-bhav', 'छंद: मात्रिक और वर्णिक छंद, दोहा से सवैया तक': 'chhand-matrik-aur-varnik', 'अलंकार: शब्दालंकार और अर्थालंकार के मानक उदाहरण': 'alankar-shabdalankar-arthalankar', 'हिंदी साहित्य का इतिहास: आदिकाल से आधुनिक काल तक': 'hindi-sahitya-ka-itihas', 'प्रमुख हिंदी रचनाएँ और उनके रचनाकार': 'pramukh-hindi-rachnayen-aur-rachnakar', 'अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण': 'apathit-gadyansh-hal-karne-ki-vidhi',
               'संज्ञा, सर्वनाम, विशेषण और क्रिया': 'sangya-sarvanam-visheshan-kriya', 'लिंग और वचन': 'ling-aur-vachan', 'कारक': 'karak',
               'संधि': 'sandhi', 'समास': 'samas', 'उपसर्ग और प्रत्यय': 'upsarg-aur-pratyay', 'पर्यायवाची शब्द': 'paryayvachi-shabd',
@@ -1980,7 +1985,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('rrb-je', 'RRB JE (Junior Engineer): CBT 1 and CBT 2', ['RRBJE'], None),
     ('upsssc-pet', 'UPSSSC PET (Preliminary Eligibility Test)', ['UPPET'], None),
     ('kerala-psc', 'Kerala PSC: LDC, Degree Level Assistant and SI', ['KLDEG', 'KLSI', 'KLDC'], None),
-    ('mba-entrance', 'MBA Entrance: CAT, XAT, SNAP and CMAT', ['CAT', 'XAT', 'SNAP', 'CMAT'], None),
+    ('mba-entrance', 'MBA Entrance: CAT, XAT, SNAP, CMAT and MAT', ['CAT', 'XAT', 'SNAP', 'CMAT', 'MAT'], None),
     ('mpsc-group-c', 'MPSC Group C Combined Prelims', ['MPSCC'], None),
     ('rajasthan-cet-graduation-level', 'Rajasthan CET (Graduation Level)', ['RJCET'], None),
     ('mp-police-constable', 'MP Police Constable', ['MPPC'], None),
@@ -2234,7 +2239,7 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
 }
 WEB_PARTS.update(TCH.WEB_PARTS)
 WEB_PARTS.update({'up-police-constable': [('Part 1: Uttar Pradesh General Knowledge', ['up', 'up_deep']), ('Part 2: History of India', ['history']), ('Part 3: Geography', ['ga1', 'ga5']), ('Part 4: Polity and Economy (including banking)', ['polity', 'economy']), ('Part 5: Static GK, Awards and Books', ['ga2', 'ga3', 'ga6']), ('Part 6: General Science', ['science']), ('Part 7: Computer Awareness', ['computer']), ('Part 8: Current Affairs', ['current']), ('Part 9: General Hindi', ['hindi', 'hindi_deep']), ('Part 10: Numerical and Mental Ability', ['maths_a', 'maths_b']), ('Part 11: Mental Aptitude, IQ and Reasoning', ['reasoning', 'reasoning_nv'])], 'rrb-je': [('Part 1: Mathematics', ['maths_a', 'maths_b']), ('Part 2: General Intelligence and Reasoning', ['reasoning']), ('Part 3: General Awareness', ['current', 'ga2', 'ga3', 'history', 'polity', 'economy', 'ga1']), ('Part 4: General Science (Class 10)', ['science']), ('Part 5: CBT 2 Technical: Civil Engineering', ['rrbje_civil']), ('Part 6: CBT 2 Technical: Mechanical Engineering', ['rrbje_mech']), ('Part 7: CBT 2 Technical: Electrical Engineering', ['rrbje_elec']), ('Part 8: CBT 2 Technical: Electronics Engineering', ['rrbje_ece']), ('Part 9: CBT 2 Technical: Computer Science and IT', ['rrbje_cs']), ('Part 10: CBT 2 Technical: Chemical and Metallurgical', ['rrbje_chem']), ('Part 11: CBT 2: Basics of Computers and Applications', ['computer']), ('Part 12: CBT 2: Environment and Pollution Control', ['rrbje_env'])], 'upsc-capf': [('Part 1: General Mental Ability', ['reasoning', 'maths_a', 'maths_b']), ('Part 2: General Science', ['science']), ('Part 3: Current Events', ['current']), ('Part 4: Indian Polity, Economy, Internal Security and Human Rights', ['polity', 'economy', 'capf_security']), ('Part 5: History of India and the Freedom Movement', ['history']), ('Part 6: Indian and World Geography', ['ga1', 'ga5']), ('Part 7: Paper II: Essay, Comprehension and Language Skills', ['capf_paper2', 'english'])]})
-WEB_SCOPE = {'rrb-je': 'RRB JE CBT 1 and CBT 2 (Civil, Mechanical, Electrical, Electronics, Computer Science and Chemical & Metallurgical branches)', 'upsc-capf': 'UPSC CAPF (Assistant Commandants) Paper I and Paper II', 'kerala-psc': 'Kerala PSC LD Clerk, degree level Assistant main exams and the SI main exam', 'mba-entrance': 'CAT, XAT, SNAP and CMAT', 'upessc-tgt': 'UPESSC TGT: the general knowledge section and the main subject papers', 'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation, all four papers', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
+WEB_SCOPE = {'rrb-je': 'RRB JE CBT 1 and CBT 2 (Civil, Mechanical, Electrical, Electronics, Computer Science and Chemical & Metallurgical branches)', 'upsc-capf': 'UPSC CAPF (Assistant Commandants) Paper I and Paper II', 'kerala-psc': 'Kerala PSC LD Clerk, degree level Assistant main exams and the SI main exam', 'mba-entrance': 'CAT, XAT, SNAP, CMAT and MAT', 'upessc-tgt': 'UPESSC TGT: the general knowledge section and the main subject papers', 'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation, all four papers', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
 WEB_SCOPE.update(TCH.WEB_SCOPE)
 WEB_SECTIONS = {'upessc-tgt': lambda k: not k.startswith('Other'), 'upsc-ese': lambda k: k.startswith('Paper I'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
 WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics (3 each), Kerala governance and administration (5), life science and public health (6)': ['Renaissance and Social Reform Movements', 'Travancore and Kochi', 'Geography of Kerala', 'Planning and Reforms', 'Kerala Governance and System of Administration', 'Public Health and Welfare in Kerala', 'Health, Disease and Nutrition'], 'Current affairs (5)': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'], 'Simple arithmetic, mental ability and reasoning (10)': ['Percentage', 'Profit, Loss and Discount', 'Simple and Compound Interest', 'Series: Numbers, Letters and Mixed', 'Analogy', 'Coding and Decoding', 'Blood Relations', 'Direction Sense'], 'General English (10)': ['Verbs, Tenses and Their Uses', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Subject–Verb Agreement', 'Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases'], 'Regional language: Malayalam, Kannada or Tamil (10)': ['Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics'], 'Special topic: Bharatiya Nyaya Sanhita, 2023 (5)': ['Bharatiya Nyaya Sanhita, 2023: General Principles', 'Bharatiya Nyaya Sanhita, 2023: Key Offences'], 'Special topic: Bharatiya Nagarik Suraksha Sanhita, 2023 (5)': ['Bharatiya Nagarik Suraksha Sanhita, 2023: Criminal Procedure'], 'Special topic: Bharatiya Sakshya Adhiniyam, 2023 (5)': ['Bharatiya Sakshya Adhiniyam, 2023: The Law of Evidence'], 'Special topic: Indian Constitution (7)': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Schedules and Important Amendments', 'Elections and Constitutional Bodies'], 'Special topic: Right to Information Act, 2005 (3)': ['Right to Information Act, 2005: Key Sections'], 'Special topic: Information Technology Act, 2000 (3)': ['Information Technology Act, 2000'], 'Special topic: basics of IT and cyber crime (7)': ['Basics of IT and Cyber Crime', 'Networking and Cyber Security'], 'Special topic: basics of human psychology (10)': ['Basics of Human Psychology']},
@@ -2411,6 +2416,7 @@ WEB_COVER.update({
 # Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
 FIN.apply_books(globals())
 WEB_PARTS.update(_PC.WEB_PARTS); WEB_COVER.update(_PC.WEB_COVER); WEB_SCOPE.update(_PC.WEB_SCOPE)
+_GX.web(WEB_PARTS, WEB_COVER)
 WEB_PYQ = {'upsc-prelims': dict(
     years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
     rows=[('Polity', [14, 5, 22, 15, 13, 15, 18, 11, 15, 19, 14, 11]), ('Economy', [17, 17, 18, 20, 21, 22, 14, 16, 16, 13, 18, 11]),
@@ -2677,7 +2683,7 @@ def _psc_shared(q):
 
 
 def build_practice():
-    groups = [('Government job exams', ORDER), ('Entrance exams after 12th', ENT_ORDER), ('Exams after graduation', PG_ORDER), ('School entrance exams', SCH_ORDER)]
+    groups = [('Government job exams', ORDER), ('Entrance exams after 12th', ENT_ORDER), ('Exams after graduation', PG_ORDER), ('School entrance exams and olympiads', SCH_ORDER)]
     for k in ALLX:
         qs = [q for q in Q if q.get('x') == k]
         if not qs:
@@ -3133,7 +3139,7 @@ def ent_cat():
     out = ''
     for lv, order, ic, col, desc in [('12', ENT_ORDER, 'E', '#0e7490', 'College admission tests for medicine, engineering, central universities and law.'),
                                      ('pg', PG_ORDER, 'P', '#9333ea', 'MBA, M.Tech, M.Sc, MD/MS, LLM, lecturer (NET) and research fellowship exams.'),
-                                     ('sch', SCH_ORDER, 'S', '#b45309', 'Sainik School admission tests for Class 6 and Class 9.')]:
+                                     ('sch', SCH_ORDER, 'S', '#b45309', 'Sainik School admission tests for Class 6 and Class 9, and the SOF maths and science olympiads for Classes 1–12.')]:
         names = ''.join(f'<span>{e(ENT[k]["short"])}</span>' for k in order)
         out += (f'<details class="catsec" id="entrance-{lv}"><summary><div class="cs-l"><span class="cs-ic" style="background:{col}">{ic}</span><div><b>{HUB_NAME[lv]}</b>'
                 f'<small>{desc}</small><div class="cs-names">{names}</div></div></div>'
@@ -3174,10 +3180,10 @@ def build_entrance():
         srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in x['src'])
         others = ''.join(f'<a class="chip" href="/{ENT[o]["slug"]}/">{e(ENT[o]["short"])}</a>' for o in {'12': ENT_ORDER, 'pg': PG_ORDER, 'sch': SCH_ORDER}[lv] if o != k)
         faq_html, faq_ld = faq_block(x['faq'])
-        sch_notes = ('<div class="panel"><h2>Free Sainik School study notes</h2><ul class="clean" style="margin-top:8px">'
-                     + ''.join(f'<li><a href="/study/{r[0]}/">{e(r[1])}</a></li>' for r in READER if 'AISSEE' in r[2]) + '</ul></div>')
+        sch_notes = ('<div class="panel"><h2>' + ('Free Sainik School study notes' if k == 'AISSEE' else 'Free olympiad study notes') + '</h2><ul class="clean" style="margin-top:8px">'
+                     + ''.join(f'<li><a href="/study/{r[0]}/">{e(r[1])}</a></li>' for r in READER if ('AISSEE' if k == 'AISSEE' else 'Olympiads') in r[2]) + '</ul></div>')
         body = f'''<section><div class="wrap stack">
-<div><p class="eyebrow">{ {"12": "Entrance exam after 12th", "pg": "Exam after graduation", "sch": "School entrance exam"}[lv]}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
+<div><p class="eyebrow">{ {"12": "Entrance exam after 12th", "pg": "Exam after graduation", "sch": "School entrance exam" if k == "AISSEE" else "School olympiad"}[lv]}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
 <p class="lead">{e(x["about"])}</p>{checked_line(k)}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
@@ -3208,7 +3214,7 @@ def build_entrance():
 <div class="chips" style="margin-top:10px"><a class="chip" href="#after-12th">After 12th</a><a class="chip" href="#after-graduation">After graduation</a><a class="chip" href="#school-entrance">School (Sainik School)</a><a class="chip" href="/exams/">Looking for a job instead? Govt exams →</a></div></div>
 <div id="after-12th"><h2>After 12th (Plus Two): medicine, engineering, central universities, law</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB}">Which exam for which course, other state tests and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div></div>
 <div id="after-graduation"><h2>After graduation: MBA, M.Tech, M.Sc, MD/MS, LLM, lecturer and research</h2><p class="muted" style="margin:4px 0 12px"><a href="{ENT_HUB_PG}">Which exam for which goal, other exams and FAQs →</a></p><div class="grid3">{"".join(ent_card(k) for k in PG_ORDER)}</div></div>
-<div id="school-entrance"><h2>School entrance: Sainik Schools (Class 6 and Class 9)</h2><p class="muted" style="margin:4px 0 12px">For children in Class 5 or Class 8. <a href="/study/sainik-school-class-6-mathematics/">Free Sainik School notes →</a></p><div class="grid3">{"".join(ent_card(k) for k in SCH_ORDER)}</div></div>
+<div id="school-entrance"><h2>School entrance and olympiads: Sainik Schools (Class 6 and Class 9), SOF maths and science olympiads (Classes 1–12)</h2><p class="muted" style="margin:4px 0 12px">Sainik School tests are for children in Class 5 or Class 8; the olympiads are school competitions. <a href="/study/sainik-school-class-6-mathematics/">Free Sainik School notes →</a> <a href="/study/olympiad-reasoning-achievers-section/">Free olympiad notes →</a></p><div class="grid3">{"".join(ent_card(k) for k in SCH_ORDER)}</div></div>
 <div class="panel"><h2>Coming up</h2><ul class="uplist">{ups_all}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">Full exam calendar →</a></p></div>
 </div></section>'''
     write(ADM, page(ADM, 'Entrance Exams 2027: NEET, JEE, CUET, CLAT, CAT, GATE & More | A2Z Prep',
@@ -4319,6 +4325,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
+MOCKS += _GX.MOCKS  # CAT, CMAT, MAT mocks and SOF olympiad practice tests
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
@@ -4678,7 +4685,9 @@ def build_mocks():
                     assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
                     r = STUDY['by_head'][q['r']]
                 d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
-                if 'n' in q: d['n'] = q['n']
+                if 'n' in q:
+                    d['n'] = q['n']
+                    if m.get('tita_free'): d['z'] = 1  # typed-answer question with no negative marking (CAT TITA)
                 elif mixable(q['o'], q['e']): d['m'] = 1
                 if r: d['r'] = r; d['t'] = q['r']
                 if 'p' in q: d['p'] = q['p'] + off

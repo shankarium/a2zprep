@@ -107,6 +107,7 @@
   }
   // Each attempt gets its own question order within every section (passages stay together)
   // and, where order does not matter, its own option order, as in real computer-based tests.
+  function ng(sec, q) { return q && q.z ? 0 : sec.neg; }  // q.z: typed answer with no negative marking
   function right(q, a) { if (a === null || a === undefined) return false; if (q.n !== undefined) { var v = parseFloat(String(a).replace(/\s/g, '')); return !isNaN(v) && Math.abs(v - q.n) < 1e-6; } return a === q.a; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function build(ord, perm) {
@@ -213,7 +214,7 @@
       return '<label class="mk-opt' + (S.ans[i] === k ? ' on' : '') + '"><input type="radio" name="mk-o" value="' + k + '"' + (S.ans[i] === k ? ' checked' : '') + '><span class="mk-ol">' + 'ABCDE'[k] + '</span><span>' + o + '</span></label>';
     }).join('');
     $('#mk-main').innerHTML =
-      '<div class="mk-qhead"><b>' + L('Question {0}', qno) + '</b> <span class="small muted">' + L('of {0} in {1}', sec.qs.length, esc(sec.name)) + ' · +' + num(sec.marks) + (sec.neg ? ', −' + num(sec.neg) : L(', no negative marking')) + '</span></div>' +
+      '<div class="mk-qhead"><b>' + L('Question {0}', qno) + '</b> <span class="small muted">' + L('of {0} in {1}', sec.qs.length, esc(sec.name)) + ' · +' + num(sec.marks) + (ng(sec, q) ? ', −' + num(sec.neg) : L(', no negative marking')) + '</span></div>' +
       pas + '<div class="mk-q">' + q.q + '</div><div class="mk-opts" role="radiogroup">' + opts + '</div>' +
       '<div class="mk-actions"><button type="button" class="btn ghost" id="mk-prev"' + (i === firstOf(T.sectional ? S.sec : 0) ? ' disabled' : '') + '>' + L('Previous') + '</button>' +
       '<button type="button" class="btn ghost" id="mk-clear">' + L('Clear response') + '</button>' +
@@ -277,12 +278,12 @@
     S.done = true; save();
     var secPct = [], secArr = [], rows = '', tot = 0, max = 0, ca = 0, wa = 0, ua = 0, tt = 0;
     T.sections.forEach(function (sec, si) {
-      var c = 0, w = 0, u = 0, t = 0;
+      var c = 0, w = 0, u = 0, t = 0, nl = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) {
         t += S.time[i];
-        if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else w++;
+        if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else { w++; nl += ng(sec, flat[i].q); }
       }
-      var sc = c * sec.marks - w * sec.neg, mx = sec.qs.length * sec.marks;
+      var sc = c * sec.marks - nl, mx = sec.qs.length * sec.marks;
       secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0); secArr.push([c, w, u, num(sc), mx, t]);
       tot += sc; max += mx; ca += c; wa += w; ua += u; tt += t;
       rows += '<tr><td>' + esc(sec.name) + '</td><td>' + (c + w) + '/' + sec.qs.length + '</td><td>' + c + '</td><td>' + w + '</td><td>' + (c + w ? Math.round(100 * c / (c + w)) + '%' : '–') + '</td><td><b>' + num(sc) + '</b>/' + mx + '</td><td>' + fmt(t) + '</td></tr>';
@@ -301,7 +302,7 @@
       var avg = a ? tt2 / a : 0;
       for (var i2 = firstOf(si); i2 <= lastOf(si); i2++) {
         var q = flat[i2].q, an = S.ans[i2], k2 = an === null ? 'u' : right(q, an) ? 'c' : 'w';
-        if (k2 === 'w') { negLost += sec.neg; w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; slowL.push(i2); } }
+        if (k2 === 'w') { negLost += ng(sec, q); w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; slowL.push(i2); } }
         if (k2 === 'c') c2++;
         if (q.t) { if (!tp[q.t]) { tp[q.t] = { t: q.t, r: q.r, c: 0, w: 0, u: 0 }; order.push(q.t); } tp[q.t][k2]++; }
       }
@@ -334,12 +335,12 @@
     }).join('') + '</div><p class="small muted">' + L('Each bar is one question: taller means more time. Green correct, red wrong, grey not attempted.') + '</p>';
     var skipH = slowL.length ? '<h3>' + L('Questions you should have skipped') + '</h3><p class="small">' + L('You got these wrong after spending much longer than your average. Next time, mark them and move on:') + ' ' +
       slowL.map(function (i) { return 'Q' + (i - firstOf(flat[i].s) + 1) + ' (' + esc(T.sections[flat[i].s].name) + ', ' + fmt(S.time[i]) + ')'; }).join(' · ') + '</p>' : '';
-    var svd = num(slowL.reduce(function (a3, i) { return a3 + T.sections[flat[i].s].neg; }, 0));
+    var svd = num(slowL.reduce(function (a3, i) { return a3 + ng(T.sections[flat[i].s], flat[i].q); }, 0));
     var noNeg = negLost > 0 ? '<p>' + (svd > 0 ? L('Without negative marking you would have scored <b>{0}</b>; skipping just the questions below would have saved <b>{1}</b> marks.', num(tot + negLost), svd) : L('Without negative marking you would have scored <b>{0}</b>.', num(tot + negLost))) + '</p>' : '';
     var proj = '';
     if (ua > 0 && ca + wa >= 5) {
       var acc = ca / (ca + wa), gain = 0;
-      T.sections.forEach(function (sec, si) { for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] === null) gain += acc * sec.marks - (1 - acc) * sec.neg; });
+      T.sections.forEach(function (sec, si) { for (var i = firstOf(si); i <= lastOf(si); i++) if (S.ans[i] === null) gain += acc * sec.marks - (1 - acc) * ng(sec, flat[i].q); });
       if (gain > 0) proj = '<p>' + L('If you had attempted the {0} questions you left, at your accuracy of {1}% you would score about <b>{2}</b>. Attempting more is worth it for you.', ua, Math.round(acc * 100), num(Math.round((tot + gain) * 10) / 10)) + '</p>';
       else proj = '<p>' + L('At your accuracy of {0}%, guessing the questions you left would have cost marks. Skipping them was the right call; build accuracy first.', Math.round(acc * 100)) + '</p>';
     }

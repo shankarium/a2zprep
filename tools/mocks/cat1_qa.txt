@@ -1,0 +1,171 @@
+# CAT Full Mock Test 1: Section 3, Quantitative Ability (22 standalone questions; 7 TITA)
+
+Q: A trader marks an article 60% above its cost price. He then allows two successive discounts on the marked price, first 20% and then x%, and still makes a profit of 8.8% on the cost price. What is the value of x?
+A) 10
+B) 12.5
+C) 15
+D) 17.5
+ANS: C
+EXP: Take cost = 100. Marked price = 160. After 20% off: 128. After a further x%: 128 x (1 - x/100). This equals 108.8, so 1 - x/100 = 108.8/128 = 0.85 and x = 15. (Check: 1.6 x 0.8 x 0.85 = 1.088.) Adding the discounts (20 + 15 = 35%) and applying them once would be the trap; successive discounts multiply.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: A vessel contains 40 litres of a solution that is 20% acid. A certain quantity of the solution is removed and replaced with pure acid. Then twice that quantity of the new mixture is removed and replaced with water. The concentration of acid is now 20% again. How many litres were removed the first time?
+ANS: 10
+EXP: Let x litres be removed first. Acid then = 8 - 0.2x + x = 8 + 0.8x (in 40 L). Removing 2x litres keeps the fraction (40 - 2x)/40 of the acid, and water is added back to 40 L. Final acid = (8 + 0.8x)(40 - 2x)/40, which must equal 8 (20% of 40). So (8 + 0.8x)(40 - 2x) = 320, i.e. 320 + 16x - 1.6x^2 = 320, giving 16x = 1.6x^2 and x = 10 (x = 0 is not a removal). Check: after step 1, acid = 6 + 10 = 16 L (40%); removing 20 L leaves 8 L acid in 20 L, topped up to 40 L, which is 20%.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: Ravi drives from city X to city Y at a constant usual speed. If he drove 25% faster throughout, he would arrive 48 minutes earlier. If instead he drove the first 120 km at his usual speed and the rest 20% faster, he would arrive 20 minutes earlier. What is the distance from X to Y, in km?
+ANS: 240
+EXP: At 25% more speed, time becomes 4/5 of the usual time T, saving T/5 = 48 min, so T = 240 min = 4 h. In the second case, only the part after 120 km is faster; at 20% more speed the time for that part becomes 5/6 of its usual time t, saving t/6 = 20 min, so t = 120 min. Hence the first 120 km took 240 - 120 = 120 min = 2 h, so the usual speed is 60 km/h and the distance is 60 x 4 = 240 km. (Check: 120/60 + 120/72 = 2 + 1 h 40 min = 3 h 40 min, which is 20 min early.)
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: A and B together can finish a job in 12 days, B and C together in 15 days, and A and C together in 20 days. All three start the job together. A leaves after 5 days, and B leaves 6 days before the job is finished, so that C alone does the last 6 days. In how many days in all is the job finished?
+A) 17
+B) 16
+C) 18
+D) 19
+ANS: A
+EXP: Daily rates: (A + B) + (B + C) + (A + C) = 1/12 + 1/15 + 1/20 = (5 + 4 + 3)/60 = 1/5, so A + B + C = 1/10. Then A = 1/10 - 1/15 = 1/30, B = 1/10 - 1/20 = 1/20, C = 1/10 - 1/12 = 1/60. First 5 days (all three): 5/10 = 1/2. Last 6 days (C alone): 6/60 = 1/10. Middle period (B and C, rate 1/15) must do 1 - 1/2 - 1/10 = 2/5, taking (2/5) x 15 = 6 days. Total = 5 + 6 + 6 = 17 days.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: A sum of money lent at compound interest (compounded annually) amounts to ₹13,310 in 3 years and to ₹14,641 in 4 years. What would be the simple interest on the same sum for 5 years at the same annual rate?
+A) ₹5,500
+B) ₹4,641
+C) ₹6,105
+D) ₹5,000
+ANS: D
+EXP: The fourth year's growth: 14,641/13,310 = 1.1, so the rate is 10% a year. Principal = 13,310/1.1^3 = 13,310/1.331 = ₹10,000. Simple interest for 5 years at 10% = 10,000 x 10 x 5/100 = ₹5,000. The trap ₹6,105 is (about) the compound interest for 5 years: 10,000 x 1.1^5 - 10,000 = 6,105.1.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: The average age of the 10 members of a committee is 36 years. One member, aged 54, retires and a new member joins in that person's place. Two years later, the average age of the committee is again 36 years. What was the age, in years, of the new member at the time of joining?
+ANS: 34
+EXP: Total age at the start = 360. After the replacement, total = 360 - 54 + x, where x is the new member's age at joining. Two years later each of the 10 members is 2 years older, so the total rises by 20: 360 - 54 + x + 20 = 10 x 36 = 360. Hence x = 34.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: In an election between two candidates, 10% of the registered voters did not vote, and 4% of the votes cast were declared invalid. The winning candidate received 54% of the valid votes and won by 2,592 votes. How many registered voters were there?
+A) 36,000
+B) 37,500
+C) 40,000
+D) 32,400
+ANS: B
+EXP: Let N be the number of registered voters. Votes cast = 0.9N; valid votes = 0.96 x 0.9N = 0.864N. The winner has 54% and the loser 46% of valid votes, so the margin is 8% of valid votes = 0.08 x 0.864N = 0.06912N = 2,592. Hence N = 2,592/0.06912 = 37,500.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: A, B and C start a business with capitals in the ratio 3 : 4 : 5. After 4 months, A doubles A's capital. After 6 months (from the start), C withdraws half of C's capital. B's capital is unchanged. At the end of the year the profit is ₹30,600, shared in proportion to capital multiplied by time. What is B's share?
+A) ₹8,800
+B) ₹9,000
+C) ₹9,600
+D) ₹10,200
+ANS: C
+EXP: Take capitals 3, 4 and 5 units. A: 3 x 4 + 6 x 8 = 12 + 48 = 60. B: 4 x 12 = 48. C: 5 x 6 + 2.5 x 6 = 30 + 15 = 45. Total = 153 units, and ₹30,600/153 = ₹200 per unit. B's share = 48 x 200 = ₹9,600.
+REF: CAT Arithmetic: Ratios, Mixtures, Averages, Interest and Work
+
+Q: How many ordered pairs (x, y) of positive integers satisfy 1/x + 1/y = 1/12?
+ANS: 15
+EXP: Multiply out: 12y + 12x = xy, so xy - 12x - 12y + 144 = 144, i.e. (x - 12)(y - 12) = 144. Since 1/x and 1/y are both less than 1/12, x > 12 and y > 12, so both factors are positive. Each positive divisor d of 144 gives one ordered pair (x, y) = (12 + d, 12 + 144/d). 144 = 2^4 x 3^2 has (4 + 1)(2 + 1) = 15 divisors, so there are 15 ordered pairs.
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: How many integers x satisfy |x - 3| + |x + 2| < 11?
+A) 9
+B) 10
+C) 11
+D) 12
+ANS: B
+EXP: For x ≥ 3: (x - 3) + (x + 2) = 2x - 1 < 11, so x < 6, giving x = 3, 4, 5. For -2 ≤ x < 3: (3 - x) + (x + 2) = 5 < 11, always true, giving x = -2, -1, 0, 1, 2. For x < -2: (3 - x) - (x + 2) = 1 - 2x < 11, so x > -5, giving x = -4, -3. Integers: -4 to 5, which is 10 values. (Another view: the sum is the total distance from x to 3 and to -2, which is 5 between them and grows by 2 per unit outside.)
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: A function f, defined for all non-zero real numbers, satisfies f(x) + 2f(1/x) = 3x for every x ≠ 0. What is the value of f(2)?
+A) -1
+B) 1
+C) 2
+D) -2
+ANS: A
+EXP: Put x = 2: f(2) + 2f(1/2) = 6. Put x = 1/2: f(1/2) + 2f(2) = 3/2. From the second, f(1/2) = 3/2 - 2f(2). Substituting in the first: f(2) + 3 - 4f(2) = 6, so -3f(2) = 3 and f(2) = -1. (Then f(1/2) = 3.5; check: -1 + 7 = 6.)
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: Find the sum of all real values of x that satisfy (log to base x of 2) x (log to base x/16 of 2) = (log to base x/64 of 2).
+ANS: 12
+EXP: Let t = log to base 2 of x. Then log to base x of 2 = 1/t, log to base x/16 of 2 = 1/(t - 4) and log to base x/64 of 2 = 1/(t - 6). The equation becomes 1/(t(t - 4)) = 1/(t - 6), so t(t - 4) = t - 6, i.e. t^2 - 5t + 6 = 0, giving t = 2 or 3, so x = 4 or 8. Neither makes any base equal to 1 or non-positive (bases 4, 1/4, 1/16 and 8, 1/2, 1/8), so both are valid. Sum = 4 + 8 = 12.
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: The roots α and β of the equation x^2 - 6x + k = 0 satisfy 3α + 2β = 20. What is the value of k?
+A) 16
+B) -12
+C) 12
+D) -16
+ANS: D
+EXP: α + β = 6, so 3α + 2β = 2(α + β) + α = 12 + α = 20, giving α = 8 and β = -2. Then k = αβ = -16. (Check: x^2 - 6x - 16 = (x - 8)(x + 2).)
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: If x and y are real numbers with x + y = 10, what is the minimum possible value of x^2 + 4y^2?
+A) 64
+B) 75
+C) 80
+D) 100
+ANS: C
+EXP: Substitute y = 10 - x: x^2 + 4(10 - x)^2 = 5x^2 - 80x + 400. This quadratic is least at x = 80/10 = 8, so y = 2, and the value is 64 + 16 = 80. (Check: 5(64) - 640 + 400 = 80.) The trap 100 comes from taking x = y = 5.
+REF: CAT Algebra: Equations, Inequalities, Functions and Logarithms
+
+Q: The sides of a triangle are 13 cm, 14 cm and 15 cm. What is the radius of its circumcircle?
+A) 7.5 cm
+B) 65/8 cm
+C) 8.5 cm
+D) 65/7 cm
+ANS: B
+EXP: Semi-perimeter s = 21. Area by Heron's formula = √(21 x 8 x 7 x 6) = √7056 = 84 sq cm. Circumradius R = abc/(4 x area) = (13 x 14 x 15)/(4 x 84) = 2730/336 = 65/8 = 8.125 cm.
+REF: CAT Geometry and Mensuration
+
+Q: Two parallel chords of a circle of radius 17 cm have lengths 16 cm and 30 cm, and they lie on opposite sides of the centre. What is the distance between the chords?
+A) 7 cm
+B) 17 cm
+C) 22 cm
+D) 23 cm
+ANS: D
+EXP: Distance of a chord of length L from the centre = √(r^2 - (L/2)^2). For the 16 cm chord: √(289 - 64) = 15 cm. For the 30 cm chord: √(289 - 225) = 8 cm. On opposite sides of the centre the distances add: 15 + 8 = 23 cm. (On the same side it would be 7 cm, the trap option.)
+REF: CAT Geometry and Mensuration
+
+Q: A right circular cone of height 30 cm is cut by a plane parallel to its base, so that the frustum left below the cut has 26/27 of the volume of the whole cone. How far above the base, in cm, is the cut made?
+ANS: 20
+EXP: The small cone cut off at the top is similar to the whole cone and has 1 - 26/27 = 1/27 of its volume. Volumes of similar cones are in the ratio of the cubes of their heights, so its height is 30 x (1/27)^(1/3) = 30/3 = 10 cm. The cut is therefore 30 - 10 = 20 cm above the base.
+REF: CAT Geometry and Mensuration
+
+Q: ABCD is a square of side 10 cm. E is the midpoint of side BC, and F is the point on side CD with CF = 4 cm. What is the area of triangle AEF?
+A) 35 sq cm
+B) 30 sq cm
+C) 40 sq cm
+D) 32.5 sq cm
+ANS: A
+EXP: Area of AEF = square - triangles ABE, ECF and FDA. ABE = (1/2)(10)(5) = 25. ECF = (1/2)(CE)(CF) = (1/2)(5)(4) = 10. FDA = (1/2)(DF)(AD) = (1/2)(6)(10) = 30. Area = 100 - 25 - 10 - 30 = 35 sq cm. (With coordinates A(0, 0), E(10, 5), F(6, 10): (1/2)|10 x 10 - 5 x 6| = 35.)
+REF: CAT Geometry and Mensuration
+
+Q: What is the remainder when 7^100 is divided by 13?
+A) 3
+B) 1
+C) 9
+D) 4
+ANS: C
+EXP: Since 13 is prime and does not divide 7, 7^12 leaves remainder 1 on division by 13 (Fermat's little theorem). 100 = 12 x 8 + 4, so 7^100 leaves the same remainder as 7^4. 7^2 = 49 leaves 10 (that is, -3), so 7^4 leaves (-3)^2 = 9. Remainder = 9.
+REF: CAT Number System: Divisibility, Remainders, Factors and Units Digits
+
+Q: How many positive factors of 2160 are perfect squares?
+ANS: 6
+EXP: 2160 = 2^4 x 3^3 x 5. A square factor needs even exponents: 2 can have exponent 0, 2 or 4 (3 ways); 3 can have 0 or 2 (2 ways); 5 can only have 0 (1 way). Number of square factors = 3 x 2 x 1 = 6 (they are 1, 4, 9, 16, 36, 144).
+REF: CAT Number System: Divisibility, Remainders, Factors and Units Digits
+
+Q: In how many ways can the letters of the word BANANA be arranged so that the two N's are not next to each other?
+A) 60
+B) 40
+C) 120
+D) 24
+ANS: B
+EXP: First arrange B, A, A, A: 4!/3! = 4 ways. These 4 letters create 5 gaps (including both ends); choose 2 different gaps for the two identical N's: C(5, 2) = 10. Total = 4 x 10 = 40. (Check: all arrangements = 6!/(3! 2!) = 60; those with NN together = 5!/3! = 20; 60 - 20 = 40.)
+REF: CAT Modern Maths: Permutations, Combinations, Probability, Progressions and Sets
+
+Q: Three different numbers are chosen at random from the integers 1 to 20. What is the probability that, when arranged in increasing order, they form an arithmetic progression?
+A) 3/38
+B) 1/19
+C) 1/12
+D) 9/190
+ANS: A
+EXP: Total selections = C(20, 3) = 1140. An AP a, a + d, a + 2d needs a + 2d ≤ 20, so for common difference d there are 20 - 2d choices of a, for d = 1 to 9: 18 + 16 + ... + 2 = 90. (Equivalently, the first and third numbers must have the same parity: C(10, 2) + C(10, 2) = 90.) Probability = 90/1140 = 3/38.
+REF: CAT Modern Maths: Permutations, Combinations, Probability, Progressions and Sets
