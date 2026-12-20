@@ -21,6 +21,14 @@ D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
 UPD = D.get('updates', {})
+# Engineering and medical exams from the December 2026 gap release (see tools/engg_medical.py)
+import sys as _s0; _s0.path.insert(0, TOOLS); import engg_medical as EM
+Q += EM.QUESTIONS
+for _k, _v in EM.JOB_NEW.items():
+    G[_k], S[_k], UPD[_k] = _v['guide'], _v['syllabus'], _v['updates']
+S['SSCJE']['official'], S['SSCJE']['officialSrc'] = EM.SSCJE_OFFICIAL
+AWAIT += EM.AWAIT_NEW
+UPD.update(EM.UPD_NEW)
 # Date the exam trackers were last really checked: the newest 'updated' date across exams (shown on the jobs page and calendar)
 def _fresh():
     ds = []
@@ -85,6 +93,8 @@ import teacher_exams as TCH
 for _k in TCH.ORDER:
     _v = TCH.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'Teaching'; EXSUBJ[_k] = _v[3]
 G.update(TCH.GUIDE); S.update(TCH.SYL); UPD.update(TCH.UPD); Q.extend(TCH.QUESTIONS); UPC.extend(TCH.UPC); AWAIT.extend(TCH.AWAIT)
+for _k, _v in EM.JOB_NEW.items():
+    ORDER.insert(ORDER.index(_v['order_after']) + 1, _k); SLUG[_k] = _v['slug']; SHORT[_k] = _v['short']; BODY[_k] = 'SSC'; EXSUBJ[_k] = list(_v['exsubj'])
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
 EXTOP = {('KLSI', 'General Awareness'): 'Human psychology · Indian Constitution · RTI Act · Kerala GK',
          ('KLSI', 'Legal Reasoning'): 'Bharatiya Nyaya Sanhita · Bharatiya Nagarik Suraksha Sanhita · Bharatiya Sakshya Adhiniyam · IT Act 2000',
@@ -132,6 +142,7 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
 WEBBOOK_OF = {'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
+WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -156,6 +167,10 @@ import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS, SCH_ORDER
 import finance_exams as FIN  # RBI, NABARD, SEBI, LIC, JAIIB and CAIIB (tools/finance_exams.py)
 FIN.apply_early(globals())
+ENT.update(EM.ENT_NEW)
+PG_ORDER[PG_ORDER.index(EM.PG_AFTER) + 1:PG_ORDER.index(EM.PG_AFTER) + 1] = [k for k in EM.PG_ADD if k not in PG_ORDER]
+PG_OTHERS[:] = [x for x in PG_OTHERS if x[0] not in EM.PG_OTHERS_DROP]
+PG_COURSE_MAP[[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1:[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1] = EM.PG_COURSE_ADD
 from papers_official import PAPERS as _PAPERS
 for _k, (_l, _n) in _PAPERS.items():
     if _k in G: G[_k]['papers'], G[_k]['papersNote'] = list(_l), _n
@@ -201,6 +216,7 @@ EXSUBJ.update({'NEET': [PH, CH, BI], 'JEEM': [MA, PH, CH], 'JEEA': [MA, PH, CH],
                'CLAT': [EN, GA, LR, RE, QA], 'CAT': [EN, RE, QA], 'XAT': [EN, RE, QA, GA], 'CAF': [CM, LR, QA, RE, GA], 'SNAP': [EN, RE, QA], 'CMAT': [QA, RE, EN, GA],
                'GATE': [EN, QA, RE, MA], 'UGCNET': [TR, RE, CO], 'CUETPG': [EN, GA, QA, RE, PH, CH, BI, MA], 'NEETPG': [MS],
                'CSIRNET': [RE, QA, PH, CH, BI, MA], 'JAM': [PH, CH, MA, BI], 'CLATPG': [LR], 'AISSEE': [MA, RE, EN, GA, PH, CH, BI]})
+EXSUBJ.update({_k: [MS] for _k in EM.EXSUBJ_ENT})
 SYEAR = {}
 for _k, _x in ENT.items():
     _ex = S.get(_k, {})
@@ -209,6 +225,12 @@ for _k, _x in ENT.items():
                  weight=_ex.get('weight'), wsrc=_ex.get('wsrc') or _x['pattern_note'], official=_ex.get('official'), officialSrc=_ex.get('officialSrc'))
     G.setdefault(_k, {})
     SYEAR[_k] = _x.get('yr', '2027')
+for _k, (_o, _src) in EM.OFFICIAL.items():
+    S[_k]['official'], S[_k]['officialSrc'] = _o, _src
+for _k, (_w, _ws) in EM.WEIGHT.items():
+    S[_k]['weight'], S[_k]['wsrc'] = _w, _ws
+for _k, _n in EM.PAPERS_NOTE.items():
+    G.setdefault(_k, {}).setdefault('papersNote', _n); G[_k].setdefault('papers', [])
 
 
 def _job_year(k):
@@ -306,6 +328,7 @@ FIND = [
 FIND += [dict(code=_k, label=_v[4], q='grad', min=_v[5], max=_v[6], desc=_v[7]) for _k, _v in PSC_NEW.items()]
 FIND += FIN.FIND
 FIND += TCH.FIND
+FIND += [_v['find'] for _v in EM.JOB_NEW.values()]
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -1317,6 +1340,9 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-20', 'NEET MDS, INI-CET and FMGE: new pages and full mocks; NEET PG mock and notes', '/neet-mds/'),
+    ('2026-12-20', 'AIIMS NORCET nursing officer: notes, practice and Stage I mock', '/aiims-norcet/'),
+    ('2026-12-20', 'SSC JE Paper 2 mocks for civil, electrical and mechanical', '/ssc-je/'),
     ('2026-12-20', 'RBI Assistant, RBI Grade B, NABARD, SEBI and LIC AAO: guides, practice and mocks', '/bank-exams/'),
     ('2026-12-20', 'JAIIB and CAIIB notes and practice for all four papers', '/study-material/jaiib-caiib/'),
     ('2026-12-20', 'Teacher exams: HTET, REET, UPTET, MAHA TET, Bihar STET, KVS/NVS and DSSSB pages with practice and mocks', '/teaching-exams/'),
@@ -2325,6 +2351,11 @@ WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics 
 WEB_SCOPE['kerala-set'] = 'Kerala SET Paper I (General Knowledge and Teaching Aptitude); Paper II is your postgraduate subject'
 WEB_SECTIONS['kerala-set'] = lambda k: k.startswith('Paper I ')
 WEB_SCOPE['gate'] = 'GATE 2027 General Aptitude, Engineering Mathematics and the CS, EE, ME, CE and EC papers'
+READER += EM.READER_NEW
+WEBBOOKS += EM.WEBBOOKS_NEW
+WEB_PARTS.update(EM.WEB_PARTS_NEW)
+WEB_SCOPE.update(EM.WEB_SCOPE_NEW)
+WEB_COVER.update(EM.WEB_COVER_NEW)
 WEB_SCOPE['cuet-pg'] = 'CUET PG papers COQP11 (General), COQP12 (Management), LAQP01 (English), COQP08 (Commerce), SCQP19 (Mathematics) and SCQP09 (Computer Science)'
 WEB_COVER.update({'GATE': {
     'Verbal aptitude': ['GATE GA: Grammar and Usage', 'GATE GA: Vocabulary, Idioms and Word Relations', 'GATE GA: Reading Comprehension and Narrative Sequencing'],
@@ -3350,7 +3381,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'CAPF': 'assistant commandant central armed police forces bsf crpf cisf itbp ssb', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH, **{_k: _v[4] for _k, _v in TCH.NEW.items()}, **FIN.SEARCH}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH, **{_k: _v[4] for _k, _v in TCH.NEW.items()}, **FIN.SEARCH, **EM.SEARCH_NEW}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -4277,6 +4308,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
         qual=None))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
+MOCKS += EM.MOCKS_NEW
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
