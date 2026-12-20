@@ -3988,6 +3988,15 @@ MOCKS += [
                    ('Part C: Elementary Mathematics', 'gd2_mat', 2, 0.25, None), ('Part D: English', 'gd2_en', 2, 0.25, None)],
          setting='As in the computer-based exam of SSC GD 2026: 80 questions for 160 marks in 60 minutes, 20 questions in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one, with one timer for the whole paper. In the real exam you choose English or Hindi for Part D; this mock has the English paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.',
          qual=None),
+    dict(slug='ssc-gd-constable-mock-test-3', code='GD', title='SSC GD Constable CBT: Full Mock Test 3', mins=60, sectional=False,
+         sections=[('Part A: General Intelligence and Reasoning', 'gd3_rsn', 2, 0.25, None), ('Part B: General Knowledge and General Awareness', 'gd3_ga', 2, 0.25, None),
+                   ('Part C: Elementary Mathematics', 'gd3_mat', 2, 0.25, None), ('Part D: English', 'gd3_en', 2, 0.25, None)],
+         setting='As in the computer-based exam of SSC GD 2026: 80 questions for 160 marks in 60 minutes, 20 questions in each of the four parts, 2 marks for a correct answer and 0.25 deducted for each wrong one, with one timer for the whole paper. In the real exam you choose English or Hindi for Part D; this mock has the English paper. The SSC GD 2027 notice has not come out yet, so check it for any change to the pattern.',
+         qual=None),
+    dict(slug='army-agniveer-gd-mock-test-1', code='AGNI', title='Army Agniveer (General Duty) CEE: Full Mock Test 1', mins=60, sectional=False,
+         sections=[('General Knowledge, General Science, Mathematics and Logical Reasoning', 'agni1_all', 2, 0.5, None)],
+         setting='As in the Army Agniveer General Duty online Common Entrance Exam: 50 questions for 100 marks in 60 minutes, 2 marks for each correct answer and 0.5 deducted for each wrong one. The questions mix General Knowledge, General Science, Mathematics and Logical Reasoning; check the latest official notification for the exact split.',
+         qual=None),
 ]
 MOCKS += [
     dict(slug='ssc-cgl-tier-1-mock-test-1', code='CGL', title='SSC CGL Tier 1: Full Mock Test 1', mins=60, sectional=True,
