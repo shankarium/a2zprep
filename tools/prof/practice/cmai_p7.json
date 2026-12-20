@@ -1,0 +1,293 @@
+[
+ {
+  "t": "Residential status",
+  "l": "E",
+  "q": "Kiran is a non-resident for the year. Which of her incomes is taxable in India?",
+  "o": [
+   "Interest on a deposit with a bank in Singapore, received in Singapore",
+   "Rent from a house in Pune, credited to her account in London",
+   "Salary for work done in Dubai, received in Dubai",
+   "Dividend from a UK company, received in the UK"
+  ],
+  "a": 1,
+  "m": "A non-resident is taxed only on income received or deemed received in India, or income that accrues or arises in India. Rent from a house in Pune accrues in India, so it is taxable wherever it is credited. The Singapore interest, Dubai salary and UK dividend all accrue and are received outside India, so they are not taxable for a non-resident. The tempting trap is to think the London credit takes the rent outside India; place of accrual still decides.",
+  "sc": "Non-resident: only Indian source or Indian receipt.",
+  "tr": "Thinking that receiving money abroad removes Indian-source income from tax."
+ },
+ {
+  "t": "Agricultural income",
+  "l": "E",
+  "q": "For an individual with agricultural income and other income above the exemption limit, why is agricultural income added to non-agricultural income in the computation?",
+  "o": [
+   "To tax agricultural income at the normal slab rates",
+   "To decide the rate of tax on the non-agricultural income",
+   "To allow a deduction for farm expenses",
+   "To compute advance tax on agricultural income"
+  ],
+  "a": 1,
+  "m": "Agricultural income is exempt. Partial integration adds it only to find the rate applicable to non-agricultural income, then relief is given so that agricultural income itself bears no tax. It is not taxed at slab rates as such, so option A is wrong.",
+  "sc": "Added for rate, removed for tax."
+ },
+ {
+  "t": "House property",
+  "l": "M",
+  "q": "A let-out flat has a gross annual value of ₹2,40,000. The owner paid municipal tax of ₹24,000 and interest on a housing loan of ₹40,000. Assume a standard deduction of 30% of net annual value. What is the income from house property?",
+  "o": [
+   "₹1,28,000",
+   "₹1,11,200",
+   "₹1,04,000",
+   "₹1,51,200"
+  ],
+  "a": 1,
+  "m": "Net annual value = ₹2,40,000 − ₹24,000 = ₹2,16,000. Standard deduction at the assumed 30% = ₹64,800. Income = ₹2,16,000 − ₹64,800 − ₹40,000 = ₹1,11,200. Option C (₹1,04,000) wrongly applies 30% to gross annual value (₹72,000) and also deducts municipal tax and interest.",
+  "sc": "Municipal tax first, then the percentage on the net figure.",
+  "tr": "Applying the standard deduction to gross annual value."
+ },
+ {
+  "t": "Business income",
+  "l": "M",
+  "q": "Net profit per books is ₹8,00,000. It includes: (i) bonus provision ₹50,000, of which ₹20,000 was paid before the due date of the return and ₹30,000 after it; (ii) income tax of ₹40,000 debited; (iii) dividend of ₹15,000 credited. What is the business income?",
+  "o": [
+   "₹8,25,000",
+   "₹8,70,000",
+   "₹8,55,000",
+   "₹8,15,000"
+  ],
+  "a": 2,
+  "m": "Add back the unpaid bonus ₹30,000 (allowed only on payment by the due date of the return) and income tax ₹40,000 (never deductible). Deduct dividend ₹15,000, which belongs to income from other sources. ₹8,00,000 + ₹30,000 + ₹40,000 − ₹15,000 = ₹8,55,000. Option B (₹8,70,000) forgets to remove the dividend.",
+  "tr": "Leaving income of another head inside business profit."
+ },
+ {
+  "t": "Capital gains",
+  "l": "M",
+  "q": "Neha sells land for ₹40,00,000 and pays brokerage of ₹40,000. She bought it for ₹22,00,000 and spent ₹3,00,000 on its development. Ignore any indexation or exemption. What is the capital gain?",
+  "o": [
+   "₹14,60,000",
+   "₹15,00,000",
+   "₹17,60,000",
+   "₹15,40,000"
+  ],
+  "a": 0,
+  "m": "Capital gain = full value of consideration − transfer expenses − cost of acquisition − cost of improvement = ₹40,00,000 − ₹40,000 − ₹22,00,000 − ₹3,00,000 = ₹14,60,000. Option B ignores brokerage, and option C ignores the cost of improvement.",
+  "sc": "Sale price minus three things: transfer cost, purchase cost, improvement cost."
+ },
+ {
+  "t": "Other sources",
+  "l": "E",
+  "q": "Which statement about winnings from a lottery is correct?",
+  "o": [
+   "Expenses on buying tickets are deductible from winnings",
+   "Winnings are taxed under capital gains",
+   "No deduction for any expense is allowed against winnings",
+   "Winnings are exempt if below the basic exemption limit"
+  ],
+  "a": 2,
+  "m": "Winnings from lotteries, crossword puzzles and similar games are taxed under income from other sources and no expenditure or allowance is deductible against them. They are not capital gains, so option B is wrong.",
+  "sc": "Winnings: gross is taxed."
+ },
+ {
+  "t": "Clubbing",
+  "l": "M",
+  "q": "Raju (income ₹9,00,000) and his wife Leela (income ₹6,00,000) have a minor son who earns ₹40,000 interest on a gift from his grandfather and ₹25,000 from performing at music concerts. How is the son's income treated?",
+  "o": [
+   "₹65,000 is clubbed with Raju's income",
+   "₹40,000 is clubbed with Leela's income",
+   "₹65,000 is taxed in the son's own hands",
+   "₹40,000 is clubbed with Raju's income and ₹25,000 is not clubbed"
+  ],
+  "a": 3,
+  "m": "A minor child's income is clubbed with the parent whose total income (before clubbing) is higher, here Raju. Income from the child's own skill, talent or manual work, such as concert fees, is not clubbed. So ₹40,000 is clubbed with Raju and ₹25,000 is not clubbed. Option A forgets the skill exception.",
+  "sc": "Minor's income goes to the higher-income parent, except skill income.",
+  "tr": "Clubbing the child's skill-based earnings."
+ },
+ {
+  "t": "Set off of losses",
+  "l": "H",
+  "q": "For a year, Anil has business income ₹6,00,000, short-term capital gain ₹50,000, long-term capital loss ₹80,000 and a loss from speculation business ₹30,000. What is his gross total income, and what is carried forward?",
+  "o": [
+   "₹6,50,000; carry forward long-term capital loss ₹80,000 and speculation loss ₹30,000",
+   "₹5,70,000; carry forward speculation loss ₹30,000",
+   "₹5,40,000; nothing carried forward",
+   "₹6,20,000; carry forward long-term capital loss ₹80,000"
+  ],
+  "a": 0,
+  "m": "A long-term capital loss can be set off only against long-term capital gains, so it cannot reduce the short-term gain or business income. A speculation loss can be set off only against speculation income. Gross total income = ₹6,00,000 + ₹50,000 = ₹6,50,000, and both losses are carried forward (subject to the return being filed on time). Option B wrongly sets the long-term loss off against the short-term gain and business income.",
+  "sc": "Long-term loss needs long-term gain; speculation loss needs speculation income.",
+  "tr": "Setting off a long-term capital loss against short-term gains."
+ },
+ {
+  "t": "TDS",
+  "l": "E",
+  "q": "A payer deducts tax at source from a contractor's bill and deposits it. How does the contractor benefit from this deduction?",
+  "o": [
+   "The contractor's taxable income is reduced by the TDS amount",
+   "The contractor gets credit for the TDS against his own tax liability",
+   "The TDS is a final tax and no return is needed",
+   "The contractor can claim the TDS as a business expense"
+  ],
+  "a": 1,
+  "m": "TDS is a method of collecting the payee's own tax in advance. The contractor includes the gross bill in income and takes credit for the tax deducted against his tax liability, using the TDS shown against his PAN. It does not reduce taxable income, so option A is wrong.",
+  "sc": "TDS reduces tax payable, not income."
+ },
+ {
+  "t": "Advance tax",
+  "l": "M",
+  "q": "Assume advance tax is payable in cumulative instalments of 15%, 45%, 75% and 100%. Suma estimates her tax for the year at ₹1,50,000, of which ₹30,000 will be covered by TDS. What cumulative advance tax should she have paid by the second instalment date?",
+  "o": [
+   "₹67,500",
+   "₹54,000",
+   "₹36,000",
+   "₹18,000"
+  ],
+  "a": 1,
+  "m": "Advance tax is computed on tax after TDS: ₹1,50,000 − ₹30,000 = ₹1,20,000. By the second date, the cumulative payment should be 45% of ₹1,20,000 = ₹54,000. Option A (₹67,500) applies 45% to ₹1,50,000 without deducting TDS.",
+  "sc": "Deduct TDS first, then apply the cumulative percentage.",
+  "tr": "Ignoring TDS while computing advance tax."
+ },
+ {
+  "t": "Constitutional basis of GST",
+  "l": "E",
+  "q": "Which Article of the Constitution created the GST Council?",
+  "o": [
+   "Article 246A",
+   "Article 269A",
+   "Article 279A",
+   "Article 286"
+  ],
+  "a": 2,
+  "m": "Article 279A, inserted by the Constitution (One Hundred and First Amendment) Act, 2016, provides for the GST Council. Article 246A gives the power to make GST laws, and Article 269A deals with IGST on inter-state supply.",
+  "sc": "279A: Council; 246A: power; 269A: IGST."
+ },
+ {
+  "t": "Composite and mixed supply",
+  "l": "M",
+  "q": "A hotel sells a package of four-day accommodation with breakfast for a single price. Breakfast is normally included with such stays. How is the package taxed under GST?",
+  "o": [
+   "As a mixed supply, at the higher of the accommodation and food rates",
+   "As two separate supplies, each at its own rate",
+   "As a composite supply, at the rate of accommodation, the principal supply",
+   "As an exempt supply, since food is included"
+  ],
+  "a": 2,
+  "m": "Accommodation with breakfast is naturally bundled and supplied together in the ordinary course of business, with accommodation as the principal supply. It is a composite supply taxed at the rate of the principal supply. A mixed supply applies only when the items are not naturally bundled, so option A is wrong.",
+  "sc": "Naturally bundled: composite, principal rate.",
+  "tr": "Calling every single-price package a mixed supply."
+ },
+ {
+  "t": "Reverse charge",
+  "l": "M",
+  "q": "A registered company receives legal services from an individual advocate, which are taxed under reverse charge. How must the company pay this GST?",
+  "o": [
+   "From its electronic credit ledger",
+   "In cash from its electronic cash ledger",
+   "By adjusting it against output tax on its sales",
+   "The advocate pays it and charges the company"
+  ],
+  "a": 1,
+  "m": "Tax payable under reverse charge must be paid in cash; input tax credit cannot be used to discharge it. After paying, the company can claim credit of that tax if it is otherwise eligible. Option A is the tempting wrong answer because credit is used for forward charge liability.",
+  "sc": "Reverse charge: cash first, credit afterwards.",
+  "tr": "Paying reverse charge tax from the credit ledger."
+ },
+ {
+  "t": "Composition levy",
+  "l": "M",
+  "q": "A small trader has opted for the composition levy. Which of these can he do?",
+  "o": [
+   "Charge GST separately on his invoices",
+   "Claim input tax credit on purchases",
+   "Sell goods to customers within his own State",
+   "Make inter-state outward supplies of goods"
+  ],
+  "a": 2,
+  "m": "A composition taxable person may supply goods within the State, paying tax at the fixed rate on turnover. He cannot collect tax from customers, cannot claim input tax credit and cannot make inter-state outward supplies of goods. So options A, B and D describe things he cannot do.",
+  "sc": "Composition: local sales, no tax on bill, no credit."
+ },
+ {
+  "t": "Value of supply",
+  "l": "H",
+  "q": "A supplier's list price is ₹50,000. A trade discount of ₹2,000 is shown in the invoice. Packing of ₹1,000 is charged. Freight of ₹1,500, which was the supplier's liability, is paid by the buyer directly and is not in the price. Later the supplier gives a ₹500 discount that was not agreed before the supply. What is the value of supply?",
+  "o": [
+   "₹50,500",
+   "₹50,000",
+   "₹48,500",
+   "₹52,000"
+  ],
+  "a": 0,
+  "m": "Start with ₹50,000, deduct the invoice discount ₹2,000 (given at the time of supply and recorded), add packing ₹1,000 (incidental expense), add freight ₹1,500 (supplier's liability paid by the buyer). The later ₹500 discount is not deductible because it was not agreed before the supply. Value = ₹50,000 − ₹2,000 + ₹1,000 + ₹1,500 = ₹50,500. Option B also deducts the ₹500 post-supply discount (₹50,000).",
+  "sc": "In-invoice discount out; buyer-paid supplier costs in.",
+  "tr": "Deducting a discount that was not agreed in advance."
+ },
+ {
+  "t": "Time of supply",
+  "l": "M",
+  "q": "A consultant completes a service on 10 June. Assume the invoice should have been issued within 30 days, but it is issued on 25 July. Payment is received on 5 August. What is the time of supply?",
+  "o": [
+   "25 July",
+   "5 August",
+   "10 June",
+   "10 July"
+  ],
+  "a": 2,
+  "m": "When the invoice is not issued within the prescribed period, the time of supply of services is the earlier of the date of provision of service and the date of receipt of payment. Provision was on 10 June and payment on 5 August, so time of supply is 10 June. Option A would be correct only if the invoice had been issued within the prescribed period.",
+  "sc": "Late invoice: look at service date and payment date.",
+  "tr": "Taking the invoice date even when the invoice is late."
+ },
+ {
+  "t": "Input tax credit",
+  "l": "M",
+  "q": "A manufacturer's GST on purchases for a month is: raw materials ₹72,000, a car for a director's personal and office travel ₹28,000, food for an office party ₹4,000, and repairs of factory machinery ₹6,000. What is the eligible input tax credit?",
+  "o": [
+   "₹1,10,000",
+   "₹82,000",
+   "₹78,000",
+   "₹72,000"
+  ],
+  "a": 2,
+  "m": "Credit is allowed on raw materials (₹72,000) and machinery repairs (₹6,000), totalling ₹78,000. Motor vehicles for carrying persons (other than in excepted cases) and food and beverages are blocked credits. Option B (₹82,000) wrongly includes the food.",
+  "tr": "Treating staff food as a business input eligible for credit."
+ },
+ {
+  "t": "Utilisation of credit",
+  "l": "H",
+  "q": "Output tax for a month: IGST ₹40,000, CGST ₹25,000, SGST ₹25,000. Credit available: IGST ₹50,000, CGST ₹10,000, SGST ₹20,000. What is the minimum cash payable if credit is used in the best permitted way?",
+  "o": [
+   "₹15,000",
+   "₹20,000",
+   "₹10,000",
+   "₹5,000"
+  ],
+  "a": 2,
+  "m": "IGST credit is used first: ₹40,000 against IGST, leaving ₹10,000, which can go against CGST or SGST. Put it against CGST: CGST left ₹15,000, minus CGST credit ₹10,000 leaves ₹5,000 cash. SGST ₹25,000 minus SGST credit ₹20,000 leaves ₹5,000 cash. Total ₹10,000, which equals total liability ₹90,000 minus total credit ₹80,000. If the ₹10,000 IGST credit were put against SGST instead, SGST credit of ₹5,000 would remain unused (it cannot pay CGST), and cash would be ₹15,000, which is option A.",
+  "sc": "Allocate leftover IGST credit to the head where its own credit is smaller.",
+  "tr": "Using leftover IGST credit where it strands SGST or CGST credit."
+ },
+ {
+  "t": "Registration",
+  "l": "E",
+  "q": "A supplier must register under GST even if its turnover is below the threshold when it:",
+  "o": [
+   "Supplies only exempt goods within its State",
+   "Is liable to pay tax under reverse charge",
+   "Has a turnover close to the threshold",
+   "Sells only to registered buyers in its State"
+  ],
+  "a": 1,
+  "m": "Persons liable to pay tax under reverse charge must register whatever their turnover. Supplying only exempt goods, being close to the threshold or selling to registered buyers does not by itself require registration.",
+  "sc": "Reverse charge payers, inter-state goods suppliers, casual and non-resident persons, e-commerce operators: compulsory."
+ },
+ {
+  "t": "Customs valuation",
+  "l": "H",
+  "q": "An importer's CIF value is US$5,000. Assume an exchange rate of ₹80, basic customs duty of 10%, social welfare surcharge of 10% of basic customs duty, and IGST of 18%. What is the IGST payable on import?",
+  "o": [
+   "₹72,000",
+   "₹79,200",
+   "₹80,000",
+   "₹79,920"
+  ],
+  "a": 3,
+  "m": "Assessable value = 5,000 × ₹80 = ₹4,00,000. Basic customs duty = ₹40,000. Surcharge = 10% of ₹40,000 = ₹4,000. IGST is charged on ₹4,00,000 + ₹40,000 + ₹4,000 = ₹4,44,000, so IGST = 18% of ₹4,44,000 = ₹79,920. Option B (₹79,200) leaves the surcharge out of the IGST base, and option A charges IGST on assessable value alone.",
+  "sc": "IGST base = value + basic duty + surcharge.",
+  "tr": "Leaving customs duties out of the IGST base."
+ }
+]

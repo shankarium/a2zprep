@@ -1,0 +1,136 @@
+# CMA Intermediate Paper 9 MCQ test 1: Operations Management and Strategic Management (30 marks)
+
+Q: Demand for the last three months was 100, 120 and 140 units. What is the forecast for next month using a three-month simple moving average?
+A) 140 units
+B) 130 units
+C) 120 units
+D) 160 units
+ANS: C
+EXP: A three-month simple moving average is the plain average of the last three actual demands: (100 + 120 + 140) ÷ 3 = 360 ÷ 3 = 120 units. A moving average lags a rising trend, which is why it gives less than the latest figure of 140.
+REF: Operations Function and Operations Planning
+
+Q: Why is the economic batch quantity for in-house production larger than the simple EOQ with the same demand and costs?
+A) Because set-up cost is always higher than ordering cost
+B) Because stock builds up gradually during production, so average stock is lower for any batch size
+C) Because holding cost is ignored in EBQ
+D) Because demand is assumed to be uncertain
+ANS: B
+EXP: While a batch is being produced, units are also being used, so stock rises gradually and the peak stock is Q(1 − d/p), not Q. Lower average stock means a lower effective holding cost, which is why the EBQ formula divides H by (1 − d/p) and gives a larger quantity.
+REF: Operations Function and Operations Planning
+
+Q: An online marketplace becomes more useful to buyers as more sellers join, and more attractive to sellers as more buyers join. This is called:
+A) Economies of scope
+B) Vertical integration
+C) Network effect
+D) Cost leadership
+ANS: C
+EXP: A network effect exists when the value of a platform rises with the number of its users. In a two-sided marketplace, more sellers attract more buyers and vice versa, which helps platforms grow fast and creates a barrier to new entrants.
+REF: Digital Strategy and Disruptive Business Models
+
+Q: In product development, concurrent engineering means:
+A) Design, engineering and production teams work together from the start
+B) Each department completes its work before passing it to the next
+C) Two companies jointly own the design
+D) Production starts before customer needs are known
+ANS: A
+EXP: Concurrent (simultaneous) engineering brings design, manufacturing, purchasing, quality and marketing people together early so that problems are caught during design. It shortens time to market and reduces costly redesign, unlike the sequential "over the wall" approach in option B.
+REF: Product Design, Process Selection and Design Thinking
+
+Q: What is the first step in method study?
+A) Record the existing method
+B) Develop the improved method
+C) Install the new method
+D) Select the job to be studied
+ANS: D
+EXP: Method study follows select, record, examine, develop, install and maintain. The first step is to select a job worth studying, for example one with bottlenecks, high cost or frequent accidents, before recording how it is done now.
+REF: Production Planning and Control with Work Study
+
+Q: In linear programming, the shadow price of a resource tells us:
+A) The market price of the resource
+B) The total cost of the resource used
+C) The change in the optimal objective value from one more unit of that resource
+D) The amount of the resource left unused
+ANS: C
+EXP: The shadow price (dual value) shows how much the optimal profit would rise, or cost would fall, if one more unit of a binding resource were available. A resource with unused capacity has a shadow price of zero. It is not the market price, which is what option A suggests.
+REF: Linear Programming, Transportation and Assignment Models
+
+Q: In a transportation problem, total supply is 500 units and total demand is 450 units. What must be done before solving it?
+A) Add a dummy source with 50 units
+B) Add a dummy destination with 50 units at zero cost
+C) Reduce the supply of the largest source by 50 units
+D) Nothing, since supply exceeds demand
+ANS: B
+EXP: When supply exceeds demand, a dummy destination (column) is added to absorb the excess of 500 − 450 = 50 units, with zero transport cost. Units allotted to it represent stock left at the sources. A dummy source would be needed only if demand exceeded supply.
+REF: Linear Programming, Transportation and Assignment Models
+
+Q: At a single service counter, arrivals average 9 per hour and the service rate is 12 per hour. What is the average number of customers in the system?
+A) 3
+B) 2.25
+C) 0.75
+D) 4
+ANS: A
+EXP: For a single server with Poisson arrivals and exponential service, L = λ ÷ (μ − λ) = 9 ÷ (12 − 9) = 3. Option B (2.25) is Lq = λ² ÷ [μ(μ − λ)] = 81 ÷ 36, the average number waiting in the queue only, and option C is the utilisation.
+REF: Scheduling, Queuing, Simulation, Line Balancing and Lean Operations
+
+Q: A line works 480 minutes a day and must produce 240 units a day. What is the cycle time?
+A) 0.5 minute
+B) 4 minutes
+C) 1 minute
+D) 2 minutes
+ANS: D
+EXP: Cycle time = available production time ÷ required output = 480 ÷ 240 = 2 minutes per unit. Each workstation must finish its assigned tasks within 2 minutes for the line to meet the target.
+REF: Scheduling, Queuing, Simulation, Line Balancing and Lean Operations
+
+Q: A Pareto chart in quality management helps a team to:
+A) Show the sequence of steps in a process
+B) Identify the few causes responsible for most of the defects
+C) Monitor whether a process is within control limits
+D) Show the relationship between two variables
+ANS: B
+EXP: A Pareto chart arranges causes in descending order of frequency or cost, showing that a few causes usually account for most problems, so effort can be focused there. A flow chart shows steps, a control chart monitors control limits, and a scatter diagram shows relationships.
+REF: Productivity Measurement and Quality Management
+
+Q: An activity has an optimistic time of 3 days, a most likely time of 6 days and a pessimistic time of 15 days. What is its PERT expected time?
+A) 8 days
+B) 6 days
+C) 7 days
+D) 9 days
+ANS: C
+EXP: Expected time = (a + 4m + b) ÷ 6 = (3 + 24 + 15) ÷ 6 = 42 ÷ 6 = 7 days. Option A (8 days) is the simple average of the three estimates, which ignores the weighting of the most likely time.
+REF: Project Management with PERT and CPM
+
+Q: An activity has an earliest start of day 4 and a latest start of day 9. What is its total float?
+A) 13 days
+B) 5 days
+C) 4 days
+D) 9 days
+ANS: B
+EXP: Total float = latest start − earliest start = 9 − 4 = 5 days. The activity can be delayed by up to 5 days without delaying the project. An activity on the critical path has zero total float.
+REF: Project Management with PERT and CPM
+
+Q: In VED analysis of spare parts, the letter V stands for spares that are:
+A) Vital, whose absence stops production
+B) Very costly
+C) Very fast moving
+D) Valued above a set limit
+ANS: A
+EXP: VED classifies spares by criticality: vital (shortage stops production or causes major loss), essential (shortage causes some loss) and desirable (little effect). Value-based classification is ABC, and movement-based classification is FSN.
+REF: Maintenance Economics and Spare Parts Management
+
+Q: In Porter's value chain, which of the following is a support activity?
+A) Outbound logistics
+B) Operations
+C) Procurement
+D) Marketing and sales
+ANS: C
+EXP: Support activities are firm infrastructure, human resource management, technology development and procurement. Inbound logistics, operations, outbound logistics, marketing and sales, and service are primary activities that directly create and deliver the product.
+REF: Strategic Analysis and Strategic Planning Tools
+
+Q: In Anthony's framework, the process by which managers make sure resources are obtained and used effectively and efficiently to achieve the organisation's goals is:
+A) Strategic planning
+B) Task control
+C) Operational research
+D) Management control
+ANS: D
+EXP: Anthony separates strategic planning (setting goals and policies), management control (ensuring resources are used effectively and efficiently to meet goals) and task or operational control (ensuring specific tasks are carried out). The definition in the question is management control.
+REF: Strategy Formulation and Implementation
