@@ -3966,6 +3966,11 @@ MOCKS = [
                    ('Reasoning Ability', 'bank_mains_rsn', 1.5, 0.375, 35), ('Quantitative Aptitude', 'bank_mains_qa', 1.25, 0.3125, 35)],
          setting='As in the IBPS Clerk (CRP CSA-XVI) Mains notified in August 2026: 160 questions for 200 marks in 125 minutes, in four separately timed tests. General / Financial Awareness has 40 questions for 50 marks in 20 minutes, General English 40 for 40 in 35 minutes, Reasoning Ability 40 for 60 in 35 minutes and Quantitative Aptitude 40 for 50 in 35 minutes. When a test\'s time ends you move to the next one and cannot go back. In the real exam some questions carry 2 marks and some 1; this mock spreads each test\'s marks evenly (1.25 per question in General Awareness and Quantitative Aptitude, 1.5 in Reasoning, 1 in English). A quarter of a question\'s marks is deducted for each wrong answer.',
          qual=None),
+    dict(slug='ibps-clerk-mains-mock-test-2', code='IBPSCL', title='IBPS Clerk Mains: Full Mock Test 2', mins=125, sectional=True,
+         sections=[('General / Financial Awareness', 'bank_mains2_ga', 1.25, 0.3125, 20), ('General English', 'bank_mains2_eng', 1, 0.25, 35),
+                   ('Reasoning Ability', 'bank_mains2_rsn', 1.5, 0.375, 35), ('Quantitative Aptitude', 'bank_mains2_qa', 1.25, 0.3125, 35)],
+         setting='As in the IBPS Clerk (CRP CSA-XVI) Mains notified in August 2026: 160 questions for 200 marks in 125 minutes, in four separately timed tests. General / Financial Awareness has 40 questions for 50 marks in 20 minutes, General English 40 for 40 in 35 minutes, Reasoning Ability 40 for 60 in 35 minutes and Quantitative Aptitude 40 for 50 in 35 minutes. When a test\'s time ends you move to the next one and cannot go back. In the real exam some questions carry 2 marks and some 1; this mock spreads each test\'s marks evenly (1.25 per question in General Awareness and Quantitative Aptitude, 1.5 in Reasoning, 1 in English). A quarter of a question\'s marks is deducted for each wrong answer.',
+         qual=None),
 ]
 MOCKS += [
     dict(slug='ssc-chsl-tier-1-mock-test-1', code='CHSL', title='SSC CHSL Tier 1: Full Mock Test 1', mins=60, sectional=True,
