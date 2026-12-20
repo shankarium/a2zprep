@@ -616,14 +616,6 @@ window.a2zRQ=function(btn){var b=btn.closest('article,.mk-s,.sq,.panel,.bq,li')|
 function add(d){if(d.querySelector('.rq'))return;var p=document.createElement('p');p.className='rq-wrap';p.innerHTML='<button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button>';d.appendChild(p)}
 document.addEventListener('toggle',function(ev){var d=ev.target;if(d.open&&d.matches&&d.matches('details.sol,details.bq-a'))add(d)},true);
 })();
-/* phones: arrow buttons on the sideways-scrolling top menu */
-(function(){var n=document.querySelector('header.site nav.main');if(!n||n.parentNode.classList.contains('navwrap'))return;
-var w=document.createElement('div');w.className='navwrap';n.parentNode.insertBefore(w,n);w.appendChild(n);
-function b(c,t,lab,d){var x=document.createElement('button');x.type='button';x.className='navarr '+c;x.textContent=t;x.setAttribute('aria-label',lab);x.onclick=function(){n.scrollBy({left:d*Math.max(160,n.clientWidth*.7),behavior:'smooth'})};w.appendChild(x)}
-b('l','‹','Scroll menu left',-1);b('r','›','More menu items',1);
-function up(){var m=n.scrollWidth-n.clientWidth;w.classList.toggle('more-r',n.scrollLeft<m-4);w.classList.toggle('more-l',n.scrollLeft>4)}
-n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();
-var cur=n.querySelector('[aria-current="page"]');if(cur&&cur.offsetLeft>n.clientWidth-60)n.scrollLeft=cur.offsetLeft-40;})();
 /* arrows on sideways chip rows (section menus, practice tabs) */
 (function(){document.querySelectorAll('nav.ctoc, .picks.psecs').forEach(function(n){if(n.parentNode.classList.contains('hsw'))return;
 var w=document.createElement('div');w.className='hsw';n.parentNode.insertBefore(w,n);w.appendChild(n);n.classList.add('hsx');
