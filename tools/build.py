@@ -80,6 +80,11 @@ EXSUBJ = {'CGL': SUBJ[:5], 'CHSL': SUBJ[:5], 'MTS': SUBJ[:4], 'GD': SUBJ[:4], 'N
 from state_psc import NEW as PSC_NEW, SEARCH as PSC_SEARCH
 for _k, _v in PSC_NEW.items():
     ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = [GA, QA, RE]
+# Teacher exams from the December 2026 gap release (see tools/teacher_exams.py)
+import teacher_exams as TCH
+for _k in TCH.ORDER:
+    _v = TCH.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'Teaching'; EXSUBJ[_k] = _v[3]
+G.update(TCH.GUIDE); S.update(TCH.SYL); UPD.update(TCH.UPD); Q.extend(TCH.QUESTIONS); UPC.extend(TCH.UPC); AWAIT.extend(TCH.AWAIT)
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
 EXTOP = {('KLSI', 'General Awareness'): 'Human psychology · Indian Constitution · RTI Act · Kerala GK',
          ('KLSI', 'Legal Reasoning'): 'Bharatiya Nyaya Sanhita · Bharatiya Nagarik Suraksha Sanhita · Bharatiya Sakshya Adhiniyam · IT Act 2000',
@@ -106,6 +111,7 @@ EXTOP = {('KLSI', 'General Awareness'): 'Human psychology · Indian Constitution
          ('ESE', 'Mathematics'): 'Linear algebra · Calculus · Differential equations · Complex variables · Probability and statistics · Numerical methods',
          ('ESE', 'Reasoning'): 'Engineering aptitude · Logical reasoning · Analytical ability · Series, coding and arrangements',
          ('ESE', 'Computer'): 'ICT tools in engineering · Networking and the internet · E-governance and digital services · Data, cloud and cyber security'}
+EXTOP.update(TCH.EXTOP)
 # Google tag (Google Tag Manager container GTM-WDD5PKQQ), placed high in the <head> of every page
 GTAG = """<!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
@@ -125,6 +131,7 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
           '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
 WEBBOOK_OF = {'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
+WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -163,6 +170,7 @@ _TODAY = _dt.date.fromisoformat(UPDATED_ISO)
 TODAY_ISO = max(UPDATED_ISO, _dt.date.today().isoformat())
 # date the facts on each guide were last checked against official sources (tools/checked.json)
 CHECKED = json.load(open(os.path.join(TOOLS, 'checked.json')))
+CHECKED.update(TCH.CHECKED)
 
 
 def checked_line(code):
@@ -294,6 +302,7 @@ FIND = [
          desc='Assistant Manager in a Regional Rural Bank.'),
 ]
 FIND += [dict(code=_k, label=_v[4], q='grad', min=_v[5], max=_v[6], desc=_v[7]) for _k, _v in PSC_NEW.items()]
+FIND += TCH.FIND
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -432,6 +441,7 @@ IG_BTN = f'<a class="igbtn" href="{IG_URL}" target="_blank" rel="noopener">{IG_I
 # State filter: exams that only people of one state can sit (or that are for one state's jobs).
 STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kerala', 'MPSCC': 'Maharashtra', 'RJCET': 'Rajasthan', 'MPPC': 'Madhya Pradesh', 'MPPSC': 'Madhya Pradesh', 'RPAPO': 'Rajasthan', 'UPTGT': 'Uttar Pradesh', 'TNG4': 'Tamil Nadu', 'KLDC': 'Kerala', 'UPPC': 'Uttar Pradesh', 'BPSC': 'Bihar', 'UPPET': 'Uttar Pradesh', 'UPAUD': 'Uttar Pradesh'}
 STATE_OF.update({_k: _v[2] for _k, _v in PSC_NEW.items()})
+STATE_OF.update({_k: TCH.NEW[_k][2] for _k in TCH.ORDER if TCH.NEW[_k][2]})
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
 # Extra pages the state filter on hub pages must place in a state (study topics and state GK practice sets); used by stbar() only
 STATE_FILTER_EXTRA = {'Bihar': ['/study/bpsc-'], 'Uttar Pradesh': ['/study/upsssc-', '/study/upessc-', '/study/uppsc-'], 'Rajasthan': ['/study/rpsc-'],
@@ -1304,6 +1314,7 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-20', 'Teacher exams: HTET, REET, UPTET, MAHA TET, Bihar STET, KVS/NVS and DSSSB pages with practice and mocks', '/teaching-exams/'),
     ('2026-12-20', 'CLAT 2027 result, final answer key and counselling dates', '/clat/result/'),
     ('2026-12-20', 'Latest exams re-checked on official sites (20 Dec)', '/exam-news/'),
     ('2026-12-19', 'RRB NTPC CBT 1 exam-week guide', '/rrb-ntpc/exam-week/'),
@@ -1904,6 +1915,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
     ('cmat-past-papers-2027', 'CMAT: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['cmat_pyq']),
     ('ca-foundation-past-papers-2027', 'CA Foundation: Past-Paper Trends and Likely Questions', 'Exam Countdown 2027: Past-Paper Trends and Likely Questions', ['caf_pyq']),
 ]
+READER += TCH.READER
 HINDI_SLUG = {'रस: नौ रस, स्थायी भाव और रस के अंग': 'ras-nau-ras-aur-sthayi-bhav', 'छंद: मात्रिक और वर्णिक छंद, दोहा से सवैया तक': 'chhand-matrik-aur-varnik', 'अलंकार: शब्दालंकार और अर्थालंकार के मानक उदाहरण': 'alankar-shabdalankar-arthalankar', 'हिंदी साहित्य का इतिहास: आदिकाल से आधुनिक काल तक': 'hindi-sahitya-ka-itihas', 'प्रमुख हिंदी रचनाएँ और उनके रचनाकार': 'pramukh-hindi-rachnayen-aur-rachnakar', 'अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण': 'apathit-gadyansh-hal-karne-ki-vidhi',
               'संज्ञा, सर्वनाम, विशेषण और क्रिया': 'sangya-sarvanam-visheshan-kriya', 'लिंग और वचन': 'ling-aur-vachan', 'कारक': 'karak',
               'संधि': 'sandhi', 'समास': 'samas', 'उपसर्ग और प्रत्यय': 'upsarg-aur-pratyay', 'पर्यायवाची शब्द': 'paryayvachi-shabd',
@@ -1947,6 +1959,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
     ('ssc-cgl', 'SSC CGL (with CPO and Selection Post)', ['CGL', 'CPO', 'SELPOST'], None),
     ('bank-exams', 'Bank Exams: IBPS and SBI', ['IBPSCL', 'IBPSPO', 'SBICL', 'SBIPO', 'IBPSRRB'], None),
 ]
+WEBBOOKS += TCH.WEBBOOKS
 STUDY = {}
 
 # Chapters written for the common pool (tools/pool/new_study.json): added to the library, and to the
@@ -2179,8 +2192,10 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
                      ('Part 7: Current Events and International Relations', ['upsc_ir1']),
                      ('Part 8: CSAT (Paper II)', ['upsc_csat1'])],
 }
+WEB_PARTS.update(TCH.WEB_PARTS)
 WEB_PARTS.update({'up-police-constable': [('Part 1: Uttar Pradesh General Knowledge', ['up', 'up_deep']), ('Part 2: History of India', ['history']), ('Part 3: Geography', ['ga1', 'ga5']), ('Part 4: Polity and Economy (including banking)', ['polity', 'economy']), ('Part 5: Static GK, Awards and Books', ['ga2', 'ga3', 'ga6']), ('Part 6: General Science', ['science']), ('Part 7: Computer Awareness', ['computer']), ('Part 8: Current Affairs', ['current']), ('Part 9: General Hindi', ['hindi', 'hindi_deep']), ('Part 10: Numerical and Mental Ability', ['maths_a', 'maths_b']), ('Part 11: Mental Aptitude, IQ and Reasoning', ['reasoning', 'reasoning_nv'])], 'rrb-je': [('Part 1: Mathematics', ['maths_a', 'maths_b']), ('Part 2: General Intelligence and Reasoning', ['reasoning']), ('Part 3: General Awareness', ['current', 'ga2', 'ga3', 'history', 'polity', 'economy', 'ga1']), ('Part 4: General Science (Class 10)', ['science']), ('Part 5: CBT 2 Technical: Civil Engineering', ['rrbje_civil']), ('Part 6: CBT 2 Technical: Mechanical Engineering', ['rrbje_mech']), ('Part 7: CBT 2 Technical: Electrical Engineering', ['rrbje_elec']), ('Part 8: CBT 2 Technical: Electronics Engineering', ['rrbje_ece']), ('Part 9: CBT 2 Technical: Computer Science and IT', ['rrbje_cs']), ('Part 10: CBT 2 Technical: Chemical and Metallurgical', ['rrbje_chem']), ('Part 11: CBT 2: Basics of Computers and Applications', ['computer']), ('Part 12: CBT 2: Environment and Pollution Control', ['rrbje_env'])], 'upsc-capf': [('Part 1: General Mental Ability', ['reasoning', 'maths_a', 'maths_b']), ('Part 2: General Science', ['science']), ('Part 3: Current Events', ['current']), ('Part 4: Indian Polity, Economy, Internal Security and Human Rights', ['polity', 'economy', 'capf_security']), ('Part 5: History of India and the Freedom Movement', ['history']), ('Part 6: Indian and World Geography', ['ga1', 'ga5']), ('Part 7: Paper II: Essay, Comprehension and Language Skills', ['capf_paper2', 'english'])]})
 WEB_SCOPE = {'rrb-je': 'RRB JE CBT 1 and CBT 2 (Civil, Mechanical, Electrical, Electronics, Computer Science and Chemical & Metallurgical branches)', 'upsc-capf': 'UPSC CAPF (Assistant Commandants) Paper I and Paper II', 'kerala-psc': 'Kerala PSC LD Clerk, degree level Assistant main exams and the SI main exam', 'mba-entrance': 'CAT, XAT, SNAP and CMAT', 'upessc-tgt': 'UPESSC TGT: the general knowledge section and the main subject papers', 'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation, all four papers', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
+WEB_SCOPE.update(TCH.WEB_SCOPE)
 WEB_SECTIONS = {'upessc-tgt': lambda k: not k.startswith('Other'), 'upsc-ese': lambda k: k.startswith('Paper I'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
 WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics (3 each), Kerala governance and administration (5), life science and public health (6)': ['Renaissance and Social Reform Movements', 'Travancore and Kochi', 'Geography of Kerala', 'Planning and Reforms', 'Kerala Governance and System of Administration', 'Public Health and Welfare in Kerala', 'Health, Disease and Nutrition'], 'Current affairs (5)': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'], 'Simple arithmetic, mental ability and reasoning (10)': ['Percentage', 'Profit, Loss and Discount', 'Simple and Compound Interest', 'Series: Numbers, Letters and Mixed', 'Analogy', 'Coding and Decoding', 'Blood Relations', 'Direction Sense'], 'General English (10)': ['Verbs, Tenses and Their Uses', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Subject–Verb Agreement', 'Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases'], 'Regional language: Malayalam, Kannada or Tamil (10)': ['Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics'], 'Special topic: Bharatiya Nyaya Sanhita, 2023 (5)': ['Bharatiya Nyaya Sanhita, 2023: General Principles', 'Bharatiya Nyaya Sanhita, 2023: Key Offences'], 'Special topic: Bharatiya Nagarik Suraksha Sanhita, 2023 (5)': ['Bharatiya Nagarik Suraksha Sanhita, 2023: Criminal Procedure'], 'Special topic: Bharatiya Sakshya Adhiniyam, 2023 (5)': ['Bharatiya Sakshya Adhiniyam, 2023: The Law of Evidence'], 'Special topic: Indian Constitution (7)': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Schedules and Important Amendments', 'Elections and Constitutional Bodies'], 'Special topic: Right to Information Act, 2005 (3)': ['Right to Information Act, 2005: Key Sections'], 'Special topic: Information Technology Act, 2000 (3)': ['Information Technology Act, 2000'], 'Special topic: basics of IT and cyber crime (7)': ['Basics of IT and Cyber Crime', 'Networking and Cyber Security'], 'Special topic: basics of human psychology (10)': ['Basics of Human Psychology']},
  'KLDC': {'History (5)': ['Ancient and Medieval Kerala', 'The Coming of the Europeans', 'Travancore and Kochi', 'Renaissance and Social Reform Movements', 'Kerala after 1956', 'The Gandhian Era, 1915–1947'], 'Geography (5)': ['Geography of Kerala', 'Indian Geography', 'River Systems'], 'Economics (5)': ['Planning and Reforms', 'Government Finance and Taxes', 'Money and Banking'], 'Indian Constitution (5)': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Schedules and Important Amendments'], 'Kerala: governance and administration (5)': ['Kerala Governance and System of Administration'], 'Life science and public health (6)': ['Public Health and Welfare in Kerala', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief'], 'Physics (3)': ['Motion, Force and Laws of Motion', 'Work, Energy and Power', 'Light: Reflection and Refraction', 'Sound'], 'Chemistry (3)': ['Structure of the Atom and the Periodic Table', 'Acids, Bases and Salts', 'Metals and Non-metals'], 'Arts, sports, literature and culture (5)': ['Arts, Literature, Culture and Sports of Kerala'], 'Basic computer knowledge (3)': ['Computer Organisation', 'Software and Operating Systems', 'Networking and Cyber Security'], 'Important laws: RTI, consumer protection, women and child protection (5)': ['Important Acts for Kerala PSC', 'Right to Information Act, 2005: Key Sections'], 'National and Kerala current affairs': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'], 'Simple arithmetic (5)': ['Percentage', 'Profit, Loss and Discount', 'Simple and Compound Interest', 'Time and Work', 'Time, Speed and Distance', 'Mensuration: Plane Figures'], 'Mental ability and observation (5)': ['Series: Numbers, Letters and Mixed', 'Analogy', 'Coding and Decoding', 'Blood Relations', 'Direction Sense', 'Clock', 'Calendar'], 'Grammar (5)': ['Verbs, Tenses and Their Uses', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Subject–Verb Agreement'], 'Vocabulary (5)': ['Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases', 'One-Word Substitution', 'Spelling'], 'Malayalam, Kannada or Tamil': ['Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics']},
@@ -2434,6 +2449,9 @@ def level_note(cslug, chap_of):
         return (f'<p class="lvl"><span class="lvtag">Basic level</span> For SSC, Railway, Bank, Defence and state exams. '
                 f'Preparing for UPSC? Read the in-depth version: {lk(DEEPER[cslug])}.</p>')
     return ''
+
+
+WEB_COVER.update(TCH.WEB_COVER)
 
 
 def build_reader():
@@ -3325,7 +3343,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'CAPF': 'assistant commandant central armed police forces bsf crpf cisf itbp ssb', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH, **{_k: _v[4] for _k, _v in TCH.NEW.items()}}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -4250,6 +4268,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
         setting=f'Set to the {SHORT[_c]} pattern ({_b["stage"]}): {_nq} questions in {_b["mins"]} minutes. Negative marking: {_b["neg"] or "as per the official notice"}. '
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
+MOCKS += TCH.MOCKS
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:

@@ -191,3 +191,7 @@ COURSES = [('pcm', '12th with Physics and Maths', '12'), ('pcb', '12th with Biol
            ('dip', 'Engineering diploma', '10'), ('eng', 'Engineering degree (B.E./B.Tech)', 'grad'), ('bsc', 'B.Sc', 'grad'),
            ('bcom', 'B.Com', 'grad'), ('llb', 'LLB (law degree)', 'grad'), ('mbbs', 'MBBS', 'grad'), ('bed', 'B.Ed', 'grad'),
            ('deled', 'D.El.Ed, TTC or B.El.Ed', '12'), ('comp', 'Computer course (O Level or similar)', '10')]
+
+# Teacher exams from the December 2026 gap release (rows kept in tools/teacher_exams.py)
+from teacher_exams import ROUTES as _TCH_ROUTES
+ROUTES += _TCH_ROUTES

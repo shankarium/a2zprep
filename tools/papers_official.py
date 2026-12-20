@@ -85,3 +85,7 @@ PAPERS = {
     'MPPSC': ([('MPPSC (official): State Service Preliminary Exam 2020, General Studies Paper I', 'https://mppsc.mp.gov.in/uploads/oldquestionpaper/SSE_2020_Paper_I.pdf')],
               'MPPSC posts old question papers as PDFs on its official website, mppsc.mp.gov.in. The link above is one example; look for other years and papers on the same site.'),
 }
+
+# Teacher exams from the December 2026 gap release
+from teacher_exams import PAPERS as _TCH_PAPERS
+PAPERS.update(_TCH_PAPERS)
