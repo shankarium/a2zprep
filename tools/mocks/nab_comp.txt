@@ -1,0 +1,101 @@
+# NABARD Grade A Phase I: Full Mock Test 1 | Computer Knowledge (10)
+
+Q: Which layer of the OSI model decides the path that data packets take from one network to another (routing)?
+A) Data link layer
+B) Transport layer
+C) Network layer
+D) Session layer
+E) Physical layer
+ANS: C
+EXP: The network layer (layer 3) handles logical addressing (IP addresses) and routing between networks; routers work at this layer. The data link layer moves frames within one network, and the transport layer handles end-to-end delivery and error recovery.
+REF: Networking and Cyber Security
+
+Q: Which of the following types of memory loses its contents when the power supply is switched off?
+A) RAM
+B) ROM
+C) Hard disk
+D) Flash memory (pen drive)
+E) Optical disc
+ANS: A
+EXP: RAM (random access memory) is volatile: it holds data only while powered. ROM, hard disks, flash memory and optical discs are non-volatile and keep data without power.
+REF: Computer Organisation
+
+Q: In a relational database, which key uniquely identifies every record in a table and can never contain a null value?
+A) Foreign key
+B) Candidate key that is not chosen
+C) Composite attribute
+D) Secondary index
+E) Primary key
+ANS: E
+EXP: The primary key is the candidate key chosen to identify each row uniquely; it must be unique and not null. A foreign key refers to the primary key of another table and may repeat or, in some designs, be null.
+REF: Computer Aptitude for Bank Exams
+
+Q: Which protocol is used to send (push) e-mail from an e-mail client to a mail server?
+A) POP3
+B) SMTP
+C) IMAP
+D) FTP
+E) DHCP
+ANS: B
+EXP: SMTP (Simple Mail Transfer Protocol) sends outgoing mail. POP3 and IMAP are used to retrieve mail from the server; FTP transfers files; DHCP assigns IP addresses.
+REF: Internet and Email
+
+Q: A branch finds that all files on its computers have been locked by encryption and a message demands payment for the key. This attack is an example of:
+A) Spyware
+B) Adware
+C) Phishing
+D) Ransomware
+E) Spoofing
+ANS: D
+EXP: Ransomware encrypts a victim's data and demands a ransom for the decryption key. Spyware secretly collects information, adware shows unwanted advertisements, and phishing tricks users into revealing details through fake messages or sites.
+REF: Networking and Cyber Security
+
+Q: In MS Excel, which function counts only the cells in a range that contain numbers?
+A) COUNT
+B) COUNTA
+C) COUNTBLANK
+D) SUM
+E) LEN
+ANS: A
+EXP: COUNT counts cells containing numeric values (including dates). COUNTA counts all non-empty cells, including text; COUNTBLANK counts empty cells; SUM adds values; LEN returns the length of a text string.
+REF: MS Excel in Detail
+
+Q: What is the binary equivalent of the decimal number 45?
+A) 101011
+B) 110101
+C) 100111
+D) 111001
+E) 101101
+ANS: E
+EXP: 45 = 32 + 8 + 4 + 1 = 2^5 + 2^3 + 2^2 + 2^0. Writing 1s in the 32, 8, 4 and 1 places and 0s in the 16 and 2 places gives 101101. Check: 32 + 0 + 8 + 4 + 0 + 1 = 45.
+REF: Computer Organisation
+
+Q: Which networking device works at the data link layer and forwards frames only to the port of the destination device by using MAC addresses?
+A) Hub
+B) Repeater
+C) Switch
+D) Modem
+E) Router
+ANS: C
+EXP: A switch reads the destination MAC address of each frame and sends it only to the matching port. A hub and a repeater work at the physical layer and simply pass signals on; a router works at the network layer using IP addresses.
+REF: Networking and Cyber Security
+
+Q: Which keyboard shortcut undoes the last action in most Windows applications such as MS Word and MS Excel?
+A) Ctrl + Y
+B) Ctrl + Z
+C) Ctrl + U
+D) Ctrl + X
+E) Ctrl + R
+ANS: B
+EXP: Ctrl + Z is Undo. Ctrl + Y is Redo (repeat), Ctrl + U underlines, Ctrl + X cuts, and Ctrl + R right-aligns text in Word.
+REF: Common Keyboard Shortcuts
+
+Q: How many bits long is an IPv6 address?
+A) 32 bits
+B) 48 bits
+C) 64 bits
+D) 128 bits
+E) 256 bits
+ANS: D
+EXP: An IPv6 address has 128 bits, usually written as eight groups of four hexadecimal digits. An IPv4 address has 32 bits, and a MAC address has 48 bits.
+REF: Networking and Cyber Security

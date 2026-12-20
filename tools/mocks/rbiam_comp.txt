@@ -1,0 +1,401 @@
+# RBI Assistant Mains: Full Mock Test 1 | Test of Computer Knowledge (40)
+
+Q: Which part of the CPU performs arithmetic calculations and logical comparisons?
+A) Arithmetic Logic Unit (ALU)
+B) Control Unit
+C) RAM
+D) Cache memory
+E) Hard disk
+ANS: A
+EXP: The ALU carries out arithmetic (addition, subtraction and so on) and logical operations (comparisons such as greater than or equal to). The Control Unit directs the flow of instructions and data but does not calculate.
+REF: Computer Organisation
+
+Q: Which of the following types of memory is volatile, that is, loses its contents when the power is switched off?
+A) ROM
+B) RAM
+C) Hard disk
+D) USB flash drive
+E) CD-ROM
+ANS: B
+EXP: RAM (random access memory) holds programs and data only while the computer is powered on. ROM, hard disks, flash drives and optical discs are non-volatile and keep their data without power.
+REF: Computer Organisation
+
+Q: One kilobyte (KB) is equal to:
+A) 1,000 bits
+B) 1,000 bytes
+C) 1,024 bytes
+D) 1,024 bits
+E) 8,192 bytes
+ANS: C
+EXP: In the binary system used for memory, 1 KB = 2¹⁰ = 1,024 bytes (which is 8,192 bits, not 8,192 bytes). Likewise 1 MB = 1,024 KB and 1 GB = 1,024 MB.
+REF: Computer Aptitude for Bank Exams
+
+Q: Cache memory is a small, very fast memory placed between:
+A) the hard disk and the RAM
+B) the RAM and the ROM
+C) the keyboard and the CPU
+D) the CPU and the main memory
+E) the monitor and the CPU
+ANS: D
+EXP: Cache sits between the processor and main memory (RAM) and keeps frequently used instructions and data, so the CPU does not have to wait for the slower RAM each time.
+REF: Computer Organisation
+
+Q: Which of the following is an output device?
+A) Scanner
+B) Keyboard
+C) Mouse
+D) Microphone
+E) Plotter
+ANS: E
+EXP: A plotter prints large drawings and charts, so it produces output. Scanners, keyboards, mice and microphones send data into the computer and are input devices.
+REF: Computer Organisation
+
+Q: What is the binary equivalent of the decimal number 45?
+A) 101101
+B) 110101
+C) 101011
+D) 100111
+E) 111001
+ANS: A
+EXP: 45 = 32 + 8 + 4 + 1 = 2⁵ + 2³ + 2² + 2⁰. Writing 1s in those places (32, 16, 8, 4, 2, 1): 1 0 1 1 0 1 = 101101. Check by repeated division: 45 → 22 r1 → 11 r0 → 5 r1 → 2 r1 → 1 r0 → 0 r1; reading remainders upwards gives 101101.
+REF: Computer Aptitude for Bank Exams
+
+Q: What is the decimal value of the hexadecimal number 2F?
+A) 45
+B) 47
+C) 31
+D) 52
+E) 37
+ANS: B
+EXP: In hexadecimal, F = 15. So 2F = 2 × 16 + 15 = 32 + 15 = 47.
+REF: Computer Aptitude for Bank Exams
+
+Q: What is the octal equivalent of the binary number 110101?
+A) 53
+B) 64
+C) 65
+D) 56
+E) 75
+ANS: C
+EXP: Group the binary digits in threes from the right: 110 101. 110 = 6 and 101 = 5, so the octal number is 65. (Check: 110101₂ = 53 in decimal, and 6 × 8 + 5 = 53.)
+REF: Computer Aptitude for Bank Exams
+
+Q: First-generation computers used which of the following as their main electronic component?
+A) Transistors
+B) Integrated circuits
+C) Microprocessors
+D) Vacuum tubes
+E) VLSI chips
+ANS: D
+EXP: First-generation computers (roughly the 1940s–1950s, such as ENIAC) used vacuum tubes. Transistors marked the second generation, integrated circuits the third, and microprocessors (VLSI) the fourth.
+REF: Computer Aptitude for Bank Exams
+
+Q: Which of the following is an example of system software?
+A) MS Word
+B) Tally
+C) Adobe Photoshop
+D) Google Chrome
+E) Linux
+ANS: E
+EXP: System software runs and manages the computer itself; operating systems such as Linux, Windows and macOS are the main examples. Word processors, accounting packages, photo editors and web browsers are application software.
+REF: Software and Operating Systems
+
+Q: A program that translates an entire high-level language program into machine code before it is run is called a:
+A) Compiler
+B) Interpreter
+C) Assembler
+D) Loader
+E) Linker
+ANS: A
+EXP: A compiler translates the whole source program at once and produces an executable file. An interpreter translates and runs one statement at a time, and an assembler translates assembly language, not a high-level language.
+REF: Software and Operating Systems
+
+Q: Which of the following is an open-source operating system?
+A) Windows 11
+B) Linux
+C) macOS
+D) iOS
+E) MS-DOS
+ANS: B
+EXP: Linux is open source: its source code is freely available to use, study, change and share. Windows, macOS, iOS and MS-DOS are proprietary operating systems.
+REF: Software and Operating Systems
+
+Q: In MS Word, which key runs the spelling and grammar check?
+A) F5
+B) F2
+C) F7
+D) F12
+E) F1
+ANS: C
+EXP: F7 opens the spelling and grammar check in MS Word. F12 opens Save As, F1 opens Help, and F5 opens the Go To dialog in Word.
+REF: MS Word in Detail
+
+Q: In MS Excel, which of the following is an absolute cell reference?
+A) A1
+B) A$1
+C) $A1
+D) $A$1
+E) #A#1
+ANS: D
+EXP: A dollar sign fixes the column or row when a formula is copied. $A$1 fixes both, so it is absolute. A1 is relative, while A$1 and $A1 are mixed references.
+REF: MS Excel in Detail
+
+Q: In MS Excel, the formula =COUNT(A1:A10) counts:
+A) all non-empty cells in the range
+B) the blank cells in the range
+C) only the cells containing text
+D) the cells showing errors
+E) the cells containing numbers
+ANS: E
+EXP: COUNT counts only cells that contain numbers (dates count as numbers too). COUNTA counts all non-empty cells, and COUNTBLANK counts empty cells.
+REF: MS Excel in Detail
+
+Q: In MS PowerPoint, pressing F5 will:
+A) start the slide show from the first slide
+B) insert a new slide
+C) start the slide show from the current slide
+D) open the print dialog
+E) save the presentation
+ANS: A
+EXP: F5 starts the slide show from the beginning. Shift + F5 starts it from the current slide, and Ctrl + M inserts a new slide.
+REF: MS PowerPoint and Other Office Programs
+
+Q: Which Excel function searches for a value in the first column of a table and returns a value from another column in the same row?
+A) HLOOKUP
+B) VLOOKUP
+C) SUMIF
+D) CONCATENATE
+E) ROUND
+ANS: B
+EXP: VLOOKUP (vertical lookup) looks down the first column of a table and returns a value from a column you specify in the same row. HLOOKUP does the same across the first row of a table.
+REF: MS Excel in Detail
+
+Q: In MS Word, the keyboard shortcut Ctrl + H opens:
+A) Insert Hyperlink
+B) Highlight text
+C) Find and Replace (Replace tab)
+D) Header and Footer
+E) Help
+ANS: C
+EXP: Ctrl + H opens the Find and Replace dialog on the Replace tab. Ctrl + F opens Find, and Ctrl + K inserts a hyperlink.
+REF: Common Keyboard Shortcuts
+
+Q: In Windows, the keyboard shortcut Ctrl + Shift + Esc directly opens:
+A) the Start menu
+B) the Control Panel
+C) File Explorer
+D) Task Manager
+E) the Run box
+ANS: D
+EXP: Ctrl + Shift + Esc opens Task Manager straight away. Windows key + E opens File Explorer and Windows key + R opens the Run box.
+REF: Common Keyboard Shortcuts
+
+Q: Which keyboard shortcut closes the active program window in Windows?
+A) Alt + Tab
+B) Ctrl + Esc
+C) Shift + Delete
+D) Windows key + D
+E) Alt + F4
+ANS: E
+EXP: Alt + F4 closes the active window or program. Alt + Tab switches between open windows, Shift + Delete deletes a file permanently, and Windows key + D shows the desktop.
+REF: Common Keyboard Shortcuts
+
+Q: Which networking device connects different networks and forwards data packets between them using IP addresses?
+A) Router
+B) Hub
+C) Repeater
+D) Switch
+E) Modem
+ANS: A
+EXP: A router works at the network layer and chooses the path for packets between networks using IP addresses. A switch forwards frames inside one network using MAC addresses, a hub simply repeats signals to all ports, and a repeater only boosts the signal.
+REF: Networking and Cyber Security
+
+Q: How many layers does the OSI reference model have?
+A) 5
+B) 7
+C) 4
+D) 6
+E) 8
+ANS: B
+EXP: The OSI model has seven layers: physical, data link, network, transport, session, presentation and application. The TCP/IP model is usually described with four layers.
+REF: Networking and Cyber Security
+
+Q: Which layer of the OSI model is responsible for routing packets from source to destination across networks?
+A) Physical layer
+B) Data link layer
+C) Network layer
+D) Transport layer
+E) Session layer
+ANS: C
+EXP: The network layer (layer 3) handles logical addressing (IP addresses) and routing. The data link layer handles delivery within one network using MAC addresses, and the transport layer handles end-to-end delivery and error recovery.
+REF: Networking and Cyber Security
+
+Q: An IPv6 address is how many bits long?
+A) 32 bits
+B) 48 bits
+C) 64 bits
+D) 128 bits
+E) 256 bits
+ANS: D
+EXP: IPv6 addresses are 128 bits long, written as eight groups of hexadecimal digits. IPv4 addresses are 32 bits, and MAC addresses are 48 bits.
+REF: Networking and Cyber Security
+
+Q: A MAC (Media Access Control) address is how many bits long?
+A) 32 bits
+B) 64 bits
+C) 16 bits
+D) 128 bits
+E) 48 bits
+ANS: E
+EXP: A MAC address is a 48-bit physical address burned into a network interface card, usually written as six pairs of hexadecimal digits (for example, 00:1A:2B:3C:4D:5E).
+REF: Networking and Cyber Security
+
+Q: Which protocol is used to send email from a client to a mail server?
+A) SMTP
+B) POP3
+C) IMAP
+D) FTP
+E) HTTP
+ANS: A
+EXP: SMTP (Simple Mail Transfer Protocol) sends outgoing mail. POP3 and IMAP are used to receive or read mail from the server, FTP transfers files and HTTP carries web pages.
+REF: Internet and Email
+
+Q: What does the Domain Name System (DNS) do?
+A) Assigns IP addresses automatically to devices
+B) Translates domain names such as www.example.com into IP addresses
+C) Encrypts web traffic
+D) Blocks malicious websites
+E) Stores email messages
+ANS: B
+EXP: DNS works like the internet's phone book, converting human-readable domain names into the numeric IP addresses computers use. Automatic assignment of IP addresses is done by DHCP.
+REF: Internet and Email
+
+Q: In which network topology are all devices connected to a single central device such as a hub or switch?
+A) Bus topology
+B) Ring topology
+C) Star topology
+D) Mesh topology
+E) Tree topology
+ANS: C
+EXP: In a star topology, every node has its own cable to a central hub or switch. A failure of one cable affects only that node, but a failure of the central device affects the whole network.
+REF: Networking and Cyber Security
+
+Q: A network that covers a city or a large campus area is called a:
+A) LAN
+B) PAN
+C) WAN
+D) MAN
+E) SAN
+ANS: D
+EXP: A Metropolitan Area Network (MAN) spans a city. A LAN covers a building or office, a PAN a person's devices, and a WAN a country or the world. A SAN is a storage area network, defined by purpose rather than geographic size.
+REF: Networking and Cyber Security
+
+Q: Web-based email, used through a browser without installing any software, is an example of which cloud service model?
+A) Infrastructure as a Service (IaaS)
+B) Platform as a Service (PaaS)
+C) Hardware as a Service
+D) Network as a Service
+E) Software as a Service (SaaS)
+ANS: E
+EXP: In SaaS, a complete application runs on the provider's servers and users simply use it over the internet, as with webmail. IaaS supplies raw computing resources, and PaaS supplies a platform for developers to build applications.
+REF: Internet and Email
+
+Q: In a relational database, a field that uniquely identifies each record and cannot contain a null value is called the:
+A) Primary key
+B) Foreign key
+C) Candidate attribute
+D) Index file
+E) Composite field
+ANS: A
+EXP: The primary key uniquely identifies every record (row) in a table and may not be empty (null). An account number in a bank's accounts table is a typical primary key.
+REF: Computer Aptitude for Bank Exams
+
+Q: Which of the following SQL commands is a Data Definition Language (DDL) command?
+A) SELECT
+B) CREATE
+C) INSERT
+D) UPDATE
+E) DELETE
+ANS: B
+EXP: DDL commands define or change the structure of database objects: CREATE, ALTER and DROP. SELECT, INSERT, UPDATE and DELETE work on the data itself and are Data Manipulation Language (DML) commands.
+REF: Computer Aptitude for Bank Exams
+
+Q: A field in one table that refers to the primary key of another table, linking the two tables, is called a:
+A) Super key
+B) Candidate key
+C) Foreign key
+D) Unique key
+E) Alternate key
+ANS: C
+EXP: A foreign key creates a link between tables. For example, a "transactions" table may hold the account number as a foreign key pointing to the primary key of the "accounts" table.
+REF: Computer Aptitude for Bank Exams
+
+Q: Which type of malware copies itself and spreads across a network on its own, without needing to attach to a host file?
+A) Virus
+B) Trojan horse
+C) Spyware
+D) Worm
+E) Adware
+ANS: D
+EXP: A worm is self-replicating and spreads through networks by itself. A virus needs to attach to a host file or program and spreads when that file is run, while a trojan disguises itself as useful software.
+REF: Networking and Cyber Security
+
+Q: Malware that encrypts a user's files and demands payment to restore access is called:
+A) Rootkit
+B) Keylogger
+C) Adware
+D) Spyware
+E) Ransomware
+ANS: E
+EXP: Ransomware locks or encrypts data and demands a ransom, often in cryptocurrency. A keylogger records keystrokes, spyware secretly collects information, and adware shows unwanted advertisements.
+REF: Networking and Cyber Security
+
+Q: A fraud in which criminals send text messages with fake links or offers to trick bank customers into revealing details is known as:
+A) Smishing
+B) Vishing
+C) Pharming
+D) Skimming
+E) Spoofing
+ANS: A
+EXP: Smishing is phishing through SMS. Vishing uses voice calls, pharming redirects users to fake websites even when they type the correct address, and skimming copies card data at ATMs or card machines.
+REF: KYC, Anti-Money Laundering and Cyber Fraud
+
+Q: What is the main purpose of a firewall?
+A) To speed up internet connections
+B) To monitor and filter incoming and outgoing network traffic according to security rules
+C) To back up data automatically
+D) To remove viruses that are already on a computer
+E) To compress large files
+ANS: B
+EXP: A firewall, in hardware or software, stands between a trusted network and untrusted networks and allows or blocks traffic based on set rules. Removing existing infections is the job of antivirus software.
+REF: Networking and Cyber Security
+
+Q: Card tokenisation, made mandatory by the RBI for online card payments, means:
+A) issuing a new card number every month
+B) charging a small token fee on each transaction
+C) replacing the actual card number with a unique substitute code called a token
+D) printing the CVV on the back of the card
+E) allowing payments only through ATMs
+ANS: C
+EXP: Under tokenisation, merchants store a token instead of the real 16-digit card number, so card details are not exposed if a merchant's database is breached. The token cannot be used to recover the card number.
+REF: Payment Systems and Digital Banking
+
+Q: A Core Banking Solution (CBS) mainly allows a bank's customers to:
+A) open accounts only at their home branch
+B) withdraw cash only from their own bank's ATMs
+C) avoid KYC requirements
+D) carry out transactions from any branch of the bank, because all accounts are kept on a central server
+E) get interest at a higher rate
+ANS: D
+EXP: In CBS, all branches are connected to a centralised database, so a customer of one branch can deposit, withdraw or transfer money at any branch of the same bank, and the accounts are updated in real time.
+REF: Computer Aptitude for Bank Exams
+
+Q: Two-factor authentication (2FA) means that a user must provide:
+A) the same password twice
+B) a password that has two words
+C) two different usernames
+D) a password that changes every two days
+E) two different types of proof of identity, such as a password and a one-time password sent to a phone
+ANS: E
+EXP: 2FA combines two different factors: something you know (password or PIN), something you have (phone or card) or something you are (fingerprint). Typing the same password twice is not a second factor.
+REF: Networking and Cyber Security
