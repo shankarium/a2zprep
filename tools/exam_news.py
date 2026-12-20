@@ -9,6 +9,13 @@
 # event: (iso date, what the notice says, source name, source url)
 
 CHECKED = '2026-12-15'
+# per-exam check dates: an exam moves to a newer date only when its official site was actually read that day
+# (SSC's site could not be reached from the cloud on 20 December 2026, so the six SSC exams stay at 15 December).
+CHECKED_AT = {k: '2026-12-20' for k in ('UPSC', 'NDA', 'CDS', 'ESE', 'JEEM', 'NEET', 'UGCNET', 'CTET', 'CLAT', 'GATE')}
+
+
+def checked(k):
+    return CHECKED_AT.get(k, CHECKED)
 
 STAGES = [('notification', 'Notification'), ('admit-card', 'Admit Card'), ('answer-key', 'Answer Key'),
           ('result', 'Result'), ('cut-off', 'Cut Off')]
@@ -174,8 +181,10 @@ NEWS = {
     }),
     'UGCNET': dict(cycle='December 2026', portal=NET_S, body='nta', stages={
         'notification': ('out', 'UGC NET December 2026 applications and corrections have closed.', []),
-        'admit-card': ('out', 'NTA released UGC NET December 2026 admit cards on 8 December 2026.', [
-            ('2026-12-08', 'NTA: UGC-NET December 2026 admit card released', *NET_A)]),
+        'admit-card': ('out', 'NTA released UGC NET December 2026 admit cards on 8 December 2026. The last exam day is 21 December 2026, which also has a re-exam in Rajasthani.', [
+            ('2026-12-08', 'NTA: UGC-NET December 2026 admit card released', *NET_A),
+            ('2026-12-18', 'NTA notice: subjects for the last exam day, 21 December 2026, including a re-exam in Rajasthani because of a display problem in the Hindi version of Paper 1 on 16 December (candidates bring their old admit card)', 'NTA notice of 18 December 2026 (ugcnet.nta.nic.in)', 'https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/202612191979988806.pdf'),
+            ('2026-12-21', 'UGC NET December 2026: last exam day', 'NTA notice of 18 December 2026 (ugcnet.nta.nic.in)', 'https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/12/202612191979988806.pdf')]),
         'answer-key': ('none', 'The provisional answer key for December 2026 is not announced yet.', []),
         'result': ('none', 'The December 2026 result is not announced yet.', []),
         'cut-off': ('none', 'Subject-wise cut-offs for JRF and Assistant Professor come with the result.', []),
@@ -195,10 +204,19 @@ NEWS = {
             ('2026-07-22', 'Consortium press release: CLAT 2027 on 6 December 2026, 2 pm to 4 pm', *CLAT_P)]),
         'admit-card': ('out', 'The exam was held on 6 December 2026.', [
             ('2026-12-06', 'CLAT 2027 exam, 2 pm to 4 pm', *CLAT_P)]),
-        'answer-key': ('out', 'The provisional answer key came out on 9 December 2026; objections closed on 11 December (10 am). The final answer key is not out yet (checked 15 December 2026).', [
-            ('2026-12-09', 'Notice on the CLAT 2027 page: provisional answer keys and objections', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/')]),
-        'result': ('none', 'The result is not out yet, and the Consortium has not given a result date in its notices (checked 15 December 2026).', []),
-        'cut-off': ('none', 'NLU-wise closing ranks come with the counselling lists after the result.', []),
+        'answer-key': ('out', 'The final answer key came out on 18 December 2026. It changes four UG answers (one in General Knowledge, three in Quantitative Techniques) and three PG answers.', [
+            ('2026-12-09', 'Notice on the CLAT 2027 page: provisional answer keys and objections', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2026-12-18', 'Notice on the CLAT 2027 page: final answer keys for UG and PG', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/')]),
+        'result': ('out', 'CLAT 2027 results were declared on 18 December 2026. Candidates download their scorecards by logging in on the CLAT 2027 portal.', [
+            ('2026-12-18', 'Notice on the CLAT 2027 page: CLAT 2027 results declared; scorecards in candidate login', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2026-12-18', 'Counselling registration opens at 6 pm (fee Rs 30,000 general, Rs 20,000 SC/ST/OBC/BC/EWS/PwD)', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2026-12-28', 'Counselling registration closes at 10 pm', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/')]),
+        'cut-off': ('soon', 'NLU-wise closing ranks come with the counselling allotment lists. The first list is due on 7 January 2027 at 10 am.', [
+            ('2027-01-07', 'First allotment list, 10 am (confirm by 15 January, 1 pm)', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2027-01-22', 'Second allotment list, 10 am', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2027-02-05', 'Third allotment list, 10 am', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2027-03-15', 'Fourth allotment list, 10 am', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/'),
+            ('2027-03-29', 'Fifth and final allotment list, 10 am', 'Consortium of NLUs: CLAT 2027', 'https://consortiumofnlus.ac.in/clat-2027/')]),
     }),
     'GATE': dict(cycle='2027', portal=GATE_S, body='gate', stages={
         'notification': ('out', 'GATE 2027 (organised by IIT Madras) registration has closed.', [

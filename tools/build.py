@@ -1144,6 +1144,15 @@ NEWS_FAQ3 = {
 }
 
 
+def news_chk_line():
+    """'20 December 2026' or '20 December 2026 (SSC CGL, CHSL ...: 15 December 2026)' when some exams could not be re-checked."""
+    top = max(XN.checked(k) for k in NEWS)
+    old = {}
+    for k in NEWS:
+        if XN.checked(k) != top: old.setdefault(XN.checked(k), []).append(SHORT[k])
+    return news_date(top) + ''.join(f' ({", ".join(v)}: {news_date(d)})' for d, v in sorted(old.items()))
+
+
 def build_news():
     feed = []
     for k, n in NEWS.items():
@@ -1169,7 +1178,7 @@ def build_news():
             head = {'notification': f'How to read the {x} notification', 'admit-card': f'How to download the {x} admit card',
                     'answer-key': f'How to check the {x} answer key', 'result': f'How to check the {x} result', 'cut-off': 'What the cut-off means'}[s]
             q3, a3 = NEWS_FAQ3[s]
-            faqs = [(f'Is the {x} {lab.lower()} out?', f'{summ} (Checked against the official website on {news_date(XN.CHECKED)}.)'),
+            faqs = [(f'Is the {x} {lab.lower()} out?', f'{summ} (Checked against the official website on {news_date(XN.checked(k))}.)'),
                     (f'Where do I get the {x} {lab.lower()} officially?', f'Only from the official source: {n["portal"][0]}, {n["portal"][1]}. Never pay any website for an admit card, answer key or result.'),
                     (q3.format(x=SHORT[k]), a3)]
             faq_html, faq_ld = faq_block(faqs)
@@ -1181,7 +1190,7 @@ def build_news():
             note = f'<p class="muted small" style="margin-top:8px">{e(n["next_note"])}</p>' if n.get('next_note') and s == 'notification' else ''
             body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Latest exams</p><h1>{x} {lab}</h1>
 <p class="lead">{e(summ)}</p>
-<p class="updated"><span class="upst {NEWS_ST[stt][1]}" style="margin:0 6px 0 0">{NEWS_ST[stt][0]}</span>Checked against {e(n["portal"][0])} on {news_date(XN.CHECKED)}</p>{nxt_h}{note}
+<p class="updated"><span class="upst {NEWS_ST[stt][1]}" style="margin:0 6px 0 0">{NEWS_ST[stt][0]}</span>Checked against {e(n["portal"][0])} on {news_date(XN.checked(k))}</p>{nxt_h}{note}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(n["portal"][1])}" rel="nofollow noopener" target="_blank">Open the official website</a><a class="btn ghost" href="{NEWS_HUB}">All exam news</a></div></div>
 <div class="panel"><h2>Official notices</h2>{evh}</div>
 <div class="panel"><h2>{e(head)}</h2><ol class="clean" style="margin-top:8px">{howh}</ol></div>
@@ -1194,7 +1203,7 @@ def build_news():
             title = f'{x} {lab}: Date, Status and Official Link | A2Z Prep'
             if len(title) > 70:
                 title = f'{x} {lab}: Date and Official Link | A2Z Prep'
-            write(path, page(path, title, f'{x} {lab.lower()}: {summ} Checked against the official website on {news_date(XN.CHECKED)}.', body,
+            write(path, page(path, title, f'{x} {lab.lower()}: {summ} Checked against the official website on {news_date(XN.checked(k))}.', body,
                              crumbs=[('/', 'Home'), (NEWS_HUB, 'Latest exams'), (f'/{slug}/', SHORT[k]), (path, lab)], jsonld=[faq_ld], nav=NEWS_HUB))
     # hub
     ahead = sorted([f for f in feed if f[0] >= max(TODAY_ISO, UPC_FROM.isoformat())])
@@ -1205,14 +1214,14 @@ def build_news():
                    + ''.join(f'<td><a href="{news_url(k, s)}"><span class="upst {NEWS_ST[n["stages"][s][0]][1]}" style="margin:0">{NEWS_ST[n["stages"][s][0]][0]}</span></a></td>' for s, _ in XN.STAGES) + '</tr>'
                    for k, n in NEWS.items())
     faqs = [('Where does A2Z Prep get exam news from?', 'Only from the exam bodies themselves: SSC, UPSC, NTA, CBSE, the Consortium of NLUs and the IIT that runs GATE. Each item links to the official notice it came from.'),
-            ('What does "Not announced yet" mean?', f'The official website did not show that stage when we last checked ({news_date(XN.CHECKED)}). We do not publish expected dates from coaching sites on these pages.'),
+            ('What does "Not announced yet" mean?', f'The official website did not show that stage when we last checked (the check date is on each exam page; latest {news_date(max(XN.checked(k) for k in NEWS))}). We do not publish expected dates from coaching sites on these pages.'),
             ('Why is my exam not listed?', 'The exam calendar at the top of this page covers every exam on A2Z Prep. The stage-by-stage updates below it cover exams whose official website and notices we can read, and more are being added.'),
             CAL_FAQ]
     faq_html, faq_ld = faq_block(faqs)
     mk, RANGE, legend, cal = cal_parts()
     body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Latest exams</p><h1>Latest Exams: Calendar, Dates, Admit Cards, Answer Keys and Results</h1>
 <p class="lead">Start with the exam calendar for {RANGE}, then open any exam's notification, admit card, answer key, result or cut-off page. Stage updates are read on the exam body's own website and link to the notice they came from.</p>
-<p class="updated">Calendar updated {UPDATED} · stage updates checked against official websites on {news_date(XN.CHECKED)}</p>
+<p class="updated">Calendar updated {_dnice(_fresh())} · stage updates checked against official websites on {news_chk_line()}</p>
 <div class="btns" style="margin-top:12px"><a class="btn ghost" href="#calendar">Exam calendar</a><a class="btn ghost" href="#stages">Admit cards, answer keys, results</a><a class="btn ghost" href="/latest-jobs/">Latest jobs</a><a class="btn ghost" href="/cut-off/">Previous cut-offs</a></div></div>
 <div id="calendar" class="stack"><div><h2>Exam calendar: {RANGE}</h2>{legend}</div>
 {cal}</div>
@@ -1295,6 +1304,8 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-20', 'CLAT 2027 result, final answer key and counselling dates', '/clat/result/'),
+    ('2026-12-20', 'Latest exams re-checked on official sites (20 Dec)', '/exam-news/'),
     ('2026-12-19', 'RRB NTPC CBT 1 exam-week guide', '/rrb-ntpc/exam-week/'),
     ('2026-12-19', 'UGC NET and CTET score calculators', '/tools/score-calculator/ugc-net/'),
     ('2026-12-19', 'IBPS Clerk mains last-week revision plan', '/ibps-clerk/mains-revision/'),
