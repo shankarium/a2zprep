@@ -1,0 +1,361 @@
+# Practice: CAIIB Paper 1 Advanced Bank Management (40)
+
+Q: Branch X has average daily deposits of ₹50 lakh with a standard deviation of ₹5 lakh. Branch Y has average daily deposits of ₹80 lakh with a standard deviation of ₹12 lakh. Which statement is correct?
+A) Branch X is more consistent, as its coefficient of variation is 10% against 15% for Y
+B) Branch Y is more consistent, as its standard deviation is larger
+C) Both branches are equally consistent
+D) Branch Y is more consistent, as its coefficient of variation is 6.7%
+ANS: A
+EXP: CV = σ ÷ mean × 100. Branch X: 5 ÷ 50 × 100 = 10%. Branch Y: 12 ÷ 80 × 100 = 15%. The lower CV shows the more consistent series, so Branch X is more consistent. A larger standard deviation alone cannot be compared when the means differ.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: In a moderately skewed distribution of loan sizes, the mean is ₹40 lakh and the median is ₹38 lakh. Using the empirical relation, the mode is approximately:
+A) ₹36 lakh
+B) ₹34 lakh
+C) ₹42 lakh
+D) ₹39 lakh
+ANS: B
+EXP: Mode ≈ 3 Median − 2 Mean = 3 × 38 − 2 × 40 = 114 − 80 = ₹34 lakh.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: Two credit officers rank five loan proposals. The sum of squared differences between their ranks is 10. Spearman's rank correlation coefficient is:
+A) 0.25
+B) 0.75
+C) 0.50
+D) −0.50
+ANS: C
+EXP: ρ = 1 − 6Σd² ÷ [n(n² − 1)] = 1 − (6 × 10) ÷ [5 × (25 − 1)] = 1 − 60 ÷ 120 = 1 − 0.5 = 0.50.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: The regression coefficient of Y on X is 1.6 and that of X on Y is 0.4. The coefficient of correlation between X and Y is:
+A) 0.64
+B) 1.00
+C) 0.40
+D) 0.80
+ANS: D
+EXP: r² = byx × bxy = 1.6 × 0.4 = 0.64, so r = √0.64 = 0.8. Both coefficients are positive, so r is +0.80. 0.64 is r², the coefficient of determination, not r.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: The probability that borrower A defaults in a year is 0.3 and that borrower B defaults is 0.2. The two events are independent. What is the probability that at least one of them defaults?
+A) 0.44
+B) 0.50
+C) 0.06
+D) 0.56
+ANS: A
+EXP: P(A or B) = P(A) + P(B) − P(A and B). For independent events P(A and B) = 0.3 × 0.2 = 0.06. So P = 0.3 + 0.2 − 0.06 = 0.44. Check: P(neither) = 0.7 × 0.8 = 0.56, and 1 − 0.56 = 0.44.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: Each of four customers independently opts for a credit card with probability 0.5. What is the probability that exactly two of them opt for it?
+A) 0.250
+B) 0.500
+C) 0.375
+D) 0.125
+ANS: C
+EXP: Binomial: P(X = 2) = 4C2 × (0.5)² × (0.5)² = 6 × 1/16 = 6/16 = 0.375.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: A sample of 64 savings accounts shows a mean balance of ₹50,000. The population standard deviation is ₹8,000. The 95% confidence interval for the mean balance is:
+A) ₹49,000 to ₹51,000
+B) ₹42,160 to ₹57,840
+C) ₹48,000 to ₹52,000
+D) ₹48,040 to ₹51,960
+ANS: D
+EXP: Standard error = σ ÷ √n = 8,000 ÷ 8 = ₹1,000. 95% interval = x̄ ± 1.96 × SE = 50,000 ± 1,960, i.e. ₹48,040 to ₹51,960. Option B wrongly uses σ instead of the standard error.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: Gold loan disbursements at a branch rise sharply every year around the festival and wedding season and fall back afterwards. In time-series analysis this pattern is the:
+A) secular trend
+B) seasonal variation
+C) cyclical variation
+D) irregular variation
+ANS: B
+EXP: A pattern that repeats within a year at about the same time every year is seasonal variation. Trend is long-term movement, cyclical variation spans business cycles of more than a year, and irregular variation is random.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: Maximise Z = 5x + 4y subject to x + y ≤ 6, x ≤ 4, y ≤ 5, x ≥ 0, y ≥ 0. The maximum value of Z is:
+A) 25
+B) 20
+C) 30
+D) 28
+ANS: D
+EXP: Corner points of the feasible region: (0,0) Z = 0; (4,0) Z = 20; (4,2) Z = 20 + 8 = 28; (1,5) Z = 5 + 20 = 25; (0,5) Z = 20. The maximum is 28 at x = 4, y = 2.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: A bank wants customer feedback. It divides customers into metro, urban, semi-urban and rural groups and draws a random sample from each group in proportion to its size. This is:
+A) stratified random sampling
+B) cluster sampling
+C) systematic sampling
+D) convenience sampling
+ANS: A
+EXP: Splitting the population into homogeneous groups (strata) and sampling randomly within each is stratified sampling. In cluster sampling whole groups are selected; in systematic sampling every k-th unit is taken.
+REF: CAIIB Paper 1 Module A: Statistics
+
+Q: According to Herzberg's two-factor theory, which of the following is a hygiene factor rather than a motivator?
+A) Recognition for good work
+B) Salary and working conditions
+C) Opportunity for achievement
+D) Greater responsibility
+ANS: B
+EXP: Hygiene factors (pay, working conditions, company policy, supervision) prevent dissatisfaction but do not by themselves motivate. Recognition, achievement and responsibility are motivators.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: After a training programme on credit appraisal, the bank checks whether participants now prepare better appraisal notes at their branches. Under Kirkpatrick's model, this evaluates:
+A) reaction
+B) learning
+C) behaviour
+D) results
+ANS: C
+EXP: Kirkpatrick's levels are reaction (did they like it), learning (did they gain knowledge), behaviour (do they apply it on the job) and results (impact on business outcomes). Better work at the branch is a change in on-the-job behaviour, level 3.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: In 360-degree feedback, an officer's performance is assessed by:
+A) the immediate superior only
+B) the HR department only
+C) the officer alone, through self-appraisal
+D) superiors, peers, subordinates and often customers
+ANS: D
+EXP: 360-degree feedback collects views from all around the employee: superiors, peers, subordinates, customers and the employee's own self-assessment, giving a fuller picture than a single rater.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A regional manager rates an officer "excellent" on every parameter because the officer handled one high-profile customer very well. This appraisal error is the:
+A) halo effect
+B) central tendency error
+C) leniency error
+D) contrast error
+ANS: A
+EXP: The halo effect is letting one strong trait or event colour the rating on all other traits. Central tendency is rating everyone average; leniency is rating everyone high regardless of performance.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: In Vroom's expectancy theory, "valence" refers to:
+A) the belief that effort will lead to performance
+B) the belief that performance will lead to a reward
+C) the value an employee places on the reward
+D) the fairness of pay compared with colleagues
+ANS: C
+EXP: Motivation = expectancy (effort → performance) × instrumentality (performance → reward) × valence (how much the person values the reward). Fairness comparison belongs to Adams' equity theory.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A branch head believes staff enjoy responsibility, can direct themselves and will seek challenging targets if given freedom. This belief corresponds to:
+A) McGregor's Theory X
+B) McGregor's Theory Y
+C) Taylor's differential piece rate
+D) Herzberg's hygiene theory
+ANS: B
+EXP: Theory Y assumes people find work natural, exercise self-direction and seek responsibility. Theory X assumes people dislike work and need close control.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: The main purpose of competency mapping in a bank is to:
+A) fix the pay scale of each grade
+B) decide the number of branches to open
+C) calculate the attrition rate
+D) identify the skills a role needs and the gaps in the person holding it
+ANS: D
+EXP: Competency mapping lists the knowledge, skills and attitudes required for a role, assesses the incumbent against them and uses the gaps to plan training, placement and career growth.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A clerk is suspected of a serious lapse. Before any major penalty is imposed, the principles of natural justice require the bank first to:
+A) issue a charge sheet and give the employee an opportunity to reply
+B) transfer the employee to another region
+C) withhold the next increment
+D) inform the police
+ANS: A
+EXP: Natural justice requires that the employee is told the charges in writing, given a fair chance to reply and be heard in an enquiry, and that the decision is reasoned. Penalties before this would be unfair.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A well-paid, secure senior manager says the job no longer lets her use her full potential and she wants to build something new. In Maslow's hierarchy, she is seeking:
+A) safety needs
+B) social needs
+C) self-actualisation
+D) physiological needs
+ANS: C
+EXP: Self-actualisation, the top of Maslow's hierarchy, is the need to realise one's full potential. Her lower needs (pay, security) are already met.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A bank identifies officers two levels below each general manager and grooms them through job rotation and mentoring so that vacancies can be filled without disruption. This is:
+A) job enlargement
+B) succession planning
+C) lateral hiring
+D) downsizing
+ANS: B
+EXP: Succession planning identifies and develops internal candidates for key posts in advance so the organisation is ready when the posts fall vacant.
+REF: CAIIB Paper 1 Module B: Human Resource Management
+
+Q: A borrower's projected current assets are ₹600 lakh and current liabilities other than bank borrowing are ₹150 lakh. Under the second method of lending (Tandon Committee), the MPBF is:
+A) ₹337.5 lakh
+B) ₹450 lakh
+C) ₹300 lakh
+D) ₹262.5 lakh
+ANS: C
+EXP: Method II: MPBF = 75% of current assets − other current liabilities = 0.75 × 600 − 150 = 450 − 150 = ₹300 lakh. (Method I would give 0.75 × (600 − 150) = ₹337.5 lakh.)
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: For the same borrower (current assets ₹600 lakh, other current liabilities ₹150 lakh), the MPBF under the first method of lending is:
+A) ₹300 lakh
+B) ₹450 lakh
+C) ₹112.5 lakh
+D) ₹337.5 lakh
+ANS: D
+EXP: Method I: working capital gap = 600 − 150 = ₹450 lakh. Borrower brings 25% of the gap; MPBF = 0.75 × 450 = ₹337.5 lakh.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: An MSE borrower projects an annual turnover of ₹8 crore. Under the turnover method (Nayak Committee), the minimum bank finance for working capital is:
+A) ₹2 crore
+B) ₹1.6 crore
+C) ₹40 lakh
+D) ₹1.2 crore
+ANS: B
+EXP: Working capital need = 25% of projected turnover = ₹2 crore. Of this, the borrower brings 5% of turnover (₹40 lakh) as margin and the bank funds 20% of turnover = 0.20 × 8 = ₹1.6 crore.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: A unit has PAT of ₹40 lakh, depreciation of ₹20 lakh and interest on term loan of ₹15 lakh. The term-loan instalment due is ₹30 lakh. Its DSCR is about:
+A) 1.33
+B) 2.50
+C) 1.67
+D) 2.00
+ANS: C
+EXP: DSCR = (PAT + depreciation + interest on term loan) ÷ (instalment + interest on term loan) = (40 + 20 + 15) ÷ (30 + 15) = 75 ÷ 45 ≈ 1.67.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: A firm has current assets of ₹300 lakh, including inventory of ₹120 lakh, and current liabilities of ₹200 lakh. Its quick ratio is:
+A) 0.90
+B) 1.50
+C) 0.60
+D) 1.20
+ANS: A
+EXP: Quick assets = 300 − 120 = ₹180 lakh. Quick ratio = 180 ÷ 200 = 0.90. (The current ratio would be 300 ÷ 200 = 1.5.)
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: A unit's fixed costs are ₹24 lakh a year. It sells its product at ₹100 per unit and the variable cost is ₹60 per unit. Break-even sales in value are:
+A) ₹40 lakh
+B) ₹24 lakh
+C) ₹96 lakh
+D) ₹60 lakh
+ANS: D
+EXP: Contribution per unit = 100 − 60 = ₹40; contribution margin ratio = 40%. Break-even units = 24,00,000 ÷ 40 = 60,000 units; break-even sales = 24 lakh ÷ 0.40 = ₹60 lakh.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: A company has total outside liabilities of ₹500 lakh and tangible net worth of ₹200 lakh. Its TOL/TNW ratio is:
+A) 0.40
+B) 2.50
+C) 3.50
+D) 1.50
+ANS: B
+EXP: TOL/TNW = 500 ÷ 200 = 2.5. A higher ratio means the business relies more on outside funds than on owners' stake.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: A term loan becomes a non-performing asset when interest or an instalment of principal remains overdue for:
+A) more than 30 days
+B) more than 60 days
+C) more than 180 days
+D) more than 90 days
+ANS: D
+EXP: Under the asset classification norms, a term loan is an NPA if interest and/or an instalment of principal remains overdue for more than 90 days.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: Which of the following is an early warning signal in a working capital account?
+A) Prompt submission of stock statements
+B) Steady rise in sales with stable margins
+C) Frequent return of cheques issued by the borrower and persistent overdrawing beyond the limit
+D) Timely payment of statutory dues
+ANS: C
+EXP: Repeated cheque returns and overdrawing beyond the sanctioned limit point to cash-flow stress and are classic early warning signals that call for closer monitoring.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: Under the Insolvency and Bankruptcy Code, 2016, the adjudicating authority for the corporate insolvency resolution process of a company is the:
+A) Debt Recovery Tribunal
+B) National Company Law Tribunal
+C) Securities Appellate Tribunal
+D) High Court
+ANS: B
+EXP: For corporate debtors the adjudicating authority is the NCLT, with appeals to the NCLAT. The DRT is the adjudicating authority for individuals and partnership firms under the Code.
+REF: CAIIB Paper 1 Module C: Credit Management
+
+Q: In a bank, the compliance function should ideally be:
+A) independent of business lines and headed by a Chief Compliance Officer with access to the Board or its Audit Committee
+B) part of the business department so that targets are met
+C) handled by external auditors only
+D) handled by each branch head without central oversight
+ANS: A
+EXP: The compliance function must be independent, with a CCO who can report to the Board or its Audit Committee. Placing it under business heads creates a conflict of interest.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: In the "three lines of defence" model, which function forms the third line?
+A) Branch operations
+B) Credit department
+C) Risk management department
+D) Internal audit
+ANS: D
+EXP: Business units are the first line, risk management and compliance the second, and internal audit, which gives independent assurance to the Board, is the third line.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: The Cadbury Committee report of 1992 on the financial aspects of corporate governance was prepared in:
+A) the United States
+B) India
+C) the United Kingdom
+D) Japan
+ANS: C
+EXP: The Cadbury Committee (chaired by Sir Adrian Cadbury) reported in the United Kingdom in 1992 and shaped governance codes worldwide.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Clause 49 of the listing agreement, the earlier governance code for listed companies in India, has been replaced by:
+A) the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015
+B) the Companies Act, 1956
+C) the Banking Regulation Act, 1949
+D) the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011
+ANS: A
+EXP: SEBI's LODR Regulations, 2015 took over and expanded the governance requirements of Clause 49 for listed entities.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Compliance risk is best described as the risk of:
+A) a fall in bond prices due to rising interest rates
+B) legal or regulatory sanctions, financial loss or reputational damage from failure to comply with laws, rules and codes
+C) borrowers failing to repay loans
+D) a mismatch between assets and liabilities
+ANS: B
+EXP: Compliance risk arises from failure to follow laws, regulations, internal policies and codes of conduct. Option A is market risk, C is credit risk and D is liquidity or interest rate risk.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Under the PMLA framework, banks must report to FIU-IND cash transactions above:
+A) ₹2 lakh
+B) ₹5 lakh
+C) ₹50 lakh
+D) ₹10 lakh
+ANS: D
+EXP: Cash transactions above ₹10 lakh (and suspicious transactions of any amount) are reported to the Financial Intelligence Unit–India.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Which board committee has the primary role of overseeing the bank's financial reporting, internal audit and the work of statutory auditors?
+A) Nomination and Remuneration Committee
+B) Stakeholders Relationship Committee
+C) Audit Committee
+D) Customer Service Committee
+ANS: C
+EXP: The Audit Committee of the Board oversees the integrity of financial statements, the internal audit and inspection function and the relationship with statutory auditors.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: An officer notices that loan files are being manipulated by a senior colleague and wants to report it confidentially without fear of victimisation. The bank mechanism meant for this is the:
+A) whistle-blower policy
+B) grievance redressal cell for customers
+C) Lok Adalat
+D) staff welfare fund
+ANS: A
+EXP: A whistle-blower (vigil) mechanism lets employees report fraud or misconduct confidentially, with protection against retaliation, usually overseen by the Audit Committee.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Which of the following is NOT one of the core principles of good corporate governance?
+A) Transparency
+B) Accountability
+C) Fairness
+D) Secrecy in related-party transactions
+ANS: D
+EXP: Good governance rests on transparency, accountability, fairness and responsibility. Related-party transactions must be disclosed, not kept secret.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance
+
+Q: Before a person is appointed as a director on the board of a bank, the bank checks the person's integrity, qualifications and track record. This is the:
+A) know-your-customer check
+B) fit and proper test
+C) credit rating
+D) stress test
+ANS: B
+EXP: The fit and proper test checks that directors and key managerial persons have the integrity, competence and record suitable for running a bank, which deposits public money.
+REF: CAIIB Paper 1 Module D: Compliance and Corporate Governance

@@ -147,6 +147,8 @@ def book_file(url):
 
 import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS, SCH_ORDER
+import finance_exams as FIN  # RBI, NABARD, SEBI, LIC, JAIIB and CAIIB (tools/finance_exams.py)
+FIN.apply_early(globals())
 from papers_official import PAPERS as _PAPERS
 for _k, (_l, _n) in _PAPERS.items():
     if _k in G: G[_k]['papers'], G[_k]['papersNote'] = list(_l), _n
@@ -294,6 +296,7 @@ FIND = [
          desc='Assistant Manager in a Regional Rural Bank.'),
 ]
 FIND += [dict(code=_k, label=_v[4], q='grad', min=_v[5], max=_v[6], desc=_v[7]) for _k, _v in PSC_NEW.items()]
+FIND += FIN.FIND
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -2349,6 +2352,7 @@ WEB_COVER.update({
   'Classroom communication and educational technology': ['Communication: Meaning, Types and Models', 'Effective and Classroom Communication; Barriers'],
   'Education policy: NEP 2020, RTE Act': ['Inclusive Education: Concept, Laws and Classroom Practice', 'Paper I Part B: Teaching Aptitude for Kerala SET']}})
 # Past-paper trend: questions per subject in Prelims GS Paper I (classification varies by a few questions between analysts)
+FIN.apply_books(globals())
 WEB_PYQ = {'upsc-prelims': dict(
     years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
     rows=[('Polity', [14, 5, 22, 15, 13, 15, 18, 11, 15, 19, 14, 11]), ('Economy', [17, 17, 18, 20, 21, 22, 14, 16, 16, 13, 18, 11]),
@@ -2876,6 +2880,7 @@ def build_levels():
 
 # ---------------------------------------------------------------- CAREER & EXAM FINDER
 from finder_rules import ROUTES as FR_ROUTES, STUDY as FR_STUDY, INTERESTS as FR_INT, COURSES as FR_COURSES
+FR_ROUTES += FIN.ROUTES
 FINDER = '/eligibility-checker/'
 
 
@@ -3325,7 +3330,7 @@ def build_search():
         full = (G.get(k) or {}).get('full') or (ENT[k]['full'] if k in ENT else '')
         extra = {'CGL': 'combined graduate level', 'CHSL': '10+2 ldc deo', 'MTS': 'multi tasking havaldar', 'GD': 'constable general duty capf', 'NTPC': 'railway non technical', 'GRPD': 'railway level 1',
                  'ALP': 'loco pilot railway', 'UPSC': 'ias ips civil services', 'CAPF': 'assistant commandant central armed police forces bsf crpf cisf itbp ssb', 'NEET': 'mbbs medical doctor', 'JEEM': 'engineering btech nit iit', 'JEEA': 'iit engineering', 'CUET': 'du bhu university admission',
-                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH}.get(k, '')
+                 'CLAT': 'law nlu llb', 'CAT': 'mba iim', 'GATE': 'mtech psu', 'UGCNET': 'lecturer jrf assistant professor', 'NEETPG': 'md ms', 'CSIRNET': 'jrf science', 'CTET': 'teacher', 'KTET': 'kerala tet teacher eligibility lp up hs lpst upst hst category 1 2 3 4 pareeksha bhavan', 'KSET': 'kerala set state eligibility test hsst higher secondary teacher lbs centre','KLDC': 'kerala clerk', 'TNG4': 'tamil nadu group iv', 'BPSC': 'bihar psc 72nd cce sdm dsp deputy collector', 'ESE': 'ies indian engineering services ese engineer cpwd group a', 'UPPET': 'up pet uttar pradesh preliminary eligibility test group c', 'KLSI': 'kerala psc si sub inspector police trainee armed police sub inspector mains 448/2025 446/2025 bns bnss bsa it act cyber crime psychology', 'KLDEG': 'kerala psc degree level prelims mains assistant company board corporation university assistant secretariat assistant kerala administrative tribunal 382/2025 269/2025', 'MPSCC': 'mpsc group c gat k combined prelims maharashtra tax assistant clerk typist excise sub inspector', 'RJCET': 'rajasthan cet graduation level rssb rsmssb common eligibility test patwari gram sevak', 'MPPC': 'mp police constable madhya pradesh mpesb esb gd sipahi', 'RPAPO': 'rajasthan apo assistant prosecution officer rpsc law llb bns bnss bsa', 'UPTGT': 'up tgt upessc trained graduate teacher assistant teacher lt grade secondary school b.ed', 'UPAUD': 'upsssc auditor assistant accountant lekha parikshak sahayak lekhakar commerce b.com', 'UPPC': 'uttar pradesh police', 'MPPSC': 'mppsc mp psc madhya pradesh state service exam sse rajya seva pariksha deputy collector dsp naib tehsildar gat', **PSC_SEARCH, **FIN.SEARCH}.get(k, '')
         alias[SLUG[k]] = f'{full} {extra} {k}'.lower()
     rows = []
     for pth, (t, dsc) in SEARCH_IDX.items():
@@ -4250,6 +4255,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
         setting=f'Set to the {SHORT[_c]} pattern ({_b["stage"]}): {_nq} questions in {_b["mins"]} minutes. Negative marking: {_b["neg"] or "as per the official notice"}. '
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
+MOCKS += FIN.MOCKS
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
