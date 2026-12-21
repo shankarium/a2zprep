@@ -1473,11 +1473,15 @@ def build_home():
       'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
       'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
       'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.d?\'<p class="mx-w">Next: \'+esc(x.w)+" <b>("+n+")</b></p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
+    _pm = [k for k in ['NTPC', 'CGL', 'IBPSCL', 'GD', 'KLDEG', 'CHSL', 'GRPD', 'UPPC', 'CTET', 'BPSC', 'SBICL', 'NDA'] if k in MOCK_OF][:10]
+    POP_MOCKS = ''.join(f'<a class="sbar-i" href="{MOCK_OF[k]}"><b>{SHORT[k]}</b><span>Free full mock · timed</span></a>' for k in _pm)
     goals = [
         ('job', '💼', 'A government job', 'SSC, Railways, Banks, Police, Teaching',
          tiles(['CGL', 'NTPC', 'IBPSPO', 'GD', 'CHSL', 'CTET']) + '<p class="gmore"><a href="/exams/">All job exams →</a> <a href="/eligibility-checker/">Which exams can I apply for? →</a></p>'),
         ('ent', '🎓', 'An entrance exam', 'NEET, JEE, CUET, CLAT, CAT',
          tiles(['NEET', 'JEEM', 'CUET', 'CLAT', 'CAT', 'GATE']) + f'<p class="gmore"><a href="{ENT_HUB}">After 12th →</a> <a href="{ENT_HUB_PG}">After graduation →</a></p>'),
+        ('psc', '🏛️', 'A State PSC exam', 'Kerala, TN, UP, MP, Bihar, Rajasthan',
+         tiles(['KLDEG', 'KLDC', 'TNG4', 'BPSC', 'UPPCS', 'MPPSC', 'RAS', 'MPSCC']) + '<p class="gmore"><a href="/state-psc/">All State PSC exams by state →</a> <a href="/current-affairs/states/">State current affairs →</a></p>'),
         ('sch', '🎒', 'Class 1 to 12', 'School: 1–5 · 6–10 · 11–12',
          '<h3 class="gsub">Class 1 to 5</h3><div class="gtiles"><div class="gtile"><a class="gt-name" href="/kids/">Maths and Science games</a><span class="gt-when">Levels adapt to each child</span></div></div>'
          '<h3 class="gsub">Class 6 to 10 <small class="muted">· Maths and Science</small></h3><div class="gchips">' + ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live) + '</div><p class="gmore"><a href="/school/class-10/board-exam/">Class 10 board exam revision →</a></p>'
@@ -1486,7 +1490,7 @@ def build_home():
     gbtns = ''.join(f'<a class="gbtn" href="#g-{g}" data-goal="{g}"><span class="gi" aria-hidden="true">{ic}</span><b>{t}</b><small>{d}</small></a>' for g, ic, t, d, _ in goals) + '<a class="gbtn gbtn-rep" href="/my-report/#skill-check"><span class="gi" aria-hidden="true">🧭</span><b>Not sure what to study?</b><small>Quick 10-question check or detailed 50-question test</small></a>'
     gpanels = ''.join(f'<div class="gpanel" id="g-{g}" data-panel="{g}"><h2>{t}: start here</h2>{c}</div>' for g, ic, t, d, c in goals)
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
-<p class="eyebrow">Free for every student, from <span class="web-only">Class 1</span><span class="app-only">school</span> to your first job</p>
+<p class="eyebrow">India's free competitive exam preparation platform · Class 1 to your first job</p>
 <h1>What are you <em>preparing for</em>?</h1>
 <p class="hsub">Pick one and we'll show you where to start.</p>
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
@@ -1495,9 +1499,12 @@ def build_home():
 <section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
 <a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
 <a class="tcard" href="{CA_LATEST}"><b>📰 Current affairs</b><span>Latest: {CA_LATEST_D}</span></a>
+<a class="tcard" href="/question-of-the-day/"><b>❓ Question of the day</b><span>One question, full explanation, keep your streak</span></a>
+<a class="tcard" href="/weekly-challenge/"><b>🏆 Weekly mock challenge</b><span>This week's full timed test</span></a>
 <a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
 {WEEK_CARDS}</div></div></section>{MYEX_JS}
 {home_highlight()}
+<section class="popmock"><div class="wrap"><h2 class="sech">Popular free mock tests</h2><div class="sbar">{POP_MOCKS}</div><p class="small"><a href="/mock-tests/">All {nm} free mock tests →</a></p></div></section>
 <section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
 
 
@@ -1512,7 +1519,7 @@ def build_home():
 <script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
-    write('/', page('/', 'A2Z Prep – Free Mock Tests and Notes: Govt, Entrance and School Exams',
+    write('/', page('/', "A2Z Prep – India's Free Exam Preparation: Mock Tests, Notes, Current Affairs",
                     'Free mock tests, notes and practice for govt and bank jobs (SSC, Railway, Bank, UPSC, State), entrance exams (NEET, JEE, CUET, CAT, GATE) and Class 1–12.',
                     body, jsonld=ld, nav='/'))
 
@@ -1621,6 +1628,28 @@ def upbox(k):
     return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2>{cd}<ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
 
 
+def start_bar(k):
+    """The first thing on an exam page: everything a student can do for this exam, in one row."""
+    slug = SLUG[k]
+    items = []
+    if k in MOCK_OF: items.append((MOCK_OF[k], 'Free mock test', 'Timed, with answers'))
+    if qcount(k): items.append((prac_url(k), 'Practice questions', f'{qcount(k)} with explanations'))
+    items.append((f'/{slug}/syllabus/', 'Syllabus and pattern', 'Topic-wise, with weightage'))
+    if k in BOOKS: items.append((BOOKS[k], 'Study notes', 'Read online, free'))
+    if k in NEWS: items.append((news_url(k, 'admit-card'), 'Admit card and result', 'Status from the official site'))
+    elif k in UPD: items.append((f'/{slug}/{UPD_SLUG}/', 'Admit card and result', 'Status from the official site'))
+    items.append(('/current-affairs/', 'Current affairs', 'Daily, with a quiz'))
+    cards = ''.join(f'<a class="sbar-i" href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in items)
+    return f'<nav class="sbar" aria-label="Prepare for {SHORT[k]}">{cards}</nav>'
+
+
+def author_line(k):
+    d = _dt.date.fromisoformat(CHECKED.get(k, UPDATED_ISO))
+    return (f'<div class="byline"><span><b>Prepared by the A2Z Prep team</b> · Dr Kavya M J (MDS) and Shankar M S (MBA, IIM Bangalore)</span>'
+            f'<span>Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> against the official notification · '
+            f'<a href="#sources">Sources</a> · <a href="/about/#how-we-check">How we check</a></span></div>')
+
+
 def build_guides():
     for k in ORDER:
         g, slug = G[k], SLUG[k]
@@ -1637,9 +1666,9 @@ def build_guides():
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         body = f'''<section style="padding-bottom:0"><div class="wrap">
 <p class="eyebrow">{e(g['body'])}</p>
-<h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
+<h1>{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Syllabus, Mock Test, Salary and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-{checked_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
+{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
@@ -1669,9 +1698,9 @@ def build_guides():
 <p class="muted small" style="margin-top:12px">{qcount(k)} practice questions for {SHORT[k]}, by subject:</p><div class="chips" style="margin-top:8px">{subj_links}</div>{exam_topic_chips(k)}</div>
 <div class="panel"><h2 style="font-size:1.1rem">Official information</h2><dl class="list" style="margin-top:8px">
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
-<p class="muted small" style="margin-top:10px">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
+<p class="muted small" style="margin-top:10px" id="sources">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
 </aside></div></div></section>'''
-        title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
+        title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Syllabus, Free Mock Test, Eligibility, Salary | A2Z Prep'
         desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (f'/{slug}/', SHORT[k])],
@@ -2750,7 +2779,7 @@ def build_practice():
 {SCORE}
 {short_tests_panel(k)}{exam_topic_panel(k)}
 </div></section>'''
-        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
+        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} {yr} Practice Questions: Free Topic-wise Tests with Solutions | A2Z Prep',
                                 f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
                                 body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (prac_url(k), SHORT[k])], nav='/practice/'))
     blocks = ''
@@ -3154,6 +3183,31 @@ def ent_cat():
 
 def num_or_dash(v):
     return '—' if v is None else num(v)
+
+
+def build_psc_hub():
+    """State PSC exams in one place, grouped by state: each with its next date, mock test and practice."""
+    rows, n = '', 0
+    for st in sorted(STATE_PAGES):
+        ks = [k for k in SLUG if STATE_OF.get(k) == st and k in G and re.search(r'Public Service Commission|PSC|Service Selection|Subordinate Services', G[k].get('body', '') + ' ' + G[k].get('full', ''))]
+        if not ks: continue
+        n += len(ks)
+        items = ''
+        for k in ks:
+            nxt = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
+            nd = f'<span class="small muted"> · next: {e(nxt[0]["ev"])} {e(_dnice(nxt[0]["d"]))}</span>' if nxt and nxt[0].get('ev') else ''
+            links = (f' <a class="small" href="{MOCK_OF[k]}">Mock test</a>' if k in MOCK_OF else '') + (f' · <a class="small" href="{prac_url(k)}">Practice</a>' if qcount(k) else '') + f' · <a class="small" href="/{SLUG[k]}/syllabus/">Syllabus</a>'
+            items += f'<li><a href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b></a>{nd}<br>{links}</li>'
+        rows += f'<div class="panel"><h2><a href="{STATE_PAGES[st]}">{e(st)}</a></h2><ul class="clean stack-sm" style="margin-top:8px">{items}</ul><p class="small" style="margin-top:8px"><a href="{STATE_PAGES[st]}">All {e(st)} government exams →</a></p></div>'
+    body = f'''<section><div class="wrap"><p class="eyebrow">State exams</p><h1>State PSC Exams 2026–27: Syllabus, Mock Tests and Dates by State</h1>
+<p class="lead">{n} state public service commission and state selection board exams, grouped by state. Each has a free guide, syllabus, practice questions and, where ready, a full timed mock test. Dates come only from the official commission websites.</p>
+<div class="panel"><h2>Common to every State PSC</h2><p style="margin-top:6px">Most state exams share a general studies core: Indian history and national movement, geography, polity, economy, science and current affairs. Practise that core once, then add your state's own history, geography and culture.</p>
+<div class="btns" style="margin-top:10px"><a class="btn" href="/practice/">General studies practice</a><a class="btn ghost" href="/current-affairs/states/">State current affairs</a><a class="btn ghost" href="/question-of-the-day/">Question of the day</a></div></div>
+<div class="grid2">{rows}</div>
+</div></section>'''
+    write('/state-psc/', page('/state-psc/', 'State PSC Exams 2026–27: Syllabus, Free Mock Tests, Dates by State | A2Z Prep',
+          f'Free preparation for {n} State PSC and state selection board exams: Kerala, Tamil Nadu, Karnataka, UP, MP, Bihar, Rajasthan, Maharashtra and more, with syllabus, mock tests and official dates.',
+          body, crumbs=[('/', 'Home'), (STATE_HUB, 'State exams'), ('/state-psc/', 'State PSC')], nav=STATE_HUB))
 
 
 def build_entrance():
@@ -4415,6 +4469,56 @@ def build_daily():
                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), ('/daily-quiz/', 'Daily quiz')], nav='/practice/'))
 
 
+def build_challenges():
+    """Question of the day (one question, same for everyone, from the daily pool) and the weekly mock challenge (one full mock per week)."""
+    qotd = '''<section><div class="wrap" style="max-width:760px">
+<p class="eyebrow">Daily practice</p><h1>Question of the Day</h1>
+<p class="lead">One new question every day for government job exams, with a full explanation. Everyone gets the same question today; a new one comes at midnight (India time).</p>
+<div class="qd panel" id="qd"><p class="muted">Loading today's question…</p></div>
+<noscript><p>This needs JavaScript. You can still use the <a href="/practice/">practice questions</a>.</p></noscript>
+<div class="panel"><h2>Want more?</h2><div class="btns" style="margin-top:8px"><a class="btn" href="/daily-quiz/">Take today's 10-question quiz</a><a class="btn ghost" href="/weekly-challenge/">This week's mock challenge</a><a class="btn ghost" href="/current-affairs/">Today's current affairs</a></div></div>
+</div></section>
+<script>
+(function(){var el=document.getElementById('qd');var IST=new Date(Date.now()+330*60000);var day=Math.floor(IST.getTime()/864e5);
+var K='a2z-qd';function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('/assets/daily.json').then(function(r){return r.json()}).then(function(P){var i=(day*7919+13)%P.length,q=P[i],st=ld();
+var L='ABCD',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+esc(q[1])+'</b></p><div class="qd-o">';
+q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+esc(o)+'</button>'});
+h+='</div><div class="qd-x" hidden></div>';el.innerHTML=h;
+function show(j){var bs=el.querySelectorAll('.qd-b');bs.forEach(function(b,k){b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('no')});
+var x=el.querySelector('.qd-x');x.hidden=false;var right=j==q[3];
+var streak=st.s||0;if(st.d!==day){streak=(st.d===day-1&&st.r)?streak+(right?1:0):(right?1:0);st={d:day,j:j,r:right,s:streak};sv(st)}
+var msg=(right?'<b>Correct!</b>':'<b>Not quite.</b> The answer is '+L[q[3]]+'.')+' '+esc(q[4]||'');
+var share='Can you answer today’s exam question? '+location.origin+'/question-of-the-day/';
+x.innerHTML='<p>'+msg+'</p><p class="small">Your streak: <b>'+st.s+'</b> day'+(st.s==1?'':'s')+' in a row</p><div class="btns"><a class="btn" href="'+q[6]+'">More '+esc(q[5])+' practice</a><a class="btn ghost" href="https://wa.me/?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Share on WhatsApp</a></div>'}
+if(st.d===day&&st.j!=null)show(st.j);
+el.addEventListener('click',function(ev){var b=ev.target.closest('.qd-b');if(b&&!b.disabled)show(+b.dataset.j)})
+}).catch(function(){el.innerHTML='<p>Could not load today’s question. <a href="/daily-quiz/">Try the daily quiz</a>.</p>'})})();
+</script>'''
+    write('/question-of-the-day/', page('/question-of-the-day/', 'Question of the Day for Govt Exams (Free, with Explanation) | A2Z Prep',
+          'One free exam question every day for SSC, railway, bank and state exams, with a full explanation, daily streak and links to more practice.',
+          qotd, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), ('/question-of-the-day/', 'Question of the day')], nav='/practice/'))
+    ms = [m for m in MOCKS if m.get('slug') and 'mock test' in m['title'].lower()]
+    pick = [[f'/mock-tests/{m["slug"]}/', m['title'], m.get('mins', '')] for m in ms]
+    pick = [x for x in pick if os.path.exists(os.path.join(ROOT, x[0].strip('/'), 'index.html'))]
+    data = json.dumps(pick, ensure_ascii=False).replace('<', '\\u003c')
+    wk = '''<section><div class="wrap" style="max-width:760px">
+<p class="eyebrow">Weekly challenge</p><h1>Weekly Mock Test Challenge</h1>
+<p class="lead">Every week we pick one full, timed mock test for everyone. Take it any day this week, see your score and topic-wise analysis, and compare with your earlier attempts. A new challenge starts every Monday.</p>
+<div class="panel" id="wk"><p class="muted">Loading this week's challenge…</p></div>
+<div class="panel"><h2>How it works</h2><ol class="clean" style="margin-top:8px"><li>Start the mock when you have the full time free. The timer runs like the real exam.</li><li>Submit to see your score, negative marking and the topics you got wrong.</li><li>Use "Fix these topics" after the test to practise only your weak areas.</li></ol></div>
+<p class="small"><a href="/mock-tests/">All free mock tests →</a></p>
+</div></section>
+<script>
+(function(){var M=''' + data + r''';var IST=new Date(Date.now()+330*60000);var w=Math.floor((IST.getTime()/864e5+3)/7);var m=M[(w*37)%M.length];var nx=M[((w+1)*37)%M.length];
+var end=new Date((w*7+4)*864e5);document.getElementById('wk').innerHTML='<h2>This week: '+m[1].replace(/</g,'&lt;')+'</h2><p class="small muted">'+(m[2]?m[2]+' minutes · ':'')+'open until Sunday night</p><div class="btns" style="margin-top:10px"><a class="btn" href="'+m[0]+'">Start this week’s challenge</a></div><p class="small" style="margin-top:10px">Next week: '+nx[1].replace(/</g,'&lt;')+'</p>'})();
+</script>'''
+    write('/weekly-challenge/', page('/weekly-challenge/', 'Weekly Free Mock Test Challenge with Analysis | A2Z Prep',
+          'One free full-length mock test every week for government and entrance exams, with score, negative marking and topic-wise analysis.',
+          wk, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), ('/weekly-challenge/', 'Weekly challenge')], nav='/mock-tests/'))
+
+
 def _mhtml(x):
     """Escape mock text but keep a few layout tags written in the pool files (line breaks, simple tables, emphasis)."""
     x = re.sub(r'&lt;(/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;', r'<\1>', e(x))
@@ -4586,7 +4690,7 @@ def evt_paths(k):
         if not stg: continue
         years = [int(y) for st in stg for y in re.findall(r'\b(202[5-9])\b', st[0] + ' ' + st[1])]
         yr = max(years) if years else int(TODAY_ISO[:4])
-        out.append((f'/{SLUG[k]}/{kind}-{yr}/', f'{label} {yr}'))
+        out.append((news_url(k, kind) if k in NEWS else f'/{SLUG[k]}/{kind}-{yr}/', f'{label} {yr}'))
     return out
 
 def build_events():
@@ -4603,6 +4707,11 @@ def build_events():
             years = [int(y) for st in stg for y in re.findall(r'\b(202[5-9])\b', st[0] + ' ' + st[1])]
             yr = max(years) if years else int(TODAY_ISO[:4])
             path = f'/{SLUG[k]}/{kind}-{yr}/'
+            if k in NEWS:  # an older stage page already covers this: send visitors and search engines there
+                to = news_url(k, kind)
+                write(path, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{SHORT[k]} {label} {yr}</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>Moved: <a href="{to}">{SHORT[k]} {label} {yr}</a></p></body></html>')
+                EVT_PAGES.setdefault(k, []).append((to, f'{label} {yr}'))
+                continue
             EVT_PAGES.setdefault(k, []).append((path, f'{label} {yr}'))
             name = SHORT[k]
             out = [st for st in stg if st[2] == 'done']; nxt = [st for st in stg if st[2] != 'done']
@@ -5378,6 +5487,9 @@ sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>""
                                 body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))
 
 
+CA_TOPIC_NAV = ['']
+
+
 def build_ca():
     """Current affairs: hub (latest day + quiz), one page per day, one round-up page per month. Data: tools/current_affairs.json."""
     ca = json.load(open(os.path.join(TOOLS, 'current_affairs.json'), encoding='utf-8'))
@@ -5466,6 +5578,32 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
         write(p, page(p, f'Current Affairs {mname(k)}: Monthly Round-up with Quiz | A2Z Prep',
                       f'Monthly current affairs for {mname(k)}: all exam-relevant news on appointments, awards, sports, economy, schemes, reports and important days, grouped by topic, with sources and a revision quiz.',
                       body, crumbs=[('/', 'Home'), (H, 'Current affairs'), (p, mname(k))], nav=H))
+    # one page per topic (national, international, economy, science, states, sports), all days, newest first
+    TOPICS = [('national', 'National', 'National Current Affairs', ['Polity', 'Schemes', 'Appointments', 'Awards', 'Important days', 'Internal security', 'Obituaries']),
+              ('international', 'International', 'International Current Affairs', ['Summits and international']),
+              ('economy-banking', 'Economy and banking', 'Economy and Banking Current Affairs', ['Economy', 'Reports and rankings']),
+              ('science-technology', 'Science and technology', 'Science, Technology and Defence Current Affairs', ['Science and defence', 'Environment']),
+              ('states', 'States', 'State-wise Current Affairs', ['States']),
+              ('sports', 'Sports', 'Sports Current Affairs', ['Sports'])]
+    tnav = ''.join(f'<a href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)
+    CA_TOPIC_NAV[0] = tnav
+    for sl, short, h1, cs in TOPICS:
+        its = [(d['date'], it) for d in days for it in d['items'] if it['cat'] in cs]
+        if not its: continue
+        p = f'{H}{sl}/'
+        lis = ''.join(f'<li class="ca"><span class="cacat">{e(dlong(iso))} · {e(it["cat"])}</span>{ca_for(it)}<p>{e(it["text"])}{src(it)} <a class="small" href="{dpath(iso)}">Full day →</a></p></li>' for iso, it in its)
+        others = ''.join(f'<a href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS if t[0] != sl)
+        body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs by topic</p><h1>{e(h1)} {e(mname(mkey(days[0]['date'])))}</h1>
+<p class="lead">{len(its)} {e(short.lower())} news items for SSC, Railway, Bank, Defence, UPSC and State PSC exams, newest first, each with its official or reputable source. Updated with every new day of current affairs.</p>
+<p class="updated">Latest item: {e(dlong(its[0][0]))}</p>
+<nav class="ctoc" aria-label="Other topics">{others}<a href="{mpath(mkey(days[0]['date']))}">Monthly round-up</a></nav>
+<ul class="cal">{lis}</ul>
+<div class="panel"><h2>Test yourself</h2><div class="btns" style="margin-top:8px"><a class="btn" href="{dpath(days[0]['date'])}#quiz">Today's current affairs quiz</a><a class="btn ghost" href="{mpath(mkey(days[0]['date']))}#quiz">{e(mname(mkey(days[0]['date'])))} revision quiz</a><a class="btn ghost" href="/question-of-the-day/">Question of the day</a></div></div>
+<div data-share="{e(h1)} for govt exams, with sources: https://www.a2zprep.in{p}" data-lead="Share with your study group."></div>
+</div></section>"""
+        write(p, page(p, f'{h1} {mname(mkey(days[0]["date"]))} for Govt Exams | A2Z Prep',
+                      f'{h1} for SSC, Railway, Bank, UPSC and State PSC exams: {len(its)} news items, newest first, with sources and quizzes.',
+                      body, crumbs=[('/', 'Home'), (H, 'Current affairs'), (p, short)], nav=H))
     # hub
     latest = days[0]
     lq = latest.get('quiz', [])
@@ -5498,6 +5636,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     body = f"""<section><div class="wrap"><p class="eyebrow">Current affairs</p><h1>Daily Current Affairs for Government Exams</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Past two weeks</a><a href="#months">Monthly round-ups</a></nav>
+<div class="panel"><h2>Current affairs by topic</h2><nav class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{''.join(f'<a class="chip" href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)}<a class="chip" href="/question-of-the-day/">Question of the day</a><a class="chip" href="/daily-quiz/">Daily quiz</a></nav></div>
 <p class="updated">News up to <time datetime="{latest["date"]}">{e(dlong(latest["date"]))}</time></p>
 <h2 id="latest">Latest news: {e(dlong(latest["date"]))}</h2><ul class="cal">{cats(latest)}</ul>
 <p><a href="{dpath(latest["date"])}">Open {e(dlong(latest["date"]))} as its own page →</a></p>
@@ -5942,7 +6081,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
