@@ -1344,8 +1344,8 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
-    ('2026-12-20', 'SOF maths and science olympiads: practice tests for Classes 1–10', '/sof-imo-maths-olympiad/'),
-    ('2026-12-20', 'CAT, CMAT and MAT full mock tests, and 160 new CAT practice questions', '/mock-tests/cat-2027-mock-test-1/'),
+    ('2026-12-21', 'SOF maths and science olympiads: practice tests for Classes 1–10', '/sof-imo-maths-olympiad/'),
+    ('2026-12-21', 'CAT, CMAT and MAT full mock tests, and 160 new CAT practice questions', '/mock-tests/cat-2027-mock-test-1/'),
     ('2026-12-20', 'NEET MDS, INI-CET and FMGE: new pages and full mocks; NEET PG mock and notes', '/neet-mds/'),
     ('2026-12-20', 'AIIMS NORCET nursing officer: notes, practice and Stage I mock', '/aiims-norcet/'),
     ('2026-12-20', 'SSC JE Paper 2 mocks for civil, electrical and mechanical', '/ssc-je/'),
