@@ -1523,7 +1523,7 @@ def build_home():
 <script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
-    write('/', page('/', "A2Z Prep – India's Free Exam Preparation: Mock Tests, Notes, Current Affairs",
+    write('/', page('/', 'A2Z Prep – Free Mock Tests and Notes: Govt, Entrance and School Exams',
                     'Free mock tests, notes and practice for govt and bank jobs (SSC, Railway, Bank, UPSC, State), entrance exams (NEET, JEE, CUET, CAT, GATE) and Class 1–12.',
                     body, jsonld=ld, nav='/'))
 
@@ -1670,7 +1670,7 @@ def build_guides():
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         body = f'''<section style="padding-bottom:0"><div class="wrap">
 <p class="eyebrow">{e(g['body'])}</p>
-<h1>{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Syllabus, Mock Test, Salary and Career Path</h1>
+<h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
 {start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
@@ -1704,7 +1704,7 @@ def build_guides():
 <div><dt>Conducted by</dt><dd>{e(g['body'])}</dd></div><div><dt>How often</dt><dd>{e(g['freq'])}</dd></div><div><dt>Official website</dt><dd class="num">{e(g['site'])}</dd></div></dl>
 <p class="muted small" style="margin-top:10px" id="sources">Sources used for this guide:</p><ul class="srcs">{srcs}</ul></div>
 </aside></div></div></section>'''
-        title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Syllabus, Free Mock Test, Eligibility, Salary | A2Z Prep'
+        title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
         desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (f'/{slug}/', SHORT[k])],
@@ -2818,7 +2818,7 @@ def build_practice():
 {SCORE}
 {short_tests_panel(k)}{exam_topic_panel(k)}
 </div></section>'''
-        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} {yr} Practice Questions: Free Topic-wise Tests with Solutions | A2Z Prep',
+        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
                                 f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
                                 body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (prac_url(k), SHORT[k])], nav='/practice/'))
     blocks = ''
@@ -5709,7 +5709,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
 {('<h2>Monthly digests from the study notes</h2><p class="muted">The most exam-relevant facts of each month, in short. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a>.</p>' + mon) if mon else ''}
 <div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
 </div></section>"""
-    write(H, page(H, f'Current Affairs Today ({_TODAY_LONG}): Latest News and Quiz for SSC, Railway, Bank, UPSC',
+    write(H, page(H, 'Daily Current Affairs for SSC, Railway, Bank Exams, with Quiz | A2Z Prep',
                   'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a daily quiz and monthly round-ups.',
                   body, crumbs=[('/', 'Home'), (H, 'Current affairs')], nav=H))
 
@@ -6158,5 +6158,5 @@ if __name__ == '__main__':
     build_meta()
     mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
     import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use
-    import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS, _T0))
+    import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS, _T0, PAGES))
     print(f'Built {len(PAGES)} pages')

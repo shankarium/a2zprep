@@ -27,13 +27,17 @@ def _forward(root, f, files):
                                          f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>')
 
 
-def run(root, tools, t0=None):
+def run(root, tools, t0=None, pages=None):
     today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
     files = {}
     for f in glob.glob(os.path.join(root, '**', 'index.html'), recursive=True):
         if os.sep + 'node_modules' + os.sep in f or os.sep + '.git' + os.sep in f:
             continue
         files[_path(root, f)] = f
+    # the tools/ folder holds source templates as well as a few built pages: only treat built pages there as pages
+    if pages is not None:
+        built = set(pages)
+        files = {p: f for p, f in files.items() if not p.startswith('/tools/') or p in built}
     if t0:
         stale = [f for f in files.values() if os.path.getmtime(f) < t0]
         live = {p for p, f in files.items() if os.path.getmtime(f) >= t0}
@@ -67,7 +71,8 @@ def run(root, tools, t0=None):
                         changed[p] = f'{b2} ({ph})'
     for p, t in titles.items():
         cur = changed.get(p, html.unescape(t))
-        if len(cur) > 65 and cur.endswith(SUFFIX):
+        keep = p == '/' or p == '/current-affairs/' or p.count('/') == 2 or p.endswith('/practice/')  # titles restored to their 19 Dec wording
+        if len(cur) > 65 and cur.endswith(SUFFIX) and not keep:
             cur = cur[:-len(SUFFIX)]
         if cur != html.unescape(t):
             changed[p] = cur
