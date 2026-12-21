@@ -2722,6 +2722,9 @@ def _psc_shared(q):
     return len(_psc_qtext.get(q['q'].strip().lower(), ())) > 1
 
 
+PRAC_CAP = 10
+
+
 def build_practice():
     groups = [('Government job exams', ORDER), ('Entrance exams after 12th', ENT_ORDER), ('Exams after graduation', PG_ORDER), ('School entrance exams and olympiads', SCH_ORDER)]
     for k in ALLX:
@@ -2758,7 +2761,9 @@ def build_practice():
             for t, v in tp.items():
                 tsl = {TOPIC_OF_Q.get(x['id']) for x in v}
                 tl = f' <a class="tlink" href="{TOPIC[next(iter(tsl))]["url"]}">All {e(TOPIC[next(iter(tsl))]["name"])} questions →</a>' if len(tsl) == 1 and None not in tsl else ''
-                inner += f'<h3 class="ptopic">{e(t)}{tl}</h3><div class="stack">{render_questions(v, n)}</div>'
+                cap = len(v) > PRAC_CAP  # long topic: show 10 at first (they change daily), the rest one tap away; keeps phones fast
+                more = f' <button type="button" class="btn ghost morebtn" data-st="st{n}">Show all {len(v)}</button>' if cap else ''
+                inner += f'<h3 class="ptopic">{e(t)}{tl}{more}</h3><div class="stack{" cap" if cap else ""}" id="st{n}">{render_questions(v, n)}</div>'
                 n += len(v)
             note = (f'<p class="muted small" style="margin-top:4px">These general studies questions also appear on our other state civil services pages '
                     f'(UPPSC, RPSC, MPSC, TNPSC, Kerala PSC, KPSC, WBPSC, APPSC and BPSC). If you have already done them for another state, skip ahead.</p>'
@@ -6102,4 +6107,5 @@ if __name__ == '__main__':
     build_meta()
     mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
     import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use
+    import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS))
     print(f'Built {len(PAGES)} pages')

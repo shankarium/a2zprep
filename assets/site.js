@@ -623,3 +623,5 @@ function b(c,t,lab,d){var x=document.createElement('button');x.type='button';x.c
 b('l','‹','Scroll left',-1);b('r','›','More',1);
 function up(){var m=n.scrollWidth-n.clientWidth;w.classList.toggle('more-r',m>4&&n.scrollLeft<m-4);w.classList.toggle('more-l',n.scrollLeft>4)}
 n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();setTimeout(up,400)})})();
+/* Practice pages: long topics show 10 questions first; one tap shows the rest */
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.morebtn');if(!b)return;var s=document.getElementById(b.getAttribute('data-st'));if(s){s.classList.remove('cap');b.remove()}})})();
