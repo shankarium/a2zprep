@@ -143,6 +143,8 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
 WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
+import notes_x3 as _N3
+WEBBOOK_OF.update(_N3.WEBBOOK_OF)
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
 
@@ -2401,7 +2403,12 @@ READER += EM.READER_NEW
 WEBBOOKS += EM.WEBBOOKS_NEW
 WEB_PARTS.update(EM.WEB_PARTS_NEW)
 WEB_SCOPE.update(EM.WEB_SCOPE_NEW)
+READER += _N3.READER
+WEBBOOKS += _N3.WEBBOOKS
+WEB_PARTS.update(_N3.WEB_PARTS)
+WEB_SCOPE.update(_N3.WEB_SCOPE)
 WEB_COVER.update(EM.WEB_COVER_NEW)
+WEB_COVER.update(_N3.WEB_COVER)
 WEB_SCOPE['cuet-pg'] = 'CUET PG papers COQP11 (General), COQP12 (Management), LAQP01 (English), COQP08 (Commerce), SCQP19 (Mathematics) and SCQP09 (Computer Science)'
 WEB_COVER.update({'GATE': {
     'Verbal aptitude': ['GATE GA: Grammar and Usage', 'GATE GA: Vocabulary, Idioms and Word Relations', 'GATE GA: Reading Comprehension and Narrative Sequencing'],

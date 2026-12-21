@@ -240,7 +240,7 @@ HR = [
  ('Haryana GK', 'Which river flows along the eastern boundary of Haryana?', 'Yamuna', ['Ghaggar', 'Sutlej', 'Beas'], 'The Yamuna separates Haryana from Uttar Pradesh.'),
  ('Haryana GK', 'Which seasonal river flows through Haryana and is often linked with the ancient Saraswati?', 'Ghaggar', ['Chambal', 'Gomti', 'Betwa'], 'The Ghaggar flows from the Shivaliks through Haryana into Rajasthan.'),
  ('Haryana GK', 'Sultanpur National Park, known for migratory birds, is in which district?', 'Gurugram', ['Hisar', 'Sirsa', 'Karnal'], 'Sultanpur National Park lies in Gurugram district.'),
- ('Haryana GK', 'The Harappan site of Rakhigarhi is in which district of Haryana?', 'Hisar', ['Panipat', 'Ambala', 'Faridabad'], 'Rakhigarhi, one of the largest Harappan sites, is in Hisar district.'),
+ ('Haryana GK', 'Rakhigarhi, one of the largest Harappan sites, is in which state?', 'Haryana', ['Punjab', 'Rajasthan', 'Gujarat'], 'Rakhigarhi lies in Haryana (long counted in Hisar district; the new Hansi district was notified in December 2025).'),
  ('Haryana GK', 'Which folk dance is associated with Haryana?', 'Phag', ['Bhangra', 'Garba', 'Bihu'], 'Phag, Ghoomar (Haryanvi), Loor and Dhamal are Haryana folk dances; Bhangra is Punjabi.'),
  ('Haryana GK', 'The Surajkund International Crafts Mela is held every year in:', 'Faridabad', ['Panchkula', 'Sonipat', 'Rewari'], 'Surajkund is in Faridabad district; the mela is held in February.'),
  ('Haryana GK', 'How many seats does Haryana have in the Lok Sabha?', '10', ['5', '13', '14'], 'Haryana elects 10 members to the Lok Sabha.'),
