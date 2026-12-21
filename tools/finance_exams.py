@@ -598,3 +598,100 @@ MOCKS = [
                    ('Economic and Social Issues', 'nab_esi', 1, 0, None), ('Agriculture and Rural Development', 'nab_ard', 1, 0, None)],
          setting=_NAB_1, qual=None),
 ]
+
+
+# ------------------------------------------------------------------ audit fill-ins (21 Dec 2026): papers note, weightage, awaited dates, update pages
+_NOP = ('No official previous-year papers are linked here: we only link papers that the exam body itself publishes, and on {site} we found {what} but no question '
+        'papers when we checked on 21 December 2026. Copies on coaching sites are memory-based. Use the original A2Z Prep practice questions and mocks instead.')
+PAPERS_NOTE = {'RBIA': _NOP.format(site='rbi.org.in', what='advertisements, shortlists and results'),
+               'RBIGB': _NOP.format(site='rbi.org.in', what='advertisements, shortlists and results'),
+               'NABARD': ('No official previous-year papers are linked here: we only link papers that the exam body itself publishes, and nabard.org did not load from our '
+                          'server on 20 and 21 December 2026. Use the original A2Z Prep practice questions and mocks instead.'),
+               'SEBIA': _NOP.format(site='sebi.gov.in', what='the advertisement and an information handout with sample questions'),
+               'LICAAO': _NOP.format(site='licindia.in', what='the notification, call letters and results'),
+               'JAIIB': _NOP.format(site='iibf.org.in', what='the rules and syllabus'),
+               'CAIIB': _NOP.format(site='iibf.org.in', what='the rules and syllabus')}
+AUDIT_WEIGHT = {
+    'RBIA': ({'Main exam (RBI Panel Year 2025 advertisement)': [['Test of Reasoning', 40, 40], ['Test of English Language', 40, 40], ['Test of Numerical Ability', 40, 40],
+                                                               ['Test of General Awareness', 40, 40], ['Test of Computer Knowledge', 40, 40]]},
+             'Questions per test in the RBI Assistant mains, as in the RBI advertisement of 16 February 2026: 200 questions for 200 marks. RBI publishes no topic split within each test.'),
+    'RBIGB': ({'Phase I (General), as reported': [['General Awareness', 80, 80], ['Reasoning', 60, 60], ['English Language', 30, 30], ['Quantitative Aptitude', 30, 30]]},
+              'Phase I questions per section as reported by Careers360; we could not open the RBI’s own scheme of selection.'),
+    'NABARD': ({'Phase I, as reported (2024 cycle)': [['Test of Reasoning', 20, 20], ['English Language', 30, 30], ['Computer Knowledge', 20, 20], ['Quantitative Aptitude', 20, 20],
+                                                      ['Decision Making', 10, 10], ['General Awareness', 20, 20], ['Economic and Social Issues (rural focus)', 40, 40],
+                                                      ['Agriculture and Rural Development (rural focus)', 40, 40]]},
+               'Phase I questions per section as reported by Oliveboard for the 2024 cycle; nabard.org did not load from our server, so check the latest notice.'),
+    'SEBIA': ({'Phase I and Phase II papers (SEBI 2025 advertisement and Phase II handout)': [['Phase I Paper 1: General Awareness, English, Quantitative Aptitude and Reasoning', 100, 100],
+                                                                                               ['Phase I Paper 2: General stream subjects', 100, 100],
+                                                                                               ['Phase II Paper 1: English descriptive (3 questions)', 3, 100],
+                                                                                               ['Phase II Paper 2: General stream subjects (objective)', 100, 100]]},
+              'Paper-level questions and marks from SEBI’s 2025 advertisement and its Phase II information handout. SEBI gives no topic split within a paper.'),
+    'LICAAO': ({'Main exam (LIC AAO Generalist notification 2025)': [['Reasoning Ability', 30, 90], ['General Knowledge and Current Affairs', 30, 60],
+                                                                   ['Data Analysis and Interpretation', 30, 90], ['Insurance and Financial Market Awareness', 30, 60]]},
+               'Questions and marks per test in the LIC AAO (Generalist) 2025 mains, from LIC’s notification: 120 questions for 300 marks, plus a 25-mark qualifying English descriptive paper.'),
+    'JAIIB': ({'Four compulsory papers (IIBF rules and syllabus 2026)': [['Paper 1: Indian Economy and Indian Financial System', 100, 100], ['Paper 2: Principles and Practices of Banking', 100, 100],
+                                                                       ['Paper 3: Accounting and Financial Management for Bankers', 100, 100], ['Paper 4: Retail Banking and Wealth Management', 100, 100]]},
+              'IIBF sets about 100 objective questions for 100 marks in each paper (the number of questions can vary), with four modules per paper.'),
+    'CAIIB': ({'Four compulsory papers (IIBF rules and syllabus 2026)': [['Paper 1: Advanced Bank Management', 100, 100], ['Paper 2: Bank Financial Management', 100, 100],
+                                                                       ['Paper 3: Advanced Business and Financial Management', 100, 100], ['Paper 4: Banking Regulations and Business Laws', 100, 100]]},
+              'IIBF sets about 100 objective questions for 100 marks in each compulsory paper (the number can vary); CAIIB also has one elective paper.'),
+}
+AUDIT_AWAIT = [
+    {'code': 'RBIA', 'note': 'RBI Assistant Panel Year 2025: the Language Proficiency Test shortlist is out (corrigendum updated 18 December 2026); the final result is awaited.', 'src': ['RBI: Panel Year 2025 LPT shortlist', RBI_A_LPT]},
+    {'code': 'RBIGB', 'note': 'RBI Grade B Panel Year 2027: the advertisement is awaited. The Panel Year 2026 advertisement came on 29 April 2026 and its final result is out.', 'src': ['RBI: Grade B Panel Year 2026 final result', RBI_B_RES]},
+    {'code': 'NABARD', 'note': 'NABARD Grade A: the next notification is awaited. The 2025 cycle registered in November 2025 (as reported); nabard.org did not load from our server.', 'src': ['India TV News (reported): NABARD Grade A 2025', INDIATV_NABARD]},
+    {'code': 'SEBIA', 'note': 'SEBI Grade A: the next advertisement is awaited. The last one came in October 2025.', 'src': ['SEBI: Officer Grade A 2025 advertisement', SEBI_AD]},
+    {'code': 'LICAAO', 'note': 'LIC AAO: the next notification is awaited. For the 2025 batch, LIC’s page lists the mains (8 November 2025) results and medical examination shortlists (April 2026).', 'src': ['LIC: AAO recruitment 2025 page', LIC_PAGE]},
+    {'code': 'JAIIB', 'note': 'JAIIB next sitting: IIBF says registration will reopen soon. The November 2026 papers were on 1, 22, 28 and 29 November 2026.', 'src': ['IIBF: JAIIB', IIBF_JAIIB]},
+    {'code': 'CAIIB', 'note': 'CAIIB December 2026 sitting: dates and venues are on the admit letters IIBF issued from 29 November 2026; the result is awaited.', 'src': ['IIBF (official website)', IIBF_HOME]},
+]
+_U = '21 December 2026'
+AUDIT_UPD = {
+    'RBIA': {'updated': _U, 'yr': '2025', 'official': ['RBI: Opportunities@RBI', RBI_A_AD],
+             'intro': 'RBI Assistant Panel Year 2025 was advertised on 16 February 2026. After the online prelims and mains, the RBI has published the roll numbers shortlisted for the Language Proficiency Test (with a corrigendum updated on 18 December 2026). Mains marksheets and cut-offs are to follow, and then the final result.',
+             'stages': [['Advertisement and online registration', 'Advertised 16 February 2026', 'done'], ['Prelims and mains (online)', 'Held; mains shortlist for the LPT published', 'done'],
+                        ['Language Proficiency Test', 'For shortlisted candidates; RBI sends the details to them', 'next'], ['Marksheets, cut-offs and final result', 'Awaited on rbi.org.in', 'wait']],
+             'src': [['RBI: Panel Year 2025 LPT shortlist and corrigendum', RBI_A_LPT]]},
+    'RBIGB': {'updated': _U, 'yr': '2026', 'official': ['RBI: Opportunities@RBI', RBI_B_AD],
+              'intro': 'The RBI has declared the final (provisional) result of Officers in Grade B (General), Panel Year 2026, advertised on 29 April 2026. Phase II and interview scorecards and cut-offs are to follow. The Panel Year 2027 advertisement has not come out yet.',
+              'stages': [['Panel Year 2026: Phase I, Phase II and interview', 'Done', 'done'], ['Panel Year 2026 final result', 'Declared (provisional) on rbi.org.in', 'done'],
+                         ['Panel Year 2027 advertisement', 'Awaited (the 2026 one came on 29 April 2026)', 'wait']],
+              'src': [['RBI: Grade B (General) Panel Year 2026 final result', RBI_B_RES]]},
+    'NABARD': {'updated': _U, 'official': ['NABARD (official website)', 'https://www.nabard.org'],
+               'intro': 'NABARD’s 2025 Grade A cycle opened registration in November 2025 and its final result was reported on 6 May 2026. The next notification is awaited. nabard.org did not load from our server, so these dates are as reported by news and coaching sites.',
+               'stages': [['2025 cycle: registration', '8 to 30 November 2025 (as reported)', 'done'], ['2025 cycle: final result', '6 May 2026 (as reported)', 'done'],
+                          ['Next notification', 'Awaited on nabard.org', 'wait']],
+               'src': [['India TV News (reported): NABARD Grade A 2025 registration', INDIATV_NABARD], ['Adda247 (reported): NABARD Grade A final result', ADDA_NABARD]]},
+    'SEBIA': {'updated': _U, 'official': ['SEBI: Careers', SEBI_AD],
+              'intro': 'SEBI advertised Officer Grade A (Assistant Manager) posts in October 2025 and published an information handout for the Phase II online exam. Candidates who clear Phase II with the cut-offs are shortlisted for the interview, at three times the number of vacancies. The next advertisement is awaited.',
+              'stages': [['2025 advertisement', 'October 2025', 'done'], ['Phase I and Phase II (online)', 'Phase II information handout published by SEBI', 'done'],
+                         ['Interview and final result', 'Shortlists and results are posted on sebi.gov.in', 'wait'], ['Next advertisement', 'Awaited', 'wait']],
+              'src': [['SEBI: Phase II information handout', SEBI_P2]]},
+    'LICAAO': {'updated': _U, 'official': ['LIC: Careers', LIC_PAGE],
+               'intro': 'For the 2025 AAO (Generalist) batch, LIC held the prelims on 3 and 7 October 2025 and the mains on 8 November 2025, and its recruitment page lists the results and the medical examination shortlists of April 2026. The next notification is awaited.',
+               'stages': [['Prelims', '3 and 7 October 2025; result published', 'done'], ['Mains', '8 November 2025; result published', 'done'],
+                          ['Interview and medical examination', 'Medical examination shortlists published (April 2026)', 'done'], ['Next notification', 'Awaited on licindia.in', 'wait']],
+               'src': [['LIC: AAO recruitment 2025 page', LIC_PAGE]]},
+    'JAIIB': {'updated': _U, 'official': ['IIBF: JAIIB', IIBF_JAIIB],
+              'intro': 'IIBF holds JAIIB twice a year. The November 2026 papers were on 1, 22, 28 and 29 November 2026, and IIBF’s JAIIB page says registration will reopen soon for the next sitting.',
+              'stages': [['November 2026 sitting', '1, 22, 28 and 29 November 2026', 'done'], ['November 2026 result', 'Published by IIBF on iibf.org.in', 'wait'],
+                         ['Next sitting: registration', 'Will reopen soon, according to IIBF', 'wait']],
+              'src': [['IIBF: JAIIB page', IIBF_JAIIB]]},
+    'CAIIB': {'updated': _U, 'official': ['IIBF (official website)', IIBF_HOME],
+              'intro': 'IIBF holds CAIIB twice a year. Admit letters for the December 2026 sitting were issued from 29 November 2026, with the dates and venues on each letter. The result follows on iibf.org.in.',
+              'stages': [['December 2026 sitting: admit letters', 'Issued from 29 November 2026', 'done'], ['December 2026 exams', 'On the dates in your admit letter', 'next'],
+                         ['Result', 'Published by IIBF on iibf.org.in', 'wait']],
+              'src': [['IIBF (official website)', IIBF_HOME]]},
+}
+
+
+def apply_audit(g):
+    """Fill the audit's papers note, weightage, awaited date and update page for each finance exam."""
+    for k, n in PAPERS_NOTE.items():
+        g['G'].setdefault(k, {}).setdefault('papersNote', n); g['G'][k].setdefault('papers', [])
+    for k, (w, ws) in AUDIT_WEIGHT.items():
+        g['S'].setdefault(k, {})['weight'], g['S'][k]['wsrc'] = w, ws
+    have = {a['code'] for a in g['AWAIT']}
+    g['AWAIT'].extend(a for a in AUDIT_AWAIT if a['code'] not in have)
+    for k, u in AUDIT_UPD.items():
+        g['UPD'].setdefault(k, u)

@@ -167,6 +167,7 @@ import sys as _sys; _sys.path.insert(0, TOOLS)
 from entrance_data import ENT, ENT_ORDER, COURSE_MAP, OTHERS, ENT_UPC, PG_ORDER, PG_COURSE_MAP, PG_OTHERS, SCH_ORDER
 import finance_exams as FIN  # RBI, NABARD, SEBI, LIC, JAIIB and CAIIB (tools/finance_exams.py)
 FIN.apply_early(globals())
+FIN.apply_audit(globals())  # papers note, weightage, awaited dates and update pages for the finance exams
 ENT.update(EM.ENT_NEW)
 PG_ORDER[PG_ORDER.index(EM.PG_AFTER) + 1:PG_ORDER.index(EM.PG_AFTER) + 1] = [k for k in EM.PG_ADD if k not in PG_ORDER]
 PG_OTHERS[:] = [x for x in PG_OTHERS if x[0] not in EM.PG_OTHERS_DROP]
