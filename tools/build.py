@@ -5928,6 +5928,12 @@ def build_meta():
     json.dump(dict(sorted(lm.items())), open(lmf, 'w'), separators=(',', ':'))
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm.get(p, [0, UPDATED_ISO])[1]}</lastmod></url>' for p in dict.fromkeys(PAGES))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    _ll = ['# A2Z Prep', '', '> Free, original exam preparation for Indian government jobs and entrance exams: syllabus, practice questions, mock tests, study notes, exam dates, admit card / result trackers, cut-offs, score calculators and daily current affairs. English, Hindi and Malayalam. Founded by Dr Kavya M J (MDS) and Shankar M S (MBA, IIM Bangalore).', '',
+           '## Key pages', f'- [Upcoming exam calendar]({SITE}/upcoming-exams/)', f'- [Latest jobs]({SITE}/latest-jobs/)', f'- [Current affairs]({SITE}/current-affairs/)', f'- [Mock tests]({SITE}/mock-tests/)', f'- [Cut-offs]({SITE}/cut-off/)', f'- [Score calculator]({SITE}/tools/score-calculator/)', f'- [Syllabus]({SITE}/syllabus/)', '', '## Exams']
+    for _k in sorted(SLUG, key=lambda k: SHORT.get(k, k)):
+        if os.path.exists(os.path.join(ROOT, SLUG[_k], 'index.html')):
+            _ll.append(f'- [{SHORT.get(_k, _k)}]({SITE}/{SLUG[_k]}/)')
+    open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(_ll) + '\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /assets/qb/\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'vl.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
