@@ -5548,6 +5548,9 @@ sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>""
                                 body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))
 
 
+import datetime as _dtm
+_TD = (_dtm.datetime.utcnow() + _dtm.timedelta(hours=5, minutes=30)).date()
+_TODAY_LONG = f'{_TD.day} {_TD:%B %Y}'  # the day the site is built (every morning)
 CA_TOPIC_NAV = ['']
 
 
@@ -5694,7 +5697,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     _, _, secs = _md_split(open(os.path.join(TOOLS, 'books', 'th', 'current.md'), encoding='utf-8').read())
     dig = [(t.replace('Current Affairs Digest: ', ''), h) for t, h in secs if t.startswith('Current Affairs Digest')]
     mon = ''.join(f'<details class="panel camon"><summary><b>{e(t)}</b></summary><div class="prose">{h}</div></details>' for t, h in dig)
-    body = f"""<section><div class="wrap"><p class="eyebrow">Updated daily</p><h1>Latest Current Affairs for Government Exams</h1>
+    body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Current Affairs Today: {_TODAY_LONG}</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Recent news</a><a href="#months">Monthly round-ups</a></nav>
 <div class="panel"><h2>Current affairs by topic</h2><nav class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{''.join(f'<a class="chip" href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)}<a class="chip" href="/question-of-the-day/">Question of the day</a><a class="chip" href="/daily-quiz/">Daily quiz</a></nav></div>
@@ -5706,7 +5709,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
 {('<h2>Monthly digests from the study notes</h2><p class="muted">The most exam-relevant facts of each month, in short. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a>.</p>' + mon) if mon else ''}
 <div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
 </div></section>"""
-    write(H, page(H, 'Latest Current Affairs for SSC, Railway, Bank, UPSC Exams, with Quiz | A2Z Prep',
+    write(H, page(H, f'Current Affairs Today ({_TODAY_LONG}): Latest News and Quiz for SSC, Railway, Bank, UPSC',
                   'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a daily quiz and monthly round-ups.',
                   body, crumbs=[('/', 'Home'), (H, 'Current affairs')], nav=H))
 
