@@ -20,7 +20,7 @@ def run(root, tools):
     today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
     files = {}
     for f in glob.glob(os.path.join(root, '**', 'index.html'), recursive=True):
-        if os.sep + 'tools' + os.sep in f or os.sep + 'node_modules' + os.sep in f:
+        if os.sep + 'node_modules' + os.sep in f or os.sep + '.git' + os.sep in f:
             continue
         files[_path(root, f)] = f
     head = {}
