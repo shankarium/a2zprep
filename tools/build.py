@@ -4384,6 +4384,8 @@ MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
 MOCKS += _GX.MOCKS  # CAT, CMAT, MAT mocks and SOF olympiad practice tests
+import mocks_x3 as _X3
+MOCKS += _X3.MOCKS  # December 2026 3x push
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
