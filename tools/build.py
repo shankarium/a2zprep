@@ -1496,6 +1496,7 @@ def build_home():
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 </div></section>
+<section class="popsec"><div class="wrap"><h2 class="sech">Most popular exams</h2>{tiles(['CGL', 'NTPC', 'GRPD', 'GD', 'CHSL', 'IBPSPO', 'IBPSCL', 'SBIPO', 'UPSC', 'NEET', 'JEEM', 'CUET', 'CTET', 'UPPC', 'KLDEG', 'BPSC'])}<p class="gmore"><a href="/exams/">All 90+ exams →</a> <a href="/state-psc/">State PSC exams →</a> <a href="/upcoming-exams/">Exam calendar →</a></p></div></section>
 <section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
 <a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
 <a class="tcard" href="{CA_LATEST}"><b>📰 Current affairs</b><span>Latest: {CA_LATEST_D}</span></a>
@@ -1504,7 +1505,6 @@ def build_home():
 <a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
 {WEEK_CARDS}</div></div></section>{MYEX_JS}
 {home_highlight()}
-<section class="popmock"><div class="wrap"><h2 class="sech">Popular free mock tests</h2><div class="sbar">{POP_MOCKS}</div><p class="small"><a href="/mock-tests/">All {nm} free mock tests →</a></p></div></section>
 <section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
 
 
