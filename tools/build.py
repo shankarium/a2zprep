@@ -1346,6 +1346,7 @@ def chooser_html():
 
 # "New on A2Z Prep" items for the home highlight band: (date added, text, link). Items older than 45 days drop off.
 WHATSNEW = [
+    ('2026-12-21', 'Semester notes for first-year B.Com/BBA, B.Tech and B.Sc: unit notes, model answers and quizzes', '/semester/'),
     ('2026-12-21', 'SOF maths and science olympiads: practice tests for Classes 1–10', '/sof-imo-maths-olympiad/'),
     ('2026-12-21', 'CAT, CMAT and MAT full mock tests, and 160 new CAT practice questions', '/mock-tests/cat-2027-mock-test-1/'),
     ('2026-12-20', 'NEET MDS, INI-CET and FMGE: new pages and full mocks; NEET PG mock and notes', '/neet-mds/'),
