@@ -1129,6 +1129,8 @@ def build_updates():
 <div class="panel"><h2>Status: every stage at a glance</h2><ul class="uplist">{rows}</ul>{('<p class="small" style="margin-top:10px"><b>Official exam news, one page per stage:</b></p>' + news_links(k)) if k in NEWS else ''}</div>
 {cut}
 <div class="panel"><h2>How to download the admit card</h2><ol class="clean" style="margin-top:8px"><li>Open {e(u["official"][1].replace("https://", ""))} (the official website only).</li><li>Find the admit card or call letter link for {SHORT[k]} {u.get("yr", "2026")}.</li><li>Log in with your registration number and password or date of birth.</li><li>Download and print it; check your name, photo, exam centre and reporting time.</li><li>Carry the printed admit card with an original photo ID to the centre.</li></ol></div>
+<div class="panel"><h2>How to check the answer key and raise objections</h2><ol class="clean" style="margin-top:8px"><li>When the provisional answer key is released, open the answer key link on {e(u["official"][1].replace("https://", ""))} and log in.</li><li>Your response sheet shows the option you marked against the official answer for every question; count right and wrong answers to estimate your score.</li><li>If you think an answer is wrong, raise an objection within the window, with proof (a textbook page or an official source). A fee per question is usually charged and refunded if the objection is accepted.</li><li>The final answer key, after reviewing objections, is the one used for the result.</li></ol><p class="small" style="margin-top:8px"><a href="/tools/score-calculator/">Estimate your score with the free calculator →</a></p></div>
+<div class="panel"><h2>How to check the result and what comes next</h2><ol class="clean" style="margin-top:8px"><li>Results are published on {e(u["official"][1].replace("https://", ""))}, usually as a PDF list of qualified roll numbers and later as individual scorecards.</li><li>Search the PDF for your roll number (Ctrl+F on a computer, "Find in page" on a phone).</li><li>Check the category-wise cut-off published with the result{(" (latest figures above)" if cut else "")}; see <a href="/cut-off/">all previous cut-offs</a> to plan your target.</li><li>Qualified candidates move to the next stage shown in the status list above: download its admit card from the official site when it is released.</li></ol></div>
 <div class="panel"><h2>Prepare for {SHORT[k]}</h2><div class="btns" style="margin-top:8px"><a class="btn ghost" href="/{slug}/">Exam guide</a><a class="btn ghost" href="/{slug}/syllabus/">Syllabus and pattern</a><a class="btn ghost" href="/upcoming-exams/">All upcoming exams</a></div></div>
 {faq_html}
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Dates can change. Always confirm on the official website. This page is updated as notices come out.</p></div>
@@ -2546,6 +2548,11 @@ def level_note(cslug, chap_of):
 WEB_COVER.update(TCH.WEB_COVER)
 
 
+def _short_sec(x):
+    """A note section too short to stand as its own page (under 300 words): it is shown in full on its chapter page."""
+    return len(re.sub(r'<[^>]+>', ' ', x['html']).split()) < 300
+
+
 def build_reader():
     load_study()
     topic_notes()
@@ -2612,12 +2619,32 @@ def build_reader():
                     f"<article class=\"prose\"><p class=\"eyebrow\"><a href=\"/study/{c['slug']}/\">{e(c['title'])}</a> · topic {i + 1} of {len(ss)}</p>"
                     f"<div class=\"bookbar\" hidden></div><h1>{e(s['title'])}</h1>{level_note(c['slug'], chap_of)}{body_html}"
                     f"<nav class=\"pn\" aria-label=\"Previous and next topic\">{pn}</nav>{inb}</article></div></section>")
+            if _short_sec(s):  # merged into the chapter page; this address forwards there
+                anchor = s['url'].rstrip('/').rsplit('/', 1)[1]
+                to = f"/study/{c['slug']}/#{anchor}"
+                write(s['url'] + 'index.html', f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(s["title"])} | {e(c["title"])}</title><link rel="canonical" href="{SITE}/study/{c["slug"]}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This topic is now part of the chapter page: <a href="{to}">{e(s["title"])}</a></p></body></html>')
+                continue
             write(s['url'], page(s['url'], f"{s['title']} | {c['title']} Study Material | A2Z Prep", study_desc(s, c), body,
                                  crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f"/study/{c['slug']}/", c['title']), (s['url'], s['title'])], jsonld=ld, nav='/study-material/'))
-        lst = ''.join(f'<li><a href="{x["url"]}">{e(x["title"])}</a></li>' for x in ss)
+        _href = lambda x: f"/study/{c['slug']}/#" + x['url'].rstrip('/').rsplit('/', 1)[1] if _short_sec(x) else x['url']
+        lst = ''.join(f'<li><a href="{_href(x)}">{e(x["title"])}</a></li>' for x in ss)
+        full, anylock = '', False
+        for x in ss:
+            if not _short_sec(x): continue
+            anc = x['url'].rstrip('/').rsplit('/', 1)[1]
+            if AUTH:
+                pre, rest = _split_preview(x['html'])
+                xh = pre + (f'<div class="locked" data-locked>{rest}</div>' if rest else ''); anylock = anylock or bool(rest)
+            else:
+                xh = x['html']
+            full += f'<h2 id="{anc}">{e(x["title"])}</h2>{xh}'
+        if anylock:
+            full += ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full chapter</h2>'
+                     '<p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p>'
+                     f'<a class="btn" href="/login/?next=/study/{c["slug"]}/" data-signin>Continue with Google</a></div>')
         body = (f"<section><div class=\"wrap prose\" style=\"max-width:860px\"><p class=\"eyebrow\">Study material</p><h1>{e(c['title'])}</h1>{level_note(c['slug'], chap_of)}{c['intro']}"
-                f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>"
-                f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{ss[0]['url']}\">Start reading</a><a class=\"btn ghost\" href=\"/study-material/#by-subject\">All study material</a></div></div></section>")
+                f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>{full}"
+                f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{_href(ss[0])}\">Start reading</a><a class=\"btn ghost\" href=\"/study-material/#by-subject\">All study material</a></div></div></section>")
         write(f"/study/{c['slug']}/", page(f"/study/{c['slug']}/", f"{c['title']}: Free Study Material for Competitive Exams | A2Z Prep",
                                            f"Free {c['title']} study material for SSC, Railway, Defence and other exams: {len(ss)} topics explained with rules, examples and common traps.",
                                            body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f"/study/{c['slug']}/", c['title'])], nav='/study-material/'))
@@ -4697,7 +4724,7 @@ EVT_PAGES = {}  # code -> [(path, label)]
 def evt_paths(k):
     """[(path, label)] of the separate admit card / answer key / result pages for an exam"""
     u = UPD.get(k)
-    if k not in EVT_EXAMS or not u or k not in SLUG: return []
+    if k not in EVT_EXAMS or not u or k not in SLUG or k not in NEWS: return []
     out = []
     for kind, label, keys in EVT_KINDS:
         stg = [st for st in u['stages'] if any(w in st[0].lower() for w in keys)]
@@ -4721,8 +4748,8 @@ def build_events():
             years = [int(y) for st in stg for y in re.findall(r'\b(202[5-9])\b', st[0] + ' ' + st[1])]
             yr = max(years) if years else int(TODAY_ISO[:4])
             path = f'/{SLUG[k]}/{kind}-{yr}/'
-            if k in NEWS:  # an older stage page already covers this: send visitors and search engines there
-                to = news_url(k, kind)
+            if True:  # merged (Dec 2026): stage pages or the exam's tracker cover this; forward visitors and search engines there
+                to = news_url(k, kind) if k in NEWS else f'/{SLUG[k]}/{UPD_SLUG}/'
                 write(path, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{SHORT[k]} {label} {yr}</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>Moved: <a href="{to}">{SHORT[k]} {label} {yr}</a></p></body></html>')
                 EVT_PAGES.setdefault(k, []).append((to, f'{label} {yr}'))
                 continue
@@ -4782,6 +4809,8 @@ def build_events():
                          + P('कैसे देखें', '<ol class="clean">' + ''.join(f'<li>{x}</li>' for x in hhow) + '</ol>')
                          + (P('आधिकारिक लिंक', f'<ul class="clean">{off}</ul><p class="small muted">तारीखें हमेशा आधिकारिक वेबसाइट पर जाँचें।</p>') if off else '')
                          + P('सभी अपडेट', f'<p><a href="/hi/{SLUG[k]}/">{e(name)} हिंदी गाइड</a> · <a href="{path}">English page</a></p>') + '</div></section>')
+                write(hp + 'index.html', f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>{name} {hl} {yr}</title><link rel="canonical" href="{SITE}/hi/{SLUG[k]}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/hi/{SLUG[k]}/"></head><body><p><a href="/hi/{SLUG[k]}/">{name}</a></p></body></html>')
+                continue
                 write(hp, page(hp, f'{name} {hl} {yr}: स्थिति, तारीख और कैसे देखें | A2Z Prep', f'{name} {hl} {yr}: आधिकारिक नोटिस के अनुसार ताज़ा स्थिति, कैसे देखें और आधिकारिक लिंक।', hbody,
                                crumbs=[('/hi/', 'हिंदी'), (f'/hi/{SLUG[k]}/', name), (hp, f'{hl} {yr}')]))
 
@@ -5000,7 +5029,25 @@ def build_kids():
                 f'<p style="margin:12px 0 6px">Want more games on this topic? Send us a request and we aim to add it within 24 hours.</p>'
                 f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" href="/request/?from={urllib.parse.quote(path)}&amp;need={need}">Request more games</a>'
                 f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" target="_blank" rel="noopener" href="{IG_URL}">Message @a2zprep.in</a></section>')
+    def about(path, h):
+        """A short, readable description of the game for parents, teachers and search engines (the game itself is interactive)."""
+        t = re.search(r'<title>(.*?)</title>', h, re.S); d = re.search(r'<meta name="description" content="([^"]*)"', h)
+        t = html_lib.unescape(t.group(1)).replace(' | A2Z Prep Kids', '').replace(' | A2Z Prep', '').strip() if t else 'A2Z Prep Kids'
+        d = html_lib.unescape(d.group(1)) if d else ''
+        cm = re.search(r'[Cc]lass (\d+)', t + ' ' + path); cls = cm.group(1) if cm else None
+        subj = 'science' if 'science' in (path + t).lower() else ('mathematics' if 'math' in (path + t).lower() else 'learning')
+        return (f'<section class="kabout" style="max-width:760px;margin:28px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif;color:#334">'
+                f'<h2 style="font-size:1.1rem">About this game: {html.escape(t)}</h2><p>{html.escape(d)}</p>'
+                f'<p>The game follows the NCERT{" Class " + cls if cls else ""} {subj} syllabus. Children answer one short question at a time and get a hint or an explanation when they need it, '
+                f'so they learn by doing rather than by memorising. '
+                f'It is free, has no sign-up, and works on phones, tablets and computers.</p>'
+                f'<p><b>For parents and teachers:</b> 10 to 15 minutes a day is enough. Sit with younger children for the first few rounds, talk about the wrong answers, '
+                f'and link the questions to things at home: counting fruit, measuring a table, watching plants grow.</p>'
+                f'<p><a href="/kids/">All Class 1 to 5 games</a> · <a href="/school/">Class 6 to 12 study material</a></p></section>')
+
     def put(path, h):
+        if '</body>' in h and 'kabout' not in h:
+            h = h.replace('</body>', about(path, h) + '</body>', 1)
         if '</body>' in h and 'Request more games' not in h:
             h = h.replace('</body>', kshare(path, h) + '</body>', 1)
         out = os.path.join(ROOT, path.strip('/')); os.makedirs(out, exist_ok=True)
@@ -6094,6 +6141,7 @@ def build_meta():
 
 
 if __name__ == '__main__':
+    import time as _time; _T0 = _time.time() - 1
     build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
@@ -6107,5 +6155,5 @@ if __name__ == '__main__':
     build_meta()
     mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
     import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use
-    import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS))
+    import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS, _T0))
     print(f'Built {len(PAGES)} pages')

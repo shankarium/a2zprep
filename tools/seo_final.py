@@ -16,13 +16,28 @@ def _path(root, f):
     return '/' if rel == 'index.html' else '/' + rel[:-len('index.html')]
 
 
-def run(root, tools):
+def _forward(root, f, files):
+    """An old page that the current build no longer makes: forward it to the closest live page."""
+    p = _path(root, f)
+    par = p.rstrip('/').rsplit('/', 1)[0] + '/'
+    name = p.rstrip('/').rsplit('/', 1)[1]
+    sib = sorted(q for q in files if q.startswith(par) and q != p and q.count('/') == p.count('/') and q.rstrip('/').rsplit('/', 1)[1].startswith(name))
+    to = sib[0] if sib else (par if par in files else '/')
+    open(f, 'w', encoding='utf-8').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}">'
+                                         f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>')
+
+
+def run(root, tools, t0=None):
     today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date().isoformat()
     files = {}
     for f in glob.glob(os.path.join(root, '**', 'index.html'), recursive=True):
         if os.sep + 'node_modules' + os.sep in f or os.sep + '.git' + os.sep in f:
             continue
         files[_path(root, f)] = f
+    if t0:
+        stale = [f for f in files.values() if os.path.getmtime(f) < t0]
+        live = {p for p, f in files.items() if os.path.getmtime(f) >= t0}
+        for f in stale: _forward(root, f, live)
     head = {}
     for p, f in files.items():
         s = open(f, encoding='utf-8').read()
