@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Basic Electrical Engineering Unit 3: Three-phase AC Circuits</title>
+<meta name="description" content="Basic Electrical Engineering Unit 3 notes for B.Tech first year: Three-phase AC Circuits, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-3/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Basic Electrical Engineering Unit 3: Three-phase AC Circuits">
+<meta property="og:description" content="Basic Electrical Engineering Unit 3 notes for B.Tech first year: Three-phase AC Circuits, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-3/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Basic Electrical Engineering", "item": "https://www.a2zprep.in/semester/btech/basic-electrical-engineering/"}, {"@type": "ListItem", "position": 6, "name": "Unit 3", "item": "https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-3/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/basic-electrical-engineering/">Basic Electrical Engineering</a></li><li aria-current="page">Unit 3</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Basic Electrical Engineering · Unit 3</p><h1>Basic Electrical Engineering Unit 3: Three-phase AC Circuits</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Why three-phase?</h3>
+<p>A three-phase supply has three alternating voltages of equal magnitude and frequency, displaced by 120° from each other. In India the phases are named R, Y and B (red, yellow, blue), and the normal phase sequence is RYB. Generation, transmission and distribution are almost entirely three-phase because:</p>
+<ul>
+<li>for the same power and losses, it needs less conductor material than single-phase;</li>
+<li>three-phase power is constant, not pulsating, so motors run smoothly;</li>
+<li>three-phase induction motors are self-starting;</li>
+<li>a three-phase machine gives more output than a single-phase machine of the same size.</li>
+</ul>
+<p>Low-voltage distribution in India is 400 V line-to-line (230 V line-to-neutral), 50 Hz.</p>
+<h3>Star (Y) connection</h3>
+<p>The three similar ends of the windings are joined at a common <strong>neutral</strong> point, and three lines are taken from the other ends. A fourth wire may be taken from the neutral.</p>
+<ul>
+<li>Line current = phase current: IL = Iph.</li>
+<li>Line voltage = √3 × phase voltage: VL = √3 Vph, and line voltages lead the corresponding phase voltages by 30°.</li>
+</ul>
+<h3>Delta (Δ) connection</h3>
+<p>The windings are connected end to end to form a closed loop, and lines are taken from the three junctions. There is no neutral.</p>
+<ul>
+<li>Line voltage = phase voltage: VL = Vph.</li>
+<li>Line current = √3 × phase current: IL = √3 Iph.</li>
+</ul>
+<h3>Power in a balanced three-phase system</h3>
+<p>Whether star or delta, for a balanced load:</p>
+<p><strong>P = √3 VL IL cos φ</strong> (W), <strong>Q = √3 VL IL sin φ</strong> (VAR), <strong>S = √3 VL IL</strong> (VA)</p>
+<p>Here φ is the angle between phase voltage and phase current, that is, the load impedance angle.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Star</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line voltage</td>
+<td>√3 Vph</td>
+<td>Vph</td>
+</tr>
+<tr>
+<td>Line current</td>
+<td>Iph</td>
+<td>√3 Iph</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td>Available</td>
+<td>Not available</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>√3 VL IL cos φ</td>
+<td>√3 VL IL cos φ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> Three identical impedances, each 8 + j6 Ω, are connected in star to a 400 V, 50 Hz three-phase supply. Find phase voltage, line current, power factor and total power.
+<strong>Solution:</strong> Vph = 400/√3 = 230.9 V; Zph = √(8² + 6²) = 10 Ω; Iph = IL = 230.9/10 = 23.09 A; pf = 8/10 = 0.8 lagging; P = √3 × 400 × 23.09 × 0.8 = 12,800 W = 12.8 kW. Check: 3 × Iph² × R = 3 × 23.09² × 8 = 12.8 kW.</p>
+<p>If the same impedances are connected in delta to the same supply, Vph = 400 V, Iph = 40 A, IL = 69.28 A and P = 3 × 40² × 8 = 38.4 kW, which is three times the star power. This is the principle behind the star-delta starter, which starts a motor in star to cut the starting current to one-third.</p>
+<h3>Power measurement</h3>
+<ul>
+<li><strong>Three-wattmeter method:</strong> one wattmeter in each phase (current coil in the line, pressure coil between that line and the neutral). Total power = W1 + W2 + W3. It suits four-wire systems, balanced or unbalanced.</li>
+<li><strong>Two-wattmeter method:</strong> the current coils are in any two lines, and each pressure coil is connected between its own line and the third line. Total power = W1 + W2 for any three-wire load, balanced or not, star or delta (this follows from Blondel's theorem).</li>
+</ul>
+<p>For a balanced load with lagging power factor:
+W1 = VL IL cos(30° − φ) and W2 = VL IL cos(30° + φ)</p>
+<p>so <strong>tan φ = √3 (W1 − W2)/(W1 + W2)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Power factor</th>
+<th>Wattmeter readings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (φ = 0°)</td>
+<td>W1 = W2</td>
+</tr>
+<tr>
+<td>0.5 (φ = 60°)</td>
+<td>One wattmeter reads zero</td>
+</tr>
+<tr>
+<td>Below 0.5</td>
+<td>One reads negative (reverse its pressure coil and subtract)</td>
+</tr>
+<tr>
+<td>0 (φ = 90°)</td>
+<td>W1 = −W2, total zero</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Phases are 120° apart; Indian sequence RYB; 400 V line, 230 V phase.</li>
+<li>Star: VL = √3 Vph, IL = Iph. Delta: VL = Vph, IL = √3 Iph.</li>
+<li>P = √3 VL IL cos φ for any balanced load.</li>
+<li>Same impedances take three times more power in delta than in star.</li>
+<li>Two-wattmeter method: P = W1 + W2; tan φ = √3(W1 − W2)/(W1 + W2).</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>State the relation between line and phase values of voltage and current in a star connection.</b></p><details><summary>Show model answer</summary><div class="sa"><p>In a balanced star connection, the line current equals the phase current (IL = Iph), because each line is in series with one phase winding. The line voltage is √3 times the phase voltage (VL = √3 Vph) and leads the corresponding phase voltage by 30°.</p></div></details></li><li><p class="qm">2 marks</p><p><b>Give any four advantages of three-phase supply over single-phase supply.</b></p><details><summary>Show model answer</summary><div class="sa"><p>(1) For the same power, distance and losses, a three-phase line needs less copper. (2) Three-phase power is constant, so machines run without vibration. (3) Three-phase induction motors are self-starting. (4) A three-phase machine of a given frame size gives a higher output and better efficiency than a single-phase one.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Derive the relation between line and phase quantities in a balanced delta connection and the expression for total power.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Connection:</strong> The three phase windings are connected end to end in a closed loop, and the three lines are taken from the junctions. Each phase winding lies directly between two lines.</p>
+<p><strong>Voltage:</strong> Since each phase is connected directly across two lines, <strong>VL = Vph</strong>.</p>
+<p><strong>Current:</strong> At each junction, KCL gives the line current as the phasor difference of the two phase currents meeting there. For example, the R line current IR = IRY − IBR. The two phase currents are equal in magnitude (Iph) and 120° apart. Reversing one of them makes the angle between them 60°, so the resultant is
+IL = 2 Iph cos 30° = 2 Iph × (√3/2) = <strong>√3 Iph</strong>
+and the line current lags the corresponding phase current by 30°.</p>
+<p><strong>Power:</strong> Power per phase = Vph Iph cos φ, where φ is the angle between phase voltage and phase current.
+Total power P = 3 Vph Iph cos φ = 3 × VL × (IL/√3) × cos φ = <strong>√3 VL IL cos φ</strong>.</p>
+<p><strong>Example:</strong> A balanced delta load of 8 + j6 Ω per phase on 400 V: Iph = 400/10 = 40 A, IL = √3 × 40 = 69.28 A, P = √3 × 400 × 69.28 × 0.8 = 38.4 kW.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Two wattmeters measuring power in a balanced three-phase load read 5 kW and 2 kW. Find the total power, power factor and reactive power.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Method:</strong> In the two-wattmeter method, total power = W1 + W2, and for a balanced load tan φ = √3 (W1 − W2)/(W1 + W2).</p>
+<p><strong>Total power:</strong>
+P = W1 + W2 = 5 + 2 = <strong>7 kW</strong></p>
+<p><strong>Phase angle:</strong>
+tan φ = √3 × (5 − 2)/(5 + 2) = 1.732 × 3/7 = 0.7423
+φ = tan⁻¹(0.7423) = <strong>36.6°</strong></p>
+<p><strong>Power factor:</strong>
+cos φ = cos 36.6° = <strong>0.803</strong> (lagging, assuming an inductive load, since the higher reading is taken as W1)</p>
+<p><strong>Reactive power:</strong>
+Q = √3 (W1 − W2) = 1.732 × 3 = <strong>5.196 kVAR</strong>
+Check: tan φ = Q/P = 5.196/7 = 0.742.</p>
+<p><strong>Apparent power:</strong>
+S = √(7² + 5.196²) = 8.72 kVA, and P/S = 7/8.72 = 0.803, which agrees.</p>
+<p><strong>Note:</strong> Both readings are positive, so the power factor is above 0.5, as the table of readings predicts.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Three identical coils, each of resistance 8 Ω and inductive reactance 6 Ω, are connected (a) in star and (b) in delta across a 400 V, 50 Hz, three-phase supply. Calculate phase current, line current, power factor, active power, reactive power and apparent power in each case, and compare.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> For a balanced load, it is enough to solve one phase and multiply by three. Star and delta differ only in the voltage each phase receives.</p>
+<p><strong>Common data:</strong> Zph = √(R² + XL²) = √(8² + 6²) = 10 Ω; pf = cos φ = R/Z = 8/10 = 0.8 lagging; sin φ = 6/10 = 0.6.</p>
+<p><strong>(a) Star connection</strong></p>
+<ul>
+<li>Phase voltage: Vph = VL/√3 = 400/1.732 = 230.9 V</li>
+<li>Phase current: Iph = 230.9/10 = <strong>23.09 A</strong></li>
+<li>Line current: IL = Iph = <strong>23.09 A</strong></li>
+<li>Active power: P = √3 VL IL cos φ = 1.732 × 400 × 23.09 × 0.8 = <strong>12.8 kW</strong></li>
+<li>Reactive power: Q = √3 VL IL sin φ = 1.732 × 400 × 23.09 × 0.6 = <strong>9.6 kVAR</strong></li>
+<li>Apparent power: S = √3 VL IL = <strong>16.0 kVA</strong></li>
+<li>Check: P = 3 Iph² R = 3 × 533.3 × 8 = 12,800 W.</li>
+</ul>
+<p><strong>(b) Delta connection</strong></p>
+<ul>
+<li>Phase voltage: Vph = VL = 400 V</li>
+<li>Phase current: Iph = 400/10 = <strong>40 A</strong></li>
+<li>Line current: IL = √3 × 40 = <strong>69.28 A</strong></li>
+<li>Active power: P = 1.732 × 400 × 69.28 × 0.8 = <strong>38.4 kW</strong></li>
+<li>Reactive power: Q = 1.732 × 400 × 69.28 × 0.6 = <strong>28.8 kVAR</strong></li>
+<li>Apparent power: S = <strong>48.0 kVA</strong></li>
+<li>Check: P = 3 × 40² × 8 = 38,400 W.</li>
+</ul>
+<p><strong>Comparison</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Star</th>
+<th>Delta</th>
+<th>Ratio Δ/Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase voltage</td>
+<td>230.9 V</td>
+<td>400 V</td>
+<td>√3</td>
+</tr>
+<tr>
+<td>Phase current</td>
+<td>23.09 A</td>
+<td>40 A</td>
+<td>√3</td>
+</tr>
+<tr>
+<td>Line current</td>
+<td>23.09 A</td>
+<td>69.28 A</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Power factor</td>
+<td>0.8 lag</td>
+<td>0.8 lag</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Active power</td>
+<td>12.8 kW</td>
+<td>38.4 kW</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion:</strong> The power factor depends only on the load impedance and is the same in both cases. Shifting the same load from star to delta raises the phase voltage by √3, the phase current by √3, and the line current and power by three times. This is why a star-delta starter, which starts a motor in star and then switches to delta, cuts the starting line current to one-third.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 3 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="basic-electrical-engineering-u3-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>In a balanced star system with line voltage 400 V, the phase voltage is about</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>400 V</button></li><li><button class="opt" type="button"><span class="k">B</span>693 V</button></li><li><button class="opt" type="button"><span class="k">C</span>231 V</button></li><li><button class="opt" type="button"><span class="k">D</span>133 V</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 231 V</p><div class="blk s"><h4>Explanation</h4><p>Vph = VL/√3 = 400/1.732 ≈ 231 V.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u3-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>In a delta connection, line current is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>equal to phase current</button></li><li><button class="opt" type="button"><span class="k">B</span>√3 times phase current</button></li><li><button class="opt" type="button"><span class="k">C</span>3 times phase current</button></li><li><button class="opt" type="button"><span class="k">D</span>phase current divided by √3</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. √3 times phase current</p><div class="blk s"><h4>Explanation</h4><p>Each line current is the phasor difference of two phase currents 120° apart, giving √3 Iph.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u3-q3" data-a="0">
+<p class="qtext"><span class="qno">Q3.</span>The phase displacement between the voltages of a three-phase supply is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>120°</button></li><li><button class="opt" type="button"><span class="k">B</span>90°</button></li><li><button class="opt" type="button"><span class="k">C</span>60°</button></li><li><button class="opt" type="button"><span class="k">D</span>180°</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 120°</p><div class="blk s"><h4>Explanation</h4><p>A three-phase supply has three voltages displaced by 360°/3 = 120°.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u3-q4" data-a="3">
+<p class="qtext"><span class="qno">Q4.</span>In the two-wattmeter method, one wattmeter reads zero when the power factor is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>unity</button></li><li><button class="opt" type="button"><span class="k">B</span>0.8</button></li><li><button class="opt" type="button"><span class="k">C</span>zero</button></li><li><button class="opt" type="button"><span class="k">D</span>0.5</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 0.5</p><div class="blk s"><h4>Explanation</h4><p>W2 = VL IL cos(30° + φ) becomes zero when φ = 60°, that is, pf = 0.5.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u3-q5" data-a="2">
+<p class="qtext"><span class="qno">Q5.</span>Total power in a balanced three-phase load is given by</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>3 VL IL cos φ</button></li><li><button class="opt" type="button"><span class="k">B</span>VL IL cos φ</button></li><li><button class="opt" type="button"><span class="k">C</span>√3 VL IL cos φ</button></li><li><button class="opt" type="button"><span class="k">D</span>√3 VL IL sin φ</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. √3 VL IL cos φ</p><div class="blk s"><h4>Explanation</h4><p>P = 3 Vph Iph cos φ = √3 VL IL cos φ for both star and delta.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u3-q6" data-a="0">
+<p class="qtext"><span class="qno">Q6.</span>The same three impedances are reconnected from star to delta on the same supply. The power drawn becomes</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>three times</button></li><li><button class="opt" type="button"><span class="k">B</span>one-third</button></li><li><button class="opt" type="button"><span class="k">C</span>√3 times</button></li><li><button class="opt" type="button"><span class="k">D</span>unchanged</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. three times</p><div class="blk s"><h4>Explanation</h4><p>Phase voltage rises by √3, so phase current also rises by √3 and power per phase (Iph² × R) rises three times.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/unit-2/">← Unit 2</a><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/">All units</a><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/unit-4/">Unit 4 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/basic-electrical-engineering/unit-3/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

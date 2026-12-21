@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Programming in C Unit 1: Introduction to Problem Solving and C Basics</title>
+<meta name="description" content="Programming in C Unit 1 notes for B.Tech first year: Introduction to Problem Solving and C Basics, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/programming-in-c/unit-1/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Programming in C Unit 1: Introduction to Problem Solving and C Basics">
+<meta property="og:description" content="Programming in C Unit 1 notes for B.Tech first year: Introduction to Problem Solving and C Basics, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/programming-in-c/unit-1/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Programming in C", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/"}, {"@type": "ListItem", "position": 6, "name": "Unit 1", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/unit-1/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/programming-in-c/">Programming in C</a></li><li aria-current="page">Unit 1</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Programming in C · Unit 1</p><h1>Programming in C Unit 1: Introduction to Problem Solving and C Basics</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>From problem to program</h3>
+<p>A computer cannot guess what we want; we must give it exact steps. Programming therefore starts on paper.</p>
+<ul>
+<li><strong>Algorithm:</strong> a finite, ordered set of clear steps that solves a problem. A good algorithm has input, output, definiteness (each step is unambiguous), finiteness (it stops) and effectiveness (each step can actually be carried out).</li>
+<li><strong>Flowchart:</strong> a diagram of an algorithm drawn with standard symbols connected by arrows.</li>
+<li><strong>Pseudocode:</strong> an algorithm written in structured English, close to program form but without strict syntax.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Flowchart symbol</th>
+<th>Shape</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal</td>
+<td>Oval</td>
+<td>Start and Stop</td>
+</tr>
+<tr>
+<td>Input/Output</td>
+<td>Parallelogram</td>
+<td>Read or print data</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Rectangle</td>
+<td>Calculation or assignment</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td>Diamond</td>
+<td>A yes/no condition</td>
+</tr>
+<tr>
+<td>Flow line</td>
+<td>Arrow</td>
+<td>Direction of flow</td>
+</tr>
+<tr>
+<td>Connector</td>
+<td>Small circle</td>
+<td>Joining parts of a chart</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> Write an algorithm and describe the flowchart to convert a temperature from Celsius to Fahrenheit.</p>
+<p><strong>Solution:</strong> Algorithm: Step 1 Start. Step 2 Read C. Step 3 Compute F = C × 9/5 + 32. Step 4 Print F. Step 5 Stop. The flowchart is a straight sequence: an oval "Start", a parallelogram "Read C", a rectangle "F = C × 9/5 + 32", a parallelogram "Print F" and an oval "Stop", joined top to bottom by arrows. For C = 37, F = 37 × 1.8 + 32 = 98.6.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    float c, f;
+
+    printf(&quot;Enter temperature in Celsius: &quot;);
+    scanf(&quot;%f&quot;, &amp;c);
+    f = c * 9 / 5 + 32;
+    printf(&quot;%.2f C = %.2f F\n&quot;, c, f);
+    return 0;
+}
+</code></pre>
+<p>Sample run:</p>
+<pre><code>Enter temperature in Celsius: 37
+37.00 C = 98.60 F
+</code></pre>
+<h3>Structure of a C program</h3>
+<p>C was developed by Dennis Ritchie at Bell Laboratories in the early 1970s. A C program has these sections:</p>
+<ol>
+<li><strong>Documentation</strong> – comments such as <code>/* ... */</code> that explain the program.</li>
+<li><strong>Preprocessor directives</strong> – lines starting with <code>#</code>, for example <code>#include &lt;stdio.h&gt;</code> (header for input/output functions) and <code>#define PI 3.14159</code>.</li>
+<li><strong>Global declarations</strong> – variables and function prototypes used by the whole program.</li>
+<li><strong>main() function</strong> – execution always begins here. It has a declaration part and an executable part.</li>
+<li><strong>User-defined functions</strong> – other functions called from <code>main()</code>.</li>
+</ol>
+<p>The source file (<code>prog.c</code>) is preprocessed, compiled, assembled and linked into an executable. With gcc: <code>gcc -Wall prog.c -o prog</code>, then run <code>./prog</code>.</p>
+<h3>Tokens, variables and data types</h3>
+<p>The smallest units of a program are <strong>tokens</strong>: keywords (<code>int</code>, <code>if</code>, <code>return</code>; ANSI C89 has 32), identifiers, constants, string literals, operators and special symbols. An <strong>identifier</strong> may contain letters, digits and underscore, must not start with a digit and must not be a keyword. C is case-sensitive, so <code>total</code> and <code>Total</code> differ.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Typical size (gcc, 64-bit)</th>
+<th>Format specifier</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char</td>
+<td>1 byte</td>
+<td>%c</td>
+<td>'A'</td>
+</tr>
+<tr>
+<td>int</td>
+<td>4 bytes</td>
+<td>%d</td>
+<td>250</td>
+</tr>
+<tr>
+<td>float</td>
+<td>4 bytes (about 6–7 significant digits)</td>
+<td>%f</td>
+<td>3.14</td>
+</tr>
+<tr>
+<td>double</td>
+<td>8 bytes (about 15–16 significant digits)</td>
+<td>%lf in scanf, %f or %lf in printf</td>
+<td>2.718281828</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sizes depend on the compiler, which is why the <code>sizeof</code> operator exists. A 4-byte <code>int</code> holds −2,147,483,648 to 2,147,483,647. Qualifiers <code>short</code>, <code>long</code>, <code>signed</code> and <code>unsigned</code> change the range.</p>
+<h3>Operators</h3>
+<ul>
+<li><strong>Arithmetic:</strong> <code>+ - * / %</code>. Integer division drops the fraction: <code>17 / 5</code> is 3 and <code>17 % 5</code> is 2, but <code>17.0 / 5</code> is 3.4.</li>
+<li><strong>Relational:</strong> <code>&lt; &lt;= &gt; &gt;= == !=</code> give 1 (true) or 0 (false).</li>
+<li><strong>Logical:</strong> <code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT).</li>
+<li><strong>Assignment:</strong> <code>=</code>, and shorthand <code>+= -= *= /= %=</code>.</li>
+<li><strong>Increment/decrement:</strong> <code>x++</code> uses the old value then adds 1; <code>++x</code> adds 1 first.</li>
+<li><strong>Conditional:</strong> <code>condition ? a : b</code>.</li>
+<li><strong>Bitwise:</strong> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>.</li>
+<li><strong>Special:</strong> <code>sizeof</code>, comma, <code>&amp;</code> (address of), <code>*</code> (value at address).</li>
+</ul>
+<p>Precedence decides which operator acts first: <code>2 + 3 * 4</code> is 14 because <code>*</code> is higher than <code>+</code>. Use brackets when in doubt.</p>
+<h3>Input and output</h3>
+<p><code>printf()</code> prints formatted output and <code>scanf()</code> reads formatted input; both are declared in <code>stdio.h</code>. <code>scanf</code> needs the address of each variable, hence <code>&amp;a</code>. Useful escape sequences are <code>\n</code> (new line), <code>\t</code> (tab), <code>\\</code> (backslash) and <code>\"</code> (double quote). Character functions <code>getchar()</code> and <code>putchar()</code> read and write one character.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Plan with an algorithm or flowchart before coding; the diamond is the decision symbol.</li>
+<li>Every C program must have exactly one <code>main()</code>, where execution begins.</li>
+<li>Identifiers cannot start with a digit or be keywords; C is case-sensitive.</li>
+<li>Integer division truncates; <code>%</code> works only on integers.</li>
+<li><code>x++</code> and <code>++x</code> differ only when the value is used in the same expression.</li>
+<li><code>scanf</code> needs <code>&amp;</code> before ordinary variables; use <code>%lf</code> to read a <code>double</code>.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Define an algorithm. List any two of its characteristics.</b></p><details><summary>Show model answer</summary><div class="sa"><p>An algorithm is a finite, ordered sequence of well-defined steps that takes some input and produces the required output to solve a problem. Two characteristics are finiteness (it must end after a limited number of steps) and definiteness (every step must be clear and unambiguous). It must also be effective, meaning each step can actually be performed.</p></div></details></li><li><p class="qm">2 marks</p><p><b>What will `printf(&quot;%d %d&quot;, 17 / 5, 17 % 5);` print? Justify.</b></p><details><summary>Show model answer</summary><div class="sa"><p>It prints <code>3 2</code>. Both operands are integers, so <code>/</code> performs integer division and discards the fraction (17 ÷ 5 = 3.4 becomes 3). The <code>%</code> operator gives the remainder of the division, which is 17 − 5 × 3 = 2.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain the structure of a C program with a suitable example.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Sections of a C program</strong></p>
+<ol>
+<li><strong>Documentation section:</strong> comments that state the purpose, author and date. The compiler ignores them.</li>
+<li><strong>Link/preprocessor section:</strong> <code>#include</code> directives bring in header files; <code>#define</code> creates symbolic constants.</li>
+<li><strong>Global declaration section:</strong> variables and function prototypes visible to all functions.</li>
+<li><strong>main() function:</strong> compulsory; execution starts here. It contains declarations followed by executable statements, enclosed in braces.</li>
+<li><strong>Subprogram section:</strong> user-defined functions.</li>
+</ol>
+<p><strong>Example:</strong></p>
+<pre><code class="language-c">/* Program to find the sum and average of two numbers */
+#include &lt;stdio.h&gt;          /* preprocessor directive: header for printf, scanf */
+
+int main(void)              /* every C program starts executing at main() */
+{
+    int a, b, sum;          /* declaration section */
+    float avg;
+
+    printf(&quot;Enter two integers: &quot;);
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b); /* &amp; gives the address of the variable */
+
+    sum = a + b;            /* executable statements */
+    avg = sum / 2.0f;
+
+    printf(&quot;Sum = %d\n&quot;, sum);
+    printf(&quot;Average = %.2f\n&quot;, avg);
+    return 0;               /* 0 tells the operating system: success */
+}
+</code></pre>
+<p>Sample run:</p>
+<pre><code>Enter two integers: 12 7
+Sum = 19
+Average = 9.50
+</code></pre>
+<p>Here the comment is the documentation, <code>#include</code> is the link section, and <code>main()</code> holds declarations and statements. Dividing by <code>2.0f</code> instead of 2 avoids integer division, so the average keeps its decimal part.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Write an algorithm, describe the flowchart and write a C program to find the largest of three numbers.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Algorithm</strong></p>
+<ol>
+<li>Start.</li>
+<li>Read a, b, c.</li>
+<li>Set big = a.</li>
+<li>If b &gt; big, set big = b.</li>
+<li>If c &gt; big, set big = c.</li>
+<li>Print big.</li>
+<li>Stop.</li>
+</ol>
+<p><strong>Flowchart (in words):</strong> Oval "Start" → parallelogram "Read a, b, c" → rectangle "big = a" → diamond "b &gt; big?"; the Yes arrow goes to rectangle "big = b" and both paths rejoin → diamond "c &gt; big?"; Yes leads to rectangle "big = c" and the paths rejoin → parallelogram "Print big" → oval "Stop".</p>
+<p><strong>Program</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a, b, c, big;
+
+    printf(&quot;Enter three numbers: &quot;);
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+
+    big = a;
+    if (b &gt; big)
+        big = b;
+    if (c &gt; big)
+        big = c;
+
+    printf(&quot;Largest = %d\n&quot;, big);
+    return 0;
+}
+</code></pre>
+<p>Sample run:</p>
+<pre><code>Enter three numbers: 45 82 67
+Largest = 82
+</code></pre>
+<p>The method needs only two comparisons and works even when two numbers are equal.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Explain the different types of operators in C with examples. Discuss precedence and associativity and write a program to demonstrate them.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> An operator is a symbol that tells the compiler to perform a specific operation on operands. C has a rich set of operators, grouped as follows.</p>
+<p><strong>1. Arithmetic operators:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>. With integers, <code>/</code> truncates (17 / 5 = 3) and <code>%</code> gives the remainder (17 % 5 = 2). If either operand is real, the result is real (17.0 / 5 = 3.4).</p>
+<p><strong>2. Relational operators:</strong> <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>. They compare values and return 1 for true and 0 for false. Note that <code>==</code> tests equality while <code>=</code> assigns.</p>
+<p><strong>3. Logical operators:</strong> <code>&amp;&amp;</code> is true only if both conditions are true, <code>||</code> is true if at least one is true, and <code>!</code> reverses the result. They use short-circuit evaluation: in <code>a &amp;&amp; b</code>, <code>b</code> is not evaluated if <code>a</code> is false.</p>
+<p><strong>4. Assignment operators:</strong> <code>=</code> and compound forms <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>; <code>x += 5</code> means <code>x = x + 5</code>.</p>
+<p><strong>5. Increment and decrement:</strong> <code>++</code> and <code>--</code>. In <code>y = x++</code>, y gets the old value; in <code>z = ++x</code>, x is increased first.</p>
+<p><strong>6. Conditional (ternary) operator:</strong> <code>exp1 ? exp2 : exp3</code> gives exp2 if exp1 is true, otherwise exp3.</p>
+<p><strong>7. Bitwise operators:</strong> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> work on individual bits. With a = 12 (1100) and b = 10 (1010): a &amp; b = 8 (1000), a ^ b = 6 (0110), a &lt;&lt; 1 = 24.</p>
+<p><strong>8. Special operators:</strong> <code>sizeof</code> (size in bytes), comma, <code>&amp;</code> (address), <code>*</code> (indirection), <code>.</code> and <code>-&gt;</code> (member access).</p>
+<p><strong>Precedence and associativity</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level (high to low)</th>
+<th>Operators</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>() [] -&gt; . postfix ++ --</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>2</td>
+<td>unary ! ~ ++ -- + - * &amp; sizeof (type)</td>
+<td>Right to left</td>
+</tr>
+<tr>
+<td>3</td>
+<td>* / %</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+ -</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>5</td>
+<td>&lt;&lt; &gt;&gt;</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>6</td>
+<td>&lt; &lt;= &gt; &gt;=</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>7</td>
+<td>== !=</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>8</td>
+<td>&amp; then ^ then bitwise OR</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>9</td>
+<td>&amp;&amp; then logical OR</td>
+<td>Left to right</td>
+</tr>
+<tr>
+<td>10</td>
+<td>?:</td>
+<td>Right to left</td>
+</tr>
+<tr>
+<td>11</td>
+<td>= += -= etc.</td>
+<td>Right to left</td>
+</tr>
+<tr>
+<td>12</td>
+<td>,</td>
+<td>Left to right</td>
+</tr>
+</tbody>
+</table></div>
+<p>Precedence decides which operator is applied first; associativity decides the order when operators of the same level appear together. For example, <code>2 + 3 * 4</code> = 14, and <code>a = b = 5</code> assigns right to left.</p>
+<p><strong>Program</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a = 17, b = 5;
+    int x = 5, y, z;
+
+    printf(&quot;a / b = %d\n&quot;, a / b);
+    printf(&quot;a %% b = %d\n&quot;, a % b);
+    printf(&quot;17.0 / 5 = %.1f\n&quot;, 17.0 / 5);
+    printf(&quot;2 + 3 * 4 = %d\n&quot;, 2 + 3 * 4);
+    printf(&quot;(a &gt; b) &amp;&amp; (b &gt; 10) = %d\n&quot;, (a &gt; b) &amp;&amp; (b &gt; 10));
+    printf(&quot;larger = %d\n&quot;, a &gt; b ? a : b);
+
+    y = x++;        /* y gets 5, then x becomes 6 */
+    z = ++x;        /* x becomes 7, then z gets 7 */
+    printf(&quot;x = %d, y = %d, z = %d\n&quot;, x, y, z);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>a / b = 3
+a % b = 2
+17.0 / 5 = 3.4
+2 + 3 * 4 = 14
+(a &gt; b) &amp;&amp; (b &gt; 10) = 0
+larger = 17
+x = 7, y = 5, z = 7
+</code></pre>
+<p><code>%%</code> is needed inside <code>printf</code> to print a single <code>%</code> sign.</p>
+<p><strong>Conclusion:</strong> Knowing each operator, and the order in which C applies them, prevents logical errors. Brackets make complex expressions clear and safe.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 1 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="programming-in-c-u1-q1" data-a="1">
+<p class="qtext"><span class="qno">Q1.</span>What does `printf(&quot;%d&quot;, 7 / 2 * 2);` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>7</button></li><li><button class="opt" type="button"><span class="k">B</span>6</button></li><li><button class="opt" type="button"><span class="k">C</span>7.0</button></li><li><button class="opt" type="button"><span class="k">D</span>8</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 6</p><div class="blk s"><h4>Explanation</h4><p>7 / 2 is integer division giving 3, and 3 * 2 is 6.</p></div></details>
+</article><article class="q" id="programming-in-c-u1-q2" data-a="3">
+<p class="qtext"><span class="qno">Q2.</span>Which of the following is NOT a valid identifier in C?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>total_2</button></li><li><button class="opt" type="button"><span class="k">B</span>_total</button></li><li><button class="opt" type="button"><span class="k">C</span>Total</button></li><li><button class="opt" type="button"><span class="k">D</span>2total</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 2total</p><div class="blk s"><h4>Explanation</h4><p>An identifier cannot begin with a digit.</p></div></details>
+</article><article class="q" id="programming-in-c-u1-q3" data-a="0">
+<p class="qtext"><span class="qno">Q3.</span>Which flowchart symbol is used for a decision?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>Diamond</button></li><li><button class="opt" type="button"><span class="k">B</span>Rectangle</button></li><li><button class="opt" type="button"><span class="k">C</span>Parallelogram</button></li><li><button class="opt" type="button"><span class="k">D</span>Oval</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. Diamond</p><div class="blk s"><h4>Explanation</h4><p>A diamond holds a yes/no condition with two outgoing paths.</p></div></details>
+</article><article class="q" id="programming-in-c-u1-q4" data-a="2">
+<p class="qtext"><span class="qno">Q4.</span>After `int a = 5, b; b = a++ * 2;` what are the values of a and b?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>5 and 10</button></li><li><button class="opt" type="button"><span class="k">B</span>6 and 12</button></li><li><button class="opt" type="button"><span class="k">C</span>6 and 10</button></li><li><button class="opt" type="button"><span class="k">D</span>5 and 12</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 6 and 10</p><div class="blk s"><h4>Explanation</h4><p>Post-increment uses the old value 5 in the multiplication (b = 10), then a becomes 6.</p></div></details>
+</article><article class="q" id="programming-in-c-u1-q5" data-a="3">
+<p class="qtext"><span class="qno">Q5.</span>Which format specifier reads a double value with scanf?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>%d</button></li><li><button class="opt" type="button"><span class="k">B</span>%f</button></li><li><button class="opt" type="button"><span class="k">C</span>%c</button></li><li><button class="opt" type="button"><span class="k">D</span>%lf</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. %lf</p><div class="blk s"><h4>Explanation</h4><p>scanf needs %lf for double; %f is for float.</p></div></details>
+</article><article class="q" id="programming-in-c-u1-q6" data-a="2">
+<p class="qtext"><span class="qno">Q6.</span>What does `printf(&quot;%d&quot;, 12 &amp; 10);` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>14</button></li><li><button class="opt" type="button"><span class="k">B</span>6</button></li><li><button class="opt" type="button"><span class="k">C</span>8</button></li><li><button class="opt" type="button"><span class="k">D</span>22</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 8</p><div class="blk s"><h4>Explanation</h4><p>1100 AND 1010 is 1000 in binary, which is 8.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/programming-in-c/">All units</a><a class="btn ghost" href="/semester/btech/programming-in-c/unit-2/">Unit 2 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/programming-in-c/unit-1/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

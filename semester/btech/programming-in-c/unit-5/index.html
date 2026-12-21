@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Programming in C Unit 5: Structures, Unions, File Handling</title>
+<meta name="description" content="Programming in C Unit 5 notes for B.Tech first year: Structures, Unions, File Handling and Dynamic Memory Allocation, with 2.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/programming-in-c/unit-5/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Programming in C Unit 5: Structures, Unions, File Handling">
+<meta property="og:description" content="Programming in C Unit 5 notes for B.Tech first year: Structures, Unions, File Handling and Dynamic Memory Allocation, with 2.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/programming-in-c/unit-5/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Programming in C", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/"}, {"@type": "ListItem", "position": 6, "name": "Unit 5", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/unit-5/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/programming-in-c/">Programming in C</a></li><li aria-current="page">Unit 5</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Programming in C · Unit 5</p><h1>Programming in C Unit 5: Structures, Unions, File Handling and Dynamic Memory Allocation</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Structures</h3>
+<p>An array holds items of one type only. A <strong>structure</strong> groups related items of different types under one name, for example a student's roll number (int), name (char array) and marks (float). Each item is a <strong>member</strong>.</p>
+<pre><code class="language-c">struct Student {
+    int roll;
+    char name[30];
+    float marks;
+};
+</code></pre>
+<p>This defines a new type; no memory is reserved until a variable is declared: <code>struct Student s1;</code>. Members are reached with the <strong>dot operator</strong>, <code>s1.roll</code>. A structure can be initialised with braces, assigned to another variable of the same type with <code>=</code>, passed to functions and returned from them. Two structures cannot be compared with <code>==</code>; members must be compared one by one.</p>
+<ul>
+<li><strong>Array of structures:</strong> <code>struct Student s[60];</code> stores a whole class.</li>
+<li><strong>Nested structure:</strong> a structure member that is itself a structure, e.g. a <code>struct Date</code> inside <code>struct Employee</code>.</li>
+<li><strong>Pointer to structure:</strong> <code>struct Student *p = &amp;s1;</code> and members are reached with the <strong>arrow operator</strong>, <code>p-&gt;marks</code>, which means <code>(*p).marks</code>.</li>
+<li><strong>typedef</strong> gives a short name: <code>typedef struct Student Student;</code>.</li>
+</ul>
+<p>The size of a structure is at least the sum of its members' sizes; the compiler may add padding bytes for alignment, so always use <code>sizeof</code>.</p>
+<p><strong>Example:</strong> Store three students' records and find the topper.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+struct Student {
+    int roll;
+    char name[30];
+    float marks;
+};
+
+int main(void)
+{
+    struct Student s[3] = {
+        {101, &quot;Ananya&quot;, 86.5f},
+        {102, &quot;Rahul&quot;, 91.0f},
+        {103, &quot;Meera&quot;, 78.25f}
+    };
+    int i, top = 0;
+
+    printf(&quot;Roll  Name      Marks\n&quot;);
+    for (i = 0; i &lt; 3; i++) {
+        printf(&quot;%-5d %-9s %.2f\n&quot;, s[i].roll, s[i].name, s[i].marks);
+        if (s[i].marks &gt; s[top].marks)
+            top = i;
+    }
+    printf(&quot;Topper: %s (%.2f)\n&quot;, s[top].name, s[top].marks);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>Roll  Name      Marks
+101   Ananya    86.50
+102   Rahul     91.00
+103   Meera     78.25
+Topper: Rahul (91.00)
+</code></pre>
+<h3>Unions</h3>
+<p>A <strong>union</strong> is declared like a structure, but all members share the same memory. Its size equals the size of its largest member (rounded up for alignment), and only one member holds a valid value at a time; storing into one member overwrites the others. Unions save memory when only one of several values is needed at a time.</p>
+<pre><code class="language-c">struct SData { int i; float f; char str[20]; };   /* 4 + 4 + 20 = 28 bytes */
+union  UData { int i; float f; char str[20]; };   /* largest member: 20 bytes */
+</code></pre>
+<p>On gcc (64-bit Linux) <code>sizeof(struct SData)</code> prints 28 and <code>sizeof(union UData)</code> prints 20.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Structure</th>
+<th>Union</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword</td>
+<td>struct</td>
+<td>union</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Separate memory for each member</td>
+<td>One shared memory area</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Sum of members (plus any padding)</td>
+<td>Size of the largest member (plus any padding)</td>
+</tr>
+<tr>
+<td>Members valid at a time</td>
+<td>All</td>
+<td>Only the last one assigned</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Records such as student details</td>
+<td>Saving memory, one-of-many values</td>
+</tr>
+</tbody>
+</table></div>
+<h3>File handling</h3>
+<p>Data in variables is lost when a program ends. <strong>Files</strong> store data permanently on disk. C handles files through a pointer of type <code>FILE *</code>, declared in <code>stdio.h</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+<th>If the file does not exist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"r"</td>
+<td>Read only</td>
+<td>fopen returns NULL</td>
+</tr>
+<tr>
+<td>"w"</td>
+<td>Write; old contents are erased</td>
+<td>A new file is created</td>
+</tr>
+<tr>
+<td>"a"</td>
+<td>Append; writing starts at the end</td>
+<td>A new file is created</td>
+</tr>
+<tr>
+<td>"r+"</td>
+<td>Read and write</td>
+<td>fopen returns NULL</td>
+</tr>
+<tr>
+<td>"w+"</td>
+<td>Read and write; old contents erased</td>
+<td>A new file is created</td>
+</tr>
+<tr>
+<td>"a+"</td>
+<td>Read and append</td>
+<td>A new file is created</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adding <code>b</code> (as in <code>"rb"</code> or <code>"wb"</code>) opens a binary file.</p>
+<p>Main functions: <code>fopen()</code> and <code>fclose()</code>; <code>fgetc()</code>/<code>fputc()</code> for characters; <code>fgets()</code>/<code>fputs()</code> for lines; <code>fprintf()</code>/<code>fscanf()</code> for formatted data; <code>fread()</code>/<code>fwrite()</code> for binary blocks such as whole structures; <code>fseek()</code>, <code>ftell()</code> and <code>rewind()</code> for moving within a file; <code>feof()</code> to test for end of file. <code>fgetc()</code> returns <code>EOF</code> at the end of the file. Always check whether <code>fopen()</code> returned <code>NULL</code> before using the file, and close every file you open.</p>
+<h3>Dynamic memory allocation</h3>
+<p>An array declared as <code>int a[100]</code> has a fixed size chosen at compile time. <strong>Dynamic memory allocation</strong> reserves memory while the program runs, from an area called the heap. The functions are declared in <code>stdlib.h</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Syntax</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>malloc</td>
+<td>p = malloc(n * sizeof(int));</td>
+<td>Allocates a block; contents are garbage</td>
+</tr>
+<tr>
+<td>calloc</td>
+<td>p = calloc(n, sizeof(int));</td>
+<td>Allocates n elements and sets every byte to zero</td>
+</tr>
+<tr>
+<td>realloc</td>
+<td>p = realloc(p, newsize);</td>
+<td>Changes the size of an earlier block, keeping its contents</td>
+</tr>
+<tr>
+<td>free</td>
+<td>free(p);</td>
+<td>Returns the block to the system</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each allocation function returns <code>NULL</code> if memory is not available, so check the result. Forgetting <code>free()</code> causes a <strong>memory leak</strong>; using a pointer after <code>free()</code> is a dangling-pointer error, so set it to <code>NULL</code> afterwards. In C the cast in <code>(int *) malloc(...)</code> is optional because <code>void *</code> converts automatically.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Use <code>.</code> with a structure variable and <code>-&gt;</code> with a pointer to a structure.</li>
+<li>A union's size is that of its largest member; only one member is valid at a time.</li>
+<li>Check <code>fopen()</code> for <code>NULL</code>; "w" erases an existing file, "a" adds to its end.</li>
+<li><code>fgetc()</code> returns <code>EOF</code> at the end of a file; store its result in an <code>int</code>.</li>
+<li><code>malloc</code> leaves memory uninitialised; <code>calloc</code> fills it with zeros.</li>
+<li>Every successful <code>malloc</code>, <code>calloc</code> or <code>realloc</code> must be matched by one <code>free</code>.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>State two differences between a structure and a union.</b></p><details><summary>Show model answer</summary><div class="sa"><p>In a structure each member has its own memory, so the size is at least the sum of the members' sizes; in a union all members share one memory area, so the size equals the largest member. In a structure all members can hold values at the same time, while in a union only the member assigned last holds a valid value.</p></div></details></li><li><p class="qm">2 marks</p><p><b>What is the difference between the &quot;w&quot; and &quot;a&quot; modes of fopen()?</b></p><details><summary>Show model answer</summary><div class="sa"><p>Both modes open a file for writing and create it if it does not exist. Mode "w" erases the existing contents of the file before writing, whereas mode "a" keeps the existing contents and adds new data at the end of the file.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain malloc(), calloc(), realloc() and free() with syntax and an example.</b></p><details><summary>Show model answer</summary><div class="sa"><p>These functions, declared in <code>stdlib.h</code>, manage memory on the heap at run time.</p>
+<ol>
+<li><strong>malloc(size):</strong> allocates <code>size</code> bytes and returns a <code>void *</code> to the first byte; the contents are garbage. Example: <code>int *a = malloc(5 * sizeof(int));</code></li>
+<li><strong>calloc(n, size):</strong> allocates memory for n elements of <code>size</code> bytes each and initialises every byte to zero.</li>
+<li><strong>realloc(ptr, newsize):</strong> resizes a block obtained earlier, keeping the old contents up to the smaller size; it may move the block and returns the new address.</li>
+<li><strong>free(ptr):</strong> releases the block so that it can be reused.</li>
+</ol>
+<p>All three allocation functions return <code>NULL</code> on failure.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int i;
+    int *p = (int *) calloc(3, sizeof(int));    /* 3 ints, all set to 0 */
+    int *tmp;
+
+    if (p == NULL)
+        return 1;
+    printf(&quot;After calloc: &quot;);
+    for (i = 0; i &lt; 3; i++)
+        printf(&quot;%d &quot;, p[i]);
+    printf(&quot;\n&quot;);
+
+    tmp = (int *) realloc(p, 5 * sizeof(int));  /* grow to 5 ints */
+    if (tmp == NULL) {
+        free(p);
+        return 1;
+    }
+    p = tmp;
+    for (i = 0; i &lt; 5; i++)
+        p[i] = (i + 1) * 10;
+    printf(&quot;After realloc: &quot;);
+    for (i = 0; i &lt; 5; i++)
+        printf(&quot;%d &quot;, p[i]);
+    printf(&quot;\n&quot;);
+
+    free(p);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>After calloc: 0 0 0
+After realloc: 10 20 30 40 50
+</code></pre>
+<p>The result of <code>realloc</code> is stored in <code>tmp</code> first so that the original block is not lost if <code>realloc</code> fails.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Write a C program to read n numbers into a dynamically allocated array and find their sum, average and largest value.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Logic:</strong> read n, allocate n integers with <code>malloc</code>, check for <code>NULL</code>, read the numbers, process them in one loop, then free the memory.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    int *a, n, i, sum = 0, max;
+
+    printf(&quot;How many numbers? &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    a = (int *) malloc(n * sizeof(int));
+    if (a == NULL) {
+        printf(&quot;Memory not available\n&quot;);
+        return 1;
+    }
+
+    printf(&quot;Enter %d numbers: &quot;, n);
+    for (i = 0; i &lt; n; i++)
+        scanf(&quot;%d&quot;, &amp;a[i]);
+
+    max = a[0];
+    for (i = 0; i &lt; n; i++) {
+        sum += a[i];
+        if (a[i] &gt; max)
+            max = a[i];
+    }
+    printf(&quot;Sum = %d, Average = %.2f, Largest = %d\n&quot;, sum, (float) sum / n, max);
+
+    free(a);            /* return the memory to the system */
+    a = NULL;
+    return 0;
+}
+</code></pre>
+<p>Sample run:</p>
+<pre><code>How many numbers? 5
+Enter 5 numbers: 12 7 30 5 18
+Sum = 72, Average = 14.40, Largest = 30
+</code></pre>
+<p>Check: 12 + 7 + 30 + 5 + 18 = 72 and 72 ÷ 5 = 14.4. The cast <code>(float) sum</code> prevents integer division. Unlike a fixed array, the program uses exactly as much memory as the user needs.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Explain file handling in C: the file pointer, opening modes and the main file functions. Write a program to store employee records in a file and read them back.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> A file is a named collection of data stored permanently on secondary storage. File handling lets a program keep data after it ends and process large amounts of data that would not fit in a program's variables.</p>
+<p><strong>1. File pointer:</strong> C uses a structure called <code>FILE</code> (defined in <code>stdio.h</code>) to keep track of an open file. A program declares <code>FILE *fp;</code> and all file functions work through this pointer.</p>
+<p><strong>2. Opening and closing:</strong> <code>fp = fopen("emp.txt", "w");</code> opens a file in a given mode and returns <code>NULL</code> if it fails (for example, a missing file opened with "r"). <code>fclose(fp);</code> flushes any pending output and releases the file.</p>
+<p><strong>3. Modes:</strong> "r" read, "w" write (erases old data), "a" append, and "r+", "w+", "a+" for both reading and writing; add "b" for binary files.</p>
+<p><strong>4. Main functions</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fgetc(fp) / fputc(ch, fp)</td>
+<td>Read / write one character</td>
+</tr>
+<tr>
+<td>fgets(s, n, fp) / fputs(s, fp)</td>
+<td>Read / write a line of text</td>
+</tr>
+<tr>
+<td>fprintf(fp, ...) / fscanf(fp, ...)</td>
+<td>Formatted write / read</td>
+</tr>
+<tr>
+<td>fread() / fwrite()</td>
+<td>Read / write blocks of binary data</td>
+</tr>
+<tr>
+<td>fseek(fp, offset, origin)</td>
+<td>Move the file position</td>
+</tr>
+<tr>
+<td>ftell(fp)</td>
+<td>Current position in bytes</td>
+</tr>
+<tr>
+<td>rewind(fp)</td>
+<td>Go back to the start</td>
+</tr>
+<tr>
+<td>feof(fp)</td>
+<td>Non-zero when end of file is reached</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5. Steps:</strong> declare a file pointer → open the file and check for <code>NULL</code> → read or write → close the file.</p>
+<p><strong>Program</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    FILE *fp;
+    int id, i;
+    char name[30];
+    float salary, total = 0;
+    int ids[3] = {1, 2, 3};
+    char names[3][30] = {&quot;Kiran&quot;, &quot;Fatima&quot;, &quot;Joseph&quot;};
+    float pay[3] = {32000.0f, 45500.0f, 28750.0f};
+
+    /* Write records */
+    fp = fopen(&quot;emp.txt&quot;, &quot;w&quot;);
+    if (fp == NULL) {
+        printf(&quot;Error opening file\n&quot;);
+        return 1;
+    }
+    for (i = 0; i &lt; 3; i++)
+        fprintf(fp, &quot;%d %s %.2f\n&quot;, ids[i], names[i], pay[i]);
+    fclose(fp);
+
+    /* Read them back */
+    fp = fopen(&quot;emp.txt&quot;, &quot;r&quot;);
+    if (fp == NULL) {
+        printf(&quot;Error opening file\n&quot;);
+        return 1;
+    }
+    printf(&quot;ID  Name     Salary\n&quot;);
+    while (fscanf(fp, &quot;%d %29s %f&quot;, &amp;id, name, &amp;salary) == 3) {
+        printf(&quot;%-3d %-8s %.2f\n&quot;, id, name, salary);
+        total += salary;
+    }
+    fclose(fp);
+    printf(&quot;Total salary = Rs %.2f\n&quot;, total);
+    return 0;
+}
+</code></pre>
+<p><strong>Output</strong></p>
+<pre><code>ID  Name     Salary
+1   Kiran    32000.00
+2   Fatima   45500.00
+3   Joseph   28750.00
+Total salary = Rs 106250.00
+</code></pre>
+<p>The file emp.txt now contains three lines: <code>1 Kiran 32000.00</code>, <code>2 Fatima 45500.00</code> and <code>3 Joseph 28750.00</code>.</p>
+<p><strong>Working:</strong> the first part writes each record as one line with <code>fprintf</code>. The file is closed and reopened in "r" mode. <code>fscanf</code> returns the number of items it read; the loop continues while all three fields (id, name, salary) are read and stops at the end of the file. The total is 32,000 + 45,500 + 28,750 = ₹1,06,250.</p>
+<p><strong>Conclusion:</strong> File handling makes data permanent. Opening in the correct mode, checking for <code>NULL</code>, using the right read/write function and closing the file are the four habits of correct file programs.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 5 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="programming-in-c-u5-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>On a system where int is 4 bytes and double is 8 bytes, what is sizeof a union with members int i, double d and char c?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>13</button></li><li><button class="opt" type="button"><span class="k">B</span>4</button></li><li><button class="opt" type="button"><span class="k">C</span>8</button></li><li><button class="opt" type="button"><span class="k">D</span>1</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 8</p><div class="blk s"><h4>Explanation</h4><p>A union takes the size of its largest member, here the 8-byte double.</p></div></details>
+</article><article class="q" id="programming-in-c-u5-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>What does `struct P { int x, y; } p = {3, 4}; struct P *q = &amp;p; printf(&quot;%d&quot;, q-&gt;x * q-&gt;y);` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>7</button></li><li><button class="opt" type="button"><span class="k">B</span>12</button></li><li><button class="opt" type="button"><span class="k">C</span>34</button></li><li><button class="opt" type="button"><span class="k">D</span>1</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 12</p><div class="blk s"><h4>Explanation</h4><p>q-&gt;x is 3 and q-&gt;y is 4, and 3 × 4 = 12.</p></div></details>
+</article><article class="q" id="programming-in-c-u5-q3" data-a="3">
+<p class="qtext"><span class="qno">Q3.</span>Which fopen() mode adds data to the end of a file without erasing what is already there?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>&quot;r&quot;</button></li><li><button class="opt" type="button"><span class="k">B</span>&quot;w&quot;</button></li><li><button class="opt" type="button"><span class="k">C</span>&quot;r+&quot;</button></li><li><button class="opt" type="button"><span class="k">D</span>&quot;a&quot;</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. &quot;a&quot;</p><div class="blk s"><h4>Explanation</h4><p>Append mode &quot;a&quot; keeps the old contents and writes at the end.</p></div></details>
+</article><article class="q" id="programming-in-c-u5-q4" data-a="0">
+<p class="qtext"><span class="qno">Q4.</span>What does malloc() return when the requested memory cannot be allocated?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>NULL</button></li><li><button class="opt" type="button"><span class="k">B</span>-1</button></li><li><button class="opt" type="button"><span class="k">C</span>A garbage address</button></li><li><button class="opt" type="button"><span class="k">D</span>EOF</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. NULL</p><div class="blk s"><h4>Explanation</h4><p>malloc, calloc and realloc all return NULL on failure, so the result must be checked.</p></div></details>
+</article><article class="q" id="programming-in-c-u5-q5" data-a="1">
+<p class="qtext"><span class="qno">Q5.</span>Which function allocates memory and initialises it to zero?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>malloc()</button></li><li><button class="opt" type="button"><span class="k">B</span>calloc()</button></li><li><button class="opt" type="button"><span class="k">C</span>realloc()</button></li><li><button class="opt" type="button"><span class="k">D</span>free()</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. calloc()</p><div class="blk s"><h4>Explanation</h4><p>calloc sets every byte of the block to zero; malloc leaves it uninitialised.</p></div></details>
+</article><article class="q" id="programming-in-c-u5-q6" data-a="2">
+<p class="qtext"><span class="qno">Q6.</span>What does fgetc() return when it reaches the end of a file?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>NULL</button></li><li><button class="opt" type="button"><span class="k">B</span>&#x27;\0&#x27;</button></li><li><button class="opt" type="button"><span class="k">C</span>EOF</button></li><li><button class="opt" type="button"><span class="k">D</span>0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. EOF</p><div class="blk s"><h4>Explanation</h4><p>fgetc returns the constant EOF at end of file or on error.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/programming-in-c/unit-4/">← Unit 4</a><a class="btn ghost" href="/semester/btech/programming-in-c/">All units</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/programming-in-c/unit-5/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

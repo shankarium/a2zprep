@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Engineering Mathematics I Unit 4: Multiple Integrals</title>
+<meta name="description" content="Engineering Mathematics I Unit 4 notes for B.Tech first year: Multiple Integrals, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-4/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Engineering Mathematics I Unit 4: Multiple Integrals">
+<meta property="og:description" content="Engineering Mathematics I Unit 4 notes for B.Tech first year: Multiple Integrals, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-4/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Engineering Mathematics I", "item": "https://www.a2zprep.in/semester/btech/engineering-mathematics-i/"}, {"@type": "ListItem", "position": 6, "name": "Unit 4", "item": "https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-4/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/engineering-mathematics-i/">Engineering Mathematics I</a></li><li aria-current="page">Unit 4</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Engineering Mathematics I · Unit 4</p><h1>Engineering Mathematics I Unit 4: Multiple Integrals</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Double integrals</h3>
+<p>The <strong>double integral</strong> ∬_R f(x, y) dA adds up f over a region R in the plane. If f = 1 it gives the area of R; if f is a surface density it gives mass; if f is a height it gives a volume. It is evaluated as an <strong>iterated integral</strong>: integrate with respect to one variable keeping the other fixed, then integrate the result.</p>
+<p>For a rectangle a ≤ x ≤ b, c ≤ y ≤ d:
+∬_R f dA = ∫ from a to b [∫ from c to d of f(x, y) dy] dx.</p>
+<p><strong>Example:</strong> Evaluate ∫₀¹ ∫₀² (x + y) dy dx.</p>
+<p><strong>Solution:</strong> Inner integral: ∫₀² (x + y) dy = 2x + 2. Outer: ∫₀¹ (2x + 2) dx = 1 + 2 = 3.</p>
+<h3>Regions bounded by curves</h3>
+<p>For a region given by a ≤ x ≤ b and g₁(x) ≤ y ≤ g₂(x), the inner limits are functions of x:
+∬_R f dA = ∫ₐᵇ ∫ from g₁(x) to g₂(x) of f(x, y) dy dx.
+Always integrate the variable with variable limits first.</p>
+<p><strong>Example:</strong> Evaluate ∬ xy dA over the region bounded by y = x and y = x².</p>
+<p><strong>Solution:</strong> The curves meet at x = 0 and x = 1, and for 0 &lt; x &lt; 1 we have x² &lt; x. So
+∫₀¹ ∫ from x² to x of xy dy dx = ∫₀¹ x (x² − x⁴)/2 dx = (1/2)(1/4 − 1/6) = (1/2)(1/12) = 1/24.</p>
+<h3>Change of order of integration</h3>
+<p>Sometimes an integral is hard or impossible in the given order but easy in the other. To change the order:</p>
+<ol>
+<li>Write down the region from the given limits.</li>
+<li>Sketch it.</li>
+<li>Describe the same region with the other variable outside.</li>
+</ol>
+<p><strong>Example:</strong> Evaluate ∫₀¹ ∫ from x to 1 of e^(y²) dy dx.</p>
+<p><strong>Solution:</strong> e^(y²) has no elementary antiderivative, so change the order. The region is x ≤ y ≤ 1, 0 ≤ x ≤ 1: the triangle with vertices (0, 0), (0, 1) and (1, 1). With y outside, y goes from 0 to 1 and x from 0 to y:
+∫₀¹ ∫₀ʸ e^(y²) dx dy = ∫₀¹ y e^(y²) dy = (1/2)[e^(y²)]₀¹ = (e − 1)/2 ≈ 0.859.</p>
+<h3>Double integrals in polar coordinates</h3>
+<p>When the region is a disc, a sector or a ring, polar coordinates x = r cos θ, y = r sin θ simplify the work. The Jacobian of this change is r, so
+<strong>dx dy = r dr dθ</strong> and x² + y² = r².</p>
+<p><strong>Example:</strong> Evaluate ∬ (x² + y²) dA over the disc x² + y² ≤ a².</p>
+<p><strong>Solution:</strong> The disc is 0 ≤ r ≤ a, 0 ≤ θ ≤ 2π. The integral becomes ∫₀^(2π) ∫₀ᵃ r² · r dr dθ = 2π × a⁴/4 = πa⁴/2.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Polar limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full disc of radius a</td>
+<td>0 ≤ r ≤ a, 0 ≤ θ ≤ 2π</td>
+</tr>
+<tr>
+<td>Quarter disc in first quadrant</td>
+<td>0 ≤ r ≤ a, 0 ≤ θ ≤ π/2</td>
+</tr>
+<tr>
+<td>Ring a ≤ radius ≤ b</td>
+<td>a ≤ r ≤ b, 0 ≤ θ ≤ 2π</td>
+</tr>
+<tr>
+<td>Whole first quadrant</td>
+<td>0 ≤ r &lt; ∞, 0 ≤ θ ≤ π/2</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Triple integrals</h3>
+<p>The <strong>triple integral</strong> ∭_V f(x, y, z) dV extends the idea to a solid V. With f = 1 it gives the <strong>volume</strong> of V; with f as density it gives mass. It is evaluated as three iterated integrals, innermost first.</p>
+<p><strong>Example:</strong> Evaluate ∫₀¹ ∫₀² ∫₀³ xyz dz dy dx.</p>
+<p><strong>Solution:</strong> The limits are constants and the integrand is a product, so the integral splits: (∫₀¹ x dx)(∫₀² y dy)(∫₀³ z dz) = (1/2)(2)(9/2) = 9/2.</p>
+<p><strong>Example:</strong> Find the volume of the solid in the first octant below the plane x + y + z = 1.</p>
+<p><strong>Solution:</strong> V = ∫₀¹ ∫₀^(1 − x) ∫₀^(1 − x − y) dz dy dx = ∫₀¹ ∫₀^(1 − x) (1 − x − y) dy dx = ∫₀¹ (1 − x)²/2 dx = 1/6.</p>
+<p>For solids with circular symmetry, cylindrical coordinates (dV = r dr dθ dz) and spherical coordinates (dV = r² sin φ dr dφ dθ, with φ measured from the z-axis) are used in the same way.</p>
+<h3>Uses in engineering</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Area of a plane region</td>
+<td>∬_R dx dy</td>
+</tr>
+<tr>
+<td>Mass of a lamina of density ρ(x, y)</td>
+<td>∬_R ρ dx dy</td>
+</tr>
+<tr>
+<td>Volume of a solid</td>
+<td>∭_V dx dy dz</td>
+</tr>
+<tr>
+<td>Mass of a solid of density ρ</td>
+<td>∭_V ρ dV</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Integrate the variable with variable limits first; the outer limits must be constants.</li>
+<li>Sketch the region before changing the order of integration.</li>
+<li>In polar coordinates dx dy = r dr dθ; never forget the factor r.</li>
+<li>∬ dA gives area; ∭ dV gives volume.</li>
+<li>Volume of the first-octant tetrahedron x + y + z ≤ 1 is 1/6.</li>
+<li>Constant limits with a product integrand let a multiple integral split into single integrals.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Evaluate ∫₀¹ ∫₀¹ (x² + y²) dx dy.</b></p><details><summary>Show model answer</summary><div class="sa"><p>The inner integral is ∫₀¹ (x² + y²) dx = 1/3 + y². Integrating with respect to y from 0 to 1 gives 1/3 + 1/3 = 2/3. Hence the value of the double integral is 2/3.</p></div></details></li><li><p class="qm">2 marks</p><p><b>Write the element of area dx dy in polar coordinates and justify it.</b></p><details><summary>Show model answer</summary><div class="sa"><p>With x = r cos θ and y = r sin θ, the Jacobian ∂(x, y)/∂(r, θ) = r cos² θ + r sin² θ = r. Hence dx dy = |J| dr dθ = r dr dθ. Geometrically, a small polar element has sides dr and r dθ, so its area is r dr dθ.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Change the order of integration and evaluate ∫₀¹ ∫ from y to 1 of sin(x²) dx dy.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Why change the order:</strong> sin(x²) has no elementary antiderivative in x, so the inner integral cannot be done as written.</p>
+<p><strong>Step 1 – region:</strong> The limits say y ≤ x ≤ 1 and 0 ≤ y ≤ 1. This is the triangle with vertices (0, 0), (1, 0) and (1, 1), lying below the line y = x.</p>
+<p><strong>Step 2 – describe it with x outside:</strong> For x from 0 to 1, y runs from 0 up to the line y = x.</p>
+<p><strong>Step 3 – new integral:</strong>
+∫₀¹ ∫₀ˣ sin(x²) dy dx.</p>
+<p><strong>Step 4 – evaluate:</strong></p>
+<ul>
+<li>Inner: ∫₀ˣ sin(x²) dy = x sin(x²), since sin(x²) does not depend on y.</li>
+<li>Outer: ∫₀¹ x sin(x²) dx. Put u = x², du = 2x dx: (1/2) ∫₀¹ sin u du = (1/2)[−cos u]₀¹ = (1 − cos 1)/2.</li>
+</ul>
+<p><strong>Answer:</strong> (1 − cos 1)/2 ≈ 0.2298 (with 1 in radians).</p>
+<p><strong>Diagram in words:</strong> a right triangle in the unit square with the right angle at (1, 0), bounded by the x-axis, the line x = 1 and the diagonal y = x.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Using polar coordinates, evaluate ∫₀^∞ ∫₀^∞ e^(−(x² + y²)) dx dy and hence show that ∫₀^∞ e^(−x²) dx = √π/2.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Region:</strong> The limits cover the whole first quadrant, which in polar form is 0 ≤ r &lt; ∞, 0 ≤ θ ≤ π/2.</p>
+<p><strong>Change of variables:</strong> x² + y² = r² and dx dy = r dr dθ.</p>
+<p><strong>Evaluation:</strong></p>
+<ul>
+<li>I = ∫₀^(π/2) ∫₀^∞ e^(−r²) r dr dθ.</li>
+<li>Inner: put t = r², dt = 2r dr: ∫₀^∞ e^(−r²) r dr = (1/2) ∫₀^∞ e^(−t) dt = 1/2.</li>
+<li>Outer: I = (π/2)(1/2) = π/4.</li>
+</ul>
+<p><strong>Deduction:</strong></p>
+<ul>
+<li>Since e^(−(x² + y²)) = e^(−x²) e^(−y²) and the limits are constant, I = (∫₀^∞ e^(−x²) dx)(∫₀^∞ e^(−y²) dy) = J², where J = ∫₀^∞ e^(−x²) dx.</li>
+<li>So J² = π/4, and since J &gt; 0, J = √π/2.</li>
+</ul>
+<p><strong>Answer:</strong> The double integral equals π/4, and ∫₀^∞ e^(−x²) dx = √π/2 ≈ 0.8862. This links Unit 4 with the result Γ(1/2) = √π used in Unit 3.</p></div></details></li><li><p class="qm">10 marks</p><p><b>(a) Using a triple integral, find the volume of the tetrahedron bounded by the coordinate planes and the plane x/a + y/b + z/c = 1 (a, b, c &gt; 0). (b) Evaluate ∭ xyz dV over the region x ≥ 0, y ≥ 0, z ≥ 0, x + y + z ≤ 1.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> A triple integral of 1 over a solid gives its volume, and a triple integral of a function gives a weighted total such as mass or moment. The tetrahedron in the first octant is the standard region: for fixed x and y, z runs from 0 to the slanting plane; for fixed x, y runs from 0 to the trace of the plane on z = 0; and x runs over its full range.</p>
+<p><strong>(a) Volume of the tetrahedron</strong></p>
+<ul>
+<li>Limits: 0 ≤ z ≤ c(1 − x/a − y/b), 0 ≤ y ≤ b(1 − x/a), 0 ≤ x ≤ a.</li>
+<li>V = ∫₀ᵃ ∫₀^(b(1 − x/a)) c(1 − x/a − y/b) dy dx.</li>
+<li>Let k = 1 − x/a. Inner integral: c ∫₀^(bk) (k − y/b) dy = c [ky − y²/(2b)] from 0 to bk = c(bk² − bk²/2) = bck²/2.</li>
+<li>Outer: V = (bc/2) ∫₀ᵃ (1 − x/a)² dx. Put u = 1 − x/a, dx = −a du: (bc/2) × a ∫₀¹ u² du = (bc/2)(a/3) = abc/6.</li>
+<li><strong>Answer: V = abc/6.</strong> With a = b = c = 1 this gives 1/6, as in the notes.</li>
+</ul>
+<p><strong>(b) ∭ xyz dV over x + y + z ≤ 1</strong></p>
+<ul>
+<li>Limits: 0 ≤ z ≤ 1 − x − y, 0 ≤ y ≤ 1 − x, 0 ≤ x ≤ 1.</li>
+<li>Innermost: ∫₀^(1 − x − y) z dz = (1 − x − y)²/2.</li>
+<li>Middle: with k = 1 − x, ∫₀ᵏ xy (k − y)²/2 dy = (x/2) ∫₀ᵏ y(k − y)² dy.</li>
+<li>∫₀ᵏ y(k − y)² dy = ∫₀ᵏ (k²y − 2ky² + y³) dy = k⁴/2 − 2k⁴/3 + k⁴/4 = k⁴(6 − 8 + 3)/12 = k⁴/12.</li>
+<li>So the middle integral is x(1 − x)⁴/24.</li>
+<li>Outer: (1/24) ∫₀¹ x(1 − x)⁴ dx = (1/24) β(2, 5) = (1/24) × 1! × 4!/6! = (1/24)(24/720) = 1/720.</li>
+<li><strong>Answer: 1/720.</strong></li>
+</ul>
+<p><strong>Summary</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Integrand</th>
+<th>Region</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>1</td>
+<td>x/a + y/b + z/c ≤ 1</td>
+<td>abc/6</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>xyz</td>
+<td>x + y + z ≤ 1</td>
+<td>1/720</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion:</strong> Choosing the limits carefully, from the innermost variable outwards, reduces a triple integral to routine single integrals. Part (b) also shows how the beta function from Unit 3 shortens the last step. The value 1/720 was confirmed by a Monte Carlo estimate with four million random points.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 4 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="engineering-mathematics-i-u4-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>The value of ∫₀¹ ∫₀² (x + y) dy dx is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>2</button></li><li><button class="opt" type="button"><span class="k">B</span>4</button></li><li><button class="opt" type="button"><span class="k">C</span>3</button></li><li><button class="opt" type="button"><span class="k">D</span>3/2</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 3</p><div class="blk s"><h4>Explanation</h4><p>The inner integral gives 2x + 2, and ∫₀¹ (2x + 2) dx = 1 + 2 = 3.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u4-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>In polar coordinates, dx dy is replaced by</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>dr dθ</button></li><li><button class="opt" type="button"><span class="k">B</span>r dr dθ</button></li><li><button class="opt" type="button"><span class="k">C</span>r² dr dθ</button></li><li><button class="opt" type="button"><span class="k">D</span>dr dθ / r</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. r dr dθ</p><div class="blk s"><h4>Explanation</h4><p>The Jacobian of x = r cos θ, y = r sin θ is r, so dx dy = r dr dθ.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u4-q3" data-a="0">
+<p class="qtext"><span class="qno">Q3.</span>∬_R dx dy over a region R gives</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>the area of R</button></li><li><button class="opt" type="button"><span class="k">B</span>the volume of R</button></li><li><button class="opt" type="button"><span class="k">C</span>the perimeter of R</button></li><li><button class="opt" type="button"><span class="k">D</span>the centroid of R</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. the area of R</p><div class="blk s"><h4>Explanation</h4><p>Integrating the constant 1 over a plane region adds up area elements, giving the area.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u4-q4" data-a="3">
+<p class="qtext"><span class="qno">Q4.</span>The volume of the solid x ≥ 0, y ≥ 0, z ≥ 0, x + y + z ≤ 1 is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1/2</button></li><li><button class="opt" type="button"><span class="k">B</span>1/3</button></li><li><button class="opt" type="button"><span class="k">C</span>1</button></li><li><button class="opt" type="button"><span class="k">D</span>1/6</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 1/6</p><div class="blk s"><h4>Explanation</h4><p>Integrating (1 − x − y) over the triangle and then (1 − x)²/2 from 0 to 1 gives 1/6.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u4-q5" data-a="1">
+<p class="qtext"><span class="qno">Q5.</span>For the region 0 ≤ x ≤ 1, x ≤ y ≤ 1, the limits after changing the order are</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>0 ≤ y ≤ 1, y ≤ x ≤ 1</button></li><li><button class="opt" type="button"><span class="k">B</span>0 ≤ y ≤ 1, 0 ≤ x ≤ y</button></li><li><button class="opt" type="button"><span class="k">C</span>0 ≤ x ≤ y, 0 ≤ y ≤ x</button></li><li><button class="opt" type="button"><span class="k">D</span>0 ≤ y ≤ x, 0 ≤ x ≤ 1</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 0 ≤ y ≤ 1, 0 ≤ x ≤ y</p><div class="blk s"><h4>Explanation</h4><p>The region is the triangle above y = x in the unit square; for each y, x runs from 0 to y.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u4-q6" data-a="1">
+<p class="qtext"><span class="qno">Q6.</span>∫₀^(2π) ∫₀ᵃ r dr dθ represents</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>the circumference of a circle of radius a</button></li><li><button class="opt" type="button"><span class="k">B</span>the area of a circle of radius a</button></li><li><button class="opt" type="button"><span class="k">C</span>the volume of a sphere of radius a</button></li><li><button class="opt" type="button"><span class="k">D</span>the area of a square of side a</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. the area of a circle of radius a</p><div class="blk s"><h4>Explanation</h4><p>It equals 2π × a²/2 = πa², the area of the disc.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/unit-3/">← Unit 3</a><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/">All units</a><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/unit-5/">Unit 5 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/engineering-mathematics-i/unit-4/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

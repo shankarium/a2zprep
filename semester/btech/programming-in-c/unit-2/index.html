@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Programming in C Unit 2: Control Statements (B.Tech first year)</title>
+<meta name="description" content="Programming in C Unit 2 notes for B.Tech first year: Control Statements, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/programming-in-c/unit-2/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Programming in C Unit 2: Control Statements (B.Tech first year)">
+<meta property="og:description" content="Programming in C Unit 2 notes for B.Tech first year: Control Statements, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/programming-in-c/unit-2/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Programming in C", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/"}, {"@type": "ListItem", "position": 6, "name": "Unit 2", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/unit-2/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/programming-in-c/">Programming in C</a></li><li aria-current="page">Unit 2</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Programming in C · Unit 2</p><h1>Programming in C Unit 2: Control Statements</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Why control statements?</h3>
+<p>Statements normally run one after another (sequential flow). <strong>Control statements</strong> change this order so that a program can choose between actions (selection), repeat actions (iteration) or jump out of a block (jump statements).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Statements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection (decision making)</td>
+<td>if, if-else, nested if, else-if ladder, switch</td>
+</tr>
+<tr>
+<td>Iteration (loops)</td>
+<td>while, do-while, for</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td>break, continue, goto, return</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The if family</h3>
+<ul>
+<li><strong>Simple if:</strong> <code>if (condition) statement;</code> runs the statement only when the condition is true (non-zero).</li>
+<li><strong>if-else:</strong> chooses one of two blocks.</li>
+<li><strong>Nested if:</strong> an if inside another if.</li>
+<li><strong>else-if ladder:</strong> tests several conditions in order and runs the first block whose condition is true.</li>
+</ul>
+<p><strong>Example:</strong> Write a program to check whether a year is a leap year.</p>
+<p><strong>Solution:</strong> A year is a leap year if it is divisible by 4 but not by 100, or if it is divisible by 400. So 2024 is a leap year, 1900 is not (divisible by 100 but not 400), and 2000 is.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int year;
+
+    printf(&quot;Enter a year: &quot;);
+    scanf(&quot;%d&quot;, &amp;year);
+
+    if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0)
+        printf(&quot;%d is a leap year\n&quot;, year);
+    else
+        printf(&quot;%d is not a leap year\n&quot;, year);
+    return 0;
+}
+</code></pre>
+<p>Sample runs:</p>
+<pre><code>Enter a year: 2024
+2024 is a leap year
+Enter a year: 1900
+1900 is not a leap year
+</code></pre>
+<p>An else-if ladder suits grading. With marks = 82, the program below skips the first two tests and prints "Grade A".</p>
+<pre><code class="language-c">if (marks &lt; 0 || marks &gt; 100)
+    printf(&quot;Invalid marks\n&quot;);
+else if (marks &gt;= 90)
+    printf(&quot;Grade O\n&quot;);
+else if (marks &gt;= 75)
+    printf(&quot;Grade A\n&quot;);
+else if (marks &gt;= 60)
+    printf(&quot;Grade B\n&quot;);
+else if (marks &gt;= 40)
+    printf(&quot;Grade C\n&quot;);
+else
+    printf(&quot;Fail\n&quot;);
+</code></pre>
+<p>A common mistake is writing <code>if (x = 5)</code>, which assigns 5 and is always true; the comparison is <code>if (x == 5)</code>.</p>
+<h3>The switch statement</h3>
+<p><code>switch</code> compares one integer or character expression with constant <code>case</code> labels. Control jumps to the matching case and continues until a <code>break</code>. Without <code>break</code>, execution "falls through" into the next case. The optional <code>default</code> runs when no case matches. Case labels must be constant integer expressions (such as <code>3</code>, <code>'+'</code> or <code>'A' + 1</code>); a float like <code>2.5</code> or a variable is not allowed, and two labels cannot have the same value.</p>
+<h3>Loops</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Type</th>
+<th>Condition checked</th>
+<th>Runs at least once?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>while</td>
+<td>Entry-controlled</td>
+<td>Before each iteration</td>
+<td>No</td>
+</tr>
+<tr>
+<td>for</td>
+<td>Entry-controlled</td>
+<td>Before each iteration</td>
+<td>No</td>
+</tr>
+<tr>
+<td>do-while</td>
+<td>Exit-controlled</td>
+<td>After each iteration</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every loop needs an initialisation, a condition and an update; forgetting the update gives an infinite loop.</p>
+<pre><code class="language-c">for (initialisation; condition; update)
+    statement;
+</code></pre>
+<p>The program below shows the difference between <code>while</code> and <code>do-while</code>. The condition <code>i &lt; 5</code> is false from the start, so the while body never runs but the do-while body runs once.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int i = 10;
+
+    while (i &lt; 5) {
+        printf(&quot;while: %d\n&quot;, i);
+        i++;
+    }
+
+    i = 10;
+    do {
+        printf(&quot;do-while: %d\n&quot;, i);
+        i++;
+    } while (i &lt; 5);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>do-while: 10
+</code></pre>
+<p><strong>Nested loops</strong> place one loop inside another. The outer loop below controls rows and the inner loop prints stars, giving a right-angled triangle:</p>
+<pre><code class="language-c">for (i = 1; i &lt;= 4; i++) {
+    for (j = 1; j &lt;= i; j++)
+        printf(&quot;* &quot;);
+    printf(&quot;\n&quot;);
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>*
+* *
+* * *
+* * * *
+</code></pre>
+<h3>break and continue</h3>
+<ul>
+<li><strong>break</strong> ends the nearest loop or switch immediately.</li>
+<li><strong>continue</strong> skips the rest of the current iteration and moves to the next one (in a <code>for</code> loop, the update runs next).</li>
+</ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int i;
+
+    for (i = 1; i &lt;= 10; i++) {
+        if (i % 3 == 0)
+            continue;   /* skip multiples of 3 */
+        if (i &gt; 8)
+            break;      /* leave the loop completely */
+        printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>1 2 4 5 7 8
+</code></pre>
+<p>3, 6 and 9 are skipped by <code>continue</code>; at i = 10 the <code>break</code> ends the loop. <code>goto</code> jumps to a label but makes programs hard to follow, so it is rarely used.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Any non-zero value is true in C; zero is false.</li>
+<li>Use <code>==</code> for comparison inside conditions, not <code>=</code>.</li>
+<li>In <code>switch</code>, forget <code>break</code> and control falls through to the next case.</li>
+<li>Case labels must be integer or character constants and must be unique.</li>
+<li><code>while</code> and <code>for</code> are entry-controlled; <code>do-while</code> is exit-controlled and runs at least once.</li>
+<li><code>break</code> leaves the loop; <code>continue</code> only skips to the next iteration.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Differentiate between while and do-while loops.</b></p><details><summary>Show model answer</summary><div class="sa"><p>The <code>while</code> loop is entry-controlled: the condition is tested before the body, so the body may not run at all. The <code>do-while</code> loop is exit-controlled: the body runs first and the condition is tested afterwards, so it executes at least once. Also, <code>do-while</code> ends with a semicolon after <code>while (condition)</code>.</p></div></details></li><li><p class="qm">2 marks</p><p><b>What is the role of break in a switch statement?</b></p><details><summary>Show model answer</summary><div class="sa"><p><code>break</code> ends the switch as soon as the statements of the matching case have run. Without it, control falls through and executes the statements of all the following cases too. For example, if case 2 has no break, the statements of case 3 also run when the value is 2.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Write a C program to find the sum of digits and the reverse of a number, and check whether it is a palindrome.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Logic:</strong> <code>n % 10</code> gives the last digit and <code>n / 10</code> removes it. Repeat until the number becomes 0, adding each digit to <code>sum</code> and building the reverse with <code>rev = rev * 10 + digit</code>. If the reverse equals the original, the number is a palindrome.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int n, temp, digit, sum = 0, rev = 0;
+
+    printf(&quot;Enter a positive integer: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+
+    temp = n;
+    while (temp &gt; 0) {
+        digit = temp % 10;      /* last digit */
+        sum = sum + digit;
+        rev = rev * 10 + digit;
+        temp = temp / 10;       /* drop the last digit */
+    }
+
+    printf(&quot;Sum of digits = %d\n&quot;, sum);
+    printf(&quot;Reverse = %d\n&quot;, rev);
+    if (rev == n)
+        printf(&quot;%d is a palindrome\n&quot;, n);
+    else
+        printf(&quot;%d is not a palindrome\n&quot;, n);
+    return 0;
+}
+</code></pre>
+<p><strong>Trace for 4721:</strong> digits taken are 1, 2, 7, 4; sum = 1 + 2 + 7 + 4 = 14; rev goes 1, 12, 127, 1274.</p>
+<pre><code>Enter a positive integer: 4721
+Sum of digits = 14
+Reverse = 1274
+4721 is not a palindrome
+</code></pre>
+<p>For input 1221 the output is sum 6, reverse 1221, and "1221 is a palindrome". A copy <code>temp</code> is used so that the original <code>n</code> is kept for the comparison.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain the switch statement with its syntax and rules. Write a menu-driven calculator using switch.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Syntax</strong></p>
+<pre><code class="language-c">switch (expression) {
+case constant1:
+    statements;
+    break;
+case constant2:
+    statements;
+    break;
+default:
+    statements;
+}
+</code></pre>
+<p><strong>Rules:</strong> the expression must give an integer or character value; case labels must be unique constants; <code>break</code> stops fall-through; <code>default</code> is optional and may appear anywhere but is usually last.</p>
+<p><strong>Program</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    double a, b;
+    char op;
+
+    printf(&quot;Enter expression (e.g. 8 * 5): &quot;);
+    scanf(&quot;%lf %c %lf&quot;, &amp;a, &amp;op, &amp;b);
+
+    switch (op) {
+    case '+':
+        printf(&quot;Result = %.2f\n&quot;, a + b);
+        break;
+    case '-':
+        printf(&quot;Result = %.2f\n&quot;, a - b);
+        break;
+    case '*':
+        printf(&quot;Result = %.2f\n&quot;, a * b);
+        break;
+    case '/':
+        if (b != 0)
+            printf(&quot;Result = %.2f\n&quot;, a / b);
+        else
+            printf(&quot;Error: division by zero\n&quot;);
+        break;
+    default:
+        printf(&quot;Invalid operator\n&quot;);
+    }
+    return 0;
+}
+</code></pre>
+<p>Sample runs:</p>
+<pre><code>Enter expression (e.g. 8 * 5): 8 * 5
+Result = 40.00
+Enter expression (e.g. 8 * 5): 9 / 0
+Error: division by zero
+</code></pre>
+<p>switch is cleaner than a long else-if ladder when one variable is compared with many fixed values.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Explain the three loop statements of C with syntax and examples. Compare them and write a program that uses all three.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> A loop repeats a block of statements while a condition is true. Every loop has three parts: initialisation of a control variable, a test condition and an update. C provides <code>while</code>, <code>for</code> and <code>do-while</code>.</p>
+<p><strong>1. while loop (entry-controlled)</strong></p>
+<pre><code class="language-c">initialisation;
+while (condition) {
+    body;
+    update;
+}
+</code></pre>
+<p>The condition is checked first; if it is false at the start, the body never runs. It suits cases where the number of repetitions is not known in advance, such as reading digits of a number.</p>
+<p><strong>2. for loop (entry-controlled)</strong></p>
+<pre><code class="language-c">for (initialisation; condition; update) {
+    body;
+}
+</code></pre>
+<p>All three parts are written in one line, which makes it ideal for counting loops. Order of execution: initialisation once, then condition → body → update, repeated until the condition is false. Any part may be left empty; <code>for (;;)</code> is an infinite loop.</p>
+<p><strong>3. do-while loop (exit-controlled)</strong></p>
+<pre><code class="language-c">do {
+    body;
+} while (condition);
+</code></pre>
+<p>The body runs first and the condition is checked afterwards, so it runs at least once. It suits menus, where the menu must be shown before the user chooses to exit.</p>
+<p><strong>Comparison</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>while</th>
+<th>for</th>
+<th>do-while</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>Entry</td>
+<td>Entry</td>
+<td>Exit</td>
+</tr>
+<tr>
+<td>Minimum runs</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Parts written</td>
+<td>Separately</td>
+<td>Together in one line</td>
+<td>Separately</td>
+</tr>
+<tr>
+<td>Semicolon after condition</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Unknown count</td>
+<td>Known count</td>
+<td>Menus, input validation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Program using all three loops</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int n, i, sum = 0, choice;
+    unsigned long long fact = 1;
+
+    /* 1. while loop: sum of first n natural numbers */
+    printf(&quot;Enter n: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    i = 1;
+    while (i &lt;= n) {
+        sum += i;
+        i++;
+    }
+    printf(&quot;Sum of 1 to %d = %d\n&quot;, n, sum);
+
+    /* 2. for loop: factorial of n */
+    for (i = 1; i &lt;= n; i++)
+        fact *= i;
+    printf(&quot;%d! = %llu\n&quot;, n, fact);
+
+    /* 3. do-while loop: menu shown at least once */
+    do {
+        printf(&quot;1. Square  2. Cube  0. Exit\nChoice: &quot;);
+        scanf(&quot;%d&quot;, &amp;choice);
+        if (choice == 1)
+            printf(&quot;Square = %d\n&quot;, n * n);
+        else if (choice == 2)
+            printf(&quot;Cube = %d\n&quot;, n * n * n);
+    } while (choice != 0);
+    return 0;
+}
+</code></pre>
+<p><strong>Sample run</strong> (inputs 5, then choices 1, 2 and 0):</p>
+<pre><code>Enter n: 5
+Sum of 1 to 5 = 15
+5! = 120
+1. Square  2. Cube  0. Exit
+Choice: 1
+Square = 25
+1. Square  2. Cube  0. Exit
+Choice: 2
+Cube = 125
+1. Square  2. Cube  0. Exit
+Choice: 0
+</code></pre>
+<p><strong>Working:</strong> the while loop adds 1 + 2 + 3 + 4 + 5 = 15; the for loop multiplies 1 × 2 × 3 × 4 × 5 = 120 (an <code>unsigned long long</code> is used because factorials grow very fast); the do-while loop displays the menu until 0 is entered.</p>
+<p><strong>Conclusion:</strong> All three loops can solve the same problems, but choosing the right one makes a program clearer: <code>for</code> for counting, <code>while</code> for an unknown number of repetitions, and <code>do-while</code> when the body must run at least once.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="programming-in-c-u2-q1" data-a="0">
+<p class="qtext"><span class="qno">Q1.</span>What is printed by `for (i = 0; i &lt; 10; i += 3) printf(&quot;%d &quot;, i);`?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>0 3 6 9</button></li><li><button class="opt" type="button"><span class="k">B</span>0 3 6</button></li><li><button class="opt" type="button"><span class="k">C</span>3 6 9</button></li><li><button class="opt" type="button"><span class="k">D</span>0 3 6 9 12</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 0 3 6 9</p><div class="blk s"><h4>Explanation</h4><p>i takes 0, 3, 6, 9; at 12 the condition i &lt; 10 fails.</p></div></details>
+</article><article class="q" id="programming-in-c-u2-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>With `int n = 2;`, what does `switch (n) { case 1: printf(&quot;A&quot;); case 2: printf(&quot;B&quot;); case 3: printf(&quot;C&quot;); break; default: printf(&quot;D&quot;); }` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>B</button></li><li><button class="opt" type="button"><span class="k">B</span>BC</button></li><li><button class="opt" type="button"><span class="k">C</span>BCD</button></li><li><button class="opt" type="button"><span class="k">D</span>ABC</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. BC</p><div class="blk s"><h4>Explanation</h4><p>Control enters at case 2, falls through to case 3 because there is no break, and stops at the break after C.</p></div></details>
+</article><article class="q" id="programming-in-c-u2-q3" data-a="2">
+<p class="qtext"><span class="qno">Q3.</span>Which loop executes its body at least once even if the condition is false?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>for</button></li><li><button class="opt" type="button"><span class="k">B</span>while</button></li><li><button class="opt" type="button"><span class="k">C</span>do-while</button></li><li><button class="opt" type="button"><span class="k">D</span>None of these</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. do-while</p><div class="blk s"><h4>Explanation</h4><p>do-while tests the condition after the body, so the body always runs once.</p></div></details>
+</article><article class="q" id="programming-in-c-u2-q4" data-a="3">
+<p class="qtext"><span class="qno">Q4.</span>How many times does `count++` run in `for (i = 1; i &lt;= 3; i++) for (j = 1; j &lt;= 4; j++) count++;`?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>7</button></li><li><button class="opt" type="button"><span class="k">B</span>3</button></li><li><button class="opt" type="button"><span class="k">C</span>4</button></li><li><button class="opt" type="button"><span class="k">D</span>12</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 12</p><div class="blk s"><h4>Explanation</h4><p>The inner loop runs 4 times for each of the 3 outer iterations, so 3 × 4 = 12.</p></div></details>
+</article><article class="q" id="programming-in-c-u2-q5" data-a="2">
+<p class="qtext"><span class="qno">Q5.</span>Which of these cannot be used as a case label in a switch?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>&#x27;A&#x27;</button></li><li><button class="opt" type="button"><span class="k">B</span>10</button></li><li><button class="opt" type="button"><span class="k">C</span>2.5</button></li><li><button class="opt" type="button"><span class="k">D</span>&#x27;A&#x27; + 1</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 2.5</p><div class="blk s"><h4>Explanation</h4><p>Case labels must be integer constant expressions; 2.5 is a floating-point constant.</p></div></details>
+</article><article class="q" id="programming-in-c-u2-q6" data-a="1">
+<p class="qtext"><span class="qno">Q6.</span>What is printed by `int i = 0; while (i &lt; 5) i++; printf(&quot;%d&quot;, i);`?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>4</button></li><li><button class="opt" type="button"><span class="k">B</span>5</button></li><li><button class="opt" type="button"><span class="k">C</span>6</button></li><li><button class="opt" type="button"><span class="k">D</span>0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 5</p><div class="blk s"><h4>Explanation</h4><p>The loop stops when i becomes 5, the first value for which i &lt; 5 is false.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/programming-in-c/unit-1/">← Unit 1</a><a class="btn ghost" href="/semester/btech/programming-in-c/">All units</a><a class="btn ghost" href="/semester/btech/programming-in-c/unit-3/">Unit 3 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/programming-in-c/unit-2/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

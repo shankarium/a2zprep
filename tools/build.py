@@ -172,6 +172,7 @@ ENT.update(EM.ENT_NEW)
 PG_ORDER[PG_ORDER.index(EM.PG_AFTER) + 1:PG_ORDER.index(EM.PG_AFTER) + 1] = [k for k in EM.PG_ADD if k not in PG_ORDER]
 PG_OTHERS[:] = [x for x in PG_OTHERS if x[0] not in EM.PG_OTHERS_DROP]
 PG_COURSE_MAP[[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1:[x[1] for x in PG_COURSE_MAP].index('NEET PG (AIIMS etc.: INI-CET)') + 1] = EM.PG_COURSE_ADD
+from semester_build import PANEL as _SEM_PANEL  # link card to the college semester notes
 import gx_mba_olymp as _GX  # CAT/MBA and SOF olympiad additions (notes, mocks, coverage)
 from papers_official import PAPERS as _PAPERS
 import prof_courses as _PC; _PC.hook(globals())  # CA Inter, CS Executive, CMA Inter (tools/prof_courses.py)
@@ -2655,6 +2656,7 @@ def build_reader():
             f"<p class=\"updated\">Last updated {UPDATED}</p><div class=\"chips\" style=\"margin-top:10px\"><a class=\"chip\" href=\"#by-exam\">By exam</a><a class=\"chip\" href=\"#by-subject\">By subject</a></div></div>"
             f"<div id=\"by-exam\"><h2>By exam</h2><p class=\"muted\" style=\"margin:4px 0 12px\">The full syllabus of one exam, in the order to read it, with a map of every official syllabus point.</p><div class=\"grid3\">{cards}</div></div>"
             f"<div id=\"by-subject\"><h2>By subject</h2><p class=\"muted\" style=\"margin-top:4px\">All {total} topics in {len(STUDY['chapters'])} chapters. Basic-level chapters suit SSC, Railway, Bank and Defence exams; UPSC-level chapters go deeper.</p>{grp}</div>"
+            f"{_SEM_PANEL}"
             f"<div class=\"panel\"><h2>Coming next</h2><p style=\"margin-top:6px\">Study material is being added in order of upcoming exam dates. Next: {e(soon)}.</p>"
             f"<p class=\"small\" style=\"margin-top:6px\"><a href=\"/upcoming-exams/\">See upcoming exam dates</a></p></div></div></section>")
     write('/study-material/', page('/study-material/', 'Free Study Material for Govt, Bank and Entrance Exams | A2Z Prep',
@@ -5941,6 +5943,7 @@ if __name__ == '__main__':
     except Exception as ex:
         print('pool refresh skipped:', ex)
     import puc_commerce; puc_commerce.build(globals())
+    import semester_build; semester_build.build(globals())   # college semester notes (tools/semester/*.md)
     build_meta()
     mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
     import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Calculus Unit 2: Successive differentiation, Leibniz&#x27;s theorem</title>
+<meta name="description" content="Calculus Unit 2 notes for B.Sc first year (PCM): Successive differentiation, Leibniz&#x27;s theorem and Taylor&#x27;s series, with 2.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/bsc/calculus/unit-2/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Calculus Unit 2: Successive differentiation, Leibniz&#x27;s theorem">
+<meta property="og:description" content="Calculus Unit 2 notes for B.Sc first year (PCM): Successive differentiation, Leibniz&#x27;s theorem and Taylor&#x27;s series, with 2.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/bsc/calculus/unit-2/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Sc first year (PCM)", "item": "https://www.a2zprep.in/semester/bsc/"}, {"@type": "ListItem", "position": 5, "name": "Calculus", "item": "https://www.a2zprep.in/semester/bsc/calculus/"}, {"@type": "ListItem", "position": 6, "name": "Unit 2", "item": "https://www.a2zprep.in/semester/bsc/calculus/unit-2/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/bsc/">B.Sc first year (PCM)</a></li><li><a href="/semester/bsc/calculus/">Calculus</a></li><li aria-current="page">Unit 2</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Sc first year (PCM) · Calculus · Unit 2</p><h1>Calculus Unit 2: Successive differentiation, Leibniz&#x27;s theorem and Taylor&#x27;s series</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Successive derivatives</h3>
+<p>If y = f(x), its derivative dy/dx is written y₁, the second derivative d²y/dx² is y₂, and the <strong>nth derivative</strong> dⁿy/dxⁿ is yₙ. Finding a general formula for yₙ is called <strong>successive differentiation</strong>. The idea is to differentiate two or three times, spot the pattern, and write it for n.</p>
+<h3>Standard nth derivatives</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function y</th>
+<th>nth derivative yₙ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e^(ax)</td>
+<td>aⁿ e^(ax)</td>
+</tr>
+<tr>
+<td>(ax + b)ᵐ</td>
+<td>m(m − 1)…(m − n + 1) aⁿ (ax + b)^(m − n)</td>
+</tr>
+<tr>
+<td>1/(ax + b)</td>
+<td>(−1)ⁿ n! aⁿ / (ax + b)^(n + 1)</td>
+</tr>
+<tr>
+<td>log(ax + b)</td>
+<td>(−1)^(n − 1) (n − 1)! aⁿ / (ax + b)ⁿ</td>
+</tr>
+<tr>
+<td>sin(ax + b)</td>
+<td>aⁿ sin(ax + b + nπ/2)</td>
+</tr>
+<tr>
+<td>cos(ax + b)</td>
+<td>aⁿ cos(ax + b + nπ/2)</td>
+</tr>
+<tr>
+<td>e^(ax) sin(bx + c)</td>
+<td>rⁿ e^(ax) sin(bx + c + nθ), where r = √(a² + b²), θ = tan⁻¹(b/a)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a rational function, first split it into <strong>partial fractions</strong> and then apply the 1/(ax + b) formula to each part.</p>
+<p><strong>Example:</strong> Find yₙ for y = 1/(x² − 3x + 2).</p>
+<p><strong>Solution:</strong> x² − 3x + 2 = (x − 1)(x − 2), and 1/[(x − 1)(x − 2)] = 1/(x − 2) − 1/(x − 1). Using the table with a = 1:
+yₙ = (−1)ⁿ n! [1/(x − 2)^(n + 1) − 1/(x − 1)^(n + 1)].</p>
+<h3>Leibniz's theorem</h3>
+<p><strong>Leibniz's theorem</strong> gives the nth derivative of a product. If u and v have derivatives up to order n, then</p>
+<p>(uv)ₙ = ⁿC₀ uₙ v + ⁿC₁ uₙ₋₁ v₁ + ⁿC₂ uₙ₋₂ v₂ + … + ⁿCₙ u vₙ.</p>
+<p>It looks like the binomial expansion, with powers replaced by orders of derivatives. It has n + 1 terms. Choose v to be the factor whose derivatives vanish quickly (a polynomial), so most terms drop out.</p>
+<p><strong>Example:</strong> Find yₙ for y = x² eˣ.</p>
+<p><strong>Solution:</strong> Take u = eˣ and v = x². Then uₖ = eˣ for every k, v₁ = 2x, v₂ = 2 and v₃ = 0. So
+yₙ = eˣ·x² + n·eˣ·2x + [n(n − 1)/2]·eˣ·2 = eˣ [x² + 2nx + n(n − 1)].
+Check with n = 1: eˣ(x² + 2x), which is the product rule result.</p>
+<h3>Leibniz's theorem with a differential equation</h3>
+<p>A common exam pattern: given y, (1) form a relation between y, y₁ and y₂ by differentiating, (2) apply Leibniz's theorem n times to that relation to get a recurrence between yₙ₊₂, yₙ₊₁ and yₙ, and (3) put x = 0 to find yₙ(0). These values are exactly what Maclaurin's series needs, so this unit links the two topics.</p>
+<h3>Taylor's and Maclaurin's series</h3>
+<p><strong>Taylor's theorem</strong> (series form): if f has derivatives of all orders near a, then</p>
+<p>f(x) = f(a) + (x − a) f′(a) + (x − a)²/2! f″(a) + (x − a)³/3! f‴(a) + …</p>
+<p>Writing x = a + h gives f(a + h) = f(a) + h f′(a) + h²/2! f″(a) + … . Taking a = 0 gives <strong>Maclaurin's series</strong>:</p>
+<p>f(x) = f(0) + x f′(0) + x²/2! f″(0) + x³/3! f‴(0) + …</p>
+<p>A finite form stops after n terms and adds a remainder; Lagrange's form of the remainder is Rₙ = (x − a)ⁿ/n! f⁽ⁿ⁾(c) for some c between a and x.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Maclaurin series</th>
+<th>Valid for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eˣ</td>
+<td>1 + x + x²/2! + x³/3! + …</td>
+<td>all x</td>
+</tr>
+<tr>
+<td>sin x</td>
+<td>x − x³/3! + x⁵/5! − …</td>
+<td>all x</td>
+</tr>
+<tr>
+<td>cos x</td>
+<td>1 − x²/2! + x⁴/4! − …</td>
+<td>all x</td>
+</tr>
+<tr>
+<td>log(1 + x)</td>
+<td>x − x²/2 + x³/3 − …</td>
+<td>−1 &lt; x ≤ 1</td>
+</tr>
+<tr>
+<td>(1 + x)ᵐ</td>
+<td>1 + mx + m(m − 1)x²/2! + …</td>
+<td></td>
+</tr>
+<tr>
+<td>tan x</td>
+<td>x + x³/3 + 2x⁵/15 + …</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> Expand f(x) = x³ − 2x² + 3x + 5 in powers of (x − 2).</p>
+<p><strong>Solution:</strong> f(2) = 8 − 8 + 6 + 5 = 11. f′(x) = 3x² − 4x + 3, so f′(2) = 7. f″(x) = 6x − 4, so f″(2) = 8. f‴(x) = 6, and higher derivatives are 0. Hence
+f(x) = 11 + 7(x − 2) + (8/2!)(x − 2)² + (6/3!)(x − 2)³ = 11 + 7(x − 2) + 4(x − 2)² + (x − 2)³.
+Check at x = 3: the left side is 27 − 18 + 9 + 5 = 23 and the right side is 11 + 7 + 4 + 1 = 23.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Learn the table of standard nth derivatives; most problems reduce to it.</li>
+<li>Split rational functions into partial fractions before finding yₙ.</li>
+<li>Leibniz's theorem has n + 1 terms; take the polynomial factor as v.</li>
+<li>To find yₙ(0), form a differential equation, differentiate it n times by Leibniz, then put x = 0.</li>
+<li>Maclaurin's series is Taylor's series about a = 0.</li>
+<li>Always state the range of x where a series is valid.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Find the nth derivative of e^(3x + 2).</b></p><details><summary>Show model answer</summary><div class="sa"><p>Differentiating once gives 3e^(3x + 2), twice gives 3²e^(3x + 2), and each further differentiation brings down another factor 3. Hence yₙ = 3ⁿ e^(3x + 2).</p></div></details></li><li><p class="qm">2 marks</p><p><b>State Leibniz&#x27;s theorem for the nth derivative of a product.</b></p><details><summary>Show model answer</summary><div class="sa"><p>If u and v are functions of x having derivatives up to order n, then (uv)ₙ = ⁿC₀ uₙ v + ⁿC₁ uₙ₋₁ v₁ + ⁿC₂ uₙ₋₂ v₂ + … + ⁿCᵣ uₙ₋ᵣ vᵣ + … + ⁿCₙ u vₙ, where suffixes denote orders of derivatives. The expansion has n + 1 terms.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Find the nth derivative of y = x / [(x − 1)(x + 2)].</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Step 1: Partial fractions.</strong> Write x/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2), so x = A(x + 2) + B(x − 1).</p>
+<ul>
+<li>Put x = 1: 1 = 3A, so A = 1/3.</li>
+<li>Put x = −2: −2 = −3B, so B = 2/3.
+Hence y = (1/3)·1/(x − 1) + (2/3)·1/(x + 2).</li>
+</ul>
+<p><strong>Step 2: Standard result.</strong> For 1/(ax + b), the nth derivative is (−1)ⁿ n! aⁿ/(ax + b)^(n + 1). Here a = 1 in both terms.</p>
+<p><strong>Step 3: Apply.</strong>
+yₙ = (1/3)(−1)ⁿ n!/(x − 1)^(n + 1) + (2/3)(−1)ⁿ n!/(x + 2)^(n + 1)
+= [(−1)ⁿ n!/3] [1/(x − 1)^(n + 1) + 2/(x + 2)^(n + 1)].</p>
+<p><strong>Check with n = 1:</strong> the formula gives −(1/3)[1/(x − 1)² + 2/(x + 2)²]. At x = 0 this is −(1/3)(1 + 1/2) = −1/2. Directly, y = x/(x² + x − 2), so y′ = [(x² + x − 2) − x(2x + 1)]/(x² + x − 2)² = (−x² − 2)/(x² + x − 2)², which at x = 0 is −2/4 = −1/2. The answers agree.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Using Maclaurin&#x27;s series, expand eˣ cos x up to the term in x⁴.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Method:</strong> Multiply the known series of eˣ and cos x and collect powers of x.</p>
+<p>eˣ = 1 + x + x²/2 + x³/6 + x⁴/24 + …
+cos x = 1 − x²/2 + x⁴/24 − …</p>
+<p><strong>Collecting terms:</strong></p>
+<ul>
+<li>Constant: 1 × 1 = 1.</li>
+<li>x: x × 1 = x.</li>
+<li>x²: (x²/2)(1) + (1)(−x²/2) = 0.</li>
+<li>x³: (x³/6)(1) + (x)(−x²/2) = x³/6 − x³/2 = −x³/3.</li>
+<li>x⁴: (x⁴/24)(1) + (x²/2)(−x²/2) + (1)(x⁴/24) = x⁴/24 − x⁴/4 + x⁴/24 = (1 − 6 + 1)x⁴/24 = −x⁴/6.</li>
+</ul>
+<p><strong>Result:</strong> eˣ cos x = 1 + x − x³/3 − x⁴/6 + …</p>
+<p><strong>Check by derivatives:</strong> if f = eˣ cos x, then f′ = eˣ(cos x − sin x), f″ = −2eˣ sin x, f‴ = −2eˣ(sin x + cos x) and f⁗ = −4eˣ cos x. At x = 0 these are 1, 1, 0, −2, −4, giving 1 + x + 0 − 2x³/6 − 4x⁴/24, the same series.</p></div></details></li><li><p class="qm">10 marks</p><p><b>If y = e^(a sin⁻¹x), prove that (1 − x²)yₙ₊₂ − (2n + 1)x yₙ₊₁ − (n² + a²)yₙ = 0. Hence find yₙ(0) and the Maclaurin series of y up to x⁴.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> We first find a second-order relation satisfied by y, then differentiate it n times with Leibniz's theorem, and finally put x = 0.</p>
+<p><strong>Step 1: First derivative.</strong>
+y₁ = e^(a sin⁻¹x) × a/√(1 − x²) = ay/√(1 − x²).
+So √(1 − x²) y₁ = ay. Squaring: (1 − x²) y₁² = a² y².</p>
+<p><strong>Step 2: Second-order relation.</strong> Differentiate with respect to x:
+(1 − x²)·2y₁y₂ − 2x y₁² = 2a² y y₁.
+Divide by 2y₁ (y₁ ≠ 0):
+(1 − x²) y₂ − x y₁ − a² y = 0. … (1)</p>
+<p><strong>Step 3: Differentiate (1) n times by Leibniz's theorem.</strong></p>
+<ul>
+<li>For (1 − x²)y₂: take u = y₂ and v = 1 − x², with v₁ = −2x, v₂ = −2, v₃ = 0. The nth derivative is (1 − x²)yₙ₊₂ + n(−2x)yₙ₊₁ + <a href="−2">n(n − 1)/2</a>yₙ = (1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ.</li>
+<li>For x y₁: u = y₁, v = x. The nth derivative is x yₙ₊₁ + n yₙ.</li>
+<li>For a² y: a² yₙ.</li>
+</ul>
+<p>Substituting into (1):
+(1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ − x yₙ₊₁ − n yₙ − a² yₙ = 0
+(1 − x²)yₙ₊₂ − (2n + 1)x yₙ₊₁ − (n² − n + n + a²)yₙ = 0
+(1 − x²)yₙ₊₂ − (2n + 1)x yₙ₊₁ − (n² + a²)yₙ = 0. Hence proved.</p>
+<p><strong>Step 4: Values at x = 0.</strong></p>
+<ul>
+<li>y(0) = e⁰ = 1.</li>
+<li>y₁(0) = a·1/1 = a.</li>
+<li>From (1) at x = 0: y₂(0) = a² y(0) = a².</li>
+<li>From the recurrence at x = 0: yₙ₊₂(0) = (n² + a²) yₙ(0).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Recurrence</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>y₃(0) = (1 + a²) y₁(0)</td>
+<td>a(1 + a²)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>y₄(0) = (4 + a²) y₂(0)</td>
+<td>a²(a² + 4)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>y₅(0) = (9 + a²) y₃(0)</td>
+<td>a(1 + a²)(9 + a²)</td>
+</tr>
+</tbody>
+</table></div>
+<p>In general, for even n: yₙ(0) = a²(a² + 2²)(a² + 4²)…(a² + (n − 2)²); for odd n: yₙ(0) = a(a² + 1²)(a² + 3²)…(a² + (n − 2)²).</p>
+<p><strong>Step 5: Maclaurin series.</strong>
+y = y(0) + x y₁(0) + x²/2! y₂(0) + x³/3! y₃(0) + x⁴/4! y₄(0) + …
+e^(a sin⁻¹x) = 1 + ax + a²x²/2! + a(1 + a²)x³/3! + a²(a² + 4)x⁴/4! + …</p>
+<p><strong>Conclusion:</strong> The recurrence is proved, yₙ(0) follows from yₙ₊₂(0) = (n² + a²)yₙ(0), and the series above gives y near x = 0. As a check, with a = 1 and x = 0.02 the series gives 1.0202 to four decimal places, matching e^(sin⁻¹0.02).</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="calculus-u2-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>The nth derivative of sin 2x is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>2ⁿ cos(2x + nπ/2)</button></li><li><button class="opt" type="button"><span class="k">B</span>2ⁿ sin 2x</button></li><li><button class="opt" type="button"><span class="k">C</span>2ⁿ sin(2x + nπ/2)</button></li><li><button class="opt" type="button"><span class="k">D</span>n! sin(2x + nπ)</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 2ⁿ sin(2x + nπ/2)</p><div class="blk s"><h4>Explanation</h4><p>Each differentiation multiplies by 2 and adds π/2 to the angle, so yₙ = 2ⁿ sin(2x + nπ/2).</p></div></details>
+</article><article class="q" id="calculus-u2-q2" data-a="0">
+<p class="qtext"><span class="qno">Q2.</span>The coefficient of x³ in the Maclaurin series of sin x is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>−1/6</button></li><li><button class="opt" type="button"><span class="k">B</span>1/6</button></li><li><button class="opt" type="button"><span class="k">C</span>1/3</button></li><li><button class="opt" type="button"><span class="k">D</span>0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. −1/6</p><div class="blk s"><h4>Explanation</h4><p>sin x = x − x³/3! + …, and 3! = 6, so the coefficient is −1/6.</p></div></details>
+</article><article class="q" id="calculus-u2-q3" data-a="3">
+<p class="qtext"><span class="qno">Q3.</span>The expansion of (uv)ₙ by Leibniz&#x27;s theorem has how many terms?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>n − 1</button></li><li><button class="opt" type="button"><span class="k">B</span>n</button></li><li><button class="opt" type="button"><span class="k">C</span>2n</button></li><li><button class="opt" type="button"><span class="k">D</span>n + 1</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. n + 1</p><div class="blk s"><h4>Explanation</h4><p>The terms correspond to ⁿC₀, ⁿC₁, …, ⁿCₙ, which are n + 1 in number.</p></div></details>
+</article><article class="q" id="calculus-u2-q4" data-a="1">
+<p class="qtext"><span class="qno">Q4.</span>The nth derivative of log x is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>(−1)ⁿ n!/xⁿ⁺¹</button></li><li><button class="opt" type="button"><span class="k">B</span>(−1)ⁿ⁻¹ (n − 1)!/xⁿ</button></li><li><button class="opt" type="button"><span class="k">C</span>(n − 1)!/xⁿ</button></li><li><button class="opt" type="button"><span class="k">D</span>1/xⁿ</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. (−1)ⁿ⁻¹ (n − 1)!/xⁿ</p><div class="blk s"><h4>Explanation</h4><p>Using log(ax + b) with a = 1, b = 0 gives (−1)ⁿ⁻¹ (n − 1)!/xⁿ; for n = 1 this is 1/x.</p></div></details>
+</article><article class="q" id="calculus-u2-q5" data-a="0">
+<p class="qtext"><span class="qno">Q5.</span>The coefficient of x² in the Maclaurin series of e^(2x) is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>2</button></li><li><button class="opt" type="button"><span class="k">B</span>4</button></li><li><button class="opt" type="button"><span class="k">C</span>1</button></li><li><button class="opt" type="button"><span class="k">D</span>1/2</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 2</p><div class="blk s"><h4>Explanation</h4><p>e^(2x) = 1 + 2x + (2x)²/2! + …, and (4x²)/2 = 2x².</p></div></details>
+</article><article class="q" id="calculus-u2-q6" data-a="2">
+<p class="qtext"><span class="qno">Q6.</span>Taylor&#x27;s series of f(x) about x = a becomes Maclaurin&#x27;s series when</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>a = 1</button></li><li><button class="opt" type="button"><span class="k">B</span>a = ∞</button></li><li><button class="opt" type="button"><span class="k">C</span>a = 0</button></li><li><button class="opt" type="button"><span class="k">D</span>f(a) = 0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. a = 0</p><div class="blk s"><h4>Explanation</h4><p>Maclaurin&#x27;s series is the special case of Taylor&#x27;s series expanded about the origin.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/bsc/calculus/unit-1/">← Unit 1</a><a class="btn ghost" href="/semester/bsc/calculus/">All units</a><a class="btn ghost" href="/semester/bsc/calculus/unit-3/">Unit 3 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/bsc/calculus/unit-2/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

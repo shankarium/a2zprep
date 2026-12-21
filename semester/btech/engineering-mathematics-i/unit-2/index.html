@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Engineering Mathematics I Unit 2: Partial Differentiation</title>
+<meta name="description" content="Engineering Mathematics I Unit 2 notes for B.Tech first year: Partial Differentiation and Its Applications, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-2/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Engineering Mathematics I Unit 2: Partial Differentiation">
+<meta property="og:description" content="Engineering Mathematics I Unit 2 notes for B.Tech first year: Partial Differentiation and Its Applications, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-2/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Engineering Mathematics I", "item": "https://www.a2zprep.in/semester/btech/engineering-mathematics-i/"}, {"@type": "ListItem", "position": 6, "name": "Unit 2", "item": "https://www.a2zprep.in/semester/btech/engineering-mathematics-i/unit-2/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/engineering-mathematics-i/">Engineering Mathematics I</a></li><li aria-current="page">Unit 2</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Engineering Mathematics I · Unit 2</p><h1>Engineering Mathematics I Unit 2: Partial Differentiation and Its Applications</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Functions of several variables</h3>
+<p>Many engineering quantities depend on more than one variable: the temperature of a plate depends on position (x, y), and the volume of a gas depends on pressure and temperature. For z = f(x, y), the <strong>partial derivative</strong> ∂z/∂x is found by differentiating with respect to x while treating y as a constant; ∂z/∂y is defined similarly. Short notation: f_x, f_y, and for second order f_xx, f_xy, f_yy. For functions met in this course, f_xy = f_yx.</p>
+<h3>Homogeneous functions and Euler's theorem</h3>
+<p>A function u(x, y) is <strong>homogeneous of degree n</strong> if u(tx, ty) = tⁿ u(x, y) for all t &gt; 0. For example, x³ + y³ is of degree 3, and (x³ + y³)/(x + y) is of degree 2.</p>
+<p><strong>Euler's theorem:</strong> If u is a homogeneous function of degree n in x and y, then
+x ∂u/∂x + y ∂u/∂y = n u.</p>
+<p>Second-order form: x² u_xx + 2xy u_xy + y² u_yy = n(n − 1) u.</p>
+<p><strong>Corollary:</strong> If z = f(u) is homogeneous of degree n (while u itself is not), then x u_x + y u_y = n f(u)/f'(u).</p>
+<p><strong>Example:</strong> If u = sin⁻¹[(x² + y²)/(x + y)], show that x u_x + y u_y = tan u.</p>
+<p><strong>Solution:</strong> u itself is not homogeneous, but sin u = (x² + y²)/(x + y) is homogeneous of degree 2 − 1 = 1. With f(u) = sin u and n = 1, the corollary gives x u_x + y u_y = 1 × sin u / cos u = tan u.</p>
+<h3>Total derivative and chain rule</h3>
+<p>If u = f(x, y) and x, y are functions of t, then the <strong>total derivative</strong> is
+du/dt = (∂u/∂x)(dx/dt) + (∂u/∂y)(dy/dt).</p>
+<p>If y is defined implicitly by f(x, y) = 0, then dy/dx = −f_x / f_y (with f_y ≠ 0).</p>
+<p><strong>Example:</strong> u = x²y with x = t², y = t³. Find du/dt.</p>
+<p><strong>Solution:</strong> u_x = 2xy and u_y = x². du/dt = 2xy(2t) + x²(3t²) = 2t²·t³·2t + t⁴·3t² = 4t⁶ + 3t⁶ = 7t⁶. Check directly: u = t⁴·t³ = t⁷, so du/dt = 7t⁶.</p>
+<h3>Jacobians</h3>
+<p>For u = u(x, y), v = v(x, y), the <strong>Jacobian</strong> is the determinant</p>
+<p>∂(u, v)/∂(x, y) = | u_x  u_y |
+                  | v_x  v_y |  = u_x v_y − u_y v_x.</p>
+<p>Jacobians measure how areas are stretched by a change of variables; they appear as the factor in changing variables inside double integrals.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inverse</td>
+<td>J × J' = 1, where J = ∂(u, v)/∂(x, y) and J' = ∂(x, y)/∂(u, v)</td>
+</tr>
+<tr>
+<td>Chain rule</td>
+<td>∂(u, v)/∂(x, y) = ∂(u, v)/∂(r, s) × ∂(r, s)/∂(x, y)</td>
+</tr>
+<tr>
+<td>Dependence</td>
+<td>u and v are functionally related if and only if J = 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> For x = r cos θ, y = r sin θ, x_r = cos θ, x_θ = −r sin θ, y_r = sin θ, y_θ = r cos θ. So ∂(x, y)/∂(r, θ) = r cos² θ + r sin² θ = r.</p>
+<h3>Maxima and minima of functions of two variables</h3>
+<p>To find extreme values of f(x, y):</p>
+<ol>
+<li>Solve f_x = 0 and f_y = 0 together to get the <strong>stationary points</strong>.</li>
+<li>At each point compute r = f_xx, s = f_xy, t = f_yy.</li>
+<li>Decide:
+   - rt − s² &gt; 0 and r &lt; 0: <strong>maximum</strong>
+   - rt − s² &gt; 0 and r &gt; 0: <strong>minimum</strong>
+   - rt − s² &lt; 0: <strong>saddle point</strong> (neither)
+   - rt − s² = 0: test fails; further study needed.</li>
+</ol>
+<p><strong>Example:</strong> Find the extreme values of f(x, y) = x³ + y³ − 3xy.</p>
+<p><strong>Solution:</strong> f_x = 3x² − 3y = 0 gives y = x²; f_y = 3y² − 3x = 0 gives x = y². Substituting, x = x⁴, so x = 0 or x = 1. Stationary points are (0, 0) and (1, 1). Here r = 6x, s = −3, t = 6y.</p>
+<ul>
+<li>At (0, 0): rt − s² = 0 − 9 = −9 &lt; 0, a saddle point.</li>
+<li>At (1, 1): rt − s² = 36 − 9 = 27 &gt; 0 and r = 6 &gt; 0, a minimum. Minimum value f(1, 1) = 1 + 1 − 3 = −1.</li>
+</ul>
+<h3>Lagrange's method of undetermined multipliers</h3>
+<p>To find the extreme values of f(x, y, z) subject to a constraint g(x, y, z) = 0, form F = f + λg (λ is the <strong>Lagrange multiplier</strong>) and solve
+F_x = 0, F_y = 0, F_z = 0, g = 0.
+Equivalently ∇f = λ∇g at the extreme point. The method avoids solving the constraint for one variable.</p>
+<p><strong>Example:</strong> Find the point on the plane 2x + 3y − z = 5 nearest the origin.</p>
+<p><strong>Solution:</strong> Minimise f = x² + y² + z² with g = 2x + 3y − z − 5 = 0. The conditions 2x = 2λ, 2y = 3λ, 2z = −λ give x = λ, y = 3λ/2, z = −λ/2. Substituting in the plane: 2λ + 9λ/2 + λ/2 = 7λ = 5, so λ = 5/7. The point is (5/7, 15/14, −5/14) and the least distance is √(25/14) = 5/√14, which agrees with the point-to-plane distance formula |−5|/√(4 + 9 + 1).</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Partial derivative: differentiate with respect to one variable, holding the others constant.</li>
+<li>Euler: x u_x + y u_y = n u for a homogeneous u of degree n.</li>
+<li>Total derivative: du/dt = u_x dx/dt + u_y dy/dt; implicit: dy/dx = −f_x/f_y.</li>
+<li>Jacobian of polar coordinates is r; JJ' = 1.</li>
+<li>Extreme values: use rt − s² and the sign of r.</li>
+<li>Lagrange multipliers handle optimisation with constraints.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>State Euler&#x27;s theorem on homogeneous functions.</b></p><details><summary>Show model answer</summary><div class="sa"><p>If u(x, y) is a homogeneous function of degree n in x and y, that is u(tx, ty) = tⁿ u(x, y), and u has continuous first partial derivatives, then x ∂u/∂x + y ∂u/∂y = n u. For example, u = x² + xy is of degree 2, and x(2x + y) + y(x) = 2x² + 2xy = 2u.</p></div></details></li><li><p class="qm">2 marks</p><p><b>If x = u(1 − v) and y = uv, find ∂(x, y)/∂(u, v).</b></p><details><summary>Show model answer</summary><div class="sa"><p>Here x_u = 1 − v, x_v = −u, y_u = v and y_v = u. So ∂(x, y)/∂(u, v) = x_u y_v − x_v y_u = (1 − v)u − (−u)(v) = u − uv + uv = u.</p></div></details></li><li><p class="qm">5 marks</p><p><b>If u = tan⁻¹[(x³ + y³)/(x − y)], prove that x ∂u/∂x + y ∂u/∂y = sin 2u.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Idea:</strong> u is not homogeneous, but tan u is.</p>
+<p><strong>Step 1:</strong> tan u = (x³ + y³)/(x − y) = z (say). Replacing x by tx and y by ty, z becomes t³(x³ + y³)/[t(x − y)] = t² z. So z is homogeneous of degree n = 2.</p>
+<p><strong>Step 2 – apply Euler's theorem to z:</strong> x z_x + y z_y = 2z.</p>
+<p><strong>Step 3 – express in terms of u:</strong> z = tan u, so z_x = sec² u · u_x and z_y = sec² u · u_y. Substituting,
+sec² u (x u_x + y u_y) = 2 tan u.</p>
+<p><strong>Step 4 – simplify:</strong>
+x u_x + y u_y = 2 tan u / sec² u = 2 (sin u / cos u) cos² u = 2 sin u cos u = sin 2u.</p>
+<p><strong>Hence proved.</strong> (This is the corollary x u_x + y u_y = n f(u)/f'(u) with f(u) = tan u and n = 2.) A numerical check at x = 1.3, y = 0.7 gives both sides equal to 0.44747.</p></div></details></li><li><p class="qm">5 marks</p><p><b>(a) If u = x² + y² with x = eᵗ and y = e^(−t), find du/dt. (b) If x³ + y³ = 3axy, find dy/dx.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>(a) Total derivative</strong></p>
+<ul>
+<li>u_x = 2x, u_y = 2y, dx/dt = eᵗ, dy/dt = −e^(−t).</li>
+<li>du/dt = u_x dx/dt + u_y dy/dt = 2x·eᵗ + 2y·(−e^(−t)) = 2e²ᵗ − 2e^(−2t).</li>
+<li>Check by direct substitution: u = e²ᵗ + e^(−2t), so du/dt = 2e²ᵗ − 2e^(−2t). The answers agree.</li>
+</ul>
+<p><strong>(b) Implicit differentiation</strong></p>
+<ul>
+<li>Write f(x, y) = x³ + y³ − 3axy = 0.</li>
+<li>f_x = 3x² − 3ay and f_y = 3y² − 3ax.</li>
+<li>dy/dx = −f_x / f_y = −(3x² − 3ay)/(3y² − 3ax) = (ay − x²)/(y² − ax), provided y² ≠ ax.</li>
+</ul>
+<p><strong>Note:</strong> The formula dy/dx = −f_x/f_y is itself a consequence of the total derivative: differentiating f(x, y) = 0 with respect to x gives f_x + f_y (dy/dx) = 0.</p></div></details></li><li><p class="qm">10 marks</p><p><b>An open-top rectangular water tank must hold 32 m³. Using Lagrange&#x27;s method, find the dimensions that use the least sheet metal. If the sheet costs ₹500 per m², find the minimum cost.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> In design problems we often minimise material subject to a fixed capacity. Lagrange's method of multipliers handles such constrained problems without eliminating a variable.</p>
+<p><strong>Formulation:</strong> Let the length, breadth and height be x, y and z metres. The tank has a base and four sides but no top.</p>
+<ul>
+<li>Area to minimise: S = xy + 2xz + 2yz</li>
+<li>Constraint: g = xyz − 32 = 0</li>
+</ul>
+<p><strong>Lagrange function:</strong> F = xy + 2xz + 2yz − λ(xyz − 32). Setting partial derivatives to zero:</p>
+<ol>
+<li>F_x = y + 2z − λyz = 0</li>
+<li>F_y = x + 2z − λxz = 0</li>
+<li>F_z = 2x + 2y − λxy = 0</li>
+<li>xyz = 32</li>
+</ol>
+<p><strong>Solving:</strong></p>
+<ul>
+<li>From (1): λ = (y + 2z)/(yz) = 1/z + 2/y.</li>
+<li>From (2): λ = (x + 2z)/(xz) = 1/z + 2/x.</li>
+<li>Equating: 2/y = 2/x, so x = y.</li>
+<li>From (3) with y = x: 4x = λx², so λ = 4/x.</li>
+<li>Put in (1): x + 2z = (4/x)(x)(z) = 4z, so x = 2z.</li>
+<li>Constraint: (2z)(2z)(z) = 4z³ = 32, so z³ = 8 and z = 2.</li>
+<li>Hence x = y = 4.</li>
+</ul>
+<p><strong>Dimensions:</strong> length 4 m, breadth 4 m, height 2 m.</p>
+<p><strong>Least area:</strong> S = 4 × 4 + 2 × 4 × 2 + 2 × 4 × 2 = 16 + 16 + 16 = 48 m².</p>
+<p><strong>Minimum cost:</strong> 48 × ₹500 = ₹24,000.</p>
+<p><strong>Why it is a minimum:</strong> S becomes very large when any dimension tends to zero (for example, a very shallow tank needs a huge base), so the only stationary point gives the least area.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>4 m × 4 m</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>2 m</td>
+</tr>
+<tr>
+<td>Sheet area</td>
+<td>48 m²</td>
+</tr>
+<tr>
+<td>Cost at ₹500/m²</td>
+<td>₹24,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion:</strong> For an open tank of fixed volume, the least material is used when the base is square and the height is half the side of the base. Lagrange's method reached this result directly from the three symmetric conditions and the constraint.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="engineering-mathematics-i-u2-q1" data-a="0">
+<p class="qtext"><span class="qno">Q1.</span>The function u = (x² + y²)/(x + y) is homogeneous of degree</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1</button></li><li><button class="opt" type="button"><span class="k">B</span>2</button></li><li><button class="opt" type="button"><span class="k">C</span>3</button></li><li><button class="opt" type="button"><span class="k">D</span>0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 1</p><div class="blk s"><h4>Explanation</h4><p>The numerator has degree 2 and the denominator degree 1, so the quotient has degree 2 − 1 = 1.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u2-q2" data-a="2">
+<p class="qtext"><span class="qno">Q2.</span>If u is homogeneous of degree 3, then x u_x + y u_y equals</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>u</button></li><li><button class="opt" type="button"><span class="k">B</span>6u</button></li><li><button class="opt" type="button"><span class="k">C</span>3u</button></li><li><button class="opt" type="button"><span class="k">D</span>u/3</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 3u</p><div class="blk s"><h4>Explanation</h4><p>By Euler&#x27;s theorem, x u_x + y u_y = n u with n = 3.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u2-q3" data-a="3">
+<p class="qtext"><span class="qno">Q3.</span>The Jacobian ∂(x, y)/∂(r, θ) for x = r cos θ, y = r sin θ is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1</button></li><li><button class="opt" type="button"><span class="k">B</span>r²</button></li><li><button class="opt" type="button"><span class="k">C</span>1/r</button></li><li><button class="opt" type="button"><span class="k">D</span>r</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. r</p><div class="blk s"><h4>Explanation</h4><p>The determinant equals r cos² θ + r sin² θ = r.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u2-q4" data-a="0">
+<p class="qtext"><span class="qno">Q4.</span>At a stationary point, rt − s² &lt; 0 means the point is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>a saddle point</button></li><li><button class="opt" type="button"><span class="k">B</span>a maximum</button></li><li><button class="opt" type="button"><span class="k">C</span>a minimum</button></li><li><button class="opt" type="button"><span class="k">D</span>undecided</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. a saddle point</p><div class="blk s"><h4>Explanation</h4><p>A negative value of rt − s² means the function rises in one direction and falls in another, so it is a saddle point.</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u2-q5" data-a="1">
+<p class="qtext"><span class="qno">Q5.</span>For f(x, y) = x² + y² − 4x + 6y, the stationary point is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>(−2, 3)</button></li><li><button class="opt" type="button"><span class="k">B</span>(2, −3)</button></li><li><button class="opt" type="button"><span class="k">C</span>(4, −6)</button></li><li><button class="opt" type="button"><span class="k">D</span>(0, 0)</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. (2, −3)</p><div class="blk s"><h4>Explanation</h4><p>f_x = 2x − 4 = 0 and f_y = 2y + 6 = 0 give (2, −3).</p></div></details>
+</article><article class="q" id="engineering-mathematics-i-u2-q6" data-a="2">
+<p class="qtext"><span class="qno">Q6.</span>If f(x, y) = 0 defines y as a function of x, then dy/dx equals</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>f_x / f_y</button></li><li><button class="opt" type="button"><span class="k">B</span>f_y / f_x</button></li><li><button class="opt" type="button"><span class="k">C</span>−f_x / f_y</button></li><li><button class="opt" type="button"><span class="k">D</span>−f_y / f_x</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. −f_x / f_y</p><div class="blk s"><h4>Explanation</h4><p>Differentiating f(x, y) = 0 gives f_x + f_y dy/dx = 0, so dy/dx = −f_x/f_y.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/unit-1/">← Unit 1</a><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/">All units</a><a class="btn ghost" href="/semester/btech/engineering-mathematics-i/unit-3/">Unit 3 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/engineering-mathematics-i/unit-2/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

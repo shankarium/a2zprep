@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Basic Electrical Engineering Unit 2: Single-phase AC Circuits</title>
+<meta name="description" content="Basic Electrical Engineering Unit 2 notes for B.Tech first year: Single-phase AC Circuits, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-2/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Basic Electrical Engineering Unit 2: Single-phase AC Circuits">
+<meta property="og:description" content="Basic Electrical Engineering Unit 2 notes for B.Tech first year: Single-phase AC Circuits, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-2/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Basic Electrical Engineering", "item": "https://www.a2zprep.in/semester/btech/basic-electrical-engineering/"}, {"@type": "ListItem", "position": 6, "name": "Unit 2", "item": "https://www.a2zprep.in/semester/btech/basic-electrical-engineering/unit-2/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/basic-electrical-engineering/">Basic Electrical Engineering</a></li><li aria-current="page">Unit 2</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Basic Electrical Engineering · Unit 2</p><h1>Basic Electrical Engineering Unit 2: Single-phase AC Circuits</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Sinusoidal quantities</h3>
+<p>An alternating voltage is written v = Vm sin ωt, where <strong>Vm</strong> is the peak (maximum) value and ω = 2πf is the angular frequency in rad/s. In India the supply frequency is 50 Hz, so ω ≈ 314 rad/s and the time period T = 1/f = 20 ms.</p>
+<ul>
+<li><strong>RMS (effective) value:</strong> the steady DC that produces the same heat in a resistor in the same time. For a sine wave, Vrms = Vm/√2 = 0.707 Vm.</li>
+<li><strong>Average value:</strong> over a full cycle the average of a sine wave is zero, so it is taken over a half cycle: Vavg = 2Vm/π = 0.637 Vm.</li>
+<li><strong>Form factor</strong> = RMS/average = 1.11; <strong>peak (crest) factor</strong> = peak/RMS = 1.414.</li>
+</ul>
+<p>Domestic supply of 230 V is an RMS value; its peak is 230 × √2 ≈ 325 V.</p>
+<p><strong>Example:</strong> v = 325 sin 314t. Find the RMS value, average value and frequency.
+<strong>Solution:</strong> Vrms = 325/√2 = 229.8 V; Vavg = 2 × 325/π = 206.9 V; f = 314/(2π) = 49.97 ≈ 50 Hz.</p>
+<h3>Phasors</h3>
+<p>A <strong>phasor</strong> is a rotating line whose length represents the RMS value and whose angle represents the phase. Quantities of the same frequency are added as phasors, not arithmetically. In rectangular form a phasor is a + jb; in polar form it is r∠θ, with r = √(a² + b²) and θ = tan⁻¹(b/a).</p>
+<h3>Behaviour of R, L and C</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Opposition</th>
+<th>Phase of current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure R</td>
+<td>R</td>
+<td>In phase with V</td>
+</tr>
+<tr>
+<td>Pure L</td>
+<td>XL = 2πfL</td>
+<td>Lags V by 90°</td>
+</tr>
+<tr>
+<td>Pure C</td>
+<td>XC = 1/(2πfC)</td>
+<td>Leads V by 90°</td>
+</tr>
+</tbody>
+</table></div>
+<p>A pure inductor or capacitor consumes no average power; it only stores and returns energy.</p>
+<h3>Series circuits</h3>
+<ul>
+<li><strong>RL series:</strong> Z = √(R² + XL²), current lags voltage by φ = tan⁻¹(XL/R).</li>
+<li><strong>RC series:</strong> Z = √(R² + XC²), current leads voltage by φ = tan⁻¹(XC/R).</li>
+<li><strong>RLC series:</strong> Z = √(R² + (XL − XC)²). If XL &gt; XC the circuit is inductive (lagging); if XC &gt; XL it is capacitive (leading).</li>
+</ul>
+<h3>Power and power factor</h3>
+<ul>
+<li><strong>Active power</strong> P = VI cos φ (W): the power actually converted to heat or work.</li>
+<li><strong>Reactive power</strong> Q = VI sin φ (VAR): power that surges back and forth.</li>
+<li><strong>Apparent power</strong> S = VI (VA), with S² = P² + Q² (the power triangle).</li>
+<li><strong>Power factor</strong> = cos φ = R/Z = P/S.</li>
+</ul>
+<p>A low power factor means more current for the same power, which raises line losses and the size of cables and transformers. Industries in India are penalised by electricity boards for low power factor, so they connect <strong>capacitor banks</strong> in parallel with inductive loads to raise it.</p>
+<p><strong>Example:</strong> A coil with R = 30 Ω and XL = 40 Ω is connected to 230 V, 50 Hz. Find Z, I, power factor, P, Q and S.
+<strong>Solution:</strong> Z = √(30² + 40²) = 50 Ω; I = 230/50 = 4.6 A; pf = 30/50 = 0.6 lagging; P = I²R = 4.6² × 30 = 634.8 W; Q = I²XL = 846.4 VAR; S = 230 × 4.6 = 1058 VA. Check: √(634.8² + 846.4²) = 1058 VA.</p>
+<h3>Series resonance</h3>
+<p>In an RLC series circuit, <strong>resonance</strong> occurs when XL = XC. The resonant frequency is f0 = 1/(2π√(LC)). At resonance:</p>
+<ul>
+<li>impedance is minimum and equals R;</li>
+<li>current is maximum, V/R;</li>
+<li>power factor is unity;</li>
+<li>voltages across L and C can be many times the supply voltage (voltage magnification).</li>
+</ul>
+<p>The <strong>quality factor</strong> Q = XL/R = (1/R)√(L/C) at f0, and the <strong>bandwidth</strong> = f0/Q = R/(2πL). Series resonance is used in radio tuning circuits.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Vrms = 0.707 Vm, Vavg = 0.637 Vm, form factor 1.11, peak factor 1.414.</li>
+<li>Current lags in L, leads in C, is in phase in R.</li>
+<li>XL = 2πfL rises with frequency; XC = 1/(2πfC) falls with frequency.</li>
+<li>pf = cos φ = R/Z = P/S; improve it with parallel capacitors.</li>
+<li>Resonance: XL = XC, f0 = 1/(2π√(LC)), Z = R, unity pf, maximum current.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Define RMS value of an alternating current. Give its relation to the peak value for a sine wave.</b></p><details><summary>Show model answer</summary><div class="sa"><p>The RMS value of an alternating current is the value of the steady direct current which, flowing through a given resistor for a given time, produces the same amount of heat as the alternating current does in the same resistor in the same time. For a sinusoidal current, Irms = Im/√2 = 0.707 Im.</p></div></details></li><li><p class="qm">2 marks</p><p><b>What is power factor? Why is a low power factor undesirable?</b></p><details><summary>Show model answer</summary><div class="sa"><p>Power factor is the cosine of the phase angle between voltage and current, equal to the ratio of active power to apparent power (P/S). A low power factor makes the load draw a larger current for the same active power, which increases copper losses and voltage drop in lines and needs larger cables, switchgear and transformers.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Derive the RMS and average values of a sinusoidal voltage v = Vm sin θ.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>RMS value:</strong> It is the square root of the mean of the squares of instantaneous values over one cycle.</p>
+<ul>
+<li>Mean of v² over 0 to 2π = (1/2π) ∫ Vm² sin²θ dθ.</li>
+<li>Using sin²θ = (1 − cos 2θ)/2, the integral of (1 − cos 2θ)/2 from 0 to 2π is π, because cos 2θ integrates to zero over a full cycle.</li>
+<li>Mean square = Vm² × π/(2π) = Vm²/2.</li>
+<li><strong>Vrms = Vm/√2 = 0.707 Vm.</strong></li>
+</ul>
+<p><strong>Average value:</strong> Over a full cycle the positive and negative halves cancel, so the average is taken over a half cycle.</p>
+<ul>
+<li>Vavg = (1/π) ∫ Vm sin θ dθ from 0 to π.</li>
+<li>∫ sin θ dθ from 0 to π = [−cos θ] from 0 to π = 1 − (−1) = 2.</li>
+<li><strong>Vavg = 2Vm/π = 0.637 Vm.</strong></li>
+</ul>
+<p><strong>Derived factors:</strong></p>
+<ul>
+<li>Form factor = Vrms/Vavg = 0.707/0.637 = 1.11.</li>
+<li>Peak factor = Vm/Vrms = √2 = 1.414.</li>
+</ul>
+<p><strong>Example:</strong> For the 230 V domestic supply, Vm = 230√2 = 325.3 V and Vavg = 0.637 × 325.3 ≈ 207 V. Meters for AC are calibrated to read RMS values.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain series resonance in an RLC circuit and state its characteristics.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Meaning:</strong> In a series RLC circuit, XL = 2πfL rises with frequency while XC = 1/(2πfC) falls. At one frequency they become equal and cancel each other. This condition is called <strong>series resonance</strong>.</p>
+<p><strong>Resonant frequency:</strong> Setting 2πf0L = 1/(2πf0C) gives
+f0 = 1/(2π√(LC))</p>
+<p><strong>Characteristics at resonance:</strong></p>
+<ol>
+<li>Net reactance is zero, so impedance is minimum: Z = R.</li>
+<li>Current is maximum: I0 = V/R.</li>
+<li>Current is in phase with voltage, so the power factor is unity.</li>
+<li>The voltages across L and C are equal and opposite; each can be much larger than the supply voltage. This is called <strong>voltage magnification</strong>, and Q = VL/V = XL/R.</li>
+<li>Below f0 the circuit is capacitive; above f0 it is inductive.</li>
+</ol>
+<p><strong>Quality factor and bandwidth:</strong> Q = (1/R)√(L/C); bandwidth = f0/Q. A high Q gives a sharp response, which is used for selecting one station in a radio receiver.</p>
+<p><strong>Example:</strong> R = 10 Ω, L = 0.1 H, C = 150 µF: f0 = 1/(2π√(0.1 × 150 × 10⁻⁶)) = 41.1 Hz, Q = (1/10) × √(0.1/(150 × 10⁻⁶)) = 2.58 and bandwidth = 41.1/2.58 = 15.9 Hz.</p></div></details></li><li><p class="qm">10 marks</p><p><b>A series circuit has R = 10 Ω, L = 0.1 H and C = 150 µF, connected across 230 V, 50 Hz. Find XL, XC, impedance, current, power factor, power consumed and the voltage across each element. Draw the phasor diagram in words and comment on the result.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> In a series RLC circuit the same current flows through all elements, and the element voltages add as phasors.</p>
+<p><strong>Step 1: Reactances.</strong>
+XL = 2πfL = 2π × 50 × 0.1 = <strong>31.42 Ω</strong>
+XC = 1/(2πfC) = 1/(2π × 50 × 150 × 10⁻⁶) = <strong>21.22 Ω</strong>
+Net reactance X = XL − XC = 31.42 − 21.22 = 10.20 Ω (inductive)</p>
+<p><strong>Step 2: Impedance.</strong>
+Z = √(R² + X²) = √(10² + 10.20²) = √(100 + 104.0) = <strong>14.28 Ω</strong></p>
+<p><strong>Step 3: Current.</strong>
+I = V/Z = 230/14.28 = <strong>16.11 A</strong></p>
+<p><strong>Step 4: Power factor and phase angle.</strong>
+cos φ = R/Z = 10/14.28 = <strong>0.700 lagging</strong>; φ = tan⁻¹(10.20/10) = 45.6°. The current lags because XL &gt; XC.</p>
+<p><strong>Step 5: Power.</strong>
+P = I²R = 16.11² × 10 = <strong>2594 W</strong> (about 2.59 kW)
+Check: VI cos φ = 230 × 16.11 × 0.700 = 2594 W.</p>
+<p><strong>Step 6: Element voltages.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Formula</th>
+<th>Voltage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>I × R</td>
+<td>161.1 V</td>
+</tr>
+<tr>
+<td>L</td>
+<td>I × XL</td>
+<td>506.0 V</td>
+</tr>
+<tr>
+<td>C</td>
+<td>I × XC</td>
+<td>341.8 V</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Phasor diagram (in words):</strong> Take current I as the reference along the horizontal axis. VR (161.1 V) lies along I. VL (506.0 V) points vertically upward, 90° ahead of I. VC (341.8 V) points vertically downward. The net vertical component is 506.0 − 341.8 = 164.2 V upward. The supply voltage is the resultant of 161.1 V horizontal and 164.2 V vertical: √(161.1² + 164.2²) = 230 V, leading I by 45.6°.</p>
+<p><strong>Comments:</strong></p>
+<ul>
+<li>VL (506 V) and VC (342 V) are each greater than the 230 V supply. This is normal in series AC circuits because they are 180° apart and partly cancel; arithmetic addition of element voltages is wrong.</li>
+<li>The resonant frequency of this circuit is 41.1 Hz. At 50 Hz the circuit is above resonance, hence inductive.</li>
+</ul>
+<p><strong>Conclusion:</strong> Z = 14.28 Ω, I = 16.11 A, pf = 0.70 lagging and P ≈ 2.59 kW.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="basic-electrical-engineering-u2-q1" data-a="3">
+<p class="qtext"><span class="qno">Q1.</span>The RMS value of the 230 V domestic supply has a peak value of about</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>230 V</button></li><li><button class="opt" type="button"><span class="k">B</span>163 V</button></li><li><button class="opt" type="button"><span class="k">C</span>400 V</button></li><li><button class="opt" type="button"><span class="k">D</span>325 V</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 325 V</p><div class="blk s"><h4>Explanation</h4><p>Vm = √2 × 230 ≈ 325 V.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u2-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>In a purely capacitive circuit, the current</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>lags the voltage by 90°</button></li><li><button class="opt" type="button"><span class="k">B</span>leads the voltage by 90°</button></li><li><button class="opt" type="button"><span class="k">C</span>is in phase with the voltage</button></li><li><button class="opt" type="button"><span class="k">D</span>leads the voltage by 45°</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. leads the voltage by 90°</p><div class="blk s"><h4>Explanation</h4><p>A capacitor&#x27;s current is proportional to the rate of change of voltage, so it leads by 90°.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u2-q3" data-a="0">
+<p class="qtext"><span class="qno">Q3.</span>The form factor of a sine wave is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1.11</button></li><li><button class="opt" type="button"><span class="k">B</span>1.414</button></li><li><button class="opt" type="button"><span class="k">C</span>0.707</button></li><li><button class="opt" type="button"><span class="k">D</span>0.637</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 1.11</p><div class="blk s"><h4>Explanation</h4><p>Form factor = RMS/average = 0.707Vm/0.637Vm = 1.11.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u2-q4" data-a="2">
+<p class="qtext"><span class="qno">Q4.</span>If frequency is doubled, the inductive reactance of a coil</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>becomes half</button></li><li><button class="opt" type="button"><span class="k">B</span>stays the same</button></li><li><button class="opt" type="button"><span class="k">C</span>doubles</button></li><li><button class="opt" type="button"><span class="k">D</span>becomes four times</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. doubles</p><div class="blk s"><h4>Explanation</h4><p>XL = 2πfL is directly proportional to frequency.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u2-q5" data-a="3">
+<p class="qtext"><span class="qno">Q5.</span>At series resonance, the power factor of an RLC circuit is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>zero</button></li><li><button class="opt" type="button"><span class="k">B</span>0.5 lagging</button></li><li><button class="opt" type="button"><span class="k">C</span>0.707 leading</button></li><li><button class="opt" type="button"><span class="k">D</span>unity</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. unity</p><div class="blk s"><h4>Explanation</h4><p>XL and XC cancel, so Z = R and current is in phase with voltage.</p></div></details>
+</article><article class="q" id="basic-electrical-engineering-u2-q6" data-a="1">
+<p class="qtext"><span class="qno">Q6.</span>A load takes 800 W at 1000 VA. Its reactive power is</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>200 VAR</button></li><li><button class="opt" type="button"><span class="k">B</span>600 VAR</button></li><li><button class="opt" type="button"><span class="k">C</span>1800 VAR</button></li><li><button class="opt" type="button"><span class="k">D</span>400 VAR</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 600 VAR</p><div class="blk s"><h4>Explanation</h4><p>Q = √(S² − P²) = √(1000² − 800²) = 600 VAR.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/unit-1/">← Unit 1</a><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/">All units</a><a class="btn ghost" href="/semester/btech/basic-electrical-engineering/unit-3/">Unit 3 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/basic-electrical-engineering/unit-2/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

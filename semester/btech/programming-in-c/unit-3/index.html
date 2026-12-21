@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Programming in C Unit 3: Arrays and Strings (B.Tech first year)</title>
+<meta name="description" content="Programming in C Unit 3 notes for B.Tech first year: Arrays and Strings, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/programming-in-c/unit-3/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Programming in C Unit 3: Arrays and Strings (B.Tech first year)">
+<meta property="og:description" content="Programming in C Unit 3 notes for B.Tech first year: Arrays and Strings, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/programming-in-c/unit-3/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Programming in C", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/"}, {"@type": "ListItem", "position": 6, "name": "Unit 3", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/unit-3/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/programming-in-c/">Programming in C</a></li><li aria-current="page">Unit 3</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Programming in C · Unit 3</p><h1>Programming in C Unit 3: Arrays and Strings</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>What is an array?</h3>
+<p>An <strong>array</strong> is a collection of elements of the same data type stored in consecutive memory locations under one name. Each element is reached by an <strong>index</strong> (subscript) that starts at 0. Instead of 50 separate variables for 50 students' marks, one array <code>int marks[50];</code> is enough.</p>
+<pre><code class="language-c">int marks[5] = {78, 92, 65, 88, 71};
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>marks[0]</th>
+<th>marks[1]</th>
+<th>marks[2]</th>
+<th>marks[3]</th>
+<th>marks[4]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>78</td>
+<td>92</td>
+<td>65</td>
+<td>88</td>
+<td>71</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The size must be a positive integer constant in a normal declaration (C99 also allows variable-length arrays, but many syllabi do not use them).</li>
+<li>If an <code>int</code> takes 4 bytes, <code>int marks[5]</code> occupies 5 × 4 = 20 bytes.</li>
+<li>In a partial initialisation such as <code>int a[5] = {1, 2};</code>, the remaining elements become 0.</li>
+<li>C does no bounds checking: using <code>marks[5]</code> here is an error that the compiler may not catch.</li>
+</ul>
+<p><strong>Example:</strong> Find the total, average, highest and lowest of five marks.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int marks[5] = {78, 92, 65, 88, 71};
+    int i, sum = 0, max, min;
+
+    max = min = marks[0];
+    for (i = 0; i &lt; 5; i++) {
+        sum += marks[i];
+        if (marks[i] &gt; max)
+            max = marks[i];
+        if (marks[i] &lt; min)
+            min = marks[i];
+    }
+
+    printf(&quot;Total = %d\n&quot;, sum);
+    printf(&quot;Average = %.2f\n&quot;, sum / 5.0);
+    printf(&quot;Highest = %d, Lowest = %d\n&quot;, max, min);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>Total = 394
+Average = 78.80
+Highest = 92, Lowest = 65
+</code></pre>
+<p>Check: 78 + 92 + 65 + 88 + 71 = 394 and 394 ÷ 5 = 78.8.</p>
+<h3>Searching and sorting</h3>
+<ul>
+<li><strong>Linear search</strong> checks each element in turn until the key is found or the array ends. It works on unsorted data and needs up to n comparisons.</li>
+<li><strong>Binary search</strong> works only on a sorted array; it compares the key with the middle element and halves the search range each time, needing about log₂ n comparisons.</li>
+<li><strong>Bubble sort</strong> compares neighbouring elements and swaps them if they are in the wrong order. After each pass the largest remaining element "bubbles" to the end, so n − 1 passes are enough.</li>
+</ul>
+<h3>Two-dimensional arrays</h3>
+<p>A 2-D array stores a table in rows and columns: <code>int m[3][4];</code> has 3 × 4 = 12 elements, stored row by row (row-major order). Element <code>m[i][j]</code> is in row i, column j. Two nested loops process it.</p>
+<p><strong>Example:</strong> Multiply a 2 × 3 matrix A by a 3 × 2 matrix B.</p>
+<p><strong>Solution:</strong> Multiplication is possible because the columns of A (3) equal the rows of B (3); the product is 2 × 2. Each element is c[i][j] = Σ a[i][k] × b[k][j] for k = 0 to 2. With A = [1 2 3; 4 5 6] and B = [7 8; 9 10; 11 12]: c[0][0] = 1×7 + 2×9 + 3×11 = 58, c[0][1] = 1×8 + 2×10 + 3×12 = 64, c[1][0] = 4×7 + 5×9 + 6×11 = 139, c[1][1] = 4×8 + 5×10 + 6×12 = 154.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int b[3][2] = {{7, 8}, {9, 10}, {11, 12}};
+    int c[2][2];
+    int i, j, k;
+
+    for (i = 0; i &lt; 2; i++) {
+        for (j = 0; j &lt; 2; j++) {
+            c[i][j] = 0;
+            for (k = 0; k &lt; 3; k++)
+                c[i][j] += a[i][k] * b[k][j];
+        }
+    }
+
+    printf(&quot;Product matrix:\n&quot;);
+    for (i = 0; i &lt; 2; i++) {
+        for (j = 0; j &lt; 2; j++)
+            printf(&quot;%5d&quot;, c[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>Product matrix:
+   58   64
+  139  154
+</code></pre>
+<h3>Strings</h3>
+<p>A <strong>string</strong> in C is an array of characters ending with the null character <code>'\0'</code>. The declaration <code>char city[] = "INDIA";</code> stores the five letters plus <code>'\0'</code>, so it occupies 6 bytes. The null character is how every string function knows where the string ends.</p>
+<ul>
+<li>Read a single word with <code>scanf("%49s", s)</code> (no <code>&amp;</code>, because an array name is already an address; the width 49 prevents overflow of a 50-byte array).</li>
+<li>Read a whole line, spaces included, with <code>fgets(s, sizeof s, stdin)</code>. Never use <code>gets()</code>; it was removed from the C standard (C11) because it cannot limit input length.</li>
+<li>Print with <code>printf("%s", s)</code> or <code>puts(s)</code>.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function (string.h)</th>
+<th>Purpose</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>strlen(s)</td>
+<td>Length, not counting '\0'</td>
+<td>strlen("Good Morning") is 12</td>
+</tr>
+<tr>
+<td>strcpy(d, s)</td>
+<td>Copies s into d</td>
+<td>d becomes "Good"</td>
+</tr>
+<tr>
+<td>strcat(d, s)</td>
+<td>Joins s to the end of d</td>
+<td>"Good " + "Morning"</td>
+</tr>
+<tr>
+<td>strcmp(s1, s2)</td>
+<td>Compares; 0 if equal, negative if s1 comes first, positive otherwise</td>
+<td>strcmp("Good", "Morning") is negative</td>
+</tr>
+<tr>
+<td>strrev(s)</td>
+<td>Reverses a string (non-standard; not available with gcc on Linux)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>The destination array must be large enough for <code>strcpy</code> and <code>strcat</code>; otherwise memory beyond the array is overwritten.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Array indices run from 0 to size − 1; C does not check bounds.</li>
+<li>Elements not given in an initialiser list become 0.</li>
+<li>A 2-D array <code>int m[r][c]</code> has r × c elements stored row by row.</li>
+<li>Matrix product A (m × n) × B (n × p) is possible only when the inner sizes match; the result is m × p.</li>
+<li>A string ends with <code>'\0'</code>, so <code>char s[] = "hello"</code> needs 6 bytes while <code>strlen(s)</code> is 5.</li>
+<li>Use <code>fgets</code> to read lines; <code>gets</code> is unsafe and no longer part of standard C.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>How is a one-dimensional array declared and initialised in C? Give an example.</b></p><details><summary>Show model answer</summary><div class="sa"><p>An array is declared as <code>data_type name[size];</code>, for example <code>int a[5];</code>, which reserves five consecutive integers. It can be initialised at declaration with a list in braces, such as <code>int a[5] = {10, 20, 30, 40, 50};</code>, where <code>a[0]</code> is 10 and <code>a[4]</code> is 50. If fewer values are given, the remaining elements are set to 0.</p></div></details></li><li><p class="qm">2 marks</p><p><b>Why does `char s[] = &quot;INDIA&quot;;` occupy 6 bytes?</b></p><details><summary>Show model answer</summary><div class="sa"><p>A string constant is stored with a terminating null character <code>'\0'</code> after its last character. "INDIA" has five characters, and the compiler adds <code>'\0'</code>, so the array needs 5 + 1 = 6 bytes. String functions such as <code>strlen</code> and <code>printf("%s")</code> use this null character to find the end of the string.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Write a C program to search for an element in an array using linear search. Explain its working.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Working:</strong> Linear search compares the key with each element from the first to the last. When a match is found, its position is reported and the loop stops with <code>break</code>. If the loop ends without a match, the key is not present. In the worst case n comparisons are needed, so its time complexity is O(n). It works on unsorted arrays.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a[8] = {34, 7, 23, 88, 15, 42, 9, 61};
+    int n = 8, key, i, pos = -1;
+
+    printf(&quot;Enter number to search: &quot;);
+    scanf(&quot;%d&quot;, &amp;key);
+
+    for (i = 0; i &lt; n; i++) {
+        if (a[i] == key) {
+            pos = i;
+            break;
+        }
+    }
+
+    if (pos != -1)
+        printf(&quot;%d found at position %d (index %d)\n&quot;, key, pos + 1, pos);
+    else
+        printf(&quot;%d not found\n&quot;, key);
+    return 0;
+}
+</code></pre>
+<p>Sample runs:</p>
+<pre><code>Enter number to search: 88
+88 found at position 4 (index 3)
+Enter number to search: 50
+50 not found
+</code></pre>
+<p><code>pos</code> starts at −1, a value that can never be a valid index, so it works as a "not found" flag.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain any four string handling functions with examples.</b></p><details><summary>Show model answer</summary><div class="sa"><p>The functions are declared in <code>string.h</code>.</p>
+<ol>
+<li><strong>strlen(s):</strong> returns the number of characters before <code>'\0'</code>. <code>strlen("Good Morning")</code> is 12 (the space counts).</li>
+<li><strong>strcpy(dest, src):</strong> copies <code>src</code>, including <code>'\0'</code>, into <code>dest</code>. Arrays cannot be assigned with <code>=</code>, so <code>strcpy</code> is used.</li>
+<li><strong>strcat(dest, src):</strong> appends <code>src</code> to the end of <code>dest</code>; <code>dest</code> must have room for both.</li>
+<li><strong>strcmp(s1, s2):</strong> compares character by character using character codes. It returns 0 if the strings are equal, a negative value if <code>s1</code> comes first and a positive value if <code>s2</code> comes first.</li>
+</ol>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void)
+{
+    char a[30] = &quot;Good&quot;, b[] = &quot;Morning&quot;, c[30];
+
+    strcpy(c, a);               /* c = &quot;Good&quot; */
+    strcat(a, &quot; &quot;);
+    strcat(a, b);               /* a = &quot;Good Morning&quot; */
+
+    printf(&quot;a = %s\n&quot;, a);
+    printf(&quot;c = %s\n&quot;, c);
+    printf(&quot;Length of a = %zu\n&quot;, strlen(a));
+
+    if (strcmp(c, b) &lt; 0)
+        printf(&quot;%s comes before %s\n&quot;, c, b);
+    else
+        printf(&quot;%s comes before %s\n&quot;, b, c);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>a = Good Morning
+c = Good
+Length of a = 12
+Good comes before Morning
+</code></pre>
+<p><code>strlen</code> returns a value of type <code>size_t</code>, printed with <code>%zu</code>. 'G' (code 71) is less than 'M' (code 77), so <code>strcmp</code> returns a negative value.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Explain bubble sort with an algorithm. Trace it for the list 64, 25, 12, 22, 11 and write a C program.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> Sorting arranges data in ascending or descending order. Bubble sort is the simplest method: it repeatedly compares adjacent elements and swaps them if they are out of order. In each pass the largest unsorted element moves to its correct place at the end, like a bubble rising to the surface.</p>
+<p><strong>Algorithm (ascending order, n elements)</strong></p>
+<ol>
+<li>Start.</li>
+<li>Repeat for pass i = 0 to n − 2:</li>
+<li>Repeat for j = 0 to n − 2 − i:</li>
+<li>If a[j] &gt; a[j + 1], swap a[j] and a[j + 1].</li>
+<li>End of inner and outer loops.</li>
+<li>Print the sorted array.</li>
+<li>Stop.</li>
+</ol>
+<p>The inner loop shrinks by one each pass because the last i elements are already in place.</p>
+<p><strong>Trace for 64, 25, 12, 22, 11 (n = 5, so 4 passes)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pass</th>
+<th>Swaps made</th>
+<th>Array after the pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>64↔25, 64↔12, 64↔22, 64↔11</td>
+<td>25 12 22 11 64</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25↔12, 25↔22, 25↔11</td>
+<td>12 22 11 25 64</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22↔11 (12 and 22 already in order)</td>
+<td>12 11 22 25 64</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12↔11</td>
+<td>11 12 22 25 64</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Program</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a[5] = {64, 25, 12, 22, 11};
+    int n = 5, i, j, k, temp;
+
+    for (i = 0; i &lt; n - 1; i++) {           /* n-1 passes */
+        for (j = 0; j &lt; n - 1 - i; j++) {   /* compare neighbours */
+            if (a[j] &gt; a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+        printf(&quot;After pass %d: &quot;, i + 1);
+        for (k = 0; k &lt; n; k++)
+            printf(&quot;%d &quot;, a[k]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>After pass 1: 25 12 22 11 64
+After pass 2: 12 22 11 25 64
+After pass 3: 12 11 22 25 64
+After pass 4: 11 12 22 25 64
+</code></pre>
+<p><strong>Analysis</strong></p>
+<ul>
+<li>Comparisons: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2; for n = 5 that is 10.</li>
+<li>Time complexity: O(n²) in the worst and average cases.</li>
+<li>It needs only one extra variable (<code>temp</code>), so it sorts in place.</li>
+<li>An improvement is to keep a flag: if a pass makes no swap, the array is already sorted and the loop can stop early, giving O(n) for an already sorted list.</li>
+<li>Bubble sort is stable: equal elements keep their original order.</li>
+</ul>
+<p><strong>Conclusion:</strong> Bubble sort is easy to understand and code, which makes it a good teaching example, but for large data faster methods such as quick sort or merge sort are used.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 3 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="programming-in-c-u3-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>After `int a[5] = {1, 2};`, what is the value of a[3]?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>A garbage value</button></li><li><button class="opt" type="button"><span class="k">B</span>2</button></li><li><button class="opt" type="button"><span class="k">C</span>0</button></li><li><button class="opt" type="button"><span class="k">D</span>Compilation error</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 0</p><div class="blk s"><h4>Explanation</h4><p>Elements not given in the initialiser list are set to 0.</p></div></details>
+</article><article class="q" id="programming-in-c-u3-q2" data-a="1">
+<p class="qtext"><span class="qno">Q2.</span>What does `char s[] = &quot;hello&quot;; printf(&quot;%zu %zu&quot;, sizeof(s), strlen(s));` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>5 5</button></li><li><button class="opt" type="button"><span class="k">B</span>6 5</button></li><li><button class="opt" type="button"><span class="k">C</span>5 6</button></li><li><button class="opt" type="button"><span class="k">D</span>6 6</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. 6 5</p><div class="blk s"><h4>Explanation</h4><p>sizeof counts the terminating &#x27;\0&#x27; (6 bytes) while strlen counts only the 5 characters.</p></div></details>
+</article><article class="q" id="programming-in-c-u3-q3" data-a="3">
+<p class="qtext"><span class="qno">Q3.</span>What is the index of the last element of `int a[10];`?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>10</button></li><li><button class="opt" type="button"><span class="k">B</span>11</button></li><li><button class="opt" type="button"><span class="k">C</span>1</button></li><li><button class="opt" type="button"><span class="k">D</span>9</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 9</p><div class="blk s"><h4>Explanation</h4><p>Indices start at 0, so the last one is size − 1 = 9.</p></div></details>
+</article><article class="q" id="programming-in-c-u3-q4" data-a="0">
+<p class="qtext"><span class="qno">Q4.</span>What does `int a[] = {5, 10, 15, 20}; printf(&quot;%d&quot;, a[1] + a[3]);` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>30</button></li><li><button class="opt" type="button"><span class="k">B</span>20</button></li><li><button class="opt" type="button"><span class="k">C</span>25</button></li><li><button class="opt" type="button"><span class="k">D</span>35</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 30</p><div class="blk s"><h4>Explanation</h4><p>a[1] is 10 and a[3] is 20, so the sum is 30.</p></div></details>
+</article><article class="q" id="programming-in-c-u3-q5" data-a="3">
+<p class="qtext"><span class="qno">Q5.</span>What does `strcmp(&quot;abc&quot;, &quot;abc&quot;)` return?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1</button></li><li><button class="opt" type="button"><span class="k">B</span>-1</button></li><li><button class="opt" type="button"><span class="k">C</span>3</button></li><li><button class="opt" type="button"><span class="k">D</span>0</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 0</p><div class="blk s"><h4>Explanation</h4><p>strcmp returns 0 when both strings are identical.</p></div></details>
+</article><article class="q" id="programming-in-c-u3-q6" data-a="1">
+<p class="qtext"><span class="qno">Q6.</span>Which header file must be included to use strlen() and strcpy()?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>stdio.h</button></li><li><button class="opt" type="button"><span class="k">B</span>string.h</button></li><li><button class="opt" type="button"><span class="k">C</span>stdlib.h</button></li><li><button class="opt" type="button"><span class="k">D</span>math.h</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. string.h</p><div class="blk s"><h4>Explanation</h4><p>The string handling functions are declared in string.h.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/programming-in-c/unit-2/">← Unit 2</a><a class="btn ghost" href="/semester/btech/programming-in-c/">All units</a><a class="btn ghost" href="/semester/btech/programming-in-c/unit-4/">Unit 4 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/programming-in-c/unit-3/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

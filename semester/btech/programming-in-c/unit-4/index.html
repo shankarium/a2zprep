@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Programming in C Unit 4: Functions, Recursion, Storage Classes</title>
+<meta name="description" content="Programming in C Unit 4 notes for B.Tech first year: Functions, Recursion, Storage Classes and Pointers, with 2, 5 and 10-mark model answers and a quiz.">
+<link rel="canonical" href="https://www.a2zprep.in/semester/btech/programming-in-c/unit-4/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="Programming in C Unit 4: Functions, Recursion, Storage Classes">
+<meta property="og:description" content="Programming in C Unit 4 notes for B.Tech first year: Functions, Recursion, Storage Classes and Pointers, with 2, 5 and 10-mark model answers and a quiz.">
+<meta property="og:url" content="https://www.a2zprep.in/semester/btech/programming-in-c/unit-4/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=a457c4a9">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Tech first year", "item": "https://www.a2zprep.in/semester/btech/"}, {"@type": "ListItem", "position": 5, "name": "Programming in C", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/"}, {"@type": "ListItem", "position": 6, "name": "Unit 4", "item": "https://www.a2zprep.in/semester/btech/programming-in-c/unit-4/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/semester/">Semester notes</a></li><li><a href="/semester/btech/">B.Tech first year</a></li><li><a href="/semester/btech/programming-in-c/">Programming in C</a></li><li aria-current="page">Unit 4</li></ol></nav>
+<main id="main">
+<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">B.Tech first year · Programming in C · Unit 4</p><h1>Programming in C Unit 4: Functions, Recursion, Storage Classes and Pointers</h1><p class="small muted">Notes, then 5 exam questions with model answers, then a 6-question quiz. Indian universities set their own syllabi. These notes follow the core topics that most universities share for the paper (the UGC and NEP 2020 model syllabi for B.Com, BBA and B.Sc, and the AICTE model curriculum for B.Tech), so check the units against your own university&#x27;s syllabus and past papers.</p><div class="chips" style="margin-top:8px"><a class="chip" href="#notes">Notes</a><a class="chip" href="#exam-questions">Exam questions</a><a class="chip" href="#quiz">Quiz</a></div></div><article class="prose" id="notes"><h3>Functions</h3>
+<p>A <strong>function</strong> is a named, self-contained block of code that performs one task. Library functions such as <code>printf()</code> and <code>strlen()</code> come with the compiler; <strong>user-defined functions</strong> are written by the programmer. Functions avoid repeating code, make large programs easier to read and test, and allow a team to divide work.</p>
+<p>A user-defined function involves three things:</p>
+<ol>
+<li><strong>Prototype (declaration):</strong> tells the compiler the name, return type and parameter types, e.g. <code>long power(int base, int exp);</code>. It is written before <code>main()</code> when the definition comes later.</li>
+<li><strong>Definition:</strong> the actual body of the function.</li>
+<li><strong>Call:</strong> using the function, e.g. <code>power(2, 10)</code>.</li>
+</ol>
+<p>The values written in the call are <strong>actual arguments</strong>; the variables in the definition that receive them are <strong>formal parameters</strong>. <code>return</code> sends one value back; a function that returns nothing has return type <code>void</code>.</p>
+<p><strong>Example:</strong> Write a function to compute base raised to a power.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long power(int base, int exp);          /* function prototype */
+
+int main(void)
+{
+    int b = 2, e = 10;
+    long result;
+
+    result = power(b, e);               /* function call */
+    printf(&quot;%d raised to %d = %ld\n&quot;, b, e, result);
+    printf(&quot;3 raised to 4 = %ld\n&quot;, power(3, 4));
+    return 0;
+}
+
+long power(int base, int exp)           /* function definition */
+{
+    long p = 1;
+    int i;
+
+    for (i = 1; i &lt;= exp; i++)
+        p = p * base;
+    return p;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>2 raised to 10 = 1024
+3 raised to 4 = 81
+</code></pre>
+<p>Functions can be grouped by arguments and return value: no arguments and no return value, arguments but no return value, arguments with a return value, and no arguments with a return value.</p>
+<h3>Parameter passing</h3>
+<ul>
+<li><strong>Call by value:</strong> a copy of the actual argument is passed. Changes inside the function do not affect the caller's variable. This is C's default.</li>
+<li><strong>Call by reference (using pointers):</strong> the address of the variable is passed, and the function changes the original through that address.</li>
+</ul>
+<p>An array is passed by giving its name, which is the address of its first element, so a function can change the caller's array. The size is usually passed as a separate argument: <code>int largest(int arr[], int n)</code>.</p>
+<h3>Recursion</h3>
+<p>A function that calls itself is <strong>recursive</strong>. Every recursive function needs a <strong>base case</strong> that stops the calls and a <strong>recursive case</strong> that moves towards the base case. Without a base case the calls never end and the program crashes with a stack overflow.</p>
+<pre><code class="language-c">long factorial(int n)
+{
+    if (n &lt;= 1)                     /* base case */
+        return 1;
+    return n * factorial(n - 1);    /* recursive case */
+}
+</code></pre>
+<p>Other classic recursive functions are Fibonacci (fib(n) = fib(n − 1) + fib(n − 2) with fib(0) = 0, fib(1) = 1) and GCD by Euclid's method: gcd(a, b) = gcd(b, a % b), with gcd(a, 0) = a. For example, gcd(48, 18) → gcd(18, 12) → gcd(12, 6) → gcd(6, 0) = 6. Recursion gives short, elegant code, but each call uses stack memory, so a loop is usually faster.</p>
+<h3>Storage classes</h3>
+<p>A <strong>storage class</strong> decides where a variable is stored, its default initial value, its scope (where it can be used) and its lifetime (how long it exists).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Storage class</th>
+<th>Storage</th>
+<th>Default value</th>
+<th>Scope</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>auto</td>
+<td>Memory (stack)</td>
+<td>Garbage (indeterminate)</td>
+<td>Block in which it is declared</td>
+<td>Until the block ends</td>
+</tr>
+<tr>
+<td>register</td>
+<td>CPU register, if one is free</td>
+<td>Garbage</td>
+<td>Block</td>
+<td>Until the block ends</td>
+</tr>
+<tr>
+<td>static</td>
+<td>Memory (data area)</td>
+<td>Zero</td>
+<td>Block (or file, if global)</td>
+<td>Whole program run</td>
+</tr>
+<tr>
+<td>extern</td>
+<td>Memory (data area)</td>
+<td>Zero</td>
+<td>Global, across files</td>
+<td>Whole program run</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Local variables are <code>auto</code> by default.</li>
+<li>The address of a <code>register</code> variable cannot be taken with <code>&amp;</code>.</li>
+<li>A <code>static</code> local variable is initialised only once and keeps its value between calls.</li>
+<li><code>extern</code> declares a global variable defined elsewhere (later in the file or in another file) without allocating memory again.</li>
+</ul>
+<h3>Pointers</h3>
+<p>A <strong>pointer</strong> is a variable that stores the address of another variable. <code>&amp;</code> (address-of) gives an address and <code>*</code> (indirection or dereference) gives the value stored at an address.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int x = 25;
+    int *p = &amp;x;                /* p holds the address of x */
+    int a[4] = {10, 20, 30, 40};
+    int *q = a;                 /* same as q = &amp;a[0] */
+    int i, sum = 0;
+
+    printf(&quot;x = %d, *p = %d\n&quot;, x, *p);
+    *p = 40;                    /* changes x through the pointer */
+    printf(&quot;After *p = 40, x = %d\n&quot;, x);
+
+    printf(&quot;*(q + 2) = %d\n&quot;, *(q + 2));
+    q++;                        /* moves to the next int */
+    printf(&quot;After q++, *q = %d\n&quot;, *q);
+
+    for (i = 0; i &lt; 4; i++)
+        sum += *(a + i);        /* a[i] is the same as *(a + i) */
+    printf(&quot;Sum = %d\n&quot;, sum);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>x = 25, *p = 25
+After *p = 40, x = 40
+*(q + 2) = 30
+After q++, *q = 20
+Sum = 100
+</code></pre>
+<p><strong>Pointer arithmetic</strong> moves in units of the pointed type: if <code>q</code> points to an <code>int</code> (4 bytes), <code>q + 1</code> is 4 bytes further on. A pointer that points nowhere should be set to <code>NULL</code>. A <strong>dangling pointer</strong> points to memory that is no longer valid, and an uninitialised (wild) pointer holds a random address; dereferencing either is a serious bug. A pointer to a pointer is declared as <code>int **pp;</code>.</p>
+<p><strong>Key points to remember</strong></p>
+<ul>
+<li>Write a prototype when a function is defined after it is called.</li>
+<li>C passes arguments by value; use pointers to let a function change the caller's variables.</li>
+<li>Every recursive function needs a base case.</li>
+<li><code>static</code> locals keep their value between calls and default to 0; <code>auto</code> locals start with garbage.</li>
+<li><code>&amp;</code> gives an address, <code>*</code> gives the value at an address; <code>a[i]</code> equals <code>*(a + i)</code>.</li>
+<li>Pointer arithmetic is scaled by the size of the pointed type.</li>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>What is a function prototype? Give an example.</b></p><details><summary>Show model answer</summary><div class="sa"><p>A function prototype is a declaration that tells the compiler a function's name, return type and the number and types of its parameters before the function is used. It lets the compiler check every call for correct arguments. Example: <code>float area(float radius);</code> declares a function that takes one float and returns a float.</p></div></details></li><li><p class="qm">2 marks</p><p><b>What is a pointer? How is it declared and initialised?</b></p><details><summary>Show model answer</summary><div class="sa"><p>A pointer is a variable that holds the memory address of another variable. It is declared with <code>*</code>, as in <code>int *p;</code>, and initialised with the address-of operator: <code>int x = 10; int *p = &amp;x;</code>. Now <code>*p</code> gives 10, the value stored at that address.</p></div></details></li><li><p class="qm">5 marks</p><p><b>What is recursion? Write a recursive function to find the factorial of a number and explain how it works for 4!.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Recursion</strong> is a technique in which a function calls itself to solve a smaller instance of the same problem. It has two parts: a <strong>base case</strong>, which returns an answer directly and stops the recursion, and a <strong>recursive case</strong>, which calls the function with a smaller value.</p>
+<pre><code class="language-c">long factorial(int n)
+{
+    if (n &lt;= 1)                     /* base case */
+        return 1;
+    return n * factorial(n - 1);    /* recursive case */
+}
+</code></pre>
+<p><strong>Working for factorial(4)</strong></p>
+<ul>
+<li>factorial(4) waits for 4 × factorial(3)</li>
+<li>factorial(3) waits for 3 × factorial(2)</li>
+<li>factorial(2) waits for 2 × factorial(1)</li>
+<li>factorial(1) hits the base case and returns 1</li>
+</ul>
+<p>Each call is placed on the stack. The calls then return in reverse order: factorial(2) = 2 × 1 = 2, factorial(3) = 3 × 2 = 6, factorial(4) = 4 × 6 = 24.</p>
+<p><strong>Advantages:</strong> short, natural code for problems defined recursively (factorial, Fibonacci, GCD, tree traversal). <strong>Disadvantages:</strong> extra memory and time for each call; a missing base case causes a stack overflow. Calling <code>factorial(5)</code> in a program prints 120.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Explain the storage classes in C with a program showing the difference between auto and static.</b></p><details><summary>Show model answer</summary><div class="sa"><p>A storage class tells four things about a variable: storage location, default value, scope and lifetime.</p>
+<ol>
+<li><strong>auto:</strong> default for local variables; stored on the stack; garbage initial value; exists only while its block runs.</li>
+<li><strong>register:</strong> asks the compiler to keep the variable in a CPU register for speed; same scope and lifetime as auto; its address cannot be taken.</li>
+<li><strong>static:</strong> initialised once, default 0, keeps its value for the whole run; a static local is still visible only inside its block.</li>
+<li><strong>extern:</strong> refers to a global variable defined elsewhere; default 0; lives for the whole program.</li>
+</ol>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void counter(void)
+{
+    int a = 0;          /* auto: created afresh on every call */
+    static int s = 0;   /* static: initialised once, keeps its value */
+
+    a++;
+    s++;
+    printf(&quot;auto a = %d, static s = %d\n&quot;, a, s);
+}
+
+int main(void)
+{
+    counter();
+    counter();
+    counter();
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>auto a = 1, static s = 1
+auto a = 1, static s = 2
+auto a = 1, static s = 3
+</code></pre>
+<p><code>a</code> is recreated and set to 0 on every call, so it always prints 1, while <code>s</code> remembers its previous value and counts the calls.</p></div></details></li><li><p class="qm">10 marks</p><p><b>Explain call by value and call by reference with suitable programs. Compare the two methods.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> When a function is called, data passes from the actual arguments to the formal parameters. C supports two ways of doing this: passing the value itself, or passing the address of the variable using pointers.</p>
+<p><strong>1. Call by value</strong></p>
+<p>The value of each actual argument is copied into the corresponding formal parameter. The function works on its own copies in separate memory, so any change it makes is lost when it returns. The caller's variables stay unchanged.</p>
+<p><strong>2. Call by reference</strong></p>
+<p>The address of each variable is passed (using <code>&amp;</code> in the call), and the formal parameters are pointers. Through <code>*</code>, the function reads and changes the original variables, so the changes remain after the function returns. This is how a function can "return" more than one result.</p>
+<p><strong>Program showing both methods</strong></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void swapByValue(int x, int y)
+{
+    int t = x;
+    x = y;
+    y = t;
+}
+
+void swapByReference(int *x, int *y)
+{
+    int t = *x;
+    *x = *y;
+    *y = t;
+}
+
+int main(void)
+{
+    int a = 10, b = 20;
+
+    printf(&quot;Before: a = %d, b = %d\n&quot;, a, b);
+    swapByValue(a, b);
+    printf(&quot;After swapByValue: a = %d, b = %d\n&quot;, a, b);
+    swapByReference(&amp;a, &amp;b);
+    printf(&quot;After swapByReference: a = %d, b = %d\n&quot;, a, b);
+    return 0;
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>Before: a = 10, b = 20
+After swapByValue: a = 10, b = 20
+After swapByReference: a = 20, b = 10
+</code></pre>
+<p><strong>Explanation</strong></p>
+<ul>
+<li>In <code>swapByValue(a, b)</code>, x gets 10 and y gets 20. The function swaps x and y, but these are copies; a and b in <code>main()</code> are untouched.</li>
+<li>In <code>swapByReference(&amp;a, &amp;b)</code>, x holds the address of a and y holds the address of b. <code>*x</code> and <code>*y</code> are a and b themselves, so swapping them swaps the originals.</li>
+</ul>
+<p><strong>Comparison</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Call by value</th>
+<th>Call by reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is passed</td>
+<td>Copy of the value</td>
+<td>Address of the variable</td>
+</tr>
+<tr>
+<td>Formal parameters</td>
+<td>Ordinary variables</td>
+<td>Pointers</td>
+</tr>
+<tr>
+<td>Effect on actual arguments</td>
+<td>None</td>
+<td>Can be changed</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Separate copies are made</td>
+<td>No copy of the data; only addresses</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Original data protected</td>
+<td>Original data can be changed by mistake</td>
+</tr>
+<tr>
+<td>Call syntax</td>
+<td>swap(a, b)</td>
+<td>swap(&amp;a, &amp;b)</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Calculations returning one value</td>
+<td>Swapping, returning several results, large data</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion:</strong> Call by value is safer and is C's default. Call by reference, done with pointers, is needed when a function must modify the caller's variables or work on large data without copying it; arrays are always passed this way because an array name is an address.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 4 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="programming-in-c-u4-q1" data-a="2">
+<p class="qtext"><span class="qno">Q1.</span>What does the following print when called three times: `void cnt(void) { static int k = 0; k++; printf(&quot;%d &quot;, k); }`?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>1 1 1</button></li><li><button class="opt" type="button"><span class="k">B</span>0 1 2</button></li><li><button class="opt" type="button"><span class="k">C</span>1 2 3</button></li><li><button class="opt" type="button"><span class="k">D</span>3 3 3</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. 1 2 3</p><div class="blk s"><h4>Explanation</h4><p>A static local is initialised only once and keeps its value, so it prints 1, 2 and 3.</p></div></details>
+</article><article class="q" id="programming-in-c-u4-q2" data-a="0">
+<p class="qtext"><span class="qno">Q2.</span>What does `int a[] = {10, 20, 30}; int *p = a + 1; printf(&quot;%d&quot;, *p + 1);` print?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>21</button></li><li><button class="opt" type="button"><span class="k">B</span>30</button></li><li><button class="opt" type="button"><span class="k">C</span>11</button></li><li><button class="opt" type="button"><span class="k">D</span>31</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: A. 21</p><div class="blk s"><h4>Explanation</h4><p>p points to a[1], which is 20; *p + 1 adds 1 to that value, giving 21.</p></div></details>
+</article><article class="q" id="programming-in-c-u4-q3" data-a="1">
+<p class="qtext"><span class="qno">Q3.</span>What is the default storage class of a variable declared inside a function?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>static</button></li><li><button class="opt" type="button"><span class="k">B</span>auto</button></li><li><button class="opt" type="button"><span class="k">C</span>extern</button></li><li><button class="opt" type="button"><span class="k">D</span>register</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. auto</p><div class="blk s"><h4>Explanation</h4><p>Local variables are auto unless another storage class is given.</p></div></details>
+</article><article class="q" id="programming-in-c-u4-q4" data-a="3">
+<p class="qtext"><span class="qno">Q4.</span>For `int f(int n) { return n == 0 ? 0 : n + f(n - 1); }`, what is f(4)?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>24</button></li><li><button class="opt" type="button"><span class="k">B</span>4</button></li><li><button class="opt" type="button"><span class="k">C</span>0</button></li><li><button class="opt" type="button"><span class="k">D</span>10</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: D. 10</p><div class="blk s"><h4>Explanation</h4><p>f(4) = 4 + 3 + 2 + 1 + 0 = 10.</p></div></details>
+</article><article class="q" id="programming-in-c-u4-q5" data-a="2">
+<p class="qtext"><span class="qno">Q5.</span>What return type is used for a function that returns no value?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>int</button></li><li><button class="opt" type="button"><span class="k">B</span>null</button></li><li><button class="opt" type="button"><span class="k">C</span>void</button></li><li><button class="opt" type="button"><span class="k">D</span>empty</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: C. void</p><div class="blk s"><h4>Explanation</h4><p>void means the function does not return a value.</p></div></details>
+</article><article class="q" id="programming-in-c-u4-q6" data-a="1">
+<p class="qtext"><span class="qno">Q6.</span>Which operator gives the address of a variable?</p>
+<ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>*</button></li><li><button class="opt" type="button"><span class="k">B</span>&amp;</button></li><li><button class="opt" type="button"><span class="k">C</span>-&gt;</button></li><li><button class="opt" type="button"><span class="k">D</span>.</button></li></ol>
+<details class="sol"><summary>Show answer and explanation</summary>
+<p class="ans">Answer: B. &amp;</p><div class="blk s"><h4>Explanation</h4><p>&amp; is the address-of operator; * gives the value at an address.</p></div></details>
+</article></div><div class="btns"><a class="btn ghost" href="/semester/btech/programming-in-c/unit-3/">← Unit 3</a><a class="btn ghost" href="/semester/btech/programming-in-c/">All units</a><a class="btn ghost" href="/semester/btech/programming-in-c/unit-5/">Unit 5 →</a></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from=/semester/btech/programming-in-c/unit-4/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=a457c4a9" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>
