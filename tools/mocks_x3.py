@@ -273,7 +273,7 @@ def write_all():
     # TNPSC Group 4 Part B sectional mock
     _write('tng4p2_gs', pick(T('Tamil Nadu GK'), 30) + pick(lambda d: d['subject'] == 'General Awareness' and d.get('_pool') and len(d['q']) < 180, 45), 'TNPSC Group 4 Part B mock: General studies (75)')
     _write('tng4p2_apt', pick(lambda d: d['subject'] in ('Quantitative Aptitude', 'Reasoning') and d.get('level') in ('E', 'M'), 25), 'TNPSC Group 4 Part B mock: Aptitude and mental ability (25)')
-    _write('tng4t_tam', pick(T('Tamil language and literature'), 50), 'TNPSC Group 4: Tamil practice test (50)')
+    pass  # tng4t_tam (100 Tamil) written by the round-2 step; keep it
     # Sainik School (AISSEE) Class 6 pattern mock
     _write('ais1_lang', hand(ENG, 25), 'AISSEE Class 6 mock 1: Language (25)')
     _write('ais1_mat', pick(lambda d: d['subject'] == 'Mathematics' and ('AISSEE' in d.get('exams', [])), 36) + pick(lambda d: d['subject'] in ('Quantitative Aptitude', 'Mathematics') and d.get('level') in ('E', None) and len(d['q']) < 130 and d.get('_pool'), 14), 'AISSEE Class 6 mock 1: Mathematics (50)')
@@ -313,9 +313,9 @@ MOCKS = [
     dict(slug='tnpsc-group-4-part-b-mock-test-2', code='TNG4', title='TNPSC Group 4: Part B Mock Test 2 (General Studies and Aptitude)', mins=90, sectional=False,
          sections=[('Part B: General Studies', 'tng4p2_gs', 1.5, 0, None), ('Part B: Aptitude and Mental Ability', 'tng4p2_apt', 1.5, 0, None)],
          setting='Part B of the TNPSC Group 4 paper: 100 questions (75 general studies + 25 aptitude), 1.5 marks each, no negative marking. Take the Tamil practice test separately for Part A. ' + _CS, qual=None),
-    dict(slug='tnpsc-group-4-tamil-practice-test-1', code='TNG4', title='TNPSC Group 4: Tamil Practice Test (Part A, 50 questions)', mins=45, sectional=False,
+    dict(slug='tnpsc-group-4-tamil-practice-test-1', code='TNG4', title='TNPSC Group 4: Part A Tamil Mock Test (100 questions)', mins=90, sectional=False,
          sections=[('Part A: Tamil (பொதுத் தமிழ்)', 'tng4t_tam', 1.5, 0, None)],
-         setting='Half-length practice for Part A (Tamil eligibility-cum-scoring test): 50 questions on Tamil grammar and literature, 1.5 marks each, no negative marking. The real Part A has 100 questions. ' + _CS, qual=None),
+         setting='Full Part A (Tamil eligibility-cum-scoring test): 100 questions on Tamil grammar and literature, 1.5 marks each, no negative marking. Take it with the Part B mock for the complete 200-question paper. ' + _CS, qual=None),
     dict(slug='sainik-school-aissee-class-6-mock-test-1', code='AISSEE', title='Sainik School (AISSEE) Class 6: Full Mock Test 1', mins=150, sectional=False,
          sections=[('Language', 'ais1_lang', 2, 0, None), ('Mathematics', 'ais1_mat', 3, 0, None), ('Intelligence', 'ais1_int', 2, 0, None), ('General Knowledge', 'ais1_gk', 2, 0, None)],
          setting='AISSEE Class 6 pattern: 125 questions, 300 marks (Language 25 × 2, Mathematics 50 × 3, Intelligence 25 × 2, GK 25 × 2), 150 minutes, no negative marking. This mock uses English for the language section. ' + _CS, qual=None),
