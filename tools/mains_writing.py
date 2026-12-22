@@ -1,4 +1,4 @@
-"""Mains answer-writing practice for MPPSC and BPSC (December 2026).
+"""Mains answer-writing practice for MPPSC, BPSC, UPPSC PCS and RPSC RAS (December 2026).
 Text: tools/mains/*.txt, one item a line. V very short, S short, L long (intro | points // points | end), C case study,
 Q statistics problem (table rows ~), E essay, N Hindi essay, D Hindi draft. All questions and answers are original."""
 import html, os, re
@@ -6,7 +6,9 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mains')
 e = html.escape
 SUB = 'mains-answer-writing'
 SRC = {'MPPSC': ('FreeJobAlert, 27 November 2026, on the MPPSC exam plan of 26 November 2026', 'https://www.freejobalert.com/articles/mppsc-state-service-state-forest-service-syllabus-3085395', 'mppsc.mp.gov.in', 'https://mppsc.mp.gov.in'),
-       'BPSC': ('BPSC Pathshala, on the 71st BPSC mains', 'https://bpscpathshala.com/most-important-topics-for-71st-bpsc-mains-exam/', 'bpsc.bihar.gov.in', 'https://bpsc.bihar.gov.in')}
+       'BPSC': ('BPSC Pathshala, on the 71st BPSC mains', 'https://bpscpathshala.com/most-important-topics-for-71st-bpsc-mains-exam/', 'bpsc.bihar.gov.in', 'https://bpsc.bihar.gov.in'),
+       'UPPCS': ('Answer Writing, in its UPPCS guide', 'https://answerwriting.com/up-pcs-complete-guide-to-exam-syllabus-eligibility-and-preparation', 'uppsc.up.nic.in', 'https://uppsc.up.nic.in'),
+       'RAS': ('Answer Writing, on the RPSC scheme of 9 January 2026', 'https://answerwriting.com/rpsc-ras-exam-pattern-syllabus-rajasthan', 'rpsc.rajasthan.gov.in', 'https://rpsc.rajasthan.gov.in')}
 # file, slug, short name, heading, time and marks line
 MP = [('mp_1a', 'gs-1-history', 'GS Paper I, Part A: History', 'history of India and Madhya Pradesh, culture and the freedom movement'),
       ('mp_1b', 'gs-1-geography', 'GS Paper I, Part B: Geography', 'geography of India and Madhya Pradesh, water, disasters and mapping'),
@@ -26,9 +28,23 @@ BR = [('br_his', 'gs-1-history-and-culture', 'GS Paper I, Section 1: History and
       ('br_sci', 'gs-2-science-and-technology', 'GS Paper II, Section 3: Science and Technology', 'space, energy, digital technology, health and Bihar’s needs'),
       ('br_ess', 'essay', 'Essay Paper', 'essay outlines in three sections, with Bihar proverbs'),
       ('br_gh', 'general-hindi', 'General Hindi (qualifying)', 'Hindi essay, grammar, sentence structure and précis')]
+UP = [('up_1', 'gs-1', 'General Studies I: History, Society and Geography', 'Indian culture, modern history, world history, society and geography'),
+      ('up_2', 'gs-2', 'General Studies II: Polity, Governance and World Affairs', 'Constitution, governance, social justice and international relations'),
+      ('up_3', 'gs-3', 'General Studies III: Economy, Science, Environment and Security', 'economy, farming, technology, environment, disasters and internal security'),
+      ('up_4', 'gs-4-ethics', 'General Studies IV: Ethics', 'ethics, attitude, public service values and three case studies'),
+      ('up_5', 'gs-5-uttar-pradesh', 'General Studies V: Uttar Pradesh History, Culture and Administration', 'history, culture, administration, law and order and social services of Uttar Pradesh'),
+      ('up_6', 'gs-6-uttar-pradesh', 'General Studies VI: Uttar Pradesh Economy, Geography and Environment', 'economy, farming, industry, environment and tourism of Uttar Pradesh'),
+      ('up_es', 'essay', 'Essay Paper', 'literature, science, economy and world issues, in three sections'),
+      ('up_gh', 'general-hindi', 'General Hindi', 'passage, précis, circular and notification, vocabulary, idioms and proverbs')]
+RA = [('ra_1', 'gs-1', 'General Studies I: History, Economics and Sociology', 'history, economics, sociology, management and accounting'),
+      ('ra_2', 'gs-2', 'General Studies II: Ethics, Science and Earth Science', 'administrative ethics, science and technology, and earth science'),
+      ('ra_3', 'gs-3', 'General Studies III: Polity, Administration and Law', 'polity, current issues, public administration, behaviour and law'),
+      ('ra_4', 'hindi-english-essay', 'Paper IV: Hindi, English and Essay', 'Hindi and English grammar, précis, translation, letters and essay outlines')]
+
+
 def _sets(L, three): return [y for f, psl, nm, about in L for y in ([(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for j in (1, 2, 3)] if three(f) else [(f, psl, nm, about, 0)])]
-SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh')}
-SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce'}
+SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: False), 'RAS': _sets(RA, lambda f: False)}
+SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce', 'UPPCS': 'uppsc-pcs', 'RAS': 'rpsc-ras'}
 def hub(k): return f'/{SLUG_OF[k]}/{SUB}/'
 def rows(f): return [l.split('|') for l in open(os.path.join(D, f + '.txt'), encoding='utf-8').read().strip().split('\n')]
 def count(k): return sum(r[0] not in ('H', 'P') for f, *_ in SETS[k] for r in rows(f))
@@ -36,6 +52,7 @@ def bar(k): return (hub(k), 'Mains answer writing', f'{count(k)} questions with 
 
 
 SH = '<p class="small muted">Marks for each part of General Hindi are as listed by <a href="https://www.shiksha.com/exams/bpsc-exam-syllabus" rel="nofollow noopener" target="_blank">Shiksha</a>. The number of questions in each part is ours.</p>'
+SH2 = '<p class="small muted">The number of questions and marks for each unit are as listed by <a href="https://tayari24.com/ras-rpsc/syllabus" rel="nofollow noopener" target="_blank">Tayari24</a>. RPSC says the split may change.</p>'
 
 
 def pts(t):
@@ -63,15 +80,28 @@ def body_of(k, f):
     h = lambda t, s: f'<h2 style="margin-top:26px">{t}</h2><p class="small muted">{s}</p>'
     p4 = f.startswith('mp_4')
     para = lambda t: f'<p style="margin-top:8px">{e(t)}</p>'
-    if '_gh' in f:   # a full Hindi paper: H section, K question, N essay outline, P passage
-        lg = ' lang="hi"'
+    if re.fullmatch('up_[1-6]', f):
+        for t, nm, mk, w, how in (('S', 'Section A', 8, 125, 'Answers here are kept a little shorter than the limit.'), ('L', 'Section B', 12, 200, 'The model gives an outline; write it in full sentences.')):
+            out += h(nm, f'{len(g(t))} questions, {mk} marks each. Limit: {w} words. {how}')
+            for r in g(t): n += 1; out += card(n, r[1], f'{mk} marks, {w} words', para(r[2]) if t == 'S' else outline(*r[2:5]), show='Show model answer' if t == 'S' else 'Show answer outline')
+    elif re.fullmatch('ra_[1-3]', f):
         for r in R:
-            if r[0] == 'H': out += f'<h2 style="margin-top:26px" lang="hi">{e(r[1])}</h2><p class="small muted" lang="hi">{e(r[2])}</p>'
-            elif r[0] == 'P': out += f'<div class="panel" style="margin-top:12px" lang="hi"><p><b>गद्यांश</b></p><p style="margin-top:8px">{e(r[1])}</p></div>'
-            elif r[0] == 'N': n += 1; out += card(n, r[1], 'निबंध की रूपरेखा', outline(r[3], r[4], r[5], True), show='रूपरेखा देखें', lang=lg)
+            if r[0] == 'H': out += h(e(r[1]), e(r[2]) + '. Limits: 50 words for 5 marks and 150 words for 10 marks.')
+            elif r[0] == 'S': n += 1; out += card(n, r[1], '5 marks, 50 words', para(r[2]))
+            else: n += 1; out += card(n, r[1], '10 marks, 150 words', outline(*r[2:5]), show='Show answer outline')
+    elif '_gh' in f or f == 'ra_4':   # a full Hindi paper: H section, K question, N essay outline, P passage
+        box = lambda t: '<div style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:12px">' + ''.join(f'<p style="margin:4px 0">{e(x)}</p>' for x in t.split('~')) + '</div>'
+        hi = True
+        for r in R:
+            if r[0] == 'H': hi = bool(re.search('[\u0900-\u097f]', r[1]))
+            it = hi if r[0] != 'N' else bool(re.search('[\u0900-\u097f]', r[1]))
+            lg = ' lang="hi"' if it else ''
+            if r[0] == 'H': out += f'<h2 style="margin-top:26px"{lg}>{e(r[1])}</h2><p class="small muted"{lg}>{e(r[2])}</p>'
+            elif r[0] == 'P': out += f'<div class="panel" style="margin-top:12px"{lg}><p><b>{"गद्यांश" if it else "Passage"}</b></p><p style="margin-top:8px">{e(r[1])}</p></div>'
+            elif r[0] == 'N': n += 1; out += card(n, r[1], 'निबंध की रूपरेखा' if it else 'essay outline', outline(re.sub('^Introduction: ', '', r[3]), r[4], r[5], it), show='रूपरेखा देखें' if it else 'Show essay outline', lang=lg)
             else:
-                n += 1; ans = ''.join(f'<p style="margin-top:8px">{e(x)}</p>' for x in re.split(r' (?=सार: )', r[2]))
-                out += card(n, r[1], r[3], ans, show='उत्तर देखें', lang=lg) if len(r) > 3 else card(n, r[1], '', ans, show='उत्तर देखें', lang=lg)
+                n += 1; ans = box(r[2]) if '~' in r[2] else ''.join(f'<p style="margin-top:8px">{e(x)}</p>' for x in re.split(r' (?=सार: )', r[2]))
+                out += card(n, r[1], r[3] if len(r) > 3 else '', ans, show='उत्तर देखें' if it else 'Show answer', lang=lg)
     elif f.startswith('mp_') and not f.startswith('mp_hi'):
         v, s, l = (32, 56, 44) if p4 else (30, 70, 50)
         out += h('Very short answers', f'{len(g("V"))} questions, 2 marks each ({v} marks). Limit: 20 words.')
@@ -98,11 +128,12 @@ def body_of(k, f):
             n += 1; T = [x.split(';') for x in r[2].split('~')]
             tb = '<div class="tw"><table><thead><tr>' + ''.join(f'<th>{e(c)}</th>' for c in T[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in x) + '</tr>' for x in T[1:]) + '</tbody></table></div>'
             out += card(n, r[1], '36 marks', ''.join(f'<p style="margin-top:8px">{e(x)}</p>' for x in r[4].split(' // ')), extra=tb + f'<p>{e(r[3])}</p>', show='Show working')
-    elif f == 'br_ess':
-        for sec, note in (('I', 'Thought and values'), ('II', 'Society, science and the world'), ('III', 'Proverbs and sayings')):
-            out += h(f'Section {sec}: {note}', '4 topics; choose 1. 100 marks, about 700 to 800 words.')
+    elif f in ('br_ess', 'up_es'):
+        br = f == 'br_ess'
+        for sec, note in ((('I', 'Thought and values'), ('II', 'Society, science and the world'), ('III', 'Proverbs and sayings')) if br else (('I', 'Literature, culture and politics'), ('II', 'Science, resources and economy'), ('III', 'National and world issues'))):
+            out += h(f'Section {sec}: {note}', 'Choose 1. 100 marks, about 700 to 800 words.' if br else 'Choose 1. 50 marks, up to about 700 words.')
             for r in R:
-                if r[1] == sec: n += 1; out += card(n, r[2], '100 marks', outline(*r[3:6]), show='Show essay outline')
+                if r[1] == sec: n += 1; out += card(n, r[2], '100 marks' if br else '50 marks', outline(*r[3:6]), show='Show essay outline')
     else:
         sci = f == 'br_sci'
         out += h('Short notes', 'In the exam, 5 parts together carry ' + ('36' if sci else '38') + ' marks and are compulsory, as reported. Write about 80 to 100 words on each.')
@@ -117,12 +148,21 @@ HOW = {'MPPSC': ['Set a timer. A 300-mark paper gives you 180 minutes, so a 2-ma
                  'Add one example from Madhya Pradesh wherever it fits.', 'Open the model answer only after you finish. Mark what you missed, and write the answer again after a week.'],
        'BPSC': ['Set a timer. Eight answers in 180 minutes means about 22 minutes for each, with a few minutes to read the paper.',
                 'Write by hand. Aim for 400 to 450 words in a long answer, with short headings.', 'Open with a definition, date or fact, and close with a way forward.',
-                'Add a Bihar example, map or diagram wherever it fits.', 'Open the outline only after you finish. Mark what you missed, and write the answer again after a week.']}
+                'Add a Bihar example, map or diagram wherever it fits.', 'Open the outline only after you finish. Mark what you missed, and write the answer again after a week.'],
+       'UPPCS': ['Set a timer. Twenty answers in 180 minutes means about 7 minutes for an 8-mark answer and 11 minutes for a 12-mark one.',
+                 'Write by hand. Keep to the limit: 125 or 200 words.', 'Start with the point the question asks for, then give 3 to 5 points, then one line to close.',
+                 'Use Uttar Pradesh examples in every paper, not only in Papers V and VI.', 'Open the model answer only after you finish. Mark what you missed, and write the answer again after a week.'],
+       'RAS': ['Set a timer. Thirty-four answers in 180 minutes means about 4 minutes for a 5-mark answer and 10 minutes for a 10-mark one.',
+               'Write by hand. Keep to the limit: about 50 or 150 words.', 'In a 50-word answer, write the meaning, two facts and one example, and stop.',
+               'Add a Rajasthan example wherever it fits.', 'Open the model answer only after you finish. Mark what you missed, and write the answer again after a week.']}
 PAT = {'MPPSC': [('General Studies I, II and III', 'Each has two parts of 150 marks. Each part: 15 very short (2 marks, 20 words), 10 short (7 marks, 60 words), 5 long (10 marks, 200 words)', '300 each'),
                  ('General Studies IV', 'Two parts of 150 marks. Each part: 16 very short (2 marks), 8 short (7 marks), 4 long (11 marks) and 1 case study (18 marks)', '300'),
                  ('General Hindi and Grammar', '25 short answers (75), rasa and chhand (10), translation (30), official terms (10), sandhi, samas and idioms (20), grammar (20), pallavan (5), dialects (12), passage (18)', '200'), ('Hindi Essay and Drafting', 'Two essays, one draft, one report', '100')],
        'BPSC': [('General Studies I', 'History and culture (114), current events (114), statistics (72)', '300'), ('General Studies II', 'Polity (114), economy and geography (114), science and technology (72)', '300'),
-                ('Essay', 'Three essays, one from each section', '300'), ('General Hindi', 'Essay (30), grammar (30), sentence structure (25), précis (15). Qualifying, at least 30%', '100'), ('Optional subject', 'Objective, qualifying', '100')]}
+                ('Essay', 'Three essays, one from each section', '300'), ('General Hindi', 'Essay (30), grammar (30), sentence structure (25), précis (15). Qualifying, at least 30%', '100'), ('Optional subject', 'Objective, qualifying', '100')],
+       'UPPCS': [('General Hindi', 'Passage, précis, letters and drafts, vocabulary, idioms and proverbs', '150'), ('Essay', 'Three essays, one from each section, up to about 700 words each', '150'),
+                 ('General Studies I to IV', 'Each has 20 questions: 10 of 8 marks (125 words) and 10 of 12 marks (200 words)', '200 each'), ('General Studies V and VI', 'Same pattern, on Uttar Pradesh', '200 each')],
+       'RAS': [('General Studies I, II and III', 'Each has 28 questions of 5 marks (about 50 words) and 6 questions of 10 marks (about 150 words)', '200 each'), ('Paper IV', 'General Hindi (90), General English (70) and one essay of about 600 words (40)', '200')]}
 
 
 def build(G):
@@ -136,6 +176,8 @@ def build(G):
         for i, (f, psl, nm, about, st) in enumerate(L):
             n, b = body_of(k, f); path = f'{H}{psl}/'; ns = nm + (f', Set {st}' if st else '')
             full = ' It has as many questions as one part of the real paper.' if k == 'MPPSC' and '_h' not in f and '_gh' not in f else ' It follows the full 200-mark paper, section by section.' if f.startswith('mp_gh') else ' It is one full 100-mark paper.' if f.startswith('br_gh') else ''
+            if re.fullmatch('up_[1-6]|ra_[1-3]', f): full = ' It has as many questions as one real paper.'
+            if f == 'up_gh': full = ' It is one full 150-mark paper.'
             if k == 'BPSC' and '_gh' not in f: full = ' That is enough for about three practice papers.'
             if st:   # one line for a part, with its three sets
                 if st == 1: cards += f'<li><b>{e(nm)}</b><br><span class="small">{e(about[0].upper() + about[1:])}</span><br><span class="small">'
@@ -144,9 +186,9 @@ def build(G):
                 cards += f'<li><a href="{path}"><b>{e(nm)}</b></a> <span class="muted small">({n})</span><br><span class="small">{e(about[0].upper() + about[1:])}</span></li>'
             pv, nx = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
             nav = '<div class="chnav" style="margin-top:20px">' + (f'<a href="{H}{pv[1]}/">← {e(pv[2] + (f", Set {pv[4]}" if pv[4] else ""))}</a>' if pv else '<span></span>') + (f'<a href="{H}{nx[1]}/">{e(nx[2] + (f", Set {nx[4]}" if nx[4] else ""))} →</a>' if nx else f'<a href="{H}">All papers →</a>') + '</div>'
-            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f[:5] in ('br_cu', 'br_sc', 'br_po', 'br_ge', 'mp_2a', 'mp_2b', 'mp_3a', 'mp_3b') else ''
+            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f[:5] in ('br_cu', 'br_sc', 'br_po', 'br_ge', 'mp_2a', 'mp_2b', 'mp_3a', 'mp_3b', 'up_2', 'up_3', 'up_5', 'up_6', 'ra_1', 'ra_3') else ''
             body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains · Answer writing</p><h1>{e(sh)} Mains {e(ns)}: Practice Questions with Model Answers</h1>'
-                    f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{SH if f.startswith('br_gh') else ''}{b}{nav}'
+                    f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{SH if f.startswith('br_gh') else SH.replace('https://www.shiksha.com/exams/bpsc-exam-syllabus', 'https://oracleias.org/uppsc-general-hindi-paper-analysis/').replace('Shiksha', 'Oracle IAS') if f == 'up_gh' else SH2 if f in ('ra_1', 'ra_2', 'ra_3', 'ra_4') else ''}{b}{nav}'
                     f'<p class="small" style="margin-top:14px"><a href="{H}">Pattern and how to practise</a> · <a href="{G["BOOKS"].get(k, "/study-material/")}">{e(sh)} study notes</a> · <a href="{G["prac_url"](k)}">Prelims questions</a></p></div></section>')
             write(path, page(path, f'{sh.replace(" State Service", "")} Mains {nm.split(": ")[-1]}{f" Set {st}" if st > 1 else ""}: {n} Questions, Model Answers | A2Z Prep', f'{f"Set {st}: " if st else ""}{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, ns)], nav=f'/{sl}/'))
         pat = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PAT[k])

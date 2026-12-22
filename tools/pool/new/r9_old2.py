@@ -136,7 +136,7 @@ CDRI, a drug research laboratory, is at|Lucknow|Kanpur|Noida|Varanasi|NBRI and C
 Kanpur is known for|leather|locks|carpets|glass|It was called the Manchester of the East for its mills.
 The diesel (now electric) loco works of Uttar Pradesh is at|Varanasi|Jhansi|Lucknow|Raebareli|Raebareli has the Modern Coach Factory.
 Glass sand and dolomite of the state are linked with|Prayagraj (Shankargarh) and Sonbhadra|Meerut|Agra|Bareilly|Limestone is mined in Sonbhadra and Mirzapur.
-The longest expressway inside the state, planned from Meerut to Prayagraj, is the|Ganga Expressway|Yamuna Expressway|Purvanchal Expressway|Bundelkhand Expressway|It is about 594 km long.
+The longest expressway of the state, opened in April 2026 from Meerut to Prayagraj, is the|Ganga Expressway|Yamuna Expressway|Purvanchal Expressway|Bundelkhand Expressway|It is about 594 km long.
 The Purvanchal Expressway joins Lucknow with|Ghazipur|Agra|Gorakhpur|Jhansi|It is about 341 km long and was opened in 2021.
 The Defence Corridor of the state has nodes at Lucknow, Kanpur, Jhansi, Agra, Aligarh and|Chitrakoot|Varanasi|Meerut|Bareilly|It was named in 2018.
 The Jewar airport is called|Noida International Airport|Chaudhary Charan Singh Airport|Maharishi Valmiki Airport|Lal Bahadur Shastri Airport|The one at Ayodhya is named after Maharishi Valmiki.

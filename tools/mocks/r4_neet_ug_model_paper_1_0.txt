@@ -1,68 +1,12 @@
 # NEET UG Model Paper 1: Physics (45)
 
-Q: What is the kinetic energy of a 2 kg object moving at 3 m/s?
-A) 18 J
-B) 6 J
-C) 19 J
-D) 9 J
-ANS: D
-EXP: KE = ½mv² = 9 J.
-
-Q: Wavelength of a 100 MHz FM wave is ________.
-A) 0.3 m
-B) 3 m
-C) 30 m
-D) 300 m
-ANS: B
-EXP: 3 m. λ = c/ν = 3 × 10⁸/10⁸.
-
-Q: A block is released from rest at height h on a smooth incline. At the bottom it moves onto a rough horizontal floor with coefficient of kinetic friction μ. How far does it slide on the floor before stopping?
-A) μh
-B) h
-C) h/(2μ)
-D) h/μ
-ANS: D
-EXP: Energy: mgh = μmg·d, so d = h/μ. The incline angle does not matter because the incline is smooth.
-
-Q: Output ripple frequency of a full-wave rectifier on 50 Hz is ________.
-A) 100 Hz
-B) 200 Hz
-C) 50 Hz
-D) 25 Hz
+Q: v_rms is proportional to ________.
+A) √T
+B) T²
+C) T
+D) 1/T
 ANS: A
-EXP: 100 Hz. Two pulses per cycle.
-
-Q: The work done by a centripetal force in uniform circular motion is:
-A) Negative
-B) Maximum
-C) Positive
-D) Zero
-ANS: D
-EXP: Centripetal force is perpendicular to instantaneous displacement, so its work is zero.
-
-Q: At a height equal to the Earth's radius above the surface, the acceleration due to gravity is:
-A) g/4
-B) g/2
-C) g/8
-D) 2g
-ANS: A
-EXP: g′ = g R²/(R + h)². With h = R, g′ = g/4.
-
-Q: Energy in a 2 μF capacitor at 100 V is ________.
-A) 0.02 J
-B) 10⁻⁴ J
-C) 0.01 J
-D) 200 J
-ANS: C
-EXP: 0.01 J. U = ½CV² = ½ × 2 × 10⁻⁶ × 10⁴ = 0.01 J.
-
-Q: Mean free path increases when the gas becomes ________.
-A) denser
-B) less dense
-C) heavier
-D) hotter at fixed density
-ANS: B
-EXP: less dense. λ ∝ 1/n.
+EXP: √T. v_rms = √(3RT/M).
 
 Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
 A) 0.01
@@ -72,290 +16,346 @@ D) 100
 ANS: B
 EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
 
-Q: Sound travels fastest in ________.
-A) liquids
-B) gases
-C) solids
-D) vacuum
-ANS: C
-EXP: solids. Large elastic modulus.
-
-Q: A 4 Ω resistor is connected to 12 V. What current flows?
-A) 3 A
-B) 4 A
-C) 0.33 A
-D) 48 A
-ANS: A
-EXP: I = V/R = 12/4 = 3 A.
-
-Q: The path of a projectile is a ________.
-A) parabola
-B) hyperbola
-C) circle
-D) straight line
-ANS: A
-EXP: parabola. y has an x² term.
-
-Q: A wire of L = 1 m, A = 1 mm², Y = 10¹¹ Pa under 100 N stretches by ________.
-A) 0.01 mm
-B) 0.1 mm
-C) 1 mm
-D) 10 mm
-ANS: C
-EXP: 1 mm. FL/AY = 100/(10⁻⁶ × 10¹¹).
-
-Q: A ball is thrown vertically upward at 20 m/s. Taking g = 10 m/s², what is the maximum height it reaches?
-A) 10 m
-B) 20 m
-C) 30 m
-D) 40 m
+Q: An object is placed 45 cm in front of a convex lens of focal length 15 cm. Where is the image formed?
+A) 65/2 cm on the other side
+B) 45/2 cm on the other side
+C) 45/2 cm on the same side
+D) 15 cm on the other side
 ANS: B
-EXP: At the top the velocity is zero. Using v² = u² − 2gh: 0 = 400 − 20h, so h = 20 m.
+EXP: 1/v − 1/u = 1/f with u = −45: 1/v = 1/15 − 1/45, so v = 45/2 cm (real image).
+
+Q: A proton and an electron with the same momentum have ________.
+A) the electron longer
+B) the proton longer
+C) no wavelength
+D) equal wavelengths
+ANS: D
+EXP: equal wavelengths. λ depends only on p.
+
+Q: At a height equal to the Earth's radius above the surface, the acceleration due to gravity is:
+A) g/2
+B) g/8
+C) 2g
+D) g/4
+ANS: D
+EXP: g′ = g R²/(R + h)². With h = R, g′ = g/4.
+
+Q: The magnetic field at the centre of a circular loop of radius R carrying current I is:
+A) μ₀I/2πR
+B) μ₀I/2R
+C) μ₀IR/2
+D) μ₀I/4R
+ANS: B
+EXP: By the Biot–Savart law, B = μ₀I/2R at the centre of a loop.
+
+Q: Remote controls use ________.
+A) ultraviolet
+B) infrared
+C) X-rays
+D) gamma rays
+ANS: B
+EXP: infrared. IR LEDs.
+
+Q: Horizontal component of Earth’s field is ________.
+A) B cos I
+B) B tan I
+C) B sin I
+D) B/cos I
+ANS: A
+EXP: B cos I. I is the dip angle.
+
+Q: Speed of a wave on a string is ________.
+A) √(μ/T)
+B) T/μ
+C) Tμ
+D) √(T/μ)
+ANS: D
+EXP: √(T/μ). Tension and mass per length.
+
+Q: For a perfectly inelastic collision, e is ________.
+A) −1
+B) 0
+C) 0.5
+D) 1
+ANS: B
+EXP: 0. Bodies stick together.
+
+Q: The escape velocity from the Earth's surface is about:
+A) 3.0 km/s
+B) 7.9 km/s
+C) 11.2 km/s
+D) 15.0 km/s
+ANS: C
+EXP: vₑ = √(2GM/R) ≈ 11.2 km/s.
+
+Q: At constant temperature, Boyle’s law states that pressure is:
+A) Independent of volume
+B) Proportional to square of volume
+C) Inversely proportional to volume
+D) Directly proportional to volume
+ANS: C
+EXP: For a fixed mass of gas at constant temperature, PV is constant.
+
+Q: Two point charges of 4 μC and 1 μC are 3 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 0.44 × 10⁻³ N
+B) 4 × 10⁻³ N
+C) 40 × 10⁻³ N
+D) 12 × 10⁻³ N
+ANS: B
+EXP: F = kq₁q₂/r² = 9×10⁹ × 4×10⁻⁶ × 1×10⁻⁶ / 3² = 4 × 10⁻³ N.
+
+Q: The escape speed from a planet depends primarily on:
+A) Mass of escaping object
+B) Mass and radius of the planet
+C) Colour of the planet
+D) Atmospheric pressure alone
+ANS: B
+EXP: Escape speed = √(2GM/R), independent of the escaping object’s mass.
 
 Q: A Carnot engine working with a sink at 300 K has an efficiency of 40%. Keeping the sink temperature unchanged, by how much must the temperature of the source be raised to make the efficiency 50%?
-A) 50 K
-B) 100 K
-C) 150 K
-D) 250 K
-ANS: B
+A) 150 K
+B) 50 K
+C) 250 K
+D) 100 K
+ANS: D
 EXP: η = 1 − T₂/T₁. With η = 0.4 and T₂ = 300 K, T₁ = 300/0.6 = 500 K. For η = 0.5, T₁ = 300/0.5 = 600 K. The source temperature must rise by 600 − 500 = 100 K.
 
-Q: Two point charges of 3 μC and 1 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
-A) 270 × 10⁻³ N
-B) 3 × 10⁻³ N
-C) 36 × 10⁻³ N
-D) 27 × 10⁻³ N
-ANS: D
-EXP: F = kq₁q₂/r² = 9×10⁹ × 3×10⁻⁶ × 1×10⁻⁶ / 1² = 27 × 10⁻³ N.
-
-Q: Ionisation energy of hydrogen is ________.
-A) 1.51 eV
-B) 13.6 eV
-C) 10.2 eV
-D) 3.4 eV
-ANS: B
-EXP: 13.6 eV. From n = 1 to free.
-
-Q: Polarised light of intensity I₀ through an analyser at 60° gives ________.
-A) 3I₀/4
-B) I₀/4
-C) I₀/2
-D) zero
-ANS: B
-EXP: I₀/4. cos² 60° = 1/4.
-
-Q: A door is easiest to open by pushing ________.
-A) at the centre
-B) far from the hinge
-C) at the hinge
-D) anywhere equally
-ANS: B
-EXP: far from the hinge. Larger r, larger torque.
-
-Q: A radioactive sample has a half-life of 5 days. What fraction remains after 15 days?
-A) 1/16
-B) 1/8
-C) 1/3
-D) 1/4
-ANS: B
-EXP: 15/5 = 3 half-lives: (1/2)^3 = 1/8.
-
-Q: Like magnetic poles do what?
-A) Have no effect
-B) Repel each other
-C) Become neutral
-D) Attract each other
-ANS: B
-EXP: Like poles repel and unlike poles attract.
-
-Q: Power of a lens of focal length 50 cm is ________.
-A) −2 D
-B) +0.5 D
-C) +2 D
-D) +50 D
-ANS: C
-EXP: +2 D. P = 1/0.5 m.
-
-Q: Total internal reflection can occur when light travels from:
-A) A rarer to a denser medium at any angle
-B) A denser to a rarer medium at an angle less than the critical angle
-C) Any medium at normal incidence
-D) A denser to a rarer medium at an angle greater than the critical angle
-ANS: D
-EXP: Light must go from denser to rarer, and the angle of incidence must exceed the critical angle.
-
-Q: A pressure cooker cooks faster because ________.
-A) boiling point rises with pressure
-B) water heats less
-C) steam escapes
-D) boiling point falls
-ANS: A
-EXP: boiling point rises with pressure. Higher temperature.
-
-Q: What is the moment of inertia of a ring of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
-A) 2 kg m²
-B) 4 kg m²
-C) 4.1 kg m²
-D) 8 kg m²
-ANS: B
-EXP: I = 1 MR² = 1 × 4 × 1² = 4 kg m².
-
-Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 3000 K emit most strongly?
-A) 483 nm
-B) 966 nm
-C) 1066 nm
-D) 1932 nm
-ANS: B
-EXP: λmax = b/T = 2.898 × 10⁻³ / 3000 m ≈ 966 nm.
-
-Q: A seconds pendulum has a period of ________.
-A) 0.5 s
-B) 1 s
-C) 2 s
-D) 4 s
-ANS: C
-EXP: 2 s. About 1 m long.
-
-Q: A 2 H inductor has current changing at 3 A/s. The emf is ________.
-A) 6 V
-B) 5 V
-C) 1.5 V
-D) 0.67 V
-ANS: A
-EXP: 6 V. ε = L dI/dt.
-
-Q: In an elastic collision… is conserved.
-A) only momentum
-B) only KE
-C) both momentum and KE
-D) neither
-ANS: C
-EXP: both momentum and KE. Definition.
-
-Q: The length of a simple pendulum is made four times. Its time period becomes:
-A) Twice
-B) Unchanged
-C) Half
-D) Four times
-ANS: A
-EXP: T = 2π√(L/g), so T ∝ √L. √4 = 2.
-
 Q: In a metre bridge, an unknown resistance X is in the left gap and a 10 Ω standard resistance in the right gap. The null point is found 40 cm from the left end. What is X?
-A) 4.0 Ω
-B) 25 Ω
-C) 6.7 Ω
-D) 15 Ω
-ANS: C
+A) 15 Ω
+B) 4.0 Ω
+C) 25 Ω
+D) 6.7 Ω
+ANS: D
 EXP: At balance X/10 = l/(100 − l) = 40/60, so X = 20/3 ≈ 6.7 Ω.
 
-Q: What is the moment of inertia of a ring of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
-A) 0.25 kg m²
-B) 0.5 kg m²
-C) 1 kg m²
-D) 0.6 kg m²
-ANS: B
-EXP: I = 1 MR² = 1 × 2 × 0.5² = 0.5 kg m².
+Q: The refractive index of glass is 1.5. The speed of light in glass is:
+A) 3 × 10⁸ m/s
+B) 4.5 × 10⁸ m/s
+C) 1.5 × 10⁸ m/s
+D) 2 × 10⁸ m/s
+ANS: D
+EXP: v = c/n = 3 × 10⁸/1.5 = 2 × 10⁸ m/s.
 
-Q: A force of 45 N acts on a mass of 9 kg. What is the acceleration?
-A) 0.2 m/s²
-B) 5 m/s²
-C) 6 m/s²
-D) 405 m/s²
-ANS: B
-EXP: a = F/m = 45/9 = 5 m/s².
-
-Q: The density of a cube is found by measuring its mass and the length of its side. If the maximum percentage errors in mass and length are 1% and 2% respectively, what is the maximum percentage error in the density?
-A) 3%
-B) 5%
-C) 7%
-D) 9%
+Q: Shear modulus is also called ________.
+A) Poisson’s ratio
+B) bulk modulus
+C) modulus of rigidity
+D) Young’s modulus
 ANS: C
-EXP: ρ = m/L³, so Δρ/ρ = Δm/m + 3ΔL/L = 1% + 3 × 2% = 7%.
+EXP: modulus of rigidity. G.
 
-Q: A mass defect of 0.1 u corresponds to ________.
-A) 931.5 MeV
-B) 9.3 MeV
-C) 93.15 MeV
-D) 0.93 MeV
-ANS: C
-EXP: 93.15 MeV. 0.1 × 931.5.
+Q: A pendulum’s period depends on ________.
+A) mass of bob
+B) colour
+C) amplitude (large)
+D) length and g
+ANS: D
+EXP: length and g. Not on mass.
 
-Q: Wave nature of electrons was shown by ________.
-A) Davisson and Germer
-B) Einstein
-C) Rutherford
-D) Bohr
+Q: A charge q is at the centre of a cube. Flux through one face is ________.
+A) q/6ε₀
+B) 6q/ε₀
+C) q/2ε₀
+D) q/ε₀
 ANS: A
-EXP: Davisson and Germer. Electron diffraction from nickel.
+EXP: q/6ε₀. Total flux q/ε₀ shared equally by 6 faces.
 
-Q: Average power consumed by a pure inductor is ________.
-A) maximum
-B) zero
-C) V_rms I_rms
-D) I²R
+Q: A pressure cooker cooks faster because ________.
+A) steam escapes
+B) boiling point falls
+C) water heats less
+D) boiling point rises with pressure
+ANS: D
+EXP: boiling point rises with pressure. Higher temperature.
+
+Q: A planet has the same average density as the Earth but twice its radius. If the escape velocity from the Earth is 11.2 km/s, what is the escape velocity from this planet?
+A) 5.6 km/s
+B) 11.2 km/s
+C) 15.8 km/s
+D) 22.4 km/s
+ANS: D
+EXP: v = √(2GM/R) and M = (4/3)πR³ρ, so v = R√(8πGρ/3), i.e. v ∝ R when density is the same. Doubling R doubles v: 2 × 11.2 = 22.4 km/s.
+
+Q: A body starts with velocity 10 m/s and moves with uniform acceleration 3 m/s². What distance does it cover in 5 s?
+A) 50 m
+B) 75 m
+C) 195/2 m
+D) 175/2 m
+ANS: D
+EXP: s = ut + ½at² = 10×5 + ½×3×5² = 175/2 m.
+
+Q: A compound microscope needs an objective of ________.
+A) long focal length
+B) short focal length
+C) negative power
+D) large aperture only
 ANS: B
-EXP: zero. cos 90° = 0.
+EXP: short focal length. High magnification needs short f_o.
 
-Q: Diamagnetic materials have susceptibility that is ________.
-A) zero
-B) very large
-C) small and negative
-D) small and positive
-ANS: C
-EXP: small and negative. They are weakly repelled.
+Q: Two masses of 6 kg and 4 kg hang over a frictionless pulley (Atwood machine). What is the acceleration of the system? (g = 10 m/s²)
+A) 2 m/s²
+B) 4 m/s²
+C) 10 m/s²
+D) 15 m/s²
+ANS: A
+EXP: a = (m₁ − m₂)g/(m₁ + m₂) = 2×10/10 = 2 m/s².
 
-Q: For a short dipole, the field on the axis compared with the equatorial field at the same distance is ________.
-A) equal
-B) four times
-C) twice as large
-D) half
-ANS: C
-EXP: twice as large. Axial 2kp/r³, equatorial kp/r³.
+Q: Light of wavelength 300 nm falls on a metal surface of work function 2.13 eV. What is the stopping potential? (Take hc = 1240 eV nm.)
+A) 3.0 V
+B) 2.0 V
+C) 1.0 V
+D) 4.1 V
+ANS: B
+EXP: Photon energy = 1240/300 ≈ 4.13 eV. K_max = 4.13 − 2.13 = 2.0 eV, so the stopping potential is 2.0 V.
 
-Q: Area under a velocity–time graph gives ________.
-A) speed
-B) acceleration
-C) displacement
-D) force
-ANS: C
-EXP: displacement. v × t.
+Q: Ground state energy of hydrogen is ________.
+A) 13.6 eV
+B) −13.6 eV
+C) 0 eV
+D) −3.4 eV
+ANS: B
+EXP: −13.6 eV. n = 1.
 
 Q: The output of a NAND gate when both inputs are 1 is:
-A) 1
-B) 0
-C) Same as input
-D) Undefined
-ANS: B
+A) Same as input
+B) Undefined
+C) 1
+D) 0
+ANS: D
 EXP: AND gives 1; NAND inverts it to 0.
 
-Q: In Young’s double-slit experiment, the entire apparatus is immersed in a liquid of refractive index 4/3. The slit separation and screen distance remain unchanged. How does the fringe width change?
-A) It remains unchanged.
-B) It becomes 9/16 times the original.
-C) It becomes 4/3 times the original.
-D) It becomes 3/4 times the original.
-ANS: D
-EXP: Fringe width β=λD/d. In a medium, wavelength λ′=λ/μ while frequency remains unchanged. Thus β′=β/μ=3β/4. Watch out: The wavelength, not frequency, changes on entering a medium.
-
-Q: Terminal velocity of a sphere is proportional to ________.
-A) r
-B) r²
-C) 1/r
-D) r³
+Q: What is the kinetic energy of a body of mass 2 kg moving at 10 m/s?
+A) 200 J
+B) 100 J
+C) 110 J
+D) 50 J
 ANS: B
-EXP: r². v_t = 2r²(ρ − σ)g/9η.
+EXP: KE = ½mv² = ½ × 2 × 10² = 100 J.
 
-Q: A galvanometer is made an ammeter by adding ________.
-A) a capacitor
-B) a small resistance in series
-C) a large resistance in series
-D) a small resistance in parallel
+Q: Two trains approach each other at 40 and 60 km/h. Relative speed is ________.
+A) 20 km/h
+B) 50 km/h
+C) 100 km/h
+D) 2400 km/h
+ANS: C
+EXP: 100 km/h. Speeds add.
+
+Q: What is the time period of a simple pendulum of length 4 m? (g = 9.8 m/s², π = 3.14)
+A) 2.01 s
+B) 4.01 s
+C) 4.51 s
+D) 8.02 s
+ANS: B
+EXP: T = 2π√(L/g) = 2 × 3.14 × √(4/9.8) ≈ 4.01 s.
+
+Q: Time of flight for u = 20 m/s at 30° (g = 10) is ________.
+A) 1 s
+B) 2 s
+C) 3.46 s
+D) 4 s
+ANS: B
+EXP: 2 s. 2u sin θ/g.
+
+Q: In a pure inductor the current ________.
+A) is in phase
+B) leads by π/2
+C) lags by π
+D) lags the voltage by π/2
 ANS: D
-EXP: a small resistance in parallel. The shunt carries most current.
+EXP: lags the voltage by π/2. Inductors oppose change in current.
 
-Q: A 10 kg block on a rough floor (coefficient of kinetic friction 0.3) is pulled horizontally with 50 N. What is its acceleration? (g = 10 m/s²)
-A) 2 m/s²
-B) 3 m/s²
-C) 4 m/s²
-D) 5 m/s²
+Q: A vernier calliper has 1 main scale division = 1 mm, and 20 vernier divisions coincide with 19 main scale divisions. It has a positive zero error of 0.05 mm. While measuring a rod, the main scale reading is 3.2 cm and the 7th vernier division coincides with a main scale line. What is the corrected length of the rod?
+A) 3.225 cm
+B) 3.230 cm
+C) 3.235 cm
+D) 3.240 cm
+ANS: B
+EXP: Least count = 1 MSD − 1 VSD = 1 − 19/20 = 0.05 mm. Observed reading = 32 mm + 7 × 0.05 mm = 32.35 mm. A positive zero error is subtracted: 32.35 − 0.05 = 32.30 mm = 3.230 cm.
+
+Q: What is the moment of inertia of a ring of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
+A) 4.1 kg m²
+B) 2 kg m²
+C) 4 kg m²
+D) 8 kg m²
+ANS: C
+EXP: I = 1 MR² = 1 × 4 × 1² = 4 kg m².
+
+Q: Torque is ________.
+A) F × r²
+B) r × F
+C) Iω²
+D) mv
+ANS: B
+EXP: r × F. Turning effect.
+
+Q: A Carnot engine works between 500 K and 300 K. Its efficiency is:
+A) 20%
+B) 40%
+C) 60%
+D) 67%
+ANS: B
+EXP: η = 1 − T₂/T₁ = 1 − 300/500 = 0.4.
+
+Q: Forward bias means ________.
+A) p-side to positive terminal
+B) p-side to negative
+C) n-side to positive
+D) no battery
 ANS: A
-EXP: Friction = μmg = 30 N; a = (50 − 30)/10 = 2 m/s².
+EXP: p-side to positive terminal. Barrier is lowered.
+
+Q: Fringe width in Young’s experiment is ________.
+A) λd/D
+B) λD/d
+C) Dd/λ
+D) λ/Dd
+ANS: B
+EXP: λD/d. β = λD/d.
+
+Q: A galvanometer is made a voltmeter by adding ________.
+A) a large resistance in series
+B) a large shunt
+C) a small shunt
+D) an inductor
+ANS: A
+EXP: a large resistance in series. It must draw very little current.
+
+Q: What is the kinetic energy of a 2 kg body moving at 3 m/s?
+A) 6 J
+B) 9 J
+C) 3 J
+D) 18 J
+ANS: B
+EXP: KE = ½mv² = ½ × 2 × 9 = 9 J.
+
+Q: The nuclear force is ________.
+A) weaker than gravity
+B) short-range and strong
+C) only between protons
+D) long-range
+ANS: B
+EXP: short-range and strong. Acts over a few fm.
+
+Q: The unit of capacitance is the ________.
+A) henry
+B) ohm
+C) farad
+D) weber
+ANS: C
+EXP: farad. 1 F = 1 C/V.
+
+Q: Detergents help cleaning because they ________.
+A) heat water
+B) lower surface tension
+C) raise surface tension
+D) raise viscosity
+ANS: B
+EXP: lower surface tension. Water wets better.
+
+Q: Lenz's law is a consequence of the law of conservation of:
+A) Mass
+B) Momentum
+C) Charge
+D) Energy
+ANS: D
+EXP: The induced current opposes the change that produces it; otherwise energy would be created from nothing.
