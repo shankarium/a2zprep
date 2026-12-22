@@ -147,7 +147,8 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
 WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
-import notes_x3 as _N3, notes_x4 as _N4
+import notes_x3 as _N3, notes_x4 as _N4, notes_x5 as _N5
+WEBBOOK_OF.update(_N5.WEBBOOK_OF)
 WEBBOOK_OF.update(_N4.WEBBOOK_OF)
 WEBBOOK_OF.update(_N3.WEBBOOK_OF)
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
@@ -2413,10 +2414,10 @@ READER += EM.READER_NEW
 WEBBOOKS += EM.WEBBOOKS_NEW
 WEB_PARTS.update(EM.WEB_PARTS_NEW)
 WEB_SCOPE.update(EM.WEB_SCOPE_NEW)
-READER += _N3.READER + _N4.READER
-WEBBOOKS += _N3.WEBBOOKS + _N4.WEBBOOKS
-WEB_PARTS.update(_N3.WEB_PARTS); WEB_PARTS.update(_N4.WEB_PARTS)
-WEB_SCOPE.update(_N3.WEB_SCOPE); WEB_SCOPE.update(_N4.WEB_SCOPE)
+READER += _N3.READER + _N4.READER + _N5.READER
+WEBBOOKS += _N3.WEBBOOKS + _N4.WEBBOOKS + _N5.WEBBOOKS
+WEB_PARTS.update(_N3.WEB_PARTS); WEB_PARTS.update(_N4.WEB_PARTS); WEB_PARTS.update(_N5.WEB_PARTS)
+WEB_SCOPE.update(_N3.WEB_SCOPE); WEB_SCOPE.update(_N4.WEB_SCOPE); WEB_SCOPE.update(_N5.WEB_SCOPE)
 WEB_COVER.update(EM.WEB_COVER_NEW)
 WEB_COVER.update(_N3.WEB_COVER)
 WEB_SCOPE['cuet-pg'] = 'CUET PG papers COQP11 (General), COQP12 (Management), LAQP01 (English), COQP08 (Commerce), SCQP19 (Mathematics) and SCQP09 (Computer Science)'
@@ -2510,6 +2511,9 @@ def _pyq_panel(bslug):
                 f'<details class="small muted"><summary>How these counts were made</summary><p>{e(re.sub(r'\bnull = ', 'A dash (—) means ', p["note"]))}</p></details>'
                 f'<p class="small muted">Sources: {srcs}. These are coaching and A2Z Prep counts of past papers, not official figures.</p></div>')
     return out
+
+
+_N5.extend(WEB_PARTS, _N4)
 
 
 def book_parts(mb, bslug):
@@ -4429,10 +4433,10 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
 # Round-3 model papers (tools/pool/new/r3_build.py): full papers for exams whose bodies do not publish past papers
-for _f in ('r3_models.json', 'r4_models.json', 'r5_models.json', 'r6_models.json'):
+for _f in ('r3_models.json', 'r4_models.json', 'r5_models.json', 'r6_models.json', 'r7_models.json'):
     _r3 = os.path.join(TOOLS, 'mocks', _f)
     for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
-        MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] in '456',
+        MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] in '4567', also=_b.get('also') or [],
                                  sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + (_PSNOTE if 'practice-set' in _b['slug'] else _MPNOTE), **({'marking': _b['marking']} if _b['marking'] else {})))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
@@ -4444,7 +4448,7 @@ MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
     if all(os.path.exists(os.path.join(TOOLS, 'mocks', _p[1] + '.txt')) for _p in _m['sections']):
-        MODEL_OF.setdefault(_m['code'], []).append(_m)
+        for _k in [_m['code']] + [_x for _x in _m.get('also', []) if _x in SLUG]: MODEL_OF.setdefault(_k, []).append(_m)
 
 
 MOCKS += _PC.MOCKS  # CA Inter and CMA Inter 30-mark MCQ tests
@@ -5108,7 +5112,7 @@ def model_links(k, sep=' · '):
 def build_model_papers():
     """Model papers: A2Z Prep's own full papers on the official pattern, printed with answers (the timed version is in build_mocks)."""
     hub = {}
-    for m in [x for v in MODEL_OF.values() for x in v]:
+    for m in {x['slug']: x for v in MODEL_OF.values() for x in v}.values():
         k, slug = m['code'], m['slug']
         path = f'/model-papers/{slug}/'
         letters = 'ABCDE'

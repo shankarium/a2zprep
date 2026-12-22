@@ -37,7 +37,8 @@ share('JEEA', 'Physics', 105, PH, pref={'JEEM', 'JAM', 'GATE'}, minlv=True); sha
 share('CSIRNET', 'Physics', 75, PH, pref={'JAM', 'JEEM', 'GATE', 'JEEA'}, sec='Subject basics: Physical Sciences'); share('CSIRNET', 'Chemistry', 90, CH, pref={'JAM', 'JEEM', 'JEEA'}, sec='Subject basics: Chemical Sciences'); share('CSIRNET', 'Biology', 90, BI, sec='Subject basics: Life Sciences'); share('CSIRNET', MA, 90, {(MA, 'Linear algebra'): 1, (MA, 'Calculus (engineering)'): 1, (MA, 'Differential equations'): .5, (MA, 'Probability'): .5}, sec='Subject basics: Mathematical Sciences')
 share('JAM', 'Physics', 90, PH, pref={'JEEM', 'JEEA', 'GATE', 'CSIRNET'}); share('JAM', 'Chemistry', 90, CH, pref={'JEEM', 'JEEA', 'CSIRNET'})
 # medical
-MD = {k: len(v) for k, v in BANK.items() if k[0] == MED and k[1] not in ('Dental', 'Nursing', 'Basic and medical sciences')}
+MD = {k: len(v) for k, v in BANK.items() if k[0] == MED and k[1] not in ('Dental', 'Nursing', 'Basic and medical sciences') and not re.search('nursing|dent|orthodon|perio|oral', str(k[1]), re.I)}
+for k in MD: BANK[k] = [q for q in BANK[k] if not re.search(r'\bnurse|midwi', q['q'], re.I)]
 share('NEETPG', MED, 340, MD, tag='Mixed revision: all MBBS subjects'); share('INICET', MED, 400, MD, tag='Mixed revision: all MBBS subjects'); share('FMGE', MED, 600, MD, tag='Mixed revision: all MBBS subjects')
 # law
 LW = allof(LAW, '^(?!Unsorted|Principle)')
@@ -65,7 +66,7 @@ have['CAIIB']['p4'] = 89; share('CAIIB', 'p4', 300, {**P_(r'CSEXE: Paper [126]|C
 for c, own in (('SSCJE', {'GATE'}), ('RRBJE', None)):
     for b in ('Civil', 'Electrical', 'Mechanical'):
         k = b + ' engineering'; sec = {'Civil': 'Civil and Structural Engineering', 'Electrical': 'Electrical Engineering', 'Mechanical': 'Mechanical Engineering'}[b]
-        have[c][k] = 0; share(c, k, 150, {('Tech', k): 1}, sec=sec, s='Engineering', pref=own, tag='Mixed questions', no=r'matrix|eigen|probability|derivative|integral|differential eq|divergence of|Laplace|∫')
+        have[c][k] = 0; share(c, k, 150, {('Tech', k): 1}, sec=sec, s='Engineering', pref=own, tag='Mixed questions', no=r'matrix|eigen|probability|derivative|integral|differential eq|divergence of|Laplace|∫|residue|Z-transform|analytic function|region of convergence|is sampled|f\(z\)|velocity field')
 rep[:] = [r_ for r_ in rep if r_[0] not in ('SSCJE', 'RRBJE')]
 share('ALP', 'Engineering', 60, {('Engineering', 'Basic science and engineering'): 1}); share('TECH', 'Engineering', 60, {('Engineering', 'Basic science and engineering'): 1})
 share('MPPC', RS, 114, MIX['RS_SSC'])
@@ -74,7 +75,7 @@ PRE = {(MED, 'All MBBS basics'): 1}
 BANK[(MED, 'All MBBS basics')] = [q for k in list(BANK) if k[0] == MED and k[1] not in ('Dental', 'Nursing') for q in BANK[k] if re.search(r'nerve|artery|vein|muscle|embryo|hormone|enzyme|vitamin|drug|antibiotic|bacteri|virus|toxin|antigen|antibod|receptor|cell|tumou?r|anaemia|inflamm|reflex|cardiac|renal|metabol', q['q'], re.I)]
 have['NEETMDS']['A'] = 0; share('NEETMDS', 'A', 190, PRE, sec='Part A: Basic and medical sciences', tag='Mixed revision: basic sciences')
 BANK[(MED, 'Nursing basics')] = [q for q in BANK[(MED, 'All MBBS basics')] if not re.search(r'tooth|teeth|dent|enamel|cement|oral mucosa|List I|histolog|biopsy', q['q'], re.I) and len(q['q']) < 170]
-have['NORCET']['A'] = 0; share('NORCET', 'A', 60, {(MED, 'Nursing basics'): 1}, sec='Applied anatomy, physiology, microbiology and pharmacology', tag='Mixed revision: basic sciences'); share('NORCET', GA, 45, GK); share('NORCET', QA, 20, MIX['QA_EASY'])
+have['NORCET']['A'] = 0; share('NORCET', 'A', 135, {(MED, 'Nursing basics'): 1}, sec='Applied anatomy, physiology, microbiology and pharmacology', tag='Mixed revision: basic sciences'); share('NORCET', GA, 45, GK); share('NORCET', QA, 20, MIX['QA_EASY'])
 have['CLATPG']['C'] = 0; share('CLATPG', 'C', 80, {(GA, Po): 1}, sec='Constitution: quick revision', s=LAW, tag='Constitution of India')
 share('JAIIB', 'p1', 300, {(GA, Ec): 1}, sec=J['JAIIB'][0]); share('JAIIB', 'p2', 300, {(GA, Ec): 1}, sec=J['JAIIB'][1])
 have['JAIIB']['p4'] = 111; share('JAIIB', 'p4', 200, {(GA, 'Insurance awareness'): 25, (GA, 'Insurance and financial markets'): 20, (GA, 'Financial Products and Services'): 5, (CO, 'Management'): 15, **P_(r'CSEXE: Paper 5')()}, sec='Paper 4: Retail Banking and Wealth Management')
@@ -84,3 +85,8 @@ for g_, mx in (('Physics', PH), ('Chemistry', CH), (MA, JM)): share('JEEA', g_, 
 have['AISSEE']['S9'] = 17; share('AISSEE', 'S9', 90, SCI, sec='Class 9 entrance: General Science'); have['AISSEE']['E9'] = 0; share('AISSEE', 'E9', 40, MIX['EN_SSC'], sec='Class 9 entrance: English'); have['AISSEE']['T9'] = 0; share('AISSEE', 'T9', 90, SST, sec='Class 9 entrance: Social Science')
 have['MPPSC']['cs'] = 0; share('MPPSC', 'cs', 80, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper 2: General Aptitude')
 share('MAT', 'EB', 60, {(GA, Ec): 1, (GA, 'Current affairs'): .4}, sec='Economic and Business Environment'); share('CMAT', 'IE', 0, {})
+share('KPSCGP', RS, 90, MIX['RS_SSC']); have['KPSCGP']['SCI'] = 0; share('KPSCGP', 'SCI', 90, SCI, sec='Paper II: Science, technology and environment')
+share('KLSI', GA, 0, {}); have['KLSI']['CN'] = 0; share('KLSI', 'CN', 60, {(GA, Po): 1}, sec='Special topic: Indian Constitution')
+have['AISSEE']['L6'] = 26; share('AISSEE', 'L6', 90, {(EN, k): v for k, v in {'Synonyms and antonyms': 2, 'Fill in the blanks': 2, 'Grammar': 1, 'Synonyms': 1, 'Antonyms': 1}.items()}, sec='Class 6 entrance: Language (English)')
+for c in ('UPPCS', 'MPSCRS'): have[c]['CS'] = 0; share(c, 'CS', 160, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper II: CSAT (reasoning and basic numeracy)')
+share('MPPSC', 'cs', 200, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper 2: General Aptitude')
