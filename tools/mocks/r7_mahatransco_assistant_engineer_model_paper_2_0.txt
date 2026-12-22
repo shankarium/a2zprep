@@ -1,0 +1,401 @@
+# MAHATRANSCO Assistant Engineer (Transmission) Model Paper 2: Professional knowledge: electrical (50)
+
+Q: At parallel resonance of a coil and a capacitor (tank circuit), the current drawn from the supply is:
+A) minimum
+B) infinite
+C) equal to the capacitor current
+D) maximum
+ANS: A
+EXP: At parallel resonance the circuit offers maximum impedance (dynamic impedance L/CR), so the line current is minimum, while a large current circulates between L and C. In series resonance the current is maximum.
+
+Q: When maximum power is transferred from a DC source to a load, the efficiency of power transfer is:
+A) 25%
+B) 50%
+C) 75%
+D) 100%
+ANS: B
+EXP: At maximum power transfer the load resistance equals the source (Thevenin) resistance, so equal power is lost inside the source and delivered to the load, giving 50% efficiency.
+
+Q: A PMMC instrument has an internal resistance of 100 Ω and gives full-scale deflection at 1 mA. The series resistance needed to use it as a 0 to 10 V voltmeter is:
+A) 9900 Ω
+B) 10100 Ω
+C) 10000 Ω
+D) 9.9 Ω
+ANS: A
+EXP: Total resistance at full scale must be 10 V/1 mA = 10000 Ω, so the series multiplier is 10000 − 100 = 9900 Ω.
+
+Q: A DC series motor should not be started without load because:
+A) it will not start
+B) its torque is zero
+C) its speed becomes dangerously high
+D) it draws no current
+ANS: C
+EXP: Weak flux at light load raises the speed.
+
+Q: A transformer has 800 turns on the primary and 200 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
+A) 1,650 V
+B) 13,200 V
+C) 825 V
+D) 4.125 V
+ANS: C
+EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 200 ÷ 800 = 825 V.
+
+Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
+A) 240 rpm
+B) 1,500 rpm
+C) 2,700 rpm
+D) 3,000 rpm
+ANS: D
+EXP: Ns = 120f ÷ P = 120 × 50 ÷ 2 = 3,000 rpm.
+
+Q: A single-phase induction motor with only a main winding is not self-starting because:
+A) the rotor has no conductors
+B) the rotor resistance is too high
+C) the supply frequency is too low
+D) the stator produces a pulsating field, equivalent to two equal fields rotating in opposite directions
+ANS: D
+EXP: By double revolving field theory, the pulsating field splits into two equal and opposite rotating fields whose torques cancel at standstill, so net starting torque is zero. An auxiliary winding or capacitor is added to start it.
+
+Q: A transformer has 800 turns on the primary and 80 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
+A) 330 V
+B) 660 V
+C) 4.125 V
+D) 33,000 V
+ANS: A
+EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 80 ÷ 800 = 330 V.
+
+Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
+A) 0.44 V
+B) 8,800 V
+C) 22 V
+D) 44 V
+ANS: C
+EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
+
+Q: Once an SCR has been triggered into conduction, it can be turned off by:
+A) applying a positive gate pulse again
+B) removing the gate signal
+C) increasing the anode voltage
+D) reducing the anode current below the holding current
+ANS: D
+EXP: After latching, the gate loses control. The SCR turns off only when its anode current falls below the holding current (natural or forced commutation), for example when the AC supply reverses.
+
+Q: In the two-wattmeter method on a balanced three-phase load, the wattmeters read 3 kW and 1 kW. The power factor of the load is about:
+A) 0.500
+B) 0.655
+C) 0.756
+D) 0.866
+ANS: C
+EXP: tan φ = √3(W₁ − W₂)/(W₁ + W₂) = √3 × 2/4 = 0.866, so φ ≈ 40.9° and cos φ ≈ 0.756.
+
+Q: A balanced three-phase load takes 29 A at 415 V (line values) and a power factor of 0.85. What is the power used?
+A) 20.85 kW
+B) 10.23 kW
+C) 17.72 kW
+D) 30.69 kW
+ANS: C
+EXP: P = √3 V I cos φ = 1.732 × 415 × 29 × 0.85 = 17.72 kW.
+
+Q: An ideal boost converter operating in continuous conduction has an input of 24 V and a duty ratio of 0.6. Its output voltage is:
+A) 40 V
+B) 60 V
+C) 36 V
+D) 14.4 V
+ANS: B
+EXP: For a boost converter V_o = V_in/(1 − D) = 24/0.4 = 60 V.
+
+Q: What is the synchronous speed of a 6-pole machine on a 50 Hz supply?
+A) 500 rpm
+B) 720 rpm
+C) 900 rpm
+D) 1,000 rpm
+ANS: D
+EXP: Ns = 120f ÷ P = 120 × 50 ÷ 6 = 1,000 rpm.
+
+Q: A 2-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
+A) 150 rpm
+B) 2,850 rpm
+C) 3,000 rpm
+D) 3,150 rpm
+ANS: B
+EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,850 rpm.
+
+Q: Merz-Price circulating current protection is mainly a form of:
+A) under-voltage protection for motors
+B) distance protection for long lines
+C) overcurrent protection for feeders
+D) differential protection for generators and transformers
+ANS: D
+EXP: Merz-Price protection compares the currents at both ends of the protected unit through matched CTs. Under normal conditions they balance, and an internal fault causes a difference current that operates the relay.
+
+Q: A transformer has 1000 turns on the primary and 100 on the secondary. If 6,600 V is applied to the primary, what is the secondary voltage on no load?
+A) 66,000 V
+B) 6.6 V
+C) 1,320 V
+D) 660 V
+ANS: D
+EXP: V₂ = V₁ × N₂/N₁ = 6,600 × 100 ÷ 1000 = 660 V.
+
+Q: Two thermal units share a load of 400 MW. Their incremental costs are dC₁/dP₁ = 0.02P₁ + 16 and dC₂/dP₂ = 0.03P₂ + 18 in rupees per MWh, with P in MW. Neglecting losses and generator limits, the economic schedule is:
+A) P₁ = 120 MW, P₂ = 280 MW
+B) P₁ = 280 MW, P₂ = 120 MW
+C) P₁ = 240 MW, P₂ = 160 MW
+D) P₁ = 200 MW, P₂ = 200 MW
+ANS: B
+EXP: Equal incremental cost: 0.02P₁ + 16 = 0.03(400 − P₁) + 18 gives 0.05P₁ = 14, so P₁ = 280 MW and P₂ = 120 MW, both at 21.6 Rs/MWh.
+
+Q: A 24 kVA transformer has an iron loss of 358 W and a full-load copper loss of 1024 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 85.42%
+C) 86.18%
+D) 94.56%
+ANS: D
+EXP: η = output ÷ (output + losses) = 24,000 ÷ 25,382 = 94.56%.
+
+Q: A balanced star-connected load with impedance (8 + j6) Ω per phase is supplied from a 400 V (line), 50 Hz, three-phase supply. The total reactive power drawn by the load is:
+A) 9.6 kvar
+B) 12.8 kvar
+C) 16.0 kvar
+D) 28.8 kvar
+ANS: A
+EXP: Phase voltage = 400/√3 = 230.9 V and |Z| = 10 Ω, so I = 23.09 A. Q = 3I²X = 3 × 533.3 × 6 ≈ 9600 var = 9.6 kvar.
+
+Q: An alternator armature has coils with a span of 150° electrical. The pitch factor of the winding is approximately:
+A) 0.5
+B) 0.866
+C) 0.966
+D) 0.985
+ANS: C
+EXP: The coil is short-pitched by α = 180° − 150° = 30°. Pitch factor kp = cos(α/2) = cos 15° ≈ 0.966.
+
+Q: A single-phase transformer has a core loss of 400 W and a full-load copper loss of 900 W. Its efficiency is maximum at what fraction of full-load kVA?
+A) 1/2
+B) 3/2
+C) 2/3
+D) 4/9
+ANS: C
+EXP: Maximum efficiency occurs when copper loss equals core loss, at load fraction x = √(400/900) = 2/3.
+
+Q: A DC shunt motor on a 250 V supply takes an armature current of 13 A. The armature resistance is 0.5 Ω. What is the back EMF?
+A) 256.5 V
+B) 243.5 V
+C) 250 V
+D) 6.5 V
+ANS: B
+EXP: Eb = V − IaRa = 250 − 13 × 0.5 = 243.5 V.
+
+Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
+A) the annual cost of energy wasted equals the annual interest and depreciation on the part of the capital cost proportional to cross-section
+B) the annual cost of energy wasted is zero
+C) the conductor weight is minimum
+D) the voltage drop is minimum
+ANS: A
+EXP: A thicker conductor reduces energy loss but raises capital cost. Total annual cost is minimum when the variable annual charge on capital equals the annual cost of energy lost (I²R).
+
+Q: A DC shunt motor on a 220 V supply takes an armature current of 38 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 210.5 V
+B) 229.5 V
+C) 9.5 V
+D) 220 V
+ANS: A
+EXP: Eb = V − IaRa = 220 − 38 × 0.25 = 210.5 V.
+
+Q: The open-circuit test on a transformer is normally performed:
+A) on the LV side with the HV side open, to find core loss
+B) on the LV side with the HV side short-circuited, to find core loss
+C) on the HV side with the LV side short-circuited, to find copper loss
+D) on the HV side with the LV side open, to find copper loss
+ANS: A
+EXP: The OC test is done at rated voltage on the LV side (convenient voltage) with HV open; the wattmeter reads core (iron) loss. The SC test is done on the HV side at reduced voltage with LV shorted to find full-load copper loss.
+
+Q: A DC shunt motor on a 230 V supply takes an armature current of 31 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 237.8 V
+B) 7.75 V
+C) 222.2 V
+D) 230 V
+ANS: C
+EXP: Eb = V − IaRa = 230 − 31 × 0.25 = 222.2 V.
+
+Q: A synchronous motor running with over-excitation operates at:
+A) unity power factor only
+B) lagging power factor and absorbs reactive power
+C) leading power factor and supplies reactive power to the system
+D) zero power factor lagging
+ANS: C
+EXP: Over-excitation makes the motor draw leading current, so it behaves like a capacitor and can improve system power factor. An over-excited synchronous motor running at no load is called a synchronous condenser.
+
+Q: In a balanced three-phase star-connected system, the line voltage is 400 V. The phase voltage is approximately:
+A) 400 V
+B) 231 V
+C) 133 V
+D) 693 V
+ANS: B
+EXP: In star, VL = √3 Vph, so Vph = 400/1.732 ≈ 231 V. Line and phase currents are equal in star.
+
+Q: A 10 kVA transformer has an iron loss of 512 W and a full-load copper loss of 909 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 73.34%
+C) 85.79%
+D) 87.56%
+ANS: D
+EXP: η = output ÷ (output + losses) = 10,000 ÷ 11,421 = 87.56%.
+
+Q: A power station has a maximum demand of 50 MW and generates 219,000 MWh in a year. Its annual load factor is:
+A) 25%
+B) 40%
+C) 50%
+D) 60%
+ANS: C
+EXP: Average load = 219,000/8760 = 25 MW. Load factor = average load/maximum demand = 25/50 = 50%.
+
+Q: An ideal buck converter in continuous conduction has an input of 100 V, a duty ratio of 0.4, a switching frequency of 20 kHz and an inductance of 1 mH. The peak-to-peak ripple in the inductor current is:
+A) 0.8 A
+B) 1.2 A
+C) 2.0 A
+D) 3.0 A
+ANS: B
+EXP: V_o = 0.4 × 100 = 40 V. ΔI = (V_in − V_o)D/(Lf) = 60 × 0.4/(10⁻³ × 2 × 10⁴) = 1.2 A.
+
+Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
+A) 550 V
+B) 220,000 V
+C) 1,100 V
+D) 11 V
+ANS: A
+EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
+
+Q: In a miniature circuit breaker (MCB), protection against a short circuit is provided by:
+A) the electromagnetic (magnetic) trip coil
+B) an earth leakage sensing coil
+C) the bimetallic strip
+D) a fuse wire inside the MCB
+ANS: A
+EXP: A short circuit current energises the magnetic coil, which trips the MCB almost instantly. The bimetallic (thermal) strip gives a time-delayed trip on sustained overload. Earth leakage sensing belongs to an RCCB.
+
+Q: A hydro plant has a discharge of 10 m³/s, a net head of 100 m and an overall efficiency of 80%. The electrical power output is about:
+A) 7.85 MW
+B) 78.5 MW
+C) 0.78 MW
+D) 9.81 MW
+ANS: A
+EXP: P = ρgQHη = 1000 × 9.81 × 10 × 100 × 0.8 W = 7.848 × 10⁶ W ≈ 7.85 MW. 9.81 MW is the hydraulic input before efficiency.
+
+Q: A unity negative-feedback system has open-loop transfer function G(s) = K/(s(s + 1)(s + 4)). The range of K for closed-loop stability and the frequency of sustained oscillation at the limiting value of K are:
+A) 0 < K < 20 and 2 rad/s
+B) 0 < K < 5 and √5 rad/s
+C) 0 < K < 20 and 4 rad/s
+D) 0 < K < 4 and 2 rad/s
+ANS: A
+EXP: The characteristic equation is s³ + 5s² + 4s + K = 0, stable for 0 < K < 5 × 4 = 20. At K = 20 the auxiliary equation 5s² + 20 = 0 gives ω = 2 rad/s.
+
+Q: An NPN transistor amplifier uses voltage-divider bias: a 12 V supply, 40 kΩ from the supply to the base, 10 kΩ from the base to ground, 2 kΩ from the supply to the collector and 1 kΩ from the emitter to ground. Take V_BE = 0.7 V, neglect base current and take I_C = I_E. The collector-emitter voltage is:
+A) 6.9 V
+B) 5.2 V
+C) 9.6 V
+D) 8.6 V
+ANS: A
+EXP: V_B = 12 × 10/50 = 2.4 V, V_E = 1.7 V and I_E = 1.7 mA. V_CE = 12 − 1.7 mA × (2 kΩ + 1 kΩ) = 12 − 5.1 = 6.9 V.
+
+Q: The function of the moderator in a nuclear reactor is to:
+A) absorb excess neutrons and control the chain reaction
+B) shield the operators from radiation
+C) transfer heat from the core to the steam generator
+D) slow down fast neutrons so that they can cause further fission
+ANS: D
+EXP: The moderator (heavy water, graphite or ordinary water) slows fast neutrons to thermal speeds. Control rods of cadmium or boron absorb neutrons to control the reaction, and the coolant removes heat.
+
+Q: A balanced three-phase load takes 34 A at 440 V (line values) and a power factor of 0.8. What is the power used?
+A) 35.9 kW
+B) 20.73 kW
+C) 25.91 kW
+D) 11.97 kW
+ANS: B
+EXP: P = √3 V I cos φ = 1.732 × 440 × 34 × 0.8 = 20.73 kW.
+
+Q: A balanced three-phase load takes 5 A at 415 V (line values) and a power factor of 0.75. What is the power used?
+A) 4.669 kW
+B) 3.594 kW
+C) 2.696 kW
+D) 1.556 kW
+ANS: C
+EXP: P = √3 V I cos φ = 1.732 × 415 × 5 × 0.75 = 2.696 kW.
+
+Q: A balanced three-phase load takes 32 A at 415 V (line values) and a power factor of 0.9. What is the power used?
+A) 11.95 kW
+B) 23 kW
+C) 20.7 kW
+D) 35.86 kW
+ANS: C
+EXP: P = √3 V I cos φ = 1.732 × 415 × 32 × 0.9 = 20.7 kW.
+
+Q: Kirchhoff's current law at a node is a direct consequence of the law of conservation of:
+A) energy
+B) magnetic flux
+C) momentum
+D) charge
+ANS: D
+EXP: Charge cannot accumulate at a junction, so the current entering a node equals the current leaving it. Kirchhoff's voltage law follows from conservation of energy.
+
+Q: The open-circuit test on a transformer gives the:
+A) copper loss
+B) iron loss
+C) leakage reactance only
+D) efficiency directly
+ANS: B
+EXP: The short-circuit test gives the copper loss.
+
+Q: The minimal sum-of-products form of F(A, B, C) = Σm(1, 3, 5, 6, 7), with A as the most significant bit, is:
+A) ABC + C′
+B) AC + B
+C) A + BC
+D) C + AB
+ANS: D
+EXP: Minterms 1, 3, 5 and 7 all have C = 1 and form the group C; minterms 6 and 7 form AB. So F = C + AB.
+
+Q: What is the synchronous speed of a 2-pole machine on a 60 Hz supply?
+A) 240 rpm
+B) 1,800 rpm
+C) 3,240 rpm
+D) 3,600 rpm
+ANS: D
+EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
+
+Q: The solution of y″ + 4y′ + 4y = 0 with y(0) = 1 and y′(0) = 0 is:
+A) (1 + 2t)e^(−2t)
+B) e^(−2t) cos 2t
+C) (1 + 2t)e^(−t)
+D) (1 + t)e^(−2t)
+ANS: A
+EXP: The auxiliary equation (m + 2)² = 0 has a repeated root −2, so y = (C₁ + C₂t)e^(−2t). y(0) = 1 gives C₁ = 1 and y′(0) = C₂ − 2 = 0 gives C₂ = 2.
+
+Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 87.35%
+C) 91.95%
+D) 94.05%
+ANS: D
+EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+
+Q: A DC shunt motor on a 250 V supply takes an armature current of 57 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 14.25 V
+B) 250 V
+C) 264.2 V
+D) 235.8 V
+ANS: D
+EXP: Eb = V − IaRa = 250 − 57 × 0.25 = 235.8 V.
+
+Q: A 4-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
+A) 45 rpm
+B) 1,455 rpm
+C) 1,500 rpm
+D) 1,545 rpm
+ANS: B
+EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,455 rpm.
+
+Q: The superposition theorem cannot be used directly to find:
+A) a branch current in a network containing several independent sources
+B) the power dissipated in a resistor
+C) the voltage across an element of a linear network
+D) the current in a branch of a linear bilateral network
+ANS: B
+EXP: Superposition needs a linear relationship. Power varies as I²R, so the powers due to each source cannot simply be added; find the total current first and then compute power.

@@ -91,3 +91,14 @@ have['AISSEE']['L6'] = 26; share('AISSEE', 'L6', 90, {(EN, k): v for k, v in {'S
 for c in ('UPPCS', 'MPSCRS'): have[c]['CS'] = 0; share(c, 'CS', 160, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper II: CSAT (reasoning and basic numeracy)')
 share('MPPSC', 'cs', 200, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper 2: General Aptitude')
 for c in ('REET', 'MAHATET', 'KTET'): share(c, CDP, 110, CD, sec='Child Development and Pedagogy'); share(c, MA, 115, SM, no=r'parabola|integral|derivative|\bsin\b|\bcos\b|matrix|vector|eigen|ellipse|region bounded'); share(c, 'SCI', 110, SCI, sec='Science (upper primary level)'); share(c, GA, 110, SST, sec='Social Studies (upper primary level)'); share(c, EN, 110, MIX['EN_SSC'])
+# state power companies
+HRD = r'matrix|eigen|probability|derivative|integral|differential eq|divergence of|Laplace|∫|residue|Z-transform|analytic function|region of convergence|is sampled|f\(z\)|velocity field'
+for c, el, ce, me in (('CSPC', 240, 160, 160), ('RVUNL', 180, 120, 120), ('WBSETCL', 180, 0, 0), ('MSETCL', 180, 0, 0), ('PSPCL', 60, 0, 0)):
+    for b, n in (('Electrical', el), ('Civil', ce), ('Mechanical', me)):
+        if n: have[c][b] = 0; share(c, b, n, {('Tech', b + ' engineering'): 1}, sec={'Civil': 'Civil Engineering', 'Electrical': 'Electrical Engineering', 'Mechanical': 'Mechanical Engineering'}[b], s='Engineering', tag='Mixed questions', minlv=(c == 'MSETCL'), no=HRD + ('|transfer function|root locus|Nyquist|Bode|chopper|inverter|per unit' if c == 'PSPCL' else ''))
+for c, r_, q_, e_, h_, a_ in (('CSPC', 45, 45, 30, 30, 60), ('RVUNL', 30, 30, 30, 30, 30), ('PSPCL', 45, 45, 0, 0, 45), ('WBSETCL', 45, 45, 60, 0, 0), ('MSETCL', 120, 60, 0, 0, 0)):
+    share(c, RS, r_, MIX['RS_SSC']); share(c, QA, q_, MIX['QA_EASY'] if c != 'MSETCL' else MIX['QA_BANK'])
+    if e_: share(c, EN, e_, MIX['EN_SSC'])
+    if h_: share(c, HI, h_, HG)
+    if a_: have[c]['GK'] = 0; share(c, 'GK', a_, GK, sec='General knowledge')
+for c in ('CSPC', 'RVUNL', 'PSPCL'): share(c, 'SCI', 30, SCI, sec='Everyday science')

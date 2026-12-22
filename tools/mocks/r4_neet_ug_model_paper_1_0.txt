@@ -1,44 +1,124 @@
 # NEET UG Model Paper 1: Physics (45)
 
-Q: A solid sphere and a thin ring are released from rest at the top of the same inclined plane and roll down without slipping. What is the ratio of the speed of the solid sphere to that of the ring at the bottom?
-A) √7 : √10
-B) √5 : √3
-C) 1 : 1
-D) √10 : √7
+Q: In uniform circular motion the acceleration points ________.
+A) towards the centre
+B) along the velocity
+C) zero
+D) outward
+ANS: A
+EXP: towards the centre. Centripetal.
+
+Q: Average power consumed by a pure inductor is ________.
+A) V_rms I_rms
+B) I²R
+C) maximum
+D) zero
 ANS: D
-EXP: For rolling without slipping from height h, v = √[2gh/(1 + K²/R²)]. Solid sphere: K²/R² = 2/5, so v = √(10gh/7). Ring: K²/R² = 1, so v = √(gh). Ratio = √(10/7) : 1 = √10 : √7.
+EXP: zero. cos 90° = 0.
 
 Q: If the speed of light c, the gravitational constant G and Planck's constant h are taken as fundamental quantities, mass is proportional to:
-A) (hc/G)^(1/2)
-B) (hG/c)^(1/2)
+A) (Gh/c³)^(1/2)
+B) (hc/G)^(1/2)
 C) hc/G
-D) (Gh/c³)^(1/2)
-ANS: A
+D) (hG/c)^(1/2)
+ANS: B
 EXP: Let M ∝ c^p G^q h^r with c: LT⁻¹, G: M⁻¹L³T⁻², h: ML²T⁻¹. Equating powers: M: −q + r = 1; L: p + 3q + 2r = 0; T: −p − 2q − r = 0. Adding the L and T equations gives q + r = 0, so q = −1/2, r = 1/2 and p = 1/2. Hence M ∝ (hc/G)^(1/2), the Planck mass.
 
-Q: The SI unit of electric potential difference is:
-A) Ohm
-B) Volt
-C) Coulomb
-D) Ampere
-ANS: B
-EXP: Potential difference is measured in volts.
+Q: A uniform disc of mass M and radius R rotates freely about its fixed central axis (perpendicular to its plane) with angular speed ω₀. Two small balls, each of mass M/4, are gently attached to the rim at opposite ends of a diameter. What fraction of the initial kinetic energy is lost?
+A) 1/2
+B) 2/3
+C) 1/3
+D) 1/4
+ANS: A
+EXP: I₁ = MR²/2. I₂ = MR²/2 + 2(M/4)R² = MR². Angular momentum is conserved: ω = ω₀/2. KE₂/KE₁ = (I₂ω²)/(I₁ω₀²) = (MR² × ω₀²/4)/(MR²ω₀²/2) = 1/2, so half the energy is lost.
 
-Q: 1 horsepower is about ________.
-A) 1000 W
-B) 746 W
-C) 500 W
-D) 100 W
+Q: What is the kinetic energy of a 2 kg body moving at 3 m/s?
+A) 6 J
+B) 9 J
+C) 3 J
+D) 18 J
 ANS: B
-EXP: 746 W. Unit of power.
+EXP: KE = ½mv² = ½ × 2 × 9 = 9 J.
 
-Q: If the kinetic energy of a body is doubled without changing its mass, its momentum becomes:
-A) 4 times
-B) √2 times
-C) 2 times
-D) half
+Q: Doping silicon with phosphorus makes it ________.
+A) p-type
+B) n-type
+C) an insulator
+D) intrinsic
 ANS: B
-EXP: p = √(2mK). Doubling K multiplies p by √2.
+EXP: n-type. P has 5 valence electrons.
+
+Q: Electric field lines never cross because ________.
+A) the field has one direction at each point
+B) charges repel
+C) they are curved
+D) field is zero there
+ANS: A
+EXP: the field has one direction at each point. Crossing would give two directions of E at one point.
+
+Q: Making a pendulum four times longer makes its period ________.
+A) half
+B) four times
+C) twice
+D) the same
+ANS: C
+EXP: twice. T ∝ √l.
+
+Q: A body starts with velocity 20 m/s and moves with uniform acceleration -2 m/s². What distance does it cover in 5 s?
+A) -50 m
+B) 75 m
+C) 85 m
+D) 100 m
+ANS: B
+EXP: s = ut + ½at² = 20×5 + ½×-2×5² = 75 m.
+
+Q: Which Maxwell equation expresses that there are no magnetic monopoles?
+A) ∇×B = μ₀J
+B) ∇·B = 0
+C) ∇×E = −∂B/∂t
+D) ∇·E = ρ/ε₀
+ANS: B
+EXP: Zero divergence of B means magnetic field lines have no sources.
+
+Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
+A) Four times
+B) Twice
+C) Half
+D) Sixteen times
+ANS: B
+EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
+
+Q: The moment of inertia of a thin ring of mass M and radius R about the axis through its centre, perpendicular to its plane, is:
+A) MR²/2
+B) 2MR²/5
+C) MR²/4
+D) MR²
+ANS: D
+EXP: All the mass of a ring is at distance R from the axis, so I = MR².
+
+Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 3000 K emit most strongly?
+A) 483 nm
+B) 966 nm
+C) 1066 nm
+D) 1932 nm
+ANS: B
+EXP: λmax = b/T = 2.898 × 10⁻³ / 3000 m ≈ 966 nm.
+
+Q: Resistors of 6 Ω, 3 Ω and 2 Ω are connected in parallel. What is the equivalent resistance?
+A) 3.67 Ω
+B) 11 Ω
+C) 2 Ω
+D) 1 Ω
+ANS: D
+EXP: 1/R = 1/6 + 1/3 + 1/2, so R = 1 Ω.
+
+Q: A proton and an electron with the same momentum have ________.
+A) the electron longer
+B) the proton longer
+C) no wavelength
+D) equal wavelengths
+ANS: D
+EXP: equal wavelengths. λ depends only on p.
 
 Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
 A) 0.01
@@ -48,101 +128,13 @@ D) 100
 ANS: B
 EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
 
-Q: For a given launch speed, the horizontal range of a projectile on level ground is greatest at an angle of:
-A) 30°
-B) 45°
-C) 60°
-D) 90°
+Q: Shear modulus is also called ________.
+A) Poisson’s ratio
+B) modulus of rigidity
+C) bulk modulus
+D) Young’s modulus
 ANS: B
-EXP: R = u² sin 2θ / g is greatest when sin 2θ = 1, i.e. θ = 45°.
-
-Q: Gauss's law relates the electric flux through a closed surface to:
-A) the surface area only
-B) the charge enclosed divided by ε₀
-C) the current through the surface
-D) the magnetic field inside
-ANS: B
-EXP: Φ = Q_enclosed/ε₀.
-
-Q: What is the efficiency of a Carnot engine working between 400 K and 300 K?
-A) 12.5%
-B) 25%
-C) 35%
-D) 75%
-ANS: B
-EXP: η = 1 − T₂/T₁ = 1 − 300/400 = 25%.
-
-Q: During melting the temperature ________.
-A) rises
-B) stays constant
-C) falls
-D) fluctuates
-ANS: B
-EXP: stays constant. Heat goes into latent heat.
-
-Q: Two parallel wires with currents in the same direction ________.
-A) twist
-B) do not interact
-C) repel
-D) attract
-ANS: D
-EXP: attract. Like currents attract.
-
-Q: The peak value of an AC voltage is 220√2 V. Its rms value is:
-A) 220 V
-B) 440 V
-C) 110 V
-D) 220√2 V
-ANS: A
-EXP: V_rms = V_peak/√2 = 220 V.
-
-Q: Longest wavelength in the Lyman series comes from ________.
-A) n = 2 → 1
-B) n = ∞ → 1
-C) n = 3 → 1
-D) n = 3 → 2
-ANS: A
-EXP: n = 2 → 1. Smallest energy gap.
-
-Q: Doping silicon with boron makes it ________.
-A) n-type
-B) p-type
-C) intrinsic
-D) metallic
-ANS: B
-EXP: p-type. B has 3 valence electrons.
-
-Q: Halving the plate separation makes C ________.
-A) four times
-B) half
-C) double
-D) unchanged
-ANS: C
-EXP: double. C ∝ 1/d.
-
-Q: Power of a lens of focal length 50 cm is ________.
-A) +0.5 D
-B) +2 D
-C) +50 D
-D) −2 D
-ANS: B
-EXP: +2 D. P = 1/0.5 m.
-
-Q: Total energy in SHM is ________.
-A) ½mv
-B) kA²
-C) ½kA²
-D) ½kA
-ANS: C
-EXP: ½kA². Constant.
-
-Q: What is the kinetic energy of a body of mass 0.5 kg moving at 20 m/s?
-A) 100 J
-B) 110 J
-C) 50 J
-D) 200 J
-ANS: A
-EXP: KE = ½mv² = ½ × 0.5 × 20² = 100 J.
+EXP: modulus of rigidity. G.
 
 Q: If the distance between two masses is doubled, the gravitational force between them becomes what?
 A) Double
@@ -152,210 +144,218 @@ D) One-fourth
 ANS: D
 EXP: F ∝ 1/r², so doubling r makes F one-fourth.
 
-Q: For a simple harmonic oscillator, if the amplitude is doubled, the total energy becomes:
-A) double
-B) half
-C) the same
-D) four times
-ANS: D
-EXP: E = (1/2)kA², so doubling A multiplies E by 4.
-
-Q: A wire is stretched uniformly to twice its length (its volume stays constant). Its resistance becomes:
-A) twice
-B) four times
-C) half
-D) unchanged
+Q: What is the time period of a simple pendulum of length 4 m? (g = 9.8 m/s², π = 3.14)
+A) 2.01 s
+B) 4.01 s
+C) 4.51 s
+D) 8.02 s
 ANS: B
-EXP: R = ρL/A. Length doubles and area halves, so R × 2 × 2 = 4R.
+EXP: T = 2π√(L/g) = 2 × 3.14 × √(4/9.8) ≈ 4.01 s.
 
-Q: The value of g at the centre of the Earth is what?
-A) Maximum
-B) 9.8 m/s²
-C) 4.9 m/s²
-D) Zero
+Q: Visible light lies roughly between ________.
+A) 1 mm and 1 m
+B) 0.01 and 1 nm
+C) 1 and 10 nm
+D) 400 and 700 nm
 ANS: D
-EXP: At the centre the pulls from all sides cancel, so g = 0.
+EXP: 400 and 700 nm. Violet to red.
 
-Q: Control rods are made of ________.
-A) cadmium or boron
-B) uranium
-C) graphite
-D) water
-ANS: A
-EXP: cadmium or boron. They absorb neutrons.
-
-Q: A wave has frequency 50 Hz and wavelength 2 m. Its speed is:
-A) 25 m/s
-B) 52 m/s
-C) 100 m/s
-D) 200 m/s
-ANS: C
-EXP: Wave speed v = fλ = 50×2 = 100 m/s.
-
-Q: At the magnetic poles the dip angle is ________.
-A) 0°
-B) 45°
-C) 90°
-D) 180°
-ANS: C
-EXP: 90°. Field is vertical there.
-
-Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
-A) Twice
-B) Half
-C) Sixteen times
-D) Four times
-ANS: A
-EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
-
-Q: Resistors of 4 Ω, 4 Ω and 2 Ω are connected in parallel. What is the equivalent resistance?
-A) 2 Ω
-B) 10 Ω
-C) 1 Ω
-D) 3.33 Ω
-ANS: C
-EXP: 1/R = 1/4 + 1/4 + 1/2, so R = 1 Ω.
-
-Q: Detergents help cleaning because they ________.
-A) lower surface tension
-B) raise surface tension
-C) heat water
-D) raise viscosity
-ANS: A
-EXP: lower surface tension. Water wets better.
-
-Q: Young’s modulus is ________.
-A) shear stress / strain
-B) pressure / volume strain
-C) strain / stress
-D) tensile stress / tensile strain
-ANS: D
-EXP: tensile stress / tensile strain. For stretching.
-
-Q: For a solid sphere rolling without slipping, the fraction of its total kinetic energy that is rotational is:
-A) 2/5
-B) 5/7
-C) 1/2
-D) 2/7
-ANS: D
-EXP: KE_rot = (1/5)mv² and KE_total = (7/10)mv², so the fraction is 2/7.
-
-Q: Speed of a wave on a string is ________.
-A) Tμ
-B) √(T/μ)
-C) √(μ/T)
-D) T/μ
+Q: Two point charges of 2 μC and 2 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 4 × 10⁻³ N
+B) 36 × 10⁻³ N
+C) 360 × 10⁻³ N
+D) 45 × 10⁻³ N
 ANS: B
-EXP: √(T/μ). Tension and mass per length.
-
-Q: Energy stored in an inductor is ________.
-A) ½LI
-B) LI²
-C) L²I/2
-D) ½LI²
-ANS: D
-EXP: ½LI². Like ½mv².
-
-Q: A car from rest at 2 m/s² for 5 s reaches ________.
-A) 2.5 m/s
-B) 7 m/s
-C) 10 m/s
-D) 25 m/s
-ANS: C
-EXP: 10 m/s. v = at.
-
-Q: de Broglie wavelength is ________.
-A) h/E
-B) hp
-C) h/p
-D) p/h
-ANS: C
-EXP: h/p. λ = h/mv.
+EXP: F = kq₁q₂/r² = 9×10⁹ × 2×10⁻⁶ × 2×10⁻⁶ / 1² = 36 × 10⁻³ N.
 
 Q: The output of a NAND gate when both inputs are 1 is:
-A) 1
-B) 0
-C) Same as input
+A) Same as input
+B) 1
+C) 0
 D) Undefined
-ANS: B
+ANS: C
 EXP: AND gives 1; NAND inverts it to 0.
 
-Q: A plano-convex lens of refractive index 1.5 has a curved surface of radius of curvature 20 cm. Its plane surface is silvered. The system behaves as:
-A) a concave mirror of focal length 40 cm
-B) a concave mirror of focal length 20 cm
-C) a concave mirror of focal length 20/3 cm (≈ 6.67 cm)
-D) a convex mirror of focal length 20 cm
+Q: Two trains approach each other at 40 and 60 km/h. Relative speed is ________.
+A) 20 km/h
+B) 50 km/h
+C) 100 km/h
+D) 2400 km/h
+ANS: C
+EXP: 100 km/h. Speeds add.
+
+Q: Doing Young’s experiment in water makes fringes ________.
+A) vanish
+B) narrower
+C) wider
+D) unchanged
 ANS: B
-EXP: Focal length of the lens: 1/f = (μ − 1)/R = 0.5/20, so f = 40 cm. Light passes through the lens twice and reflects once at the plane mirror (focal length infinite), so the power is P = 2/f + 0 = 2/40, giving an equivalent concave mirror of focal length 20 cm (equal to R/[2(μ − 1)]).
+EXP: narrower. λ in water is λ/n.
 
 Q: A lens has a power of +2 D. It is a:
 A) Concave lens of focal length 2 m
-B) Convex lens of focal length 50 cm
-C) Concave lens of focal length 50 cm
-D) Convex lens of focal length 2 m
-ANS: B
+B) Concave lens of focal length 50 cm
+C) Convex lens of focal length 2 m
+D) Convex lens of focal length 50 cm
+ANS: D
 EXP: f = 1/P = 1/2 m = 50 cm. Positive power means a converging (convex) lens.
 
-Q: Range of a projectile is greatest at ________.
-A) 30°
-B) 45°
-C) 60°
-D) 90°
+Q: Number of spectral lines when electrons fall from n = 4 to n = 1 (all routes) is ________.
+A) 3
+B) 4
+C) 6
+D) 10
+ANS: C
+EXP: 6. n(n − 1)/2 = 6.
+
+Q: Cyclotron frequency depends on ________.
+A) radius
+B) q, B and m only
+C) speed
+D) energy
 ANS: B
-EXP: 45°. sin 2θ = 1.
+EXP: q, B and m only. ν = qB/2πm.
 
-Q: A body moves in a circle of radius 1 m, completing one revolution every 2 s. What is its centripetal acceleration? (π ≈ 3.14)
-A) 1.57 m/s²
-B) 3.14 m/s²
-C) 9.86 m/s²
-D) 19.72 m/s²
+Q: Terminal velocity of a sphere is proportional to ________.
+A) r
+B) 1/r
+C) r²
+D) r³
 ANS: C
-EXP: a = 4π²r/T² = 4 × 3.14² × 1/2² ≈ 9.86 m/s².
+EXP: r². v_t = 2r²(ρ − σ)g/9η.
 
-Q: Two point charges of 2 μC and 2 μC are 3 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
-A) 40 × 10⁻³ N
-B) 0.44 × 10⁻³ N
-C) 12 × 10⁻³ N
-D) 4 × 10⁻³ N
+Q: In a series circuit, which quantity is the same through every resistor?
+A) Potential difference
+B) Resistance
+C) Current
+D) Power
+ANS: C
+EXP: The same current flows through all components in a series circuit.
+
+Q: Energy in the Sun comes from ________.
+A) burning gas
+B) fission of uranium
+C) radioactive decay
+D) fusion of hydrogen into helium
 ANS: D
-EXP: F = kq₁q₂/r² = 9×10⁹ × 2×10⁻⁶ × 2×10⁻⁶ / 3² = 4 × 10⁻³ N.
+EXP: fusion of hydrogen into helium. Proton–proton cycle.
 
-Q: A door is easiest to open by pushing ________.
-A) anywhere equally
-B) at the centre
-C) far from the hinge
-D) at the hinge
+Q: Heat from the Sun reaches us by ________.
+A) convection
+B) conduction
+C) radiation
+D) all three
 ANS: C
-EXP: far from the hinge. Larger r, larger torque.
+EXP: radiation. No medium needed.
 
-Q: The entropy of an isolated system in a spontaneous process:
-A) stays zero
-B) becomes negative
-C) increases
-D) decreases
-ANS: C
-EXP: Second law of thermodynamics.
-
-Q: Displacement current exists between capacitor plates while ________.
-A) it is fully charged
-B) the capacitor charges
-C) there is a dielectric only
-D) never
+Q: What is the kinetic energy of a body of mass 2 kg moving at 10 m/s?
+A) 200 J
+B) 100 J
+C) 110 J
+D) 50 J
 ANS: B
-EXP: the capacitor charges. Needs a changing electric flux.
+EXP: KE = ½mv² = ½ × 2 × 10² = 100 J.
 
-Q: The far field of a dipole falls off as ________.
-A) 1/r
-B) 1/r²
-C) 1/r⁴
-D) 1/r³
+Q: Polarisation of light shows that light is a:
+A) longitudinal wave
+B) transverse wave
+C) stream of particles only
+D) sound wave
+ANS: B
+EXP: Only transverse waves can be polarised.
+
+Q: Distance between two consecutive nodes is ________.
+A) λ/4
+B) λ/2
+C) 2λ
+D) λ
+ANS: B
+EXP: λ/2. Standing wave.
+
+Q: Potential energy of +1 μC and +1 μC 0.1 m apart is ________.
+A) 0.09 J
+B) −0.09 J
+C) 9 × 10⁻³ J
+D) 0.9 J
+ANS: A
+EXP: 0.09 J. U = kq₁q₂/r = 9 × 10⁹ × 10⁻¹² / 0.1 = 0.09 J.
+
+Q: A prism disperses white light because ________.
+A) n is the same for all
+B) light diffracts
+C) light reflects
+D) n depends on wavelength
 ANS: D
-EXP: 1/r³. Dipole fields fall faster than a point charge’s 1/r².
+EXP: n depends on wavelength. Violet bends most.
 
-Q: λ = 500 nm, D = 1 m, d = 0.5 mm. β is ________.
-A) 0.1 mm
-B) 0.5 mm
-C) 1 mm
-D) 10 mm
+Q: Peak emf of an AC generator is ________.
+A) NBω
+B) BAω
+C) NBA/ω
+D) NBAω
+ANS: D
+EXP: NBAω. ε = NBAω sin ωt.
+
+Q: A Carnot cycle has two isothermal and two ________.
+A) adiabatic steps
+B) isobaric steps
+C) cyclic steps
+D) isochoric steps
+ANS: A
+EXP: adiabatic steps. Reversible cycle.
+
+Q: Rolling down the same slope, which arrives first?
+A) hollow cylinder
+B) ring
+C) solid sphere
+D) all together
 ANS: C
-EXP: 1 mm. 500 × 10⁻⁹ × 1/0.5 × 10⁻³.
+EXP: solid sphere. Smallest k²/R².
+
+Q: A radioactive sample has a half-life of 10 days. What fraction remains after 40 days?
+A) 1/8
+B) 1/4
+C) 1/32
+D) 1/16
+ANS: D
+EXP: 40/10 = 4 half-lives: (1/2)^4 = 1/16.
+
+Q: Diamagnetic materials have susceptibility that is ________.
+A) very large
+B) small and positive
+C) zero
+D) small and negative
+ANS: D
+EXP: small and negative. They are weakly repelled.
+
+Q: A cricketer lowers his hands while catching to ________.
+A) reduce momentum change
+B) look stylish
+C) increase the time and reduce force
+D) increase force
+ANS: C
+EXP: increase the time and reduce force. Same Δp over longer time.
+
+Q: What is the kinetic energy of a 0.5 kg object moving at 20 m/s?
+A) 110 J
+B) 10 J
+C) 200 J
+D) 100 J
+ANS: D
+EXP: KE = ½mv² = 100 J.
+
+Q: Net work done on a body equals its change in ________.
+A) kinetic energy
+B) mass
+C) momentum
+D) potential energy
+ANS: A
+EXP: kinetic energy. Work–energy theorem.
+
+Q: What is the moment of inertia of a disc of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
+A) 0.5 kg m²
+B) 0.25 kg m²
+C) 0.35 kg m²
+D) 1.5 kg m²
+ANS: B
+EXP: I = 1/2 MR² = 1/2 × 2 × 0.5² = 0.25 kg m².

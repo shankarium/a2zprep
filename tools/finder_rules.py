@@ -195,3 +195,6 @@ COURSES = [('pcm', '12th with Physics and Maths', '12'), ('pcb', '12th with Biol
 # Teacher exams from the December 2026 gap release (rows kept in tools/teacher_exams.py)
 from teacher_exams import ROUTES as _TCH_ROUTES
 ROUTES += _TCH_ROUTES
+
+from state_psu import ROUTES as _PSU_ROUTES
+ROUTES += _PSU_ROUTES

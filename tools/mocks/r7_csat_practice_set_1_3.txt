@@ -1,100 +1,36 @@
 # CSAT Practice Set 1: Basic numeracy (30)
 
-Q: A box has 20 bulbs, of which 4 are defective. One bulb is picked at random. What is the probability that it works?
-A) 1/5
-B) 4/5
-C) 3/4
-D) 16/25
-ANS: B
-EXP: 16 good bulbs out of 20 = 4/5.
-
-Q: The ratio of A to B is 4 : 5 and B to C is 10 : 3. What is A : C?
-A) 3 : 8
-B) 8 : 3
-C) 4 : 3
-D) 2 : 1
-ANS: B
-EXP: A : B = 8 : 10 and B : C = 10 : 3, so A : C = 8 : 3.
-
-Q: The average weight of 15 persons rises by 1.5 kg when a new person replaces one who weighs 65 kg. What is the weight of the new person?
-A) 66.5 kg
-B) 82.5 kg
-C) 87.5 kg
-D) 92.5 kg
+Q: The LCM of 4, 6 and 8 is:
+A) 12
+B) 16
+C) 24
+D) 48
 ANS: C
-EXP: The total rises by 15 × 1.5 = 22.5 kg. New person = 65 + 22.5 = 87.5 kg.
+EXP: 24 is the smallest number divisible by 4, 6 and 8.
 
-Q: How many prime numbers are there between 1 and 20?
-A) 7
-B) 8
-C) 9
-D) 10
+Q: Two different numbers are chosen at random from the integers 1 to 20. What is the probability that their sum is even?
+A) 9/20
+B) 9/19
+C) 10/19
+D) 1/2
 ANS: B
-EXP: The primes are 2, 3, 5, 7, 11, 13, 17 and 19, which makes 8. The number 1 is neither prime nor composite.
+EXP: The sum is even when both numbers are even or both are odd. There are 10 even and 10 odd numbers, so favourable pairs = C(10,2) + C(10,2) = 45 + 45 = 90. Total pairs = C(20,2) = 190. Probability = 90/190 = 9/19.
 
-Q: In what ratio must a 20% acid solution be mixed with a 50% acid solution to get a 30% solution?
-A) 2 : 1
-B) 1 : 2
-C) 20 : 50
-D) 3 : 1
-ANS: A
-EXP: By alligation: (50 − 30) : (30 − 20) = 20 : 10 = 2 : 1.
-
-Q: The present ages of A and B are in the ratio 3 : 5. After 10 years, the ratio will be 5 : 7. What is A's present age in years?
-A) 10
-B) 15
-C) 20
-D) 25
+Q: An article marked at ₹2000 is sold at a discount of 10%, still giving a profit of 20%. What is its cost price?
+A) ₹1400
+B) ₹1500
+C) ₹1550
+D) ₹1800
 ANS: B
-EXP: Let the ages be 3k and 5k. Then (3k + 10) : (5k + 10) = 5 : 7, so 7(3k + 10) = 5(5k + 10), which gives 21k + 70 = 25k + 50 and k = 5. A is 3 × 5 = 15 years old (and B is 25).
+EXP: SP = 2000 × 90/100 = ₹1800; CP = SP × 100/120 = ₹1500.
 
-Q: The curved surface area of a cylinder is 440 cm² and its height is 10 cm. What is its volume? (Take π = 22/7)
-A) 770 cm³
-B) 1,400 cm³
-C) 1,540 cm³
-D) 3,080 cm³
-ANS: C
-EXP: CSA = 2πrh: 2 × 22/7 × r × 10 = 440 gives r = 7 cm. Volume = πr²h = 22/7 × 49 × 10 = 1,540 cm³.
-
-Q: A train 270 m long runs at 72 km/h. How long will it take to cross a platform 130 m long?
-A) 18 seconds
-B) 20 seconds
-C) 24 seconds
-D) 26 seconds
-ANS: B
-EXP: Speed = 72 × 5/18 = 20 m/s. Distance = 400 m. Time = 20 seconds.
-
-Q: What sum earns ₹1,200 as simple interest in 4 years at 5% a year?
-A) ₹4,800
-B) ₹5,000
-C) ₹6,000
-D) ₹6,400
-ANS: C
-EXP: P = SI × 100 / (R × T) = 1,200 × 100 / 20 = ₹6,000.
-
-Q: A circular park has a radius of 21 m. A path 3.5 m wide runs all around it on the outside. What is the area of the path? (Use π = 22/7)
-A) 385 m²
-B) 462 m²
-C) 500.5 m²
-D) 539 m²
-ANS: C
-EXP: Outer radius = 21 + 3.5 = 24.5 m. Area of path = π(R² − r²) = 22/7 × (24.5² − 21²) = 22/7 × (24.5 + 21)(24.5 − 21) = 22/7 × 45.5 × 3.5 = 500.5 m².
-
-Q: A fruit seller buys bananas at 6 for ₹10 and sells them at 4 for ₹10. What is his gain percentage?
-A) 50%
-B) 25%
-C) 40%
-D) 33⅓%
-ANS: A
-EXP: CP of one banana = 10/6 = ₹5/3; SP of one banana = 10/4 = ₹5/2. Gain = 5/2 − 5/3 = ₹5/6 per banana. Gain% = (5/6) ÷ (5/3) × 100 = 50%.
-
-Q: A invests ₹5000 for 12 months and B invests ₹7500 for 8 months. Out of a profit of ₹5000, what is A's share?
-A) ₹2500
-B) ₹2501
-C) ₹2503
-D) ₹2750
-ANS: A
-EXP: Ratio = 5000×12 : 7500×8 = 1 : 1; A gets 1/2 × 5000 = ₹2500.
+Q: In what ratio must rice at ₹40/kg be mixed with rice at ₹25/kg to get a mixture worth ₹30/kg?
+A) 15 : 30
+B) 2 : 2
+C) 2 : 1
+D) 1 : 2
+ANS: D
+EXP: By alligation: (30 − 25) : (40 − 30) = 1 : 2.
 
 Q: A grocer mixes two varieties of rice costing ₹40 per kg and ₹55 per kg in the ratio 2 : 3 and sells the mixture at ₹60 per kg. What is his profit per cent, approximately?
 A) 9.1%
@@ -104,61 +40,45 @@ D) 25%
 ANS: C
 EXP: Cost of 5 kg = 2 × 40 + 3 × 55 = ₹245, so the cost price is ₹49 per kg. Profit per kg = 60 − 49 = ₹11. Profit % = 11/49 × 100 ≈ 22.4%.
 
-Q: What is the effective rate of interest for 2 years at 12% a year compounded annually?
-A) 24%
-B) 25%
-C) 25.44%
-D) 26.44%
+Q: The average of 10 numbers is 42. If 72 is added, what is the new average?
+A) 41.73
+B) 44.73
+C) 46.73
+D) 57
+ANS: B
+EXP: New total = 10 × 42 + 72 = 492; average = 492/11 = 44.73.
+
+Q: Gopal is 2 times as old as Neha. The sum of their ages after 10 years will be 50 years. How old is Neha now?
+A) 10 years
+B) 12 years
+C) 14 years
+D) 20 years
+ANS: A
+EXP: Present sum = 50 − 20 = 30. Neha is 1 part out of 3: 30 ÷ 3 = 10 years.
+
+Q: How many factors does 540 have?
+A) 6
+B) 22
+C) 24
+D) 26
 ANS: C
-EXP: Effective rate = 2R + R²/100 = 24 + 1.44 = 25.44%.
+EXP: 540 = 2^2 × 3^3 × 5^1. Number of factors = (2+1)(3+1)(1+1) = 24.
 
-Q: An item is sold at a loss of 10%. If it had been sold for ₹72 more, there would have been a profit of 15%. What is the cost price?
-A) ₹248
-B) ₹288
-C) ₹348
-D) ₹480
-ANS: B
-EXP: The difference is 10 + 15 = 25% of the cost price = ₹72. Cost price = ₹288.
-
-Q: What is the mean proportional between 16 and 49?
-A) 24
-B) 28
-C) 32
-D) 65
-ANS: B
-EXP: √(16 × 49) = 4 × 7 = 28.
-
-Q: The simple interest on ₹2,000 at 5% per year for 3 years is:
-A) ₹200
-B) ₹300
-C) ₹350
-D) ₹500
-ANS: B
-EXP: 2,000 × 5 × 3 / 100 = ₹300.
-
-Q: The price of rice rises by 25%. By what per cent should a family cut its use so that the spending on rice does not change?
-A) 33 1/3%
-B) 20%
-C) 25%
-D) 17%
-ANS: B
-EXP: Cut = 25 ÷ (100 + 25) × 100 = 20%.
-
-Q: Simplify: 64 × 3 ÷ 8 + 45 − √625
-A) 40
-B) 44
-C) 48
-D) 54
-ANS: B
-EXP: Follow BODMAS. √625 = 25. 64 × 3 = 192, ÷ 8 = 24. Then 24 + 45 − 25 = 44.
-
-Q: A train 150 m long running at 54 km/h overtakes another train 100 m long running at 36 km/h on a parallel track in the same direction. How long does it take to pass the slower train completely?
-A) 10 seconds
-B) 25 seconds
-C) 50 seconds
-D) 90 seconds
+Q: What is the ratio of 2 hours to 30 minutes?
+A) 1 : 15
+B) 2 : 30
+C) 4 : 1
+D) 1 : 4
 ANS: C
-EXP: Relative speed in the same direction = 54 − 36 = 18 km/h = 18 × 5/18 = 5 m/s. Distance to be covered = sum of lengths = 150 + 100 = 250 m. Time = 250/5 = 50 seconds.
+EXP: 2 hours = 120 minutes; 120 : 30 = 4 : 1.
+
+Q: What is the total surface area of a cube of side 12 cm?
+A) 576 cm²
+B) 864 cm²
+C) 876 cm²
+D) 1728 cm²
+ANS: B
+EXP: TSA = 6a² = 6 × 12² = 864 cm².
 
 Q: The average of 11 results is 60. The average of the first six is 58 and the average of the last six is 63. What is the sixth result?
 A) 62
@@ -168,13 +88,53 @@ D) 68
 ANS: C
 EXP: The sixth result is counted in both groups: 6 x 58 + 6 x 63 - 11 x 60 = 348 + 378 - 660 = 66.
 
-Q: A 60-litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio of milk to water 1 : 2?
-A) 20 litres
-B) 40 litres
-C) 60 litres
-D) 80 litres
+Q: ₹1280 is divided between A and B in the ratio 7 : 9. What is B's share?
+A) ₹560
+B) ₹640
+C) ₹720
+D) ₹780
 ANS: C
-EXP: Milk = 40 L and water = 20 L. For milk : water = 1 : 2 with 40 L of milk, water must be 80 L. Water to be added = 80 − 20 = 60 litres.
+EXP: B's share = 9/16 × 1280 = ₹720.
+
+Q: The present ages of A and B are in the ratio 3 : 5. After 10 years, the ratio will be 5 : 7. What is A's present age in years?
+A) 10
+B) 15
+C) 20
+D) 25
+ANS: B
+EXP: Let the ages be 3k and 5k. Then (3k + 10) : (5k + 10) = 5 : 7, so 7(3k + 10) = 5(5k + 10), which gives 21k + 70 = 25k + 50 and k = 5. A is 3 × 5 = 15 years old (and B is 25).
+
+Q: Walking at 6 km/h, a student reaches school 20 minutes late. At 9 km/h, he is 10 minutes early. How far is the school?
+A) 6 km
+B) 9 km
+C) 12 km
+D) 15 km
+ANS: B
+EXP: Time difference = 30 min = 1/2 h. d/6 − d/9 = 1/2 → (3d − 2d)/18 = 1/2 → d = 9 km.
+
+Q: At what time will a sum double itself at 25% simple interest per annum?
+A) 2 years
+B) 4 years
+C) 6 years
+D) 8 years
+ANS: B
+EXP: To double, SI = P, so T = 100/R = 100/25 = 4 years.
+
+Q: A train 200 m long crosses a platform 300 m long in 25 seconds. What is the speed of the train in km/h?
+A) 48
+B) 60
+C) 72
+D) 80
+ANS: C
+EXP: Distance covered = train + platform = 500 m. Speed = 500/25 = 20 m/s = 20 × 18/5 = 72 km/h.
+
+Q: A circular park has a radius of 21 m. A path 3.5 m wide runs all around it on the outside. What is the area of the path? (Use π = 22/7)
+A) 385 m²
+B) 462 m²
+C) 500.5 m²
+D) 539 m²
+ANS: C
+EXP: Outer radius = 21 + 3.5 = 24.5 m. Area of path = π(R² − r²) = 22/7 × (24.5² − 21²) = 22/7 × (24.5 + 21)(24.5 − 21) = 22/7 × 45.5 × 3.5 = 500.5 m².
 
 Q: In a college, 60% of the students are boys. 30% of the boys and 45% of the girls chose French as an elective. What percentage of the students who chose French are girls?
 A) 40%
@@ -184,58 +144,98 @@ D) 55%
 ANS: C
 EXP: Take 100 students: 60 boys and 40 girls. French: 0.3 x 60 = 18 boys and 0.45 x 40 = 18 girls. Girls form 18/36 = 50% of French learners.
 
-Q: In what ratio must water be mixed with milk costing ₹60 per litre so that the mixture is worth ₹50 per litre?
-A) 1 : 6
-B) 5 : 1
-C) 1 : 5
-D) 2 : 5
+Q: A can finish a piece of work in 16 days and B in 24 days. They work together for 4 days, after which A leaves. In how many more days will B finish the remaining work?
+A) 10
+B) 12
+C) 14
+D) 16
 ANS: C
-EXP: Water costs ₹0. Water : milk = (60 − 50) : (50 − 0) = 10 : 50 = 1 : 5.
+EXP: Together they do 1/16 + 1/24 = 5/48 of the work per day, so in 4 days they finish 20/48 = 5/12. The remaining 7/12 takes B (7/12) × 24 = 14 days.
 
-Q: The average marks of 30 students are 60. Ten more students with average marks of 80 join. What is the new average?
-A) 62
-B) 65
-C) 68
-D) 70
+Q: ₹2,520 is divided among Kiran, Gopal and Neha in the ratio 1 : 2 : 3. How much more does Neha get than Kiran?
+A) ₹420
+B) ₹840
+C) ₹940
+D) ₹1,260
 ANS: B
-EXP: (1,800 + 800)/40 = 65.
+EXP: One part = 2,520 ÷ 6 = ₹420. The difference is 3 − 1 = 2 parts = ₹840.
 
-Q: The ages of A and B are in the ratio 3 : 4, and B is 6 years older than A. What will be the ratio of their ages after 8 years?
-A) 13 : 16
-B) 13 : 18
-C) 3 : 4
-D) 14 : 16
+Q: What is the value of 1.2 × 0.25 ÷ 0.06?
+A) 0.05
+B) 0.5
+C) 5
+D) 50
+ANS: C
+EXP: 1.2 × 0.25 = 0.3, and 0.3 ÷ 0.06 = 30 ÷ 6 = 5.
+
+Q: A invests ₹12000 for 12 months and B invests ₹8000 for 8 months. Out of a profit of ₹9000, what is A's share?
+A) ₹2769.23
+B) ₹4500
+C) ₹6230.77
+D) ₹6480.77
+ANS: C
+EXP: Ratio = 12000×12 : 8000×8 = 9 : 4; A gets 9/13 × 9000 = ₹6230.77.
+
+Q: Find the value of (1.25³ − 0.75³) ÷ (1.25² + 1.25 × 0.75 + 0.75²).
+A) 0.25
+B) 0.5
+C) 1.25
+D) 2
+ANS: B
+EXP: Use a³ − b³ = (a − b)(a² + ab + b²). Dividing by (a² + ab + b²) leaves a − b = 1.25 − 0.75 = 0.5.
+
+Q: What is the difference between the compound interest (compounded annually) and the simple interest on ₹10,000 for 2 years at 10% per annum?
+A) ₹50
+B) ₹100
+C) ₹200
+D) ₹210
+ANS: B
+EXP: CI = 10,000 × 1.1² − 10,000 = ₹2,100 and SI = 10,000 × 10 × 2 ÷ 100 = ₹2,000. The difference is ₹100 (also P × (r/100)² = 10,000 × 0.01).
+
+Q: A trader buys an article for ₹1,250. At what price should it be marked so that after a discount of 20% there is still a profit of 26%?
+A) ₹1,575
+B) ₹1,825
+C) ₹1968.75
+D) ₹2008.75
+ANS: C
+EXP: Selling price = 1,250 × 126/100 = ₹1,575. Marked price = 1,575 × 100/80 = ₹1968.75.
+
+Q: The ages of A and B are in the ratio 2 : 4, and B is 16 years older than A. What will be the ratio of their ages after 6 years?
+A) 11 : 21
+B) 12 : 19
+C) 11 : 19
+D) 2 : 4
+ANS: C
+EXP: One ratio part = 16 ÷ 2 = 8, so ages are 16 and 32; after 6 years: 22 : 38 = 11 : 19.
+
+Q: A 60-litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio of milk to water 1 : 2?
+A) 20 litres
+B) 40 litres
+C) 60 litres
+D) 80 litres
+ANS: C
+EXP: Milk = 40 L and water = 20 L. For milk : water = 1 : 2 with 40 L of milk, water must be 80 L. Water to be added = 80 − 20 = 60 litres.
+
+Q: Find the smallest number that leaves the remainder 5 when divided by 16, 24 and 36.
+A) 139
+B) 144
+C) 149
+D) 293
+ANS: C
+EXP: LCM of 16, 24 and 36 is 144. Add the common remainder: 144 + 5 = 149.
+
+Q: In what ratio must a 30% acid solution be mixed with a 60% acid solution to get a 40% solution?
+A) 2 : 1
+B) 30 : 60
+C) 1 : 2
+D) 3 : 1
 ANS: A
-EXP: One ratio part = 6 ÷ 1 = 6, so ages are 18 and 24; after 8 years: 26 : 32 = 13 : 16.
+EXP: By alligation: (60 − 40) : (40 − 30) = 20 : 10 = 2 : 1.
 
-Q: What should come in place of the question mark? 75% of 640 + 30% of 620 = ?
-A) 646
-B) 666
-C) 681
-D) 690
-ANS: B
-EXP: 75% of 640 = 480 and 30% of 620 = 186. Total = 666.
-
-Q: What is the smallest number that leaves a remainder of 5 when divided by 15, 18 and 30?
-A) 90
-B) 95
-C) 110
-D) 185
-ANS: B
-EXP: LCM of 15, 18, 30 = 90; add the remainder: 95.
-
-Q: ₹2400 is divided between A and B in the ratio 7 : 9. What is B's share?
-A) ₹1050
-B) ₹1200
-C) ₹1350
-D) ₹1410
-ANS: C
-EXP: B's share = 9/16 × 2400 = ₹1350.
-
-Q: Worker A completes a task in 7 days and worker B in 18 days. Find their combined completion time.
-A) 3.04
-B) 5.04
-C) 8.04
-D) 10.08
-ANS: B
-EXP: Combined rate = 1/7+1/18; time = 126/25 = 5.04 days.
+Q: A price is first increased by 50% and then decreased by 20%. What is the net change?
+A) increase of 20%
+B) increase of 25%
+C) increase of 30%
+D) decrease of 22%
+ANS: A
+EXP: Net = (1 + 50/100)(1 − 20/100) − 1 = 20%.
