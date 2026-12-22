@@ -3495,7 +3495,7 @@ def build_request():
 </div></section>'''
     write('/request/', page('/request/', 'Request an Exam or Study Material | A2Z Prep',
                             'Tell A2Z Prep which exam, study material, practice questions or mock test you need next. Send your request as an Instagram message.',
-                            body, crumbs=[('/', 'Home'), ('/request/', 'Request an exam')]))
+                            body, crumbs=[('/', 'Home'), ('/request/', 'Request an exam')]).replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1))  # a form, not a search result
 
 
 ANA = json.load(open(os.path.join(TOOLS, 'analysis.json'), encoding='utf-8'))['exams']

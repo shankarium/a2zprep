@@ -217,5 +217,34 @@ def sitemap(root, tools, head, idx, today):
         h = hashlib.md5(body.encode('utf-8')).hexdigest()[:12]
         lm[p] = old[p] if p in old and old[p][0] == h else [h, today]
     json.dump(lm, open(lmf, 'w'), separators=(',', ':'))
+    _dates(root, tools, head, idx, lm, today)
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm[p][1]}</lastmod></url>' for p in sorted(idx, key=lambda x: (x.count('/'), x)))
     open(os.path.join(root, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+
+
+_DATES = re.compile(r'<script type="application/ld\+json" id="a2z-dates">.*?</script>', re.S)
+
+
+def _dates(root, tools, head, idx, lm, today):
+    """Tell Google when each page first went up and when its main content last changed, so search results can show
+    the real updated date instead of the first day Google saw the page. First-seen dates: tools/published.json."""
+    pf = os.path.join(tools, 'published.json')
+    pub = json.load(open(pf)) if os.path.exists(pf) else {}
+    for p in sorted(idx):
+        pub.setdefault(p, today)
+    json.dump(pub, open(pf, 'w'), separators=(',', ':'), sort_keys=True)
+    for p in idx:
+        s = head[p]; orig = s
+        d0, d1 = pub[p], max(lm[p][1], pub[p])
+        s = _DATES.sub('', s)
+        if '"@type": "Article"' in s:  # exam guides already carry an Article block: give it the real dates
+            t = re.sub(r'("@type": "Article"[^<]*?)"dateModified": "[^"]*"(, "datePublished": "[^"]*")?',
+                       lambda m: f'{m.group(1)}"dateModified": "{d1}", "datePublished": "{d0}"', s, count=1)
+            if t == s and not re.search(r'"@type": "Article"[^<]*?"dateModified"', s):
+                t = s.replace('"@type": "Article", ', f'"@type": "Article", "dateModified": "{d1}", "datePublished": "{d0}", ', 1)
+            s = t
+        else:
+            ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': SITE + p, 'datePublished': d0, 'dateModified': d1})
+            s = s.replace('</head>', f'<script type="application/ld+json" id="a2z-dates">{ld}</script></head>', 1)
+        if s != orig:
+            open(os.path.join(root, p.strip('/'), 'index.html') if p != '/' else os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(s); head[p] = s
