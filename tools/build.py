@@ -90,6 +90,7 @@ for _k, _v in PSC_NEW.items():
     ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = [GA, QA, RE]
 # Teacher exams from the December 2026 gap release (see tools/teacher_exams.py)
 import teacher_exams as TCH
+import deep as DEEP   # deeper sections for the top 30 exam pages, latest-update box, past-paper tables
 for _k in TCH.ORDER:
     _v = TCH.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'Teaching'; EXSUBJ[_k] = _v[3]
 G.update(TCH.GUIDE); S.update(TCH.SYL); UPD.update(TCH.UPD); Q.extend(TCH.QUESTIONS); UPC.extend(TCH.UPC); AWAIT.extend(TCH.AWAIT)
@@ -1663,30 +1664,33 @@ def build_guides():
         sel = ''.join(f'<li>{e(s)}</li>' for s in g['select'])
         phys = f'<p style="margin-top:12px"><b>Physical standards:</b> {e(g["phys"])}</p>' if g.get('phys') else ''
         srcs = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in g['src'])
-        faqs = guide_faqs(k)
+        faqs = guide_faqs(k) + DEEP.job(k, globals())[3]
         faq_html, faq_ld = faq_block(faqs)
+        faq_html = faq_html.replace('<div class="panel faq">', '<div class="panel faq" id="faq">', 1)
         subj_links = f'<a class="chip" href="{prac_url(k)}">{qcount(k)} {SHORT[k]} practice questions</a>' if qcount(k) else ''
         related = [x for x in ORDER if x != k and (BODY[x] == BODY[k] or G[x]['q'] == g['q'])][:4]
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
+        d_top, d_pay, d_more, _ = DEEP.job(k, globals())
+        d_toc = DEEP.toc(d_top + d_pay + d_more + 'id="posts"id="faq"') if d_top else ''
         body = f'''<section style="padding-bottom:0"><div class="wrap">
 <p class="eyebrow">{e(g['body'])}</p>
 <h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
+{DEEP.update_box(k, globals())}{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
 <div class="fact"><small>Starting basic pay</small><b class="num">{pay_range(k)}</b></div>
 <div class="fact"><small>Vacancies</small><b class="num">{e(g['vac'])}</b></div></div>
 <div class="layout"><div class="stack">
-{upbox(k)}{imp_links(k)}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
-<div class="panel"><h2>{SHORT[k]} posts, departments and salary</h2>
+{d_toc}{upbox(k)}{imp_links(k)}{d_top}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
+<div class="panel" id="posts"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
 <p class="muted small" style="margin-top:8px">Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
-<div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
+{d_pay}<div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}<p style="margin-top:10px"><a href="/{slug}/syllabus/">{SHORT[k]} syllabus, exam pattern and previous year papers →</a></p></div>
-{guide_share(SHORT[k], f'/{slug}/', k in MOCK_OF)}
+{d_more}{guide_share(SHORT[k], f'/{slug}/', k in MOCK_OF)}
 {faq_html}
 <div class="panel"><h2>Related exams</h2><ul class="clean" style="margin-top:8px">{rel}</ul></div>
 </div>
@@ -3281,7 +3285,7 @@ def build_entrance():
                      + ''.join(f'<li><a href="/study/{r[0]}/">{e(r[1])}</a></li>' for r in READER if ('AISSEE' if k == 'AISSEE' else 'Olympiads') in r[2]) + '</ul></div>')
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">{ {"12": "Entrance exam after 12th", "pg": "Exam after graduation", "sch": "School entrance exam" if k == "AISSEE" else "School olympiad"}[lv]}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
-<p class="lead">{e(x["about"])}</p>{checked_line(k)}
+<p class="lead">{e(x["about"])}</p>{DEEP.update_box(k, globals())}{checked_line(k)}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
 <div class="panel"><h2>{e(x["short"])} {yr} important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out. <a href="/upcoming-exams/">Exam calendar →</a></p></div>
@@ -3289,7 +3293,7 @@ def build_entrance():
 <div class="panel" id="pattern"><h2>Exam pattern</h2>{stages}<p style="margin-top:10px">{e(x["pattern_note"])}</p></div>
 <div class="panel"><h2>Syllabus</h2>{syl}<p class="muted small" style="margin-top:10px">{e(x["syl_note"])}</p></div>
 <div class="panel"><h2>Admission after the exam</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{admit}</tbody></table></div><p style="margin-top:8px">{e(x["seats"])}</p></div>
-{sch_notes if lv == 'sch' else ''}<div class="panel"><h2>How to prepare</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
+{DEEP.ent(k, globals())}{sch_notes if lv == 'sch' else ''}<div class="panel"><h2>{'Quick tips and free practice' if k in DEEP.TOP30 else 'How to prepare'}</h2><ul class="clean" style="margin-top:8px">{tips}</ul>
 <div class="btns" style="margin-top:12px">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {e(x["short"])} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}">Free {e(x["short"])} study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{sl}/syllabus/">{e(x["short"])} syllabus, weightage &amp; past papers</a>{f'<a class="btn ghost" href="/{sl}/{UPD_SLUG}/">Admit card, answer key &amp; result</a>' if k in UPD else ''}</div>
 <p style="margin-top:12px"><a href="{prac_url(k)}">Practise {qcount(k)} {e(x["short"])} questions with solutions →</a></p>
 <p class="small" style="margin-top:8px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a>{' · <a href="/tools/jee-main-percentile-rank/">JEE Main percentile to rank</a>' if k in ('JEEM', 'JEEA') else ''}</p></div>
@@ -5282,7 +5286,7 @@ def build_pyq_exams():
                 else f'Can you get official {e(sh)} previous year papers? Here is the honest answer, what to practise instead, the exam pattern and the topics asked most.')
         body = (f'<section><div class="wrap stack" style="max-width:960px"><div><p class="eyebrow">Previous year papers · {e(full)}</p>'
                 f'<h1>{e(sh)} Previous Year Question Papers</h1><p class="lead">{lead}</p>{pl}</div>'
-                f'{status}{mp}{wt}{smp}{pat}{plan}{faq_html}{relh}'
+                f'{status}{DEEP.pyq_extra(k, globals())}{mp}{wt}{smp}{pat}{plan}{faq_html}{relh}'
                 f'<p class="small muted">Links open official websites and were checked when this page was written; exam bodies sometimes move files. A2Z Prep is not affiliated with {e(body_org)}.</p></div></section>')
         title = (f'{sh} Previous Year Question Papers: Official PDF Links, Pattern and Free Practice | A2Z Prep' if ps
                  else f'{sh} Previous Year Papers: Are They Official? Model Papers and Free Mock Tests | A2Z Prep')
@@ -5520,6 +5524,7 @@ def build_latest():
         more = f'<details class="ljmore"><summary>Show all {len(li)}</summary><ul class="ljl">{"".join(li[10:])}</ul></details>' if len(li) > 12 else ''
         shown = li[:10] if more else li
         return f'<section class="ljsec" id="{id_}"><h2>{h}</h2><p class="muted">{sub}</p><ul class="ljl">{"".join(shown)}</ul>{more}</section>'
+    ca_exp, ca_ld = DEEP.ca_explainer(globals())
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Latest Government Jobs, Admit Cards and Results</h1>
 <p class="lead">What is happening right now across {len(UPD)} government and entrance exams: admit cards that are out, exams in progress, applications that are open, results and answer keys that are next, and notifications we are waiting for. Each item names its source: the official notice where there is one, or the news site that reported it until the official notice is out.</p>
 <p style="margin-top:8px"><b>Only official notices?</b> <a href="/exam-news/">Latest exams</a> has one page for each stage of {len(NEWS)} exams, taken only from the exam bodies' own websites.</p>
@@ -5697,6 +5702,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     _, _, secs = _md_split(open(os.path.join(TOOLS, 'books', 'th', 'current.md'), encoding='utf-8').read())
     dig = [(t.replace('Current Affairs Digest: ', ''), h) for t, h in secs if t.startswith('Current Affairs Digest')]
     mon = ''.join(f'<details class="panel camon"><summary><b>{e(t)}</b></summary><div class="prose">{h}</div></details>' for t, h in dig)
+    ca_exp, ca_ld = DEEP.ca_explainer(globals())
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Current Affairs Today: {_TODAY_LONG}</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Recent news</a><a href="#months">Monthly round-ups</a></nav>
@@ -5705,13 +5711,13 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
 
 {f'<h2 id="quiz">Quick quiz: {len(lq)} questions</h2>' + quiz(lq, 'caq', 'in the latest current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/') if lq else ''}
 {recent}
-<h2 id="months">Monthly round-ups</h2><p class="muted">Every news item of the month, grouped by topic, with a revision quiz.</p><div class="chlist">{mlinks}</div>
+{ca_exp}<h2 id="months">Monthly round-ups</h2><p class="muted">Every news item of the month, grouped by topic, with a revision quiz.</p><div class="chlist">{mlinks}</div>
 {('<h2>Monthly digests from the study notes</h2><p class="muted">The most exam-relevant facts of each month, in short. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a>.</p>' + mon) if mon else ''}
 <div data-share="Daily current affairs for govt exams, with a quiz: https://www.a2zprep.in/current-affairs/" data-lead="Share with your study group."></div>
 </div></section>"""
     write(H, page(H, 'Daily Current Affairs for SSC, Railway, Bank Exams, with Quiz | A2Z Prep',
                   'Daily current affairs for government exams: appointments, awards, sports, economy, schemes and important days, checked against official sources, with a daily quiz and monthly round-ups.',
-                  body, crumbs=[('/', 'Home'), (H, 'Current affairs')], nav=H))
+                  body, crumbs=[('/', 'Home'), (H, 'Current affairs')], jsonld=[ca_ld], nav=H))
 
 
 BOARDCTA = '<a class="boardcta" href="/school/class-10/board-exam/"><span>🎯</span><span><b>CBSE Class 10 board exam 2027</b><small>Maths on 17 Feb, Science on 22 Feb. Important questions with answers for every chapter →</small></span></a>'

@@ -1117,3 +1117,7 @@ header.site nav.main a[aria-current="page"],header.site nav.main a[aria-current=
 .ptopic .tlink{white-space:normal;display:inline-block;max-width:100%}
 .stack.cap>article.q:nth-child(n+11),.stack.cap>.setwrap:nth-child(n+11){display:none}
 .morebtn{margin-left:8px;padding:3px 10px;font-size:.8rem;vertical-align:middle}
+
+.latest{border:1px solid var(--line,#e3e6ee);border-left:4px solid var(--good,#16a34a);border-radius:12px;background:var(--surface,#fff);padding:12px 16px;margin:14px 0}
+.latest h2{font-size:1.05rem;margin:0 0 4px}.latest p{margin:4px 0}.latest ul{margin:6px 0;padding-left:20px}.latest li{margin:3px 0}
+.layout>.stack{min-width:0;grid-template-columns:minmax(0,1fr)}.stack>.dtoc{margin:0;min-width:0;max-width:100%}.stack .panel{scroll-margin-top:64px}
