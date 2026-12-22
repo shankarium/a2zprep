@@ -10,6 +10,8 @@ STATE = [('TGG1', 'Telangana', A.TG, []), ('OCS', 'Odisha', A.OD, []), ('PPCS', 
 for c, st, txt, more in STATE: add(txt, [c] + more, st + ' GK', st + ' general knowledge')
 # second sets: about 200 questions for each of these seven states
 for c, st, txt in (('TGG1', 'Telangana', E2.TG2), ('OCS', 'Odisha', E2.OD2), ('PPCS', 'Punjab', E3.PB2), ('HCS', 'Haryana', E3.HR2), ('GPSC', 'Gujarat', E4.GJ2), ('UKPSC', 'Uttarakhand', E1.UK2), ('HPAS', 'Himachal Pradesh', E4.HP2)): add(txt, [c], st + ' GK', st + ' general knowledge')
+import r9_ajc as E5
+for c, st, txt in (('APSC', 'Assam', E5.AS3), ('JPSC', 'Jharkhand', E5.JH3), ('CGPSC', 'Chhattisgarh', E5.CG3)): add(txt, [c], st + ' GK', st + ' general knowledge')
 add(C.SOC, ['APG2'], 'Indian society', 'Indian society')
 import r9_comp as CP
 for r in CP.DEO.split('\n'):

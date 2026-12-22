@@ -1,320 +1,318 @@
 # MAHATRANSCO Assistant Engineer (Transmission) Model Paper 3: Reasoning (40)
 
-Q: If LEMON is coded as 64, how is SUGAR coded?
-A) 66
-B) 68
-C) 71
-D) 73
+Q: A wooden cube has two opposite faces painted red and the other four faces painted blue. It is cut into 64 identical smaller cubes. How many of the smaller cubes have at least one red face and at least one blue face?
+A) 8
+B) 16
+C) 24
+D) 32
 ANS: C
-EXP: Add the positions of the letters in the alphabet and then 5. SUGAR = 19 + 21 + 7 + 1 + 18 + 5 = 71.
+EXP: The red faces are two opposite 4 × 4 layers. In each of these layers, the 12 cubes on its outer border also touch a blue face, so the count is 2 × 12 = 24.
 
-Q: Data sufficiency: Is X older than Y? I. X was born in 2001. II. Y is 25 years old in 2026.
-A) I alone is sufficient
-B) II alone is sufficient
-C) Both together are not sufficient
-D) Both together are sufficient
-ANS: C
-EXP: Y was born in 2000 or 2001 depending on the birthday, and X in 2001. Without exact dates we cannot be sure who is older.
-
-Q: In a group of 100 people, 36 like tea, 43 like coffee and 13 like both. How many like neither?
-A) 34
-B) 39
-C) 47
-D) 64
-ANS: A
-EXP: People who like at least one = 36 + 43 − 13 = 66. Neither = 100 − 66 = 34.
-
-Q: Five friends sit in a row facing north. Chetan sits in the middle. Asha sits at one of the ends. Dev sits immediately to the right of Chetan. Bina is not next to Chetan. Asha is to the left of Bina. Who sits immediately to the left of Chetan?
-A) Asha
-B) Bina
-C) Dev
-D) Esha
+Q: Statements: All trains are cars. Some cars are buses. Conclusions: I. All buses are cars. II. No trains are buses. Which conclusion follows?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
 ANS: D
-EXP: Arrangement (left to right): Asha, Esha, Chetan, Dev, Bina.
+EXP: "All buses are cars" is not true in every arrangement that fits the statements. "No trains are buses" is not true in every arrangement that fits the statements.
+
+Q: In a certain code, BHOPAL is written as CGPOBK. How is INDORE written in that code?
+A) HMCNQD
+B) JMENSD
+C) JMEPSD
+D) JOEPSF
+ANS: B
+EXP: The letters are changed alternately by +1 and −1: B→C, H→G, O→P, P→O, A→B, L→K. Applying the same to INDORE: I→J, N→M, D→E, O→N, R→S, E→D, giving JMENSD.
+
+Q: Statement: Should mobile phones be banned in school classrooms?
+Arguments: I. Yes, they distract students during lessons. II. No, almost every student owns a mobile phone.
+A) Only argument II is strong
+B) Only argument I is strong
+C) Neither argument I nor II is strong
+D) Both arguments I and II are strong
+ANS: B
+EXP: Argument I gives a relevant reason linked to learning. Argument II only states a fact about ownership and does not show why phones should be allowed in class, so it is weak.
+
+Q: In a non-leap year, 26 January is a Monday. What day of the week will 26 March be in the same year?
+A) Wednesday
+B) Thursday
+C) Friday
+D) Tuesday
+ANS: B
+EXP: Days after 26 January: 5 (rest of January) + 28 (February) + 26 (March) = 59 days. 59 = 8 weeks + 3 days, so the day is 3 days after Monday, which is Thursday.
 
 Q: If TABLE is coded as 20-1-2-12-5, how is CHAIR coded?
-A) 4-8-1-9-18
-B) 3-8-1-9-17
-C) 3-7-1-9-18
-D) 3-8-1-9-18
-ANS: D
+A) 3-7-1-9-18
+B) 3-8-1-9-18
+C) 3-8-1-9-17
+D) 4-8-1-9-18
+ANS: B
 EXP: Each letter is replaced by its position in the alphabet: C = 3, H = 8, A = 1, I = 9, R = 18.
 
-Q: A company says, "Our new app reduced customer complaints by 30% in its first month." Which assumption does this claim depend on?
-A) The fall in complaints was caused by the app and not by something else in that month
-B) Customers like apps
-C) Other companies have no apps
-D) Complaints will fall further next month
-ANS: A
-EXP: The claim credits the app, so it assumes no other change (such as a holiday lull or a fixed product fault) caused the drop.
-
-Q: In a row of boys, Mohan is 12th from the left end and 17th from the right end. How many boys are there in the row?
-A) 27
-B) 28
-C) 29
-D) 30
+Q: What is the angle between the hands of a clock at 7:30?
+A) 30°
+B) 45°
+C) 50°
+D) 60°
 ANS: B
-EXP: Total = position from left + position from right − 1 = 12 + 17 − 1 = 28.
+EXP: Angle = |30 × 7 − 5.5 × 30| = |210 − 165| = 45°. At 7:30 the minute hand is at 6 and the hour hand is halfway between 7 and 8, that is 1.5 hour-spaces = 45° away.
+
+Q: Select the related word: Pilot : Aircraft :: Captain : ?
+A) Army
+B) Port
+C) Ship
+D) Team
+ANS: C
+EXP: A pilot commands an aircraft; a captain commands a ship.
+
+Q: Find the missing number in the series: 6, 13, 27, ?, 111, 223
+A) 54
+B) 55
+C) 58
+D) 65
+ANS: B
+EXP: Here each term is the previous term × 2 + 1. So the missing number is 55.
+
+Q: Fish is to water as camel is to ___.
+A) Sea
+B) Desert
+C) Tree
+D) Snow
+ANS: B
+EXP: A fish lives in water. A camel lives in the desert.
+
+Q: If A means '+', B means '−', C means '×' and D means '÷', what is the value of 36 D 4 C 3 A 9 B 7?
+A) 25
+B) 29
+C) 31
+D) 33
+ANS: B
+EXP: The expression becomes 36 ÷ 4 × 3 + 9 − 7 = 9 × 3 + 9 − 7 = 27 + 2 = 29.
+
+Q: In a group of 200 people, 77 like maths, 79 like science and 31 like both. How many like neither?
+A) 75
+B) 80
+C) 106
+D) 123
+ANS: A
+EXP: People who like at least one = 77 + 79 − 31 = 125. Neither = 200 − 125 = 75.
+
+Q: Select the odd number out.
+A) 17
+B) 29
+C) 41
+D) 51
+ANS: D
+EXP: 17, 29 and 41 are prime numbers; 51 = 3 × 17 is not.
+
+Q: 11 : 121 :: 15 : ?
+A) 215
+B) 225
+C) 230
+D) 255
+ANS: B
+EXP: Square: 11² = 121, so 15² = 225.
+
+Q: If the English alphabet is written in reverse order (Z first), which letter will be 8th from the left?
+A) S
+B) H
+C) R
+D) T
+ANS: A
+EXP: Reverse order: Z (1), Y (2), X (3), W (4), V (5), U (6), T (7), S (8). So S. (H is 8th in the normal order.)
+
+Q: Find the next term: 7, 10, 13, 16, 19, ?
+A) 19
+B) 22
+C) 24
+D) 29
+ANS: B
+EXP: Here each term increases by 3, so the next term is 22.
+
+Q: In a class of 52 students, Sneha's rank is 19th from the top. What is her rank from the bottom?
+A) 32nd
+B) 33rd
+C) 34th
+D) 35th
+ANS: C
+EXP: Rank from bottom = 52 − 19 + 1 = 34.
+
+Q: If '+' means '×', '−' means '+', '×' means '÷' and '÷' means '−', what is the value of 18 × 3 + 4 − 6 ÷ 5?
+A) 19
+B) 23
+C) 25
+D) 29
+ANS: C
+EXP: After replacing the signs: 18 ÷ 3 × 4 + 6 − 5 = 6 × 4 + 6 − 5 = 24 + 6 − 5 = 25.
+
+Q: In a group of 200 people, 72 like Hindi, 77 like English and 38 like both. How many like neither?
+A) 89
+B) 94
+C) 127
+D) 128
+ANS: A
+EXP: People who like at least one = 72 + 77 − 38 = 111. Neither = 200 − 111 = 89.
+
+Q: What is the angle between the hour and minute hands at 9:15?
+A) 172.5°
+B) 180°
+C) 187.5°
+D) 188.5°
+ANS: A
+EXP: Angle = |30h − 5.5m| = |270 − 82.5| = 172.5°.
+
+Q: Find the missing number in the series: 3, 6, 18, 72, 360, ?
+A) 2,158
+B) 2,160
+C) 2,162
+D) 2,166
+ANS: B
+EXP: Here the terms are multiplied by 2, 3, 4, 5, 6. So the missing number is 2,160.
+
+Q: Statement: Regular exercise reduces the risk of heart disease.
+Conclusions: I. People who exercise regularly never get heart disease. II. Exercise is good for heart health.
+A) Only I follows
+B) Only II follows
+C) Both follow
+D) Neither follows
+ANS: B
+EXP: 'Reduces the risk' does not mean 'removes the risk', so I is too strong. II restates the statement, so it follows.
+
+Q: Pointing to a photograph of a soldier, Meera said, "His mother is the only daughter of my mother." How is Meera related to the soldier?
+A) Mother
+B) Sister
+C) Grandmother
+D) Aunt
+ANS: A
+EXP: The only daughter of Meera's mother is Meera herself. So the soldier's mother is Meera, i.e. Meera is his mother.
+
+Q: Find the next term in the series: 3, 7, 15, 31, 63, ?
+A) 95
+B) 126
+C) 127
+D) 129
+ANS: C
+EXP: Each term is double the previous term plus 1: 3 x 2 + 1 = 7, 7 x 2 + 1 = 15, and so on, so 63 x 2 + 1 = 127. Equivalently, the terms are 2^n - 1.
 
 Q: If RAIN is coded as SBJO, then SNOW is coded as:
-A) TPOX
-B) ROPX
-C) TOQX
-D) TOPX
-ANS: D
+A) TOQX
+B) TOPX
+C) ROPX
+D) TPOX
+ANS: B
 EXP: Each letter moves one step forward.
 
-Q: Find the odd one out: 81, 361, 100, 196, 200
-A) 81
-B) 100
-C) 200
-D) 361
-ANS: C
-EXP: The others are perfect squares.
-
-Q: In a code, each letter is written as the letter just before it in the alphabet, and A is written as Z. How is LEAF written in this code?
-A) KDZE
-B) KDZF
-C) MDZE
-D) MFBG
+Q: A man says, 'She is the wife of my father's only son.' How is the woman related to him?
+A) Wife
+B) Sister-in-law
+C) Sister
+D) Mother
 ANS: A
-EXP: L becomes K, E becomes D, A becomes Z, and F becomes E. So LEAF is written as KDZE.
-
-Q: Find the missing number in the series: 547, 543, 534, 518, 493, 457, ?
-A) 403
-B) 408
-C) 412
-D) 415
-ANS: B
-EXP: Here the squares 2², 3², 4² and so on are subtracted. So the missing number is 408.
-
-Q: Manoj walks 5 km towards the south, then turns right and walks 8 km, then turns left and walks 3 km, then turns left and walks 8 km. In which direction is Manoj now from the starting point?
-A) South
-B) North-west
-C) North-east
-D) South-east
-ANS: A
-EXP: The net movement is 0 km west and 8 km south, so Manoj is to the south.
-
-Q: Statements: All roses are lilies. All lilies are flowers. Conclusions: I. No lilies are roses. II. No roses are flowers. Which conclusion follows?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: D
-EXP: "No lilies are roses" is not true in every arrangement that fits the statements. "No roses are flowers" is not true in every arrangement that fits the statements.
-
-Q: What is the angle between the hour and minute hands at 3:30?
-A) 75°
-B) 90°
-C) 91°
-D) 285°
-ANS: A
-EXP: Angle = |30h − 5.5m| = |90 − 165| = 75°.
-
-Q: Rekha walks 2 km towards the south, then turns left and walks 8 km, then turns right and walks 4 km. How far is Rekha from the starting point?
-A) 10 km
-B) 11 km
-C) 12 km
-D) 14 km
-ANS: A
-EXP: The net movement is 8 km east and 6 km south. Distance = √(8² + 6²) = 10 km.
-
-Q: Find the odd one out: 7 – 49, 11 – 123, 13 – 169, 11 – 121, 9 – 81
-A) 9 – 81
-B) 13 – 169
-C) 7 – 49
-D) 11 – 123
-ANS: D
-EXP: In the others, the second number is the square of the first.
-
-Q: If R means ÷, Q means ×, P means + and S means −, what is the value of 63 R 9 Q 5 S 6?
-A) 26
-B) 29
-C) 33
-D) 38
-ANS: B
-EXP: 63 ÷ 9 × 5 − 6 = 7 × 5 − 6 = 29.
-
-Q: Which of the following Fundamental Rights are available to foreigners as well as to citizens of India?
-1. Equality before the law (Article 14)
-2. Protection of the freedoms of speech, assembly, movement and so on (Article 19)
-3. Protection of life and personal liberty (Article 21)
-Select the correct answer using the code given below.
-A) 2 and 3 only
-B) 1 and 3 only
-C) 1, 2 and 3
-D) 1 and 2 only
-ANS: B
-EXP: Articles 14 and 21 apply to "any person", so foreigners are covered. The freedoms of Article 19 are available only to citizens.
-
-Q: If "+" means "÷", "×" means "+" and "−" means "×", what is 18 + 3 × 4 − 5?
-A) 22
-B) 26
-C) 28
-D) 31
-ANS: B
-EXP: The expression becomes 18 ÷ 3 + 4 × 5 = 6 + 20 = 26.
-
-Q: 1 January 2027 is a Friday. What day of the week is 1 March 2027?
-A) Monday
-B) Tuesday
-C) Thursday
-D) Wednesday
-ANS: A
-EXP: January has 31 days and February 28 in 2027: 59 days = 8 weeks + 3 days, so Monday.
-
-Q: Find the next number in the series: 3, 8, 13, 18, 23, ?
-A) 23
-B) 28
-C) 33
-D) 38
-ANS: B
-EXP: The series increases by a constant difference of 5; next term = 23 + 5 = 28.
-
-Q: Facing west, a girl turns 90° anticlockwise. Which direction does she face?
-A) East
-B) North
-C) West
-D) South
-ANS: D
-EXP: Anticlockwise from west is south.
-
-Q: In a group, 45 people like tea, 30 like coffee and 12 like both. Everyone likes at least one. How many people are in the group?
-A) 51
-B) 63
-C) 64
-D) 75
-ANS: B
-EXP: Total = 45 + 30 − 12 = 63.
-
-Q: Find the next term: 10, 15, 20, 25, 30, ?
-A) 32
-B) 35
-C) 37
-D) 42
-ANS: B
-EXP: Here each term increases by 5, so the next term is 35.
-
-Q: If today is Tuesday, what day will it be after 94 days?
-A) Tuesday
-B) Friday
-C) Monday
-D) Wednesday
-ANS: B
-EXP: 94 = 7 × 13 + 3. Move 3 day(s) ahead of Tuesday: Friday.
-
-Q: Statements: No tables are chairs. No chairs are desks. Conclusions: I. No tables are desks. II. Some desks are chairs. Which conclusion follows?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: D
-EXP: "No tables are desks" is not true in every arrangement that fits the statements. "Some desks are chairs" is not true in every arrangement that fits the statements.
-
-Q: A cube is painted green on all its faces and cut into 216 equal small cubes. How many small cubes have exactly two faces painted?
-A) 8
-B) 48
-C) 52
-D) 60
-ANS: B
-EXP: Each edge is cut into 6 parts. These lie along the 12 edges: 12 × (6 − 2) = 48.
-
-Q: What day of the week is 14 November 2026?
-A) Thursday
-B) Saturday
-C) Wednesday
-D) Friday
-ANS: B
-EXP: Count odd days from a known date; 14 November 2026 is a Saturday.
-
-Q: Find the next term: AZ, CX, FU, ?
-A) JR
-B) JQ
-C) IR
-D) KQ
-ANS: B
-EXP: First letters A(1), C(3), F(6), so +2, +3, +4 gives J(10). Second letters Z(26), X(24), U(21), so −2, −3, −4 gives Q(17). Next term: JQ.
-
-Q: Pointing to a young man, Arjun said, "His mother is the only daughter of my mother." How is Arjun related to the young man?
-A) Grandfather
-B) Brother
-C) Father
-D) Maternal uncle
-ANS: D
-EXP: The only daughter of Arjun's mother is Arjun's sister (Arjun is male, so it cannot be Arjun himself). The young man's mother is Arjun's sister, so Arjun is his mother's brother, i.e. his maternal uncle.
-
-Q: Rohan's father has only one sister, Meera. How is Meera's daughter Anu related to Rohan?
-A) Sister
-B) Aunt
-C) Niece
-D) Cousin
-ANS: D
-EXP: Meera is Rohan's father's sister, so she is Rohan's aunt (bua). The daughter of an aunt is a cousin. So Anu is Rohan's cousin.
-
-Q: If in a code GUN is written as HVO, then FIR is written as:
-A) GJT
-B) GHS
-C) EHQ
-D) GJS
-ANS: D
-EXP: Each letter moves one place forward.
-
-Q: 10 : 99 :: 13 : ?
-A) 144
-B) 168
-C) 169
-D) 170
-ANS: B
-EXP: 99 = 10² − 1, so 13² − 1 = 168.
-
-Q: In a row facing north, Manoj is at position 11 from the left and Joseph is at position 11 from the right. When they exchange places, Manoj is at position 16 from the left. How many persons are in the row?
-A) 21
-B) 26
-C) 27
-D) 28
-ANS: B
-EXP: After the exchange Manoj is at position 16 from the left and 11 from the right. Total = 16 + 11 − 1 = 26.
-
-Q: P + Q means P is the mother of Q; P − Q means P is the brother of Q; P × Q means P is the father of Q. What does K + L − M × N mean?
-A) K is the aunt of N
-B) K is the grandmother of N
-C) K is the mother of N
-D) K is the sister of N
-ANS: B
-EXP: K is the mother of L, L is the brother of M, so K is also M's mother; M is the father of N. Hence K is the grandmother of N.
-
-Q: Find the missing number in the series: 160, 80, 80, 120, 240, ?
-A) 595
-B) 600
-C) 602
-D) 606
-ANS: B
-EXP: Here the terms are multiplied by 0.5, 1, 1.5, 2, 2.5. So the missing number is 600.
+EXP: His father's only son is himself, so she is his wife.
 
 Q: Neha faces north. She turns left, then left again, then right. Which direction is she facing now?
 A) North
-B) East
-C) South
-D) West
-ANS: D
+B) West
+C) East
+D) South
+ANS: B
 EXP: North, turn left: west. Turn left again: south. Turn right from south: west.
 
-Q: Fish is to water as camel is to ___.
-A) Desert
-B) Tree
-C) Sea
-D) Snow
-ANS: A
-EXP: A fish lives in water. A camel lives in the desert.
+Q: Statements: No ponds are lakes. No lakes are rivers. Conclusions: I. All rivers are lakes. II. Some ponds are rivers. Which conclusion follows?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: D
+EXP: "All rivers are lakes" is not true in every arrangement that fits the statements. "Some ponds are rivers" is not true in every arrangement that fits the statements.
 
-Q: Choose the number that completes the pair: 4 : 12 :: 13 : ?
-A) 154
-B) 156
-C) 157
-D) 169
+Q: Rohan's father has only one sister, Meera. How is Meera's daughter Anu related to Rohan?
+A) Niece
+B) Cousin
+C) Aunt
+D) Sister
 ANS: B
-EXP: The second number is the square of the first minus the first. For 13 it is 156.
+EXP: Meera is Rohan's father's sister, so she is Rohan's aunt (bua). The daughter of an aunt is a cousin. So Anu is Rohan's cousin.
+
+Q: Five friends P, Q, R, S and T sit in a row facing north. R sits exactly in the middle. P sits immediately to the left of R. T sits at the right end. S does not sit at either end. Who sits between R and T?
+A) S
+B) P
+C) Q
+D) No one
+ANS: A
+EXP: Positions 1 to 5 from left: R is at 3, so P (immediately left of R) is at 2 and T is at 5. Q and S take positions 1 and 4; since S is not at an end, S is at 4 and Q at 1. The order is Q, P, R, S, T, so S sits between R and T.
+
+Q: Find the next term: AZ, CX, FU, ?
+A) IR
+B) JR
+C) JQ
+D) KQ
+ANS: C
+EXP: First letters A(1), C(3), F(6), so +2, +3, +4 gives J(10). Second letters Z(26), X(24), U(21), so −2, −3, −4 gives Q(17). Next term: JQ.
+
+Q: Vikram walks 10 km towards the north, turns right and walks 6 km, turns right again and walks 18 km, and then turns left and walks 9 km. How far is Vikram from the starting point, and in which direction?
+A) 15 km south-east
+B) 13 km south-east
+C) 17 km north-east
+D) 17 km south-east
+ANS: D
+EXP: Taking the start as (0, 0): north 10 km gives (0, 10); right turn means east, 6 km gives (6, 10); right again means south, 18 km gives (6, −8); left from south means east, 9 km gives (15, −8). The distance is √(15² + 8²) = √289 = 17 km, towards the south-east.
+
+Q: Amit walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far and in which direction is he from his starting point?
+A) 8 km east
+B) 5 km south
+C) 3 km west
+D) 3 km east
+ANS: D
+EXP: North 5, then east 3, then south 5: he ends 3 km east of the start.
+
+Q: A girl faces north. She turns 90° clockwise and then turns 180°. Which direction is she facing now?
+A) East
+B) South
+C) West
+D) North
+ANS: C
+EXP: Turning 90° clockwise from north makes her face east. A further 180° turn makes her face west.
+
+Q: In a code language, "is trees are" is "fi lu ni", "is clean need" is "mo fi sa" and "trees clean is" is "mo fi ni". What is the code for "are"?
+A) lu
+B) mo
+C) fi
+D) ni
+ANS: A
+EXP: "is" is common to all three, so it is "fi". Comparing pairs gives "trees" = "ni" and "clean" = "mo". The code left for "are" is "lu".
+
+Q: In a certain code, MANGO is written as OCPIQ. How is APPLE written in that code?
+A) CQRNG
+B) CRRMG
+C) BQQMF
+D) CRRNG
+ANS: D
+EXP: Each letter moves 2 forward: M→O, A→C, N→P, G→I, O→Q. APPLE → C R R N G.
+
+Q: Today is Monday. What day of the week will it be 100 days from today?
+A) Thursday
+B) Friday
+C) Tuesday
+D) Wednesday
+ANS: D
+EXP: 100 days = 14 weeks and 2 days. Two days after Monday is Wednesday.
+
+Q: In a code, each letter is written as the letter just before it in the alphabet, and A is written as Z. How is LEAF written in this code?
+A) KDZE
+B) MFBG
+C) KDZF
+D) MDZE
+ANS: A
+EXP: L becomes K, E becomes D, A becomes Z, and F becomes E. So LEAF is written as KDZE.
+
+Q: Find the odd one out: Lucknow, Kanpur, Varanasi, Patna
+A) Lucknow
+B) Patna
+C) Kanpur
+D) Varanasi
+ANS: B
+EXP: Patna is in Bihar; the others are in Uttar Pradesh.
 
 Q: In a group of 60 students, 35 like cricket, 30 like football and 10 like both. How many like neither?
 A) 5

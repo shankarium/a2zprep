@@ -1,44 +1,140 @@
 # MAHATRANSCO Assistant Engineer (Transmission) Model Paper 3: Professional knowledge: electrical (50)
 
-Q: The motor traditionally preferred for electric traction with DC supply is the:
-A) DC series motor
-B) DC differential compound motor
-C) DC shunt motor
-D) synchronous motor
+Q: The number of parallel paths in a simplex wave-wound armature of a 6-pole DC machine is:
+A) 2
+B) 3
+C) 6
+D) 12
 ANS: A
-EXP: The DC series motor gives very high starting torque, a speed that falls as load rises, and automatic load sharing, which suit traction duty.
+EXP: A simplex wave winding always has two parallel paths, whatever the number of poles. A simplex lap winding has as many parallel paths as poles (6 here).
 
-Q: The superposition theorem cannot be used directly to find:
-A) the current in a branch of a linear bilateral network
-B) a branch current in a network containing several independent sources
-C) the power dissipated in a resistor
-D) the voltage across an element of a linear network
-ANS: C
-EXP: Superposition needs a linear relationship. Power varies as I²R, so the powers due to each source cannot simply be added; find the total current first and then compute power.
+Q: A DC shunt motor on a 230 V supply takes an armature current of 31 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 222.2 V
+B) 237.8 V
+C) 230 V
+D) 7.75 V
+ANS: A
+EXP: Eb = V − IaRa = 230 − 31 × 0.25 = 222.2 V.
 
-Q: A synchronous counter has two D flip-flops with outputs Q₁ (written first) and Q₀, clocked together. The inputs are D₁ = Q₀ and D₀ = Q₁′ (complement of Q₁). Starting from Q₁Q₀ = 00, the sequence of states is:
-A) 00 → 10 → 11 → 01 → 00
-B) 00 → 01 → 10 → 11 → 00
-C) 00 → 11 → 10 → 01 → 00
-D) 00 → 01 → 11 → 10 → 00
+Q: At parallel resonance of a coil and a capacitor (tank circuit), the current drawn from the supply is:
+A) infinite
+B) maximum
+C) equal to the capacitor current
+D) minimum
 ANS: D
-EXP: The next state is Q₁⁺ = Q₀ and Q₀⁺ = Q₁′. From 00 this gives 01, then 11, then 10, then back to 00: a 2-bit Johnson counter.
+EXP: At parallel resonance the circuit offers maximum impedance (dynamic impedance L/CR), so the line current is minimum, while a large current circulates between L and C. In series resonance the current is maximum.
 
-Q: SF6 gas is widely used in circuit breakers mainly because:
-A) it is cheap and freely available in air
-B) it is a good conductor of electricity
-C) it is electronegative, absorbs free electrons and has excellent arc-quenching and insulating properties
-D) it burns and blows out the arc
-ANS: C
-EXP: SF6 readily captures free electrons to form heavy negative ions, so the arc space regains dielectric strength quickly. It is also non-flammable and has high dielectric strength.
+Q: A PMMC instrument has an internal resistance of 100 Ω and gives full-scale deflection at 1 mA. The series resistance needed to use it as a 0 to 10 V voltmeter is:
+A) 10100 Ω
+B) 10000 Ω
+C) 9.9 Ω
+D) 9900 Ω
+ANS: D
+EXP: Total resistance at full scale must be 10 V/1 mA = 10000 Ω, so the series multiplier is 10000 − 100 = 9900 Ω.
 
-Q: A unity-feedback system has open-loop transfer function G(s) = 20/(s(s + 4)). The steady-state error for a unit-ramp input is:
-A) 5
-B) infinite
-C) 0.2
-D) 0
+Q: A balanced delta-connected load carries a phase current of 10 A. The line current is:
+A) 10 A
+B) 5.77 A
+C) 17.32 A
+D) 30 A
 ANS: C
-EXP: The system is type 1 with K_v = lim sG(s) as s → 0 = 20/4 = 5. The ramp error is 1/K_v = 0.2.
+EXP: In delta, IL = √3 Iph = 1.732 × 10 = 17.32 A, while line voltage equals phase voltage.
+
+Q: A universal motor, used in mixers and vacuum cleaners, is essentially a:
+A) reluctance motor
+B) repulsion motor
+C) DC shunt motor
+D) series-wound commutator motor that runs on AC or DC
+ANS: D
+EXP: A universal motor is a series motor with a laminated field and armature so that it runs on both AC and DC. It gives high speed and high starting torque in small appliances.
+
+Q: A power station has a maximum demand of 50 MW and generates 219,000 MWh in a year. Its annual load factor is:
+A) 25%
+B) 40%
+C) 50%
+D) 60%
+ANS: C
+EXP: Average load = 219,000/8760 = 25 MW. Load factor = average load/maximum demand = 25/50 = 50%.
+
+Q: A coil of 500 turns carries 2 A and is wound on a magnetic circuit of reluctance 2 × 10⁵ AT/Wb. The flux produced is:
+A) 10 mWb
+B) 2.5 mWb
+C) 5 mWb
+D) 0.5 mWb
+ANS: C
+EXP: MMF = NI = 500 × 2 = 1000 AT. Flux = MMF/reluctance = 1000/(2 × 10⁵) = 5 × 10⁻³ Wb = 5 mWb.
+
+Q: A 230 V DC shunt motor has an armature resistance of 0.5 Ω and draws an armature current of 20 A. The back EMF is:
+A) 210 V
+B) 230 V
+C) 220 V
+D) 240 V
+ANS: C
+EXP: Eb = V − Ia Ra = 230 − 20 × 0.5 = 220 V. In a motor the back EMF is less than the supply voltage; adding the drop (240 V) applies to a generator.
+
+Q: A series RLC circuit has R = 10 Ω, L = 0.1 H and C = 10 µF. The quality factor of the circuit at resonance is:
+A) 0.1
+B) 1
+C) 10
+D) 100
+ANS: C
+EXP: Q = (1/R)√(L/C) = (1/10) × √(0.1/10⁻⁵) = (1/10) × √10⁴ = 100/10 = 10.
+
+Q: An NPN transistor amplifier uses voltage-divider bias: a 12 V supply, 40 kΩ from the supply to the base, 10 kΩ from the base to ground, 2 kΩ from the supply to the collector and 1 kΩ from the emitter to ground. Take V_BE = 0.7 V, neglect base current and take I_C = I_E. The collector-emitter voltage is:
+A) 5.2 V
+B) 8.6 V
+C) 6.9 V
+D) 9.6 V
+ANS: C
+EXP: V_B = 12 × 10/50 = 2.4 V, V_E = 1.7 V and I_E = 1.7 mA. V_CE = 12 − 1.7 mA × (2 kΩ + 1 kΩ) = 12 − 5.1 = 6.9 V.
+
+Q: A copper coil has a resistance of 10 Ω at 0 °C. If its temperature coefficient of resistance at 0 °C is 0.004 per °C, its resistance at 50 °C is:
+A) 10.4 Ω
+B) 14 Ω
+C) 12 Ω
+D) 20 Ω
+ANS: C
+EXP: R50 = R0(1 + α0 t) = 10 × (1 + 0.004 × 50) = 10 × 1.2 = 12 Ω.
+
+Q: In large DC machines, compensating windings are:
+A) wound on the yoke and connected in parallel with the field
+B) placed on the interpoles and connected in parallel with the armature
+C) placed in slots in the pole faces and connected in series with the armature
+D) placed in the armature slots and connected in series with the field
+ANS: C
+EXP: Compensating windings sit in pole-face slots and carry armature current in the opposite direction to the armature conductors under the poles, neutralising cross-magnetising armature reaction under the pole faces.
+
+Q: A 6-pole, 60 Hz, three-phase induction motor runs at 1164 rpm. The frequency of the rotor currents is:
+A) 58.2 Hz
+B) 1.8 Hz
+C) 0.03 Hz
+D) 3.6 Hz
+ANS: B
+EXP: Nₛ = 120 × 60/6 = 1200 rpm, so s = (1200 − 1164)/1200 = 0.03. Rotor frequency = sf = 0.03 × 60 = 1.8 Hz.
+
+Q: A stepper motor has a step angle of 1.8°. The number of steps needed for one complete revolution is:
+A) 100
+B) 180
+C) 200
+D) 360
+ANS: C
+EXP: Steps per revolution = 360°/step angle = 360/1.8 = 200.
+
+Q: In an induction type single-phase energy meter, creeping (slow rotation of the disc with no load current) is prevented by:
+A) a copper ring on the series magnet
+B) a braking magnet
+C) a shading band on the shunt magnet
+D) two diametrically opposite holes drilled in the disc
+ANS: D
+EXP: The holes distort the eddy current path so that the disc stops when a hole comes under the shunt magnet pole. The braking magnet provides the braking torque, and shading bands are used to adjust the phase (lag) and friction compensation.
+
+Q: A milliammeter of internal resistance 5 Ω gives full-scale deflection at 10 mA. The shunt needed to extend its range to 1 A is approximately:
+A) 0.005 Ω
+B) 0.0505 Ω
+C) 5.05 Ω
+D) 0.505 Ω
+ANS: B
+EXP: Rsh = Im Rm/(I − Im) = (0.01 × 5)/(1 − 0.01) = 0.05/0.99 ≈ 0.0505 Ω, connected in parallel with the meter.
 
 Q: A three-phase induction motor has a rotor resistance of 0.2 Ω and a standstill rotor reactance of 1 Ω per phase. The slip at which maximum torque occurs is:
 A) 0.02
@@ -48,285 +144,61 @@ D) 1.0
 ANS: B
 EXP: Maximum torque occurs when R2 = sX2, so s(max torque) = R2/X2 = 0.2/1 = 0.2. The value of maximum torque itself does not depend on R2.
 
-Q: A 10 A ideal current source with a 5 Ω resistor in parallel is converted to an equivalent voltage source. The equivalent is:
-A) 50 V source in parallel with 5 Ω
-B) 2 V source in series with 5 Ω
-C) 50 V source in series with 5 Ω
-D) 10 V source in series with 0.5 Ω
-ANS: C
-EXP: Source transformation gives V = I × R = 10 × 5 = 50 V, with the same 5 Ω now placed in series with the voltage source.
-
-Q: A single-phase transformer has a per-unit resistance of 0.02 and a per-unit leakage reactance of 0.05. Using the approximate formula, its full-load voltage regulation at 0.8 power factor lagging is:
-A) −1.4%
-B) 4.6%
-C) 5.2%
-D) 6.2%
-ANS: B
-EXP: Regulation ≈ εᵣ cos φ + εₓ sin φ = 2 × 0.8 + 5 × 0.6 = 4.6% for a lagging load.
-
-Q: In a circuit, node 1 is connected to the positive terminal of a 10 V DC source through a 2 Ω resistor; the source's negative terminal is the ground node. A 4 Ω resistor connects node 1 to ground, and Vx denotes the voltage of node 1 with respect to ground (the voltage across the 4 Ω resistor). A voltage-controlled current source of value 0.5·Vx amperes drives current from ground into node 1. The voltage Vx is:
-A) 10 V
-B) 4 V
-C) 6.67 V
-D) 20 V
-ANS: D
-EXP: KCL at node 1: (Vx − 10)/2 + Vx/4 − 0.5Vx = 0, which gives 0.25Vx = 5 and Vx = 20 V. The dependent source pushes the node above the source voltage.
-
-Q: The Ferranti effect in a long transmission line refers to:
-A) the ionisation of air around conductors
-B) the drop in voltage at the receiving end on heavy load
-C) the increase in conductor resistance with frequency
-D) the receiving-end voltage being higher than the sending-end voltage at light load or no load
-ANS: D
-EXP: At light or no load, the line's charging (capacitive) current flowing through its inductance causes a voltage rise along the line, so the receiving-end voltage exceeds the sending-end voltage.
-
-Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
-A) the annual cost of energy wasted is zero
-B) the conductor weight is minimum
-C) the annual cost of energy wasted equals the annual interest and depreciation on the part of the capital cost proportional to cross-section
-D) the voltage drop is minimum
-ANS: C
-EXP: A thicker conductor reduces energy loss but raises capital cost. Total annual cost is minimum when the variable annual charge on capital equals the annual cost of energy lost (I²R).
-
-Q: A 2-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 150 rpm
-B) 2,850 rpm
-C) 3,000 rpm
-D) 3,150 rpm
-ANS: B
-EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,850 rpm.
-
-Q: A very long straight conductor in air carries a steady current of 10 A. The magnetic flux density at a perpendicular distance of 5 cm from the conductor is:
-A) 80 μT
-B) 40 μT
-C) 126 μT
-D) 20 μT
-ANS: B
-EXP: For an infinite straight wire B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0.05) = 4 × 10⁻⁵ T = 40 μT.
-
-Q: A three-phase induction motor has a rotor resistance of 0.2 Ω and a standstill rotor leakage reactance of 1.0 Ω per phase, both referred to the stator. Neglecting stator impedance and the magnetising branch, the ratio of starting torque to maximum torque is about:
-A) 0.200
-B) 0.385
-C) 0.500
-D) 0.769
-ANS: B
-EXP: Slip at maximum torque sₘ = R₂/X₂ = 0.2. With s = 1, T_st/T_max = 2sₘ/(1 + sₘ²) = 0.4/1.04 ≈ 0.385.
-
-Q: A voltmeter has a sensitivity of 20 kΩ/V. When used on its 50 V range, its total resistance is:
-A) 2.5 kΩ
-B) 1 MΩ
-C) 100 kΩ
-D) 400 Ω
-ANS: B
-EXP: Resistance = sensitivity × range = 20,000 × 50 = 10⁶ Ω = 1 MΩ. Higher sensitivity means less loading of the circuit under test.
-
-Q: An NPN transistor amplifier uses voltage-divider bias: a 12 V supply, 40 kΩ from the supply to the base, 10 kΩ from the base to ground, 2 kΩ from the supply to the collector and 1 kΩ from the emitter to ground. Take V_BE = 0.7 V, neglect base current and take I_C = I_E. The collector-emitter voltage is:
-A) 5.2 V
-B) 6.9 V
-C) 8.6 V
-D) 9.6 V
-ANS: B
-EXP: V_B = 12 × 10/50 = 2.4 V, V_E = 1.7 V and I_E = 1.7 mA. V_CE = 12 − 1.7 mA × (2 kΩ + 1 kΩ) = 12 − 5.1 = 6.9 V.
-
-Q: At parallel resonance of a coil and a capacitor (tank circuit), the current drawn from the supply is:
-A) maximum
-B) equal to the capacitor current
-C) minimum
-D) infinite
-ANS: C
-EXP: At parallel resonance the circuit offers maximum impedance (dynamic impedance L/CR), so the line current is minimum, while a large current circulates between L and C. In series resonance the current is maximum.
-
-Q: The secondary of a current transformer should never be left open-circuited while the primary is carrying current, because:
-A) the ratio error would become zero
-B) the primary current would become zero
-C) a very high voltage would appear across the secondary and the core would overheat
-D) the secondary current would become very large
-ANS: C
-EXP: With the secondary open, there is no opposing secondary ampere-turns, so the whole primary MMF magnetises the core. Flux rises sharply, inducing a dangerously high secondary voltage and causing heavy core loss and possible damage to insulation.
-
-Q: A balanced star-connected load with impedance (8 + j6) Ω per phase is supplied from a 400 V (line), 50 Hz, three-phase supply. The total reactive power drawn by the load is:
-A) 9.6 kvar
-B) 12.8 kvar
-C) 16.0 kvar
-D) 28.8 kvar
-ANS: A
-EXP: Phase voltage = 400/√3 = 230.9 V and |Z| = 10 Ω, so I = 23.09 A. Q = 3I²X = 3 × 533.3 × 6 ≈ 9600 var = 9.6 kvar.
-
-Q: A milliammeter of internal resistance 5 Ω gives full-scale deflection at 10 mA. The shunt needed to extend its range to 1 A is approximately:
-A) 0.005 Ω
-B) 0.505 Ω
-C) 5.05 Ω
-D) 0.0505 Ω
-ANS: D
-EXP: Rsh = Im Rm/(I − Im) = (0.01 × 5)/(1 − 0.01) = 0.05/0.99 ≈ 0.0505 Ω, connected in parallel with the meter.
-
-Q: A 24 V battery of negligible internal resistance supplies resistors of 2 Ω, 4 Ω and 6 Ω connected in series. The voltage across the 4 Ω resistor is:
-A) 8 V
-B) 4 V
-C) 12 V
-D) 6 V
-ANS: A
-EXP: Current I = 24/(2 + 4 + 6) = 2 A, so V(4 Ω) = 2 × 4 = 8 V. By voltage division, 24 × 4/12 = 8 V.
-
-Q: A synchronous generator delivers 1.0 pu power to an infinite bus, and the maximum power that can be transferred is 2.0 pu. A three-phase fault at the generator terminals reduces its electrical output to zero, and the fault is then cleared with the network returned to its prefault state. The critical clearing angle is about:
-A) 30.0°
-B) 79.6°
-C) 90.0°
-D) 150.0°
-ANS: B
-EXP: δ₀ = sin⁻¹(1/2) = 30°. By the equal area criterion, cos δ_cr = (π − 2δ₀) sin δ₀ − cos δ₀ = 1.047 × 0.5 − 0.866 = 0.181, so δ_cr ≈ 79.6°.
-
-Q: A material chosen for making permanent magnets should have:
-A) low retentivity and low coercivity
-B) low retentivity and high permeability
-C) high retentivity and low coercivity
-D) high retentivity and high coercivity
-ANS: D
-EXP: A permanent magnet must keep its magnetism (high retentivity) and resist demagnetisation (high coercivity), giving a wide hysteresis loop. Soft iron, with a narrow loop, suits electromagnets and transformer cores.
-
 Q: Two parallel horizontal rails 0.5 m apart are joined at one end by a 2 Ω resistor and lie in a uniform vertical magnetic field of 0.8 T. A conducting bar lies across the rails and is pulled along them at a constant 4 m/s. The resistances of the bar and rails and all friction are negligible. The force needed to keep the bar moving is:
-A) 0.32 N
-B) 0.64 N
-C) 0.16 N
-D) 1.28 N
-ANS: A
+A) 1.28 N
+B) 0.32 N
+C) 0.64 N
+D) 0.16 N
+ANS: B
 EXP: Motional emf e = Blv = 0.8 × 0.5 × 4 = 1.6 V, so I = 1.6/2 = 0.8 A. The opposing force is BIl = 0.8 × 0.8 × 0.5 = 0.32 N.
 
-Q: Capacitors of 4 µF and 12 µF are connected in series across a 200 V DC supply. The total energy stored is:
-A) 0.12 J
-B) 0.24 J
-C) 0.06 J
-D) 0.32 J
-ANS: C
-EXP: Series capacitance = (4 × 12)/(4 + 12) = 3 µF. Energy = ½CV² = 0.5 × 3 × 10⁻⁶ × 200² = 0.06 J. Option D (0.32 J) uses the parallel value of 16 µF by mistake.
-
-Q: In a laminated magnetic core, the eddy current loss is proportional to the lamination thickness t as:
-A) 1/t
-B) t²
-C) t
-D) t^1.6
-ANS: B
-EXP: Eddy current loss Pe = Ke Bm² f² t² V, so it varies as the square of lamination thickness. The exponent 1.6 belongs to Bm in Steinmetz's hysteresis loss formula.
-
-Q: A transformer has 1000 turns on the primary and 100 on the secondary. If 6,600 V is applied to the primary, what is the secondary voltage on no load?
-A) 660 V
-B) 1,320 V
-C) 6.6 V
-D) 66,000 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 6,600 × 100 ÷ 1000 = 660 V.
-
-Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.35%
-C) 91.95%
-D) 94.05%
+Q: An ideal buck converter in continuous conduction has an input of 100 V, a duty ratio of 0.4, a switching frequency of 20 kHz and an inductance of 1 mH. The peak-to-peak ripple in the inductor current is:
+A) 3.0 A
+B) 0.8 A
+C) 2.0 A
+D) 1.2 A
 ANS: D
-EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+EXP: V_o = 0.4 × 100 = 40 V. ΔI = (V_in − V_o)D/(Lf) = 60 × 0.4/(10⁻³ × 2 × 10⁴) = 1.2 A.
 
-Q: A three-phase, star-connected, cylindrical-rotor synchronous generator with a synchronous reactance of 5 Ω per phase and negligible armature resistance is connected to an 11 kV infinite bus. It supplies 10 MW at unity power factor. Its load angle is about:
-A) 11.2°
-B) 18.5°
-C) 22.5°
-D) 24.4°
-ANS: C
-EXP: Vph = 11000/√3 = 6351 V and I = 10 × 10⁶/(√3 × 11000) = 524.9 A in phase with V. tan δ = IXₛ/Vph = 2624/6351 = 0.413, so δ ≈ 22.5°.
-
-Q: The air-gap (rotor input) power of a three-phase induction motor is 20 kW and the slip is 5%. The gross mechanical power developed is:
-A) 1 kW
-B) 21 kW
-C) 20 kW
-D) 19 kW
+Q: What is the synchronous speed of a 2-pole machine on a 60 Hz supply?
+A) 240 rpm
+B) 1,800 rpm
+C) 3,240 rpm
+D) 3,600 rpm
 ANS: D
-EXP: Rotor copper loss = s × Pag = 0.05 × 20 = 1 kW, and gross mechanical power = (1 − s)Pag = 0.95 × 20 = 19 kW.
+EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
 
-Q: A parallel-plate capacitor has plates of area 0.02 m² separated by 1 mm, and the gap is completely filled with a dielectric of relative permittivity 5. Taking ε₀ = 8.854 × 10⁻¹² F/m and neglecting fringing, its capacitance is about:
-A) 4.43 nF
-B) 177 pF
-C) 88.5 pF
-D) 885 pF
-ANS: D
-EXP: C = ε₀εᵣA/d = 8.854 × 10⁻¹² × 5 × 0.02/10⁻³ = 8.854 × 10⁻¹⁰ F ≈ 885 pF.
-
-Q: A DC shunt motor on a 440 V supply takes an armature current of 17 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 440 V
-B) 438.3 V
-C) 441.7 V
-D) 1.7 V
-ANS: B
-EXP: Eb = V − IaRa = 440 − 17 × 0.1 = 438.3 V.
-
-Q: A single-phase full-wave bridge rectifier is fed from a 50 Hz supply. The fundamental frequency of the ripple in its output is:
-A) 150 Hz
-B) 100 Hz
-C) 50 Hz
-D) 25 Hz
-ANS: B
-EXP: A full-wave rectifier produces two output pulses per input cycle, so the ripple frequency is 2 × 50 = 100 Hz. A half-wave rectifier gives 50 Hz ripple.
-
-Q: A load draws 10 kVA at a power factor of 0.8 lagging. The reactive power drawn by the load is:
-A) 4.8 kVAR
-B) 8 kVAR
-C) 10 kVAR
-D) 6 kVAR
-ANS: D
-EXP: P = S cos φ = 8 kW. Q = S sin φ = 10 × 0.6 = 6 kVAR (since sin φ = √(1 − 0.8²) = 0.6). 8 kW is the active power, not reactive.
-
-Q: A closed-loop system has transfer function 64/(s² + 8s + 64). The percentage peak overshoot of its unit-step response is about:
-A) 4.3%
-B) 16.3%
-C) 30.9%
-D) 50%
-ANS: B
-EXP: ωₙ = 8 rad/s and 2ζωₙ = 8, so ζ = 0.5. Overshoot = e^(−πζ/√(1−ζ²)) = e^(−1.814) ≈ 0.163, that is 16.3%.
-
-Q: The SI unit of reluctance of a magnetic circuit is:
-A) H/m
-B) AT/m
-C) AT/Wb
-D) Wb/AT
+Q: A current of 10 A is passed through a copper sulphate solution for 1 hour. If the electrochemical equivalent of copper is 0.329 mg/C, the mass of copper deposited is approximately:
+A) 1.18 g
+B) 3.29 g
+C) 11.84 g
+D) 118.4 g
 ANS: C
-EXP: Reluctance S = MMF/flux, so its unit is ampere-turn per weber (AT/Wb), which is the same as 1/henry. Wb/AT is the unit of permeance, its reciprocal.
+EXP: By Faraday's first law, m = ZIt = 0.329 × 10⁻³ g/C × 10 A × 3600 s ≈ 11.84 g.
 
-Q: Once an SCR has been triggered into conduction, it can be turned off by:
-A) removing the gate signal
-B) reducing the anode current below the holding current
-C) increasing the anode voltage
-D) applying a positive gate pulse again
+Q: A series RLC circuit has R = 10 Ω, L = 0.1 H and C = 10 μF. The quality factor of the circuit at resonance is:
+A) 0.1
+B) 1
+C) 10
+D) 100
+ANS: C
+EXP: ω₀ = 1/√(LC) = 1/√(10⁻⁶) = 1000 rad/s. Q = ω₀L/R = 1000 × 0.1/10 = 10.
+
+Q: The Ferranti effect in a long transmission line refers to:
+A) the increase in conductor resistance with frequency
+B) the ionisation of air around conductors
+C) the receiving-end voltage being higher than the sending-end voltage at light load or no load
+D) the drop in voltage at the receiving end on heavy load
+ANS: C
+EXP: At light or no load, the line's charging (capacitive) current flowing through its inductance causes a voltage rise along the line, so the receiving-end voltage exceeds the sending-end voltage.
+
+Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
+A) 0.44 V
+B) 22 V
+C) 8,800 V
+D) 44 V
 ANS: B
-EXP: After latching, the gate loses control. The SCR turns off only when its anode current falls below the holding current (natural or forced commutation), for example when the AC supply reverses.
-
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
-A) 550 V
-B) 1,100 V
-C) 220,000 V
-D) 11 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
-
-Q: A 230 V DC shunt motor has an armature resistance of 0.5 Ω and draws an armature current of 20 A. The back EMF is:
-A) 240 V
-B) 210 V
-C) 230 V
-D) 220 V
-ANS: D
-EXP: Eb = V − Ia Ra = 230 − 20 × 0.5 = 220 V. In a motor the back EMF is less than the supply voltage; adding the drop (240 V) applies to a generator.
-
-Q: A universal motor, used in mixers and vacuum cleaners, is essentially a:
-A) reluctance motor
-B) repulsion motor
-C) series-wound commutator motor that runs on AC or DC
-D) DC shunt motor
-ANS: C
-EXP: A universal motor is a series motor with a laminated field and armature so that it runs on both AC and DC. It gives high speed and high starting torque in small appliances.
-
-Q: A unity negative-feedback system has open-loop transfer function G(s) = K/(s(s + 1)(s + 4)). The range of K for closed-loop stability and the frequency of sustained oscillation at the limiting value of K are:
-A) 0 < K < 4 and 2 rad/s
-B) 0 < K < 20 and 4 rad/s
-C) 0 < K < 20 and 2 rad/s
-D) 0 < K < 5 and √5 rad/s
-ANS: C
-EXP: The characteristic equation is s³ + 5s² + 4s + K = 0, stable for 0 < K < 5 × 4 = 20. At K = 20 the auxiliary equation 5s² + 20 = 0 gives ω = 2 rad/s.
+EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
 
 Q: As per standard wiring practice in India (IS 732), a lighting sub-circuit in domestic wiring should not have more than:
 A) 5 points
@@ -336,29 +208,69 @@ D) 20 points
 ANS: B
 EXP: A lighting sub-circuit is limited to 10 points (light, fan and socket outlets of the lighting type) and a total load of 800 W. Power sub-circuits are limited to two outlets.
 
-Q: Which of the following instruments can be used to measure both AC and DC quantities?
-A) Induction type energy meter
-B) Moving iron instrument
-C) Permanent magnet moving coil instrument
-D) Induction type instrument
-ANS: B
-EXP: In a moving iron instrument the deflecting torque is proportional to I², so it deflects in the same direction for either polarity and works on AC and DC. PMMC works only on DC, and induction instruments only on AC.
-
-Q: A 20 kVA transformer has an iron loss of 200 W and a full-load copper loss of 400 W. Its efficiency at full load and unity power factor is approximately:
-A) 96.0%
-B) 97.1%
-C) 97.6%
-D) 98.0%
-ANS: B
-EXP: Output = 20,000 W, losses = 200 + 400 = 600 W. η = 20,000/20,600 ≈ 0.9709, i.e. about 97.1%.
-
-Q: A 2200/220 V single-phase transformer delivers 50 A from its secondary. Neglecting no-load current, the primary current is:
-A) 50 A
-B) 0.5 A
-C) 5 A
-D) 500 A
+Q: A copper wire is drawn so that its length is doubled and its diameter is halved. Its resistance becomes:
+A) 2 times
+B) 4 times
+C) 8 times
+D) 16 times
 ANS: C
-EXP: V1I1 = V2I2, so I1 = I2 × V2/V1 = 50 × 220/2200 = 5 A. The HV side always carries the smaller current.
+EXP: R = ρL/A. Halving the diameter makes the area one-fourth, and doubling the length doubles R, so R becomes 2 × 4 = 8 times. (If the same volume of wire were stretched to double length, R would be 4 times; here the diameter is given directly.)
+
+Q: Match the bridge with the quantity it is mainly used to measure:<br>(P) Maxwell bridge<br>(Q) Schering bridge<br>(R) Wien bridge<br>(S) Kelvin double bridge<br>(1) Frequency<br>(2) Low resistance<br>(3) Inductance<br>(4) Capacitance and dielectric loss
+A) P-3, Q-1, R-4, S-2
+B) P-4, Q-3, R-1, S-2
+C) P-3, Q-4, R-1, S-2
+D) P-3, Q-4, R-2, S-1
+ANS: C
+EXP: Maxwell bridge measures inductance, Schering bridge measures capacitance and dissipation factor, Wien bridge is used for frequency measurement (and oscillators), and Kelvin double bridge measures low resistance.
+
+Q: An AC bridge ABCD is balanced. Arm AB holds the unknown coil (inductance Lx in series with resistance Rx). Arm BC is a 400 Ω resistor. Arm CD is a 2000 Ω resistor in parallel with a 0.5 μF capacitor. Arm DA is a 600 Ω resistor. The supply is across A and C and the detector across B and D. The values of Lx and Rx are:
+A) 0.12 H and 120 Ω
+B) 0.12 H and 333 Ω
+C) 0.048 H and 120 Ω
+D) 0.48 H and 120 Ω
+ANS: A
+EXP: At balance Z_AB × Z_CD = Z_BC × Z_DA, so Z_AB = 400 × 600 × (1/2000 + jωC). Hence Rx = 240000/2000 = 120 Ω and Lx = 240000 × 0.5 × 10⁻⁶ = 0.12 H, independent of frequency.
+
+Q: A DC shunt motor on a 220 V supply takes an armature current of 38 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 220 V
+B) 9.5 V
+C) 210.5 V
+D) 229.5 V
+ANS: C
+EXP: Eb = V − IaRa = 220 − 38 × 0.25 = 210.5 V.
+
+Q: The primary winding of a 50 Hz single-phase transformer has 200 turns and the maximum core flux is 0.01 Wb. The RMS EMF induced in the primary is:
+A) 628 V
+B) 444 V
+C) 314 V
+D) 222 V
+ANS: B
+EXP: E = 4.44 f N Φm = 4.44 × 50 × 200 × 0.01 = 444 V.
+
+Q: Among the following types of internal wiring, the cheapest one, mainly used for temporary installations, is:
+A) concealed conduit wiring
+B) casing and capping wiring
+C) conduit wiring
+D) cleat wiring
+ANS: D
+EXP: Cleat wiring uses porcelain cleats fixed on walls with VIR or PVC cables, so it is quick and cheapest, but it looks untidy and gives little protection, so it is used for temporary work. Concealed conduit is the costliest.
+
+Q: A 2-pole, 50 Hz induction motor runs with a slip of 2%. What is its speed?
+A) 60 rpm
+B) 2,940 rpm
+C) 3,000 rpm
+D) 3,060 rpm
+ANS: B
+EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,940 rpm.
+
+Q: In each system below, x(t) is the input and y(t) the output. Which system is both linear and time-invariant?
+A) y(t) = x(t²)
+B) y(t) = x(t) + 1
+C) y(t) = t·x(t)
+D) y(t) = ∫ x(τ) dτ, integrated from −∞ to t
+ANS: D
+EXP: The running integral is linear and a shift of the input shifts the output by the same amount. Multiplying by t and time-scaling by t² make a system time-varying, and adding a constant breaks linearity.
 
 Q: What is the synchronous speed of a 6-pole machine on a 60 Hz supply?
 A) 600 rpm
@@ -368,21 +280,109 @@ D) 1,200 rpm
 ANS: D
 EXP: Ns = 120f ÷ P = 120 × 60 ÷ 6 = 1,200 rpm.
 
-Q: A 28 kVA transformer has an iron loss of 131 W and a full-load copper loss of 752 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 90.3%
-C) 91.17%
-D) 96.94%
-ANS: D
-EXP: η = output ÷ (output + losses) = 28,000 ÷ 28,883 = 96.94%.
-
-Q: Match the bridge with the quantity it is mainly used to measure:<br>(P) Maxwell bridge<br>(Q) Schering bridge<br>(R) Wien bridge<br>(S) Kelvin double bridge<br>(1) Frequency<br>(2) Low resistance<br>(3) Inductance<br>(4) Capacitance and dielectric loss
-A) P-3, Q-4, R-2, S-1
-B) P-3, Q-4, R-1, S-2
-C) P-3, Q-1, R-4, S-2
-D) P-4, Q-3, R-1, S-2
+Q: A single-phase transformer has a per-unit resistance of 0.02 and a per-unit leakage reactance of 0.05. Using the approximate formula, its full-load voltage regulation at 0.8 power factor lagging is:
+A) −1.4%
+B) 4.6%
+C) 5.2%
+D) 6.2%
 ANS: B
-EXP: Maxwell bridge measures inductance, Schering bridge measures capacitance and dissipation factor, Wien bridge is used for frequency measurement (and oscillators), and Kelvin double bridge measures low resistance.
+EXP: Regulation ≈ εᵣ cos φ + εₓ sin φ = 2 × 0.8 + 5 × 0.6 = 4.6% for a lagging load.
+
+Q: A Zener diode used as a voltage regulator is operated in:
+A) forward bias below the cut-in voltage
+B) forward bias above the cut-in voltage
+C) reverse bias below the breakdown voltage
+D) reverse bias in the breakdown region
+ANS: D
+EXP: In the reverse breakdown region the Zener voltage stays nearly constant over a wide range of current, so it holds the load voltage steady. A series resistor limits the current.
+
+Q: A 21 kVA transformer has an iron loss of 417 W and a full-load copper loss of 727 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 87.84%
+C) 88.56%
+D) 94.83%
+ANS: D
+EXP: η = output ÷ (output + losses) = 21,000 ÷ 22,144 = 94.83%.
+
+Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
+A) the voltage drop is minimum
+B) the conductor weight is minimum
+C) the annual cost of energy wasted equals the annual interest and depreciation on the part of the capital cost proportional to cross-section
+D) the annual cost of energy wasted is zero
+ANS: C
+EXP: A thicker conductor reduces energy loss but raises capital cost. Total annual cost is minimum when the variable annual charge on capital equals the annual cost of energy lost (I²R).
+
+Q: The form factor of a pure sinusoidal alternating quantity is:
+A) 0.637
+B) 1.0
+C) 1.11
+D) 1.414
+ANS: C
+EXP: Form factor = RMS/average = 0.707 Vm/0.637 Vm = 1.11. The peak (crest) factor of a sine wave is 1.414.
+
+Q: In plate or pipe earthing, a layer of charcoal and salt is placed around the electrode in order to:
+A) improve the mechanical strength of the pit
+B) increase the earth resistance
+C) prevent corrosion of the electrode completely
+D) keep the surrounding soil moist and reduce the earth resistance
+ANS: D
+EXP: Charcoal holds moisture and salt increases the conductivity of the soil, so together they lower the earth resistance. Water is also poured periodically through a funnel for the same reason.
+
+Q: An overhead line conductor weighs 10 N per metre and is strung with a horizontal tension of 10,000 N between supports at the same level, 200 m apart. The sag is:
+A) 2.5 m
+B) 5 m
+C) 10 m
+D) 20 m
+ANS: B
+EXP: Sag S = wL²/(8T) = 10 × 200²/(8 × 10,000) = 400,000/80,000 = 5 m.
+
+Q: A synchronous counter has two D flip-flops with outputs Q₁ (written first) and Q₀, clocked together. The inputs are D₁ = Q₀ and D₀ = Q₁′ (complement of Q₁). Starting from Q₁Q₀ = 00, the sequence of states is:
+A) 00 → 11 → 10 → 01 → 00
+B) 00 → 01 → 10 → 11 → 00
+C) 00 → 01 → 11 → 10 → 00
+D) 00 → 10 → 11 → 01 → 00
+ANS: C
+EXP: The next state is Q₁⁺ = Q₀ and Q₀⁺ = Q₁′. From 00 this gives 01, then 11, then 10, then back to 00: a 2-bit Johnson counter.
+
+Q: The fundamental period of x(t) = 2 cos(100πt) + 3 sin(150πt) is:
+A) 0.0133 s
+B) 0.02 s
+C) 0.04 s
+D) 0.12 s
+ANS: C
+EXP: The two components have frequencies 50 Hz and 75 Hz. Their highest common factor is 25 Hz, so the fundamental period is 1/25 = 0.04 s.
+
+Q: In a balanced three-phase star-connected system, the line voltage is 400 V. The phase voltage is approximately:
+A) 231 V
+B) 400 V
+C) 693 V
+D) 133 V
+ANS: A
+EXP: In star, VL = √3 Vph, so Vph = 400/1.732 ≈ 231 V. Line and phase currents are equal in star.
+
+Q: Compared with direct-on-line starting, a star-delta starter reduces the starting line current and starting torque of a cage induction motor to:
+A) √3 times the DOL values
+B) 1/2 of the DOL values
+C) 1/3 of the DOL values
+D) 1/√3 of the DOL values
+ANS: C
+EXP: In star each phase gets VL/√3, so phase current falls by √3; line current in delta is √3 times phase current, giving an overall 1/3 reduction in line current. Torque ∝ V², so it also falls to 1/3.
+
+Q: A coil having a resistance of 30 Ω and an inductive reactance of 40 Ω is connected to an AC supply. The power factor of the circuit is:
+A) 0.6 lagging
+B) 0.6 leading
+C) 0.75 lagging
+D) 0.8 lagging
+ANS: A
+EXP: Z = √(30² + 40²) = 50 Ω, so pf = R/Z = 30/50 = 0.6. Current lags voltage in an inductive circuit, so it is 0.6 lagging.
+
+Q: The minimal sum-of-products form of F(A, B, C) = Σm(1, 3, 5, 6, 7), with A as the most significant bit, is:
+A) ABC + C′
+B) AC + B
+C) C + AB
+D) A + BC
+ANS: C
+EXP: Minterms 1, 3, 5 and 7 all have C = 1 and form the group C; minterms 6 and 7 form AB. So F = C + AB.
 
 Q: An alternator armature has coils with a span of 150° electrical. The pitch factor of the winding is approximately:
 A) 0.5
@@ -392,10 +392,10 @@ D) 0.985
 ANS: C
 EXP: The coil is short-pitched by α = 180° − 150° = 30°. Pitch factor kp = cos(α/2) = cos 15° ≈ 0.966.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 38 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 9.5 V
-B) 210.5 V
-C) 229.5 V
-D) 220 V
+Q: A hydro plant has a discharge of 10 m³/s, a net head of 100 m and an overall efficiency of 80%. The electrical power output is about:
+A) 9.81 MW
+B) 7.85 MW
+C) 78.5 MW
+D) 0.78 MW
 ANS: B
-EXP: Eb = V − IaRa = 220 − 38 × 0.25 = 210.5 V.
+EXP: P = ρgQHη = 1000 × 9.81 × 10 × 100 × 0.8 W = 7.848 × 10⁶ W ≈ 7.85 MW. 9.81 MW is the hydraulic input before efficiency.

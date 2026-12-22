@@ -48,13 +48,13 @@ D) 462 cm³
 ANS: D
 EXP: Volume = πr²h = 22/7 × 3.5 × 3.5 × 12 = 11 × 3.5 × 12 = 462 cm³.
 
-Q: The remainder when 7¹⁰³ is divided by 25 is:
-A) 1
-B) 7
-C) 18
-D) 24
-ANS: C
-EXP: 7² = 49 = 50 − 1, so 7² ≡ −1 (mod 25) and 7⁴ ≡ 1. Since 103 = 4 × 25 + 3, 7¹⁰³ ≡ 7³ = 343 = 13 × 25 + 18, so the remainder is 18.
+Q: What is the sum of the binomial coefficients in (1 + x)^5?
+A) 16
+B) 25
+C) 31
+D) 32
+ANS: D
+EXP: Put x = 1: sum = 2^5 = 32.
 
 Q: The solution of a system of inequalities in two variables is ________.
 A) the boundary lines
@@ -80,13 +80,13 @@ D) 15
 ANS: C
 EXP: 12. Rectangle 4 × 3.
 
-Q: What is the derivative of 3x² + x + 7 at x = 4?
-A) 13
-B) 24
-C) 25
-D) 32
-ANS: C
-EXP: f′(x) = 6x + 1; at x = 4: 25.
+Q: What is the derivative of 1x² + x + 4 at x = 1?
+A) 2
+B) 3
+C) 5
+D) 7
+ANS: B
+EXP: f′(x) = 2x + 1; at x = 1: 3.
 
 Q: A fair die is thrown once. What is the probability of getting a number greater than 4?
 A) 1/3
@@ -128,13 +128,13 @@ D) (0, π)
 ANS: A
 EXP: [0, π]. Principal range.
 
-Q: Sum of 3 + 6 + 12 + … to 8 terms is ________.
-A) 381
-B) 765
-C) 768
-D) 1530
-ANS: B
-EXP: 765. 3(2⁸ − 1).
+Q: GM of 4 and 16 is ________.
+A) 8
+B) 10
+C) 20
+D) 64
+ANS: A
+EXP: 8. √64.
 
 Q: What is the population variance of the data 2, 4, 6, 8?
 A) 4
@@ -200,13 +200,13 @@ D) not defined
 ANS: A
 EXP: 2 × 4. Outer numbers.
 
-Q: In a moderately skewed distribution the mean is 34 and the median is 30. Using the empirical relation, what is the mode?
-A) 18
-B) 22
-C) 26
-D) 38
+Q: What is the range of the data 14, 27, 6, 19, 19, 6?
+A) 6
+B) 21
+C) 23
+D) 27
 ANS: B
-EXP: Mode = 3 × median − 2 × mean = 90 − 68 = 22.
+EXP: Range = largest − smallest = 27 − 6 = 21.
 
 Q: Two sets with the same mean but different σ differ in ________.
 A) centre
@@ -216,13 +216,13 @@ D) size
 ANS: B
 EXP: spread. σ measures spread.
 
-Q: Roots of x² + x + 1 = 0 are ________.
-A) (1 ± i√3)/2
-B) ±i
-C) −1 ± i
-D) (−1 ± i√3)/2
+Q: (2 + 3i) + (4 − i) is ________.
+A) 8 − 3i
+B) 2 + 2i
+C) 6 + 4i
+D) 6 + 2i
 ANS: D
-EXP: (−1 ± i√3)/2. D = −3.
+EXP: 6 + 2i. Add parts.
 
 Q: If tan θ = 3/4 and θ is acute, what is sin θ?
 A) 4/5
@@ -232,13 +232,13 @@ D) 3/4
 ANS: C
 EXP: Opposite 3, adjacent 4, hypotenuse 5: sin θ = 3/5.
 
-Q: Which of the following functions of z = x + iy is analytic at every point of the complex plane?
-A) Re(z)
-B) |z|²
-C) sin z
-D) z̄ (the conjugate of z)
+Q: If A = [[2, 0], [0, 2]], then A⁻¹ is ________.
+A) [[−2, 0], [0, −2]]
+B) [[2, 0], [0, 2]]
+C) [[1/2, 0], [0, 1/2]]
+D) not defined
 ANS: C
-EXP: sin z is an entire function. The other three fail the Cauchy–Riemann equations everywhere except possibly at isolated points, so they are not analytic anywhere.
+EXP: [[1/2, 0], [0, 1/2]]. Invert each diagonal entry.
 
 Q: In how many ways can 5 people be seated around a round table?
 A) 24
@@ -272,13 +272,13 @@ D) 72.8%
 ANS: C
 EXP: V ∝ r²h: 1.2² = 1.44, a 44% increase.
 
-Q: A and B are independent events with P(A) = 0.5 and P(B) = 0.3. What is P(A or B)?
-A) 0.15
-B) 0.65
-C) 0.8
-D) 0.85
-ANS: B
-EXP: P(A or B) = 0.5 + 0.3 − 0.15 = 0.65.
+Q: In how many ways can the letters of the word "ACCOUNT" be arranged?
+A) 720
+B) 1,260
+C) 2,520
+D) 5,040
+ANS: C
+EXP: 7 letters with C repeated twice: 7!/2! = 5,040/2 = 2,520.
 
 Q: ∫eˣ(sin x + cos x) dx is ________.
 A) −eˣ cos x + C
@@ -312,13 +312,13 @@ D) 0
 ANS: A
 EXP: Using the Maclaurin series sin x = x − x³/6 + x⁵/120 − …, we get sin x − x = −x³/6 + O(x⁵). Dividing by x³ and letting x → 0 gives −1/6.
 
-Q: What is the sum of the binomial coefficients in (1 + x)^5?
-A) 16
-B) 25
-C) 31
-D) 32
-ANS: D
-EXP: Put x = 1: sum = 2^5 = 32.
+Q: What is the term independent of x in the expansion of (x² + 1/x)⁹?
+A) 9
+B) 36
+C) 84
+D) 126
+ANS: C
+EXP: The general term is ⁹Cᵣ (x²)⁹⁻ʳ (1/x)ʳ = ⁹Cᵣ x¹⁸⁻³ʳ. For the power to be zero, 18 − 3r = 0, so r = 6. The term is ⁹C₆ = 84.
 
 Q: The series Σ 1/n^0.5 (n = 1 to ∞) is:
 A) oscillatory
@@ -344,13 +344,13 @@ D) equal
 ANS: C
 EXP: not independent. P(A ∩ B) = 0 ≠ P(A)P(B).
 
-Q: The sides of a triangle are 13 cm, 14 cm and 15 cm. What is its area?
-A) 84 cm²
-B) 96 cm²
-C) 168 cm²
-D) 273 cm²
-ANS: A
-EXP: Use Heron's formula with s = 21: area = 84 cm².
+Q: The radius of a cone is 14 cm and its height is 48 cm. What is its curved surface area? (Use π = 22/7)
+A) 2,112 cm²
+B) 2,200 cm²
+C) 2,266 cm²
+D) 2,816 cm²
+ANS: B
+EXP: Slant height = √(14² + 48²) = 50 cm. Curved surface = 22/7 × 14 × 50 = 2,200 cm².
 
 Q: If the roots of the equation x² − px + q = 0 are in the ratio 2 : 3, then which relation holds?
 A) 25p² = 6q
@@ -392,13 +392,13 @@ D) greater than 1
 ANS: D
 EXP: greater than 1. e = c/a > 1.
 
-Q: What is the sum of the first 15 terms of the AP 5, 8, 11, …?
-A) 47
-B) 380
-C) 390
-D) 435
+Q: 1² + 2² + … + 5² equals ________.
+A) 15
+B) 30
+C) 55
+D) 225
 ANS: C
-EXP: S = n/2 [2a + (n − 1)d] = 15/2 [10 + 14×3] = 390.
+EXP: 55. 5 × 6 × 11/6.
 
 Q: What is the largest integer n such that 6ⁿ divides 50! ?
 A) 16
@@ -520,13 +520,13 @@ D) y = x + C
 ANS: C
 EXP: y = x²/2 + C. Integrate.
 
-Q: Two angles of a triangle are 53° and 31°. What is the exterior angle at the third vertex?
-A) 84°
-B) 96°
-C) 127°
-D) 149°
-ANS: A
-EXP: An exterior angle equals the sum of the two opposite interior angles: 53° + 31° = 84°.
+Q: Each interior angle of a regular polygon is 162°. How many sides does it have?
+A) 19
+B) 20
+C) 21
+D) 22
+ANS: B
+EXP: Exterior angle = 180° − 162° = 18°. Sides = 360 ÷ 18 = 20.
 
 Q: Number of relations from a 2-set to a 3-set is ________.
 A) 6
@@ -560,13 +560,13 @@ D) 2
 ANS: A
 EXP: −3. Greatest integer ≤ −2.3.
 
-Q: The sum of the digits of a two-digit number is 9. If 27 is added to the number, its digits are reversed. What is the number?
-A) 27
-B) 36
-C) 45
-D) 63
-ANS: B
-EXP: Let the number be 10a + b. Then a + b = 9 and 10a + b + 27 = 10b + a, so b − a = 3. Hence a = 3, b = 6 and the number is 36.
+Q: Which is the largest four-digit number that is exactly divisible by 9?
+A) 9,981
+B) 9,990
+C) 9,996
+D) 9,999
+ANS: D
+EXP: A number is divisible by 9 if the sum of its digits is divisible by 9. For 9,999 the sum is 36, which is divisible by 9, so 9,999 itself is the answer.
 
 Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
 A) 4
@@ -576,13 +576,13 @@ D) 64
 ANS: C
 EXP: 16. |A|ⁿ⁻¹ = 4².
 
-Q: Matrix multiplication is generally not ________.
-A) distributive
-B) defined
-C) commutative
-D) associative
+Q: Which of the following functions of z = x + iy is analytic at every point of the complex plane?
+A) Re(z)
+B) z̄ (the conjugate of z)
+C) sin z
+D) |z|²
 ANS: C
-EXP: commutative. AB ≠ BA.
+EXP: sin z is an entire function. The other three fail the Cauchy–Riemann equations everywhere except possibly at isolated points, so they are not analytic anywhere.
 
 Q: Mean of 2, 4, 6, 8, 10 is ________.
 A) 5
@@ -624,13 +624,13 @@ D) 32
 ANS: C
 EXP: f′(x) = 6x + 1; at x = 4: 25.
 
-Q: In how many ways can 2 prizes (first, second, …) be given to 7 students, one prize each?
-A) 21
-B) 22
-C) 42
-D) 49
-ANS: C
-EXP: Order matters: ⁿPᵣ = 7P2 = 42.
+Q: In how many ways can a committee of 5 be chosen from 12 people?
+A) 792
+B) 924
+C) 1584
+D) 95040
+ANS: A
+EXP: ⁿCᵣ = 12C5 = 792.
 
 Q: What is the area of an equilateral triangle of side 6 cm?
 A) 18 cm²
@@ -712,13 +712,13 @@ D) only symmetric
 ANS: C
 EXP: reflexive, symmetric and transitive. All three properties.
 
-Q: What is the median of the data 12, 7, 15, 9, 20, 11, 18, 14?
-A) 12
-B) 12.5
-C) 13
-D) 14
+Q: What is the median of 15, 46, 12, 30, 24, 49, 38, 40, 66?
+A) 24
+B) 30
+C) 38
+D) 40
 ANS: C
-EXP: In order: 7, 9, 11, 12, 14, 15, 18, 20. With 8 values the median is the mean of the 4th and 5th values = (12 + 14)/2 = 13.
+EXP: In order: 12, 15, 24, 30, 38, 40, 46, 49, 66. The middle value is 38.
 
 Q: Arrangements of the letters of BOOK are ________.
 A) 4
@@ -744,13 +744,13 @@ D) 10√3 m
 ANS: C
 EXP: The ladder is the hypotenuse. Height = 10 × sin 60° = 10 × (√3/2) = 5√3 m (about 8.66 m).
 
-Q: In how many ways can a committee of 5 be chosen from 12 people?
-A) 792
-B) 924
-C) 1584
-D) 95040
+Q: In how many ways can a committee of 2 be chosen from 7 people?
+A) 21
+B) 35
+C) 42
+D) 43
 ANS: A
-EXP: ⁿCᵣ = 12C5 = 792.
+EXP: ⁿCᵣ = 7C2 = 21.
 
 Q: How many integers x satisfy |x − 2| + |x + 3| ≤ 9 ?
 A) 8

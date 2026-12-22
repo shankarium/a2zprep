@@ -1,612 +1,52 @@
 # CG Power Company JE Civil Model Paper 2: Civil engineering (80)
 
-Q: What is the section modulus of a rectangular beam 250 mm wide and 450 mm deep?
-A) 1.875 × 10⁶ mm³
-B) 12.66 × 10⁶ mm³
-C) 8.438 × 10⁶ mm³
-D) 4.219 × 10⁶ mm³
+Q: A plane element is subjected only to a shear stress of 60 MPa on its faces, with no normal stresses. Its principal stresses are
+A) +60 MPa and 0
+B) +30 MPa and −30 MPa
+C) +60 MPa and −60 MPa
+D) +120 MPa and −120 MPa
 ANS: C
-EXP: Z = bd²/6 = 250 × 450² ÷ 6 = 8.438 × 10⁶ mm³.
+EXP: In pure shear the Mohr's circle is centred at the origin with radius equal to the shear stress, so the principal stresses are +60 MPa and −60 MPa on planes at 45° to the element faces.
 
-Q: What is the section modulus of a rectangular beam 300 mm wide and 450 mm deep?
-A) 10.12 × 10⁶ mm³
-B) 5.062 × 10⁶ mm³
-C) 15.19 × 10⁶ mm³
-D) 2.25 × 10⁶ mm³
+Q: As per IS 800:2007, the partial safety factor for resistance governed by yielding (γm0) is
+A) 1.00
+B) 1.10
+C) 1.25
+D) 1.50
+ANS: B
+EXP: IS 800:2007 uses γm0 = 1.10 for yielding and buckling and γm1 = 1.25 for ultimate (rupture) failure.
+
+Q: The void ratio of a soil is 0.54. What is its porosity?
+A) 35.06%
+B) 46%
+C) 54%
+D) 64.94%
 ANS: A
-EXP: Z = bd²/6 = 300 × 450² ÷ 6 = 10.12 × 10⁶ mm³.
+EXP: n = e ÷ (1 + e) = 0.54 ÷ 1.54 = 35.06%.
 
-Q: What is the section modulus of a rectangular beam 250 mm wide and 300 mm deep?
-A) 5.625 × 10⁶ mm³
-B) 3.75 × 10⁶ mm³
-C) 1.875 × 10⁶ mm³
-D) 1.25 × 10⁶ mm³
-ANS: B
-EXP: Z = bd²/6 = 250 × 300² ÷ 6 = 3.75 × 10⁶ mm³.
-
-Q: A steel bar of 20 mm diameter carries a pull of 42 kN. What is the stress in it?
-A) 668.5 N/mm²
-B) 133.7 N/mm²
-C) 105 N/mm²
-D) 534.8 N/mm²
-ANS: B
-EXP: Area = π × 20²/4 = 314.2 mm². Stress = 42,000 ÷ 314.2 = 133.7 N/mm².
-
-Q: A survey line is measured as 147 m with a 30 m chain that was found to be 30.1 m long. What is the true length?
-A) 146 m
-B) 146.5 m
-C) 147.1 m
-D) 147.5 m
+Q: How much cement is needed for 2 m³ of 1:1:2 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
+A) 720 kg
+B) 770 kg
+C) 887 kg
+D) 1,108.8 kg
 ANS: D
-EXP: True length = (L′ ÷ L) × measured length = 30.1 ÷ 30 × 147 = 147.5 m.
+EXP: Dry volume = 3.08 m³. Cement = 3.08 × 1 ÷ 4 × 1,440 = 1,108.8 kg.
 
-Q: In critical path method (CPM) scheduling, the total float of an activity is given by
-A) earliest finish minus earliest start of the activity
-B) latest start minus earliest start of the activity
-C) latest finish minus earliest start of the activity
-D) earliest start of the following activity minus earliest finish of the activity
-ANS: B
-EXP: Total float is the time an activity can be delayed without delaying the project, LST − EST (equal to LFT − EFT); the difference between the following activity's EST and this activity's EFT is the free float.
-
-Q: A rectangular channel is 3 m wide with water 1.2 m deep. What is its hydraulic mean depth?
-A) 0.6 m
-B) 0.667 m
-C) 0.857 m
-D) 3.6 m
-ANS: B
-EXP: R = A ÷ P = (3 × 1.2) ÷ (3 + 2 × 1.2) = 0.667 m.
-
-Q: In the rise and fall method of reducing levels, the arithmetic check is
-A) ΣBS - ΣIS = Last RL - First RL
-B) ΣBS - ΣFS = ΣFall - ΣRise
-C) ΣBS - ΣFS = ΣRise - ΣFall = Last RL - First RL
-D) ΣBS + ΣFS = ΣRise + ΣFall
-ANS: C
-EXP: The rise and fall method checks all three quantities: ΣBS - ΣFS = ΣRise - ΣFall = Last RL - First RL, which also checks intermediate sights.
-
-Q: The fore bearing of a line is 342°. What is its back bearing?
-A) 18°
-B) 162°
-C) 171°
-D) 252°
-ANS: B
-EXP: Back bearing = fore bearing − 180° = 162°.
-
-Q: How much cement is needed for 8 m³ of 1:1.5:3 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 2,094.5 kg
-B) 2,240 kg
-C) 2,729.4 kg
-D) 3,225.6 kg
+Q: The working principle of surveying is to work from:
+A) the part to the whole
+B) low to high ground
+C) the boundary inward only
+D) the whole to the part
 ANS: D
-EXP: Dry volume = 12.32 m³. Cement = 12.32 × 1 ÷ 5.5 × 1,440 = 3,225.6 kg.
-
-Q: How much cement is needed for 5 m³ of 1:1.5:3 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 1,309.1 kg
-B) 1,400 kg
-C) 1,705.8 kg
-D) 2,016 kg
-ANS: D
-EXP: Dry volume = 7.7 m³. Cement = 7.7 × 1 ÷ 5.5 × 1,440 = 2,016 kg.
-
-Q: In limit state design, the partial safety factor for concrete strength is:
-A) 1.0
-B) 1.15
-C) 1.5
-D) 2.0
-ANS: C
-EXP: It is 1.15 for steel.
-
-Q: The fore bearing of a line is 202°. What is its back bearing?
-A) 22°
-B) 101°
-C) 112°
-D) 158°
-ANS: A
-EXP: Back bearing = fore bearing − 180° = 22°.
-
-Q: A bored cast-in-situ pile of diameter 0.4 m and length 12 m is installed in a uniform saturated clay of undrained cohesion 50 kPa. Take the adhesion factor as 0.7 and the bearing capacity factor at the base as 9, and neglect the self-weight of the pile. The ultimate load capacity of the pile is closest to
-A) 754 kN
-B) 584 kN
-C) 528 kN
-D) 640 kN
-ANS: B
-EXP: Shaft resistance = 0.7 × 50 × π × 0.4 × 12 ≈ 527.8 kN and base resistance = 9 × 50 × π × 0.4²/4 ≈ 56.5 kN, giving about 584 kN.
-
-Q: The fore bearing of a line is 242°. What is its back bearing?
-A) 62°
-B) 118°
-C) 121°
-D) 152°
-ANS: A
-EXP: Back bearing = fore bearing − 180° = 62°.
-
-Q: The sum of the interior angles of a closed traverse having 7 sides is
-A) 720°
-B) 900°
-C) 1080°
-D) 1260°
-ANS: B
-EXP: The sum of interior angles is (2n − 4) × 90° = (14 − 4) × 90° = 900°.
-
-Q: The void ratio of a soil is 0.66. What is its porosity?
-A) 34%
-B) 39.76%
-C) 60.24%
-D) 66%
-ANS: B
-EXP: n = e ÷ (1 + e) = 0.66 ÷ 1.66 = 39.76%.
+EXP: It stops small errors from adding up.
 
 Q: Lines joining points of equal elevation are:
-A) contours
-B) isohyets
+A) isobars
+B) contours
 C) meridians
-D) isobars
-ANS: A
+D) isohyets
+ANS: B
 EXP: Closely spaced contours show a steep slope.
-
-Q: A simply supported beam of span 3 m carries a uniform load of 28 kN/m over the whole span. What is the maximum bending moment?
-A) 42 kN·m
-B) 21 kN·m
-C) 126 kN·m
-D) 31.5 kN·m
-ANS: D
-EXP: M = wL²/8 = 28 × 3² ÷ 8 = 31.5 kN·m.
-
-Q: Gypsum is added to cement to:
-A) raise the colour
-B) delay quick setting
-C) increase heat
-D) cut cost
-ANS: B
-EXP: It controls the reaction of tricalcium aluminate.
-
-Q: How much cement is needed for 6 m³ of 1:3:6 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 864 kg
-B) 924 kg
-C) 1,209.6 kg
-D) 1,330.6 kg
-ANS: D
-EXP: Dry volume = 9.24 m³. Cement = 9.24 × 1 ÷ 10 × 1,440 = 1,330.6 kg.
-
-Q: The fixed end moment at each support of a fixed beam of span L carrying a central point load W is
-A) WL/8
-B) WL/12
-C) WL/4
-D) WL/16
-ANS: A
-EXP: For a fixed beam with central load, the fixed end moments are WL/8 each and the mid-span moment is also WL/8.
-
-Q: A rectangular channel is 2 m wide with water 1.5 m deep. What is its hydraulic mean depth?
-A) 0.6 m
-B) 0.75 m
-C) 0.857 m
-D) 3 m
-ANS: A
-EXP: R = A ÷ P = (2 × 1.5) ÷ (2 + 2 × 1.5) = 0.6 m.
-
-Q: Darcy's law holds for:
-A) laminar flow
-B) flow in open channels
-C) turbulent flow
-D) only gases
-ANS: A
-EXP: It relates discharge velocity to hydraulic gradient.
-
-Q: A rectangular channel is 5 m wide with water 0.8 m deep. What is its hydraulic mean depth?
-A) 0.4 m
-B) 0.606 m
-C) 0.69 m
-D) 4 m
-ANS: B
-EXP: R = A ÷ P = (5 × 0.8) ÷ (5 + 2 × 0.8) = 0.606 m.
-
-Q: The slump test measures the:
-A) setting time
-B) permeability
-C) strength of steel
-D) workability of concrete
-ANS: D
-EXP: It is done with a cone 300 mm high.
-
-Q: A single-bay, single-storey rigid-jointed plane portal frame has the base of one column fixed and the base of the other column hinged. The beam is rigidly connected to both columns and there are no internal releases. The degree of static indeterminacy of the frame is
-A) 1
-B) 2
-C) 3
-D) 4
-ANS: B
-EXP: The fixed base gives 3 reactions and the hinged base 2, a total of 5; subtracting 3 equilibrium equations leaves a degree of indeterminacy of 2.
-
-Q: A simply supported beam of span 3 m has a point load of 59 kN at mid-span. What is the maximum bending moment?
-A) 44.25 kN·m
-B) 177 kN·m
-C) 88.5 kN·m
-D) 22.12 kN·m
-ANS: A
-EXP: M = WL/4 = 59 × 3 ÷ 4 = 44.25 kN·m.
-
-Q: A soil has cohesion 10 kPa and angle of internal friction 30°. The shear strength on a plane carrying a normal stress of 100 kPa is about
-A) 96.6 kPa
-B) 57.7 kPa
-C) 67.7 kPa
-D) 60.0 kPa
-ANS: C
-EXP: τ = c + σ tan φ = 10 + 100 x tan 30° = 10 + 57.7 = 67.7 kPa.
-
-Q: The standard penetration test uses a hammer of weight:
-A) 10 kg
-B) 50 kg
-C) 63.5 kg
-D) 100 kg
-ANS: C
-EXP: It falls 75 cm; blows for the last 30 cm are counted.
-
-Q: The void ratio of a soil is 0.69. What is its porosity?
-A) 31%
-B) 40.83%
-C) 59.17%
-D) 69%
-ANS: B
-EXP: n = e ÷ (1 + e) = 0.69 ÷ 1.69 = 40.83%.
-
-Q: A simply supported beam of span 9 m carries a uniform load of 36 kN/m over the whole span. What is the maximum bending moment?
-A) 243 kN·m
-B) 1,458 kN·m
-C) 364.5 kN·m
-D) 162 kN·m
-ANS: C
-EXP: M = wL²/8 = 36 × 9² ÷ 8 = 364.5 kN·m.
-
-Q: A rectangular channel is 4 m wide with water 0.8 m deep. What is its hydraulic mean depth?
-A) 0.4 m
-B) 0.571 m
-C) 0.667 m
-D) 3.2 m
-ANS: B
-EXP: R = A ÷ P = (4 × 0.8) ÷ (4 + 2 × 0.8) = 0.571 m.
-
-Q: In the limit state of collapse in flexure as per IS 456, the maximum design compressive stress in concrete is taken as
-A) 0.36 fck
-B) 0.446 fck
-C) 0.67 fck
-D) 0.87 fck
-ANS: B
-EXP: The characteristic value 0.67 fck divided by the partial safety factor 1.5 gives 0.446 fck; 0.36 fck is the average stress used to find the total compressive force.
-
-Q: A steel bar of 10 mm diameter carries a pull of 6 kN. What is the stress in it?
-A) 76.39 N/mm²
-B) 305.6 N/mm²
-C) 191 N/mm²
-D) 60 N/mm²
-ANS: A
-EXP: Area = π × 10²/4 = 78.54 mm². Stress = 6,000 ÷ 78.54 = 76.39 N/mm².
-
-Q: The settlement of saturated clay over time as water is squeezed out is:
-A) heaving
-B) consolidation
-C) compaction
-D) swelling
-ANS: B
-EXP: Compaction removes air, not water.
-
-Q: The maximum deflection of a cantilever of length L carrying a point load W at its free end is
-A) 5WL³/384EI
-B) WL³/8EI
-C) WL³/48EI
-D) WL³/3EI
-ANS: D
-EXP: For a cantilever with end load, δ = WL³/3EI. WL³/48EI is for a simply supported beam with a central load.
-
-Q: Water flows out of a small opening under a head of 1.8 m. What is the theoretical velocity? (g = 10 m/s²)
-A) 3.6 m/s
-B) 4.243 m/s
-C) 6 m/s
-D) 36 m/s
-ANS: C
-EXP: v = √(2gh) = √(2 × 10 × 1.8) = 6 m/s.
-
-Q: The void ratio of a soil is 0.48. What is its porosity?
-A) 32.43%
-B) 48%
-C) 52%
-D) 67.57%
-ANS: A
-EXP: n = e ÷ (1 + e) = 0.48 ÷ 1.48 = 32.43%.
-
-Q: A survey line is measured as 319 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
-A) 317.4 m
-B) 318 m
-C) 319.1 m
-D) 320.6 m
-ANS: D
-EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 319 = 320.6 m.
-
-Q: A linearly elastic isotropic material has Young's modulus 200 GPa and Poisson's ratio 0.25. Its shear modulus is
-A) 80 GPa
-B) 100 GPa
-C) 160 GPa
-D) 66.7 GPa
-ANS: A
-EXP: G = E/[2(1 + ν)] = 200/(2 × 1.25) = 80 GPa.
-
-Q: A steel bar of 32 mm diameter carries a pull of 175 kN. What is the stress in it?
-A) 170.9 N/mm²
-B) 870.4 N/mm²
-C) 1,740.8 N/mm²
-D) 217.6 N/mm²
-ANS: D
-EXP: Area = π × 32²/4 = 804.2 mm². Stress = 175,000 ÷ 804.2 = 217.6 N/mm².
-
-Q: The standard size of a modular brick in India with mortar is:
-A) 250 × 120 × 80 mm
-B) 190 × 90 × 90 mm
-C) 200 × 100 × 100 mm
-D) 230 × 115 × 75 mm
-ANS: C
-EXP: Without mortar it is 190 × 90 × 90 mm.
-
-Q: A steel bar of 20 mm diameter carries a pull of 44 kN. What is the stress in it?
-A) 560.2 N/mm²
-B) 110 N/mm²
-C) 700.3 N/mm²
-D) 140.1 N/mm²
-ANS: D
-EXP: Area = π × 20²/4 = 314.2 mm². Stress = 44,000 ÷ 314.2 = 140.1 N/mm².
-
-Q: Water flows out of a small opening under a head of 5 m. What is the theoretical velocity? (g = 10 m/s²)
-A) 7.071 m/s
-B) 10 m/s
-C) 20 m/s
-D) 100 m/s
-ANS: B
-EXP: v = √(2gh) = √(2 × 10 × 5) = 10 m/s.
-
-Q: A survey line is measured as 223 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
-A) 221.9 m
-B) 222 m
-C) 223.1 m
-D) 224.1 m
-ANS: D
-EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 223 = 224.1 m.
-
-Q: What superelevation is needed for a speed of 50 km/h on a curve of 500 m radius on a mixed-traffic road (e = V²/225R)?
-A) 2.222%
-B) 3.937%
-C) 4.444%
-D) 10%
-ANS: A
-EXP: e = 50² ÷ (225 × 500) = 2.222%.
-
-Q: The fore bearing of a line is 305°. What is its back bearing?
-A) 55°
-B) 125°
-C) 152.5°
-D) 215°
-ANS: B
-EXP: Back bearing = fore bearing − 180° = 125°.
-
-Q: A simply supported beam of span 5 m carries a uniform load of 36 kN/m over the whole span. What is the maximum bending moment?
-A) 450 kN·m
-B) 75 kN·m
-C) 112.5 kN·m
-D) 90 kN·m
-ANS: C
-EXP: M = wL²/8 = 36 × 5² ÷ 8 = 112.5 kN·m.
-
-Q: The initial setting time of ordinary Portland cement should not be less than:
-A) 10 minutes
-B) 30 minutes
-C) 60 minutes
-D) 600 minutes
-ANS: B
-EXP: The final setting time should not exceed 600 minutes.
-
-Q: The liquid limit of soil is found with the:
-A) Proctor mould
-B) Casagrande apparatus
-C) Vicat apparatus
-D) core cutter
-ANS: B
-EXP: It uses 25 blows as the standard.
-
-Q: What superelevation is needed for a speed of 80 km/h on a curve of 300 m radius on a mixed-traffic road (e = V²/225R)?
-A) 9.481%
-B) 16.8%
-C) 18.96%
-D) 26.67%
-ANS: A
-EXP: e = 80² ÷ (225 × 300) = 9.481%.
-
-Q: What superelevation is needed for a speed of 65 km/h on a curve of 500 m radius on a mixed-traffic road (e = V²/225R)?
-A) 3.756%
-B) 6.654%
-C) 7.511%
-D) 13%
-ANS: A
-EXP: e = 65² ÷ (225 × 500) = 3.756%.
-
-Q: The fore bearing of a line is 60°30'. Its back bearing is
-A) 240°30'
-B) 150°30'
-C) 299°30'
-D) 120°30'
-ANS: A
-EXP: Back bearing = fore bearing ± 180°; since FB is less than 180°, BB = 60°30' + 180° = 240°30'.
-
-Q: A steel bar of 32 mm diameter carries a pull of 61 kN. What is the stress in it?
-A) 75.85 N/mm²
-B) 303.4 N/mm²
-C) 606.8 N/mm²
-D) 59.57 N/mm²
-ANS: A
-EXP: Area = π × 32²/4 = 804.2 mm². Stress = 61,000 ÷ 804.2 = 75.85 N/mm².
-
-Q: A simply supported beam of span 10 m has a point load of 26 kN at mid-span. What is the maximum bending moment?
-A) 32.5 kN·m
-B) 260 kN·m
-C) 65 kN·m
-D) 130 kN·m
-ANS: C
-EXP: M = WL/4 = 26 × 10 ÷ 4 = 65 kN·m.
-
-Q: A simply supported beam of span 4 m carries a uniform load of 10 kN/m over the whole span. What is the maximum bending moment?
-A) 20 kN·m
-B) 40 kN·m
-C) 80 kN·m
-D) 13.33 kN·m
-ANS: A
-EXP: M = wL²/8 = 10 × 4² ÷ 8 = 20 kN·m.
-
-Q: As per IS 456:2000, a compression member is treated as a short column when the ratio of effective length to the least lateral dimension is less than
-A) 8
-B) 10
-C) 12
-D) 15
-ANS: C
-EXP: A column with lex/D and ley/b both less than 12 is short; otherwise it is slender and additional moments must be considered.
-
-Q: A simply supported beam of span 9 m has a point load of 47 kN at mid-span. What is the maximum bending moment?
-A) 105.8 kN·m
-B) 423 kN·m
-C) 52.88 kN·m
-D) 211.5 kN·m
-ANS: A
-EXP: M = WL/4 = 47 × 9 ÷ 4 = 105.8 kN·m.
-
-Q: What is the section modulus of a rectangular beam 300 mm wide and 300 mm deep?
-A) 4.5 × 10⁶ mm³
-B) 6.75 × 10⁶ mm³
-C) 1.5 × 10⁶ mm³
-D) 2.25 × 10⁶ mm³
-ANS: A
-EXP: Z = bd²/6 = 300 × 300² ÷ 6 = 4.5 × 10⁶ mm³.
-
-Q: A survey line is measured as 176 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
-A) 175 m
-B) 175.1 m
-C) 176.1 m
-D) 176.9 m
-ANS: D
-EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 176 = 176.9 m.
-
-Q: What is the section modulus of a rectangular beam 200 mm wide and 400 mm deep?
-A) 2.667 × 10⁶ mm³
-B) 1.333 × 10⁶ mm³
-C) 5.333 × 10⁶ mm³
-D) 8 × 10⁶ mm³
-ANS: C
-EXP: Z = bd²/6 = 200 × 400² ÷ 6 = 5.333 × 10⁶ mm³.
-
-Q: A rectangular channel is 3 m wide with water 0.8 m deep. What is its hydraulic mean depth?
-A) 0.4 m
-B) 0.522 m
-C) 0.632 m
-D) 2.4 m
-ANS: B
-EXP: R = A ÷ P = (3 × 0.8) ÷ (3 + 2 × 0.8) = 0.522 m.
-
-Q: How much cement is needed for 10 m³ of 1:1:2 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 3,600 kg
-B) 3,850 kg
-C) 4,435.2 kg
-D) 5,544 kg
-ANS: D
-EXP: Dry volume = 15.4 m³. Cement = 15.4 × 1 ÷ 4 × 1,440 = 5,544 kg.
-
-Q: A simply supported beam of span 3 m has a point load of 22 kN at mid-span. What is the maximum bending moment?
-A) 8.25 kN·m
-B) 16.5 kN·m
-C) 66 kN·m
-D) 33 kN·m
-ANS: B
-EXP: M = WL/4 = 22 × 3 ÷ 4 = 16.5 kN·m.
-
-Q: At a point in a body under plane stress, the normal stress in the x direction is 80 MPa (tensile), the normal stress in the y direction is 20 MPa (compressive) and the shear stress on these planes is 40 MPa. The maximum in-plane shear stress at the point is
-A) 40.0 MPa
-B) 50.0 MPa
-C) 64.0 MPa
-D) 94.0 MPa
-ANS: C
-EXP: The Mohr's circle radius is √[((80 − (−20))/2)² + 40²] = √(2500 + 1600) ≈ 64.0 MPa, which is the maximum in-plane shear stress; 94.0 MPa is the major principal stress.
-
-Q: How much cement is needed for 4 m³ of 1:3:6 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 576 kg
-B) 616 kg
-C) 806.4 kg
-D) 887 kg
-ANS: D
-EXP: Dry volume = 6.16 m³. Cement = 6.16 × 1 ÷ 10 × 1,440 = 887 kg.
-
-Q: A steel bar of 25 mm diameter carries a pull of 88 kN. What is the stress in it?
-A) 140.8 N/mm²
-B) 1,120.5 N/mm²
-C) 717.1 N/mm²
-D) 179.3 N/mm²
-ANS: D
-EXP: Area = π × 25²/4 = 490.9 mm². Stress = 88,000 ÷ 490.9 = 179.3 N/mm².
-
-Q: Flow in a pipe is laminar when the Reynolds number is below about:
-A) 2,000
-B) 4,000
-C) 10,000
-D) 50,000
-ANS: A
-EXP: It is turbulent above about 4,000.
-
-Q: Plasticity index equals:
-A) liquid limit + plastic limit
-B) liquid limit − plastic limit
-C) water content ÷ void ratio
-D) plastic limit − shrinkage limit
-ANS: B
-EXP: It is the range of water content over which soil stays plastic.
-
-Q: How much cement is needed for 1 m³ of 1:3:6 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
-A) 144 kg
-B) 154 kg
-C) 201.6 kg
-D) 221.8 kg
-ANS: D
-EXP: Dry volume = 1.54 m³. Cement = 1.54 × 1 ÷ 10 × 1,440 = 221.8 kg.
-
-Q: A soil has a void ratio of 0.4 and specific gravity of solids 2.61. What is its dry unit weight? (γw = 9.81 kN/m³)
-A) 21.09 kN/m³
-B) 25.6 kN/m³
-C) 7.007 kN/m³
-D) 18.29 kN/m³
-ANS: D
-EXP: γd = Gγw ÷ (1 + e) = 2.61 × 9.81 ÷ 1.4 = 18.29 kN/m³.
-
-Q: A simply supported beam of span 4 m has a point load of 15 kN at mid-span. What is the maximum bending moment?
-A) 15 kN·m
-B) 60 kN·m
-C) 30 kN·m
-D) 7.5 kN·m
-ANS: A
-EXP: M = WL/4 = 15 × 4 ÷ 4 = 15 kN·m.
-
-Q: A soil has a void ratio of 0.56 and specific gravity of solids 2.69. What is its dry unit weight? (γw = 9.81 kN/m³)
-A) 20.44 kN/m³
-B) 6.288 kN/m³
-C) 16.92 kN/m³
-D) 26.39 kN/m³
-ANS: C
-EXP: γd = Gγw ÷ (1 + e) = 2.69 × 9.81 ÷ 1.56 = 16.92 kN/m³.
-
-Q: A rectangular channel is 2 m wide with water 0.5 m deep. What is its hydraulic mean depth?
-A) 0.25 m
-B) 0.333 m
-C) 0.4 m
-D) 1 m
-ANS: B
-EXP: R = A ÷ P = (2 × 0.5) ÷ (2 + 2 × 0.5) = 0.333 m.
-
-Q: Water flows out of a small opening under a head of 20 m. What is the theoretical velocity? (g = 10 m/s²)
-A) 14.14 m/s
-B) 20 m/s
-C) 40 m/s
-D) 400 m/s
-ANS: B
-EXP: v = √(2gh) = √(2 × 10 × 20) = 20 m/s.
 
 Q: How much cement is needed for 1 m³ of 1:1:2 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
 A) 360 kg
@@ -616,13 +56,437 @@ D) 554.4 kg
 ANS: D
 EXP: Dry volume = 1.54 m³. Cement = 1.54 × 1 ÷ 4 × 1,440 = 554.4 kg.
 
-Q: A soil has a void ratio of 0.89 and specific gravity of solids 2.72. What is its dry unit weight? (γw = 9.81 kN/m³)
-A) 5.19 kN/m³
-B) 26.68 kN/m³
-C) 18.74 kN/m³
-D) 14.12 kN/m³
+Q: A steel bar of 32 mm diameter carries a pull of 175 kN. What is the stress in it?
+A) 170.9 N/mm²
+B) 217.6 N/mm²
+C) 870.4 N/mm²
+D) 1,740.8 N/mm²
+ANS: B
+EXP: Area = π × 32²/4 = 804.2 mm². Stress = 175,000 ÷ 804.2 = 217.6 N/mm².
+
+Q: The Francis turbine is a:
+A) pump
+B) impulse turbine
+C) reaction turbine
+D) water wheel
+ANS: C
+EXP: The Pelton wheel is an impulse turbine.
+
+Q: A simply supported steel beam of span 6 m carries a vertical point load of 40 kN at midspan. Take E = 200 GPa and second moment of area I = 8 × 10⁷ mm⁴, and neglect self-weight. The maximum deflection of the beam is
+A) 5.63 mm
+B) 11.25 mm
+C) 18.0 mm
+D) 22.5 mm
+ANS: B
+EXP: δ = PL³/(48EI) = 40 000 × 6000³/(48 × 200 000 × 8 × 10⁷) = 11.25 mm.
+
+Q: What is the section modulus of a rectangular beam 230 mm wide and 300 mm deep?
+A) 1.725 × 10⁶ mm³
+B) 3.45 × 10⁶ mm³
+C) 1.15 × 10⁶ mm³
+D) 5.175 × 10⁶ mm³
+ANS: B
+EXP: Z = bd²/6 = 230 × 300² ÷ 6 = 3.45 × 10⁶ mm³.
+
+Q: The compound of cement mainly responsible for early strength is:
+A) tricalcium silicate
+B) gypsum
+C) tricalcium aluminate
+D) dicalcium silicate
+ANS: A
+EXP: Dicalcium silicate gives strength later.
+
+Q: Darcy's law holds for:
+A) only gases
+B) flow in open channels
+C) laminar flow
+D) turbulent flow
+ANS: C
+EXP: It relates discharge velocity to hydraulic gradient.
+
+Q: A simply supported beam of span 9 m has a point load of 11 kN at mid-span. What is the maximum bending moment?
+A) 24.75 kN·m
+B) 99 kN·m
+C) 49.5 kN·m
+D) 12.38 kN·m
+ANS: A
+EXP: M = WL/4 = 11 × 9 ÷ 4 = 24.75 kN·m.
+
+Q: The void ratio of a soil is 0.69. What is its porosity?
+A) 31%
+B) 40.83%
+C) 59.17%
+D) 69%
+ANS: B
+EXP: n = e ÷ (1 + e) = 0.69 ÷ 1.69 = 40.83%.
+
+Q: A steel bar of 32 mm diameter carries a pull of 61 kN. What is the stress in it?
+A) 303.4 N/mm²
+B) 75.85 N/mm²
+C) 606.8 N/mm²
+D) 59.57 N/mm²
+ANS: B
+EXP: Area = π × 32²/4 = 804.2 mm². Stress = 61,000 ÷ 804.2 = 75.85 N/mm².
+
+Q: A tank of surface area 150 m² treats 8,500 m³ of water a day. What is the surface overflow rate?
+A) 1.765 m³/m²/day
+B) 2.361 m³/m²/day
+C) 56.67 m³/m²/day
+D) 114.3 m³/m²/day
+ANS: C
+EXP: Overflow rate = flow ÷ surface area = 8,500 ÷ 150 = 56.67 m³/m²/day.
+
+Q: What superelevation is needed for a speed of 50 km/h on a curve of 250 m radius on a mixed-traffic road (e = V²/225R)?
+A) 4.444%
+B) 7.874%
+C) 8.889%
+D) 20%
+ANS: A
+EXP: e = 50² ÷ (225 × 250) = 4.444%.
+
+Q: Temporary hardness of water is caused by
+A) bicarbonates of calcium and magnesium
+B) chlorides of calcium and magnesium
+C) nitrates of sodium
+D) sulphates of calcium and magnesium
+ANS: A
+EXP: Bicarbonates of Ca and Mg cause temporary (carbonate) hardness, which can be removed by boiling. Chlorides and sulphates cause permanent hardness.
+
+Q: Which of the following is a rabi crop?
+A) Jute
+B) Wheat
+C) Rice
+D) Cotton
+ANS: B
+EXP: Rabi crops are sown in winter (October-November) and harvested in spring; wheat is the main example. Rice, cotton and jute are kharif crops.
+
+Q: A survey line is measured as 193 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
+A) 192 m
+B) 193.1 m
+C) 194 m
+D) 387.9 m
+ANS: C
+EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 193 = 194 m.
+
+Q: The void ratio of a soil is 0.49. What is its porosity?
+A) 32.89%
+B) 49%
+C) 51%
+D) 67.11%
+ANS: A
+EXP: n = e ÷ (1 + e) = 0.49 ÷ 1.49 = 32.89%.
+
+Q: Flow in an open channel is supercritical when the Froude number is
+A) less than 1
+B) equal to 1
+C) equal to zero
+D) greater than 1
 ANS: D
-EXP: γd = Gγw ÷ (1 + e) = 2.72 × 9.81 ÷ 1.89 = 14.12 kN/m³.
+EXP: Fr > 1 is supercritical (shooting) flow, Fr = 1 is critical and Fr < 1 is subcritical (tranquil) flow.
+
+Q: A simply supported beam of span 3 m has a point load of 38 kN at mid-span. What is the maximum bending moment?
+A) 14.25 kN·m
+B) 28.5 kN·m
+C) 57 kN·m
+D) 114 kN·m
+ANS: B
+EXP: M = WL/4 = 38 × 3 ÷ 4 = 28.5 kN·m.
+
+Q: A steel bar of 10 mm diameter carries a pull of 12 kN. What is the stress in it?
+A) 382 N/mm²
+B) 120 N/mm²
+C) 611.2 N/mm²
+D) 152.8 N/mm²
+ANS: D
+EXP: Area = π × 10²/4 = 78.54 mm². Stress = 12,000 ÷ 78.54 = 152.8 N/mm².
+
+Q: What superelevation is needed for a speed of 50 km/h on a curve of 300 m radius on a mixed-traffic road (e = V²/225R)?
+A) 3.704%
+B) 6.562%
+C) 7.407%
+D) 16.67%
+ANS: A
+EXP: e = 50² ÷ (225 × 300) = 3.704%.
+
+Q: A survey line is measured as 460 m with a 30 m chain that was found to be 30.1 m long. What is the true length?
+A) 458.5 m
+B) 459 m
+C) 460.1 m
+D) 461.5 m
+ANS: D
+EXP: True length = (L′ ÷ L) × measured length = 30.1 ÷ 30 × 460 = 461.5 m.
+
+Q: A slab supported on all four edges is designed as a one-way slab when the ratio of longer span to shorter span is
+A) greater than 1.5
+B) greater than 2.0
+C) greater than 3.0
+D) greater than 1.0
+ANS: B
+EXP: When ly/lx exceeds 2, most load goes to the shorter span, so the slab is designed as one-way; otherwise it is two-way.
+
+Q: A rectangular channel is 3 m wide with water 1.2 m deep. What is its hydraulic mean depth?
+A) 0.6 m
+B) 0.667 m
+C) 0.857 m
+D) 3.6 m
+ANS: B
+EXP: R = A ÷ P = (3 × 1.2) ÷ (3 + 2 × 1.2) = 0.667 m.
+
+Q: A simply supported beam of span 3 m carries a uniform load of 28 kN/m over the whole span. What is the maximum bending moment?
+A) 42 kN·m
+B) 31.5 kN·m
+C) 126 kN·m
+D) 21 kN·m
+ANS: B
+EXP: M = wL²/8 = 28 × 3² ÷ 8 = 31.5 kN·m.
+
+Q: A simply supported beam of span 6 m has a point load of 15 kN at mid-span. What is the maximum bending moment?
+A) 11.25 kN·m
+B) 45 kN·m
+C) 90 kN·m
+D) 22.5 kN·m
+ANS: D
+EXP: M = WL/4 = 15 × 6 ÷ 4 = 22.5 kN·m.
+
+Q: A rectangular channel is 4 m wide with water 1 m deep. What is its hydraulic mean depth?
+A) 0.5 m
+B) 0.667 m
+C) 0.8 m
+D) 4 m
+ANS: B
+EXP: R = A ÷ P = (4 × 1) ÷ (4 + 2 × 1) = 0.667 m.
+
+Q: What is the section modulus of a rectangular beam 300 mm wide and 500 mm deep?
+A) 6.25 × 10⁶ mm³
+B) 18.75 × 10⁶ mm³
+C) 2.5 × 10⁶ mm³
+D) 12.5 × 10⁶ mm³
+ANS: D
+EXP: Z = bd²/6 = 300 × 500² ÷ 6 = 12.5 × 10⁶ mm³.
+
+Q: A rectangular channel is 2 m wide with water 1.2 m deep. What is its hydraulic mean depth?
+A) 0.545 m
+B) 0.6 m
+C) 0.75 m
+D) 2.4 m
+ANS: A
+EXP: R = A ÷ P = (2 × 1.2) ÷ (2 + 2 × 1.2) = 0.545 m.
+
+Q: At a point in a body under plane stress, the normal stress in the x direction is 80 MPa (tensile), the normal stress in the y direction is 20 MPa (compressive) and the shear stress on these planes is 40 MPa. The maximum in-plane shear stress at the point is
+A) 40.0 MPa
+B) 94.0 MPa
+C) 50.0 MPa
+D) 64.0 MPa
+ANS: D
+EXP: The Mohr's circle radius is √[((80 − (−20))/2)² + 40²] = √(2500 + 1600) ≈ 64.0 MPa, which is the maximum in-plane shear stress; 94.0 MPa is the major principal stress.
+
+Q: A Pitot tube measures:
+A) velocity of flow
+B) viscosity
+C) pressure drop only
+D) temperature
+ANS: A
+EXP: It uses the stagnation pressure.
+
+Q: A rectangular channel is 6 m wide with water 1.5 m deep. What is its hydraulic mean depth?
+A) 0.75 m
+B) 1 m
+C) 1.2 m
+D) 9 m
+ANS: B
+EXP: R = A ÷ P = (6 × 1.5) ÷ (6 + 2 × 1.5) = 1 m.
+
+Q: A soil has a void ratio of 0.47 and specific gravity of solids 2.71. What is its dry unit weight? (γw = 9.81 kN/m³)
+A) 6.673 kN/m³
+B) 26.59 kN/m³
+C) 18.09 kN/m³
+D) 21.22 kN/m³
+ANS: C
+EXP: γd = Gγw ÷ (1 + e) = 2.71 × 9.81 ÷ 1.47 = 18.09 kN/m³.
+
+Q: How much cement is needed for 10 m³ of 1:1.5:3 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
+A) 2,618.2 kg
+B) 2,800 kg
+C) 3,411.7 kg
+D) 4,032 kg
+ANS: D
+EXP: Dry volume = 15.4 m³. Cement = 15.4 × 1 ÷ 5.5 × 1,440 = 4,032 kg.
+
+Q: A steel bar of 20 mm diameter carries a pull of 42 kN. What is the stress in it?
+A) 668.5 N/mm²
+B) 105 N/mm²
+C) 133.7 N/mm²
+D) 534.8 N/mm²
+ANS: C
+EXP: Area = π × 20²/4 = 314.2 mm². Stress = 42,000 ÷ 314.2 = 133.7 N/mm².
+
+Q: Marble is an example of which class of rock?
+A) Sedimentary
+B) Igneous
+C) Volcanic
+D) Metamorphic
+ANS: D
+EXP: Marble forms when limestone is changed by heat and pressure, so it is a metamorphic rock. Granite and basalt are igneous; sandstone is sedimentary.
+
+Q: A simply supported beam of span 2 m has a point load of 59 kN at mid-span. What is the maximum bending moment?
+A) 59 kN·m
+B) 14.75 kN·m
+C) 118 kN·m
+D) 29.5 kN·m
+ANS: D
+EXP: M = WL/4 = 59 × 2 ÷ 4 = 29.5 kN·m.
+
+Q: A rectangular channel is 2 m wide with water 1.5 m deep. What is its hydraulic mean depth?
+A) 0.6 m
+B) 0.75 m
+C) 0.857 m
+D) 3 m
+ANS: A
+EXP: R = A ÷ P = (2 × 1.5) ÷ (2 + 2 × 1.5) = 0.6 m.
+
+Q: A line of zero magnetic declination is called an:
+A) aclinic line
+B) isogonic line
+C) isoclinic line
+D) agonic line
+ANS: D
+EXP: Isogonic lines join points of equal declination.
+
+Q: A simply supported beam of span 9 m carries a uniform load of 36 kN/m over the whole span. What is the maximum bending moment?
+A) 1,458 kN·m
+B) 162 kN·m
+C) 243 kN·m
+D) 364.5 kN·m
+ANS: D
+EXP: M = wL²/8 = 36 × 9² ÷ 8 = 364.5 kN·m.
+
+Q: A survey line is measured as 319 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
+A) 317.4 m
+B) 318 m
+C) 319.1 m
+D) 320.6 m
+ANS: D
+EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 319 = 320.6 m.
+
+Q: A steel bar of 10 mm diameter carries a pull of 9 kN. What is the stress in it?
+A) 286.5 N/mm²
+B) 114.6 N/mm²
+C) 458.4 N/mm²
+D) 90 N/mm²
+ANS: B
+EXP: Area = π × 10²/4 = 78.54 mm². Stress = 9,000 ÷ 78.54 = 114.6 N/mm².
+
+Q: A soil has a void ratio of 0.56 and specific gravity of solids 2.69. What is its dry unit weight? (γw = 9.81 kN/m³)
+A) 16.92 kN/m³
+B) 6.288 kN/m³
+C) 20.44 kN/m³
+D) 26.39 kN/m³
+ANS: A
+EXP: γd = Gγw ÷ (1 + e) = 2.69 × 9.81 ÷ 1.56 = 16.92 kN/m³.
+
+Q: The slump test measures the:
+A) strength of steel
+B) setting time
+C) permeability
+D) workability of concrete
+ANS: D
+EXP: It is done with a cone 300 mm high.
+
+Q: Plasticity index equals:
+A) liquid limit + plastic limit
+B) liquid limit − plastic limit
+C) water content ÷ void ratio
+D) plastic limit − shrinkage limit
+ANS: B
+EXP: It is the range of water content over which soil stays plastic.
+
+Q: Quick sand condition happens when the effective stress becomes:
+A) zero
+B) maximum
+C) equal to total stress
+D) negative pore stress
+ANS: A
+EXP: Upward seepage causes it in sand.
+
+Q: A survey line is measured as 176 m with a 20 m chain that was found to be 20.1 m long. What is the true length?
+A) 175 m
+B) 175.1 m
+C) 176.1 m
+D) 176.9 m
+ANS: D
+EXP: True length = (L′ ÷ L) × measured length = 20.1 ÷ 20 × 176 = 176.9 m.
+
+Q: In the Darcy-Weisbach equation, if the velocity of flow in a pipe is doubled with the friction factor unchanged, the head loss due to friction will
+A) double
+B) become four times
+C) remain the same
+D) become eight times
+ANS: B
+EXP: hf = fLV²/(2gD), so head loss varies as V²; doubling V makes hf four times.
+
+Q: A survey line is measured as 147 m with a 30 m chain that was found to be 30.1 m long. What is the true length?
+A) 146 m
+B) 146.5 m
+C) 147.1 m
+D) 147.5 m
+ANS: D
+EXP: True length = (L′ ÷ L) × measured length = 30.1 ÷ 30 × 147 = 147.5 m.
+
+Q: What is the section modulus of a rectangular beam 230 mm wide and 600 mm deep?
+A) 6.9 × 10⁶ mm³
+B) 13.8 × 10⁶ mm³
+C) 20.7 × 10⁶ mm³
+D) 2.3 × 10⁶ mm³
+ANS: B
+EXP: Z = bd²/6 = 230 × 600² ÷ 6 = 13.8 × 10⁶ mm³.
+
+Q: Water flows at 0.05 m³/s through a pipe 500 m long and 0.2 m in diameter. The Darcy friction factor is 0.02; take g = 9.81 m/s². The head loss due to friction is closest to
+A) 3.23 m
+B) 6.46 m
+C) 8.07 m
+D) 12.91 m
+ANS: B
+EXP: Velocity = 0.05/(π × 0.2²/4) ≈ 1.592 m/s, so hf = 0.02 × 500 × 1.592²/(2 × 9.81 × 0.2) ≈ 6.46 m.
+
+Q: The fore bearing of a line is 242°. What is its back bearing?
+A) 62°
+B) 118°
+C) 121°
+D) 152°
+ANS: A
+EXP: Back bearing = fore bearing − 180° = 62°.
+
+Q: A survey line is measured as 261 m with a 30 m chain that was found to be 30.1 m long. What is the true length?
+A) 260 m
+B) 260.1 m
+C) 261.1 m
+D) 261.9 m
+ANS: D
+EXP: True length = (L′ ÷ L) × measured length = 30.1 ÷ 30 × 261 = 261.9 m.
+
+Q: How much cement is needed for 2 m³ of 1:3:6 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
+A) 288 kg
+B) 308 kg
+C) 403.2 kg
+D) 443.5 kg
+ANS: D
+EXP: Dry volume = 3.08 m³. Cement = 3.08 × 1 ÷ 10 × 1,440 = 443.5 kg.
+
+Q: In critical path method (CPM) scheduling, the total float of an activity is given by
+A) latest start minus earliest start of the activity
+B) latest finish minus earliest start of the activity
+C) earliest finish minus earliest start of the activity
+D) earliest start of the following activity minus earliest finish of the activity
+ANS: A
+EXP: Total float is the time an activity can be delayed without delaying the project, LST − EST (equal to LFT − EFT); the difference between the following activity's EST and this activity's EFT is the free float.
+
+Q: A soil has a void ratio of 0.94 and specific gravity of solids 2.7. What is its dry unit weight? (γw = 9.81 kN/m³)
+A) 26.49 kN/m³
+B) 18.41 kN/m³
+C) 13.65 kN/m³
+D) 5.057 kN/m³
+ANS: C
+EXP: γd = Gγw ÷ (1 + e) = 2.7 × 9.81 ÷ 1.94 = 13.65 kN/m³.
 
 Q: What superelevation is needed for a speed of 100 km/h on a curve of 360 m radius on a mixed-traffic road (e = V²/225R)?
 A) 12.35%
@@ -632,10 +496,146 @@ D) 27.78%
 ANS: A
 EXP: e = 100² ÷ (225 × 360) = 12.35%.
 
-Q: Marble is an example of which class of rock?
-A) Metamorphic
-B) Sedimentary
-C) Volcanic
-D) Igneous
+Q: In limit state design, the partial safety factor for concrete strength is:
+A) 1.0
+B) 1.15
+C) 1.5
+D) 2.0
+ANS: C
+EXP: It is 1.15 for steel.
+
+Q: What is the section modulus of a rectangular beam 200 mm wide and 400 mm deep?
+A) 5.333 × 10⁶ mm³
+B) 2.667 × 10⁶ mm³
+C) 1.333 × 10⁶ mm³
+D) 8 × 10⁶ mm³
 ANS: A
-EXP: Marble forms when limestone is changed by heat and pressure, so it is a metamorphic rock. Granite and basalt are igneous; sandstone is sedimentary.
+EXP: Z = bd²/6 = 200 × 400² ÷ 6 = 5.333 × 10⁶ mm³.
+
+Q: In IS 456:2000, the grade of concrete (e.g. M25) is based on the characteristic compressive strength of 150 mm cubes at
+A) 7 days
+B) 14 days
+C) 28 days
+D) 90 days
+ANS: C
+EXP: Grade designation M25 means a characteristic 28-day cube strength of 25 N/mm² on 150 mm cubes.
+
+Q: The test on hardened concrete that uses a rebound number is the:
+A) Le Chatelier test
+B) slump test
+C) Vicat test
+D) Schmidt hammer test
+ANS: D
+EXP: It is a non-destructive test of surface hardness.
+
+Q: A retaining wall 6 m high with a smooth vertical back retains dry cohesionless sand whose surface is horizontal and level with the top of the wall. The sand has a unit weight of 18 kN/m³ and an angle of shearing resistance of 30°. By Rankine's theory, the total active thrust per metre run of the wall and its point of action are
+A) 108 kN/m acting 2 m above the base
+B) 324 kN/m acting 2 m above the base
+C) 108 kN/m acting 3 m above the base
+D) 216 kN/m acting 2 m above the base
+ANS: A
+EXP: Ka = (1 − sin 30°)/(1 + sin 30°) = 1/3, so Pa = 0.5 × (1/3) × 18 × 6² = 108 kN/m. The pressure diagram is triangular, so the thrust acts at H/3 = 2 m above the base.
+
+Q: A steel bar of 12 mm diameter carries a pull of 6 kN. What is the stress in it?
+A) 41.67 N/mm²
+B) 212.2 N/mm²
+C) 53.05 N/mm²
+D) 159.2 N/mm²
+ANS: C
+EXP: Area = π × 12²/4 = 113.1 mm². Stress = 6,000 ÷ 113.1 = 53.05 N/mm².
+
+Q: A slab is designed as one-way when the ratio of long span to short span is more than:
+A) 1
+B) 1.5
+C) 2
+D) 3 only
+ANS: C
+EXP: It bends mainly in the shorter direction.
+
+Q: A simply supported beam of span 7 m carries a uniform load of 28 kN/m over the whole span. What is the maximum bending moment?
+A) 686 kN·m
+B) 98 kN·m
+C) 114.3 kN·m
+D) 171.5 kN·m
+ANS: D
+EXP: M = wL²/8 = 28 × 7² ÷ 8 = 171.5 kN·m.
+
+Q: A rectangular channel is 2 m wide with water 0.5 m deep. What is its hydraulic mean depth?
+A) 0.25 m
+B) 0.333 m
+C) 0.4 m
+D) 1 m
+ANS: B
+EXP: R = A ÷ P = (2 × 0.5) ÷ (2 + 2 × 0.5) = 0.333 m.
+
+Q: A simply supported beam of span 4 m has a point load of 15 kN at mid-span. What is the maximum bending moment?
+A) 30 kN·m
+B) 60 kN·m
+C) 7.5 kN·m
+D) 15 kN·m
+ANS: D
+EXP: M = WL/4 = 15 × 4 ÷ 4 = 15 kN·m.
+
+Q: A soil has a void ratio of 0.4 and specific gravity of solids 2.61. What is its dry unit weight? (γw = 9.81 kN/m³)
+A) 7.007 kN/m³
+B) 21.09 kN/m³
+C) 25.6 kN/m³
+D) 18.29 kN/m³
+ANS: D
+EXP: γd = Gγw ÷ (1 + e) = 2.61 × 9.81 ÷ 1.4 = 18.29 kN/m³.
+
+Q: A simply supported beam of span 7 m has a point load of 55 kN at mid-span. What is the maximum bending moment?
+A) 192.5 kN·m
+B) 48.12 kN·m
+C) 96.25 kN·m
+D) 385 kN·m
+ANS: C
+EXP: M = WL/4 = 55 × 7 ÷ 4 = 96.25 kN·m.
+
+Q: The fore bearing of a line is 262°. What is its back bearing?
+A) 82°
+B) 98°
+C) 131°
+D) 172°
+ANS: A
+EXP: Back bearing = fore bearing − 180° = 82°.
+
+Q: The most efficient rectangular channel has a depth equal to:
+A) twice the width
+B) one-third of the width
+C) half the width
+D) the width
+ANS: C
+EXP: Its hydraulic mean depth is half the depth.
+
+Q: How much cement is needed for 4 m³ of 1:3:6 concrete, taking dry volume as 1.54 times the wet volume and cement as 1,440 kg/m³?
+A) 576 kg
+B) 616 kg
+C) 806.4 kg
+D) 887 kg
+ANS: D
+EXP: Dry volume = 6.16 m³. Cement = 6.16 × 1 ÷ 10 × 1,440 = 887 kg.
+
+Q: A simply supported beam of span 4 m carries a uniform load of 40 kN/m over the whole span. What is the maximum bending moment?
+A) 53.33 kN·m
+B) 160 kN·m
+C) 320 kN·m
+D) 80 kN·m
+ANS: D
+EXP: M = wL²/8 = 40 × 4² ÷ 8 = 80 kN·m.
+
+Q: Water flows out of a small opening under a head of 1.8 m. What is the theoretical velocity? (g = 10 m/s²)
+A) 3.6 m/s
+B) 4.243 m/s
+C) 6 m/s
+D) 36 m/s
+ANS: C
+EXP: v = √(2gh) = √(2 × 10 × 1.8) = 6 m/s.
+
+Q: Seasoning of timber is done to:
+A) raise weight
+B) kill trees
+C) add colour
+D) remove moisture
+ANS: D
+EXP: It cuts shrinkage and decay.

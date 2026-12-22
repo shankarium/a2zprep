@@ -1,293 +1,28 @@
 # MAHATRANSCO Assistant Engineer (Transmission) Model Paper 2: Reasoning (40)
 
-Q: Ravi walks 6 km towards the east, then turns right and walks 3 km, then turns right and walks 2 km. In which direction is Ravi now from the starting point?
-A) North-west
-B) South-east
-C) North-east
-D) West
-ANS: B
-EXP: The net movement is 4 km east and 3 km south, so Ravi is to the south-east.
-
-Q: A cube is painted red on all its faces and cut into 27 equal small cubes. How many small cubes have exactly one face painted?
-A) 6
-B) 8
-C) 10
-D) 18
-ANS: A
-EXP: Each edge is cut into 3 parts. These lie inside the 6 faces: 6 × (3 − 2)² = 6.
-
-Q: Six friends P, Q, R, S, T and U sit around a round table, all facing the centre. P sits opposite S. Q sits immediately to the right of P. R sits opposite Q. U is not next to S. Who sits immediately to the left of P?
-A) Q
-B) U
-C) T
-D) R
-ANS: B
-EXP: Place P, then S directly opposite. Q is next to P on P's right, and R is opposite Q, so R is next to S. The two empty seats are: one between Q and S, and one between R and P. U cannot be next to S, so U takes the seat between R and P, and T sits between Q and S. P's two neighbours are Q (right) and U (left). So U is immediately to the left of P.
-
-Q: In a test, Asha scored more than Bina but less than Chitra. Deepa scored less than Bina. Esha scored more than Chitra. Who scored the second highest?
-A) Asha
-B) Bina
-C) Chitra
-D) Esha
-ANS: C
-EXP: Order: Esha > Chitra > Asha > Bina > Deepa. Second highest is Chitra.
-
-Q: Arun is facing south-east. He turns 135° clockwise and then 45° anticlockwise. Which direction is he facing now?
-A) North-west
-B) South-west
-C) South
-D) West
-ANS: B
-EXP: Measure clockwise from north: south-east is 135°. Turning 135° clockwise gives 270°, which is west. Turning 45° anticlockwise from west gives 225°, which is south-west.
-
-Q: Tanvi is facing east. She turns left, and then she turns left again. Which direction is she facing now?
-A) South
-B) North
-C) West
-D) East
-ANS: C
-EXP: Facing east, a left turn makes her face north. Another left turn from north makes her face west.
-
-Q: Ravi walks 10 m south, turns left and walks 6 m, turns left again and walks 18 m, then turns right and walks 9 m. How far and in which direction is he from his starting point?
-A) 23 m, north-east
-B) 15 m, east
-C) 17 m, south-east
-D) 17 m, north-east
+Q: In a certain code, RAIL is written as TCKN. How is TRACK written in that code?
+A) WUDFN
+B) MECTV
+C) RPYAI
+D) VTCEM
 ANS: D
-EXP: Take the start as (0, 0). South 10 → (0, −10). Facing south, left is east: 6 m → (6, −10). Facing east, left is north: 18 m → (6, 8). Facing north, right is east: 9 m → (15, 8). Distance = √(15² + 8²) = √289 = 17 m; he is east and north of the start, i.e. north-east.
+EXP: Each letter is moved 2 places forward.
 
-Q: Find the missing number: 1, 2, 6, 24, 120, __
-A) 144
-B) 240
-C) 600
-D) 720
-ANS: D
-EXP: Each number is the one before multiplied by the next counting number: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120. Next: 120 × 6 = 720.
-
-Q: Which letter comes next: A, C, F, J, O, __?
-A) V
-B) U
-C) T
-D) S
-ANS: B
-EXP: Count the jumps: A to C is 2, C to F is 3, F to J is 4, J to O is 5. The next jump is 6: O + 6 = P, Q, R, S, T, U. So the next letter is U.
-
-Q: Statements: “Only a few digital payments are recurring payments. All recurring payments are scheduled payments.” Conclusions: I. Some digital payments are scheduled payments. II. All digital payments are scheduled payments. Which follows?
-A) Only I
-B) Only II
-C) Both I and II
-D) Neither I nor II
+Q: Find the odd one out: 12 – 144, 6 – 36, 12 – 146, 7 – 49, 13 – 169
+A) 12 – 146
+B) 12 – 144
+C) 13 – 169
+D) 6 – 36
 ANS: A
-EXP: “Only a few” guarantees that some digital payments are recurring and some are not recurring. Since all recurring payments are scheduled, those digital payments that are recurring are scheduled. It does not establish that all digital payments are scheduled. Watch out: Translate “only a few” into “some are” and “some are not”; do not convert it to “all”.
+EXP: In the others, the second number is the square of the first.
 
-Q: Find the odd one out: 144, 64, 100, 230, 121
-A) 64
-B) 121
-C) 144
-D) 230
-ANS: D
-EXP: The others are perfect squares.
-
-Q: Statements: All teachers are dancers. All dancers are singers. Conclusions: I. Some singers are dancers. II. No singers are teachers. Which conclusion follows?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: A
-EXP: "Some singers are dancers" is true in every arrangement that fits the statements. "No singers are teachers" is not true in every arrangement that fits the statements.
-
-Q: What is the angle between the hour and minute hands at 2:45?
-A) 172.5°
-B) 187.5°
-C) 188.5°
-D) 210°
-ANS: A
-EXP: Angle = |30h − 5.5m| = |60 − 247.5| = 172.5°.
-
-Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
-A) 5 km
-B) 6 km
-C) 7 km
-D) 8 km
-ANS: A
-EXP: The path forms a 3-4-5 right triangle.
-
-Q: Pointing to a man, Sita said, "He is the son of my father's only son." How is the man related to Sita?
-A) Nephew
-B) Cousin
-C) Brother
-D) Son
-ANS: A
-EXP: Her father's only son is her brother, so the man is her brother's son.
-
-Q: In a group of 50 students, 30 like tea, 25 like coffee and 10 like both. How many like neither?
-A) 0
-B) 5
-C) 10
-D) 15
-ANS: B
-EXP: Tea or coffee = 30 + 25 − 10 = 45. Neither = 5.
-
-Q: Which letter comes next? D, F, H, J, L, ?
-A) N
-B) O
-C) P
-D) M
-ANS: A
-EXP: Each letter is 2 places after the one before it.
-
-Q: Find the next number: 3, 4, 8, 17, 33, __
-A) 49
-B) 57
-C) 58
-D) 66
+Q: In a class of 45 students, Asha is 12th from the top. What is her rank from the bottom?
+A) 32nd
+B) 33rd
+C) 34th
+D) 35th
 ANS: C
-EXP: Differences: 4 − 3 = 1, 8 − 4 = 4, 17 − 8 = 9, 33 − 17 = 16. These are 1², 2², 3², 4². The next difference is 5² = 25, so the next number is 33 + 25 = 58.
-
-Q: If MANGO is coded as NBOHP, how is APPLE coded?
-A) BQQME
-B) BPQMF
-C) ZOOKD
-D) BQQMF
-ANS: D
-EXP: Each letter moves one step forward: A→B, P→Q, P→Q, L→M, E→F.
-
-Q: If + means ×, − means +, × means ÷ and ÷ means −, find the value of 8 + 3 − 12 × 4 ÷ 5.
-A) 18
-B) 20
-C) 22
-D) 24
-ANS: C
-EXP: Replacing the signs gives 8 × 3 + 12 ÷ 4 − 5 = 24 + 3 − 5 = 22.
-
-Q: Statement: Should mobile phones be banned in school classrooms?
-Arguments: I. Yes, they distract students during lessons. II. No, almost every student owns a mobile phone.
-A) Only argument II is strong
-B) Only argument I is strong
-C) Neither argument I nor II is strong
-D) Both arguments I and II are strong
-ANS: B
-EXP: Argument I gives a relevant reason linked to learning. Argument II only states a fact about ownership and does not show why phones should be allowed in class, so it is weak.
-
-Q: In a certain code, FORT is written as UILG. How is CAMP written in that code?
-A) XZMK
-B) YZNK
-C) XANK
-D) XZNK
-ANS: D
-EXP: Each letter is replaced by its opposite letter in the alphabet (the pair adds up to 27): F(6)→U(21), O(15)→L(12), R(18)→I(9), T(20)→G(7). So C(3)→X(24), A(1)→Z(26), M(13)→N(14), P(16)→K(11): XZNK.
-
-Q: 5 January of a year is a Friday. What day of the week is 14 January of the same year?
-A) Friday
-B) Saturday
-C) Sunday
-D) Monday
-ANS: C
-EXP: 12 January is 7 days after 5 January, so it is also a Friday. 13 January is Saturday and 14 January is Sunday.
-
-Q: Select the related number: 7 : 50 :: 9 : ?
-A) 72
-B) 80
-C) 82
-D) 90
-ANS: C
-EXP: 7² + 1 = 50, so 9² + 1 = 82.
-
-Q: The 3rd of a month is a Thursday. What day of the week is the 24th of the same month?
-A) Friday
-B) Thursday
-C) Wednesday
-D) Saturday
-ANS: B
-EXP: From the 3rd to the 24th is 24 − 3 = 21 days. 21 days is exactly 3 weeks, so the day of the week is the same: Thursday.
-
-Q: Seven persons P, Q, R, S, T, U and V sit in a row facing north. Q sits third from the left end. R sits second to the right of Q. Only two persons sit between V and R. S sits at the extreme right end. T is not an immediate neighbour of R. U sits to the immediate right of R. Who sits exactly in the middle of the row?
-A) U
-B) R
-C) P
-D) V
-ANS: C
-EXP: Number seats 1 to 7 from the left. Q = 3, R = 5. Two persons between V and R puts V at 2 (seat 8 does not exist). S = 7. U is to the immediate right of R, so U = 6. T cannot be at 4 or 6 (neighbours of R), so T = 1, leaving P at 4. The middle seat (4) is P.
-
-Q: Find the next term in the series: B, E, J, Q, ?
-A) Z
-B) Y
-C) W
-D) X
-ANS: A
-EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
-
-Q: In a code, each letter is written as the letter just before it in the alphabet. So BAT is written as AZS. How is CUP written in this code?
-A) BTO
-B) ATN
-C) DVQ
-D) BUO
-ANS: A
-EXP: Letter just before C is B, just before U is T, just before P is O. So CUP is written as BTO.
-
-Q: A girl faces north. She turns 90° clockwise and then turns 180°. Which direction is she facing now?
-A) West
-B) North
-C) South
-D) East
-ANS: A
-EXP: Turning 90° clockwise from north makes her face east. A further 180° turn makes her face west.
-
-Q: In a row of children, A is 15th from the left and B is 22nd from the right. When A and B swap places, A becomes 26th from the left. How many children are in the row?
-A) 37
-B) 46
-C) 47
-D) 48
-ANS: C
-EXP: After the swap A is in B's old place, which is 26th from the left and 22nd from the right. Total = 26 + 22 − 1 = 47.
-
-Q: In a group of 200 people, 84 like Hindi, 80 like English and 21 like both. How many like neither?
-A) 57
-B) 62
-C) 78
-D) 116
-ANS: A
-EXP: People who like at least one = 84 + 80 − 21 = 143. Neither = 200 − 143 = 57.
-
-Q: In a code language, each letter is replaced by the letter in the same position from the other end of the alphabet (A ↔ Z, B ↔ Y, and so on). How is GOLD written in that code?
-A) SLOW
-B) TLWO
-C) HPME
-D) TLOW
-ANS: D
-EXP: A letter at position n becomes the letter at position 27 − n. G (7) → T (20), O (15) → L (12), L (12) → O (15), D (4) → W (23). So GOLD → TLOW.
-
-Q: Find the next pair in the series: AZ, BY, CX, ?
-A) DW
-B) EW
-C) CW
-D) DV
-ANS: A
-EXP: The first letter moves forward (A, B, C, D) and the second moves backward (Z, Y, X, W), giving DW.
-
-Q: In a code, each letter is moved two places forward in the alphabet and then the whole word is written backwards. So CAT becomes ECV and then VCE. How is RING written in this code?
-A) IPKU
-B) TKPI
-C) IPKT
-D) HPKT
-ANS: C
-EXP: Move each letter two places forward: R → T, I → K, N → P, G → I, giving TKPI. Write it backwards: IPKT.
-
-Q: A wooden cube of side 4 cm is painted red on all faces and then cut into 1 cm cubes. How many small cubes have exactly two faces painted?
-A) 8
-B) 16
-C) 24
-D) 36
-ANS: C
-EXP: Cubes with exactly two painted faces lie along the edges but not at the corners. Each edge has 4 small cubes, of which 2 are corners, leaving 2. A cube has 12 edges, so 12 × 2 = 24.
-
-Q: If today is Monday, what day will it be after 15 days?
-A) Monday
-B) Sunday
-C) Tuesday
-D) Wednesday
-ANS: C
-EXP: 15 = 2 weeks + 1 day, so Tuesday.
+EXP: 45 − 12 + 1 = 34.
 
 Q: In a code, each letter gets its position in the alphabet (A = 1, B = 2, ..., Z = 26) and a word's code is the sum. So MAT = 13 + 1 + 20 = 34. What is the code for PEN?
 A) 34
@@ -297,13 +32,137 @@ D) 45
 ANS: B
 EXP: P = 16, E = 5, N = 14. Sum: 16 + 5 + 14 = 35.
 
-Q: Find the next number: 2, 5, 11, 23, 47, ?
-A) 71
-B) 94
-C) 95
-D) 96
+Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
+A) 5 km
+B) 6 km
+C) 7 km
+D) 8 km
+ANS: A
+EXP: The path forms a 3-4-5 right triangle.
+
+Q: Find the missing number in the series: 50, 65, 82, 101, 122, ?
+A) 140
+B) 145
+C) 148
+D) 151
+ANS: B
+EXP: Here the terms are 7² + 1, 8² + 1 and so on. So the missing number is 145.
+
+Q: Thermometer is related to Temperature in the same way as Barometer is related to ______.
+A) Rainfall
+B) Atmospheric pressure
+C) Humidity
+D) Wind speed
+ANS: B
+EXP: A thermometer measures temperature. In the same way, a barometer measures atmospheric pressure. Humidity is measured by a hygrometer, wind speed by an anemometer and rainfall by a rain gauge.
+
+Q: In a code, each letter is moved two places forward in the alphabet and then the whole word is written backwards. So CAT becomes ECV and then VCE. How is RING written in this code?
+A) IPKT
+B) HPKT
+C) TKPI
+D) IPKU
+ANS: A
+EXP: Move each letter two places forward: R → T, I → K, N → P, G → I, giving TKPI. Write it backwards: IPKT.
+
+Q: If 1 January 2027 is a Friday, what day of the week will 1 January 2030 be?
+A) Wednesday
+B) Monday
+C) Thursday
+D) Tuesday
+ANS: D
+EXP: From 1 Jan 2027 to 1 Jan 2030 we cross 2027 (ordinary, 1 odd day), 2028 (leap, 2 odd days) and 2029 (ordinary, 1 odd day): 4 odd days. Friday + 4 = Tuesday.
+
+Q: Statement: The municipal corporation has announced that from 1 July, plastic carry bags thinner than the prescribed limit will not be allowed in shops, and shopkeepers found using them will be fined.
+Conclusions:
+I. The corporation regards thin plastic carry bags as a problem.
+II. Every shop in the city is now using thin plastic carry bags.
+Which of the conclusions follow?
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Both conclusions I and II follow
+D) Neither conclusion I nor conclusion II follows
+ANS: B
+EXP: A ban with fines shows the corporation sees thin bags as a problem, so I follows. Nothing says every shop uses them now, so II does not follow.
+
+Q: Five friends sit in a row facing north. Chetan sits in the middle. Asha sits at one of the ends. Dev sits immediately to the right of Chetan. Bina is not next to Chetan. Asha is to the left of Bina. Who sits immediately to the left of Chetan?
+A) Bina
+B) Asha
+C) Esha
+D) Dev
 ANS: C
-EXP: Each term is ×2 + 1: 47 × 2 + 1 = 95.
+EXP: Arrangement (left to right): Asha, Esha, Chetan, Dev, Bina.
+
+Q: What is the angle between the hour and minute hands at 8:10?
+A) 175°
+B) 180°
+C) 185°
+D) 190°
+ANS: A
+EXP: Angle = |30h − 5.5m| = |240 − 55| = 175°.
+
+Q: If CAT is coded as 24 (the sum of the alphabet positions of its letters), how is DOG coded?
+A) 24
+B) 26
+C) 27
+D) 30
+ANS: B
+EXP: C = 3, A = 1, T = 20 gives 24. D = 4, O = 15, G = 7 gives 26.
+
+Q: Each of the 50 students in a class studies at least one of French, German and Spanish. 25 study French, 20 study German and 22 study Spanish. 8 study both French and German, 7 study both French and Spanish, and 6 study both German and Spanish. How many students study exactly one of the three languages?
+A) 33
+B) 37
+C) 41
+D) 46
+ANS: B
+EXP: By inclusion–exclusion, 50 = 25 + 20 + 22 − 8 − 7 − 6 + x, so x (all three) = 4. Only French = 25 − 8 − 7 + 4 = 14; only German = 20 − 8 − 6 + 4 = 10; only Spanish = 22 − 7 − 6 + 4 = 13. Exactly one = 14 + 10 + 13 = 37. (Check: exactly two = 4 + 3 + 2 = 9, and 37 + 9 + 4 = 50.)
+
+Q: Statements: “Only a few digital payments are recurring payments. All recurring payments are scheduled payments.” Conclusions: I. Some digital payments are scheduled payments. II. All digital payments are scheduled payments. Which follows?
+A) Only I
+B) Only II
+C) Both I and II
+D) Neither I nor II
+ANS: A
+EXP: “Only a few” guarantees that some digital payments are recurring and some are not recurring. Since all recurring payments are scheduled, those digital payments that are recurring are scheduled. It does not establish that all digital payments are scheduled. Watch out: Translate “only a few” into “some are” and “some are not”; do not convert it to “all”.
+
+Q: The 3rd of a month is a Thursday. What day of the week is the 24th of the same month?
+A) Thursday
+B) Wednesday
+C) Saturday
+D) Friday
+ANS: A
+EXP: From the 3rd to the 24th is 24 − 3 = 21 days. 21 days is exactly 3 weeks, so the day of the week is the same: Thursday.
+
+Q: Six friends P, Q, R, S, T and U sit around a round table, all facing the centre. P sits opposite S. Q sits immediately to the right of P. R sits opposite Q. U is not next to S. Who sits immediately to the left of P?
+A) R
+B) T
+C) U
+D) Q
+ANS: C
+EXP: Place P, then S directly opposite. Q is next to P on P's right, and R is opposite Q, so R is next to S. The two empty seats are: one between Q and S, and one between R and P. U cannot be next to S, so U takes the seat between R and P, and T sits between Q and S. P's two neighbours are Q (right) and U (left). So U is immediately to the left of P.
+
+Q: Find the next term: AZ, BY, CX, DW, ?
+A) EV
+B) EX
+C) EU
+D) FV
+ANS: A
+EXP: The first letters go A, B, C, D, E and the second letters go Z, Y, X, W, V: EV.
+
+Q: Find the next number: 3, 4, 8, 17, 33, __
+A) 49
+B) 57
+C) 58
+D) 66
+ANS: C
+EXP: Differences: 4 − 3 = 1, 8 − 4 = 4, 17 − 8 = 9, 33 − 17 = 16. These are 1², 2², 3², 4². The next difference is 5² = 25, so the next number is 33 + 25 = 58.
+
+Q: Arun is facing south-east. He turns 135° clockwise and then 45° anticlockwise. Which direction is he facing now?
+A) West
+B) North-west
+C) South-west
+D) South
+ANS: C
+EXP: Measure clockwise from north: south-east is 135°. Turning 135° clockwise gives 270°, which is west. Turning 45° anticlockwise from west gives 225°, which is south-west.
 
 Q: Statements: All pencils are pens. Some pens are erasers. Conclusions: (I) Some pencils are erasers. (II) Some erasers are pens. Which conclusion(s) definitely follow?
 A) Only II
@@ -313,10 +172,154 @@ D) Neither I nor II
 ANS: A
 EXP: From 'Some pens are erasers', the reverse 'Some erasers are pens' is always true, so II follows. The pens that are erasers may be pens that are not pencils, so we cannot be sure that any pencil is an eraser. I does not definitely follow.
 
-Q: 2nd October of a year is a Friday. What day of the week is 25th December of the same year?
-A) Sunday
-B) Friday
-C) Saturday
+Q: A wooden cube of side 4 cm is painted red on all faces and then cut into 1 cm cubes. How many small cubes have exactly two faces painted?
+A) 8
+B) 16
+C) 24
+D) 36
+ANS: C
+EXP: Cubes with exactly two painted faces lie along the edges but not at the corners. Each edge has 4 small cubes, of which 2 are corners, leaving 2. A cube has 12 edges, so 12 × 2 = 24.
+
+Q: Find the next term: 14, 23, 32, 41, 50, ?
+A) 56
+B) 59
+C) 61
+D) 66
+ANS: B
+EXP: Here each term increases by 9, so the next term is 59.
+
+Q: Which letter comes next: A, C, F, J, O, __?
+A) T
+B) V
+C) S
+D) U
+ANS: D
+EXP: Count the jumps: A to C is 2, C to F is 3, F to J is 4, J to O is 5. The next jump is 6: O + 6 = P, Q, R, S, T, U. So the next letter is U.
+
+Q: Find the next term in the series: B, E, J, Q, ?
+A) Y
+B) W
+C) X
+D) Z
+ANS: D
+EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
+
+Q: 1 January 1984 was a Sunday. What day of the week was 15 August 1984?
+A) Tuesday
+B) Wednesday
+C) Monday
 D) Thursday
 ANS: B
+EXP: 15 August comes 227 days after 1 January. 227 leaves the remainder 3 when divided by 7, so the day is Wednesday.
+
+Q: Find the missing number: 1, 2, 6, 24, 120, __
+A) 144
+B) 240
+C) 600
+D) 720
+ANS: D
+EXP: Each number is the one before multiplied by the next counting number: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120. Next: 120 × 6 = 720.
+
+Q: In a code, each letter is written as the letter just before it in the alphabet. So BAT is written as AZS. How is CUP written in this code?
+A) BTO
+B) ATN
+C) BUO
+D) DVQ
+ANS: A
+EXP: Letter just before C is B, just before U is T, just before P is O. So CUP is written as BTO.
+
+Q: Statements: Some dogs are cows. All cows are cats. Conclusions: I. Some cows are dogs. II. Some cats are cows. Which conclusion follows?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: C
+EXP: "Some cows are dogs" is true in every arrangement that fits the statements. "Some cats are cows" is true in every arrangement that fits the statements.
+
+Q: If each letter is shifted one place forward, BANK becomes:
+A) CBML
+B) AZMJ
+C) CBOL
+D) DBOL
+ANS: C
+EXP: B→C, A→B, N→O and K→L.
+
+Q: A man is facing south. He turns 135° anticlockwise. Which direction is he facing now?
+A) South-west
+B) North-east
+C) North-west
+D) South-east
+ANS: B
+EXP: Turning anticlockwise from south, 90° brings him to east and another 45° to north-east.
+
+Q: On a standard die, opposite faces add up to 7. If 3 is on the top face, which number is on the bottom face?
+A) 1
+B) 4
+C) 5
+D) 6
+ANS: B
+EXP: Opposite faces add to 7, so the bottom = 7 − 3 = 4.
+
+Q: Ravi walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point and in which direction?
+A) 3 km west
+B) 3 km east
+C) 13 km north
+D) 5 km south
+ANS: B
+EXP: The two 5 km walks (north, then south) cancel out, leaving only the 3 km eastward walk.
+
+Q: In a group of 100 people, 33 like cricket, 51 like football and 17 like both. How many like neither?
+A) 33
+B) 38
+C) 50
+D) 67
+ANS: A
+EXP: People who like at least one = 33 + 51 − 17 = 67. Neither = 100 − 67 = 33.
+
+Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', find the value of 15 + 4 − 2 ÷ 6 × 3.
+A) 27
+B) 30
+C) 33
+D) 36
+ANS: C
+EXP: Replace the signs: 15 × 4 ÷ 2 + 6 − 3. BODMAS: 60 ÷ 2 = 30, then 30 + 6 − 3 = 33.
+
+Q: 2nd October of a year is a Friday. What day of the week is 25th December of the same year?
+A) Saturday
+B) Sunday
+C) Thursday
+D) Friday
+ANS: D
 EXP: Days from 2nd October to 25th December: 29 days to finish October (31 − 2), 30 days of November and 25 days of December. Total = 29 + 30 + 25 = 84 days. 84 = 12 × 7, so it is exactly 12 weeks later: Friday.
+
+Q: Ravi walks 10 m south, turns left and walks 6 m, turns left again and walks 18 m, then turns right and walks 9 m. How far and in which direction is he from his starting point?
+A) 23 m, north-east
+B) 15 m, east
+C) 17 m, north-east
+D) 17 m, south-east
+ANS: C
+EXP: Take the start as (0, 0). South 10 → (0, −10). Facing south, left is east: 6 m → (6, −10). Facing east, left is north: 18 m → (6, 8). Facing north, right is east: 9 m → (15, 8). Distance = √(15² + 8²) = √289 = 17 m; he is east and north of the start, i.e. north-east.
+
+Q: Complete the analogy: Thermometer : Temperature :: Barometer : ?
+A) Humidity
+B) Atmospheric pressure
+C) Rainfall
+D) Wind speed
+ANS: B
+EXP: A thermometer measures temperature. In the same way, a barometer measures atmospheric pressure. (Humidity is measured by a hygrometer, rainfall by a rain gauge and wind speed by an anemometer.)
+
+Q: Tanvi is facing east. She turns left, and then she turns left again. Which direction is she facing now?
+A) East
+B) North
+C) South
+D) West
+ANS: D
+EXP: Facing east, a left turn makes her face north. Another left turn from north makes her face west.
+
+Q: In a test, Asha scored more than Bina but less than Chitra. Deepa scored less than Bina. Esha scored more than Chitra. Who scored the second highest?
+A) Bina
+B) Chitra
+C) Esha
+D) Asha
+ANS: B
+EXP: Order: Esha > Chitra > Asha > Bina > Deepa. Second highest is Chitra.
