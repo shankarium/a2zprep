@@ -4,7 +4,8 @@ const pick = a => a[rnd(0, a.length - 1)];
 const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]] } return a };
 const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
 /* four options: the answer plus distinct distractors (strings) */
-const O = (ans, cands) => { const s = [String(ans)]; for (const c of cands) { const v = String(c); if (!s.includes(v) && s.length < 4) s.push(v) } let k = 1; while (s.length < 4) { const v = isFinite(+ans) ? String(+ans + k * 7) : ans + ' ' + k; if (!s.includes(v)) s.push(v); k++ } return { opts: shuf(s), ans: String(ans) } };
+const FX = x => String(x).replace(/\d+\.\d{7,}/g, z => String(+(+z).toFixed(6)));
+const O = (ans, cands) => { ans = FX(ans); const s = [ans]; for (const c of cands) { const v = FX(c); if (v !== 'NaN' && v !== 'undefined' && !s.includes(v) && s.length < 4) s.push(v) } const A = String(ans), M = [...A.matchAll(/\d[\d,]*(?:\.\d+)?/g)].pop(), FB = ['None of these', 'Cannot be found', 'All of these']; let k = 1; while (s.length < 4 && k < 40) { const st = k * (k % 2 ? 1 : -1); let v; if (M) { const raw = M[0].replace(/,/g, ''), dp = (raw.split('.')[1] || '').length, z = dp || +raw < 1000 ? 1 : Math.pow(10, (raw.match(/0*$/)[0] || '').length), w = +raw + st * (dp ? Math.pow(10, -dp) : z); if (w < 0) { k++; continue } v = A.slice(0, M.index) + (M[0].includes(',') ? w.toLocaleString('en-IN') : dp ? w.toFixed(dp) : String(w)) + A.slice(M.index + M[0].length) } else v = FB[k - 1] || A + ' ' + k; if (!s.includes(v)) s.push(v); k++ } return { opts: shuf(s), ans: A } };
 const ol = steps => '<ol>' + steps.map(s => `<li>${s}</li>`).join('') + '</ol>';
 const F = (a, b) => { const g = gcd(a, b); a /= g; b /= g; if (b < 0) { a = -a; b = -b } return b === 1 ? String(a) : `${a}/${b}` };
 const pf = n => { const r = []; let d = 2; while (n > 1) { while (n % d === 0) { r.push(d); n /= d } d++ } return r };
@@ -20,7 +21,7 @@ return {
   const H = gcd(a, b), Lc = a * b / H;
   if (l === 0) return Q(`Find the HCF of ${a} and ${b}.`, H, [H * 2, Lc, H / 2 | 0 || H + 1, gcd(a, b + 1)], [`Write each number as a product of primes: ${a} = ${pfs(a)}, ${b} = ${pfs(b)}.`, `HCF = product of the <b>smallest</b> power of each common prime factor.`, `HCF = <b>${H}</b>.`]);
   if (l === 1) return Q(`Find the LCM of ${a} and ${b}.`, Lc, [H, a * b, Lc * 2, Lc / 2], [`${a} = ${pfs(a)}, ${b} = ${pfs(b)}.`, `LCM = product of the <b>greatest</b> power of each prime factor that appears.`, `LCM = <b>${Lc}</b>. (Check: HCF × LCM = ${H} × ${Lc} = ${a * b} = ${a} × ${b}.)`]);
-  return Q(`The HCF of two numbers is ${H} and their LCM is ${Lc}. If one number is ${a}, find the other.`, b, [Lc / H, a, H * Lc / (a + H), Lc - a], [`For two numbers, HCF × LCM = product of the numbers.`, `${H} × ${Lc} = ${a} × other number.`, `Other number = ${H * Lc} ÷ ${a} = <b>${b}</b>.`]) } },
+  return Q(`The HCF of two numbers is ${H} and their LCM is ${Lc}. If one number is ${a}, find the other.`, b, [Lc / H, a, Math.round(H * Lc / (a + H)), Lc - a], [`For two numbers, HCF × LCM = product of the numbers.`, `${H} × ${Lc} = ${a} × other number.`, `Other number = ${H * Lc} ÷ ${a} = <b>${b}</b>.`]) } },
 'polynomials': { lv: ['Sum and product of zeroes', 'Find the zeroes', 'Form the quadratic'], gen(l) {
   let p, q; do { p = rnd(-7, 7); q = rnd(-7, 7) } while (!p || !q || p === q);
   const b = -(p + q), c = p * q, poly = `x²${sgn(b)}${sc(c)}`;

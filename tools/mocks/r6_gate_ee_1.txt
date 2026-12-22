@@ -1,0 +1,156 @@
+# GATE EE (Electrical Engineering) Numerical Answer Practice Set 1 (31)
+
+Q: The larger eigenvalue of the matrix [[5, 2], [1, 4]] is ____.
+ANS: 6
+EXP: λ² − 9λ + 18 = 0; take the larger root. Answer: 6.
+REF: GATE EE: Engineering Mathematics
+
+Q: A 3 × 3 matrix has eigenvalues 3, 4 and 12. Its determinant is ____.
+ANS: 144
+EXP: The determinant is the product of the eigenvalues. Answer: 144.
+REF: GATE EE: Engineering Mathematics
+
+Q: The directional derivative of f(x, y) = x² + 3y² at (2, 1) in the direction of the vector (3, 4) is ____.
+ANS: 7.2
+EXP: ∇f = (2x, 6y) = (4, 6). Dot it with the unit vector (3/5, 4/5). Answer: 7.2.
+REF: GATE EE: Engineering Mathematics
+
+Q: The value of the integral ∫∫ xy dx dy over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 2 is ____.
+ANS: 4
+EXP: (∫x dx)(∫y dy) = (2²/2) × (2²/2). Answer: 4.
+REF: GATE EE: Engineering Mathematics
+
+Q: Each trial succeeds with probability 0.2. The probability of exactly 2 successes in 5 independent trials is ____. (Round off to 2 decimal places.)
+ANS: 0.2
+EXP: C(5, 2) × 0.2² × 0.8^3. Answer: 0.2.
+REF: GATE EE: Engineering Mathematics
+
+Q: A Poisson random variable has mean 3. The probability that it takes the value 0 or 1 is ____. (Round off to 2 decimal places.)
+ANS: 0.2
+EXP: e^(−3) × (1 + 3). Answer: 0.2.
+REF: GATE EE: Engineering Mathematics
+
+Q: If dy/dx + 3y = 0 and y(0) = 2, then y(0.5) is ____. (Round off to 2 decimal places.)
+ANS: 0.45
+EXP: y = 2 e^(−3x). Answer: 0.45.
+REF: GATE EE: Engineering Mathematics
+
+Q: One step of the Newton–Raphson method is used to solve x² − 10 = 0, starting from x₀ = 3. The value of x₁ is ____. (Round off to 2 decimal places.)
+ANS: 3.17
+EXP: x₁ = x₀ − (x₀² − 10)/(2x₀). Answer: 3.17.
+REF: GATE EE: Engineering Mathematics
+
+Q: A 12 V ideal source is in series with a 4 Ω resistor, and a 6 Ω resistor is connected from its far end to ground. The Thevenin resistance seen across the 6 Ω resistor, in ohm, is ____.
+ANS: 2.4
+EXP: With the source shorted, 4 ∥ 6. Answer: 2.4.
+REF: GATE EE: Electric Circuits
+
+Q: A source of 20 V has an internal resistance of 5 Ω. The maximum power it can give to a load, in watt, is ____.
+ANS: 20
+EXP: V²/(4R) = 20²/(4 × 5). Answer: 20.
+REF: GATE EE: Electric Circuits
+
+Q: A series RLC circuit has L = 10 mH, C = 100 μF and R = 5 Ω. Its quality factor at resonance is ____.
+ANS: 2
+EXP: Q = (1/R)√(L/C). Answer: 2.
+REF: GATE EE: Electric Circuits
+
+Q: An impedance of (3 + j4) Ω is connected to a 230 V (rms) ac supply. The real power taken, in watt, is ____.
+ANS: 6348
+EXP: I = 230/5 A; P = I²R. Answer: 6348.
+REF: GATE EE: Electric Circuits
+
+Q: A 2 kΩ resistor is in series with a 100 μF capacitor. The time constant of the circuit, in seconds, is ____.
+ANS: 0.2
+EXP: τ = RC. Answer: 0.2.
+REF: GATE EE: Electric Circuits
+
+Q: A 4-pole, 50 Hz three-phase induction motor runs at 1440 rpm. Its slip, in per cent, is ____.
+ANS: 4
+EXP: Synchronous speed = 1500 rpm. Answer: 4.
+REF: GATE EE: Electrical Machines
+
+Q: A 100 kVA transformer has an iron loss of 1 kW and a full-load copper loss of 1.5 kW. Its efficiency at full load and unity power factor, in per cent, is ____. (Round off to 2 decimal places.)
+ANS: 97.56
+EXP: 100/(100 + 1 + 1.5) × 100. Answer: 97.56.
+REF: GATE EE: Electrical Machines
+
+Q: A transformer has an iron loss of 1 kW and a full-load copper loss of 4 kW. Its efficiency is highest at what per cent of full load? ____
+ANS: 50
+EXP: Copper loss equals iron loss: x = √(Pi/Pc). Answer: 50.
+REF: GATE EE: Electrical Machines
+
+Q: A dc shunt motor takes an armature current of 20 A from a 220 V supply. The armature resistance is 0.5 Ω and brush drop is neglected. The back emf, in volt, is ____.
+ANS: 210
+EXP: 220 − 20 × 0.5. Answer: 210.
+REF: GATE EE: Electrical Machines
+
+Q: A 4-pole lap-wound dc generator has 500 armature conductors and a flux of 30 mWb per pole. At 1200 rpm the generated emf, in volt, is ____.
+ANS: 300
+EXP: E = φZN/60 for a lap winding (parallel paths = poles). Answer: 300.
+REF: GATE EE: Electrical Machines
+
+Q: A 100 MVA, 11 kV generator has a subtransient reactance of 0.2 pu. For a three-phase fault at its terminals at no load, the fault level in MVA is ____.
+ANS: 500
+EXP: 100/0.2. Answer: 500.
+REF: GATE EE: Power Systems
+
+Q: A reactance is 0.2 pu on a 100 MVA base. On a 200 MVA base with the same voltage base, its value in pu is ____.
+ANS: 0.4
+EXP: 0.2 × 200/100. Answer: 0.4.
+REF: GATE EE: Power Systems
+
+Q: A generator with an internal voltage of 1 pu is connected to an infinite bus of 1 pu through a total reactance of 0.5 pu on a 200 MVA base. The steady-state power limit, in MW, is ____.
+ANS: 400
+EXP: P = EV/X in pu, times the base. Answer: 400.
+REF: GATE EE: Power Systems
+
+Q: A power station has a maximum demand of 600 MW and an average load of 400 MW. Its load factor, in per cent, is ____. (Round off to 2 decimal places.)
+ANS: 66.67
+EXP: Average load ÷ maximum demand. Answer: 66.67.
+REF: GATE EE: Power Systems
+
+Q: A unity feedback system has the closed-loop characteristic equation s² + 4s + 16 = 0. Its damping ratio is ____.
+ANS: 0.5
+EXP: ωₙ = 4 and 2ζωₙ = 4. Answer: 0.5.
+REF: GATE EE: Control Systems
+
+Q: A unity feedback system has G(s) = 20/(s(s + 2)). The steady-state error for a unit ramp input is ____.
+ANS: 0.1
+EXP: Kv = 20/2; error = 1/Kv. Answer: 0.1.
+REF: GATE EE: Control Systems
+
+Q: The characteristic equation of a feedback system is s³ + 3s² + 2s + K = 0. The value of K for which the system oscillates steadily is ____.
+ANS: 6
+EXP: From the Routh array, 3 × 2 = K. Answer: 6.
+REF: GATE EE: Control Systems
+
+Q: An ideal buck converter has an input of 100 V and a duty ratio of 0.4 in continuous conduction. The average output voltage, in volt, is ____.
+ANS: 40
+EXP: V₀ = D × Vin. Answer: 40.
+REF: GATE EE: Power Electronics
+
+Q: An ideal boost converter has an input of 24 V and a duty ratio of 0.6 in continuous conduction. The average output voltage, in volt, is ____.
+ANS: 60
+EXP: V₀ = Vin/(1 − D). Answer: 60.
+REF: GATE EE: Power Electronics
+
+Q: A single-phase fully controlled bridge rectifier is fed from 230 V (rms) with continuous load current and a firing angle of 60°. The average output voltage, in volt, is ____. (Round off to 2 decimal places.)
+ANS: 103.54
+EXP: V₀ = (2√2 V/π) cos α. Answer: 103.54.
+REF: GATE EE: Power Electronics
+
+Q: A meter has a resistance of 100 Ω and a full-scale current of 0.1 A. The shunt needed to read up to 5 A, in ohm, is ____. (Round off to 2 decimal places.)
+ANS: 2.04
+EXP: S = I_g G/(I − I_g). Answer: 2.04.
+REF: GATE EE: Electrical and Electronic Measurements
+
+Q: In the two-wattmeter method with a balanced load, the meters read 5 kW and 2 kW. The power factor of the load is ____. (Round off to 2 decimal places.)
+ANS: 0.8
+EXP: tan φ = √3 (W₁ − W₂)/(W₁ + W₂). Answer: 0.8.
+REF: GATE EE: Electrical and Electronic Measurements
+
+Q: A signal is band-limited to 4 kHz. Its Nyquist sampling rate, in kHz, is ____.
+ANS: 8
+EXP: Twice the highest frequency. Answer: 8.
+REF: GATE EE: Signals and Systems

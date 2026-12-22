@@ -1,0 +1,151 @@
+# GATE ME (Mechanical Engineering) Numerical Answer Practice Set 2 (30)
+
+Q: The larger eigenvalue of the matrix [[7, 3], [2, 6]] is ____.
+ANS: 9
+EXP: λ² − 13λ + 36 = 0; take the larger root. Answer: 9.
+REF: GATE ME: Engineering Mathematics
+
+Q: A 3 × 3 matrix has eigenvalues 2, 5 and 14. Its determinant is ____.
+ANS: 140
+EXP: The determinant is the product of the eigenvalues. Answer: 140.
+REF: GATE ME: Engineering Mathematics
+
+Q: The directional derivative of f(x, y) = x² + 4y² at (3, 1) in the direction of the vector (3, 4) is ____.
+ANS: 10
+EXP: ∇f = (2x, 8y) = (6, 8). Dot it with the unit vector (3/5, 4/5). Answer: 10.
+REF: GATE ME: Engineering Mathematics
+
+Q: The value of the integral ∫∫ xy dx dy over the rectangle 0 ≤ x ≤ 3, 0 ≤ y ≤ 2 is ____.
+ANS: 9
+EXP: (∫x dx)(∫y dy) = (3²/2) × (2²/2). Answer: 9.
+REF: GATE ME: Engineering Mathematics
+
+Q: Each trial succeeds with probability 0.3. The probability of exactly 2 successes in 4 independent trials is ____. (Round off to 2 decimal places.)
+ANS: 0.26
+EXP: C(4, 2) × 0.3² × 0.7^2. Answer: 0.26.
+REF: GATE ME: Engineering Mathematics
+
+Q: A Poisson random variable has mean 2. The probability that it takes the value 0 or 1 is ____. (Round off to 2 decimal places.)
+ANS: 0.41
+EXP: e^(−2) × (1 + 2). Answer: 0.41.
+REF: GATE ME: Engineering Mathematics
+
+Q: If dy/dx + 2y = 0 and y(0) = 5, then y(0.5) is ____. (Round off to 2 decimal places.)
+ANS: 1.84
+EXP: y = 5 e^(−2x). Answer: 1.84.
+REF: GATE ME: Engineering Mathematics
+
+Q: One step of the Newton–Raphson method is used to solve x² − 20 = 0, starting from x₀ = 4. The value of x₁ is ____.
+ANS: 4.5
+EXP: x₁ = x₀ − (x₀² − 20)/(2x₀). Answer: 4.5.
+REF: GATE ME: Engineering Mathematics
+
+Q: A steel rod 3 m long and 25 mm in diameter carries an axial pull of 80 kN. With E = 200 GPa, its extension in mm is ____. (Round off to 2 decimal places.)
+ANS: 2.44
+EXP: δ = PL/(AE). Answer: 2.44.
+REF: GATE ME: Mechanics of Materials
+
+Q: At a point σx = 100 MPa, σy = 40 MPa and τxy = 40 MPa. The larger principal stress, in MPa, is ____.
+ANS: 120
+EXP: 70 + √(30² + 40²). Answer: 120.
+REF: GATE ME: Mechanics of Materials
+
+Q: A solid shaft of diameter 50 mm carries a torque of 500 N·m. The largest shear stress in it, in MPa, is ____. (Round off to 2 decimal places.)
+ANS: 20.37
+EXP: τ = 16T/(πd³). Answer: 20.37.
+REF: GATE ME: Mechanics of Materials
+
+Q: A simply supported beam of span 3 m carries a point load of 20 kN at mid-span. The largest bending moment, in kN·m, is ____.
+ANS: 15
+EXP: PL/4. Answer: 15.
+REF: GATE ME: Mechanics of Materials
+
+Q: A thin cylinder with an inside diameter of 1000 mm and a wall of 8 mm holds gas at 2 MPa. The hoop stress, in MPa, is ____.
+ANS: 125
+EXP: pd/(2t). Answer: 125.
+REF: GATE ME: Mechanics of Materials
+
+Q: A Carnot engine works between 800 K and 320 K. For 500 kJ of heat taken in, the work done in kJ is ____.
+ANS: 300
+EXP: η = 1 − 320/800. Answer: 300.
+REF: GATE ME: Thermodynamics
+
+Q: An air-standard Otto cycle has a compression ratio of 10 with γ = 1.4. Its thermal efficiency, in per cent, is ____. (Round off to 2 decimal places.)
+ANS: 60.19
+EXP: 1 − 1/10^0.4. Answer: 60.19.
+REF: GATE ME: Thermodynamics
+
+Q: An ideal Brayton cycle has a pressure ratio of 8 with γ = 1.4. Its thermal efficiency, in per cent, is ____. (Round off to 2 decimal places.)
+ANS: 44.8
+EXP: 1 − 1/8^(0.4/1.4). Answer: 44.8.
+REF: GATE ME: Thermodynamics
+
+Q: 2 kg of air (R = 0.287 kJ/kg·K) expands isothermally at 300 K from 1 m³ to 4 m³. The work done, in kJ, is ____. (Round off to 2 decimal places.)
+ANS: 238.72
+EXP: W = mRT ln(V₂/V₁). Answer: 238.72.
+REF: GATE ME: Thermodynamics
+
+Q: A reversed Carnot refrigerator works between 260 K and 310 K. Its coefficient of performance is ____.
+ANS: 5.2
+EXP: 260/(310 − 260). Answer: 5.2.
+REF: GATE ME: Thermodynamics
+
+Q: Water flows at 0.8 m/s in a pipe of 300 mm diameter. The discharge, in litres per second, is ____. (Round off to 2 decimal places.)
+ANS: 56.55
+EXP: Q = (πd²/4)v. Answer: 56.55.
+REF: GATE ME: Fluid Mechanics
+
+Q: Water flows at 1.5 m/s in a pipe 50 m long and 0.1 m in diameter. The Darcy friction factor is 0.03 and g = 10 m/s². The head lost in friction, in m, is ____. (Round off to 2 decimal places.)
+ANS: 1.69
+EXP: h = fLv²/(2gd). Answer: 1.69.
+REF: GATE ME: Fluid Mechanics
+
+Q: A fluid of density 900 kg/m³ and viscosity 0.002 Pa·s flows at 0.5 m/s in a pipe of diameter 0.04 m. The Reynolds number is ____.
+ANS: 9000
+EXP: Re = ρvd/μ. Answer: 9000.
+REF: GATE ME: Fluid Mechanics
+
+Q: A wall 0.3 m thick with thermal conductivity 1.2 W/m·K has a temperature difference of 45 °C between its faces. The heat flux, in W/m², is ____.
+ANS: 180
+EXP: q = kΔT/L. Answer: 180.
+REF: GATE ME: Heat Transfer
+
+Q: In a counter-flow heat exchanger the hot fluid cools from 100 °C to 60 °C and the cold fluid warms from 20 °C to 40 °C. The log mean temperature difference, in °C, is ____. (Round off to 2 decimal places.)
+ANS: 49.33
+EXP: ΔT₁ = 100 − 40 = 60; ΔT₂ = 60 − 20 = 40. Answer: 49.33.
+REF: GATE ME: Heat Transfer
+
+Q: A planar mechanism has 5 links and 6 revolute joints (no higher pairs). Its degrees of freedom are ____.
+ANS: 0
+EXP: 3(5 − 1) − 2 × 6. Answer: 0.
+REF: GATE ME: Theory of Machines
+
+Q: A pinion of 25 teeth at 1200 rpm drives a gear of 75 teeth. The speed of the gear, in rpm, is ____.
+ANS: 400
+EXP: 1200 × 25/75. Answer: 400.
+REF: GATE ME: Theory of Machines
+
+Q: A mass of 5 kg hangs on a spring of stiffness 2000 N/m. The natural frequency, in rad/s, is ____.
+ANS: 20
+EXP: √(k/m). Answer: 20.
+REF: GATE ME: Vibrations and Control
+
+Q: A part has a mean stress of 40 MPa and an alternating stress of 60 MPa. The endurance limit is 250 MPa and the ultimate strength is 300 MPa. The factor of safety by the Goodman criterion is ____. (Round off to 2 decimal places.)
+ANS: 2.68
+EXP: 1/n = 60/250 + 40/300. Answer: 2.68.
+REF: GATE ME: Machine Design
+
+Q: The yearly demand for an item is 8000, the ordering cost is ₹200 an order and the holding cost is ₹5 per unit a year. The economic order quantity, in units, is ____.
+ANS: 800
+EXP: EOQ = √(2DS/H). Answer: 800.
+REF: GATE ME: Operations Research
+
+Q: Customers arrive at 10 an hour (Poisson) at a single server who serves 15 an hour (exponential). The average number of customers in the system is ____.
+ANS: 2
+EXP: λ/(μ − λ). Answer: 2.
+REF: GATE ME: Operations Research
+
+Q: A bar of 80 mm diameter is turned at 240 rpm. The cutting speed, in m/min, is ____. (Round off to 2 decimal places.)
+ANS: 60.32
+EXP: πDN/1000. Answer: 60.32.
+REF: GATE ME: Machining and Machine Tools

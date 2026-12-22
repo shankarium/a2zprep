@@ -4319,6 +4319,7 @@ MOCKS += [
 # SSC, RRB, IBPS and SBI do not publish their past papers openly (SSC and RRB show them only after a candidate logs in;
 # IBPS and SBI not at all). These are A2Z Prep's own full papers set to each exam's official pattern. They are never
 # called previous-year papers. Each runs as a timed test at /mock-tests/<slug>/ and is printed with answers at /model-papers/<slug>/.
+_PSNOTE = 'This is an original practice set put together by A2Z Prep. It is not a previous-year paper.'
 _MPNOTE = 'This is an original model paper written by A2Z Prep on the official exam pattern. It is not a previous-year paper.'
 GATE_SET = ('As in GATE 2027 (official pattern on gate2027.iitm.ac.in): 65 questions for 100 marks in 3 hours. General Aptitude has 10 questions for 15 marks; the subject part has 55 questions for 85 marks, about 13 of them Engineering Mathematics. Wrong answers to 1-mark MCQs lose 1/3 mark and to 2-mark MCQs 2/3 mark; numerical answer (NAT) questions have no negative marking. Type NAT answers as a plain number. The real paper also has multiple-select (MSQ) questions, which this mock does not have; they are replaced by MCQs and NAT questions of the same topics.')
 GATE_MARK = '1-mark MCQ: +1, −1/3 for a wrong answer. 2-mark MCQ: +2, −2/3 for a wrong answer. NAT (type the number): +1 or +2, no negative marking. 0 for a question left unanswered.'
@@ -4428,11 +4429,11 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
 # Round-3 model papers (tools/pool/new/r3_build.py): full papers for exams whose bodies do not publish past papers
-for _f in ('r3_models.json', 'r4_models.json', 'r5_models.json'):
+for _f in ('r3_models.json', 'r4_models.json', 'r5_models.json', 'r6_models.json'):
     _r3 = os.path.join(TOOLS, 'mocks', _f)
     for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
-        MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] in '45',
-                                 sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + _MPNOTE, **({'marking': _b['marking']} if _b['marking'] else {})))
+        MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] in '456',
+                                 sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + (_PSNOTE if 'practice-set' in _b['slug'] else _MPNOTE), **({'marking': _b['marking']} if _b['marking'] else {})))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
@@ -5124,7 +5125,7 @@ def build_model_papers():
                     rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a></p>'
                 art = (f'<article class="q" id="{qid}" data-a="{q["a"]}"><p class="qtext"><span class="qno">Q{n}.</span>{_mhtml(q["q"])}</p>'
                        f'<ol class="opts">{opts}</ol><details class="sol"><summary>Show answer and explanation</summary>'
-                       f'<p class="ans">Answer: {letters[q["a"]]}. {e(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{e(q["e"])}</p></div>{rev}</details></article>')
+                       f'<p class="ans">Answer: {"%.8g" % q["n"] if "n" in q else letters[q["a"]] + ". " + e(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{e(q["e"])}</p></div>{rev}</details></article>')
                 p = q.get('p')
                 if p is not None and p not in shown:
                     if cur is not None: arts += '</div>'
@@ -5133,7 +5134,7 @@ def build_model_papers():
                 elif p is None and cur is not None:
                     arts += '</div>'; cur = None
                 arts += art
-                akey.append(f'<span><b>{n}</b> {letters[q["a"]]}</span>')
+                akey.append(f'<span><b>{n}</b> {"%.6g" % q["n"] if "n" in q else letters[q["a"]]}</span>')
             if cur is not None: arts += '</div>'
             sid = f's{si + 1}'
             toc += f'<a href="#{sid}">{e(name)}</a>'
@@ -5144,16 +5145,16 @@ def build_model_papers():
         maxm = round(sum(len(_parse_pool(x[1])[0]) * x[2] for x in m['sections']), 2)
         others = [x for x in MOCKS if x['code'] == k and not x.get('model') and not x.get('lang') and all(os.path.exists(os.path.join(TOOLS, 'mocks', y[1] + '.txt')) for y in x['sections'])]
         more = ''.join(f'<a class="chip" href="/mock-tests/{x["slug"]}/">{e(x["title"])}</a>' for x in others)
-        body = (f'<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">Model paper with answers · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
-                f'<p class="lead">{n} questions · {"%g" % maxm} marks · {m["mins"]} minutes. Every question has its answer and a worked explanation. Tap an option to check it.</p>'
-                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_MPNOTE)}</b> {"We wrote this full paper for extra practice, on the sections, marks and time of the real exam." if m.get("r4") else e(SHORT[k]) + " does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level."}</p>'
+        body = (f'<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">{"Practice set" if "practice-set" in slug else "Model paper"} with answers · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
+                f'<p class="lead">{n} questions · {"%g" % maxm} marks · {m["mins"]} minutes. Every question has its answer and a worked explanation. {"Work out the answer, then open it to check." if any("numerical answer" in x_[0] for x_ in m["sections"]) else "Tap an option to check it."}</p>'
+                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_PSNOTE if "practice-set" in slug else _MPNOTE)}</b> {e(m["setting"].replace(_PSNOTE, "").strip()) if "practice-set" in slug and m.get("r4") else "We wrote this full paper for extra practice, on the sections, marks and time of the real exam." if m.get("r4") else e(SHORT[k]) + " does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level."}</p>'
                 f'<div class="btns" style="margin-top:12px"><a class="btn alt" href="/mock-tests/{slug}/">Take it as a timed test</a><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus and pattern</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div></div>'
                 f'<nav class="ctoc ljtoc" aria-label="Sections">{toc}<a href="#key">Answer key</a></nav>'
                 + parts +
                 f'<div class="panel" id="key" style="scroll-margin-top:90px"><h2>Answer key</h2>{"".join(key)}</div>'
                 + (f'<div class="panel"><h2>More {e(SHORT[k])} practice</h2><div class="chips" style="margin-top:8px">{more}' + (f'<a class="chip" href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a class="chip" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div></div>')
                 + SCORE + '</div></section>')
-        desc = f'Free {m["title"]} with answers and explanations: {n} original questions set to the official {SHORT[k]} pattern, {m["mins"]} minutes. Read it or take it as a timed test.'
+        desc = f'Free {m["title"]} with answers and explanations: {n} original questions{"" if "practice-set" in slug else f" set to the official {SHORT[k]} pattern"}, {m["mins"]} minutes. Read it or take it as a timed test.'
         write(path, page(path, f'{m["title"]} with Answers | A2Z Prep', desc, body,
                          crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), ('/model-papers/', 'Model papers'), (path, m['title'])], nav='/previous-year-papers/'))
         hub.setdefault(up_sec(k), []).append((m, n, maxm))
@@ -5804,6 +5805,48 @@ def build_board():
 
 
 
+def build_midpapers(c, chs):
+    """Three 40-question practice papers a subject for Classes 6 to 9, from the chapter practice (tools/school/mid.json)."""
+    import random as _r, collections
+    D = json.load(open(os.path.join(TOOLS, 'school', 'mid.json'), encoding='utf-8')); out = {}
+    for sub, name in (('maths', 'Maths'), ('science', 'Science')):
+        R = _r.Random(f'{c}{sub}'); by = collections.defaultdict(list); T = dict(chs[sub]); used = set(); L_ = []
+        for q in D[f'{c}{sub[0]}']: by[(q['c'], q['l'])].append(q)
+        for v in by.values(): R.shuffle(v)
+        cl = [x for x in T if any(by.get((x, l)) for l in (0, 1, 2))]
+        for no in (1, 2, 3):
+            secs = []; sig = set()
+            for nm, lv, k in (('Section A', (0, 1), 25), ('Section B', (2, 1), 15)):
+                qs = []; i = 0; ch = cl[:]; R.shuffle(ch); lim = 1
+                while len(qs) < k and i < 4000:
+                    x = ch[i % len(ch)]; i += 1
+                    if i == 1500: sig = set()
+                    q = next((q for l in lv for q in by.get((x, l), []) if q['q'] not in used and re.sub(r'[\d.,/₹−-]+', '#', q['q'])[:40] not in sig), None)
+                    if not q: continue
+                    used.add(q['q']); sig.add(re.sub(r'[\d.,/₹−-]+', '#', q['q'])[:40]); qs.append(q)
+                secs.append((nm, qs))
+            if sum(len(q) for _, q in secs) == 40: L_.append((no, secs))
+        out[sub] = [(f'/school/class-{c}/{sub}/practice-paper-{no}/', f'Class {c} {name} Practice Paper {no}') for no, _ in L_]
+        for (no, secs), (MP, tt) in zip(L_, out[sub]):
+            n = 0; qh = ''
+            for nm, qs in secs:
+                qh += f'<h2 class="sh">{nm}</h2><p class="muted">{len(qs)} questions of 1 mark each{" (harder)" if nm.endswith("B") else ""}</p>'
+                for q in qs:
+                    n += 1; t = q['q'].strip(); t = t[:-1].rstrip() + ' ________.' if t.endswith('…') else t
+                    qh += (f'<div class="bq"><div class="bq-h"><span class="bq-n">Q{n}</span><span class="bq-m">{e(T[q["c"]])}</span></div><div class="bq-q">{t}</div><ol class="bq-o" type="a">' + ''.join(f'<li>{o}</li>' for o in q['o'])
+                           + f'</ol><details class="bq-a"><summary>Show answer</summary><div><b>{q["a"]}</b>{q["s"]}</div></details></div>')
+            oth = ''.join(f'<a class="chip" href="{u}">{e(t)}</a>' for u, t in out[sub] if u != MP)
+            body = (f'<section><div class="wrap lesson-sec sub-{sub}"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Paper</small>{no}</div><div class="ch-t"><p class="ch-e">Class {c} · {name}</p><h1>{e(tt)} with Solutions</h1>'
+                    f'<p class="ch-s">40 multiple-choice questions from all the chapters of the Class {c} {name} book.</p><p class="ch-m"><span>⏱ 1 hour</span><span>📝 40 marks</span></p></div></div>'
+                    f'<div class="panel"><h2>Before you start</h2><ul class="clean" style="margin-top:8px"><li>Section A has 25 questions and Section B has 15 harder ones. Each carries 1 mark.</li><li>The questions are from our chapter practice. School exams also have questions with written answers, so practise those from your textbook too.</li></ul>'
+                    '<div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="60">Start 1h timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div><p class="small muted" id="pp-left" aria-live="polite"></p></div>'
+                    f'{qh}<div class="panel"><h2>More papers</h2><div class="chips" style="margin-top:8px">{oth}</div></div><nav class="chnav"><a href="/school/class-{c}/#{sub}">← All {name} chapters</a></nav>'
+                    f'<div data-share="Free {e(tt)} with solutions: https://www.a2zprep.in{MP}" data-lead="Share with your classmates."></div></div></section>' + PP_JS)
+            write(MP, page(MP, f'{tt} with Solutions (40 MCQs) | A2Z Prep', f'Free {tt}: 40 multiple-choice questions from all the chapters, with solutions and a 1-hour timer.', body,
+                           crumbs=[('/', 'Home'), ('/school/', 'School'), (f'/school/class-{c}/', f'Class {c}'), (MP, tt)], nav='/school/'))
+    return out
+
+
 def build_school():
     """School section (Class 6–10): NCERT chapter lessons with adaptive practice. Each class: lessons module + maths/science practice JS."""
     import importlib.util, hashlib, sys as _s
@@ -5858,10 +5901,12 @@ def build_school():
             name, chs, pre, _, _ = SUBJ[sub]
             return '<div class="chlist">' + ''.join(f'<a href="{C}{sub}/{sl}/" data-sch="{pre}-{sl}"><span class="n">{n}</span><b>{e(t)}</b><small>{e(sm)}</small></a>' for sl, n, t, sm, _ in chs) + '</div>'
         others = ' · '.join(f'<a href="/school/class-{o}/">Class {o}</a>' for o in sorted(CL) if o != c)
+        mid_ = build_midpapers(c, {k: [(x[0], x[2]) for x in SUBJ[k][1]] for k in SUBJ}) if c < 10 else {}
+        mp_ = lambda k: ('<p style="margin-top:10px"><b>Full practice papers with solutions:</b> ' + ' · '.join(f'<a href="{u}">{e(t)}</a>' for u, t in mid_[k]) + '</p>') if mid_.get(k) else ''
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}{' · <a href="/school/kerala-class-10/">Kerala SCERT Class 10 (SSLC)</a>' if c == 10 else ''}</p></div>{('<h2 style="margin-top:4px">Choose your board</h2>' + BOARDPICK + '<div class="ctapair">' + BOARDCTA + KBOARDCTA + '</div>') if c == 10 else ''}
-<div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}</div>
-<div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}</div>
+<div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}{mp_('maths')}</div>
+<div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}{mp_('science')}</div>
 </div></section>{prog_js}'''
         write(C, page(C, f'Class {c} Maths and Science: Chapter Lessons and Practice | A2Z Prep', f'All Class {c} NCERT Maths and Science chapters with short lessons, diagrams, adaptive practice questions and step-by-step solutions. Free.', body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}')], nav='/school/'))
         for sub, (name, chs, pre, var, book) in SUBJ.items():

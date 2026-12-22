@@ -1,0 +1,166 @@
+# GATE EC (Electronics and Communication) Numerical Answer Practice Set 2 (33)
+
+Q: The larger eigenvalue of the matrix [[7, 3], [2, 6]] is ____.
+ANS: 9
+EXP: λ² − 13λ + 36 = 0; take the larger root. Answer: 9.
+REF: GATE EC: Engineering Mathematics
+
+Q: A 3 × 3 matrix has eigenvalues 2, 5 and 14. Its determinant is ____.
+ANS: 140
+EXP: The determinant is the product of the eigenvalues. Answer: 140.
+REF: GATE EC: Engineering Mathematics
+
+Q: The directional derivative of f(x, y) = x² + 4y² at (3, 1) in the direction of the vector (3, 4) is ____.
+ANS: 10
+EXP: ∇f = (2x, 8y) = (6, 8). Dot it with the unit vector (3/5, 4/5). Answer: 10.
+REF: GATE EC: Engineering Mathematics
+
+Q: The value of the integral ∫∫ xy dx dy over the rectangle 0 ≤ x ≤ 3, 0 ≤ y ≤ 2 is ____.
+ANS: 9
+EXP: (∫x dx)(∫y dy) = (3²/2) × (2²/2). Answer: 9.
+REF: GATE EC: Engineering Mathematics
+
+Q: Each trial succeeds with probability 0.3. The probability of exactly 2 successes in 4 independent trials is ____. (Round off to 2 decimal places.)
+ANS: 0.26
+EXP: C(4, 2) × 0.3² × 0.7^2. Answer: 0.26.
+REF: GATE EC: Engineering Mathematics
+
+Q: A Poisson random variable has mean 2. The probability that it takes the value 0 or 1 is ____. (Round off to 2 decimal places.)
+ANS: 0.41
+EXP: e^(−2) × (1 + 2). Answer: 0.41.
+REF: GATE EC: Engineering Mathematics
+
+Q: If dy/dx + 2y = 0 and y(0) = 5, then y(0.5) is ____. (Round off to 2 decimal places.)
+ANS: 1.84
+EXP: y = 5 e^(−2x). Answer: 1.84.
+REF: GATE EC: Engineering Mathematics
+
+Q: One step of the Newton–Raphson method is used to solve x² − 20 = 0, starting from x₀ = 4. The value of x₁ is ____.
+ANS: 4.5
+EXP: x₁ = x₀ − (x₀² − 20)/(2x₀). Answer: 4.5.
+REF: GATE EC: Engineering Mathematics
+
+Q: Three resistors of 6 Ω, 12 Ω and 4 Ω: the first two are in parallel, and the third is in series with them. The total resistance, in ohm, is ____.
+ANS: 8
+EXP: 6 ∥ 12 + 4. Answer: 8.
+REF: GATE EC: Networks
+
+Q: An LC circuit has L = 2 mH and C = 0.5 μF. Its resonant frequency, in kHz, is ____. (Round off to 2 decimal places.)
+ANS: 5.03
+EXP: f = 1/(2π√(LC)). Answer: 5.03.
+REF: GATE EC: Networks
+
+Q: A 5 V dc source is switched at t = 0 to an uncharged 0.25 F capacitor through 4 Ω. The capacitor voltage at t = 1 s, in volt, is ____. (Round off to 2 decimal places.)
+ANS: 3.16
+EXP: v = 5(1 − e^(−t/RC)) with RC = 1 s. Answer: 3.16.
+REF: GATE EC: Networks
+
+Q: Silicon is doped with 2 × 10¹⁶ donors/cm³. With an intrinsic density of 1.5 × 10¹⁰/cm³, the hole density at room temperature is ____ × 10⁴ per cm³.
+ANS: 1.125
+EXP: p = nᵢ²/N_D. Answer: 1.125.
+REF: GATE EC: Electronic Devices
+
+Q: An abrupt silicon pn junction has N_A = 10¹⁶/cm³ and N_D = 10¹⁶/cm³, with nᵢ = 1.5 × 10¹⁰/cm³ and kT/q = 26 mV. Its built-in potential, in volt, is ____. (Round off to 2 decimal places.)
+ANS: 0.7
+EXP: (kT/q) ln(N_A N_D/nᵢ²). Answer: 0.7.
+REF: GATE EC: Electronic Devices
+
+Q: An n-channel MOSFET has k = μₙC_ox(W/L) = 2 mA/V² and a threshold voltage of 1 V. In saturation with V_GS = 3 V, neglecting channel-length modulation, the drain current in mA is ____.
+ANS: 4
+EXP: I = (k/2)(V_GS − V_T)². Answer: 4.
+REF: GATE EC: Electronic Devices
+
+Q: An inverting amplifier with an ideal op-amp has an input resistor of 5 kΩ and a feedback resistor of 60 kΩ. For an input of 0.2 V the output, in volt, is ____.
+ANS: -2.4
+EXP: V₀ = −(R_f/R₁)V_in. Answer: -2.4.
+REF: GATE EC: Analog Circuits
+
+Q: A non-inverting amplifier with an ideal op-amp has R₁ = 3 kΩ to ground and a feedback resistor of 27 kΩ. Its voltage gain is ____.
+ANS: 10
+EXP: 1 + R_f/R₁. Answer: 10.
+REF: GATE EC: Analog Circuits
+
+Q: A BJT is biased at a collector current of 1.3 mA with a thermal voltage of 26 mV. Its transconductance, in mA/V, is ____.
+ANS: 50
+EXP: g_m = I_C/V_T. Answer: 50.
+REF: GATE EC: Analog Circuits
+
+Q: An amplifier has a gain–bandwidth product of 2 MHz. With a closed-loop gain of 20, its bandwidth in kHz is ____.
+ANS: 100
+EXP: Bandwidth = GBW/gain. Answer: 100.
+REF: GATE EC: Analog Circuits
+
+Q: A 10-bit ADC has an input range of 0 to 10 V. Its step size (range ÷ 2ⁿ), in mV, is ____. (Round off to 2 decimal places.)
+ANS: 9.77
+EXP: 10/2^10. Answer: 9.77.
+REF: GATE EC: Digital Circuits
+
+Q: A 5-bit ripple counter uses flip-flops with a propagation delay of 12 ns each. The highest clock frequency for a correct count, in MHz, is ____. (Round off to 2 decimal places.)
+ANS: 16.67
+EXP: 1/(5 × 12 ns). Answer: 16.67.
+REF: GATE EC: Digital Circuits
+
+Q: The number of select lines in a 32-to-1 multiplexer is ____.
+ANS: 5
+EXP: log₂32. Answer: 5.
+REF: GATE EC: Digital Circuits
+
+Q: The sum of the sequence x[n] = (0.8)ⁿ u[n] over all n is ____.
+ANS: 5
+EXP: 1/(1 − a). Answer: 5.
+REF: GATE EC: Signals and Systems
+
+Q: The energy of the signal x(t) = 4e^(−5t)u(t) is ____.
+ANS: 1.6
+EXP: A²/(2a). Answer: 1.6.
+REF: GATE EC: Signals and Systems
+
+Q: The linear convolution of two sequences of lengths 16 and 9 has a length of ____.
+ANS: 24
+EXP: 16 + 9 − 1. Answer: 24.
+REF: GATE EC: Signals and Systems
+
+Q: A system has the transfer function 64/(s² + 8s + 64). Its peak time for a unit step, in seconds, is ____. (Round off to 2 decimal places.)
+ANS: 0.45
+EXP: ω_d = √(64 − 16); t = π/ω_d. Answer: 0.45.
+REF: GATE EC: Control Systems
+
+Q: The number of root-locus branches that go to infinity for G(s) = K(s + 4)/(s(s + 5)(s + 9)) is ____.
+ANS: 2
+EXP: Poles − zeros = 3 − 1. Answer: 2.
+REF: GATE EC: Control Systems
+
+Q: A channel has a bandwidth of 3 kHz and a signal-to-noise ratio of 15 (not in dB). Its capacity, in kbps, is ____.
+ANS: 12
+EXP: C = B log₂(1 + S/N). Answer: 12.
+REF: GATE EC: Communications
+
+Q: An FM signal has a peak deviation of 50 kHz and a message bandwidth of 10 kHz. By Carson's rule its bandwidth, in kHz, is ____.
+ANS: 120
+EXP: 2(Δf + f_m). Answer: 120.
+REF: GATE EC: Communications
+
+Q: An AM transmitter has a carrier power of 50 W and a modulation index of 0.8 (single tone). Its total power, in watt, is ____.
+ANS: 66
+EXP: P(1 + m²/2). Answer: 66.
+REF: GATE EC: Communications
+
+Q: A source gives four symbols with probabilities 0.4, 0.3, 0.2, 0.1. Its entropy, in bits per symbol, is ____. (Round off to 2 decimal places.)
+ANS: 1.85
+EXP: −Σ p log₂ p. Answer: 1.85.
+REF: GATE EC: Communications
+
+Q: A signal is sampled at 10 kHz and coded with 7 bits a sample in PCM. The bit rate, in kbps, is ____.
+ANS: 70
+EXP: 10 × 7. Answer: 70.
+REF: GATE EC: Communications
+
+Q: A line with a characteristic impedance of 75 Ω ends in a resistive load of 50 Ω. The voltage standing wave ratio is ____.
+ANS: 1.5
+EXP: For a resistive load, the larger of Z_L and Z₀ divided by the smaller. Answer: 1.5.
+REF: GATE EC: Electromagnetics
+
+Q: The wave speed in a lossless non-magnetic medium with a relative permittivity of 9 is ____ × 10⁸ m/s. (c = 3 × 10⁸ m/s)
+ANS: 1
+EXP: v = c/√εᵣ. Answer: 1.
+REF: GATE EC: Electromagnetics

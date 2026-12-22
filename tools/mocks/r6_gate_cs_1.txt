@@ -1,0 +1,156 @@
+# GATE CS (Computer Science and IT) Numerical Answer Practice Set 1 (31)
+
+Q: The larger eigenvalue of the matrix [[5, 2], [1, 4]] is ____.
+ANS: 6
+EXP: λ² − 9λ + 18 = 0; take the larger root. Answer: 6.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A 3 × 3 matrix has eigenvalues 3, 4 and 12. Its determinant is ____.
+ANS: 144
+EXP: The determinant is the product of the eigenvalues. Answer: 144.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: The directional derivative of f(x, y) = x² + 3y² at (2, 1) in the direction of the vector (3, 4) is ____.
+ANS: 7.2
+EXP: ∇f = (2x, 6y) = (4, 6). Dot it with the unit vector (3/5, 4/5). Answer: 7.2.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: The value of the integral ∫∫ xy dx dy over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 2 is ____.
+ANS: 4
+EXP: (∫x dx)(∫y dy) = (2²/2) × (2²/2). Answer: 4.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: Each trial succeeds with probability 0.2. The probability of exactly 2 successes in 5 independent trials is ____. (Round off to 2 decimal places.)
+ANS: 0.2
+EXP: C(5, 2) × 0.2² × 0.8^3. Answer: 0.2.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A Poisson random variable has mean 3. The probability that it takes the value 0 or 1 is ____. (Round off to 2 decimal places.)
+ANS: 0.2
+EXP: e^(−3) × (1 + 3). Answer: 0.2.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: If dy/dx + 3y = 0 and y(0) = 2, then y(0.5) is ____. (Round off to 2 decimal places.)
+ANS: 0.45
+EXP: y = 2 e^(−3x). Answer: 0.45.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: One step of the Newton–Raphson method is used to solve x² − 10 = 0, starting from x₀ = 3. The value of x₁ is ____. (Round off to 2 decimal places.)
+ANS: 3.17
+EXP: x₁ = x₀ − (x₀² − 10)/(2x₀). Answer: 3.17.
+REF: GATE CS: Engineering and Discrete Mathematics
+
+Q: A packet of 1500 bytes is sent over a 100 Mbps link that is 2000 km long. Signals travel at 2 × 10⁸ m/s. The total of the transmission delay and the propagation delay, in milliseconds, is ____.
+ANS: 10.12
+EXP: Transmission = 1500 × 8/(100 × 10⁶) s; propagation = 2000 × 10³/(2 × 10⁸) s. Answer: 10.12.
+REF: GATE CS: Computer Networks
+
+Q: The number of usable host addresses in an IPv4 subnet with a /26 prefix is ____.
+ANS: 62
+EXP: 2^6 − 2, leaving out the network and broadcast addresses. Answer: 62.
+REF: GATE CS: Computer Networks
+
+Q: In a stop-and-wait protocol the transmission time of a frame is 1 ms and the one-way propagation delay is 9 ms. Acknowledgements take no time to send. The link utilisation, in per cent, is ____. (Round off to 2 decimal places.)
+ANS: 5.26
+EXP: 1/(1 + 2 × 9) × 100. Answer: 5.26.
+REF: GATE CS: Computer Networks
+
+Q: A sliding window protocol has a frame transmission time of 1 ms and a one-way propagation delay of 7 ms. The least sender window size, in frames, for full use of the link is ____.
+ANS: 15
+EXP: 1 + 2a with a = 7/1. Answer: 15.
+REF: GATE CS: Computer Networks
+
+Q: A system has 32-bit virtual addresses, a page size of 4 KB and page-table entries of 4 bytes. The size of a single-level page table, in MB, is ____.
+ANS: 4
+EXP: Entries = 2^32/2^12; multiply by 4 bytes. Answer: 4.
+REF: GATE CS: Operating System
+
+Q: A TLB lookup takes 20 ns, a memory access takes 100 ns and the TLB hit ratio is 90%. With a single-level page table and no page faults, the effective memory access time in ns is ____.
+ANS: 130
+EXP: 20 + 100 on a hit; one more memory access for 10% of the references. Answer: 130.
+REF: GATE CS: Operating System
+
+Q: Four processes arrive at time 0 with CPU bursts of 6, 8, 3 and 4 ms. With shortest-job-first scheduling the average waiting time, in ms, is ____.
+ANS: 5.75
+EXP: Order: 3, 4, 6, 8. Waiting times: 0, 3, 7, 13. Answer: 5.75.
+REF: GATE CS: Operating System
+
+Q: The page reference string is 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5. With 3 frames, all empty at the start, the number of page faults with FIFO replacement is ____.
+ANS: 9
+EXP: Replace the page that came in first. Count a fault whenever the page is not in a frame. Answer: 9.
+REF: GATE CS: Operating System
+
+Q: The page reference string is 1, 2, 3, 2, 4, 1, 5, 2, 1, 3. With 3 frames, all empty at the start, the number of page faults with LRU replacement is ____.
+ANS: 8
+EXP: Replace the page not used for the longest time. Answer: 8.
+REF: GATE CS: Operating System
+
+Q: 6 processes share identical units of one resource, and each needs at most 3 units. The least number of units that makes sure that no deadlock can occur is ____.
+ANS: 13
+EXP: 6 × (3 − 1) + 1. Answer: 13.
+REF: GATE CS: Operating System
+
+Q: A 5-stage pipeline has a clock period of 2 ns and no stalls. The time to run 100 instructions, in ns, is ____.
+ANS: 208
+EXP: (5 + 100 − 1) × 2. Answer: 208.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: A 32 KB cache is 4-way set associative with 64-byte blocks. Physical addresses have 32 bits. The number of tag bits is ____.
+ANS: 19
+EXP: Sets = 128, so index = 7 bits; offset = 6 bits. Answer: 19.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: A cache has a hit time of 2 ns, a miss penalty of 50 ns and a miss rate of 4%. The average memory access time, in ns, is ____.
+ANS: 4
+EXP: 2 + 0.04 × 50. Answer: 4.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: 80% of the running time of a program can be made 4 times faster. By Amdahl's law the overall speed-up is ____.
+ANS: 2.5
+EXP: 1/(0.2 + 0.8/4). Answer: 2.5.
+REF: GATE CS: Computer Organization and Architecture
+
+Q: A full binary tree of height 6 (a tree with only a root has height 0) with all levels filled has how many nodes? ____
+ANS: 127
+EXP: 2^7 − 1. Answer: 127.
+REF: GATE CS: Programming and Data Structures
+
+Q: The number of distinct binary search trees that can be made with 4 different keys is ____.
+ANS: 14
+EXP: Catalan number: C(8, 4)/5. Answer: 14.
+REF: GATE CS: Programming and Data Structures
+
+Q: The number of edges in a complete undirected graph with 8 vertices is ____.
+ANS: 28
+EXP: 8 × 7/2. Answer: 28.
+REF: GATE CS: Programming and Data Structures
+
+Q: A Huffman code is made for symbols with frequencies 5, 9, 12, 13, 16, 45. The total number of bits needed for the whole message is ____.
+ANS: 224
+EXP: Join the two smallest weights again and again; the sum of all the joined weights is the total number of bits. Answer: 224.
+REF: GATE CS: Programming and Data Structures
+
+Q: The number of different Boolean functions of 2 variables is ____.
+ANS: 16
+EXP: 2^(2ⁿ). Answer: 16.
+REF: GATE CS: Digital Logic
+
+Q: The least number of flip-flops needed for a mod-12 counter is ____.
+ANS: 4
+EXP: 2ᵏ must be at least 12. Answer: 4.
+REF: GATE CS: Digital Logic
+
+Q: The minimum number of states in a DFA over {a, b} that accepts exactly the strings whose length is divisible by 5 is ____.
+ANS: 5
+EXP: One state for each remainder. Answer: 5.
+REF: GATE CS: Theory of Computation
+
+Q: A file has 1000 records of 100 bytes each, stored unspanned in blocks of 4096 bytes. The number of blocks needed is ____.
+ANS: 25
+EXP: Records in a block = 40; 1000/40, rounded up. Answer: 25.
+REF: GATE CS: Databases
+
+Q: The number of integers from 1 to 100 that are divisible by 3 or 5 is ____.
+ANS: 47
+EXP: 33 + 20 − 6 (multiples of 15 are counted twice). Answer: 47.
+REF: GATE CS: Engineering and Discrete Mathematics
