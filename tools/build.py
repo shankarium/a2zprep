@@ -1544,7 +1544,7 @@ def build_home():
 {home_share()}
 
 <script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
-    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'url': SITE + '/'},
+    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'alternateName': ['a2zprep', 'a2zprep.in', 'A2Z Prep India'], 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Mock Tests and Notes: Govt, Entrance and School Exams',
                     'Free mock tests, notes and practice for govt and bank jobs (SSC, Railway, Bank, UPSC, State), entrance exams (NEET, JEE, CUET, CAT, GATE) and Class 1–12.',
