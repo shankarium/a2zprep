@@ -102,6 +102,7 @@ import psc_more as PS2   # civil services exams of ten more states and APPSC Gro
 for _k in PS2.ORDER:
     _v = PS2.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = _v[3]
 G.update(PS2.GUIDE); S.update(PS2.SYL); UPD.update(PS2.UPD); UPC.extend(PS2.UPC); AWAIT.extend(PS2.AWAIT)
+import mains_writing as MW   # MPPSC and BPSC written practice (December 2026)
 REPORTED = set(PSU.ORDER) | set(PS2.ORDER)   # exams whose facts come from news reports, not from the official notice
 # Round 4 (tools/pool/new/r4_share.py): shared and new questions that bring thin practice sections up to 3x the real paper
 _r4 = os.path.join(TOOLS, 'pool', 'new', 'r4.json')
@@ -1633,6 +1634,7 @@ def imp_links(k):
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">Open</a>'))
     if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k)))
+    if k in MW.SETS: rows.append(('Mains answer writing', f'<a href="{MW.hub(k)}">{MW.count(k)} questions with model answers</a>'))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/#exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
@@ -1663,6 +1665,7 @@ def start_bar(k):
     if qcount(k): items.append((prac_url(k), 'Practice questions', f'{qcount(k)} with explanations'))
     items.append((f'/{slug}/syllabus/', 'Syllabus and pattern', 'Topic-wise, with weightage'))
     if k in BOOKS: items.append((BOOKS[k], 'Study notes', 'Read online, free'))
+    if k in MW.SETS: items.append(MW.bar(k))
     if k in NEWS: items.append((news_url(k, 'admit-card'), 'Admit card and result', 'Status from the official site'))
     elif k in UPD: items.append((f'/{slug}/{UPD_SLUG}/', 'Admit card and result', 'Status from news reports' if k in REPORTED else 'Status from the official site'))
     items.append(('/current-affairs/', 'Current affairs', 'Daily, with a quiz'))
@@ -1833,7 +1836,7 @@ def build_syllabus():
 <p class="updated">Last updated {UPDATED}</p></div>
 <div class="grid2">{stages}</div>
 {weight}
-{official_html(k)}{papers_html(k)}<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}{f'<p class="muted small" style="margin-top:14px">{e(x["note"])}</p>' if x.get('note') else ''}</div>
+{official_html(k)}{papers_html(k)}<div class="panel"><h2>Complete {SHORT[k]} syllabus by subject</h2>{subs}{f'<p class="muted small" style="margin-top:14px">{e(x["note"])}</p>' if x.get('note') else ''}{f'<p style="margin-top:10px"><a href="{MW.hub(k)}">{SHORT[k]} mains answer writing: {MW.count(k)} questions with model answers →</a></p>' if k in MW.SETS else ''}</div>
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
@@ -3304,7 +3307,7 @@ def build_psc_hub():
             near += nxt[:1]
             nd = f'<br><span class="small"><b>{e(nxt[0]["when"])}</b>: {e(nxt[0]["event"])}</span>' if nxt else ''
             papers = len(MODEL_OF.get(k, []))
-            L = ([f'<a href="{MOCK_OF[k]}">Mock test</a>'] if k in MOCK_OF else []) + ([f'<a href="/{SLUG[k]}/syllabus/">{papers} model papers</a>' if papers > 1 else f'<a href="/model-papers/{MODEL_OF[k][0]["slug"]}/">Model paper</a>'] if papers else []) + ([f'<a href="{prac_url(k)}">{qcount(k):,} questions</a>'] if qcount(k) else []) + [f'<a href="/{SLUG[k]}/syllabus/">Syllabus</a>']
+            L = ([f'<a href="{MOCK_OF[k]}">Mock test</a>'] if k in MOCK_OF else []) + ([f'<a href="/{SLUG[k]}/syllabus/">{papers} model papers</a>' if papers > 1 else f'<a href="/model-papers/{MODEL_OF[k][0]["slug"]}/">Model paper</a>'] if papers else []) + ([f'<a href="{prac_url(k)}">{qcount(k):,} questions</a>'] if qcount(k) else []) + ([f'<a href="{MW.hub(k)}">Mains answers</a>'] if k in MW.SETS else []) + [f'<a href="/{SLUG[k]}/syllabus/">Syllabus</a>']
             items += f'<li><a href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b></a>{nd}<br><span class="small">{" · ".join(L)}</span></li>'
         sid = re.sub(r'[^a-z]+', '-', st.lower())
         jump += f'<a class="chip" href="#{sid}">{e(st)}</a>'
@@ -6371,6 +6374,7 @@ if __name__ == '__main__':
     import time as _time; _T0 = _time.time() - 1
     build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_psu_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior(); build_extra()
     import caf_written; caf_written.build(globals())
+    MW.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
         import subprocess

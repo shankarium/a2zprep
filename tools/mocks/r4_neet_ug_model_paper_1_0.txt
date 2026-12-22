@@ -1,108 +1,164 @@
 # NEET UG Model Paper 1: Physics (45)
 
-Q: What is the power of a convex lens of focal length 25 cm?
-A) +0.25 D
-B) −4 D
-C) +25 D
-D) +4 D
-ANS: D
-EXP: P = 100/f(cm) = 100/25 = +4 dioptre.
-
-Q: What fraction of a radioactive sample remains undecayed after three half-lives?
-A) 1/9
-B) 1/6
-C) 1/8
-D) 1/3
-ANS: C
-EXP: (1/2)³ = 1/8.
-
-Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
-A) 0.01
-B) 0.99
-C) 1.01
-D) 100
+Q: Curie’s law for paramagnets says χ is proportional to ________.
+A) √T
+B) 1/T
+C) T²
+D) T
 ANS: B
-EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
+EXP: 1/T. χ = C/T.
 
-Q: Ground state energy of hydrogen is ________.
-A) −3.4 eV
-B) −13.6 eV
-C) 0 eV
-D) 13.6 eV
+Q: The output of a NAND gate when both inputs are 1 is:
+A) Undefined
+B) 0
+C) 1
+D) Same as input
 ANS: B
-EXP: −13.6 eV. n = 1.
+EXP: AND gives 1; NAND inverts it to 0.
 
-Q: Two trains approach each other at 40 and 60 km/h. Relative speed is ________.
-A) 20 km/h
-B) 50 km/h
-C) 100 km/h
-D) 2400 km/h
+Q: A solid sphere and a hollow sphere of equal mass and radius roll without slipping down the same incline from rest. Which reaches the bottom first?
+A) Hollow sphere, because its moment of inertia is larger
+B) Solid sphere, because its moment of inertia is smaller relative to MR²
+C) Cannot be determined without the incline length
+D) Both arrive together because mass and radius are equal
+ANS: B
+EXP: For rolling, acceleration down the incline is a=g sinθ/[1+I/(MR²)]. A solid sphere has I=2MR²/5; a thin hollow sphere has I=2MR²/3. The solid sphere has the smaller denominator and greater acceleration. Watch out: Translation and rotation share the gravitational energy; moment of inertia affects acceleration.
+
+Q: The moment of inertia of a uniform solid sphere of mass M and radius R about a diameter is:
+A) MR²
+B) (2/5) MR²
+C) (1/2) MR²
+D) (2/3) MR²
+ANS: B
+EXP: For a solid sphere, I = (2/5)MR².
+
+Q: Orbit radius ×4 makes the period ________.
+A) 2 times
+B) 4 times
+C) 8 times
+D) 16 times
 ANS: C
-EXP: 100 km/h. Speeds add.
+EXP: 8 times. T ∝ r^(3/2).
 
-Q: What is the kinetic energy of a 2 kg object moving at 3 m/s?
-A) 9 J
-B) 6 J
-C) 18 J
-D) 19 J
+Q: At a height equal to the Earth's radius above the surface, the acceleration due to gravity is:
+A) g/8
+B) g/2
+C) g/4
+D) 2g
+ANS: C
+EXP: g′ = g R²/(R + h)². With h = R, g′ = g/4.
+
+Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
+A) Twice
+B) Sixteen times
+C) Half
+D) Four times
 ANS: A
-EXP: KE = ½mv² = 9 J.
+EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
 
-Q: What is the kinetic energy of a body of mass 2 kg moving at 10 m/s?
-A) 110 J
-B) 200 J
-C) 50 J
-D) 100 J
+Q: Field near an infinite plane sheet of charge density σ is ________.
+A) σ/4πε₀r²
+B) σ/ε₀
+C) 2σ/ε₀
+D) σ/2ε₀
 ANS: D
-EXP: KE = ½mv² = ½ × 2 × 10² = 100 J.
+EXP: σ/2ε₀. Pill-box Gaussian surface gives σ/2ε₀, independent of distance.
 
-Q: Detergents help cleaning because they ________.
-A) raise viscosity
-B) lower surface tension
-C) raise surface tension
-D) heat water
-ANS: B
-EXP: lower surface tension. Water wets better.
+Q: A plano-convex lens of refractive index 1.5 has a curved surface of radius of curvature 20 cm. Its plane surface is silvered. The system behaves as:
+A) a concave mirror of focal length 20 cm
+B) a concave mirror of focal length 40 cm
+C) a concave mirror of focal length 20/3 cm (≈ 6.67 cm)
+D) a convex mirror of focal length 20 cm
+ANS: A
+EXP: Focal length of the lens: 1/f = (μ − 1)/R = 0.5/20, so f = 40 cm. Light passes through the lens twice and reflects once at the plane mirror (focal length infinite), so the power is P = 2/f + 0 = 2/40, giving an equivalent concave mirror of focal length 20 cm (equal to R/[2(μ − 1)]).
 
-Q: Telescope with f_o = 100 cm, f_e = 5 cm. Length in normal adjustment is ________.
-A) 20 cm
-B) 95 cm
-C) 105 cm
-D) 500 cm
+Q: λ = 500 nm, D = 1 m, d = 0.5 mm. β is ________.
+A) 0.1 mm
+B) 0.5 mm
+C) 1 mm
+D) 10 mm
 ANS: C
-EXP: 105 cm. L = f_o + f_e.
+EXP: 1 mm. 500 × 10⁻⁹ × 1/0.5 × 10⁻³.
 
-Q: Wave nature of electrons was shown by ________.
-A) Bohr
-B) Davisson and Germer
-C) Einstein
-D) Rutherford
-ANS: B
-EXP: Davisson and Germer. Electron diffraction from nickel.
-
-Q: The work done by a centripetal force in uniform circular motion is:
-A) Zero
+Q: In an isothermal process for an ideal gas, the change in internal energy is:
+A) Negative
 B) Positive
-C) Maximum
-D) Negative
-ANS: A
-EXP: Centripetal force is perpendicular to instantaneous displacement, so its work is zero.
-
-Q: A galvanometer is made an ammeter by adding ________.
-A) a small resistance in series
-B) a capacitor
-C) a large resistance in series
-D) a small resistance in parallel
+C) Equal to the work done
+D) Zero
 ANS: D
-EXP: a small resistance in parallel. The shunt carries most current.
+EXP: The internal energy of an ideal gas depends only on temperature. Temperature is constant, so ΔU = 0 and Q = W.
 
-Q: Two 4 µF capacitors are connected in series. The equivalent capacitance is:
-A) 8 µF
-B) 2 µF
-C) 4 µF
-D) 1 µF
+Q: If the kinetic energy of a body is doubled without changing its mass, its momentum becomes:
+A) half
+B) √2 times
+C) 4 times
+D) 2 times
 ANS: B
-EXP: In series, 1/C = 1/4 + 1/4 = 1/2, so C = 2 µF.
+EXP: p = √(2mK). Doubling K multiplies p by √2.
+
+Q: Two point charges of 2 μC and 2 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 360 × 10⁻³ N
+B) 36 × 10⁻³ N
+C) 4 × 10⁻³ N
+D) 45 × 10⁻³ N
+ANS: B
+EXP: F = kq₁q₂/r² = 9×10⁹ × 2×10⁻⁶ × 2×10⁻⁶ / 1² = 36 × 10⁻³ N.
+
+Q: Energy in a 2 μF capacitor at 100 V is ________.
+A) 0.01 J
+B) 0.02 J
+C) 200 J
+D) 10⁻⁴ J
+ANS: A
+EXP: 0.01 J. U = ½CV² = ½ × 2 × 10⁻⁶ × 10⁴ = 0.01 J.
+
+Q: What power is used by a 4 Ω resistor connected to 12 V?
+A) 18 W
+B) 36 W
+C) 3 W
+D) 48 W
+ANS: B
+EXP: P = V²/R = 12²/4 = 36 W.
+
+Q: At the top of its path the velocity of a projectile is ________.
+A) zero
+B) vertical
+C) horizontal
+D) maximum
+ANS: C
+EXP: horizontal. Only u cos θ remains.
+
+Q: Distance travelled in the 3rd second from rest with a = 2 m/s² is ________.
+A) 3 m
+B) 5 m
+C) 6 m
+D) 9 m
+ANS: B
+EXP: 5 m. a(2n − 1)/2 = 2 × 5/2.
+
+Q: Which has the shortest wavelength?
+A) X-rays
+B) Gamma rays
+C) Radio waves
+D) Ultraviolet
+ANS: B
+EXP: Gamma rays. Gamma has the highest frequency.
+
+Q: If the speed of a body is doubled, its kinetic energy becomes:
+A) four times
+B) double
+C) the same
+D) half
+ANS: A
+EXP: KE = (1/2)mv², so KE ∝ v².
+
+Q: A proton and an electron enter the same B with the same speed. The larger radius belongs to ________.
+A) the electron
+B) the proton
+C) both equal
+D) neither moves
+ANS: B
+EXP: the proton. r = mv/qB, proton is heavier.
 
 Q: A sound wave of frequency 170 Hz travels at 340 m/s. Its wavelength is:
 A) 0.5 m
@@ -112,250 +168,194 @@ D) 57,800 m
 ANS: B
 EXP: v = fλ, so λ = 340/170 = 2 m.
 
-Q: In a pure inductor the current ________.
-A) lags by π
-B) lags the voltage by π/2
-C) is in phase
-D) leads by π/2
-ANS: B
-EXP: lags the voltage by π/2. Inductors oppose change in current.
-
-Q: Torque is ________.
-A) mv
-B) r × F
-C) F × r²
-D) Iω²
-ANS: B
-EXP: r × F. Turning effect.
-
-Q: Speed of a wave on a string is ________.
-A) Tμ
-B) √(μ/T)
-C) T/μ
-D) √(T/μ)
+Q: The peak value of an AC voltage is 220√2 V. Its rms value is:
+A) 440 V
+B) 220√2 V
+C) 110 V
+D) 220 V
 ANS: D
-EXP: √(T/μ). Tension and mass per length.
+EXP: V_rms = V_peak/√2 = 220 V.
 
-Q: A charged particle moves parallel to a uniform magnetic field. The magnetic force on it is:
-A) Maximum
-B) Zero
-C) qvB
-D) Along the field
-ANS: B
-EXP: F = qvB sin θ. Parallel motion means θ = 0, so F = 0.
-
-Q: In an isothermal process for an ideal gas, ΔU is ________.
-A) W
-B) Q
-C) maximum
-D) zero
-ANS: D
-EXP: zero. T constant.
-
-Q: A conducting rod of length 1 m rotates in a plane perpendicular to a uniform magnetic field of 0.5 T, about an axis through one end, with angular speed 20 rad/s. What is the emf induced between its ends?
-A) 20 V
-B) 5 V
-C) 2.5 V
-D) 10 V
-ANS: B
-EXP: Each element dr at distance r moves with speed ωr, giving emf dε = Bωr dr. Integrating from 0 to L gives ε = BωL²/2 = 0.5 × 20 × 1² / 2 = 5 V.
-
-Q: A 12 V battery of internal resistance 1 Ω is connected to a 5 Ω resistor. The terminal voltage is:
-A) 10 V
-B) 12 V
-C) 11 V
-D) 2 V
+Q: KE of a 2 kg body at 3 m/s is ________.
+A) 9 J
+B) 6 J
+C) 3 J
+D) 18 J
 ANS: A
-EXP: I = 12/6 = 2 A, and V = E − Ir = 12 − 2 = 10 V.
+EXP: 9 J. ½ × 2 × 9.
 
-Q: Which has the shortest wavelength?
-A) Gamma rays
-B) Radio waves
-C) X-rays
-D) Ultraviolet
-ANS: A
-EXP: Gamma rays. Gamma has the highest frequency.
-
-Q: A planet has the same average density as the Earth but twice its radius. If the escape velocity from the Earth is 11.2 km/s, what is the escape velocity from this planet?
-A) 5.6 km/s
-B) 11.2 km/s
-C) 15.8 km/s
-D) 22.4 km/s
+Q: In a series circuit, which quantity is the same through every resistor?
+A) Potential difference
+B) Resistance
+C) Power
+D) Current
 ANS: D
-EXP: v = √(2GM/R) and M = (4/3)πR³ρ, so v = R√(8πGρ/3), i.e. v ∝ R when density is the same. Doubling R doubles v: 2 × 11.2 = 22.4 km/s.
+EXP: The same current flows through all components in a series circuit.
 
-Q: A body moves in a circle of radius 1 m, completing one revolution every 1 s. What is its centripetal acceleration? (π ≈ 3.14)
-A) 3.14 m/s²
-B) 6.28 m/s²
-C) 39.44 m/s²
-D) 78.88 m/s²
+Q: Maximum acceleration in SHM is ________.
+A) A/ω²
+B) ω/A
+C) ω²A
+D) ωA
 ANS: C
-EXP: a = 4π²r/T² = 4 × 3.14² × 1/1² ≈ 39.44 m/s².
-
-Q: The output of a NAND gate when both inputs are 1 is:
-A) Same as input
-B) 0
-C) Undefined
-D) 1
-ANS: B
-EXP: AND gives 1; NAND inverts it to 0.
-
-Q: A pressure cooker cooks faster because ________.
-A) steam escapes
-B) boiling point rises with pressure
-C) water heats less
-D) boiling point falls
-ANS: B
-EXP: boiling point rises with pressure. Higher temperature.
-
-Q: If the speed of light c, the gravitational constant G and Planck's constant h are taken as fundamental quantities, mass is proportional to:
-A) (Gh/c³)^(1/2)
-B) (hG/c)^(1/2)
-C) (hc/G)^(1/2)
-D) hc/G
-ANS: C
-EXP: Let M ∝ c^p G^q h^r with c: LT⁻¹, G: M⁻¹L³T⁻², h: ML²T⁻¹. Equating powers: M: −q + r = 1; L: p + 3q + 2r = 0; T: −p − 2q − r = 0. Adding the L and T equations gives q + r = 0, so q = −1/2, r = 1/2 and p = 1/2. Hence M ∝ (hc/G)^(1/2), the Planck mass.
+EXP: ω²A. At x = A.
 
 Q: Shear modulus is also called ________.
-A) Poisson’s ratio
-B) bulk modulus
-C) Young’s modulus
-D) modulus of rigidity
-ANS: D
+A) bulk modulus
+B) Young’s modulus
+C) modulus of rigidity
+D) Poisson’s ratio
+ANS: C
 EXP: modulus of rigidity. G.
 
-Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
-A) Four times
-B) Sixteen times
-C) Half
-D) Twice
+Q: A net force of 20 N acts on a 5 kg block on a smooth surface. What is its acceleration?
+A) 2 m/s²
+B) 4 m/s²
+C) 5 m/s²
+D) 100 m/s²
+ANS: B
+EXP: Newton's second law: a = F/m = 20/5 = 4 m/s².
+
+Q: Parallel axis theorem: I = ________.
+A) I_cm − Md²
+B) I_cm + Md²
+C) Md²
+D) I_x + I_y
+ANS: B
+EXP: I_cm + Md². Shift of axis.
+
+Q: Optical fibres work by ________.
+A) dispersion
+B) diffraction
+C) total internal reflection
+D) polarisation
+ANS: C
+EXP: total internal reflection. Light bounces along inside.
+
+Q: What is the kinetic energy of a body of mass 5 kg moving at 4 m/s?
+A) 50 J
+B) 20 J
+C) 80 J
+D) 40 J
 ANS: D
-EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
+EXP: KE = ½mv² = ½ × 5 × 4² = 40 J.
 
-Q: A cell of emf 6 V and internal resistance 0.5 Ω is connected to a 2.5 Ω resistor. What is the terminal voltage?
-A) 5 V
-B) 6 V
-C) 1 V
-D) 2 V
-ANS: A
-EXP: I = E/(R + r) = 2 A; V = IR = 5 V.
+Q: Energy of hydrogen at n = 2 is ________.
+A) −13.6 eV
+B) −6.8 eV
+C) −1.51 eV
+D) −3.4 eV
+ANS: D
+EXP: −3.4 eV. −13.6/4.
 
-Q: Range of a projectile is greatest at ________.
-A) 30°
-B) 45°
-C) 60°
-D) 90°
+Q: The unit of inductance is the ________.
+A) weber
+B) ohm
+C) tesla
+D) henry
+ANS: D
+EXP: henry. 1 H = 1 Wb/A.
+
+Q: A spherical mirror has a radius of curvature of 20 cm. Its focal length is:
+A) 5 cm
+B) 10 cm
+C) 20 cm
+D) 40 cm
 ANS: B
-EXP: 45°. sin 2θ = 1.
+EXP: f = R/2 = 10 cm.
 
-Q: Transformer cores use soft iron because it has ________.
-A) low coercivity and thin hysteresis loop
-B) high coercivity
-C) high retentivity
-D) negative χ
-ANS: A
-EXP: low coercivity and thin hysteresis loop. Low energy loss per cycle.
-
-Q: Two charges 1 μC each are 1 m apart in air. The force is ________.
-A) 9 × 10⁻³ N
-B) 9 × 10⁻⁶ N
-C) 9 × 10⁹ N
-D) 1 N
-ANS: A
-EXP: 9 × 10⁻³ N. F = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / 1 = 9 × 10⁻³ N.
-
-Q: A lens has a power of +2 D. It is a:
-A) Concave lens of focal length 50 cm
-B) Convex lens of focal length 50 cm
-C) Concave lens of focal length 2 m
-D) Convex lens of focal length 2 m
+Q: Speed of sound in air increases with ________.
+A) loudness
+B) temperature
+C) pressure at fixed T
+D) frequency
 ANS: B
-EXP: f = 1/P = 1/2 m = 50 cm. Positive power means a converging (convex) lens.
+EXP: temperature. v ∝ √T.
 
 Q: Energy in the Sun comes from ________.
-A) burning gas
+A) fission of uranium
 B) fusion of hydrogen into helium
-C) fission of uranium
+C) burning gas
 D) radioactive decay
 ANS: B
 EXP: fusion of hydrogen into helium. Proton–proton cycle.
 
-Q: Fringe width in Young’s experiment is ________.
-A) λd/D
-B) λD/d
-C) Dd/λ
-D) λ/Dd
+Q: Dimensions of force are ________.
+A) [MLT⁻¹]
+B) [MLT⁻²]
+C) [ML²T⁻²]
+D) [ML⁻¹T⁻²]
 ANS: B
-EXP: λD/d. β = λD/d.
+EXP: [MLT⁻²]. mass × acceleration.
 
-Q: Period of a simple pendulum is ________.
-A) 2π√(m/k)
-B) l/g
-C) 2π√(g/l)
-D) 2π√(l/g)
-ANS: D
-EXP: 2π√(l/g). Small swings.
-
-Q: Forward bias means ________.
-A) p-side to negative
-B) no battery
-C) n-side to positive
-D) p-side to positive terminal
-ANS: D
-EXP: p-side to positive terminal. Barrier is lowered.
-
-Q: A body starts with velocity 10 m/s and moves with uniform acceleration 3 m/s². What distance does it cover in 5 s?
-A) 75 m
-B) 50 m
-C) 195/2 m
-D) 175/2 m
-ANS: D
-EXP: s = ut + ½at² = 10×5 + ½×3×5² = 175/2 m.
-
-Q: The acceleration due to gravity on the Moon is about what fraction of that on Earth?
-A) 1/4
-B) 1/6
-C) 1/10
-D) 1/2
-ANS: B
-EXP: g on the Moon ≈ 1.62 m/s², about one-sixth of 9.8 m/s².
-
-Q: What is the moment of inertia of a solid sphere of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
-A) 1.6 kg m²
-B) 1.7 kg m²
-C) 4 kg m²
-D) 3.2 kg m²
+Q: Where speed increases, pressure ________.
+A) decreases
+B) increases
+C) doubles
+D) stays same
 ANS: A
-EXP: I = 2/5 MR² = 2/5 × 4 × 1² = 1.6 kg m².
+EXP: decreases. Bernoulli.
 
-Q: A 60 kg mass falls freely from 3 m. What is its speed just before hitting the ground? (g = 10 m/s²)
-A) 5.48 m/s
-B) 7.75 m/s
-C) 10.75 m/s
-D) 60 m/s
+Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
+A) 0.01
+B) 0.99
+C) 1.01
+D) 100
 ANS: B
-EXP: v = √(2gh) = √(2×10×3) = 7.75 m/s (independent of mass).
+EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
 
-Q: Halving the plate separation makes C ________.
-A) half
-B) unchanged
-C) double
-D) four times
+Q: Wave nature of electrons was shown by ________.
+A) Davisson and Germer
+B) Rutherford
+C) Einstein
+D) Bohr
+ANS: A
+EXP: Davisson and Germer. Electron diffraction from nickel.
+
+Q: What is the energy of the electron in the n = 3 level of a hydrogen atom?
+A) -4.53 eV
+B) -2.51 eV
+C) -1.51 eV
+D) 1.51 eV
 ANS: C
-EXP: double. C ∝ 1/d.
+EXP: Eₙ = −13.6/n² eV = −13.6/9 = -1.51 eV.
 
-Q: For a perfectly inelastic collision, e is ________.
-A) −1
-B) 0
-C) 0.5
-D) 1
-ANS: B
-EXP: 0. Bodies stick together.
+Q: Resistivity of a wire depends on ________.
+A) the current
+B) its area
+C) its length
+D) its material and temperature
+ANS: D
+EXP: its material and temperature. R depends on l and A; ρ does not.
 
-Q: Light of wavelength 300 nm falls on a metal surface of work function 2.13 eV. What is the stopping potential? (Take hc = 1240 eV nm.)
-A) 2.0 V
-B) 4.1 V
-C) 3.0 V
-D) 1.0 V
+Q: Barrier potential of a silicon diode is about ________.
+A) 0.7 V
+B) 1.5 V
+C) 7 V
+D) 0.07 V
 ANS: A
-EXP: Photon energy = 1240/300 ≈ 4.13 eV. K_max = 4.13 − 2.13 = 2.0 eV, so the stopping potential is 2.0 V.
+EXP: 0.7 V. Ge about 0.3 V.
+
+Q: For a particle in a one-dimensional infinite box, how does the energy of level n depend on n?
+A) proportional to 1/n²
+B) independent of n
+C) proportional to n²
+D) proportional to n
+ANS: C
+EXP: Eₙ = n²h²/(8mL²), so energy grows as n².
+
+Q: A body starts with velocity 5 m/s and moves with uniform acceleration 2 m/s². What distance does it cover in 4 s?
+A) 20 m
+B) 32 m
+C) 36 m
+D) 46 m
+ANS: C
+EXP: s = ut + ½at² = 5×4 + ½×2×4² = 36 m.
+
+Q: Power radiated by a blackbody ∝ ________.
+A) 1/T
+B) T⁴
+C) T²
+D) T
+ANS: B
+EXP: T⁴. Stefan–Boltzmann.

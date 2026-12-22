@@ -1,25 +1,25 @@
 # CG Power Company Data Entry Operator Model Paper 3: Reasoning (3)
 
-Q: Find the next number: 5, 11, 23, 47, ?
-A) 71
-B) 94
-C) 95
-D) 96
-ANS: C
-EXP: Each term is double the previous plus 1.
+Q: A is the brother of B. B is the daughter of C. C is the wife of D. E is the father of D. How is A related to E?
+A) Son
+B) Grandson
+C) Nephew
+D) Brother
+ANS: B
+EXP: C is the wife of D, and B is their daughter. A is B's brother, so A is the son of D. E is D's father, so A is E's son's son, i.e. E's grandson.
 
-Q: In a code, SUN is written as TVO. How is MOON written in the same code?
-A) NOOP
-B) LNNM
-C) NPPO
-D) NPPM
-ANS: C
-EXP: Each letter is moved one place forward: S to T, U to V, N to O. So M becomes N, O becomes P, O becomes P and N becomes O. MOON is NPPO.
+Q: Find the next letter: B, E, I, N, ?
+A) U
+B) T
+C) R
+D) S
+ANS: B
+EXP: Positions 2, 5, 9, 14. Gaps +3, +4, +5, so next gap +6: 14 + 6 = 20 = T.
 
-Q: N is the wife of T. T is the only son of M. M has a daughter R. How is R related to N?
-A) Mother-in-law
-B) Sister
-C) Daughter
-D) Sister-in-law
-ANS: D
-EXP: R is the sister of N's husband, so she is a sister-in-law.
+Q: In a code language, "air clean is" is "pe du sa", "air sweet good" is "ti sa ne" and "clean sweet air" is "sa pe ti". What is the code for "good"?
+A) pe
+B) ne
+C) du
+D) sa
+ANS: B
+EXP: "air" is common to all three, so it is "sa". Comparing pairs gives "clean" = "pe" and "sweet" = "ti". The code left for "good" is "ne".
