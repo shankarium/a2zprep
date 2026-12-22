@@ -21,10 +21,117 @@ def _forward(root, f, files):
     p = _path(root, f)
     par = p.rstrip('/').rsplit('/', 1)[0] + '/'
     name = p.rstrip('/').rsplit('/', 1)[1]
-    sib = sorted(q for q in files if q.startswith(par) and q != p and q.count('/') == p.count('/') and q.rstrip('/').rsplit('/', 1)[1].startswith(name))
-    to = sib[0] if sib else (par if par in files else '/')
+    same = [q for q in files if q.startswith(par) and q != p and q.count('/') == p.count('/')]
+    sib = sorted(q for q in same if q.rstrip('/').rsplit('/', 1)[1].startswith(name + '-'))
+    if not sib:  # e.g. ...-model-paper-3 gone: the same series' paper 1 or 2
+        base = re.sub(r'-\d+$', '', name)
+        if base != name:
+            sib = sorted(q for q in same if re.sub(r'-\d+$', '', q.rstrip('/').rsplit('/', 1)[1]) == base)
+    to = sib[0] if sib else None
+    while to is None:  # the nearest live parent section, not the home page
+        if par in files or par == '/':
+            to = par
+        else:
+            par = par.rstrip('/').rsplit('/', 1)[0] + '/'
     open(f, 'w', encoding='utf-8').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}">'
-                                         f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>')
+                                         f'<meta http-equiv="refresh" content="0;url={to}"></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>')
+
+
+# Links that make extra addresses of the same page. Google crawls each ?query as a separate URL and then files it
+# under "Alternative page with proper canonical tag" (or "Excluded by noindex" for the sign-in page). The pages read
+# these values from the #fragment instead, which Google ignores, so every page has one address.
+_HASH_Q = (
+    (re.compile(r'^/study/'), re.compile(r'^b=[\w-]+$')),       # reading inside an exam's notes
+    (re.compile(r'^/request/$'), None),                          # request form, pre-filled from the page it came from
+    (re.compile(r'^/login/$'), re.compile(r'^next=')),           # sign in, then go back
+    (re.compile(r'^/tools/study-planner/$'), re.compile(r'^exam=[A-Z0-9]+$')),
+)
+_URL = re.compile(r'(?<=["\'])(/[A-Za-z0-9_\-./%]*)(\?[^"\'#\s<>]*)?(#[^"\'\s<>]*)?(?=["\'])')
+_REFRESH = re.compile(r'http-equiv="refresh" content="0;\s*url=([^"]+)"')
+
+
+def _stub_map(head):
+    """Redirect stubs (moved pages): path -> final address, following chains."""
+    m = {}
+    for p, s in head.items():
+        r = _REFRESH.search(s[:3000])
+        if r: m[p] = html.unescape(r.group(1))
+    def final(p, seen=()):
+        to = m[p]; tp = to.split('#')[0]
+        if tp in m and tp not in seen and tp != p:
+            nxt = final(tp, seen + (p,))
+            return nxt if '#' in nxt or '#' not in to else nxt.split('#')[0] + '#' + to.split('#', 1)[1]
+        return to
+    return {p: final(p) for p in m}
+
+
+def clean_links(s, stubs):
+    """Point links at the page's one address: moved pages to where they moved, ?query values into the #fragment."""
+    def fix(mo):
+        path, q, frag = mo.group(1), mo.group(2) or '', mo.group(3) or ''
+        qv = html.unescape(q[1:]) if q else ''
+        if path in stubs:
+            to = stubs[path]
+            if '#' in to or frag:
+                return to if '#' in to else to + frag
+            if re.match(r'^b=[\w-]+$', qv) and to.startswith('/study/'):
+                return to + '#' + qv
+            return to
+        if q and not frag:
+            for pr, vr in _HASH_Q:
+                if pr.match(path) and (vr is None or vr.match(qv)):
+                    return path + '#' + q[1:]
+        return mo.group(0)
+    return _URL.sub(fix, s)
+
+
+def _tidy(root, files, head):
+    """Moved-page stubs carry a canonical and an instant refresh, but no noindex (mixed signals keep them in the
+    "Excluded by noindex" and "Alternative page" rows instead of being treated as redirects). Then fix links."""
+    for p, s in list(head.items()):
+        if _REFRESH.search(s[:3000]) and '<meta name="robots"' in s[:3000]:
+            s = re.sub(r'<meta name="robots" content="noindex(,follow)?">', '', s, count=1)
+            open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
+    stubs = _stub_map(head)
+    for p in stubs:  # a stub that points at another stub: send it straight to the end (no redirect chains)
+        s = head[p]; r = _REFRESH.search(s[:3000]); to = html.unescape(r.group(1)); fin = stubs[p]
+        if to != fin and to.split('#')[0] in stubs:
+            s = s.replace(r.group(0), f'http-equiv="refresh" content="0;url={fin}"', 1)
+            s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}{fin.split("#")[0]}">', s, count=1)
+            s = s.replace(f'href="{r.group(1)}"', f'href="{fin}"')
+            open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
+    n = 0
+    for p, s in head.items():
+        if p in stubs: continue
+        t = clean_links(s, stubs)
+        if t != s:
+            open(files[p], 'w', encoding='utf-8').write(t); head[p] = t; n += 1
+    # data files that pages turn into links (mock-test topic links, study plans), and the not-found page
+    for f in [os.path.join(root, '404.html')] + glob.glob(os.path.join(root, 'assets', '*.json')) + glob.glob(os.path.join(root, 'assets', 'mocks', '*.json')):
+        s = open(f, encoding='utf-8').read(); t = clean_links(s, stubs)
+        if t != s: open(f, 'w', encoding='utf-8').write(t)
+    return stubs, n
+
+
+def _retire(root, tools, files, t0=None):
+    """Pages taken off the site keep forwarding to the closest live page (Search Console reports them as 404 otherwise)."""
+    # pages taken off the site keep forwarding to the closest live page (Search Console reports them as 404 otherwise)
+    rf = os.path.join(tools, 'retired.json')
+    retired = json.load(open(rf)) if os.path.exists(rf) else []
+    for p in retired:
+        if p not in files:
+            f = os.path.join(root, p.strip('/'), 'index.html')
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            open(f, 'w').write(''); os.utime(f, (0, 0)); files[p] = f
+    if t0:
+        stale = [f for f in files.values() if os.path.getmtime(f) < t0]
+        live = {p for p, f in files.items() if os.path.getmtime(f) >= t0}
+        for f in stale: _forward(root, f, live)
+    else:  # only the retired pages need forwarding
+        live = {p for p in files if p not in retired}
+        for p in retired:
+            s0 = open(files[p], encoding='utf-8').read(3000)
+            if not s0 or 'http-equiv="refresh"' in s0: _forward(root, files[p], live)
 
 
 def run(root, tools, t0=None, pages=None):
@@ -38,14 +145,12 @@ def run(root, tools, t0=None, pages=None):
     if pages is not None:
         built = set(pages)
         files = {p: f for p, f in files.items() if not p.startswith('/tools/') or p in built}
-    if t0:
-        stale = [f for f in files.values() if os.path.getmtime(f) < t0]
-        live = {p for p, f in files.items() if os.path.getmtime(f) >= t0}
-        for f in stale: _forward(root, f, live)
+    _retire(root, tools, files, t0)
     head = {}
     for p, f in files.items():
         s = open(f, encoding='utf-8').read()
         head[p] = s
+    _tidy(root, files, head)
     idx = {p for p, s in head.items() if 'noindex' not in s[:6000] and 'http-equiv="refresh"' not in s[:3000]}
     # titles
     titles = {}
@@ -95,6 +200,11 @@ def run(root, tools, t0=None, pages=None):
             s = s.replace('</head>', tag + '</head>', 1)
         if s != orig:
             open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
+    sitemap(root, tools, head, idx, today)
+    return len(idx), len(changed), len(pairs) // 2
+
+
+def sitemap(root, tools, head, idx, today):
     # lastmod from the main content only (ignores the shared header and footer)
     lmf = os.path.join(tools, 'lastmod_real.json')
     old = json.load(open(lmf)) if os.path.exists(lmf) else {}
@@ -109,4 +219,3 @@ def run(root, tools, t0=None, pages=None):
     json.dump(lm, open(lmf, 'w'), separators=(',', ':'))
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm[p][1]}</lastmod></url>' for p in sorted(idx, key=lambda x: (x.count('/'), x)))
     open(os.path.join(root, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    return len(idx), len(changed), len(pairs) // 2

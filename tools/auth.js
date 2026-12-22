@@ -21,8 +21,8 @@
     return loading;
   }
   function user() { return sb().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.data.session ? r.data.session.user : null; }); }
-  function qs(k) { return new URLSearchParams(location.search).get(k); }
-  function loginUrl() { return '/login/?next=' + encodeURIComponent(location.pathname + location.hash); }
+  function qs(k) { var v = new URLSearchParams(location.search).get(k); if (v === null && k === 'next' && /^#next=/.test(location.hash)) v = new URLSearchParams(location.hash.slice(1)).get('next'); return v; }
+  function loginUrl() { return '/login/#next=' + encodeURIComponent(location.pathname + location.hash); }
 
   /* ---------- progress sync ---------- */
   function synced(k) { return k.indexOf('a2z-') === 0 && !(k.indexOf('a2z-mock-') === 0 && k.indexOf('a2z-mock-hist-') !== 0); }

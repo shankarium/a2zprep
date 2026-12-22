@@ -25,7 +25,7 @@
       return '<div class="fcard"><div class="top"><b><a href="' + x[1] + '">' + esc(x[0]) + '</a></b><button type="button" class="mp-rm" data-c="' + c + '" aria-label="Remove ' + esc(x[0]) + '">Remove</button></div>' +
         (d ? '<p><b>' + esc(KIND[d[5]] || 'Date') + (d[4] === 'official' ? ' ' + esc(inDays(d[0], d[1])) : '') + ':</b> ' + esc(d[3]) + ', ' + esc(d[2]) + (d[4] !== 'official' ? ' <span class="small muted">(' + (d[4] === 'tentative' ? 'tentative' : 'expected') + ')</span>' : '') + '</p>' : '<p class="small muted">No date announced yet. We add it as soon as the official notice is out.</p>') +
         weak(c) +
-        '<p class="plinks"><a href="' + x[2] + '">Practice</a>' + (x[3] ? '<a href="' + x[3] + '">Mock test</a>' : '') + (x[4] ? '<a href="' + x[4] + '">Notes</a>' : '') + (x[5] ? '<a href="/tools/study-planner/?exam=' + c + '">Study plan</a>' : '') + '</p></div>';
+        '<p class="plinks"><a href="' + x[2] + '">Practice</a>' + (x[3] ? '<a href="' + x[3] + '">Mock test</a>' : '') + (x[4] ? '<a href="' + x[4] + '">Notes</a>' : '') + (x[5] ? '<a href="/tools/study-planner/#exam=' + c + '">Study plan</a>' : '') + '</p></div>';
     }).join('') + '</div>' + add + '</div>';
   }
 
@@ -52,7 +52,7 @@
     return '<div class="panel"><h2>Study plan: ' + esc(n) + '</h2><p style="margin-top:6px">Exam on ' + esc(new Date(pd(p.date)).getUTCDate() + ' ' + MON[new Date(pd(p.date)).getUTCMonth()] + ' ' + new Date(pd(p.date)).getUTCFullYear()) +
       (left > 0 ? ', ' + left + ' day' + (left > 1 ? 's' : '') + ' to go' : left === 0 ? ', today' : ', date passed') + '.</p>' +
       (pg ? '<div class="mp-bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pc + '%"></span></div><p class="small">' + pg[0] + ' of ' + pg[1] + ' tasks done (' + pc + '% of your plan).</p>' : '<p class="small muted">Open your plan once to show your progress here.</p>') +
-      '<p class="small"><a href="/tools/study-planner/?exam=' + esc(p.code) + '">Open my study plan →</a></p></div>';
+      '<p class="small"><a href="/tools/study-planner/#exam=' + esc(p.code) + '">Open my study plan →</a></p></div>';
   }
 
   function hists() {
@@ -144,7 +144,7 @@
     var pn = pb ? pb.n : 0, tq = P.tot[c] || 0;
     if (tq && pn < Math.min(30, tq)) tips.push('Answer more <a href="' + x[2] + '">' + esc(name) + ' practice questions</a>. You have done ' + pn + ' of ' + tq + '.');
     var pl = ls('a2z-plan');
-    if (x[5] && (!pl || pl.code !== c)) tips.push('<a href="/tools/study-planner/?exam=' + c + '">Make a day-by-day study plan</a>' + (weakT.length ? ' and put these topics first.' : '.'));
+    if (x[5] && (!pl || pl.code !== c)) tips.push('<a href="/tools/study-planner/#exam=' + c + '">Make a day-by-day study plan</a>' + (weakT.length ? ' and put these topics first.' : '.'));
     if (!tips.length) tips.push('You are doing well. Keep taking a mock test every week and revise any topic where you slip.');
     var head = att ? 'Mock tests: ' + att + ' taken, ' + (last ? 'latest ' + rnd(pct(last.s, last.t)) + '%, ' : '') + 'best ' + rnd(bestP) + '%.' : 'No mock test taken yet for this exam.';
     if (pn) head += ' Practice: ' + rnd(pb.c / pn * 100) + '% right.';

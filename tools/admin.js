@@ -176,7 +176,7 @@
   function start() {
     if (!window.A2Z_AUTH || !window.A2Z) return msg('<h2>Sign-in is not set up</h2><p>This build of the site has no sign-in, so the admin page cannot load.</p>');
     A2Z.user().then(function (u) {
-      if (!u) return msg('<h2>Sign in first</h2><p>This page is only for the site owner.</p><p><a class="btn" href="/login/?next=%2Fadmin%2F">Sign in</a></p>');
+      if (!u) return msg('<h2>Sign in first</h2><p>This page is only for the site owner.</p><p><a class="btn" href="/login/#next=%2Fadmin%2F">Sign in</a></p>');
       load();
     }).catch(function () { msg('<h2>Could not reach the sign-in service</h2><p>Check your connection and reload the page.</p>'); });
   }
