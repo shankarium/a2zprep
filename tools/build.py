@@ -6103,10 +6103,10 @@ def build_papers():
     """Full board model papers (CBSE Class 10 and Kerala SSLC) with answers, timer and show-all toggle."""
     import sys as _s
     _s.path.insert(0, os.path.join(TOOLS, 'school'))
-    import papers10
+    import papers10, papers10b
     d = lambda iso: _dnice(iso)
     links = {'cbse': [], 'kerala': []}
-    for P in papers10.PAPERS:
+    for P in sorted(papers10.PAPERS + papers10b.PAPERS, key=lambda P: (['maths', 'science', 'physics', 'chemistry', 'biology'].index(P['sub']), P.get('no', 1))):
         if P['board'] == 'cbse':
             H, hub, crumb = '/school/class-10/board-exam/', 'Board revision', [('/school/class-10/', 'Class 10')]
             exam_d, ev = BOARD[P['sub']], ('Maths' if P['sub'] == 'maths' else 'Science') + ' paper'
@@ -6131,13 +6131,13 @@ def build_papers():
                        f'<p class="bq-q">{q}</p>{oh}<details class="bq-a"><summary>Show answer</summary><div>{ans}</div></details></div>')
         ins = ''.join(f'<li>{e(x)}</li>' for x in P['instr'])
         body = f'''<section><div class="wrap lesson-sec sub-{'maths' if P['sub'] == 'maths' else 'science'}">
-<div class="chero"><div class="ch-n" aria-hidden="true"><small>Model</small>1</div><div class="ch-t"><p class="ch-e">{'CBSE Class 10 board exam 2027' if P['board'] == 'cbse' else 'Kerala SSLC exam 2027'} · Model paper</p><h1>{e(P['title'])} with Answers</h1>
+<div class="chero"><div class="ch-n" aria-hidden="true"><small>Model</small>{P.get('no', 1)}</div><div class="ch-t"><p class="ch-e">{'CBSE Class 10 board exam 2027' if P['board'] == 'cbse' else 'Kerala SSLC exam 2027'} · Model paper</p><h1>{e(P['title'])} with Answers</h1>
 <p class="ch-s">An original full-length paper in the {'CBSE 2026-27' if P['board'] == 'cbse' else 'Kerala SSLC'} pattern, covering the whole syllabus, with step-by-step answers.</p>
 <p class="ch-m"><span>⏱ {e(P['time'])}</span><span>📝 Maximum {P['marks']} {'marks' if P['board'] == 'cbse' else 'scores'}</span><span class="cdown" data-d="{exam_d}" data-ev="{ev}"></span></p></div></div>
 <div class="panel"><h2>Instructions</h2><ul class="clean" style="margin-top:8px">{ins}</ul>
 <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="{mins}">Start {mins // 60}h{f" {mins % 60}m" if mins % 60 else ""} timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div>
 <p class="small muted" id="pp-left" aria-live="polite"></p>
-<p class="small muted">Write your answers on paper with the timer running, then check them with the answers below. Questions are written by A2Z Prep for practice; they are not taken from any board paper.</p></div>
+<p class="small muted">Write your answers on paper with the timer running, then check them with the answers below. Questions are written by A2Z Prep for practice; they are not taken from any board paper.{P.get('extra', '')}</p></div>
 {qh}
 <div class="panel"><h2>Official papers and past years</h2><ul class="clean" style="margin-top:8px">{past}</ul></div>
 <div data-share="Free {e(P['title'])} with answers: https://www.a2zprep.in{path}" data-lead="Share with your classmates."></div>
