@@ -1,52 +1,332 @@
 # Kerala SET Paper II Mathematics Practice Set 3: Mathematics (80)
 
-Q: Area of the triangle with vertices (0, 0), (4, 0), (0, 3) is ________.
-A) 3.5
+Q: Simpson's 1/3 rule for numerical integration requires the number of sub-intervals to be:
+A) even
+B) odd
+C) prime
+D) a multiple of 3
+ANS: A
+EXP: Simpson's 1/3 rule fits parabolas over pairs of intervals, so the number of sub-intervals must be even.
+
+Q: lim (x → 0) (1 − cos 2x)/x² equals:
+A) 2
+B) 1
+C) 1/2
+D) 4
+ANS: A
+EXP: 1 − cos 2x = 2 sin²x, so the limit is 2 (sin x/x)² → 2.
+
+Q: Evaluate ∫ sin x dx from 0 to π.
+A) π
+B) 2
+C) 1
+D) 0
+ANS: B
+EXP: [−cos x] from 0 to π = −(−1) + 1 = 2.
+
+Q: How many sides does a hexagon have?
+A) 5
 B) 6
 C) 7
-D) 12
+D) 8
 ANS: B
-EXP: 6. ½ × 4 × 3.
+EXP: Hexa means six.
 
-Q: Write 0.04 as a fraction in its lowest terms.
-A) 2/25
-B) 1/50
-C) 1/25
-D) 1/26
+Q: Area between y = x and y = x² is ________.
+A) 1/3
+B) 1
+C) 1/2
+D) 1/6
+ANS: D
+EXP: 1/6. ∫₀¹ (x − x²) dx.
+
+Q: 1/i equals ________.
+A) −1
+B) 1
+C) −i
+D) i
 ANS: C
-EXP: 0.04 = 1/25 in lowest terms.
+EXP: −i. Multiply by i/i.
 
-Q: Adding 10 to every value changes the standard deviation by ________.
-A) nothing
-B) √10
-C) 10
-D) 100
+Q: If two rows of a determinant are equal, its value is ________.
+A) negative
+B) 0
+C) 1
+D) doubled
+ANS: B
+EXP: 0. Standard property.
+
+Q: Its direction ratios are ________.
+A) 2, 4, 5
+B) 1, −3, 0
+C) −2, −4, −5 only
+D) 1, 3, 0
 ANS: A
-EXP: nothing. Spread unchanged.
+EXP: 2, 4, 5. Denominators.
 
-Q: What is the square root of 196?
-A) 12
-B) 14
-C) 15
-D) 98
+Q: What is the remainder when 171 is divided by 61?
+A) 2
+B) 49
+C) 50
+D) 54
 ANS: B
-EXP: 14 × 14 = 196.
+EXP: 171 = 61 × 2 + 49.
 
-Q: Area of one quadrant of x² + y² = a² is ________.
-A) πa²/2
-B) πa²/4
-C) a²
-D) πa²
+Q: What is the determinant of the matrix [[1, 2], [3, 4]]?
+A) -10
+B) -2
+C) 0
+D) 10
 ANS: B
-EXP: πa²/4. Quarter circle.
+EXP: det = ad − bc = 1×4 − 2×3 = -2.
 
-Q: The p-series Σ 1/nᵖ converges if and only if:
-A) p ≥ 1
-B) p > 0
-C) p > 1
-D) p < 1
+Q: What is the derivative of 1x² + 3x + 9 at x = 2?
+A) 4
+B) 5
+C) 7
+D) 16
 ANS: C
-EXP: By the integral test, it converges for p > 1 and diverges for p ≤ 1 (p = 1 is the harmonic series).
+EXP: f′(x) = 2x + 3; at x = 2: 7.
+
+Q: The function f(x) = x³ − 3x has a local maximum at:
+A) x = 1
+B) x = 3
+C) x = −1
+D) x = 0
+ANS: C
+EXP: f′(x) = 3x² − 3 = 0 gives x = ±1. f″(x) = 6x is negative at x = −1, so a maximum.
+
+Q: An item bought for ₹1200 is sold for ₹1050. What is the loss per cent?
+A) 12.5%
+B) 14.29%
+C) 17.5%
+D) 25%
+ANS: A
+EXP: Loss = ₹150; loss % = 150 ÷ 1200 × 100 = 12.5%.
+
+Q: What is the nature of the roots of x² − 6x + 9 = 0?
+A) Not real (complex)
+B) Real and distinct
+C) Real and equal
+D) Rational and negative only
+ANS: C
+EXP: Discriminant b² − 4ac = 0.
+
+Q: If A is a 3 × 3 matrix with |A| = 3, what is |2A|?
+A) 6
+B) 11
+C) 12
+D) 24
+ANS: D
+EXP: |kA| = k³|A| for a 3 × 3 matrix: 2³ × 3 = 24.
+
+Q: What is the sum to infinity of the GP 1, 1/4, 1/16, …?
+A) 4/5
+B) 4/3
+C) 7/3
+D) 8/3
+ANS: B
+EXP: S∞ = a/(1 − r) = 1/(1 − 1/4) = 4/3.
+
+Q: What is the value of i^25?
+A) −1
+B) i
+C) −i
+D) 1
+ANS: B
+EXP: Powers of i repeat every 4; 25 leaves remainder 1, so i^25 = i.
+
+Q: The real part of an analytic function f(z) is u = x² − y² + 2x, and f(0) = 0. What is f(z)?
+A) z² + 2iz
+B) z² + 2
+C) z² + 2z
+D) z² + 2z + 1
+ANS: C
+EXP: Using the Cauchy–Riemann equations, v = 2xy + 2y, so f = (x + iy)² + 2(x + iy) = z² + 2z, which also satisfies f(0) = 0.
+
+Q: (1.1)⁴ is closest to ________.
+A) 1.21
+B) 1.4
+C) 1.4641
+D) 1.5
+ANS: C
+EXP: 1.4641. 1 + 0.4 + 0.06 + 0.004 + 0.0001.
+
+Q: If PQ + QR = PR, then P, Q, R are ________.
+A) equidistant
+B) a right triangle
+C) in different octants
+D) collinear
+ANS: D
+EXP: collinear. Q lies between.
+
+Q: What is each interior angle of a regular polygon with 5 sides?
+A) 72°
+B) 108°
+C) 118°
+D) 540°
+ANS: B
+EXP: Each interior angle = (n − 2) × 180° ÷ n = 108°.
+
+Q: What is the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9?
+A) 1
+B) 2
+C) 2.5
+D) 4
+ANS: B
+EXP: Mean = 5, variance = 4, so SD = 2.
+
+Q: 1³ + 2³ + 3³ + 4³ equals ________.
+A) 30
+B) 64
+C) 100
+D) 1000
+ANS: C
+EXP: 100. (4 × 5/2)².
+
+Q: Area under y = x² from 0 to 3 is ________.
+A) 3
+B) 6
+C) 9
+D) 27
+ANS: C
+EXP: 9. x³/3 from 0 to 3.
+
+Q: What are the order and degree of d³y/dx³ + (d²y/dx²)² = 0?
+A) Order 3, degree 1
+B) Order 4, degree 1
+C) Order 3, degree 2
+D) Order 1, degree 3
+ANS: A
+EXP: Order is the highest derivative; degree is the power of that highest derivative.
+
+Q: For AX = B with |A| ≠ 0, the system has ________.
+A) a unique solution
+B) no solution
+C) infinitely many
+D) two solutions
+ANS: A
+EXP: a unique solution. X = A⁻¹B.
+
+Q: P(a sum of 7 with two dice) is ________.
+A) 1/6
+B) 1/36
+C) 1/12
+D) 7/36
+ANS: A
+EXP: 1/6. 6 of 36.
+
+Q: A rectangular field is 20 m long and 14 m wide. What is its perimeter?
+A) 34 m
+B) 68 m
+C) 72 m
+D) 280 m
+ANS: B
+EXP: Perimeter = 2 × (l + b) = 2 × (20 + 14) = 68 m.
+
+Q: ∫ 2x dx =
+A) x² + C
+B) x + C
+C) 2x² + C
+D) 2 + C
+ANS: A
+EXP: ∫ 2x dx = 2 × x²/2 + C = x² + C.
+
+Q: The graph of f⁻¹ is the reflection of f in ________.
+A) the x-axis
+B) the origin
+C) y = x
+D) the y-axis
+ANS: C
+EXP: y = x. Inputs and outputs swap.
+
+Q: The solution of a system of inequalities in two variables is ________.
+A) empty always
+B) the boundary lines
+C) the overlap of the shaded regions
+D) one point always
+ANS: C
+EXP: the overlap of the shaded regions. All conditions together.
+
+Q: In how many ways can 4 prizes (first, second, …) be given to 10 students, one prize each?
+A) 210
+B) 2520
+C) 5040
+D) 10000
+ANS: C
+EXP: Order matters: ⁿPᵣ = 10P4 = 5040.
+
+Q: How many subsets does a set with 3 elements have?
+A) 3
+B) 6
+C) 8
+D) 9
+ANS: C
+EXP: 2³ = 8, including the empty set and the set itself.
+
+Q: Distance between (0, 0, 0) and (2, 2, 1) is ________.
+A) 9
+B) 3
+C) √5
+D) 5
+ANS: B
+EXP: 3. √9.
+
+Q: What is the value of 32^(3/5)?
+A) 8
+B) 9
+C) 16
+D) 19
+ANS: A
+EXP: 32^(3/5) = 8.
+
+Q: Multiplying every value by 3 makes the variance ________.
+A) unchanged
+B) 9 times
+C) 3 times
+D) 1/3
+ANS: B
+EXP: 9 times. Variance scales by k².
+
+Q: tan(−45°) equals ________.
+A) 0
+B) −1
+C) √3
+D) 1
+ANS: B
+EXP: −1. tan is odd.
+
+Q: A bus travels at 72 km/h for 4 hours. How far does it go?
+A) 18 km
+B) 76 km
+C) 288 km
+D) 308 km
+ANS: C
+EXP: Distance = speed × time = 72 × 4 = 288 km.
+
+Q: Disjoint sets have ________.
+A) no common element
+B) one common element
+C) equal sizes
+D) the same elements
+ANS: A
+EXP: no common element. A ∩ B = ∅.
+
+Q: ∫₋₁¹ x³ dx equals ________.
+A) 1/2
+B) 0
+C) 1/4
+D) 2
+ANS: B
+EXP: 0. x³ is odd.
+
+Q: A teacher uses an abacus while teaching 3-digit numbers. The abacus mainly helps children to:
+A) memorise multiplication tables
+B) measure length
+C) draw shapes
+D) understand place value through a concrete model
+ANS: D
+EXP: The rods of an abacus stand for ones, tens and hundreds, so children can see and handle place value concretely.
 
 Q: Local minimum value of x² − 4x + 7 is ________.
 A) 2
@@ -56,586 +336,306 @@ D) 7
 ANS: B
 EXP: 3. At x = 2: 4 − 8 + 7.
 
-Q: How many subsets does a set with 6 elements have?
-A) 12
-B) 36
-C) 63
+Q: The radius of convergence of the power series Σ xⁿ/n! is:
+A) Infinite
+B) 1
+C) 0
+D) e
+ANS: A
+EXP: Ratio test: |x|/(n + 1) → 0 for every x, so it converges everywhere (it is eˣ).
+
+Q: If A has 3 elements and B has 2, how many relations are there from A to B?
+A) 6
+B) 32
+C) 36
 D) 64
 ANS: D
-EXP: A set with n elements has 2ⁿ subsets: 2^6 = 64.
+EXP: A × B has 6 elements, so there are 2^6 = 64 relations.
 
-Q: d/dx (sin x) =
-A) cos x
-B) sin x
-C) −sin x
-D) −cos x
-ANS: A
-EXP: The derivative of sin x is cos x.
-
-Q: (1 + i)² equals ________.
-A) 0
-B) 1 + i²
-C) 2
-D) 2i
+Q: What is the sum of the binomial coefficients in (1 + x)^7?
+A) 49
+B) 64
+C) 127
+D) 128
 ANS: D
-EXP: 2i. 1 + 2i + i².
+EXP: Put x = 1: sum = 2^7 = 128.
 
-Q: What is the population variance of the data 2, 4, 6, 8?
-A) 4
-B) 5
-C) 6.67
-D) 20
-ANS: B
-EXP: Mean = 5. Squared deviations: 9, 1, 1, 9 = 20. Population variance = 20/4 = 5.
-
-Q: How many terms are there in the expansion of (a + b + c)⁴?
+Q: If x = 8 and y = 3, what is x² − y²?
 A) 5
-B) 12
-C) 15
-D) 81
-ANS: C
-EXP: Number of terms = C(n + 2, 2) = C(6, 2) = 15.
-
-Q: What is the value of 27^(4/3)?
-A) 36
-B) 81
-C) 82
-D) 162
-ANS: B
-EXP: 27^(4/3) = 81.
-
-Q: The value of lim (x→0) sin x / x is:
-A) 0
-B) Not defined
-C) 1
-D) ∞
-ANS: C
-EXP: A standard limit: sin x/x → 1 as x → 0 (x in radians).
-
-Q: Distance of (3, 4, 0) from the origin is ________.
-A) 5
-B) 7
-C) 12
-D) 25
-ANS: A
-EXP: 5. √(9 + 16).
-
-Q: A fair coin is tossed 5 times. What is the probability of getting exactly 3 heads?
-A) 3/5
-B) 11/16
-C) 5/16
-D) 3/8
-ANS: C
-EXP: C(5, 3) ÷ 2^5 = 10/32 = 5/16.
-
-Q: A school trip starts at 10:30 am and ends at 4:05 pm. How long is the trip?
-A) 6 hours 35 minutes
-B) 5 hours 35 minutes
-C) 4 hours 35 minutes
-D) 5 hours 45 minutes
-ANS: B
-EXP: From 10:30 am to 4:05 pm is 335 minutes = 5 hours 35 minutes.
-
-Q: In how many ways can 5 people sit in a row?
-A) 24
 B) 25
-C) 60
-D) 120
+C) 55
+D) 73
+ANS: C
+EXP: x² − y² = 64 − 9 = 55.
+
+Q: For x²/16 − y²/9 = 1, c is ________.
+A) √7
+B) 4
+C) 3
+D) 5
 ANS: D
-EXP: 120. 5!.
+EXP: 5. c² = 16 + 9.
 
-Q: R = {(x, x + 1) : x ∈ {0, 1, 2}}. R contains ________.
-A) (3, 2)
-B) (2, 3)
-C) (0, 0)
-D) (1, 1)
-ANS: B
-EXP: (2, 3). x = 2 gives (2, 3).
+Q: If tan θ = 6/7, what is sin θ (θ acute)?
+A) 6/7
+B) 7/√85
+C) 6/√85
+D) 6/13
+ANS: C
+EXP: Hypotenuse = √(6² + 7²) = √85; sin θ = 6/√85.
 
-Q: Does (0, 0) satisfy x + y ≥ 4?
-A) only if x = y
-B) no
-C) always
-D) yes
-ANS: B
-EXP: no. 0 ≥ 4 is false.
-
-Q: What is lim (x→0) sin(3x)/x?
-A) 3
-B) 1
-C) 0
-D) 1/3
+Q: What is the magnitude of the vector (2, 6, 9)?
+A) 11
+B) 12
+C) 17
+D) 121
 ANS: A
-EXP: sin(3x)/x = 3 × sin(3x)/(3x) → 3 × 1 = 3.
+EXP: √(4 + 36 + 81) = √121 = 11.
 
-Q: |3 + 4i| equals ________.
+Q: Bag A contains 3 red and 2 black balls; bag B contains 2 red and 3 black balls. A bag is chosen at random and a ball drawn from it is red. What is the probability that it came from bag A?
+A) 1/2
+B) 2/5
+C) 3/10
+D) 3/5
+ANS: D
+EXP: By Bayes' theorem P(A | red) = (½ × 3/5)/(½ × 3/5 + ½ × 2/5) = (3/10)/(5/10) = 3/5.
+
+Q: What is the volume of a cube of side 5 cm?
+A) 25 cm³
+B) 125 cm³
+C) 130 cm³
+D) 150 cm³
+ANS: B
+EXP: V = side³ = 5³ = 125 cm³.
+
+Q: In the third quadrant, the positive ratio is ________.
+A) cos
+B) tan
+C) sec
+D) sin
+ANS: B
+EXP: tan. ASTC.
+
+Q: To check which side of x + y ≤ 4 to shade, test ________.
+A) (0, 0)
+B) (10, 10)
+C) (4, 4)
+D) any point on the line
+ANS: A
+EXP: (0, 0). 0 + 0 ≤ 4 is true.
+
+Q: What is the coefficient of x³ in the Maclaurin series of eˣ sin x?
+A) 1/12
+B) 1/3
+C) 1/2
+D) 1/6
+ANS: B
+EXP: Multiplying (1 + x + x²/2 + …)(x − x³/6 + …), the x³ terms are x³/2 from (x²/2)(x) and −x³/6 from (1)(−x³/6), giving 1/2 − 1/6 = 1/3.
+
+Q: sin(cos⁻¹(3/5)) equals ________.
+A) 5/4
+B) 4/5
+C) 3/5
+D) 3/4
+ANS: B
+EXP: 4/5. 3-4-5 triangle.
+
+Q: 8!/6! equals ________.
+A) 2
+B) 28
+C) 48
+D) 56
+ANS: D
+EXP: 56. 8 × 7.
+
+Q: What is the place value of the digit in the hundreds place of 9135?
 A) 1
-B) 5
-C) 7
-D) 25
-ANS: B
-EXP: 5. √(9 + 16).
+B) 10
+C) 100
+D) 1000
+ANS: C
+EXP: The hundreds digit is 1, so its place value is 100.
 
-Q: What is the variance of 10, 20, 30, 40, 50 (population variance)?
-A) 30
-B) 200
-C) 202
-D) 250
-ANS: B
-EXP: Mean = 30; average of squared deviations = 200.
+Q: Area of the parallelogram on a and b is ________.
+A) a · b
+B) |a||b|
+C) ½|a × b|
+D) |a × b|
+ANS: D
+EXP: |a × b|. Base × height.
 
-Q: If n(A) = 3, n(P(A)) is ________.
+Q: The value of ∫₀^π x sin x / (1 + cos² x) dx is:
+A) π²/8 (≈ 1.23)
+B) π²/2 (≈ 4.93)
+C) π²/4 (≈ 2.47)
+D) π/2 (≈ 1.57)
+ANS: C
+EXP: Let I be the integral. Replacing x by π − x: I = ∫₀^π (π − x) sin x / (1 + cos² x) dx. Adding, 2I = π ∫₀^π sin x / (1 + cos² x) dx. Put t = cos x: the integral becomes ∫₋₁¹ dt/(1 + t²) = π/2. So 2I = π²/2 and I = π²/4.
+
+Q: Degree of (dy/dx)³ + y = x is ________.
 A) 3
-B) 6
-C) 8
+B) 2
+C) not defined
+D) 1
+ANS: A
+EXP: 3. Power of the highest derivative.
+
+Q: A box of 10 fuses contains 3 defective ones. Two fuses are drawn at random without replacement. The probability that both are good is:
+A) 49/100
+B) 21/50
+C) 2/15
+D) 7/15
+ANS: D
+EXP: P = (7/10) × (6/9) = 42/90 = 7/15. Equivalently ⁷C₂/¹⁰C₂ = 21/45 = 7/15.
+
+Q: With the bags above, P(Bag I | red) is ________.
+A) 12/17
+B) 5/17
+C) 3/5
+D) 1/2
+ANS: A
+EXP: 12/17. (3/10)/(17/40).
+
+Q: d/dx (sin⁻¹x) is ________.
+A) 1/(1 + x²)
+B) −1/√(1 − x²)
+C) cos x
+D) 1/√(1 − x²)
+ANS: D
+EXP: 1/√(1 − x²). Standard.
+
+Q: What is the LCM of 18 and 24?
+A) 6
+B) 72
+C) 144
+D) 432
+ANS: B
+EXP: LCM = (18 × 24) ÷ HCF 6 = 72.
+
+Q: What is the divergence of the vector field F = x i + y j + z k?
+A) 1
+B) 3
+C) x + y + z
+D) 0
+ANS: B
+EXP: ∇·F = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1 + 1 + 1 = 3.
+
+Q: lim_(x→3) (x² − 9)/(x − 3) is ________.
+A) 0
+B) 3
+C) 6
 D) 9
 ANS: C
-EXP: 8. Power set has 2³ elements.
+EXP: 6. x + 3.
 
-Q: A bus travels at 60 km/h for 2 hours. How far does it go?
-A) 30 km
-B) 62 km
-C) 120 km
-D) 140 km
-ANS: C
-EXP: Distance = speed × time = 60 × 2 = 120 km.
-
-Q: If P(A) = 0.6 and P(A ∩ B′) = 0.4, P(A ∩ B) is ________.
-A) 0.2
-B) 0.4
-C) 0.6
-D) 1
-ANS: A
-EXP: 0.2. P(A) − P(A ∩ B′).
-
-Q: Area between y = x and y = x² is ________.
-A) 1/3
-B) 1
-C) 1/6
-D) 1/2
-ANS: C
-EXP: 1/6. ∫₀¹ (x − x²) dx.
-
-Q: What is the maximum value of f(x) = x(4 − x)?
-A) 2
-B) 4
-C) 8
-D) 16
-ANS: B
-EXP: f'(x) = 4 − 2x = 0 at x = 2; f(2) = 4. f''(x) = −2 < 0 confirms a maximum.
-
-Q: What is the area of a rectangle 15 cm by 9 cm?
-A) 24 cm²
-B) 48 cm²
-C) 135 cm²
-D) 145 cm²
-ANS: C
-EXP: Area = l × b = 15 × 9 = 135 cm².
-
-Q: The 10th term of 2, 5, 8, … is ________.
-A) 27
-B) 29
-C) 30
-D) 32
-ANS: B
-EXP: 29. 2 + 9 × 3.
-
-Q: Period of tan x is ________.
-A) 4π
-B) π
-C) π/2
-D) 2π
-ANS: B
-EXP: π. Repeats every π.
-
-Q: The matrix [[2, 3], [4, 1]] has one positive and one negative eigenvalue. Which vector is an eigenvector for the positive eigenvalue?
-A) [4, 3]ᵀ
-B) [2, 1]ᵀ
-C) [3, −4]ᵀ
-D) [1, 1]ᵀ
+Q: Side of a cube grows at 1 cm/s. At side 3 cm, volume grows at ________.
+A) 3 cm³/s
+B) 9 cm³/s
+C) 18 cm³/s
+D) 27 cm³/s
 ANS: D
-EXP: The eigenvalues are 5 and −2 (trace 3, determinant −10). Multiplying the matrix by [1, 1]ᵀ gives [5, 5]ᵀ, which is 5 times the vector; [3, −4]ᵀ belongs to −2.
+EXP: 27 cm³/s. dV/dt = 3s².
 
-Q: The sum of the interior angles of a hexagon is:
-A) 360°
-B) 540°
-C) 720°
-D) 900°
-ANS: C
-EXP: (n − 2) × 180° = 4 × 180° = 720°.
-
-Q: The system x + y + z = 4, 2x + y + 3z = 9, 3x + 2y + λz = μ has infinitely many solutions when:
-A) λ = 4, μ ≠ 13
-B) λ = 4, μ = 13
-C) λ = 13, μ = 4
-D) λ ≠ 4, any μ
-ANS: B
-EXP: The coefficient determinant is 1(λ − 6) − 1(2λ − 9) + 1(4 − 3) = 4 − λ, which is zero for λ = 4. Then the third left-hand side equals the sum of the first two, so the system is consistent only if μ = 4 + 9 = 13; it then has infinitely many solutions. For λ = 4, μ ≠ 13 there is no solution; for λ ≠ 4 the solution is unique.
-
-Q: What is the remainder when 202 is divided by 15?
-A) 7
-B) 8
-C) 12
-D) 13
-ANS: A
-EXP: 202 = 15 × 13 + 7.
-
-Q: According to Van Hiele, the first level of geometric thinking is:
-A) formal deduction
-B) rigour
-C) visualisation (recognising shapes by their look)
-D) informal deduction
-ANS: C
-EXP: At level 0 children identify shapes by appearance.
-
-Q: If the feasible region is empty, the LPP has ________.
-A) Z = 0
-B) no solution
-C) one solution
-D) infinitely many solutions
-ANS: B
-EXP: no solution. Infeasible.
-
-Q: Points (1, 1), (2, 3), (3, 5) are ________.
-A) a square
-B) a right triangle
-C) collinear
-D) an equilateral triangle
-ANS: C
-EXP: collinear. Equal slopes 2.
-
-Q: Its direction ratios are ________.
-A) 2, 4, 5
-B) 1, 3, 0
-C) 1, −3, 0
-D) −2, −4, −5 only
-ANS: A
-EXP: 2, 4, 5. Denominators.
-
-Q: ∫dx/(1 + x²) is ________.
-A) sin⁻¹x + C
-B) log(1 + x²) + C
-C) 1/(1 + x²) + C
-D) tan⁻¹x + C
+Q: A matrix with 3 rows and 2 columns has order ________.
+A) 2 × 3
+B) 3 + 2
+C) 6
+D) 3 × 2
 ANS: D
-EXP: tan⁻¹x + C. Standard.
+EXP: 3 × 2. Rows × columns.
 
-Q: What is the value of (a + b)² when a = 5 and b = 6?
-A) 11
-B) 61
-C) 121
-D) 123
-ANS: C
-EXP: a + b = 11; squared = 121.
-
-Q: The sum of the first n terms of an AP is 2n² + 5n. What is its 10th term?
-A) 41
-B) 43
-C) 45
-D) 47
-ANS: B
-EXP: T₁₀ = S₁₀ − S₉ = (200 + 50) − (162 + 45) = 250 − 207 = 43.
-
-Q: What is the volume of a cube of side 8 cm?
-A) 64 cm³
-B) 384 cm³
-C) 512 cm³
-D) 520 cm³
-ANS: C
-EXP: V = side³ = 8³ = 512 cm³.
-
-Q: What is the radius of the circle x² + y² + 2x − 10y + 17 = 0?
-A) 3
-B) 4
-C) 9
-D) 26
+Q: A relation is any subset of ________.
+A) A × B
+B) A − B
+C) A ∪ B
+D) A ∩ B
 ANS: A
-EXP: Centre (-1, 5); r² = -1² + 5² − (17) = 9, so r = 3.
+EXP: A × B. Definition.
 
-Q: |AB| equals ________.
-A) |A| + |B|
-B) |A||B|
-C) |A|/|B|
-D) |A|²
-ANS: B
-EXP: |A||B|. Product rule.
-
-Q: Which is the smallest prime number?
-A) 0
-B) 1
-C) 2
-D) 3
-ANS: C
-EXP: 2 is the only even prime and the smallest prime.
-
-Q: Using the trapezoidal rule with step h = 1, estimate ∫ x² dx from 0 to 2.
-A) 8/3
-B) 4
-C) 3
-D) 2
-ANS: C
-EXP: (h/2)[f(0) + 2f(1) + f(2)] = 0.5 × (0 + 2 + 4) = 3. (Exact value 8/3.)
-
-Q: The graph of f⁻¹ is the reflection of f in ________.
-A) the y-axis
-B) y = x
-C) the origin
-D) the x-axis
-ANS: B
-EXP: y = x. Inputs and outputs swap.
-
-Q: A matrix with Aᵀ = −A is ________.
-A) singular always
-B) identity
-C) symmetric
-D) skew-symmetric
-ANS: D
-EXP: skew-symmetric. Diagonal entries are 0.
-
-Q: If P(A ∩ B) = 0.2 and P(B) = 0.5, P(A|B) is ________.
-A) 0.1
-B) 0.25
-C) 0.4
-D) 0.7
-ANS: C
-EXP: 0.4. 0.2/0.5.
-
-Q: ∫ (1/x) dx equals:
-A) −1/x² + C
-B) 1/x² + C
-C) ln|x| + C
-D) x⁰ + C
-ANS: C
-EXP: The power rule fails for n = −1; the integral of 1/x is ln|x|.
-
-Q: Choose 3 from 7 for a team:
-A) 7
-B) 21
-C) 35
-D) 210
-ANS: C
-EXP: 35. ⁷C₃.
-
-Q: General term of (a + b)ⁿ is Tᵣ₊₁ =
-A) ⁿPᵣ aⁿ⁻ʳ bʳ
-B) aⁿbʳ
-C) ⁿCᵣ aʳ bⁿ⁻ʳ
-D) ⁿCᵣ aⁿ⁻ʳ bʳ
-ANS: D
-EXP: ⁿCᵣ aⁿ⁻ʳ bʳ. Standard.
-
-Q: What is the distance between the parallel lines 3x + 4y = 5 and 3x + 4y = 15?
-A) 1
-B) 2
-C) 3
-D) 10
-ANS: B
-EXP: d = |15 − 5|/√(3² + 4²) = 10/5 = 2.
-
-Q: dy/dx = (x + y)/x is ________.
-A) homogeneous
-B) separable only
-C) not linear
-D) of order 2
-ANS: A
-EXP: homogeneous. Function of y/x.
-
-Q: What is the order of the group Z₄ × Z₂?
-A) 4
-B) 8
-C) 9
-D) 16
-ANS: B
-EXP: The group Z₄ × Z₂ has 8 elements.
-
-Q: cos⁻¹(−x) equals ________.
-A) −cos⁻¹x
-B) π + cos⁻¹x
-C) cos⁻¹x
-D) π − cos⁻¹x
-ANS: D
-EXP: π − cos⁻¹x. Keeps the answer in [0, π].
-
-Q: In a right-angled triangle the two shorter sides are 5 cm and 12 cm. What is the hypotenuse?
-A) 12 cm
-B) 13 cm
-C) 14 cm
-D) 17 cm
-ANS: B
-EXP: By Pythagoras, √(5² + 12²) = 13 cm.
-
-Q: What is the limit of sin(2x)/x as x → 0?
-A) 1/2
+Q: ∫₀^(π/2) sin x/(sin x + cos x) dx equals ________.
+A) π/2
 B) 0
 C) 1
-D) 2
+D) π/4
 ANS: D
-EXP: sin(2x)/x = 2 × sin(2x)/(2x) → 2 × 1 = 2.
+EXP: π/4. Use ∫₀ᵃ f(x) = ∫₀ᵃ f(a − x).
 
-Q: Disjoint sets have ________.
-A) equal sizes
-B) one common element
-C) no common element
-D) the same elements
-ANS: C
-EXP: no common element. A ∩ B = ∅.
-
-Q: ∫2x cos(x²) dx is ________.
-A) cos(x²) + C
-B) x² sin x + C
-C) sin(x²) + C
-D) 2 sin(x²) + C
-ANS: C
-EXP: sin(x²) + C. Put t = x².
-
-Q: What is 7/10 of 200?
-A) 140
-B) 150
-C) 20
-D) 2000/7
-ANS: A
-EXP: 7/10 × 200 = 140.
-
-Q: A rectangular classroom is 15 m long and 8 m wide. What is its floor area?
-A) 23 sq m
-B) 46 sq m
-C) 120 sq m
-D) 100 sq m
-ANS: C
-EXP: Area of a rectangle = length × breadth = 15 × 8 = 120 sq m.
-
-Q: Eccentricity of that ellipse is ________.
-A) 3/5
-B) 4/5
-C) 5/3
-D) 1
-ANS: A
-EXP: 3/5. c/a.
-
-Q: If z = (3 + 4i)/(1 − i), then |z| is:
-A) 5/√2
-B) 5/2
-C) 5
-D) 5√2
-ANS: A
-EXP: |z| = |3 + 4i|/|1 − i| = 5/√2.
-
-Q: Direction cosines of the x-axis are ________.
-A) 1, 0, 0
-B) 0, 1, 0
-C) 1, 1, 1
-D) 0, 0, 1
-ANS: A
-EXP: 1, 0, 0. Angles 0°, 90°, 90°.
-
-Q: f is continuous at a if ________.
-A) left limit = right limit = f(a)
-B) f(a) = 0
-C) f′(a) exists only
-D) f is a polynomial
-ANS: A
-EXP: left limit = right limit = f(a). Definition.
-
-Q: Maximum value of sin x + cos x is ________.
-A) 1
-B) √2
-C) 1/√2
-D) 2
+Q: How many minutes are there in 3 hours 20 minutes?
+A) 180
+B) 200
+C) 210
+D) 320
 ANS: B
-EXP: √2. √2 sin(x + π/4).
+EXP: 3 × 60 + 20 = 200 minutes.
 
-Q: What is 10% of 200?
-A) 20
-B) 21
-C) 30
-D) 200
-ANS: A
-EXP: 10/100 × 200 = 20.
+Q: What is the midpoint of the line segment joining (2, 4) and (6, 8)?
+A) (3, 5)
+B) (4, 6)
+C) (2, 2)
+D) (8, 12)
+ANS: B
+EXP: ((2 + 6)/2, (4 + 8)/2) = (4, 6).
 
-Q: The solution of dy/dx = 2y with y(0) = 3 is:
-A) y = 2e³ˣ
-B) y = 3 + 2x
-C) y = 3e²ˣ
-D) y = e²ˣ + 2
-ANS: C
-EXP: Separating variables gives y = Ce²ˣ; y(0) = 3 gives C = 3.
-
-Q: lim_(x→0) tan x/x is ________.
-A) π/4
-B) ∞
-C) 0
-D) 1
-ANS: D
-EXP: 1. sin x/x × 1/cos x.
-
-Q: What is the magnitude of the vector 3i + 0j + 4k?
-A) 5
+Q: What is the order of the group S₃ (permutations of 3 objects)?
+A) 3
 B) 6
 C) 7
-D) 25
-ANS: A
-EXP: |v| = √(3² + 0² + 4²) = 5.
-
-Q: An item bought for ₹650 is sold for ₹702. What is the profit per cent?
-A) 7.41%
-B) 8%
-C) 13%
-D) 16%
+D) 12
 ANS: B
-EXP: Profit = ₹52; profit % = 52 ÷ 650 × 100 = 8%.
+EXP: The group S₃ (permutations of 3 objects) has 6 elements.
 
-Q: Distance of (3, 4, 5) from the z-axis is ________.
-A) 5
-B) √50
-C) 4
-D) 3
-ANS: A
-EXP: 5. √(3² + 4²).
-
-Q: Two vectors are equal if they have ________.
-A) the same magnitude and direction
-B) the same direction
-C) the same start point
-D) the same magnitude
-ANS: A
-EXP: the same magnitude and direction. Free vectors.
-
-Q: If tan θ = 3/2, what is sin θ (θ acute)?
-A) 3/2
-B) 3/√13
-C) 3/5
-D) 2/√13
-ANS: B
-EXP: Hypotenuse = √(3² + 2²) = √13; sin θ = 3/√13.
-
-Q: What is the LCM of 8, 12 and 16?
-A) 24
-B) 48
-C) 96
-D) 192
-ANS: B
-EXP: 8 = 2³, 12 = 2² × 3 and 16 = 2⁴. LCM = 2⁴ × 3 = 48.
-
-Q: cos(−60°) equals ________.
-A) √3/2
-B) −√3/2
-C) −1/2
-D) 1/2
+Q: Slope of a horizontal line is ________.
+A) ∞ only
+B) 1
+C) undefined
+D) 0
 ANS: D
-EXP: 1/2. cos is even.
+EXP: 0. No rise.
 
-Q: The real part of an analytic function f(z) is u = x² − y² + 2x, and f(0) = 0. What is f(z)?
-A) z² + 2z + 1
-B) z² + 2z
-C) z² + 2
-D) z² + 2iz
-ANS: B
-EXP: Using the Cauchy–Riemann equations, v = 2xy + 2y, so f = (x + iy)² + 2(x + iy) = z² + 2z, which also satisfies f(0) = 0.
-
-Q: For x² − 5x + 6 = 0, what is the sum of the squares of the roots?
+Q: Maximise Z = 3x + 2y at corners (0,0), (0,4), (1,3), (2,0). Maximum is ________.
 A) 6
-B) 13
-C) 15
-D) 25
+B) 8
+C) 9
+D) 12
+ANS: C
+EXP: 9. At (1, 3).
+
+Q: The derivative of eˣ sin x is:
+A) eˣ cos x
+B) eˣ (sin x − cos x)
+C) eˣ (sin x + cos x)
+D) eˣ sin x
+ANS: C
+EXP: Product rule: eˣ sin x + eˣ cos x.
+
+Q: What is 2/5 of 800?
+A) 160
+B) 320
+C) 330
+D) 2000
 ANS: B
-EXP: α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 13.
+EXP: 2/5 × 800 = 320.
+
+Q: What is 50% of 360?
+A) 7
+B) 180
+C) 190
+D) 1800
+ANS: B
+EXP: 50/100 × 360 = 180.
+
+Q: What is 5/6 + 2/9?
+A) 19/18
+B) 19/20
+C) 7/15
+D) 20/18
+ANS: A
+EXP: Use the LCM of 6 and 9 as the common denominator: the sum is 19/18.
+
+Q: R = {(x, x + 1) : x ∈ {0, 1, 2}}. R contains ________.
+A) (2, 3)
+B) (0, 0)
+C) (3, 2)
+D) (1, 1)
+ANS: A
+EXP: (2, 3). x = 2 gives (2, 3).

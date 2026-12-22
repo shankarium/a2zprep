@@ -43,7 +43,7 @@ RA = [('ra_1', 'gs-1', 'General Studies I: History, Economics and Sociology', 'h
 
 
 def _sets(L, three): return [y for f, psl, nm, about in L for y in ([(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for j in (1, 2, 3)] if three(f) else [(f, psl, nm, about, 0)])]
-SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: False), 'RAS': _sets(RA, lambda f: True)}
+SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: True), 'RAS': _sets(RA, lambda f: True)}
 SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce', 'UPPCS': 'uppsc-pcs', 'RAS': 'rpsc-ras'}
 def hub(k): return f'/{SLUG_OF[k]}/{SUB}/'
 def rows(f): return [l.split('|') for l in open(os.path.join(D, f + '.txt'), encoding='utf-8').read().strip().split('\n')]
@@ -190,7 +190,7 @@ def build(G):
             body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains · Answer writing</p><h1>{e(sh)} Mains {e(ns)}: Practice Questions with Model Answers</h1>'
                     f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{SH if f.startswith('br_gh') else SH.replace('https://www.shiksha.com/exams/bpsc-exam-syllabus', 'https://oracleias.org/uppsc-general-hindi-paper-analysis/').replace('Shiksha', 'Oracle IAS') if f.startswith('up_gh') else SH2 if f.startswith('ra_') else ''}{b}{nav}'
                     f'<p class="small" style="margin-top:14px"><a href="{H}">Pattern and how to practise</a> · <a href="{G["BOOKS"].get(k, "/study-material/")}">{e(sh)} study notes</a> · <a href="{G["prac_url"](k)}">Prelims questions</a></p></div></section>')
-            write(path, page(path, f'{sh.replace(" State Service", "")} Mains {nm.split(": ")[-1]}{f" Set {st}" if st > 1 else ""}: {n} Questions, Model Answers | A2Z Prep', f'{f"Set {st}: " if st else ""}{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, ns)], nav=f'/{sl}/'))
+            write(path, page(path, f'{sh.replace(" State Service", "")} Mains {nm.split(": ")[-1].replace("History, Culture and Administration", "History and Administration") if st > 1 else nm.split(": ")[-1]}{f" Set {st}" if st > 1 else ""}: {n} Questions, Model Answers | A2Z Prep', f'{f"Set {st}: " if st else ""}{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, ns)], nav=f'/{sl}/'))
         pat = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PAT[k])
         how = ''.join(f'<li>{e(x)}</li>' for x in HOW[k])
         body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains</p><h1>{e(sh)} Mains Answer Writing: Practice Questions with Model Answers</h1>'
