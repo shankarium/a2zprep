@@ -1,532 +1,92 @@
 # Kerala SET Paper II Mathematics Practice Set 3: Mathematics (80)
 
-Q: The graph of f⁻¹ is the reflection of f in ________.
-A) y = x
-B) the x-axis
-C) the y-axis
-D) the origin
+Q: In how many ways can a committee of 4 be chosen from 10 people?
+A) 210
+B) 252
+C) 420
+D) 5040
 ANS: A
-EXP: y = x. Inputs and outputs swap.
+EXP: ⁿCᵣ = 10C4 = 210.
 
-Q: A rectangle of perimeter 40 cm has maximum area ________.
-A) 80 cm²
-B) 96 cm²
-C) 100 cm²
-D) 400 cm²
+Q: The bisection method is applied to f(x) = x³ − x − 1 starting with the interval [1, 2]. What is the third midpoint computed?
+A) 1.25
+B) 1.3125
+C) 1.375
+D) 1.4375
 ANS: C
-EXP: 100 cm². A 10 × 10 square.
+EXP: f(1) < 0 and f(2) > 0. The first midpoint 1.5 gives f > 0, so keep [1, 1.5]; the second midpoint 1.25 gives f < 0, so keep [1.25, 1.5]; the third midpoint is 1.375.
 
-Q: If x = 3 and y = 5, what is x² − y²?
-A) -16
-B) -2
-C) 4
-D) 34
+Q: In a right-angled triangle the two shorter sides are 6 cm and 8 cm. What is the hypotenuse?
+A) 8 cm
+B) 10 cm
+C) 11 cm
+D) 14 cm
+ANS: B
+EXP: By Pythagoras, √(6² + 8²) = 10 cm.
+
+Q: To find area between two curves, integrate ________.
+A) their product
+B) upper minus lower
+C) their sum
+D) lower minus upper
+ANS: B
+EXP: upper minus lower. Top curve minus bottom.
+
+Q: If A = [[2, 1], [0, 2]], what is the entry in the first row and second column of A¹⁰?
+A) 1024
+B) 2560
+C) 5120
+D) 10240
+ANS: C
+EXP: Write A = 2I + N with N = [[0, 1], [0, 0]], so N² = 0 and N commutes with I. By the binomial theorem, A¹⁰ = (2I)¹⁰ + 10(2I)⁹N = 2¹⁰I + 10 × 2⁹ N. The (1, 2) entry is 10 × 512 = 5120.
+
+Q: Unit vector along î + ĵ is ________.
+A) î + ĵ
+B) (î + ĵ)/√2
+C) î − ĵ
+D) (î + ĵ)/2
+ANS: B
+EXP: (î + ĵ)/√2. Divide by the magnitude.
+
+Q: In the third quadrant, the positive ratio is ________.
+A) tan
+B) sec
+C) cos
+D) sin
 ANS: A
-EXP: x² − y² = 9 − 25 = -16.
+EXP: tan. ASTC.
 
-Q: Evaluate: ∫ from 0 to π/2 of sin²x dx
-A) π/2
-B) π
-C) π/4
-D) 1/2
+Q: A square matrix with 1s on the diagonal and 0s elsewhere is the ________.
+A) zero matrix
+B) row matrix
+C) identity matrix
+D) scalar matrix with 0
 ANS: C
-EXP: sin²x = (1 − cos 2x)/2. ∫₀^{π/2} (1 − cos 2x)/2 dx = [x/2 − sin 2x/4] from 0 to π/2 = π/4 − 0 = π/4.
+EXP: identity matrix. I.
 
-Q: If A is a square matrix of order 3 and |A| = 5, what is the value of |adj(adj A)|?
-A) 25
-B) 125
-C) 625
-D) 3125
-ANS: C
-EXP: For a square matrix of order n, |adj A| = |A|ⁿ⁻¹. Here |adj A| = 5² = 25. adj A is also of order 3, so |adj(adj A)| = |adj A|² = 25² = 625.
-
-Q: (î + 2ĵ) · (3î − ĵ) equals ________.
-A) −1
-B) 1
-C) 3
-D) 5
-ANS: B
-EXP: 1. 3 − 2.
-
-Q: ∫ (1/x) dx equals:
-A) −1/x² + C
-B) x⁰ + C
-C) ln|x| + C
-D) 1/x² + C
-ANS: C
-EXP: The power rule fails for n = −1; the integral of 1/x is ln|x|.
-
-Q: Distance of (3, 4, 5) from the z-axis is ________.
-A) 4
-B) √50
-C) 3
-D) 5
-ANS: D
-EXP: 5. √(3² + 4²).
-
-Q: What is the value of 8^(2/3)?
-A) 5
-B) 8
-C) 4
-D) 61/12
-ANS: C
-EXP: 8^(2/3) = 4.
-
-Q: A circle has eccentricity ________.
-A) more than 1
-B) 0
-C) 1
-D) between 0 and 1
-ANS: B
-EXP: 0. Special ellipse.
-
-Q: P(A|A) equals ________.
-A) P(A)
-B) 0
-C) 1
-D) P(A)²
-ANS: C
-EXP: 1. Certain within A.
-
-Q: If A × B = {(1, x), (1, y), (2, x), (2, y)}, B is ________.
-A) {x, y}
-B) {x}
-C) {1, x}
-D) {1, 2}
-ANS: A
-EXP: {x, y}. Second elements.
-
-Q: What is the volume of a cube of side 9 cm?
-A) 81 cm³
-B) 486 cm³
-C) 729 cm³
-D) 738 cm³
-ANS: C
-EXP: V = side³ = 9³ = 729 cm³.
-
-Q: If f(x) = 4x³ − 3x² + 6x, what is f′(2)?
-A) 32
-B) 36
-C) 42
-D) 48
-ANS: C
-EXP: f′(x) = 12x² − 6x + 6. At x = 2 it is 42.
-
-Q: 1.2 × 0.5 = ?
-A) 0.06
-B) 0.6
-C) 1.7
-D) 6
-ANS: B
-EXP: 12 × 5 = 60. There are two decimal places in all, so the answer is 0.60 = 0.6.
-
-Q: What is the remainder when 552 is divided by 96?
-A) 5
-B) 72
-C) 73
-D) 77
-ANS: B
-EXP: 552 = 96 × 5 + 72.
-
-Q: Side of a cube grows at 1 cm/s. At side 3 cm, volume grows at ________.
-A) 3 cm³/s
-B) 9 cm³/s
-C) 18 cm³/s
-D) 27 cm³/s
-ANS: D
-EXP: 27 cm³/s. dV/dt = 3s².
-
-Q: The real part of an analytic function f(z) is u = x² − y² + 2x, and f(0) = 0. What is f(z)?
-A) z² + 2z
-B) z² + 2iz
-C) z² + 2
-D) z² + 2z + 1
-ANS: A
-EXP: Using the Cauchy–Riemann equations, v = 2xy + 2y, so f = (x + iy)² + 2(x + iy) = z² + 2z, which also satisfies f(0) = 0.
-
-Q: 1² + 2² + … + 5² equals ________.
-A) 15
-B) 30
-C) 55
-D) 225
-ANS: C
-EXP: 55. 5 × 6 × 11/6.
-
-Q: d/dx (tan⁻¹x) is ________.
-A) 1/√(1 − x²)
-B) sec²x
-C) 1/(1 + x²)
-D) −1/(1 + x²)
-ANS: C
-EXP: 1/(1 + x²). Standard.
-
-Q: Distance between parallel lines r = a₁ + λb and r = a₂ + μb is ________.
-A) |b × (a₂ − a₁)|/|b|
-B) (a₂ − a₁) · b
-C) |b|
-D) |a₂ − a₁|
-ANS: A
-EXP: |b × (a₂ − a₁)|/|b|. Standard formula.
-
-Q: lim (x → 0) (1 − cos 2x)/x² equals:
-A) 2
-B) 1/2
-C) 4
-D) 1
-ANS: A
-EXP: 1 − cos 2x = 2 sin²x, so the limit is 2 (sin x/x)² → 2.
-
-Q: What is the LCM of 18 and 24?
-A) 6
-B) 72
-C) 144
-D) 432
-ANS: B
-EXP: LCM = (18 × 24) ÷ HCF 6 = 72.
-
-Q: 150° in radians is ________.
-A) 3π/4
-B) 2π/3
-C) 5π/3
-D) 5π/6
-ANS: D
-EXP: 5π/6. 150 × π/180.
-
-Q: What is the variance of 10, 20, 30, 40, 50 (population variance)?
-A) 30
-B) 200
-C) 202
-D) 250
-ANS: B
-EXP: Mean = 30; average of squared deviations = 200.
-
-Q: If P(B) = 0.7 and P(A and B) = 0.4, what is P(A | B)?
-A) 9/14
-B) 4/7
-C) 7/25
-D) 3/7
-ANS: B
-EXP: P(A | B) = P(A and B) ÷ P(B) = 0.4 ÷ 0.7 = 4/7.
-
-Q: The value of ∫₀^∞ e^(−x) dx is:
-A) e
-B) ∞
-C) 0
-D) 1
-ANS: D
-EXP: [−e^(−x)] from 0 to ∞ = 0 − (−1) = 1.
-
-Q: What is sin 15° × cos 15°?
-A) √3/4
-B) 1/4
-C) 1/2
-D) 1
-ANS: B
-EXP: sin θ cos θ = (1/2) sin 2θ = (1/2) sin 30° = 1/4.
-
-Q: Sum of the first n odd numbers is ________.
-A) n²
-B) n²/2
-C) n(n + 1)
-D) 2n
-ANS: A
-EXP: n². 1 + 3 + 5 + …
-
-Q: An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 35° at the circumference?
-A) 60° and 70°
-B) 180° and 70°
-C) 90° and 70°
-D) 90° and 35°
-ANS: C
-EXP: The angle in a semicircle is 90°; the angle at the centre is twice that at the circumference: 70°.
-
-Q: What are the eigenvalues of the matrix [[2, 1], [1, 2]]?
-A) 1 and 3
-B) 2 and 2
-C) 1 and 4
-D) 0 and 4
-ANS: A
-EXP: The characteristic equation is (2 − λ)² − 1 = 0, so 2 − λ = ±1 and λ = 1 or 3. Check: the sum 1 + 3 = 4 equals the trace and the product 3 equals the determinant 4 − 1.
-
-Q: ĵ × î equals ________.
-A) k̂
-B) −k̂
-C) î
-D) 0
-ANS: B
-EXP: −k̂. Reverse order changes sign.
-
-Q: Evaluate the definite integral of x² from 0 to 2.
-A) 2
-B) 8/3
-C) 11/3
-D) 8
-ANS: B
-EXP: ∫x² dx = x³/3; [2³ − 0³]/3 = 8/3.
-
-Q: Number of subsets of {a, b, c} is ________.
+Q: If n(A) = 3, n(P(A)) is ________.
 A) 3
 B) 6
 C) 8
 D) 9
 ANS: C
-EXP: 8. 2³.
+EXP: 8. Power set has 2³ elements.
 
-Q: If |A| = 0 and (adj A)B ≠ 0, the system is ________.
-A) homogeneous
-B) consistent with many
-C) inconsistent
-D) consistent with one solution
-ANS: C
-EXP: inconsistent. No solution.
-
-Q: ∫dx/(1 + x²) is ________.
-A) 1/(1 + x²) + C
-B) tan⁻¹x + C
-C) sin⁻¹x + C
-D) log(1 + x²) + C
-ANS: B
-EXP: tan⁻¹x + C. Standard.
-
-Q: If A = [[2, 0], [0, 2]], then A⁻¹ is ________.
-A) [[2, 0], [0, 2]]
-B) not defined
-C) [[−2, 0], [0, −2]]
-D) [[1/2, 0], [0, 1/2]]
-ANS: D
-EXP: [[1/2, 0], [0, 1/2]]. Invert each diagonal entry.
-
-Q: If a = i + 2j + 2k, then |a| is:
-A) 5
+Q: Solve: 5x = 45. What is x?
+A) 7
 B) 9
-C) √5
-D) 3
-ANS: D
-EXP: |a| = √(1 + 4 + 4) = 3.
-
-Q: An item bought for ₹250 is sold for ₹225. What is the loss per cent?
-A) 10%
-B) 11.11%
-C) 15%
-D) 20%
-ANS: A
-EXP: Loss = ₹25; loss % = 25 ÷ 250 × 100 = 10%.
-
-Q: If z = (3 + 4i)/(1 − i), then |z| is:
-A) 5
-B) 5/2
-C) 5/√2
-D) 5√2
-ANS: C
-EXP: |z| = |3 + 4i|/|1 − i| = 5/√2.
-
-Q: |5 −1; 2 3| equals ________.
-A) −17
-B) 13
-C) 15
-D) 17
-ANS: D
-EXP: 17. 15 − (−2).
-
-Q: What is the general solution of dy/dx = 2y?
-A) y = Cx^2
-B) y = Ce^(2x)
-C) y = Ce^(−2x)
-D) y = 2x + C
+C) 10
+D) 18
 ANS: B
-EXP: Separate variables: dy/y = 2 dx, so ln y = 2x + c, y = Ce^(2x).
+EXP: Solving 5x = 45 gives x = 9.
 
-Q: What is the directional derivative of φ = x²y + yz² at the point (1, 2, 1) in the direction of the vector 2i − j + 2k?
-A) 14
-B) 4
-C) 6
-D) 14/3
-ANS: D
-EXP: ∇φ = (2xy, x² + z², 2yz) = (4, 2, 4) at the point. The unit direction is (2, −1, 2)/3, and the dot product is (8 − 2 + 8)/3 = 14/3.
-
-Q: f(x) = 2x + 1 on ℝ → ℝ is ________.
-A) only onto
-B) only one-one
-C) bijective
-D) neither
-ANS: C
-EXP: bijective. Linear with non-zero slope.
-
-Q: What is the smallest 4-digit number divisible by 9?
-A) 1000
-B) 1008
-C) 1009
-D) 1017
-ANS: B
-EXP: 1000 ÷ 9 leaves 1; the next multiple is 1008.
-
-Q: Disjoint sets have ________.
-A) no common element
-B) one common element
-C) equal sizes
-D) the same elements
-ANS: A
-EXP: no common element. A ∩ B = ∅.
-
-Q: (2 + 3i) + (4 − i) is ________.
-A) 2 + 2i
-B) 6 + 2i
-C) 6 + 4i
-D) 8 − 3i
-ANS: B
-EXP: 6 + 2i. Add parts.
-
-Q: In how many ways can 3 prizes (first, second, …) be given to 8 students, one prize each?
-A) 56
-B) 168
-C) 336
-D) 512
-ANS: C
-EXP: Order matters: ⁿPᵣ = 8P3 = 336.
-
-Q: Degree of dy/dx + sin(dy/dx) = 0 is ________.
-A) 1
-B) not defined
-C) 2
-D) 0
-ANS: B
-EXP: not defined. Not a polynomial in dy/dx.
-
-Q: Which of these sets is countable?
-A) The set of rational numbers
-B) The interval [0, 1]
-C) The set of real numbers
-D) The set of irrational numbers
-ANS: A
-EXP: Rationals can be listed as a sequence; reals and intervals are uncountable.
-
-Q: Taking π = 22/7, what is the circumference of a circle of radius 14 cm?
-A) 44 cm
-B) 88 cm
-C) 102 cm
-D) 616 cm
-ANS: B
-EXP: C = 2πr = 2 × 22/7 × 14 = 88 cm.
-
-Q: lim_(x→0) (1 − cos x)/x is ________.
-A) 0
-B) 1/2
-C) 1
-D) ∞
-ANS: A
-EXP: 0. Standard.
-
-Q: P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) is ________.
-A) 0.2
-B) 0.7
-C) 0.9
-D) 1.1
-ANS: B
-EXP: 0.7. 0.5 + 0.4 − 0.2.
-
-Q: How many millimetres make one metre?
-A) 10
-B) 100
-C) 1000
-D) 10000
-ANS: C
-EXP: 1 m = 100 cm = 1000 mm.
-
-Q: Using the trapezoidal rule with step h = 1, estimate ∫ x² dx from 0 to 2.
-A) 3
-B) 2
-C) 4
-D) 8/3
-ANS: A
-EXP: (h/2)[f(0) + 2f(1) + f(2)] = 0.5 × (0 + 2 + 4) = 3. (Exact value 8/3.)
-
-Q: Multiplying every value by 3 makes the variance ________.
-A) 9 times
-B) unchanged
-C) 1/3
-D) 3 times
-ANS: A
-EXP: 9 times. Variance scales by k².
-
-Q: The derivative of x eˣ with respect to x is:
-A) x eˣ
-B) eˣ
-C) eˣ (1 + x)
-D) eˣ (x − 1)
-ANS: C
-EXP: Product rule: eˣ + x eˣ = eˣ(1 + x).
-
-Q: What is the slope of the line through (0, 0) and (5, 12)?
-A) -12/5
-B) -5/12
-C) 5/12
-D) 12/5
-ANS: D
-EXP: Slope = (12 − 0) ÷ (5 − 0) = 12/5.
-
-Q: What is the nature of the roots of x² − 6x + 9 = 0?
-A) Rational and negative only
-B) Real and equal
-C) Real and distinct
-D) Not real (complex)
-ANS: B
-EXP: Discriminant b² − 4ac = 0.
-
-Q: What is 20% of 360?
-A) 18
-B) 72
-C) 82
-D) 720
-ANS: B
-EXP: 20/100 × 360 = 72.
-
-Q: How many grams are there in 2 kg 600 g?
-A) 800
-B) 2000
-C) 2600
-D) 8000
-ANS: C
-EXP: 1 kg = 1000 g, so 2 kg 600 g = 2600 g.
-
-Q: The optimal value of Z occurs at ________.
-A) a corner point
-B) the origin always
-C) any point
-D) the centre
-ANS: A
-EXP: a corner point. Corner point theorem.
-
-Q: If f(x) = 3x + 5 and g(x) = x², what is (f∘g)(2)?
-A) 11
-B) 17
-C) 20
-D) 121
-ANS: B
-EXP: g(2) = 4, so f(4) = 3 × 4 + 5 = 17.
-
-Q: What is the derivative of 4x² + x + 8 at x = 1?
-A) 5
-B) 8
-C) 9
-D) 17
-ANS: C
-EXP: f′(x) = 8x + 1; at x = 1: 9.
-
-Q: What is the square root of 64?
+Q: If f(x) = 1x + 4 and g(x) = x², what is (f∘g)(2)?
 A) 6
 B) 8
 C) 9
-D) 32
+D) 36
 ANS: B
-EXP: 8 × 8 = 64.
-
-Q: What is the coefficient of x² in the expansion of (1 + x)^5?
-A) 5
-B) 10
-C) 11
-D) 13
-ANS: B
-EXP: Coefficient = ⁿC₂ = 5C2 = 10.
+EXP: g(2) = 4, so f(4) = 1 × 4 + 4 = 8.
 
 Q: Marks 62 and 48 in two tests. To average at least 60 in three tests, the third must be at least ________.
 A) 50
@@ -536,106 +96,546 @@ D) 80
 ANS: C
 EXP: 70. (110 + x)/3 ≥ 60.
 
-Q: What is 3/4 of 200?
-A) 150
-B) 160
-C) 50
-D) 800/3
-ANS: A
-EXP: 3/4 × 200 = 150.
-
-Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
-A) 2 × 4
-B) not defined
-C) 4 × 2
-D) 3 × 3
-ANS: A
-EXP: 2 × 4. Outer numbers.
-
-Q: Coefficients of (a + b)⁴ are ________.
-A) 1, 4, 4, 1
-B) 1, 3, 3, 1
-C) 1, 5, 10, 10, 5, 1
-D) 1, 4, 6, 4, 1
+Q: Which of these series diverges?
+A) Σ 1/n!
+B) Σ 1/2ⁿ
+C) Σ 1/n²
+D) Σ 1/n
 ANS: D
-EXP: 1, 4, 6, 4, 1. Pascal’s row 4.
+EXP: The harmonic series Σ 1/n diverges; the others converge.
 
-Q: x/2 + y/3 = 1 cuts the y-axis at ________.
+Q: The term independent of x in the expansion of (2x² − 1/x)⁶ is:
+A) −160
+B) 15
+C) 60
+D) 240
+ANS: C
+EXP: T_{r+1} = ⁶C_r (2x²)^(6−r) (−1/x)^r = ⁶C_r 2^(6−r) (−1)^r x^(12 − 3r). For x⁰, r = 4: ⁶C₄ × 2² × (+1) = 15 × 4 = 60.
+
+Q: Write 0.125 as a fraction in its lowest terms.
+A) 2/8
+B) 1/16
+C) 1/8
+D) 1/9
+ANS: C
+EXP: 0.125 = 1/8 in lowest terms.
+
+Q: What is the value of the contour integral of 1/(z² + 1) around the circle C: |z − i| = 1, traversed anticlockwise?
+A) π
+B) 2π
+C) 0
+D) πi
+ANS: A
+EXP: 1/(z² + 1) = 1/[(z − i)(z + i)] has simple poles at z = i and z = −i. Only z = i lies inside C (|−i − i| = 2 > 1). Residue at z = i = 1/(2i). By the residue theorem, the integral = 2πi × 1/(2i) = π.
+
+Q: A function has an inverse only if it is ________.
+A) increasing
+B) one-one and onto
+C) a polynomial
+D) continuous
+ANS: B
+EXP: one-one and onto. Bijective.
+
+Q: What is sin 15° × cos 15°?
+A) 1/4
+B) 1
+C) √3/4
+D) 1/2
+ANS: A
+EXP: sin θ cos θ = (1/2) sin 2θ = (1/2) sin 30° = 1/4.
+
+Q: An item bought for ₹650 is sold for ₹702. What is the profit per cent?
+A) 7.41%
+B) 8%
+C) 13%
+D) 16%
+ANS: B
+EXP: Profit = ₹52; profit % = 52 ÷ 650 × 100 = 8%.
+
+Q: A coin is tossed 3 times. What is the probability of getting at least one head?
+A) 1/2
+B) 3/8
+C) 7/8
+D) 1/8
+ANS: C
+EXP: 1 − P(no head) = 1 − 1/8 = 7/8.
+
+Q: d/dx (xˣ) is ________.
+A) xˣ log x
+B) x · xˣ⁻¹
+C) xˣ(1 + log x)
+D) xˣ
+ANS: C
+EXP: xˣ(1 + log x). Take logs first.
+
+Q: f(x) = |x| at x = 0 is ________.
+A) undefined
+B) continuous but not differentiable
+C) discontinuous
+D) differentiable
+ANS: B
+EXP: continuous but not differentiable. It has a corner.
+
+Q: What is the minimum value of f(x) = 2x² − 12x?
+A) -19
+B) -18
+C) 3
+D) 18
+ANS: B
+EXP: f'(x) = 0 at x = 3; f(3) = -18.
+
+Q: What is the distance between the parallel lines 3x + 4y = 5 and 3x + 4y = 15?
 A) 1
 B) 2
 C) 3
-D) 6
-ANS: C
-EXP: 3. Intercept form.
-
-Q: What is the derivative of 1x² + 3x + 9 at x = 2?
-A) 4
-B) 5
-C) 7
-D) 16
-ANS: C
-EXP: f′(x) = 2x + 3; at x = 2: 7.
-
-Q: Arrangements of the letters of BOOK are ________.
-A) 4
-B) 6
-C) 12
-D) 24
-ANS: C
-EXP: 12. 4!/2!.
-
-Q: A bus travels at 50 km/h for 5 hours. How far does it go?
-A) 10 km
-B) 55 km
-C) 250 km
-D) 270 km
-ANS: C
-EXP: Distance = speed × time = 50 × 5 = 250 km.
-
-Q: What is the minimum value of f(x) = 3x² − 27x?
-A) -247/4
-B) -243/4
-C) 9/2
-D) 243/4
+D) 10
 ANS: B
-EXP: f'(x) = 0 at x = 9/2; f(9/2) = -243/4.
+EXP: d = |15 − 5|/√(3² + 4²) = 10/5 = 2.
 
-Q: The regression coefficient of y on x is 0.8 and that of x on y is 0.45. What is the correlation coefficient between x and y?
-A) 0.36
-B) 0.6
-C) 0.625
-D) 0.75
-ANS: B
-EXP: r² equals the product of the two regression coefficients, 0.8 × 0.45 = 0.36, and r takes their common positive sign, so r = 0.6.
-
-Q: Area under y = x² from 0 to 3 is ________.
-A) 3
-B) 6
-C) 9
-D) 27
+Q: A bus travels at 72 km/h for 4 hours. How far does it go?
+A) 18 km
+B) 76 km
+C) 288 km
+D) 308 km
 ANS: C
-EXP: 9. x³/3 from 0 to 3.
+EXP: Distance = speed × time = 72 × 4 = 288 km.
 
-Q: Principal value of sin⁻¹(1/2) is ________.
-A) π/3
-B) −π/6
-C) π/6
-D) 5π/6
-ANS: C
-EXP: π/6. In [−π/2, π/2].
-
-Q: An abacus is mainly used in primary classes to teach:
-A) drawing shapes
-B) telling time
-C) measurement of angles
-D) place value
+Q: A function is onto when ________.
+A) it is one-one
+B) it is increasing
+C) its domain is ℝ
+D) its range equals its codomain
 ANS: D
-EXP: Beads on the rods of an abacus stand for ones, tens and hundreds, which helps children understand place value.
+EXP: its range equals its codomain. Every element of the codomain is hit.
 
-Q: What is the order of the group S₃ (permutations of 3 objects)?
-A) 3
+Q: d/dx (sin x) is ________.
+A) cos x
+B) sin x
+C) −cos x
+D) −sin x
+ANS: A
+EXP: cos x. Standard.
+
+Q: If y = 5x − 2, the rate of change of y with x is ________.
+A) −2
+B) 0
+C) 3
+D) 5
+ANS: D
+EXP: 5. Constant slope.
+
+Q: What is the sum of the angles of a quadrilateral?
+A) 180°
+B) 270°
+C) 360°
+D) 540°
+ANS: C
+EXP: A quadrilateral splits into two triangles: 2 × 180° = 360°.
+
+Q: i³ equals ________.
+A) −1
+B) −i
+C) i
+D) 1
+ANS: B
+EXP: −i. i² × i.
+
+Q: What is the volume of a cube of side 6 cm?
+A) 36 cm³
+B) 216 cm³
+C) 217 cm³
+D) 222 cm³
+ANS: B
+EXP: V = side³ = 6³ = 216 cm³.
+
+Q: a × a equals ________.
+A) 1
+B) a
+C) |a|²
+D) 0 (zero vector)
+ANS: D
+EXP: 0 (zero vector). sin 0 = 0.
+
+Q: Area of the triangle with vertices (0, 0), (4, 0), (0, 3) is ________.
+A) 3.5
 B) 6
 C) 7
 D) 12
 ANS: B
-EXP: The group S₃ (permutations of 3 objects) has 6 elements.
+EXP: 6. ½ × 4 × 3.
+
+Q: Which of these sets is countable?
+A) The set of rational numbers
+B) The interval [0, 1]
+C) The set of real numbers
+D) The set of irrational numbers
+ANS: A
+EXP: Rationals can be listed as a sequence; reals and intervals are uncountable.
+
+Q: Evaluate the definite integral of x² from 2 to 4.
+A) 56/3
+B) 6
+C) 59/3
+D) 56
+ANS: A
+EXP: ∫x² dx = x³/3; [4³ − 2³]/3 = 56/3.
+
+Q: If y = x³ + 2x, then dy/dx at x = 1 is:
+A) 2
+B) 3
+C) 5
+D) 6
+ANS: C
+EXP: dy/dx = 3x² + 2 = 3 + 2 = 5 at x = 1.
+
+Q: A Poisson random variable has variance 4. What is its mean?
+A) 2
+B) 4
+C) 8
+D) 16
+ANS: B
+EXP: For a Poisson distribution, mean = variance = λ = 4.
+
+Q: What is the derivative of 4x² + x + 8 at x = 1?
+A) 5
+B) 8
+C) 9
+D) 17
+ANS: C
+EXP: f′(x) = 8x + 1; at x = 1: 9.
+
+Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
+A) 4
+B) 12
+C) 16
+D) 64
+ANS: C
+EXP: 16. |A|ⁿ⁻¹ = 4².
+
+Q: What is 3/4 of 200?
+A) 150
+B) 50
+C) 800/3
+D) 160
+ANS: A
+EXP: 3/4 × 200 = 150.
+
+Q: An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 35° at the circumference?
+A) 90° and 70°
+B) 60° and 70°
+C) 90° and 35°
+D) 180° and 70°
+ANS: A
+EXP: The angle in a semicircle is 90°; the angle at the centre is twice that at the circumference: 70°.
+
+Q: Corners of x + y ≤ 4, x, y ≥ 0 are ________.
+A) (4, 4) only
+B) (0, 0), (4, 0), (0, 4)
+C) (2, 2), (4, 0)
+D) (0, 0) only
+ANS: B
+EXP: (0, 0), (4, 0), (0, 4). A triangle.
+
+Q: Multiplying every value by 3 makes the variance ________.
+A) unchanged
+B) 9 times
+C) 3 times
+D) 1/3
+ANS: B
+EXP: 9 times. Variance scales by k².
+
+Q: What is the area of a square of side 9 cm?
+A) 18 cm²
+B) 36 cm²
+C) 81 cm²
+D) 88 cm²
+ANS: C
+EXP: Area = side × side = 81 cm².
+
+Q: A point on the y-axis has coordinates ________.
+A) (y, y, 0)
+B) (y, 0, 0)
+C) (0, 0, y)
+D) (0, y, 0)
+ANS: D
+EXP: (0, y, 0). x = z = 0.
+
+Q: P(two aces when drawing 2 cards) is ________.
+A) 1/169
+B) 1/26
+C) 2/52
+D) 1/221
+ANS: D
+EXP: 1/221. ⁴C₂/⁵²C₂.
+
+Q: What is the successor of 99,999?
+A) 99,998
+B) 1,00,000
+C) 9,99,999
+D) 10,00,000
+ANS: B
+EXP: The successor is the number that comes just after: 99,999 + 1 = 1,00,000.
+
+Q: What is the value of 27^(4/3)?
+A) 36
+B) 81
+C) 82
+D) 162
+ANS: B
+EXP: 27^(4/3) = 81.
+
+Q: Order of d²y/dx² + 3 dy/dx + y = 0 is ________.
+A) 0
+B) 1
+C) 2
+D) 3
+ANS: C
+EXP: 2. Highest derivative.
+
+Q: For f(x, y) = x⁴y² + x³y³, what is the value of x ∂f/∂x + y ∂f/∂y at the point (1, 1)?
+A) 2
+B) 6
+C) 12
+D) 24
+ANS: C
+EXP: Both terms are of degree 6, so f is homogeneous of degree 6 and Euler's theorem gives x f_x + y f_y = 6f. At (1, 1), f = 2, so the value is 12.
+
+Q: What is the midpoint of the line segment joining (2, 4) and (6, 8)?
+A) (2, 2)
+B) (4, 6)
+C) (8, 12)
+D) (3, 5)
+ANS: B
+EXP: ((2 + 6)/2, (4 + 8)/2) = (4, 6).
+
+Q: If α and β are the roots of 3x² − 10x + 3 = 0, what is α² + β²?
+A) 118/9
+B) 91/9
+C) 100/9
+D) 82/9
+ANS: D
+EXP: α + β = 10/3, αβ = 1; α² + β² = (α + β)² − 2αβ = 82/9.
+
+Q: Sum to infinity of 1 + 1/2 + 1/4 + … is ________.
+A) 2
+B) ∞
+C) 3/2
+D) 1
+ANS: A
+EXP: 2. 1/(1 − 1/2).
+
+Q: A rectangular classroom is 15 m long and 8 m wide. What is its floor area?
+A) 46 sq m
+B) 100 sq m
+C) 120 sq m
+D) 23 sq m
+ANS: C
+EXP: Area of a rectangle = length × breadth = 15 × 8 = 120 sq m.
+
+Q: 0! equals ________.
+A) 1
+B) −1
+C) undefined
+D) 0
+ANS: A
+EXP: 1. By definition.
+
+Q: For the same X, Var(X) is ________.
+A) 3/2
+B) 1
+C) 1/2
+D) 1/4
+ANS: C
+EXP: 1/2. E(X²) = 1/2 + 1 = 3/2; minus 1.
+
+Q: What is the general solution of dy/dx = 1y?
+A) y = Ce^(1x)
+B) y = Ce^(−1x)
+C) y = 1x + C
+D) y = Cx^1
+ANS: A
+EXP: Separate variables: dy/y = 1 dx, so ln y = 1x + c, y = Ce^(1x).
+
+Q: What is the modulus of the complex number 1 + i?
+A) 1.41
+B) 2
+C) 2.41
+D) 3
+ANS: A
+EXP: |z| = √(1² + 1²) = 1.41.
+
+Q: What is 71 × 90?
+A) 6319
+B) 6390
+C) 6400
+D) 6480
+ANS: B
+EXP: 71 × 90 = 6390.
+
+Q: Lines that are neither parallel nor intersecting are ________.
+A) skew
+B) equal
+C) perpendicular
+D) coplanar
+ANS: A
+EXP: skew. They lie in different planes.
+
+Q: Evaluate ∫ sin²x dx from 0 to π/2.
+A) π/2
+B) 1
+C) π/4
+D) 1/2
+ANS: C
+EXP: sin²x = (1 − cos 2x)/2. Integral = [x/2 − sin 2x / 4] from 0 to π/2 = π/4.
+
+Q: x² = −4y opens ________.
+A) upward
+B) left
+C) right
+D) downward
+ANS: D
+EXP: downward. Negative y side.
+
+Q: What is the divergence of the vector field F = x i + y j + z k?
+A) 3
+B) 1
+C) x + y + z
+D) 0
+ANS: A
+EXP: ∇·F = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1 + 1 + 1 = 3.
+
+Q: tan⁻¹(1/2) + tan⁻¹(1/3) equals ________.
+A) π/4
+B) π/2
+C) π/6
+D) π/3
+ANS: A
+EXP: π/4. (1/2 + 1/3)/(1 − 1/6) = 1.
+
+Q: Slope of a horizontal line is ________.
+A) undefined
+B) 1
+C) ∞ only
+D) 0
+ANS: D
+EXP: 0. No rise.
+
+Q: What is 10% of 80?
+A) 8
+B) 9
+C) 18
+D) 80
+ANS: A
+EXP: 10/100 × 80 = 8.
+
+Q: What is the derivative of 3x² + 2x + 3 at x = 4?
+A) 14
+B) 24
+C) 26
+D) 29
+ANS: C
+EXP: f′(x) = 6x + 2; at x = 4: 26.
+
+Q: Term independent of x in (x + 1/x)⁴ is ________.
+A) 1
+B) 4
+C) 6
+D) 12
+ANS: C
+EXP: 6. r = 2: ⁴C₂.
+
+Q: ∫₀¹ 3x² dx equals:
+A) 3
+B) 0
+C) 1/3
+D) 1
+ANS: D
+EXP: ∫3x² dx = x³. From 0 to 1: 1 − 0 = 1.
+
+Q: What is the variance of 3, 7, 7, 9, 14 (population variance)?
+A) 8
+B) 16
+C) 64/5
+D) 74/5
+ANS: C
+EXP: Mean = 8; average of squared deviations = 64/5.
+
+Q: What is the dot product of the vectors (−2, −1, 6) and (−4, −1, 2)?
+A) −21
+B) 16
+C) 21
+D) 23
+ANS: C
+EXP: Multiply the matching parts and add: 21.
+
+Q: ∫(1/x) dx is ________.
+A) 1/x² + C
+B) x⁰/0
+C) log|x| + C
+D) −1/x² + C
+ANS: C
+EXP: log|x| + C. Standard.
+
+Q: What is the LCM of 36 and 60?
+A) 12
+B) 180
+C) 360
+D) 2160
+ANS: B
+EXP: LCM = (36 × 60) ÷ HCF 12 = 180.
+
+Q: Children are asked to find and list shapes they see in their homes and on the way to school. This activity mainly helps them to:
+A) practise long division
+B) connect geometry with their surroundings
+C) prepare for a speed test
+D) memorise definitions of shapes
+ANS: B
+EXP: Finding shapes in real objects links mathematics to children's everyday experience, as NCF 2005 recommends.
+
+Q: Every group of prime order is:
+A) infinite
+B) cyclic
+C) non-abelian
+D) of order 2 only
+ANS: B
+EXP: A group of prime order p is generated by any non-identity element.
+
+Q: If A ⊆ B, then A ∪ B is ________.
+A) ∅
+B) B
+C) A
+D) A ∩ B
+ANS: B
+EXP: B. B already contains A.
+
+Q: Evaluate: lim (x → 0) [sin 3x / tan 5x]
+A) 3/5
+B) 0
+C) 1
+D) 5/3
+ANS: A
+EXP: Write sin 3x/tan 5x = (sin 3x/3x) × (5x/tan 5x) × (3x/5x). As x → 0, sin 3x/3x → 1 and 5x/tan 5x → 1, so the limit is 3/5.
+
+Q: A is a 3 × 3 matrix with |A| = 3. Find |adj A|.
+A) 9
+B) 27
+C) 3
+D) 1/3
+ANS: A
+EXP: |adj A| = |A|ⁿ⁻¹ = 3² = 9.
+
+Q: If n(A) = 3 and n(B) = 4, n(A × B) is ________.
+A) 7
+B) 12
+C) 64
+D) 81
+ANS: B
+EXP: 12. Product.
+
+Q: A 3 × 3 real matrix A has eigenvalues 1, 2 and 3. What is the trace of the matrix A² + 2A⁻¹?
+A) 14
+B) 17
+C) 26
+D) 53/3
+ANS: D
+EXP: If λ is an eigenvalue of A, then λ² + 2/λ is an eigenvalue of A² + 2A⁻¹. Trace = sum of eigenvalues = (1 + 2) + (4 + 1) + (9 + 2/3) = 14 + 11/3 = 53/3 ≈ 17.67.

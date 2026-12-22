@@ -1,132 +1,44 @@
 # NEET UG Model Paper 1: Physics (45)
 
-Q: Energy stored in an inductor is ________.
-A) LI²
-B) ½LI²
-C) ½LI
-D) L²I/2
-ANS: B
-EXP: ½LI². Like ½mv².
+Q: A solid sphere and a thin ring are released from rest at the top of the same inclined plane and roll down without slipping. What is the ratio of the speed of the solid sphere to that of the ring at the bottom?
+A) √7 : √10
+B) √5 : √3
+C) 1 : 1
+D) √10 : √7
+ANS: D
+EXP: For rolling without slipping from height h, v = √[2gh/(1 + K²/R²)]. Solid sphere: K²/R² = 2/5, so v = √(10gh/7). Ring: K²/R² = 1, so v = √(gh). Ratio = √(10/7) : 1 = √10 : √7.
+
+Q: If the speed of light c, the gravitational constant G and Planck's constant h are taken as fundamental quantities, mass is proportional to:
+A) (hc/G)^(1/2)
+B) (hG/c)^(1/2)
+C) hc/G
+D) (Gh/c³)^(1/2)
+ANS: A
+EXP: Let M ∝ c^p G^q h^r with c: LT⁻¹, G: M⁻¹L³T⁻², h: ML²T⁻¹. Equating powers: M: −q + r = 1; L: p + 3q + 2r = 0; T: −p − 2q − r = 0. Adding the L and T equations gives q + r = 0, so q = −1/2, r = 1/2 and p = 1/2. Hence M ∝ (hc/G)^(1/2), the Planck mass.
 
 Q: The SI unit of electric potential difference is:
-A) Coulomb
+A) Ohm
 B) Volt
-C) Ohm
+C) Coulomb
 D) Ampere
 ANS: B
 EXP: Potential difference is measured in volts.
 
-Q: A Carnot engine works between 500 K and 300 K. Its efficiency is:
-A) 20%
-B) 40%
-C) 60%
-D) 67%
+Q: 1 horsepower is about ________.
+A) 1000 W
+B) 746 W
+C) 500 W
+D) 100 W
 ANS: B
-EXP: η = 1 − T₂/T₁ = 1 − 300/500 = 0.4.
+EXP: 746 W. Unit of power.
 
-Q: Sound travels fastest in ________.
-A) solids
-B) vacuum
-C) gases
-D) liquids
-ANS: A
-EXP: solids. Large elastic modulus.
-
-Q: A body starts with velocity 20 m/s and moves with uniform acceleration -2 m/s². What distance does it cover in 5 s?
-A) -50 m
-B) 75 m
-C) 85 m
-D) 100 m
+Q: If the kinetic energy of a body is doubled without changing its mass, its momentum becomes:
+A) 4 times
+B) √2 times
+C) 2 times
+D) half
 ANS: B
-EXP: s = ut + ½at² = 20×5 + ½×-2×5² = 75 m.
-
-Q: A 4 kg block on a rough floor (coefficient of kinetic friction 0.25) is pulled horizontally with 40 N. What is its acceleration? (g = 10 m/s²)
-A) 2.5 m/s²
-B) 7.5 m/s²
-C) 8.5 m/s²
-D) 10 m/s²
-ANS: B
-EXP: Friction = μmg = 10 N; a = (40 − 10)/4 = 7.5 m/s².
-
-Q: Below the threshold frequency ________.
-A) only bright light works
-B) emission is delayed
-C) few slow electrons come
-D) no electrons are emitted
-ANS: D
-EXP: no electrons are emitted. One photon must have enough energy.
-
-Q: The length of a simple pendulum is made four times. Its time period becomes:
-A) Twice
-B) Four times
-C) Half
-D) Unchanged
-ANS: A
-EXP: T = 2π√(L/g), so T ∝ √L. √4 = 2.
-
-Q: Pressure of a gas P = ________.
-A) ρv
-B) 3ρv²
-C) ½ρv²
-D) ⅓ρv²_rms
-ANS: D
-EXP: ⅓ρv²_rms. Kinetic theory.
-
-Q: Two masses of 3 kg and 2 kg hang over a frictionless pulley (Atwood machine). What is the acceleration of the system? (g = 10 m/s²)
-A) 2 m/s²
-B) 4 m/s²
-C) 10 m/s²
-D) 15 m/s²
-ANS: A
-EXP: a = (m₁ − m₂)g/(m₁ + m₂) = 1×10/5 = 2 m/s².
-
-Q: Two point charges of 3 μC and 1 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
-A) 36 × 10⁻³ N
-B) 27 × 10⁻³ N
-C) 270 × 10⁻³ N
-D) 3 × 10⁻³ N
-ANS: B
-EXP: F = kq₁q₂/r² = 9×10⁹ × 3×10⁻⁶ × 1×10⁻⁶ / 1² = 27 × 10⁻³ N.
-
-Q: A planet has the same average density as the Earth but twice its radius. If the escape velocity from the Earth is 11.2 km/s, what is the escape velocity from this planet?
-A) 5.6 km/s
-B) 11.2 km/s
-C) 15.8 km/s
-D) 22.4 km/s
-ANS: D
-EXP: v = √(2GM/R) and M = (4/3)πR³ρ, so v = R√(8πGρ/3), i.e. v ∝ R when density is the same. Doubling R doubles v: 2 × 11.2 = 22.4 km/s.
-
-Q: One mole of an ideal gas expands reversibly and isothermally at 300 K until its volume doubles. What is the change in entropy of the gas? (R = 8.314 J mol⁻¹ K⁻¹)
-A) Zero
-B) 2.49 J K⁻¹
-C) 5.76 J K⁻¹
-D) 11.5 J K⁻¹
-ANS: C
-EXP: For an isothermal ideal-gas process ΔS = nR ln(V₂/V₁) = 1 × 8.314 × ln 2 = 8.314 × 0.693 ≈ 5.76 J K⁻¹. The temperature does not enter the final answer.
-
-Q: A dipole in a uniform electric field feels ________.
-A) a net force but no torque
-B) a torque but no net force
-C) both force and torque
-D) neither
-ANS: B
-EXP: a torque but no net force. Forces +qE and −qE are equal and opposite but act at different points.
-
-Q: Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. What is the equivalent resistance?
-A) 1 Ω
-B) 2 Ω
-C) 11 Ω
-D) 3.67 Ω
-ANS: A
-EXP: 1/R = 1/2 + 1/3 + 1/6, so R = 1 Ω.
-
-Q: Binding energy per nucleon is highest for ________.
-A) helium
-B) iron (A ≈ 56)
-C) hydrogen
-D) uranium
-ANS: B
-EXP: iron (A ≈ 56). Peak of the curve.
+EXP: p = √(2mK). Doubling K multiplies p by √2.
 
 Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
 A) 0.01
@@ -136,13 +48,309 @@ D) 100
 ANS: B
 EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
 
-Q: Number of spectral lines when electrons fall from n = 4 to n = 1 (all routes) is ________.
-A) 3
-B) 4
-C) 6
-D) 10
+Q: For a given launch speed, the horizontal range of a projectile on level ground is greatest at an angle of:
+A) 30°
+B) 45°
+C) 60°
+D) 90°
+ANS: B
+EXP: R = u² sin 2θ / g is greatest when sin 2θ = 1, i.e. θ = 45°.
+
+Q: Gauss's law relates the electric flux through a closed surface to:
+A) the surface area only
+B) the charge enclosed divided by ε₀
+C) the current through the surface
+D) the magnetic field inside
+ANS: B
+EXP: Φ = Q_enclosed/ε₀.
+
+Q: What is the efficiency of a Carnot engine working between 400 K and 300 K?
+A) 12.5%
+B) 25%
+C) 35%
+D) 75%
+ANS: B
+EXP: η = 1 − T₂/T₁ = 1 − 300/400 = 25%.
+
+Q: During melting the temperature ________.
+A) rises
+B) stays constant
+C) falls
+D) fluctuates
+ANS: B
+EXP: stays constant. Heat goes into latent heat.
+
+Q: Two parallel wires with currents in the same direction ________.
+A) twist
+B) do not interact
+C) repel
+D) attract
+ANS: D
+EXP: attract. Like currents attract.
+
+Q: The peak value of an AC voltage is 220√2 V. Its rms value is:
+A) 220 V
+B) 440 V
+C) 110 V
+D) 220√2 V
+ANS: A
+EXP: V_rms = V_peak/√2 = 220 V.
+
+Q: Longest wavelength in the Lyman series comes from ________.
+A) n = 2 → 1
+B) n = ∞ → 1
+C) n = 3 → 1
+D) n = 3 → 2
+ANS: A
+EXP: n = 2 → 1. Smallest energy gap.
+
+Q: Doping silicon with boron makes it ________.
+A) n-type
+B) p-type
+C) intrinsic
+D) metallic
+ANS: B
+EXP: p-type. B has 3 valence electrons.
+
+Q: Halving the plate separation makes C ________.
+A) four times
+B) half
+C) double
+D) unchanged
 ANS: C
-EXP: 6. n(n − 1)/2 = 6.
+EXP: double. C ∝ 1/d.
+
+Q: Power of a lens of focal length 50 cm is ________.
+A) +0.5 D
+B) +2 D
+C) +50 D
+D) −2 D
+ANS: B
+EXP: +2 D. P = 1/0.5 m.
+
+Q: Total energy in SHM is ________.
+A) ½mv
+B) kA²
+C) ½kA²
+D) ½kA
+ANS: C
+EXP: ½kA². Constant.
+
+Q: What is the kinetic energy of a body of mass 0.5 kg moving at 20 m/s?
+A) 100 J
+B) 110 J
+C) 50 J
+D) 200 J
+ANS: A
+EXP: KE = ½mv² = ½ × 0.5 × 20² = 100 J.
+
+Q: If the distance between two masses is doubled, the gravitational force between them becomes what?
+A) Double
+B) Half
+C) Four times
+D) One-fourth
+ANS: D
+EXP: F ∝ 1/r², so doubling r makes F one-fourth.
+
+Q: For a simple harmonic oscillator, if the amplitude is doubled, the total energy becomes:
+A) double
+B) half
+C) the same
+D) four times
+ANS: D
+EXP: E = (1/2)kA², so doubling A multiplies E by 4.
+
+Q: A wire is stretched uniformly to twice its length (its volume stays constant). Its resistance becomes:
+A) twice
+B) four times
+C) half
+D) unchanged
+ANS: B
+EXP: R = ρL/A. Length doubles and area halves, so R × 2 × 2 = 4R.
+
+Q: The value of g at the centre of the Earth is what?
+A) Maximum
+B) 9.8 m/s²
+C) 4.9 m/s²
+D) Zero
+ANS: D
+EXP: At the centre the pulls from all sides cancel, so g = 0.
+
+Q: Control rods are made of ________.
+A) cadmium or boron
+B) uranium
+C) graphite
+D) water
+ANS: A
+EXP: cadmium or boron. They absorb neutrons.
+
+Q: A wave has frequency 50 Hz and wavelength 2 m. Its speed is:
+A) 25 m/s
+B) 52 m/s
+C) 100 m/s
+D) 200 m/s
+ANS: C
+EXP: Wave speed v = fλ = 50×2 = 100 m/s.
+
+Q: At the magnetic poles the dip angle is ________.
+A) 0°
+B) 45°
+C) 90°
+D) 180°
+ANS: C
+EXP: 90°. Field is vertical there.
+
+Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
+A) Twice
+B) Half
+C) Sixteen times
+D) Four times
+ANS: A
+EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
+
+Q: Resistors of 4 Ω, 4 Ω and 2 Ω are connected in parallel. What is the equivalent resistance?
+A) 2 Ω
+B) 10 Ω
+C) 1 Ω
+D) 3.33 Ω
+ANS: C
+EXP: 1/R = 1/4 + 1/4 + 1/2, so R = 1 Ω.
+
+Q: Detergents help cleaning because they ________.
+A) lower surface tension
+B) raise surface tension
+C) heat water
+D) raise viscosity
+ANS: A
+EXP: lower surface tension. Water wets better.
+
+Q: Young’s modulus is ________.
+A) shear stress / strain
+B) pressure / volume strain
+C) strain / stress
+D) tensile stress / tensile strain
+ANS: D
+EXP: tensile stress / tensile strain. For stretching.
+
+Q: For a solid sphere rolling without slipping, the fraction of its total kinetic energy that is rotational is:
+A) 2/5
+B) 5/7
+C) 1/2
+D) 2/7
+ANS: D
+EXP: KE_rot = (1/5)mv² and KE_total = (7/10)mv², so the fraction is 2/7.
+
+Q: Speed of a wave on a string is ________.
+A) Tμ
+B) √(T/μ)
+C) √(μ/T)
+D) T/μ
+ANS: B
+EXP: √(T/μ). Tension and mass per length.
+
+Q: Energy stored in an inductor is ________.
+A) ½LI
+B) LI²
+C) L²I/2
+D) ½LI²
+ANS: D
+EXP: ½LI². Like ½mv².
+
+Q: A car from rest at 2 m/s² for 5 s reaches ________.
+A) 2.5 m/s
+B) 7 m/s
+C) 10 m/s
+D) 25 m/s
+ANS: C
+EXP: 10 m/s. v = at.
+
+Q: de Broglie wavelength is ________.
+A) h/E
+B) hp
+C) h/p
+D) p/h
+ANS: C
+EXP: h/p. λ = h/mv.
+
+Q: The output of a NAND gate when both inputs are 1 is:
+A) 1
+B) 0
+C) Same as input
+D) Undefined
+ANS: B
+EXP: AND gives 1; NAND inverts it to 0.
+
+Q: A plano-convex lens of refractive index 1.5 has a curved surface of radius of curvature 20 cm. Its plane surface is silvered. The system behaves as:
+A) a concave mirror of focal length 40 cm
+B) a concave mirror of focal length 20 cm
+C) a concave mirror of focal length 20/3 cm (≈ 6.67 cm)
+D) a convex mirror of focal length 20 cm
+ANS: B
+EXP: Focal length of the lens: 1/f = (μ − 1)/R = 0.5/20, so f = 40 cm. Light passes through the lens twice and reflects once at the plane mirror (focal length infinite), so the power is P = 2/f + 0 = 2/40, giving an equivalent concave mirror of focal length 20 cm (equal to R/[2(μ − 1)]).
+
+Q: A lens has a power of +2 D. It is a:
+A) Concave lens of focal length 2 m
+B) Convex lens of focal length 50 cm
+C) Concave lens of focal length 50 cm
+D) Convex lens of focal length 2 m
+ANS: B
+EXP: f = 1/P = 1/2 m = 50 cm. Positive power means a converging (convex) lens.
+
+Q: Range of a projectile is greatest at ________.
+A) 30°
+B) 45°
+C) 60°
+D) 90°
+ANS: B
+EXP: 45°. sin 2θ = 1.
+
+Q: A body moves in a circle of radius 1 m, completing one revolution every 2 s. What is its centripetal acceleration? (π ≈ 3.14)
+A) 1.57 m/s²
+B) 3.14 m/s²
+C) 9.86 m/s²
+D) 19.72 m/s²
+ANS: C
+EXP: a = 4π²r/T² = 4 × 3.14² × 1/2² ≈ 9.86 m/s².
+
+Q: Two point charges of 2 μC and 2 μC are 3 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 40 × 10⁻³ N
+B) 0.44 × 10⁻³ N
+C) 12 × 10⁻³ N
+D) 4 × 10⁻³ N
+ANS: D
+EXP: F = kq₁q₂/r² = 9×10⁹ × 2×10⁻⁶ × 2×10⁻⁶ / 3² = 4 × 10⁻³ N.
+
+Q: A door is easiest to open by pushing ________.
+A) anywhere equally
+B) at the centre
+C) far from the hinge
+D) at the hinge
+ANS: C
+EXP: far from the hinge. Larger r, larger torque.
+
+Q: The entropy of an isolated system in a spontaneous process:
+A) stays zero
+B) becomes negative
+C) increases
+D) decreases
+ANS: C
+EXP: Second law of thermodynamics.
+
+Q: Displacement current exists between capacitor plates while ________.
+A) it is fully charged
+B) the capacitor charges
+C) there is a dielectric only
+D) never
+ANS: B
+EXP: the capacitor charges. Needs a changing electric flux.
+
+Q: The far field of a dipole falls off as ________.
+A) 1/r
+B) 1/r²
+C) 1/r⁴
+D) 1/r³
+ANS: D
+EXP: 1/r³. Dipole fields fall faster than a point charge’s 1/r².
 
 Q: λ = 500 nm, D = 1 m, d = 0.5 mm. β is ________.
 A) 0.1 mm
@@ -151,211 +359,3 @@ C) 1 mm
 D) 10 mm
 ANS: C
 EXP: 1 mm. 500 × 10⁻⁹ × 1/0.5 × 10⁻³.
-
-Q: KE of a 2 kg body at 3 m/s is ________.
-A) 3 J
-B) 18 J
-C) 6 J
-D) 9 J
-ANS: D
-EXP: 9 J. ½ × 2 × 9.
-
-Q: The energy of the electron in the ground state of the hydrogen atom is:
-A) −13.6 eV
-B) 0 eV
-C) +13.6 eV
-D) −3.4 eV
-ANS: A
-EXP: Bohr model: E_n = −13.6/n² eV. For n = 1, E = −13.6 eV.
-
-Q: A ball thrown up at 30 m/s (g = 10) reaches maximum height ________.
-A) 15 m
-B) 30 m
-C) 45 m
-D) 90 m
-ANS: C
-EXP: 45 m. u²/2g.
-
-Q: 4.2 × 1.25 = 5.25 should be written as ________.
-A) 5.2
-B) 5.25
-C) 5.250
-D) 5.3
-ANS: A
-EXP: 5.2. Two significant figures; the dropped 5 follows an even digit, so 5.2 stays.
-
-Q: A 2 kg mass falls freely from 25 m. What is its speed just before hitting the ground? (g = 10 m/s²)
-A) 15.81 m/s
-B) 22.36 m/s
-C) 25.36 m/s
-D) 500 m/s
-ANS: B
-EXP: v = √(2gh) = √(2×10×25) = 22.36 m/s (independent of mass).
-
-Q: Speed of water from a hole 5 m below the surface (g = 10) is ________.
-A) 5 m/s
-B) 10 m/s
-C) 50 m/s
-D) 100 m/s
-ANS: B
-EXP: 10 m/s. √(2gh).
-
-Q: The value of g at the centre of the Earth is what?
-A) 9.8 m/s²
-B) Maximum
-C) 4.9 m/s²
-D) Zero
-ANS: D
-EXP: At the centre the pulls from all sides cancel, so g = 0.
-
-Q: Period of a spring–mass system is ________.
-A) 2π√(k/m)
-B) m/k
-C) 2π√(l/g)
-D) 2π√(m/k)
-ANS: D
-EXP: 2π√(m/k). Heavier mass, slower.
-
-Q: Displacement current exists between capacitor plates while ________.
-A) the capacitor charges
-B) it is fully charged
-C) never
-D) there is a dielectric only
-ANS: A
-EXP: the capacitor charges. Needs a changing electric flux.
-
-Q: Field at distance r from a long straight wire is ________.
-A) μ₀I/4πr²
-B) μ₀I/2r
-C) μ₀nI
-D) μ₀I/2πr
-ANS: D
-EXP: μ₀I/2πr. From Ampère’s law.
-
-Q: Hotter stars look ________.
-A) darker
-B) bluer
-C) redder
-D) the same
-ANS: B
-EXP: bluer. Wien’s law: shorter λ_max.
-
-Q: A 4 Ω resistor is connected to 12 V. What current flows?
-A) 3 A
-B) 0.33 A
-C) 4 A
-D) 48 A
-ANS: A
-EXP: I = V/R = 12/4 = 3 A.
-
-Q: Transformer cores use soft iron because it has ________.
-A) negative χ
-B) low coercivity and thin hysteresis loop
-C) high retentivity
-D) high coercivity
-ANS: B
-EXP: low coercivity and thin hysteresis loop. Low energy loss per cycle.
-
-Q: What is the moment of inertia of a disc of mass 10 kg and radius 0.2 m about its central axis (for a sphere, about a diameter)?
-A) 1.4 kg m²
-B) 0.2 kg m²
-C) 0.4 kg m²
-D) 0.3 kg m²
-ANS: B
-EXP: I = 1/2 MR² = 1/2 × 10 × 0.2² = 0.2 kg m².
-
-Q: An object is placed 45 cm in front of a convex lens of focal length 15 cm. Where is the image formed?
-A) 45/2 cm on the same side
-B) 15 cm on the other side
-C) 65/2 cm on the other side
-D) 45/2 cm on the other side
-ANS: D
-EXP: 1/v − 1/u = 1/f with u = −45: 1/v = 1/15 − 1/45, so v = 45/2 cm (real image).
-
-Q: Charge on a 5 μF capacitor at 20 V is ________.
-A) 100 μC
-B) 25 μC
-C) 4 μC
-D) 0.25 μC
-ANS: A
-EXP: 100 μC. Q = CV = 5 × 20 = 100 μC.
-
-Q: A full-wave rectifier is fed from a 50 Hz AC supply. What is the fundamental frequency of the ripple in its output?
-A) 50 Hz
-B) 100 Hz
-C) 25 Hz
-D) 200 Hz
-ANS: B
-EXP: A full-wave rectifier passes both half-cycles, giving two output pulses per input cycle, so the ripple frequency is 2 × 50 = 100 Hz.
-
-Q: What is the energy of the electron in the n = 4 level of a hydrogen atom?
-A) -0.85 eV
-B) 0.85 eV
-C) -1.85 eV
-D) -3.4 eV
-ANS: A
-EXP: Eₙ = −13.6/n² eV = −13.6/16 = -0.85 eV.
-
-Q: Time of flight for u = 20 m/s at 30° (g = 10) is ________.
-A) 1 s
-B) 2 s
-C) 3.46 s
-D) 4 s
-ANS: B
-EXP: 2 s. 2u sin θ/g.
-
-Q: Capacitive reactance is ________.
-A) C/ω
-B) 1/ωC
-C) ωL
-D) ωC
-ANS: B
-EXP: 1/ωC. X_C falls with frequency.
-
-Q: Doping silicon with phosphorus makes it ________.
-A) an insulator
-B) n-type
-C) intrinsic
-D) p-type
-ANS: B
-EXP: n-type. P has 5 valence electrons.
-
-Q: Rotational KE is ________.
-A) Iω
-B) I²ω
-C) ½Iω
-D) ½Iω²
-ANS: D
-EXP: ½Iω². Like ½mv².
-
-Q: Like magnetic poles do what?
-A) Repel each other
-B) Have no effect
-C) Become neutral
-D) Attract each other
-ANS: A
-EXP: Like poles repel and unlike poles attract.
-
-Q: The refractive index of glass is 1.5. The speed of light in glass is:
-A) 4.5 × 10⁸ m/s
-B) 2 × 10⁸ m/s
-C) 1.5 × 10⁸ m/s
-D) 3 × 10⁸ m/s
-ANS: B
-EXP: v = c/n = 3 × 10⁸/1.5 = 2 × 10⁸ m/s.
-
-Q: Compressibility is ________.
-A) G
-B) 1/B
-C) B
-D) Y/B
-ANS: B
-EXP: 1/B. Reciprocal of bulk modulus.
-
-Q: A convex lens of f = 10 cm, object at 15 cm. Image is at ________.
-A) −30 cm
-B) 6 cm
-C) 15 cm
-D) 30 cm
-ANS: D
-EXP: 30 cm. 1/v = 1/10 − 1/15 = 1/30.

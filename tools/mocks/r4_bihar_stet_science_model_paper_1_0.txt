@@ -1,84 +1,28 @@
 # Bihar STET Science Model Paper 1: Subject: Science (100)
 
-Q: A planet has the same average density as the Earth but twice its radius. How does the escape velocity from its surface compare with that from the Earth?
-A) It becomes about 0.71 (1/√2) times
-B) It becomes 4 times
-C) It doubles
-D) It becomes about 1.41 (√2) times
-ANS: C
-EXP: Escape velocity v = √(2GM/R). With density ρ fixed, M = (4/3)πR³ρ, so v = R√(8πGρ/3), that is v ∝ R at constant density. Doubling R doubles the escape velocity.
-
-Q: Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. What is the equivalent resistance?
-A) 1 Ω
-B) 11/3 Ω
-C) 2 Ω
-D) 11 Ω
-ANS: A
-EXP: 1/R = 1/2 + 1/3 + 1/6, so R = 1 Ω.
-
-Q: Photons of energy 3.5 eV fall on a metal of work function 2.3 eV. What is the maximum kinetic energy of emitted electrons?
-A) 3.5 eV
-B) 1.2 eV
-C) 5.8 eV
-D) 0.6 eV
+Q: A 60 kg mass falls freely from 3 m. What is its speed just before hitting the ground? (g = 10 m/s²)
+A) 5.48 m/s
+B) 7.75 m/s
+C) 10.75 m/s
+D) 60 m/s
 ANS: B
-EXP: Kmax = hν − φ = 3.5 − 2.3 = 1.2 eV.
+EXP: v = √(2gh) = √(2×10×3) = 7.75 m/s (independent of mass).
 
-Q: For a simple harmonic oscillator, if the amplitude is doubled, the total energy becomes:
-A) double
-B) four times
-C) half
-D) the same
+Q: Gauss's law relates the electric flux through a closed surface to:
+A) the current through the surface
+B) the charge enclosed divided by ε₀
+C) the magnetic field inside
+D) the surface area only
 ANS: B
-EXP: E = (1/2)kA², so doubling A multiplies E by 4.
+EXP: Φ = Q_enclosed/ε₀.
 
-Q: What is the moment of inertia of a ring of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
-A) 2 kg m²
-B) 4 kg m²
-C) 4.1 kg m²
-D) 8 kg m²
+Q: The acceleration due to gravity on the Moon is about what fraction of that on Earth?
+A) 1/2
+B) 1/6
+C) 1/4
+D) 1/10
 ANS: B
-EXP: I = 1 MR² = 1 × 4 × 1² = 4 kg m².
-
-Q: Two point charges of 4 μC and 1 μC are 3 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
-A) 4 × 10⁻³ N
-B) 40 × 10⁻³ N
-C) 12 × 10⁻³ N
-D) 0.44 × 10⁻³ N
-ANS: A
-EXP: F = kq₁q₂/r² = 9×10⁹ × 4×10⁻⁶ × 1×10⁻⁶ / 3² = 4 × 10⁻³ N.
-
-Q: What is the efficiency of a Carnot engine working between 500 K and 300 K?
-A) 20%
-B) 40%
-C) 50%
-D) 60%
-ANS: B
-EXP: η = 1 − T₂/T₁ = 1 − 300/500 = 40%.
-
-Q: The Maxwell equation ∇·B = 0 expresses that:
-A) a changing magnetic field induces an electric field
-B) electric charge is conserved
-C) magnetic monopoles do not exist
-D) light travels at speed c
-ANS: C
-EXP: Zero divergence of B means magnetic field lines have no sources or sinks, so there are no isolated magnetic charges.
-
-Q: Planck's constant has the same dimensions as:
-A) Power
-B) Angular momentum
-C) Linear momentum
-D) Energy
-ANS: B
-EXP: h = E/ν has dimensions ML²T⁻² × T = ML²T⁻¹, the same as angular momentum (mvr).
-
-Q: What is the efficiency of a Carnot engine working between 400 K and 300 K?
-A) 12.5%
-B) 25%
-C) 35%
-D) 75%
-ANS: B
-EXP: η = 1 − T₂/T₁ = 1 − 300/400 = 25%.
+EXP: g on the Moon ≈ 1.62 m/s², about one-sixth of 9.8 m/s².
 
 Q: A thin glass lens (μ = 1.5) has a focal length of 20 cm in air. What is its focal length when immersed in water (μ = 4/3)?
 A) 20 cm
@@ -88,437 +32,285 @@ D) 80 cm
 ANS: D
 EXP: By the lens-maker formula, 1/f ∝ (μ_rel − 1). In air: 0.5. In water: 1.5/(4/3) − 1 = 0.125. f increases by 0.5/0.125 = 4 times: 80 cm.
 
-Q: A body moves in a circle of radius 1 m, completing one revolution every 1 s. What is its centripetal acceleration? (π ≈ 3.14)
-A) 3.14 m/s²
-B) 6.28 m/s²
-C) 39.44 m/s²
-D) 78.88 m/s²
+Q: For a convex lens, an object placed beyond 2F forms an image that is:
+A) At infinity
+B) Between F and 2F, real, inverted and diminished
+C) At F, same size
+D) Beyond 2F, virtual and erect
+ANS: B
+EXP: A convex lens forms a real, inverted, diminished image between F and 2F when the object is beyond 2F.
+
+Q: A child on a swing moves to and fro about a fixed position. What type of motion is this?
+A) Oscillatory motion
+B) Circular motion
+C) Random motion
+D) Linear motion
+ANS: A
+EXP: In oscillatory motion, an object moves to and fro about a central position. A swing does this.
+
+Q: A conducting rod of length 1 m rotates in a plane perpendicular to a uniform magnetic field of 0.5 T, about an axis through one end, with angular speed 20 rad/s. What is the emf induced between its ends?
+A) 2.5 V
+B) 5 V
+C) 10 V
+D) 20 V
+ANS: B
+EXP: Each element dr at distance r moves with speed ωr, giving emf dε = Bωr dr. Integrating from 0 to L gives ε = BωL²/2 = 0.5 × 20 × 1² / 2 = 5 V.
+
+Q: Capacitors of 2 μF and 3 μF are connected in series across a 10 V battery. What charge does each capacitor carry?
+A) 12 μC
+B) 20 μC
+C) 30 μC
+D) 50 μC
+ANS: A
+EXP: C_eq = (2 × 3)/(2 + 3) = 1.2 μF. Q = 1.2 × 10 = 12 μC, the same on each in series.
+
+Q: A body has initial velocity 5 m/s and acceleration 2 m/s². What is its velocity after 4 s?
+A) 7 m/s
+B) 8 m/s
+C) 13 m/s
+D) 18 m/s
 ANS: C
-EXP: a = 4π²r/T² = 4 × 3.14² × 1/1² ≈ 39.44 m/s².
+EXP: v = u + at = 5 + 2×4 = 13 m/s.
+
+Q: What is the time period of a simple pendulum of length 0.25 m? (g = 9.8 m/s², π = 3.14)
+A) 0.5 s
+B) 1 s
+C) 1.5 s
+D) 2.01 s
+ANS: B
+EXP: T = 2π√(L/g) = 2 × 3.14 × √(0.25/9.8) ≈ 1 s.
+
+Q: Planck's constant has the same dimensions as:
+A) Energy
+B) Power
+C) Linear momentum
+D) Angular momentum
+ANS: D
+EXP: h = E/ν has dimensions ML²T⁻² × T = ML²T⁻¹, the same as angular momentum (mvr).
+
+Q: What is the kinetic energy of a body of mass 0.5 kg moving at 20 m/s?
+A) 50 J
+B) 110 J
+C) 200 J
+D) 100 J
+ANS: D
+EXP: KE = ½mv² = ½ × 0.5 × 20² = 100 J.
+
+Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
+A) Sixteen times
+B) Twice
+C) Half
+D) Four times
+ANS: B
+EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
+
+Q: A solid sphere and a hollow sphere of equal mass and radius roll without slipping down the same incline from rest. Which reaches the bottom first?
+A) Solid sphere, because its moment of inertia is smaller relative to MR²
+B) Hollow sphere, because its moment of inertia is larger
+C) Cannot be determined without the incline length
+D) Both arrive together because mass and radius are equal
+ANS: A
+EXP: For rolling, acceleration down the incline is a=g sinθ/[1+I/(MR²)]. A solid sphere has I=2MR²/5; a thin hollow sphere has I=2MR²/3. The solid sphere has the smaller denominator and greater acceleration. Watch out: Translation and rotation share the gravitational energy; moment of inertia affects acceleration.
 
 Q: Two point charges of 2 μC and 2 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
 A) 360 × 10⁻³ N
-B) 36 × 10⁻³ N
-C) 4 × 10⁻³ N
-D) 45 × 10⁻³ N
-ANS: B
+B) 45 × 10⁻³ N
+C) 36 × 10⁻³ N
+D) 4 × 10⁻³ N
+ANS: C
 EXP: F = kq₁q₂/r² = 9×10⁹ × 2×10⁻⁶ × 2×10⁻⁶ / 1² = 36 × 10⁻³ N.
 
-Q: A 5 kg mass falls freely from 10 m. What is its speed just before hitting the ground? (g = 10 m/s²)
-A) 10 m/s
-B) 14.14 m/s
-C) 17.14 m/s
-D) 200 m/s
-ANS: B
-EXP: v = √(2gh) = √(2×10×10) = 14.14 m/s (independent of mass).
-
-Q: The value of g at the centre of the Earth is what?
-A) Maximum
-B) Zero
-C) 9.8 m/s²
-D) 4.9 m/s²
-ANS: B
-EXP: At the centre the pulls from all sides cancel, so g = 0.
-
-Q: The moment of inertia of a uniform solid sphere of mass M and radius R about a diameter is:
-A) (1/2) MR²
-B) (2/3) MR²
-C) MR²
-D) (2/5) MR²
-ANS: D
-EXP: For a solid sphere, I = (2/5)MR².
-
-Q: A full-wave rectifier is fed from a 50 Hz AC supply. What is the fundamental frequency of the ripple in its output?
-A) 100 Hz
-B) 50 Hz
-C) 25 Hz
-D) 200 Hz
+Q: Two point charges of 4 μC and 5 μC are 2 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 45 × 10⁻³ N
+B) 90 × 10⁻³ N
+C) 450 × 10⁻³ N
+D) 5 × 10⁻³ N
 ANS: A
-EXP: A full-wave rectifier passes both half-cycles, giving two output pulses per input cycle, so the ripple frequency is 2 × 50 = 100 Hz.
+EXP: F = kq₁q₂/r² = 9×10⁹ × 4×10⁻⁶ × 5×10⁻⁶ / 2² = 45 × 10⁻³ N.
 
-Q: For a given launch speed, the horizontal range of a projectile on level ground is greatest at an angle of:
-A) 30°
-B) 45°
-C) 60°
-D) 90°
+Q: For the hydrogen atom, what is the ratio of the wavelength of the first line of the Balmer series to that of the first line of the Lyman series?
+A) 5/27
+B) 27/5
+C) 9/4
+D) 4/3
 ANS: B
-EXP: R = u² sin 2θ / g is greatest when sin 2θ = 1, i.e. θ = 45°.
+EXP: Lyman first line: 1/λ = R(1 − 1/4) = 3R/4. Balmer first line: 1/λ = R(1/4 − 1/9) = 5R/36. λ_B/λ_L = (3/4)/(5/36) = 27/5.
 
-Q: A 12 V battery drives a current of 3 A through a resistor. What is its resistance?
-A) 4 Ω
-B) 15 Ω
-C) 36 Ω
-D) 9 Ω
+Q: A radioactive sample has a half-life of 2 days. What fraction remains after 6 days?
+A) 1/4
+B) 1/16
+C) 1/8
+D) 1/3
+ANS: C
+EXP: 6/2 = 3 half-lives: (1/2)^3 = 1/8.
+
+Q: One mole of an ideal gas expands reversibly and isothermally at 300 K until its volume doubles. What is the change in entropy of the gas? (R = 8.314 J mol⁻¹ K⁻¹)
+A) 5.76 J K⁻¹
+B) 2.49 J K⁻¹
+C) Zero
+D) 11.5 J K⁻¹
 ANS: A
-EXP: R = V/I = 12/3 = 4 Ω.
+EXP: For an isothermal ideal-gas process ΔS = nR ln(V₂/V₁) = 1 × 8.314 × ln 2 = 8.314 × 0.693 ≈ 5.76 J K⁻¹. The temperature does not enter the final answer.
 
-Q: Gauss's law relates the electric flux through a closed surface to:
-A) the surface area only
-B) the charge enclosed divided by ε₀
-C) the current through the surface
-D) the magnetic field inside
-ANS: B
-EXP: Φ = Q_enclosed/ε₀.
+Q: A block is released from rest at height h on a smooth incline. At the bottom it moves onto a rough horizontal floor with coefficient of kinetic friction μ. How far does it slide on the floor before stopping?
+A) h/μ
+B) h/(2μ)
+C) μh
+D) h
+ANS: A
+EXP: Energy: mgh = μmg·d, so d = h/μ. The incline angle does not matter because the incline is smooth.
 
-Q: Ravi presses a ball of wet clay (mitti) flat with his palm. What has his force changed?
-A) The material it is made of
-B) Its shape
-C) Its colour
-D) Its weight
-ANS: B
-EXP: A force can change the shape of an object. Pressing the clay makes it flat, but its colour, weight and material stay the same.
-
-Q: A plano-convex lens of refractive index 1.5 has a curved surface of radius of curvature 20 cm. Its plane surface is silvered. The system behaves as:
-A) a convex mirror of focal length 20 cm
-B) a concave mirror of focal length 20/3 cm (≈ 6.67 cm)
-C) a concave mirror of focal length 40 cm
-D) a concave mirror of focal length 20 cm
-ANS: D
-EXP: Focal length of the lens: 1/f = (μ − 1)/R = 0.5/20, so f = 40 cm. Light passes through the lens twice and reflects once at the plane mirror (focal length infinite), so the power is P = 2/f + 0 = 2/40, giving an equivalent concave mirror of focal length 20 cm (equal to R/[2(μ − 1)]).
-
-Q: The linear momentum of a body is increased by 20%. Its kinetic energy increases by:
-A) 20%
-B) 21%
-C) 40%
-D) 44%
-ANS: D
-EXP: K = p²/2m, so K becomes (1.2)² = 1.44 times the original, an increase of 44%.
-
-Q: What is the energy of a photon of wavelength 400 nm? (hc ≈ 1240 eV nm)
-A) 0.32 eV
-B) 6.2 eV
-C) 3.1 eV
-D) 3.6 eV
+Q: A body starts with velocity 8 m/s and moves with uniform acceleration 1.5 m/s². What distance does it cover in 10 s?
+A) 80 m
+B) 150 m
+C) 155 m
+D) 165 m
 ANS: C
-EXP: E = hc/λ = 1240/400 ≈ 3.1 eV.
+EXP: s = ut + ½at² = 8×10 + ½×1.5×10² = 155 m.
 
-Q: A body starts with velocity 10 m/s and moves with uniform acceleration 3 m/s². What distance does it cover in 5 s?
-A) 195/2 m
-B) 50 m
-C) 175/2 m
-D) 75 m
-ANS: C
-EXP: s = ut + ½at² = 10×5 + ½×3×5² = 175/2 m.
-
-Q: What is the moment of inertia of a ring of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
-A) 0.25 kg m²
-B) 0.6 kg m²
-C) 1 kg m²
-D) 0.5 kg m²
+Q: A planet has the same average density as the Earth but twice its radius. If the escape velocity from the Earth is 11.2 km/s, what is the escape velocity from this planet?
+A) 5.6 km/s
+B) 11.2 km/s
+C) 15.8 km/s
+D) 22.4 km/s
 ANS: D
-EXP: I = 1 MR² = 1 × 2 × 0.5² = 0.5 kg m².
+EXP: v = √(2GM/R) and M = (4/3)πR³ρ, so v = R√(8πGρ/3), i.e. v ∝ R when density is the same. Doubling R doubles v: 2 × 11.2 = 22.4 km/s.
+
+Q: The escape velocity from the Earth's surface is about:
+A) 3.0 km/s
+B) 7.9 km/s
+C) 11.2 km/s
+D) 15.0 km/s
+ANS: C
+EXP: vₑ = √(2GM/R) ≈ 11.2 km/s.
+
+Q: A 2 kg mass falls freely from 25 m. What is its speed just before hitting the ground? (g = 10 m/s²)
+A) 15.81 m/s
+B) 22.36 m/s
+C) 25.36 m/s
+D) 500 m/s
+ANS: B
+EXP: v = √(2gh) = √(2×10×25) = 22.36 m/s (independent of mass).
+
+Q: A body moves in a circle of radius 1 m, completing one revolution every 4 s. What is its centripetal acceleration? (π ≈ 3.14)
+A) 0.79 m/s²
+B) 1.57 m/s²
+C) 2.46 m/s²
+D) 4.93 m/s²
+ANS: C
+EXP: a = 4π²r/T² = 4 × 3.14² × 1/4² ≈ 2.46 m/s².
+
+Q: What power is used by a 55 Ω resistor connected to 220 V?
+A) 12100 W
+B) 4 W
+C) 880 W
+D) 440 W
+ANS: C
+EXP: P = V²/R = 220²/55 = 880 W.
+
+Q: What is the efficiency of a Carnot engine working between 400 K and 300 K?
+A) 12.5%
+B) 25%
+C) 35%
+D) 75%
+ANS: B
+EXP: η = 1 − T₂/T₁ = 1 − 300/400 = 25%.
+
+Q: A sound wave of frequency 170 Hz travels at 340 m/s. Its wavelength is:
+A) 0.5 m
+B) 2 m
+C) 170 m
+D) 57,800 m
+ANS: B
+EXP: v = fλ, so λ = 340/170 = 2 m.
+
+Q: A uniform solid sphere rolls without slipping on a horizontal floor. What fraction of its total kinetic energy is rotational?
+A) 2/5
+B) 1/2
+C) 5/7
+D) 2/7
+ANS: D
+EXP: KE_rot = (1/2)(2/5 MR²)ω² = (1/5)Mv² and KE_trans = (1/2)Mv², so total = (7/10)Mv². Fraction rotational = (1/5)/(7/10) = 2/7.
+
+Q: Total internal reflection can occur when light travels from:
+A) Any medium at normal incidence
+B) A rarer to a denser medium at any angle
+C) A denser to a rarer medium at an angle greater than the critical angle
+D) A denser to a rarer medium at an angle less than the critical angle
+ANS: C
+EXP: Light must go from denser to rarer, and the angle of incidence must exceed the critical angle.
+
+Q: A 55 Ω resistor is connected to 220 V. What current flows?
+A) 12100 A
+B) 5 A
+C) 0.25 A
+D) 4 A
+ANS: D
+EXP: I = V/R = 220/55 = 4 A.
 
 Q: At constant temperature, Boyle’s law states that pressure is:
-A) Inversely proportional to volume
+A) Directly proportional to volume
 B) Independent of volume
-C) Proportional to square of volume
-D) Directly proportional to volume
-ANS: A
+C) Inversely proportional to volume
+D) Proportional to square of volume
+ANS: C
 EXP: For a fixed mass of gas at constant temperature, PV is constant.
 
-Q: What is the time period of a simple pendulum of length 4 m? (g = 9.8 m/s², π = 3.14)
-A) 2.01 s
-B) 4.01 s
-C) 4.51 s
-D) 8.02 s
-ANS: B
-EXP: T = 2π√(L/g) = 2 × 3.14 × √(4/9.8) ≈ 4.01 s.
+Q: What is the moment of inertia of a solid sphere of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
+A) 1.6 kg m²
+B) 4 kg m²
+C) 3.2 kg m²
+D) 1.7 kg m²
+ANS: A
+EXP: I = 2/5 MR² = 2/5 × 4 × 1² = 1.6 kg m².
 
-Q: If the speed of light c, the gravitational constant G and Planck's constant h are taken as fundamental quantities, mass is proportional to:
-A) (hG/c)^(1/2)
-B) (Gh/c³)^(1/2)
-C) hc/G
-D) (hc/G)^(1/2)
-ANS: D
-EXP: Let M ∝ c^p G^q h^r with c: LT⁻¹, G: M⁻¹L³T⁻², h: ML²T⁻¹. Equating powers: M: −q + r = 1; L: p + 3q + 2r = 0; T: −p − 2q − r = 0. Adding the L and T equations gives q + r = 0, so q = −1/2, r = 1/2 and p = 1/2. Hence M ∝ (hc/G)^(1/2), the Planck mass.
-
-Q: In an Atwood machine with masses 4 kg and 1 kg (g = 10 m/s²), what is the tension in the string?
-A) 40 N
-B) 16 N
-C) 10 N
-D) 21 N
-ANS: B
-EXP: T = 2m₁m₂g/(m₁ + m₂) = 16 N.
-
-Q: A 2 kg block on a rough floor (coefficient of kinetic friction 0.5) is pulled horizontally with 20 N. What is its acceleration? (g = 10 m/s²)
+Q: Two masses of 5 kg and 3 kg hang over a frictionless pulley (Atwood machine). What is the acceleration of the system? (g = 10 m/s²)
 A) 5 m/s²
-B) 6 m/s²
-C) 7 m/s²
+B) 50/3 m/s²
+C) 5/2 m/s²
 D) 10 m/s²
-ANS: A
-EXP: Friction = μmg = 10 N; a = (20 − 10)/2 = 5 m/s².
-
-Q: For a convex lens, an object placed beyond 2F forms an image that is:
-A) Beyond 2F, virtual and erect
-B) At F, same size
-C) At infinity
-D) Between F and 2F, real, inverted and diminished
-ANS: D
-EXP: A convex lens forms a real, inverted, diminished image between F and 2F when the object is beyond 2F.
-
-Q: A particle moves in a three-dimensional isotropic harmonic oscillator potential, with energy levels E = (n + 3/2)ħω, where n = nₓ + n_y + n_z. What is the degeneracy of the level with energy 7ħω/2?
-A) 3
-B) 4
-C) 6
-D) 10
 ANS: C
-EXP: 7ħω/2 = (n + 3/2)ħω gives n = 2. The number of ways to write 2 as nₓ + n_y + n_z with non-negative integers is (n + 1)(n + 2)/2 = 3 × 4/2 = 6: (2,0,0) three ways and (1,1,0) three ways.
-
-Q: A uniform solid cylinder and a thin ring are released from rest on the same rough inclined plane and roll down without slipping. What is the ratio of the acceleration of the solid cylinder to that of the ring?
-A) 4/3
-B) 1
-C) 3/4
-D) 3/2
-ANS: A
-EXP: For rolling without slipping, a = g sin θ / (1 + I/MR²). For the solid cylinder I/MR² = 1/2, so a = (2/3)g sin θ; for the ring I/MR² = 1, so a = (1/2)g sin θ. Ratio = (2/3)/(1/2) = 4/3.
-
-Q: In acidic solution, how many moles of Fe²⁺ are oxidised by one mole of MnO₄⁻?
-A) 2
-B) 3
-C) 5
-D) 6
-ANS: C
-EXP: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, so one MnO₄⁻ accepts 5 electrons. Each Fe²⁺ → Fe³⁺ gives one electron, so 5 mol Fe²⁺ are oxidised.
-
-Q: For a first-order reaction, the half-life:
-A) is independent of the initial concentration
-B) is zero
-C) doubles when concentration doubles
-D) depends on the square of concentration
-ANS: A
-EXP: t½ = 0.693/k for a first-order reaction.
-
-Q: Ignoring pairing energy, what is the crystal field stabilisation energy (CFSE) of the high-spin complex [CoF₆]³⁻?
-A) −1.6 Δ₀
-B) 0
-C) −2.4 Δ₀
-D) −0.4 Δ₀
-ANS: D
-EXP: Co³⁺ is d⁶. F⁻ is weak field, so high spin: t₂g⁴e_g². CFSE = 4(−0.4Δ₀) + 2(+0.6Δ₀) = −1.6Δ₀ + 1.2Δ₀ = −0.4Δ₀.
-
-Q: 4 g of NaOH is dissolved to make 500 mL of solution. Its molarity is:
-A) 0.4 M
-B) 0.1 M
-C) 2 M
-D) 0.2 M
-ANS: D
-EXP: Moles = 4/40 = 0.1. Molarity = 0.1/0.5 L = 0.2 M.
-
-Q: A reaction is spontaneous at constant temperature and pressure when ΔG is:
-A) negative
-B) positive
-C) equal to ΔH always
-D) zero
-ANS: A
-EXP: Spontaneous processes have ΔG < 0.
-
-Q: What is the pH of a 1 × 10^-5 M solution of HCl (a strong acid)?
-A) 4
-B) 5
-C) 6
-D) 9
-ANS: B
-EXP: HCl ionises fully: [H⁺] = 1 × 10^-5 M, pH = −log[H⁺] = 5.
-
-Q: Which of these has the highest lattice energy?
-A) KCl
-B) CaO
-C) NaCl
-D) MgO
-ANS: D
-EXP: Lattice energy rises with ionic charge and falls with ionic size. MgO has 2+/2− ions and the smaller cation (Mg²⁺ vs Ca²⁺).
-
-Q: What is the hybridisation of carbon in methane (CH₄)?
-A) sp³
-B) sp
-C) sp²
-D) sp³d
-ANS: A
-EXP: Carbon forms four equivalent σ bonds using sp³ hybrid orbitals.
-
-Q: What is the hybridisation of sulfur in SF₆?
-A) sp³d
-B) sp³d²
-C) sp³
-D) dsp²
-ANS: B
-EXP: Six bond pairs, no lone pairs: octahedral, sp³d².
-
-Q: 5.85 g of a solute (molar mass 58.5 g/mol) is dissolved to make 250 mL of solution. What is the molarity?
-A) 0.8 M
-B) 0.2 M
-C) 0.4 M
-D) 0.1 M
-ANS: C
-EXP: Moles = 0.1; M = moles/volume in L = 0.4 mol/L.
-
-Q: How many geometrical isomers does the octahedral complex [Co(NH₃)₄Cl₂]⁺ have?
-A) 1
-B) 2
-C) 3
-D) 4
-ANS: B
-EXP: MA₄B₂ shows cis and trans isomers.
-
-Q: For a 3d orbital, the azimuthal quantum number l is:
-A) 0
-B) 1
-C) 2
-D) 3
-ANS: C
-EXP: s, p, d, f correspond to l = 0, 1, 2, 3. A d orbital has l = 2.
-
-Q: For the reaction N₂(g) + 3H₂(g) → 2NH₃(g) at 300 K, what is ΔH − ΔU? (R = 8.314 J K⁻¹ mol⁻¹)
-A) −4.99 kJ (ΔH less than ΔU)
-B) +4.99 kJ (ΔH greater than ΔU)
-C) −2.49 kJ (ΔH less than ΔU)
-D) −7.48 kJ (ΔH less than ΔU)
-ANS: A
-EXP: ΔH = ΔU + Δn(g)RT. Δn(g) = 2 − (1 + 3) = −2. So ΔH − ΔU = −2 × 8.314 × 300 = −4988 J ≈ −4.99 kJ.
-
-Q: How many moles are there in 196 g of CO₂ (molar mass 44 g/mol)?
-A) 0.224
-B) 4.455
-C) 4.955
-D) 8.909
-ANS: B
-EXP: n = mass/M = 196/44 = 4.455 mol.
-
-Q: What is the bond angle in a BF₃ molecule?
-A) 90°
-B) 109.5°
-C) 120°
-D) 180°
-ANS: C
-EXP: BF₃ is trigonal planar with sp² boron.
-
-Q: Across a period from left to right, atomic radius generally:
-A) stays the same
-B) increases
-C) decreases
-D) first increases then doubles
-ANS: C
-EXP: Nuclear charge increases while electrons enter the same shell, pulling them closer.
-
-Q: How many moles are there in 22 g of carbon dioxide?
-A) 0.25
-B) 0.5
-C) 1
-D) 2
-ANS: B
-EXP: Molar mass of CO₂ = 44 g/mol; 22/44 = 0.5 mol.
-
-Q: The pH of a neutral solution at 25 °C is:
-A) 0
-B) 7
-C) 10
-D) 14
-ANS: B
-EXP: Neutral solutions have pH 7; acids are below and bases above.
-
-Q: Which element has the highest electronegativity?
-A) Nitrogen
-B) Chlorine
-C) Fluorine
-D) Oxygen
-ANS: C
-EXP: Fluorine has the highest electronegativity (about 4.0 on the Pauling scale).
-
-Q: A first-order reaction has rate constant 0.1386 min⁻¹. What is its half-life?
-A) 2.5 min
-B) 5 min
-C) 7.22 min
-D) 10 min
-ANS: B
-EXP: t½ = 0.693/k = 0.693/0.1386 = 5 min.
+EXP: a = (m₁ − m₂)g/(m₁ + m₂) = 2×10/8 = 5/2 m/s².
 
 Q: What is the depression in freezing point of a 0.1 molal aqueous NaCl solution? (K_f = 1.86 K kg mol⁻¹; assume complete dissociation.)
-A) 0.186 K
-B) 0.558 K
+A) 0.558 K
+B) 0.186 K
 C) 0.372 K
 D) 0.093 K
 ANS: C
 EXP: ΔT_f = i K_f m = 2 × 1.86 × 0.1 = 0.372 K.
 
-Q: Tollens' reagent gives a silver mirror with:
-A) Ketones
-B) Aldehydes
-C) Ethers
-D) Alcohols
-ANS: B
-EXP: Aldehydes reduce ammoniacal silver nitrate to metallic silver; ketones (except α-hydroxy ketones) do not.
-
-Q: How many molecules are in 48 g of CH₄ (molar mass 16 g/mol)? (Nₐ = 6.022 × 10²³)
-A) 18.07 × 10²³
-B) 6.02 × 10²³
-C) 9.03 × 10²³
-D) 36.13 × 10²³
-ANS: A
-EXP: Moles = 48/16 = 3; molecules = 3 × 6.022 × 10²³.
-
-Q: Ethanol (C₂H₅OH) and dimethyl ether (CH₃OCH₃) are:
-A) Position isomers
-B) Chain isomers
-C) Geometrical isomers
-D) Functional group isomers
+Q: Which element has the highest electronegativity?
+A) Chlorine
+B) Nitrogen
+C) Oxygen
+D) Fluorine
 ANS: D
-EXP: Same formula C₂H₆O, different functional groups (alcohol vs ether).
+EXP: Fluorine has the highest electronegativity (about 4.0 on the Pauling scale).
 
-Q: The maximum number of electrons in the shell with n = 3 is:
-A) 8
-B) 9
-C) 18
-D) 32
-ANS: C
-EXP: A shell holds 2n² electrons: 2 × 9 = 18.
+Q: 4 g of NaOH is dissolved to make 500 mL of solution. Its molarity is:
+A) 2 M
+B) 0.1 M
+C) 0.4 M
+D) 0.2 M
+ANS: D
+EXP: Moles = 4/40 = 0.1. Molarity = 0.1/0.5 L = 0.2 M.
 
-Q: What is the shape of the water molecule?
-A) Trigonal planar
-B) Bent (V-shaped)
+Q: What is the shape of XeF₄?
+A) See-saw
+B) Octahedral
 C) Tetrahedral
-D) Linear
-ANS: B
-EXP: Two lone pairs on oxygen give water a bent shape, about 104.5°.
-
-Q: The correct order of first ionisation enthalpy of the elements B, C, N and O is:
-A) B < C < N < O
-B) O < N < C < B
-C) C < B < O < N
-D) B < C < O < N
+D) Square planar
 ANS: D
-EXP: Ionisation enthalpy generally rises across period 2, but N (stable half-filled 2p³) has a higher value than O, and B is lower than C, giving B < C < O < N.
+EXP: Xe has 4 bond pairs and 2 lone pairs (sp³d²). The lone pairs sit opposite each other, giving a square planar shape.
 
-Q: A buffer contains 0.2 M acetic acid and 0.1 M sodium acetate. If pKa of acetic acid is 4.74, the pH of the buffer is about:
-A) 3.44
-B) 4.44
-C) 4.74
-D) 5.04
-ANS: B
-EXP: Henderson equation: pH = pKa + log([salt]/[acid]) = 4.74 + log(0.1/0.2) = 4.74 − 0.30 = 4.44.
-
-Q: Which of these species is an electrophile?
-A) NH₃
-B) NO₂⁺
-C) CN⁻
-D) H₂O
-ANS: B
-EXP: The nitronium ion is electron-deficient and seeks electrons; NH₃, CN⁻ and H₂O have lone pairs to donate and act as nucleophiles.
-
-Q: The major product when HBr adds to propene (no peroxide) is:
-A) 1-bromopropane
-B) 1,2-dibromopropane
-C) 2-bromopropane
-D) Propane
-ANS: C
-EXP: Markovnikov's rule: H goes to the carbon with more H atoms; Br goes to the middle carbon, giving 2-bromopropane.
-
-Q: Which vitamin is also called ascorbic acid?
-A) Vitamin B12
-B) Vitamin D
-C) Vitamin A
-D) Vitamin C
+Q: How much carbon dioxide, measured at STP, is released when 10 g of pure calcium carbonate is heated completely? (Ca = 40, C = 12, O = 16; molar volume at STP = 22.4 L)
+A) 22.4 L
+B) 4.48 L
+C) 1.12 L
+D) 2.24 L
 ANS: D
-EXP: Ascorbic acid is vitamin C.
+EXP: CaCO₃ → CaO + CO₂. Molar mass of CaCO₃ = 40 + 12 + 48 = 100 g/mol, so 10 g = 0.1 mol, which gives 0.1 mol CO₂. Volume = 0.1 × 22.4 = 2.24 L.
 
 Q: How many unpaired electrons does a high-spin Fe³⁺ ion have?
 A) 1
@@ -528,37 +320,471 @@ D) 5
 ANS: D
 EXP: Fe³⁺ is d⁵. In a high-spin arrangement each of the five d orbitals holds one electron.
 
-Q: A first-order reaction has rate constant 0.231 min⁻¹. What is its half-life?
-A) 1.5 min
-B) 3 min
-C) 4.33 min
-D) 6 min
+Q: What type of bond is formed between sodium and chlorine in NaCl?
+A) Hydrogen bond
+B) Ionic bond
+C) Metallic bond
+D) Covalent bond
 ANS: B
-EXP: t½ = 0.693/k = 0.693/0.231 = 3 min.
+EXP: Sodium gives an electron to chlorine, forming ions held by an ionic bond.
 
-Q: The enzyme that cuts DNA at specific sequences in genetic engineering is:
-A) Restriction endonuclease
-B) RNA polymerase
-C) DNA ligase
-D) DNA polymerase
+Q: Ignoring pairing energy, what is the crystal field stabilisation energy (CFSE) of the high-spin complex [CoF₆]³⁻?
+A) 0
+B) −2.4 Δ₀
+C) −0.4 Δ₀
+D) −1.6 Δ₀
+ANS: C
+EXP: Co³⁺ is d⁶. F⁻ is weak field, so high spin: t₂g⁴e_g². CFSE = 4(−0.4Δ₀) + 2(+0.6Δ₀) = −1.6Δ₀ + 1.2Δ₀ = −0.4Δ₀.
+
+Q: Which base is found in RNA but not in DNA?
+A) Cytosine
+B) Adenine
+C) Uracil
+D) Thymine
+ANS: C
+EXP: RNA has uracil in place of thymine.
+
+Q: For the reaction N₂(g) + 3H₂(g) → 2NH₃(g) at 300 K, what is ΔH − ΔU? (R = 8.314 J K⁻¹ mol⁻¹)
+A) +4.99 kJ (ΔH greater than ΔU)
+B) −2.49 kJ (ΔH less than ΔU)
+C) −4.99 kJ (ΔH less than ΔU)
+D) −7.48 kJ (ΔH less than ΔU)
+ANS: C
+EXP: ΔH = ΔU + Δn(g)RT. Δn(g) = 2 − (1 + 3) = −2. So ΔH − ΔU = −2 × 8.314 × 300 = −4988 J ≈ −4.99 kJ.
+
+Q: 3,3-Dimethylbut-1-ene reacts with HBr (no peroxide). What is the major product?
+A) 2-Bromo-2,3-dimethylbutane
+B) 2-Bromo-3,3-dimethylbutane
+C) 1-Bromo-3,3-dimethylbutane
+D) 1-Bromo-2,3-dimethylbutane
 ANS: A
-EXP: Restriction enzymes ("molecular scissors") recognise palindromic sequences and cut DNA there.
+EXP: Protonation of the double bond (Markovnikov) gives a secondary carbocation at C-2, next to a quaternary carbon. A 1,2-methyl shift converts it into the more stable tertiary carbocation at C-3 of the original chain. Bromide then attacks that carbon, giving 2-bromo-2,3-dimethylbutane as the major product.
 
-Q: A coding DNA strand has the sequence 5′-ATG CCA TTT-3′. What is the corresponding mRNA sequence written 5′ to 3′?
-A) 5′-UAC GGU AAA-3′
-B) 5′-TAC GGT AAA-3′
-C) 5′-AUG GGU UUU-3′
-D) 5′-AUG CCA UUU-3′
-ANS: D
-EXP: The mRNA sequence matches the coding strand in the 5′→3′ direction except that uracil replaces thymine: AUG CCA UUU. Watch out: The coding strand is not the template strand; mRNA resembles the coding strand with U instead of T.
+Q: What is the hybridisation of carbon in methane (CH₄)?
+A) sp
+B) sp³
+C) sp²
+D) sp³d
+ANS: B
+EXP: Carbon forms four equivalent σ bonds using sp³ hybrid orbitals.
 
-Q: A vaccine gives:
-A) no memory
-B) passive immunity
-C) innate immunity
-D) active immunity
+Q: For a process, ΔH = −20 kJ mol⁻¹ and ΔS = −50 J K⁻¹ mol⁻¹, both independent of temperature. The process is spontaneous:
+A) only above 400 K
+B) at all temperatures
+C) only below 400 K
+D) at no temperature
+ANS: C
+EXP: ΔG = ΔH − TΔS = −20 000 + 50T (J mol⁻¹). ΔG < 0 when T < 20 000/50 = 400 K. With both ΔH and ΔS negative, the process is favoured at low temperature.
+
+Q: In a solution of common salt in water, what is water called?
+A) The precipitate
+B) The solvent
+C) The solute
+D) The residue
+ANS: B
+EXP: The substance that dissolves (salt) is the solute. The substance in which it dissolves (water) is the solvent. Together they make the solution.
+
+Q: Which of the following elements has the highest first ionisation enthalpy?
+A) Nitrogen
+B) Oxygen
+C) Carbon
+D) Boron
+ANS: A
+EXP: Across period 2 ionisation enthalpy generally rises, but nitrogen (2p³, half-filled and extra stable) is higher than oxygen (2p⁴, where pairing repulsion makes removal easier). Values: B 801, C 1086, N 1402, O 1314 kJ mol⁻¹.
+
+Q: How many stereoisomers are possible for pent-3-en-2-ol, CH₃–CH=CH–CH(OH)–CH₃?
+A) 2
+B) 3
+C) 4
+D) 6
+ANS: C
+EXP: The C=C double bond can be E or Z, and C-2 is a stereocentre (bearing H, OH, CH₃ and CH=CHCH₃), so it can be R or S. The two elements are independent and the molecule has no symmetry, so there are 2 × 2 = 4 stereoisomers.
+
+Q: Tollens' reagent gives a silver mirror with:
+A) Ketones
+B) Ethers
+C) Alcohols
+D) Aldehydes
 ANS: D
-EXP: The body makes its own antibodies and memory cells.
+EXP: Aldehydes reduce ammoniacal silver nitrate to metallic silver; ketones (except α-hydroxy ketones) do not.
+
+Q: How many moles are there in 22 g of carbon dioxide?
+A) 0.25
+B) 0.5
+C) 1
+D) 2
+ANS: B
+EXP: Molar mass of CO₂ = 44 g/mol; 22/44 = 0.5 mol.
+
+Q: Which type of isomerism is shown by but-2-ene?
+A) Metamerism
+B) Geometrical (cis–trans) isomerism
+C) Optical isomerism
+D) Tautomerism
+ANS: B
+EXP: Restricted rotation about C=C with two different groups on each carbon gives cis and trans forms.
+
+Q: The number of molecules in one mole is approximately:
+A) 1.66 × 10⁻²⁷
+B) 9.81 × 10²³
+C) 6.022 × 10²³
+D) 3.011 × 10²³
+ANS: C
+EXP: Avogadro’s constant is approximately 6.022 × 10²³ entities per mole.
+
+Q: Which of the following aldehydes does NOT undergo the Cannizzaro reaction with concentrated NaOH?
+A) Benzaldehyde (C₆H₅CHO)
+B) Ethanal (CH₃CHO)
+C) 2,2-Dimethylpropanal ((CH₃)₃CCHO)
+D) Methanal (HCHO)
+ANS: B
+EXP: The Cannizzaro reaction is given only by aldehydes that have no α-hydrogen. Methanal, benzaldehyde and 2,2-dimethylpropanal have no α-hydrogen, but ethanal has three, so with a base it undergoes aldol condensation instead.
+
+Q: How many moles are there in 88 g of a substance with molar mass 44 g/mol?
+A) 0.5
+B) 2
+C) 4
+D) 3872
+ANS: B
+EXP: Moles = mass ÷ molar mass = 88/44 = 2.
+
+Q: The SI unit of the rate constant of a first-order reaction is:
+A) s⁻¹
+B) mol⁻¹ s
+C) L mol⁻¹ s⁻¹
+D) mol L⁻¹ s⁻¹
+ANS: A
+EXP: For first order, rate = k[A], so k has units of time⁻¹.
+
+Q: What is the bond angle in a BF₃ molecule?
+A) 90°
+B) 109.5°
+C) 120°
+D) 180°
+ANS: C
+EXP: BF₃ is trigonal planar with sp² boron.
+
+Q: For a first-order reaction, the half-life:
+A) doubles when concentration doubles
+B) is independent of the initial concentration
+C) is zero
+D) depends on the square of concentration
+ANS: B
+EXP: t½ = 0.693/k for a first-order reaction.
+
+Q: What is the pH of 0.001 M HCl?
+A) 1
+B) 2
+C) 3
+D) 11
+ANS: C
+EXP: HCl is fully ionised: [H⁺] = 10⁻³ M, pH = 3.
+
+Q: The spin-only magnetic moment of the complex ion [Fe(CN)₆]³⁻ is approximately:
+A) 5.92 BM
+B) 0 BM
+C) 1.73 BM
+D) 3.87 BM
+ANS: C
+EXP: Fe³⁺ is 3d⁵. CN⁻ is a strong-field ligand, so the electrons pair up in the t₂g set (t₂g⁵ e_g⁰), leaving one unpaired electron. μ = √[n(n + 2)] = √3 ≈ 1.73 BM.
+
+Q: A buffer contains 0.2 M acetic acid and 0.1 M sodium acetate. If pKa of acetic acid is 4.74, the pH of the buffer is about:
+A) 3.44
+B) 4.44
+C) 4.74
+D) 5.04
+ANS: B
+EXP: Henderson equation: pH = pKa + log([salt]/[acid]) = 4.74 + log(0.1/0.2) = 4.74 − 0.30 = 4.44.
+
+Q: What is the spin-only magnetic moment of Cr³⁺?
+A) 4.90 BM
+B) 2.83 BM
+C) 1.73 BM
+D) 3.87 BM
+ANS: D
+EXP: Cr³⁺ is d³ with 3 unpaired electrons: μ = √(n(n + 2)) = √15 ≈ 3.87 BM.
+
+Q: For a 3d orbital, the azimuthal quantum number l is:
+A) 0
+B) 1
+C) 2
+D) 3
+ANS: C
+EXP: s, p, d, f correspond to l = 0, 1, 2, 3. A d orbital has l = 2.
+
+Q: The rate constant of a reaction doubles when the temperature is raised from 300 K to 310 K. What is the activation energy of the reaction, approximately? (R = 8.314 J mol⁻¹ K⁻¹)
+A) 53.6 kJ mol⁻¹
+B) 26.8 kJ mol⁻¹
+C) 5.4 kJ mol⁻¹
+D) 107 kJ mol⁻¹
+ANS: A
+EXP: ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂). Here ln 2 = 0.693 and 1/300 − 1/310 = 10/93000 = 1.075 × 10⁻⁴ K⁻¹. Ea = 0.693 × 8.314 / 1.075 × 10⁻⁴ ≈ 5.36 × 10⁴ J mol⁻¹ ≈ 53.6 kJ mol⁻¹.
+
+Q: Kolbe's electrolysis of an aqueous solution of sodium propanoate, CH₃CH₂COONa, gives mainly:
+A) hexane
+B) butane
+C) ethane
+D) propane
+ANS: B
+EXP: At the anode the carboxylate loses CO₂ to give ethyl free radicals (CH₃CH₂•), which combine to form butane, CH₃CH₂CH₂CH₃.
+
+Q: Across a period from left to right, the atomic radius generally:
+A) Decreases
+B) Increases
+C) First increases, then decreases
+D) Remains the same
+ANS: A
+EXP: Nuclear charge increases while electrons enter the same shell, pulling them closer.
+
+Q: Which cells are mainly attacked by HIV?
+A) Platelets
+B) Red blood cells
+C) Helper T cells (CD4)
+D) B lymphocytes
+ANS: C
+EXP: HIV infects CD4 helper T lymphocytes, weakening the immune system.
+
+Q: Spermatogenesis from one primary spermatocyte gives how many sperms?
+A) 1
+B) 2
+C) 4
+D) 8
+ANS: C
+EXP: One primary oocyte gives only one ovum.
+
+Q: A plasmid is:
+A) a small circular DNA outside the chromosome
+B) a protein
+C) a virus coat
+D) a type of RNA only
+ANS: A
+EXP: It is used as a cloning vector.
+
+Q: The first species to settle on bare rock is usually:
+A) grasses
+B) ferns
+C) shrubs
+D) lichens
+ANS: D
+EXP: They are pioneer species in a xerarch succession.
+
+Q: In a cross between two plants of genotype AaBb (two independently assorting genes), what fraction of the offspring will be homozygous at both gene loci?
+A) 3/16
+B) 1/8
+C) 1/16
+D) 1/4
+ANS: D
+EXP: For one gene, Aa × Aa gives AA : Aa : aa = 1 : 2 : 1, so the chance of being homozygous (AA or aa) is 1/2. The same holds for gene B. Since they assort independently, P(homozygous at both) = 1/2 × 1/2 = 1/4 (the four genotypes AABB, AAbb, aaBB, aabb, each 1/16).
+
+Q: The backbone of a DNA strand is made of:
+A) sugar and phosphate
+B) hydrogen bonds
+C) amino acids
+D) bases
+ANS: A
+EXP: Bases pair in the middle.
+
+Q: Pepsinogen is released by:
+A) parietal cells
+B) Kupffer cells
+C) chief cells
+D) goblet cells
+ANS: C
+EXP: Acid from parietal cells turns it into pepsin.
+
+Q: Colour blindness is:
+A) a Y-linked disorder
+B) an X-linked recessive disorder
+C) caused by a virus
+D) an autosomal dominant disorder
+ANS: B
+EXP: It is more common in men.
+
+Q: Which organelle is the site of protein synthesis?
+A) Mitochondrion
+B) Golgi body
+C) Lysosome
+D) Ribosome
+ANS: D
+EXP: Ribosomes translate mRNA into protein.
+
+Q: Which organ filters waste from the blood to form urine?
+A) Kidney
+B) Liver
+C) Lung
+D) Heart
+ANS: A
+EXP: The kidneys filter blood and form urine.
+
+Q: The spread of cancer cells to other parts of the body is:
+A) apoptosis
+B) contact inhibition
+C) mutation
+D) metastasis
+ANS: D
+EXP: It is the most feared property of malignant tumours.
+
+Q: Primary productivity is highest among these in:
+A) open ocean per unit area
+B) tropical rainforest
+C) tundra
+D) desert
+ANS: B
+EXP: Warmth, light and water are plentiful.
+
+Q: Which of these diseases is caused by a virus?
+A) Typhoid
+B) Tuberculosis
+C) Chickenpox
+D) Cholera
+ANS: C
+EXP: Chickenpox is caused by a virus. Typhoid, cholera and tuberculosis are caused by bacteria.
+
+Q: The bond between two amino acids is a:
+A) hydrogen bond
+B) glycosidic bond
+C) ester bond
+D) peptide bond
+ANS: D
+EXP: Water is lost when it forms.
+
+Q: DNA fingerprinting uses regions called:
+A) exons
+B) plasmids
+C) codons
+D) VNTRs
+ANS: D
+EXP: They vary in number between people.
+
+Q: Naked seeds are found in:
+A) angiosperms
+B) pteridophytes
+C) gymnosperms
+D) bryophytes
+ANS: C
+EXP: The ovules are not enclosed in an ovary.
+
+Q: Assertion (A): Photorespiration is negligible in C₄ plants.
+Reason (R): In C₄ plants, RuBisCO is located in the bundle sheath cells, where the C₄ pathway keeps the concentration of CO₂ high.
+Choose the correct option.
+A) A is true but R is false
+B) A is false but R is true
+C) Both A and R are true, and R is the correct explanation of A
+D) Both A and R are true, but R is not the correct explanation of A
+ANS: C
+EXP: In C₄ plants, CO₂ is first fixed in mesophyll cells as a C₄ acid, which is carried to the bundle sheath cells and decarboxylated there. This raises the CO₂ concentration around RuBisCO, so it acts as a carboxylase rather than an oxygenase and photorespiration hardly occurs. R therefore correctly explains A.
+
+Q: Bile is stored in the:
+A) pancreas
+B) liver
+C) gall bladder
+D) duodenum
+ANS: C
+EXP: The liver makes it.
+
+Q: PCR is used to:
+A) count cells
+B) join RNA
+C) cut proteins
+D) make many copies of DNA
+ANS: D
+EXP: It uses heat-stable Taq polymerase.
+
+Q: Net gain of ATP in glycolysis from one glucose is:
+A) 2
+B) 4
+C) 8
+D) 36
+ANS: A
+EXP: Four are made and two are used.
+
+Q: The process of making RNA from DNA is:
+A) transcription
+B) transformation
+C) replication
+D) translation
+ANS: A
+EXP: RNA polymerase carries it out.
+
+Q: Which hormone is tested in a urine pregnancy test?
+A) Prolactin
+B) FSH
+C) LH
+D) hCG
+ANS: D
+EXP: hCG is made by the developing placenta.
+
+Q: Agar is obtained from:
+A) Chlorella
+B) Gelidium
+C) Volvox
+D) Sargassum
+ANS: B
+EXP: Gracilaria is another source.
+
+Q: Crossing over occurs during which stage of meiosis?
+A) Leptotene
+B) Zygotene
+C) Pachytene
+D) Diplotene
+ANS: C
+EXP: Homologous chromosomes pair in zygotene and exchange segments in pachytene; chiasmata become visible in diplotene.
+
+Q: The five-kingdom classification places bacteria in kingdom:
+A) Protista
+B) Monera
+C) Fungi
+D) Plantae
+ANS: B
+EXP: Whittaker's five kingdoms: Monera (prokaryotes), Protista, Fungi, Plantae, Animalia.
+
+Q: The oxygen released in photosynthesis comes from:
+A) water
+B) carbon dioxide
+C) glucose
+D) chlorophyll
+ANS: A
+EXP: Water is split in photosystem II.
+
+Q: The corpus luteum secretes mainly:
+A) testosterone
+B) progesterone
+C) relaxin only
+D) FSH
+ANS: B
+EXP: It keeps the lining of the uterus ready.
+
+Q: The ion that binds troponin to start contraction is:
+A) chloride
+B) sodium
+C) magnesium
+D) calcium
+ANS: D
+EXP: The sarcoplasmic reticulum releases it.
+
+Q: The oxygen–haemoglobin curve is:
+A) a parabola
+B) a straight line
+C) hyperbolic
+D) sigmoid
+ANS: D
+EXP: Binding of one oxygen helps the next to bind.
+
+Q: "Two species competing for the same resources cannot live together for long" is:
+A) Allen's rule
+B) Gause's principle
+C) Hardy–Weinberg law
+D) Lindeman's rule
+ANS: B
+EXP: It is also called competitive exclusion.
+
+Q: The first human insulin made by recombinant DNA was sold under the name:
+A) Dolly
+B) Covaxin
+C) Golden rice
+D) Humulin
+ANS: D
+EXP: Eli Lilly made it in bacteria in 1983.
 
 Q: The Human Genome Project found about how many genes in humans in its first reports?
 A) 3,000
@@ -568,234 +794,10 @@ D) 3,00,000
 ANS: B
 EXP: NCERT gives about 30,000; later counts are lower.
 
-Q: The endosperm of a typical angiosperm is:
-A) tetraploid
-B) diploid
-C) haploid
-D) triploid
-ANS: D
-EXP: It forms from one male gamete and two polar nuclei.
-
-Q: The binomial system of naming organisms was introduced by:
-A) R. H. Whittaker
-B) Carolus Linnaeus
-C) Gregor Mendel
-D) Charles Darwin
-ANS: B
-EXP: Linnaeus gave each species a two-part name: genus and specific epithet.
-
-Q: A test cross is made with a plant that is:
-A) homozygous recessive
-B) of unknown genotype on both sides
-C) heterozygous
-D) homozygous dominant
+Q: In a normal 28-day menstrual cycle, the endometrium is maintained during the luteal phase mainly by:
+A) Progesterone secreted by the corpus luteum
+B) FSH secreted by the anterior pituitary
+C) Oestrogen secreted by the growing Graafian follicle
+D) Relaxin secreted by the placenta
 ANS: A
-EXP: It shows the genotype of the other parent.
-
-Q: A substance is freely filtered at the glomerulus, is neither secreted nor metabolised, and is completely reabsorbed in the proximal tubule. Its clearance from plasma is:
-A) Equal to renal blood flow
-B) Equal to GFR
-C) Greater than renal plasma flow
-D) Zero
-ANS: D
-EXP: If the filtered substance is completely reabsorbed and none is excreted, urinary excretion rate is zero. Clearance = excretion rate/plasma concentration = 0. Watch out: Clearance depends on the amount excreted, not merely the amount filtered.
-
-Q: Which of these is a good source of iron, which our body needs for healthy blood?
-A) Sugar
-B) Cooking oil
-C) Green leafy vegetables like spinach
-D) Butter
-ANS: C
-EXP: Green leafy vegetables such as spinach, and foods like jaggery and dates, give iron. Sugar gives energy, and butter and oil give fats.
-
-Q: Sperms gain motility in the:
-A) testis
-B) prostate
-C) epididymis
-D) urethra
-ANS: C
-EXP: They are stored there too.
-
-Q: In a food chain, energy transfer from one trophic level to the next is approximately:
-A) 1%
-B) 10%
-C) 50%
-D) 90%
-ANS: B
-EXP: Lindeman's 10% law: about 10% of energy passes to the next level.
-
-Q: A man with blood group A marries a woman with blood group B. Their first child has blood group O. What is the probability that their next child will have blood group AB?
-A) 3/4
-B) 1/4
-C) 1/2
-D) 0
-ANS: B
-EXP: A group-O child is ii, so each parent must carry the i allele: the man is Iᴬi and the woman Iᴮi. The cross Iᴬi × Iᴮi gives IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B) and ii (O) in equal proportions, so P(AB) = 1/4. Each child is an independent event.
-
-Q: Fertilisation in humans takes place in the:
-A) ovary
-B) cervix
-C) uterus
-D) ampulla of the fallopian tube
-ANS: D
-EXP: The embryo then moves to the uterus.
-
-Q: In C₄ plants such as maize and sugarcane, the first stable product of carbon dioxide fixation in the mesophyll cells is:
-A) Ribulose bisphosphate
-B) 3-phosphoglyceric acid
-C) Oxaloacetic acid
-D) Phosphoenolpyruvate
-ANS: C
-EXP: In C₄ plants, PEP carboxylase in mesophyll cells fixes CO₂ onto phosphoenolpyruvate (PEP) to form oxaloacetic acid (OAA), a 4-carbon acid; hence the name C₄. In C₃ plants the first stable product is 3-PGA.
-
-Q: The phenotypic ratio of a dihybrid cross in the F2 generation is:
-A) 1 : 2 : 1
-B) 1 : 1 : 1 : 1
-C) 3 : 1
-D) 9 : 3 : 3 : 1
-ANS: D
-EXP: Mendel found it for two pairs of traits.
-
-Q: Most glucose in the filtrate is reabsorbed in the:
-A) distal tubule
-B) collecting duct
-C) loop of Henle
-D) proximal convoluted tubule
-ANS: D
-EXP: Its cells have a brush border and many mitochondria.
-
-Q: Morphine is obtained from:
-A) Erythroxylum coca
-B) Papaver somniferum
-C) Atropa belladonna
-D) Cannabis sativa
-ANS: B
-EXP: It is taken from the latex of the poppy.
-
-Q: If a DNA molecule has 20% adenine, its cytosine content is:
-A) 20%
-B) 30%
-C) 40%
-D) 60%
-ANS: B
-EXP: A + T = 40%, so G + C = 60% and C is 30%.
-
-Q: Which organ filters waste from the blood to form urine?
-A) Liver
-B) Heart
-C) Lung
-D) Kidney
-ANS: D
-EXP: The kidneys filter blood and form urine.
-
-Q: Insulin is secreted by which pancreatic cells?
-A) Beta cells of the islets of Langerhans
-B) Acinar cells
-C) Alpha cells
-D) Delta cells
-ANS: A
-EXP: Pancreatic beta cells secrete insulin.
-
-Q: The pacemaker of the human heart is the:
-A) Bundle of His
-B) AV node
-C) SA node
-D) Purkinje fibres
-ANS: C
-EXP: The sino-atrial node in the right atrium generates the impulse that sets the heart rate.
-
-Q: The functional unit of skeletal muscle contraction is the:
-A) Myofibril
-B) Sarcomere
-C) Neuron
-D) Tendon
-ANS: B
-EXP: A sarcomere runs from one Z line to the next; its shortening contracts the muscle.
-
-Q: The species–area relationship on a log scale is:
-A) a sine curve
-B) a circle
-C) a parabola
-D) a straight line
-ANS: D
-EXP: Humboldt first noted the relation.
-
-Q: Flame cells are the excretory structures of:
-A) insects
-B) flatworms
-C) earthworms
-D) sponges
-ANS: B
-EXP: Insects have Malpighian tubules.
-
-Q: Apical dominance is due to:
-A) cytokinin
-B) gibberellin
-C) auxin
-D) ethylene
-ANS: C
-EXP: Cutting the tip lets side buds grow.
-
-Q: Which phase of meiosis involves crossing over?
-A) Metaphase II
-B) Pachytene of prophase I
-C) Anaphase II
-D) Telophase I
-ANS: B
-EXP: Crossing over occurs during pachytene of prophase I.
-
-Q: The hormone that causes stomata to close in dry conditions is:
-A) gibberellin
-B) cytokinin
-C) abscisic acid
-D) auxin
-ANS: C
-EXP: It is called the stress hormone.
-
-Q: The logistic growth curve of a population is:
-A) a straight line
-B) J-shaped
-C) bell-shaped
-D) S-shaped
-ANS: D
-EXP: The environment has a carrying capacity.
-
-Q: What happens when we breathe in (inhale)?
-A) The diaphragm moves down and the chest cavity becomes larger
-B) The diaphragm moves up and the chest cavity becomes smaller
-C) The ribs move inwards and the chest cavity becomes smaller
-D) The chest cavity stays the same size
-ANS: A
-EXP: During inhalation, the ribs move up and outwards and the diaphragm moves down. The chest cavity gets bigger, so air rushes into the lungs.
-
-Q: Restriction enzymes cut DNA at:
-A) random places
-B) specific base sequences
-C) the sugar only
-D) only the ends
-ANS: B
-EXP: EcoRI cuts within GAATTC.
-
-Q: The bacteria that change milk into curd are:
-A) Lactobacillus
-B) Azotobacter
-C) Clostridium
-D) Rhizobium
-ANS: A
-EXP: They make lactic acid from milk sugar.
-
-Q: An orchid growing on a mango tree is an example of:
-A) commensalism
-B) predation
-C) parasitism
-D) mutualism
-ANS: A
-EXP: The orchid gains and the tree is not harmed.
-
-Q: Gene therapy was first used in 1990 for the lack of:
-A) growth hormone
-B) factor VIII
-C) insulin
-D) adenosine deaminase
-ANS: D
-EXP: ADA deficiency weakens the immune system.
+EXP: After ovulation, the ruptured Graafian follicle becomes the corpus luteum, which secretes large amounts of progesterone. Progesterone maintains the endometrium for implantation. If fertilisation does not occur, the corpus luteum degenerates, progesterone falls and menstruation begins.

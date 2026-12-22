@@ -101,5 +101,20 @@ for sl, nm, n in (('physics', 'Physics', 120), ('chemistry', 'Chemistry', 120), 
     taken['kset-' + sl] |= seen_in(f'r5_kerala_set_paper_2_{sl}_*.txt')
     pl = SEN('12-' + sl, '11-' + sl) + ([q for q in UQ if q['sj'] == {'physics': 'Physics', 'chemistry': 'Chemistry', 'maths': 'Mathematics'}[sl]])
     for j in (2, 3): P('KSET', [], f'kerala-set-paper-2-{sl}-practice-set', f'Kerala SET Paper II {nm} Practice Set', 120, [(nm, pl, n)], f'{n} questions for 120 marks in 2 hours with no negative marking, as in Paper II. The questions are at Class 11 and 12 level, the subject you will teach. The real paper also asks degree and postgraduate topics, so use the LBS syllabus and past papers too.', 'kset-' + sl, j, 120 / n, 0)
+# ---- Language papers of teacher exams: passages first, then teaching of the language and grammar
+import r8_ml as ML8, r8_sa as SA8, r8_ta as TA8
+def psg(p, t):
+    b = ['P: ' + p.strip().replace('\n', '<br>')]
+    for q in rows(t):
+        o = q['o'][:]; R.shuffle(o); b.append('Q: ' + q['q'] + '\n' + '\n'.join(f'{"ABCD"[i]}) {x}' for i, x in enumerate(o)) + '\nANS: ' + 'ABCD'[o.index(q['o'][0])] + '\nEXP: ' + q['m'])
+    return b + ['P: -']
+ownl = lambda c, rx: [q for q in own(c) if re.search(rx, q['q'])]
+MLG = lit(L.ML, 'm') + lit(ML8.LANG, 'n')
+TAG = [q for q in own('TNG4') if re.search('[\u0b80-\u0bff]', q['q']) and re.search('[\u0b80-\u0bff]', q['o'][0]) and not re.search('பொது அறிவு|கலைச்சொ|புரிதல்', q['t'])]
+print('language pools', len(MLG), len(TAG))
+for j in (1, 2, 3):
+    P('KTET', [], 'ktet-malayalam-practice-set', 'KTET Malayalam (Language I) Practice Set', 30, [('ഗദ്യഭാഗം', psg(*ML8.PROSE[j - 1]), 5), ('കവിത', psg(*ML8.POEM[j - 1]), 5), ('ഭാഷാബോധനം', lit(ML8.PED, 'p'), 10), ('ഭാഷ, സാഹിത്യം, സംസ്കാരം', MLG, 10)], 'It has 30 questions in four parts of 5, 5, 10 and 10, like the Malayalam section of KTET Category I and II. The passages and poems are our own. The 30 minutes are our choice; in the exam all sections share 2 hours 30 minutes.', 'ktml', j)
+    P('KTET', [], 'ktet-tamil-practice-set', 'KTET Tamil (Language I) Practice Set', 30, [('தமிழ் கற்பித்தல்', lit(TA8.PED, 'p'), 10), ('இலக்கணம், சொல்வளம், இலக்கியம்', TAG, 20)], 'It has 30 questions: 10 on the teaching of Tamil and 20 on grammar, vocabulary and literature. The KTET section also has a prose passage and a poem, which are not in this set. The grammar questions also appear in our TNPSC Tamil practice questions.', 'ktta', j)
+    P('CTET', ['UPTET', 'REET'], 'tet-sanskrit-practice-set', 'TET Sanskrit Practice Set', 30, [('गद्यांशः', psg(*SA8.PROSE[j - 1]), 5), ('पद्यांशः', psg(*SA8.VERSE[j - 1]), 5), ('व्याकरणं साहित्यं च', lit(SA8.GR, 'g'), 5), ('संस्कृतशिक्षणम्', lit(SA8.PED, 'p'), 15)], 'It has 30 questions: 15 on comprehension and language, and 15 on the teaching of Sanskrit. It is for candidates who choose Sanskrit in CTET, UPTET or REET. The prose passages are our own and the verses are old subhashitas. The 30 minutes are our choice.', 'tetsa', j)
 json.dump(reg, open(os.path.join(MK, 'r7_models.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(reg), 'sets; pools', dict(maths=len(MB), sci=len(SB), sst=len(SS), eng=len(EB), hin=len(HQ), rs=len(RS_), qa=len(QA_), rc=len(rcs), karn=len(KG), scq=len(SCQ), mar=len(MQ), el=len(EL), me=len(MEQ), nor=len(NQ))); print('short', short)
