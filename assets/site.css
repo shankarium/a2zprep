@@ -91,7 +91,7 @@ ul.clean{margin:0;padding-left:20px;display:grid;gap:6px}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
 .card p{font-size:.92rem;color:var(--muted)}
-.badge{font-size:.72rem;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap;background:var(--navy-soft);color:var(--navy)}
+.badge{font-size:.72rem;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap;background:var(--navy-soft);color:var(--navy)}.card .badge{white-space:normal;min-width:0;overflow-wrap:anywhere}
 .badge.t12{background:var(--marigold-soft);color:var(--ink)}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
 .kv dt{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}

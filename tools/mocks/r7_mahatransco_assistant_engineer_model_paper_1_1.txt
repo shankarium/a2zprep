@@ -1,108 +1,237 @@
 # MAHATRANSCO Assistant Engineer (Transmission) Model Paper 1: Reasoning (40)
 
-Q: In a group of 80 people, 42 like tea, 44 like coffee and 20 like both. How many like neither?
-A) 14
-B) 19
-C) 34
-D) 38
-ANS: A
-EXP: People who like at least one = 42 + 44 − 20 = 66. Neither = 80 − 66 = 14.
-
-Q: Find the next letter in the series: B, E, H, K, N, ?
-A) Q
-B) P
-C) R
-D) O
-ANS: A
-EXP: B(2), E(5), H(8), K(11), N(14). Each letter is 3 places after the one before it. 14 + 3 = 17, which is Q.
-
-Q: In a certain code, ROSE is written as TQUG. How is LILY written in that code?
-A) NKNA
-B) JGJW
-C) NKNZ
-D) MJMZ
-ANS: A
-EXP: Each letter moves 2 places forward: R→T, O→Q, S→U, E→G. So L→N, I→K, L→N, and Y→A (after Z the alphabet starts again at A). LILY becomes NKNA.
-
-Q: A is the father of B. B is the sister of C. How is C related to A?
-A) Uncle
-B) Father
-C) Son or daughter
-D) Brother
-ANS: C
-EXP: C is B's sibling, so C is A's child; the gender is not given.
-
-Q: Which of the following groups can be shown by three circles, where the smallest lies completely inside the second and the second lies completely inside the largest?
-A) Lucknow, Uttar Pradesh, India
-B) Doctors, Women, Mothers
-C) Constables, Women, Graduates
-D) Rivers, Ganga, Yamuna
-ANS: A
-EXP: Lucknow is a part of Uttar Pradesh, which is a part of India: three nested circles. Constables, women and graduates overlap partly. Ganga and Yamuna are both rivers but separate from each other. Mothers lie inside women, but doctors only overlap them.
-
-Q: Which number will replace the question mark? 5, 10, 30, 120, 600, ?
-A) 3,595
-B) 3,600
-C) 3,602
-D) 3,606
+Q: Find the next term: 9, 13, 17, 21, 25, ?
+A) 26
+B) 29
+C) 31
+D) 36
 ANS: B
-EXP: Here the terms are multiplied by 2, 3, 4, 5, 6. So the missing number is 3,600.
+EXP: Here each term increases by 4, so the next term is 29.
 
-Q: Today is Wednesday. What day of the week will it be 60 days from today?
-A) Saturday
-B) Friday
-C) Sunday
-D) Monday
-ANS: C
-EXP: Every 7 days the same day comes back. 60 = 8 × 7 + 4, so after 56 days it is Wednesday again, and 4 more days take us to Sunday.
-
-Q: Find the odd one out: Circle, Triangle, Square, Rectangle
-A) Square
-B) Rectangle
-C) Circle
-D) Triangle
-ANS: C
-EXP: A triangle, a square and a rectangle are made of straight sides and have corners. A circle has no straight sides and no corners.
-
-Q: Facing north, Anil turns 90° clockwise and then 180°. Which direction is he facing now?
+Q: In the morning after sunrise, Ravi and Mohan stand facing each other. Ravi's shadow falls exactly to his right. Which direction is Ravi facing?
 A) East
-B) South
-C) West
-D) North
+B) North
+C) South
+D) West
 ANS: C
-EXP: Turning 90° clockwise from north gives east. A further 180° turn from east gives west.
+EXP: In the morning the sun is in the east, so shadows fall to the west. Ravi's right is west, which means he faces south.
 
-Q: In a certain code language, 'TABLE' is written as 'ELBAT'. How will 'CHAIR' be written in that code language?
-A) CRIAH
-B) RIHAC
-C) RAIHC
-D) RIAHC
-ANS: D
-EXP: The word is written in reverse order. CHAIR reversed is RIAHC.
+Q: Find the next number in the series: 4, 7, 13, 25, 49, ?
+A) 73
+B) 85
+C) 97
+D) 98
+ANS: C
+EXP: The differences are 3, 6, 12, 24, so each difference doubles. The next difference is 48, and 49 + 48 = 97. (Another way: each number is double the previous one minus 1.)
+
+Q: If the day after tomorrow is Sunday, what day was yesterday?
+A) Thursday
+B) Wednesday
+C) Saturday
+D) Friday
+ANS: A
+EXP: Day after tomorrow is Sunday, so tomorrow is Saturday and today is Friday. Yesterday was Thursday.
+
+Q: What is the angle between the hour hand and the minute hand of a clock at 4:20?
+A) 0 degrees
+B) 10 degrees
+C) 20 degrees
+D) 30 degrees
+ANS: B
+EXP: Angle = |30H - 5.5M| = |30 x 4 - 5.5 x 20| = |120 - 110| = 10 degrees.
 
 Q: Ravi walks 10 m south, turns left and walks 6 m, turns left again and walks 18 m, then turns right and walks 9 m. How far and in which direction is he from his starting point?
-A) 17 m, south-east
-B) 15 m, east
-C) 17 m, north-east
-D) 23 m, north-east
-ANS: C
+A) 17 m, north-east
+B) 17 m, south-east
+C) 23 m, north-east
+D) 15 m, east
+ANS: A
 EXP: Take the start as (0, 0). South 10 → (0, −10). Facing south, left is east: 6 m → (6, −10). Facing east, left is north: 18 m → (6, 8). Facing north, right is east: 9 m → (15, 8). Distance = √(15² + 8²) = √289 = 17 m; he is east and north of the start, i.e. north-east.
 
-Q: Find the next term: AZ, CX, FU, ?
-A) JQ
-B) IR
-C) JR
-D) KQ
+Q: Each of the 50 students in a class studies at least one of French, German and Spanish. 25 study French, 20 study German and 22 study Spanish. 8 study both French and German, 7 study both French and Spanish, and 6 study both German and Spanish. How many students study exactly one of the three languages?
+A) 33
+B) 37
+C) 41
+D) 46
+ANS: B
+EXP: By inclusion–exclusion, 50 = 25 + 20 + 22 − 8 − 7 − 6 + x, so x (all three) = 4. Only French = 25 − 8 − 7 + 4 = 14; only German = 20 − 8 − 6 + 4 = 10; only Spanish = 22 − 7 − 6 + 4 = 13. Exactly one = 14 + 10 + 13 = 37. (Check: exactly two = 4 + 3 + 2 = 9, and 37 + 9 + 4 = 50.)
+
+Q: Today is Monday. What day of the week will it be 100 days from today?
+A) Wednesday
+B) Tuesday
+C) Thursday
+D) Friday
 ANS: A
+EXP: 100 days = 14 weeks and 2 days. Two days after Monday is Wednesday.
+
+Q: If CAT is coded as 3-1-20, then DOG is coded as:
+A) 4-15-7
+B) 3-15-7
+C) 4-14-7
+D) 4-15-8
+ANS: A
+EXP: Each letter is replaced by its position in the alphabet: D = 4, O = 15, G = 7.
+
+Q: Find the next letter in the series: B, E, H, K, N, ?
+A) O
+B) Q
+C) P
+D) R
+ANS: B
+EXP: B(2), E(5), H(8), K(11), N(14). Each letter is 3 places after the one before it. 14 + 3 = 17, which is Q.
+
+Q: If RAIN is coded as SBJO, then SNOW is coded as:
+A) TPOX
+B) TOQX
+C) TOPX
+D) ROPX
+ANS: C
+EXP: Each letter moves one step forward.
+
+Q: Sita starts from her house and walks 12 m north. She turns right and walks 9 m, then turns right again and walks 4 m. Finally she turns left and walks 6 m. How far and in which direction is she now from her house?
+A) 17 m, north-west
+B) 15 m, north-east
+C) 17 m, north-east
+D) 13 m, east
+ANS: C
+EXP: Take the house as (0, 0). North 12 → (0, 12); right (east) 9 → (9, 12); right (south) 4 → (9, 8); left from facing south is east, 6 → (15, 8). Distance = √(15² + 8²) = √289 = 17 m, towards the north-east.
+
+Q: In a certain code, PAPER is written as QCSIW. How will TABLE be written in that code?
+A) VCDNG
+B) UBCMF
+C) TBDOI
+D) UCEPJ
+ANS: D
+EXP: In this code the letters move 1, 2, 3 ... places forward in turn. So TABLE becomes UCEPJ.
+
+Q: Fish is to water as camel is to ___.
+A) Snow
+B) Sea
+C) Tree
+D) Desert
+ANS: D
+EXP: A fish lives in water. A camel lives in the desert.
+
+Q: Find the next term: C3, F9, I27, L81, ?
+A) O243
+B) O162
+C) N243
+D) P243
+ANS: A
+EXP: The letters move 3 places forward: C, F, I, L, O. The numbers are multiplied by 3: 3, 9, 27, 81, 243. So the next term is O243.
+
+Q: What is the angle between the hour and minute hands at 4:20?
+A) 0°
+B) 10°
+C) 25°
+D) 350°
+ANS: B
+EXP: Angle = |30h − 5.5m| = |120 − 110| = 10°.
+
+Q: Select the odd number: 17, 23, 29, 35, 41
+A) 23
+B) 29
+C) 35
+D) 41
+ANS: C
+EXP: All except 35 are prime numbers; 35 = 5 × 7.
+
+Q: Find the next term in the series: B, E, J, Q, ?
+A) Z
+B) W
+C) Y
+D) X
+ANS: A
+EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
+
+Q: Today is Wednesday. What day of the week will it be 60 days from today?
+A) Sunday
+B) Saturday
+C) Monday
+D) Friday
+ANS: A
+EXP: Every 7 days the same day comes back. 60 = 8 × 7 + 4, so after 56 days it is Wednesday again, and 4 more days take us to Sunday.
+
+Q: Find the next term: AZ, CX, FU, ?
+A) JR
+B) KQ
+C) IR
+D) JQ
+ANS: D
 EXP: First letters A(1), C(3), F(6), so +2, +3, +4 gives J(10). Second letters Z(26), X(24), U(21), so −2, −3, −4 gives Q(17). Next term: JQ.
 
-Q: Select the related letter group: KLM : NOP :: TUV : ?
-A) VWX
-B) WXY
-C) XYZ
-D) UVW
+Q: In a certain code, ROSE is written as TQUG. How is LILY written in that code?
+A) MJMZ
+B) NKNA
+C) JGJW
+D) NKNZ
 ANS: B
-EXP: The next group starts right after the last letter: M → N, so V → W: WXY.
+EXP: Each letter moves 2 places forward: R→T, O→Q, S→U, E→G. So L→N, I→K, L→N, and Y→A (after Z the alphabet starts again at A). LILY becomes NKNA.
+
+Q: Statement: A bank has launched a mobile app that lets customers open a savings account without visiting a branch.
+Assumptions: I. Many customers prefer to open accounts using their mobile phones. II. All customers own smartphones.
+A) Only I is implicit
+B) Only II is implicit
+C) Neither is implicit
+D) Both I and II are implicit
+ANS: A
+EXP: The bank expects demand for mobile account opening (I). It need not assume that every customer has a smartphone (II); branches remain for others.
+
+Q: A cube is painted yellow on all its faces and cut into 27 equal small cubes. How many small cubes have exactly one face painted?
+A) 6
+B) 8
+C) 10
+D) 18
+ANS: A
+EXP: Each edge is cut into 3 parts. These lie inside the 6 faces: 6 × (3 − 2)² = 6.
+
+Q: In a group of 80 people, 34 like cricket, 41 like football and 16 like both. How many like neither?
+A) 21
+B) 26
+C) 37
+D) 46
+ANS: A
+EXP: People who like at least one = 34 + 41 − 16 = 59. Neither = 80 − 59 = 21.
+
+Q: In a row of 35 students, Ramesh is 12th from the left. What is his position from the right?
+A) 22nd
+B) 23rd
+C) 24th
+D) 25th
+ANS: C
+EXP: Position from the right = 35 − 12 + 1 = 24.
+
+Q: Five people sit in a row. A is immediately left of B. Which statement must be true?
+A) A and B are adjacent
+B) A is at an end
+C) B is immediately left of A
+D) B is at an end
+ANS: A
+EXP: The condition itself means A and B are adjacent, with A to B's left.
+
+Q: If R means ÷, Q means ×, S means + and P means −, what is the value of 40 R 8 Q 6 P 11?
+A) 16
+B) 19
+C) 23
+D) 28
+ANS: B
+EXP: 40 ÷ 8 × 6 − 11 = 5 × 6 − 11 = 19.
+
+Q: In a code, "P + Q" means P is the father of Q, "P – Q" means P is the wife of Q, and "P x Q" means P is the brother of Q. What does "A – B + C" mean?
+A) A is the aunt of C
+B) A is the sister of C
+C) A is the mother of C
+D) A is the grandmother of C
+ANS: C
+EXP: "A – B" means A is the wife of B. "B + C" means B is the father of C. The wife of C's father is C's mother, so A is the mother of C.
+
+Q: Ravi walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point and in which direction?
+A) 13 km north
+B) 5 km south
+C) 3 km west
+D) 3 km east
+ANS: D
+EXP: The two 5 km walks (north, then south) cancel out, leaving only the 3 km eastward walk.
 
 Q: In the series 7 K # 3 M @ 9 P % 2 Q, how many numbers are immediately followed by a letter?
 A) 2
@@ -120,140 +249,6 @@ D) 17 km
 ANS: B
 EXP: Turning left while facing south means she now walks east. Her path makes a right angle, so the straight distance = √(12² + 5²) = √(144 + 25) = √169 = 13 km.
 
-Q: Fish is to water as camel is to __.
-A) Tree
-B) River
-C) Snow
-D) Desert
-ANS: D
-EXP: A fish lives in water. A camel lives in the desert. So the pair is fish : water :: camel : desert.
-
-Q: Statement: "Join our weekend spoken-English course and speak English fluently in 30 days." (an advertisement)
-Assumptions: (I) Many people want to speak English fluently. (II) Fluency in spoken English can be improved within 30 days through such a course.
-Which assumption is implicit in the statement?
-A) Only II is implicit
-B) Only I is implicit
-C) Both I and II are implicit
-D) Neither I nor II is implicit
-ANS: C
-EXP: An advertisement assumes there is demand for what it offers, so I is implicit: there would be no point advertising a fluency course if people did not want fluency. The promise of fluency in 30 days assumes that such improvement is possible in that time, so II is implicit too.
-
-Q: Five people sit in a row. A is immediately left of B. Which statement must be true?
-A) B is immediately left of A
-B) A and B are adjacent
-C) B is at an end
-D) A is at an end
-ANS: B
-EXP: The condition itself means A and B are adjacent, with A to B's left.
-
-Q: Sita starts from her house and walks 12 m north. She turns right and walks 9 m, then turns right again and walks 4 m. Finally she turns left and walks 6 m. How far and in which direction is she now from her house?
-A) 17 m, north-east
-B) 15 m, north-east
-C) 17 m, north-west
-D) 13 m, east
-ANS: A
-EXP: Take the house as (0, 0). North 12 → (0, 12); right (east) 9 → (9, 12); right (south) 4 → (9, 8); left from facing south is east, 6 → (15, 8). Distance = √(15² + 8²) = √289 = 17 m, towards the north-east.
-
-Q: Find the next term: 3, 5, 10, 12, 24, 26, ____
-A) 48
-B) 50
-C) 52
-D) 54
-ANS: C
-EXP: The rule alternates between adding 2 and doubling: 3+2 = 5, 5×2 = 10, 10+2 = 12, 12×2 = 24, 24+2 = 26, so the next term is 26 × 2 = 52.
-
-Q: Ravi walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point and in which direction?
-A) 3 km west
-B) 13 km north
-C) 3 km east
-D) 5 km south
-ANS: C
-EXP: The two 5 km walks (north, then south) cancel out, leaving only the 3 km eastward walk.
-
-Q: What is the angle between the hour hand and the minute hand of a clock at 4:20?
-A) 0 degrees
-B) 10 degrees
-C) 20 degrees
-D) 30 degrees
-ANS: B
-EXP: Angle = |30H - 5.5M| = |30 x 4 - 5.5 x 20| = |120 - 110| = 10 degrees.
-
-Q: If the day after tomorrow is Sunday, what day was yesterday?
-A) Friday
-B) Wednesday
-C) Thursday
-D) Saturday
-ANS: C
-EXP: Day after tomorrow is Sunday, so tomorrow is Saturday and today is Friday. Yesterday was Thursday.
-
-Q: In a class of 45 students, Ravi is 14th from the top. Mohan is 8 ranks below Ravi. What is Mohan's rank from the bottom?
-A) 22
-B) 23
-C) 24
-D) 25
-ANS: C
-EXP: Mohan is 14 + 8 = 22nd from the top. Rank from bottom = total − rank from top + 1 = 45 − 22 + 1 = 24.
-
-Q: What is the angle between the hands of a clock at 4:00?
-A) 90°
-B) 100°
-C) 120°
-D) 150°
-ANS: C
-EXP: Each hour mark is 30°, so at 4:00 the angle is 4 × 30° = 120°.
-
-Q: Find the odd one out: 9 – 81, 14 – 196, 9 – 83, 8 – 64, 12 – 144
-A) 9 – 81
-B) 12 – 144
-C) 8 – 64
-D) 9 – 83
-ANS: D
-EXP: In the others, the second number is the square of the first.
-
-Q: Statements: All dogs are cats. Some cats are cows. Conclusions: I. No cows are cats. II. No cows are dogs. Which conclusion follows?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: D
-EXP: "No cows are cats" is not true in every arrangement that fits the statements. "No cows are dogs" is not true in every arrangement that fits the statements.
-
-Q: A cube is painted blue on all its faces and cut into 64 equal small cubes. How many small cubes have exactly one face painted?
-A) 8
-B) 24
-C) 28
-D) 36
-ANS: B
-EXP: Each edge is cut into 4 parts. These lie inside the 6 faces: 6 × (4 − 2)² = 24.
-
-Q: In a certain code language:
-'crop loan for farmers' is written as 'zi ta mo ku',
-'farmers repay loan early' is written as 'mo ku pa le',
-'early crop needs rain' is written as 'ta pa ri so'.
-What is the code for 'repay'?
-A) pa
-B) le
-C) ku
-D) zi
-ANS: B
-EXP: crop is common to sentences 1 and 3, whose only common code is ta. early is common to 2 and 3: pa. farmers and loan are common to 1 and 2: mo and ku (in some order). In sentence 2 (mo ku pa le), with mo, ku and pa used, repay = le.
-
-Q: Find the next term: C3, F9, I27, L81, ?
-A) N243
-B) P243
-C) O243
-D) O162
-ANS: C
-EXP: The letters move 3 places forward: C, F, I, L, O. The numbers are multiplied by 3: 3, 9, 27, 81, 243. So the next term is O243.
-
-Q: If MUMBAI is coded as NVNCBJ, then NAGPUR is coded as:
-A) OBHPVS
-B) OBHQVS
-C) OBIQVS
-D) MZFOTQ
-ANS: B
-EXP: Each letter moves one place forward.
-
 Q: A cube with all faces painted is cut into 27 equal smaller cubes. How many small cubes have exactly two painted faces?
 A) 1
 B) 6
@@ -262,66 +257,70 @@ D) 12
 ANS: D
 EXP: 27 cubes means 3 cuts per edge (n = 3). Cubes with exactly two painted faces lie on the edges, excluding corners: 12 × (n − 2) = 12 × 1 = 12.
 
-Q: Find the next number in the series: 4, 7, 13, 25, 49, ?
-A) 73
-B) 85
-C) 97
-D) 98
-ANS: C
-EXP: The differences are 3, 6, 12, 24, so each difference doubles. The next difference is 48, and 49 + 48 = 97. (Another way: each number is double the previous one minus 1.)
-
-Q: The mirror image of a clock (no numbers missing, a normal round clock) shows 3:00. What is the actual time?
-A) 3:00
-B) 9:00
-C) 6:00
-D) 12:00
-ANS: B
-EXP: A mirror swaps left and right, so the hour hand that seems to point at 3 really points at 9, and the minute hand stays at 12. Quick rule: actual time = 12:00 − mirror time = 12:00 − 3:00 = 9:00.
-
-Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', what is the value of 8 + 3 − 6 × 2 ÷ 5?
-A) 7
-B) 9
-C) 11
-D) 13
-ANS: A
-EXP: Replacing the signs gives 8 × 3 ÷ 6 − 2 + 5. Then 8 × 3 = 24, 24 ÷ 6 = 4, and 4 − 2 + 5 = 7.
-
-Q: If 1 January 2025 was a Wednesday, what day of the week was 1 March 2025?
-A) Friday
-B) Saturday
-C) Thursday
-D) Sunday
-ANS: B
-EXP: January (31) + February (28) = 59 days later. 59 = 8 weeks + 3 days, so Wednesday + 3 = Saturday.
-
-Q: Find the next letter: A, C, F, J, O, ?
-A) U
-B) V
-C) T
-D) S
-ANS: A
-EXP: Gaps 2, 3, 4, 5, then 6: O (15) + 6 = U (21).
-
 Q: Find the odd one out: Kilometre, Metre, Centimetre, Kilogram
-A) Kilometre
-B) Metre
+A) Metre
+B) Kilometre
 C) Centimetre
 D) Kilogram
 ANS: D
 EXP: Kilometre, metre and centimetre are units of length. Kilogram is a unit of mass.
 
-Q: In a code language, each letter is replaced by the letter in the same position from the other end of the alphabet (A ↔ Z, B ↔ Y, and so on). How is GOLD written in that code?
-A) SLOW
-B) TLOW
-C) TLWO
-D) HPME
+Q: Which number will replace the question mark? 6, 21, 66, ?, 606, 1,821
+A) 200
+B) 201
+C) 205
+D) 208
 ANS: B
-EXP: A letter at position n becomes the letter at position 27 − n. G (7) → T (20), O (15) → L (12), L (12) → O (15), D (4) → W (23). So GOLD → TLOW.
+EXP: Here each term is the previous term × 3 + 3. So the missing number is 201.
 
 Q: In a certain code, PLANET is written as QNDRJZ. How is GARDEN written in that code?
-A) HCUHJT
+A) ICUHJT
 B) HCTGIS
 C) HBSEFO
-D) ICUHJT
-ANS: A
+D) HCUHJT
+ANS: D
 EXP: Each letter is shifted forward by its position: P+1 = Q, L+2 = N, A+3 = D, N+4 = R, E+5 = J, T+6 = Z. Applying the same rule to GARDEN: G+1 = H, A+2 = C, R+3 = U, D+4 = H, E+5 = J, N+6 = T, giving HCUHJT.
+
+Q: In a certain code language:
+'crop loan for farmers' is written as 'zi ta mo ku',
+'farmers repay loan early' is written as 'mo ku pa le',
+'early crop needs rain' is written as 'ta pa ri so'.
+What is the code for 'repay'?
+A) pa
+B) zi
+C) ku
+D) le
+ANS: D
+EXP: crop is common to sentences 1 and 3, whose only common code is ta. early is common to 2 and 3: pa. farmers and loan are common to 1 and 2: mo and ku (in some order). In sentence 2 (mo ku pa le), with mo, ku and pa used, repay = le.
+
+Q: Choose the number that completes the pair: 8 : 26 :: 9 : ?
+A) 27
+B) 29
+C) 30
+D) 38
+ANS: B
+EXP: The second number is three times the first plus 2. For 9 it is 29.
+
+Q: Statements: Some chairs are desks. All desks are tables. Conclusions: I. Some tables are desks. II. No tables are chairs. Which conclusion follows?
+A) Only I follows
+B) Only II follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: "Some tables are desks" is true in every arrangement that fits the statements. "No tables are chairs" is not true in every arrangement that fits the statements.
+
+Q: Find the odd one out: Circle, Triangle, Square, Rectangle
+A) Triangle
+B) Square
+C) Rectangle
+D) Circle
+ANS: D
+EXP: A triangle, a square and a rectangle are made of straight sides and have corners. A circle has no straight sides and no corners.
+
+Q: At what time between 4 o'clock and 5 o'clock will the hour hand and the minute hand of a clock be at right angles for the first time?
+A) 4:05
+B) 4:38 2/11
+C) 4:05 5/11
+D) 4:06 6/11
+ANS: C
+EXP: At 4:00 the minute hand is 20 minute-spaces behind the hour hand. They are first at right angles when it is 15 spaces behind, so it must gain 5 spaces; gaining 55 spaces every 60 minutes, this takes 5 × 60/55 = 5 5/11 minutes, i.e. at 4:05 5/11.
