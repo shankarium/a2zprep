@@ -1,0 +1,201 @@
+# Air Force Agniveer (Science) Model Paper 2: Mathematics (25)
+
+Q: In how many ways can a committee of 4 be chosen from 10 people?
+A) 210
+B) 252
+C) 420
+D) 5040
+ANS: A
+EXP: ⁿCᵣ = 10C4 = 210.
+
+Q: The value of 1·2 + 2·2² + 3·2³ + … + 10·2¹⁰ is:
+A) 16 386
+B) 18 434
+C) 20 482
+D) 18 432
+ANS: B
+EXP: Let S = Σ k·2ᵏ (k = 1 to n). Then 2S − S = n·2ⁿ⁺¹ − (2 + 2² + … + 2ⁿ) = n·2ⁿ⁺¹ − (2ⁿ⁺¹ − 2), so S = (n − 1)2ⁿ⁺¹ + 2. For n = 10: 9 × 2048 + 2 = 18 434.
+
+Q: The mean of 2, 4, 6, 8, 10 is:
+A) 5
+B) 6
+C) 7
+D) 30
+ANS: B
+EXP: Sum = 30; 30/5 = 6.
+
+Q: What is the dot product of the vectors (−2, −1, 6) and (−4, −1, 2)?
+A) −21
+B) 16
+C) 21
+D) 23
+ANS: C
+EXP: Multiply the matching parts and add: 21.
+
+Q: What is each interior angle of a regular polygon with 10 sides?
+A) 36°
+B) 144°
+C) 154°
+D) 1440°
+ANS: B
+EXP: Each interior angle = (n − 2) × 180° ÷ n = 144°.
+
+Q: If α and β are the roots of x² − 5x + 6 = 0, what is α² + β²?
+A) 13
+B) 19
+C) 25
+D) 37
+ANS: A
+EXP: α + β = 5, αβ = 6; α² + β² = (α + β)² − 2αβ = 13.
+
+Q: If f is an odd function, what is the integral of f(x) from −8 to 8?
+A) 0
+B) 1
+C) 8
+D) 16
+ANS: A
+EXP: The areas on the two sides of the y-axis cancel for an odd function.
+
+Q: The value of lim (x→0) sin x / x is:
+A) ∞
+B) 1
+C) 0
+D) Not defined
+ANS: B
+EXP: A standard limit: sin x/x → 1 as x → 0 (x in radians).
+
+Q: In how many ways can 5 prizes (first, second, …) be given to 12 students, one prize each?
+A) 792
+B) 47520
+C) 95040
+D) 248832
+ANS: C
+EXP: Order matters: ⁿPᵣ = 12P5 = 95040.
+
+Q: If A is a 3 × 3 matrix with |A| = 52, what is |adj A|?
+A) 52
+B) 156
+C) 2,704
+D) 1,40,608
+ANS: C
+EXP: |adj A| = |A|² for a 3 × 3 matrix = 2,704.
+
+Q: The term independent of x in the expansion of (2x² − 1/x)⁶ is:
+A) −160
+B) 15
+C) 60
+D) 240
+ANS: C
+EXP: T_{r+1} = ⁶C_r (2x²)^(6−r) (−1/x)^r = ⁶C_r 2^(6−r) (−1)^r x^(12 − 3r). For x⁰, r = 4: ⁶C₄ × 2² × (+1) = 15 × 4 = 60.
+
+Q: The locus of z satisfying |z − 1| = |z + 1| in the complex plane is:
+A) a circle of radius 1
+B) the line y = x
+C) the imaginary axis
+D) the real axis
+ANS: C
+EXP: z is equidistant from 1 and −1, so it lies on their perpendicular bisector, x = 0.
+
+Q: sin²θ + cos²θ equals:
+A) 1
+B) 0
+C) tan θ
+D) 2
+ANS: A
+EXP: The Pythagorean identity holds for every angle.
+
+Q: The sum of the roots of 2x² − 6x + 3 = 0 is:
+A) 3
+B) 6
+C) −3
+D) 3/2
+ANS: A
+EXP: Sum = −b/a = 6/2 = 3.
+
+Q: What is the derivative of 4x² + 1x + 8 at x = 1?
+A) 5
+B) 8
+C) 9
+D) 17
+ANS: C
+EXP: f′(x) = 8x + 1; at x = 1: 9.
+
+Q: How many relations are possible on the set A = {1, 2, 3}?
+A) 8
+B) 9
+C) 64
+D) 512
+ANS: D
+EXP: A × A has 9 elements; every subset is a relation: 2⁹ = 512.
+
+Q: If z = (3 + 4i)/(1 − i), then |z| is:
+A) 5/2
+B) 5/√2
+C) 5√2
+D) 5
+ANS: B
+EXP: |z| = |3 + 4i|/|1 − i| = 5/√2.
+
+Q: If P(B) = 0.4 and P(A and B) = 0.1, what is P(A | B)?
+A) 3/4
+B) 1/25
+C) 1/4
+D) 9/28
+ANS: C
+EXP: P(A | B) = P(A and B) ÷ P(B) = 0.1 ÷ 0.4 = 1/4.
+
+Q: The mean of 10 observations was 40. Later it was found that one value, 42, was wrongly copied as 62. What is the correct mean?
+A) 20
+B) 37
+C) 38
+D) 42
+ANS: C
+EXP: Correct total = 400 − 62 + 42 = 380; mean = 38.
+
+Q: An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 35° at the circumference?
+A) 90° and 70°
+B) 60° and 70°
+C) 90° and 35°
+D) 180° and 70°
+ANS: A
+EXP: The angle in a semicircle is 90°; the angle at the centre is twice that at the circumference: 70°.
+
+Q: If f(x) = 2x³ + x² + 5x, what is f′(4)?
+A) 104
+B) 105
+C) 109
+D) 164
+ANS: C
+EXP: f′(x) = 6x² + 2x + 5. At x = 4 it is 109.
+
+Q: A is of order 6 × 2 and B is of order 2 × 4. What is the order of AB?
+A) 6 × 4
+B) 6 × 2
+C) 2 × 2
+D) 4 × 6
+ANS: A
+EXP: The inner numbers (2) match, so AB has the order 6 × 4.
+
+Q: What is the dot product of the vectors (2, 3, −3) and (5, 0, −1)?
+A) −13
+B) 8
+C) 13
+D) 15
+ANS: C
+EXP: Multiply the matching parts and add: 13.
+
+Q: If A is a 3 × 3 matrix with |A| = −24, what is |adj A|?
+A) −13,824
+B) −72
+C) −24
+D) 576
+ANS: D
+EXP: |adj A| = |A|² for a 3 × 3 matrix = 576.
+
+Q: What is the sum of the first 12 terms of the AP -2, 3, 8, …?
+A) 53
+B) 296
+C) 306
+D) 366
+ANS: C
+EXP: S = n/2 [2a + (n − 1)d] = 12/2 [-4 + 11×5] = 306.

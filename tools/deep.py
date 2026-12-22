@@ -25,6 +25,11 @@ TREND = {
     'ALP': ([('2026 (raised from 11,127)', '14,627'), ('2025', '9,970'), ('2024', '18,799'), ('2018', '27,795')], 'Vacancies were raised by a corrigendum after CBT 1, which has happened in several railway recruitments.',
             [('Career Power: RRB ALP vacancy trend', 'https://www.careerpower.in/blog/rrb-alp-vacancy-2026-27'), ('Shiksha: RRB ALP', 'https://www.shiksha.com/exams/rrb-alp-exam-result')]),
     'IBPSPO': ([('2026', '7,565'), ('2025', '6,189'), ('2024', '5,973'), ('2023', '3,284'), ('2022', '8,432')], 'IBPS often adds posts after the first notice as more banks report theirs.', [CP('ibps-po', 'IBPS PO 2026')]),
+    'UPSC': ([('2026 (prelims result note, June)', '1,016'), ('2026 (notice, February)', '933')], 'UPSC gives an approximate number in the notice and updates it as departments report more posts. The final number comes with the final result.', [('DecodeCivils: UPSC vacancies by year', 'https://decodecivils.com/upsc/upsc-vacancies/')]),
+    'DPC': ([('2025', '7,565'), ('2023', '7,547')], 'Of the 7,565 posts in 2025, 5,069 were for men and 2,496 for women.', [CP('delhi-police-constable', 'Delhi Police Constable'), ('Testbook: Delhi Police Constable 2023', 'https://testbook.com/delhi-police-constable')]),
+    'IBPSRRB': ([('2026 (revised in September)', '13,757'), ('2026 (first notice)', '13,706')], 'Office Assistant is the largest group with 8,222 posts, followed by Officer Scale I with 4,256.', [('PW: IBPS RRB vacancy revised', 'https://www.pw.live/news/ibps-rrb-vacancy-2026-revised-13757-posts'), ('Careers360: IBPS RRB 2026 vacancies', 'https://competition.careers360.com/articles/ibps-rrb-2026-vacancies-increased-from-13706-to-13757-posts')]),
+    'BPSC': ([('72nd CCE (2026)', '1,187'), ('71st CCE (2025)', '1,298'), ('70th CCE (2024)', '2,035')], 'BPSC often changes the number during a recruitment, so small differences between reports are normal.', [('AglaSem: BPSC CCE', 'https://career.aglasem.com/psc/bpsc-cce')]),
+    'MPSCC': ([('2026 (raised in November)', '16,717'), ('2026 (earlier figure)', '5,707')], 'The rise came from 21 more cadres joining the same examination, which made 27 in all.', [('PW: MPSC Group C recruitment 2026', 'https://www.pw.live/news/mpsc-group-c-recruitment-2026')]),
     'IBPSCL': ([('2026 (after revision)', '11,663'), ('2026 (first notice)', '11,403')], 'The revision of 29 September 2026 added 260 posts.', [CP('ibps-clerk', 'IBPS Clerk 2026')]),
     'SBIPO': ([('2026', '1,500'), ('2025', '541'), ('2024', '600'), ('2023', '2,000'), ('2022', '1,673'), ('2021', '2,056'), ('2020', '2,000'), ('2019', '2,000'), ('2018', '2,000'), ('2017', '2,313')], 'After two small years, 2026 returned close to the usual 1,500 to 2,000 posts.', [CP('sbi-po', 'SBI PO')]),
     'SBICL': ([('2026: regular posts', '7,680'), ('2026: backlog posts in the same notice', '2,086'), ('2025: total including backlog', '6,589')], 'Many posts in the backlog table are for ex-servicemen, so the open competition is mainly for the 7,680 regular posts. Some reports show 9,124 because they count only part of the backlog.',
@@ -55,6 +60,21 @@ FEE = {
     'NDA': ([('General, OBC and EWS men', '₹100'), ('Women, SC, ST and eligible wards of JCOs, NCOs and ORs', 'No fee')], '', ('Careerindia: NDA and CDS 2027 notification', 'https://www.careerindia.com/tips/upsc-nda-cds-2027-notification-application-eligibility-exam-date-011-69651.html')),
     'CDS': ([('General, OBC and EWS men', '₹200'), ('Women, SC and ST', 'No fee')], '', ('Careerindia: NDA and CDS 2027 notification', 'https://www.careerindia.com/tips/upsc-nda-cds-2027-notification-application-eligibility-exam-date-011-69651.html')),
 }
+FEE.update({
+    'UPSC': ([('General, OBC and EWS men', '₹100 for the prelims'), ('Women, SC, ST and PwBD', 'No fee')], 'Candidates who reach the mains pay a further ₹200, with the same exemptions.', ('JobSafal: UPSC Prelims 2026', 'https://www.currentaffairsdesk.com/exams/upsc-prelims')),
+    'CTET': ([('General and OBC (non-creamy layer)', '₹1,000 for one paper; ₹1,200 for both'), ('SC, ST and PwD', '₹500 for one paper; ₹600 for both')], '', ('PW: CTET application form 2026', 'https://www.pw.live/teaching/exams/ctet-application-form-2026')),
+    'DPC': ([('General, OBC and EWS men', '₹100'), ('Women, SC, ST and eligible ex-servicemen', 'No fee')], 'These are the rules of the 2025 recruitment.', CP('delhi-police-constable', 'Delhi Police Constable')),
+    'IBPSRRB': ([('General, OBC and EWS', '₹850'), ('SC, ST and PwBD', '₹175')], 'The fee is not refunded.', ('AglaSem: IBPS RRB application', 'https://career.aglasem.com/banking/ibps-rrb/application')),
+    'UPPC': ([('General, OBC and EWS', '₹500'), ('SC and ST', '₹400')], 'The fee is not refunded.', ('PW: UP Police Constable recruitment 2026', 'https://www.pw.live/state-govt-jobs/exams/up-police-constable-recruitment-2026')),
+    'BPSC': ([('All categories (72nd CCE)', '₹100'), ('Extra charge without Aadhaar', '₹200 biometric fee')], '', ('Careers360: BPSC 72nd CCE registration', 'https://news.careers360.com/bpsc-72nd-cce-prelims-2026-registration-starts-for-1186-posts-eligibility-age-limit-selection-process-pattern-vacancy-details')),
+    'TNG4': ([('Examination fee', '₹100'), ('One-time registration, valid for 5 years', '₹150')], 'If your one-time registration is still valid, you pay only the examination fee. TNPSC gives fee concessions to some groups; the notice lists them.', ('Testbook: TNPSC Group 4 notification 2026', 'https://testbook.com/news/tnpsc-group-4-notification-2026-out/')),
+    'MPSCC': ([('Open category, prelims', '₹394'), ('Reserved categories, EWS and orphans, prelims', '₹294'), ('Ex-servicemen, prelims', '₹44')], 'The mains fee is separate: ₹544 for the open category, ₹344 for reserved categories and ₹44 for ex-servicemen.', ('Testbook: MPSC Group C notification 2026', 'https://testbook.com/news/mpsc-group-c-notification-2026-out-for-2619-vacancies/')),
+    'WBCS': ([('General, OBC and EWS', '₹210 and service charges'), ('SC, ST and PwD (40% or more) of West Bengal', 'No fee')], 'SC and ST candidates from other states pay the full fee.', ('Prepp: WBPSC application process', 'https://prepp.in/wbpsc-exam/application-process')),
+    'NEET': ([('General', '₹1,700'), ('General-EWS and OBC-NCL', '₹1,600'), ('SC, ST, PwBD and third gender', '₹1,000')], 'These are the 2026 fees for centres in India. The 2027 bulletin will give the new ones.', ('Careers360: NEET 2026 form fees', 'https://medicine.careers360.com/articles/neet-2026-form-fees')),
+    'JEEM': ([('General, men', '₹1,000 for one paper'), ('General-EWS and OBC-NCL, men', '₹900 for one paper'), ('Women (General, EWS, OBC-NCL)', '₹800 for one paper'), ('SC, ST, PwD and third gender', '₹500 for one paper')], 'These are the 2027 fees for centres in India. Two or more papers cost ₹2,000 for men, ₹1,600 for women and ₹1,000 for SC, ST, PwD and third-gender candidates.', ('Deccan Herald: JEE Main 2027 fees', 'https://www.deccanherald.com/education/jee-main-2027-registration-begins-who-can-apply-fee-details-important-dates-4195657')),
+    'CUET': ([('General', '₹1,000 for up to 3 subjects; ₹400 for each extra one'), ('OBC-NCL and EWS', '₹900 for up to 3 subjects; ₹375 for each extra one'), ('SC, ST, PwD and third gender', '₹800 for up to 3 subjects; ₹350 for each extra one')], 'These are the 2026 fees for centres in India.', ('PW: CUET form fees', 'https://www.pw.live/cuet/exams/cuet-form-fees')),
+    'UGCNET': ([('General', '₹1,150'), ('General-EWS and OBC-NCL', '₹600'), ('SC, ST, PwD and third gender', '₹325')], 'These are the fees of the December 2026 session.', ('PW: UGC NET December 2026 fee', 'https://www.pw.live/ugc-net/exams/ugc-net-december-2026-application-fee-kitni-hai')),
+})
 # ---- cut-offs over the years: code -> (title, head, rows, note, sources)
 CUTS = {
     'UPSC': ('Prelims cut-off over the years (General, GS Paper I, out of 200)', ('Year', 'Cut-off'), [('2025', '92.66'), ('2024', '87.98'), ('2023', '75.41'), ('2020', '92.51')], 'The 2023 cut-off was low because the paper was hard. Aim for 100 or more in practice so that one tough paper does not end your year.',
@@ -68,6 +88,11 @@ CUTS = {
     'GRPD': ('Minimum marks to be shortlisted after the CBT', ('Category', 'Minimum'), [('General and EWS', '40%'), ('OBC, SC and ST', '30%')], 'Actual cut-offs are set region by region and are higher than these minimums, because each RRB shortlists by merit.', [CP('rrb-group-d', 'RRB Group D')]),
     'ALP': ('Minimum qualifying marks in CBT 1', ('Category', 'Minimum'), [('General', '40%'), ('OBC and SC', '30%'), ('ST', '25%')], 'CBT 2 Part B (your trade) needs 35% from every category. Shortlisting itself is by merit, RRB by RRB.', [('Adda247: RRB ALP 2026 notification', 'https://www.adda247.com/jobs/rrb-alp-notification-2026-out/'), ('Careers360: RRB ALP', 'https://competition.careers360.com/exams/rrb-alp')]),
 }
+CUTS.update({
+    'BPSC': ('BPSC prelims cut-offs over the years (out of 150)', ('Exam', 'Unreserved', 'EWS', 'SC', 'ST', 'EBC'), [('71st (2025)', '88.00', '82.33', '72.00', '71.33', '81.00'), ('70th (2024)', '91', '83', '70', '65', '82'), ('69th (2023)', '91.6', '86.6', '79', '75', '84.6'), ('68th (2023)', '91', '87', '79', '74', '86.5'), ('67th (2022)', '113', '109', '104', '100', '109')], 'These are the figures for men. Separate, lower cut-offs apply to women. The unreserved cut-off has stayed close to 90 since the 68th exam.', [('Prepp: BPSC cut-off', 'https://prepp.in/bpsc-exam/cutoff')]),
+    'WBCS': ('WBCS prelims cut-offs over the years (General, out of 200)', ('Year', 'Cut-off'), [('2023', '101.25'), ('2022', '130.39'), ('2021', '121.67'), ('2020', '127.00'), ('2019', '105.13'), ('2018', '97.67')], 'The cut-off has moved between about 98 and 130, so do not aim at one past figure. A steady 130 in practice papers is a safe goal.', [('StudyIQ: WBCS cut-off', 'https://www.studyiq.com/articles/wbcs-cut-off-2026/')]),
+    'DPC': ('Delhi Police Constable final cut-offs (out of 100)', ('Category', '2020, men', '2020, women'), [('General', '72.20', '56.72'), ('OBC', '68.39', '53.40')], 'In 2023 the general cut-off was 68.04 for men and 61.04 for women.', [('Adda247: Delhi Police Constable cut-off', 'https://www.adda247.com/exams/?p=91423')]),
+})
 REGIONS = [('Central', 'Uttar Pradesh, Bihar'), ('Eastern', 'West Bengal, Jharkhand, Odisha, Sikkim, Andaman and Nicobar'), ('Karnataka–Kerala', 'Karnataka, Kerala, Lakshadweep'), ('Madhya Pradesh', 'Madhya Pradesh, Chhattisgarh'), ('Northern', 'Delhi, Rajasthan, Uttarakhand'),
            ('North Western', 'Punjab, Haryana, Himachal Pradesh, Chandigarh, Jammu & Kashmir'), ('Southern', 'Tamil Nadu, Puducherry, Andhra Pradesh, Telangana'), ('Western', 'Maharashtra, Gujarat, Goa, Dadra & Nagar Haveli, Daman & Diu'), ('North Eastern', 'Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura')]
 # ---- how to apply, by exam body (site-specific steps in our own words)
@@ -403,13 +428,109 @@ def vac_html(k, B):
     return f'<div class="panel" id="vacancy"><h2>{e(sh)} vacancies</h2>{h}</div>' if h else ''
 
 
+# ---- unit-by-unit syllabus guides (own explanations of the official units): code -> (intro, [(unit, what it covers, how to study it)])
+UNITS = {
+    'UGCNET': ('Paper I is the same for every subject and has ten units. This is what each unit asks and how to study it.', [
+        ('Teaching aptitude', 'Meaning, levels (memory, understanding, reflective) and features of teaching; learners and their differences; teacher-centred and learner-centred methods; offline and online methods such as SWAYAM; teaching aids; and evaluation, including choice-based credit and computer-based testing.', 'Learn the three levels with one classroom example each. Then practise telling formative from summative, and norm-referenced from criterion-referenced evaluation. Most questions describe a situation and ask for its name.'),
+        ('Research aptitude', 'Types of research, positivist and post-positivist approaches, experimental, descriptive, historical, qualitative and quantitative methods, steps of research, thesis and article writing, referencing styles, use of ICT and research ethics.', 'Write the steps of research in order on one card, because sequence questions are common. Make a table of sampling methods, variables and types of hypothesis. Learn plagiarism and other ethics terms by definition.'),
+        ('Comprehension', 'One passage with questions on facts, meaning and inference.', 'Read the questions first, then the passage. Answer only from the text, even if you know the subject. Read one editorial a day to build speed.'),
+        ('Communication', 'Meaning, types and features of communication, verbal and non-verbal, group and intercultural communication, classroom communication, barriers, and mass media and society.', 'Learn the parts of the communication model (sender, message, channel, receiver, feedback, noise) and the types of barrier with an example. This is a short unit and gives quick marks.'),
+        ('Mathematical reasoning and aptitude', 'Types of reasoning, number and letter series, codes and relations, and arithmetic: fractions, time and distance, ratio, percentage, profit and loss, interest and averages.', 'Do 15 questions a day for a month. The level is close to Class 10, so speed matters more than theory.'),
+        ('Logical reasoning', 'Structure of arguments, categorical propositions, mood and figure, formal and informal fallacies, square of opposition, Venn diagrams, deductive and inductive reasoning, analogies, and Indian logic with its means of knowledge (pramanas).', 'Draw the square of opposition until you can do it from memory. Learn the six pramanas and the common fallacies with one example each. Check syllogisms with a Venn diagram.'),
+        ('Data interpretation', 'Sources and classification of data, quantitative and qualitative data, bar charts, histograms, pie charts, tables and line charts, and data in governance.', 'The questions come as one set on a table or chart. Practise percentage change, ratio and average without a calculator. Estimate first and calculate only when two options are close.'),
+        ('Information and communication technology (ICT)', 'Abbreviations and terms, basics of the internet, intranet, email, audio and video conferencing, digital initiatives in higher education, and ICT in governance.', 'Keep one list of full forms and one of units of memory. Revise the purpose of SWAYAM, SWAYAM PRABHA, the National Digital Library and similar projects.'),
+        ('People, development and environment', 'Development and environment, the Millennium and Sustainable Development Goals, human activities and their effects, pollution of air, water, soil and noise, waste, climate change, energy resources, natural hazards, and laws and agreements on the environment.', 'Learn the 17 Sustainable Development Goals by number. Make a table of agreements with year and purpose, such as the Montreal Protocol, the Kyoto Protocol and the Paris Agreement.'),
+        ('Higher education system', 'Institutions of learning in ancient India, growth of higher education after independence, oriental, conventional and non-conventional programmes, professional, technical and skill-based education, value education, and policies, governance and administration.', 'Make a timeline of commissions and policies, from the University Education Commission of 1948–49 to the National Education Policy 2020. Learn what UGC, AICTE, NAAC and NCTE do.'),
+        ('Paper II: your subject', 'The full postgraduate syllabus of the subject you choose, with 100 questions.', 'Paper II carries two-thirds of the marks. Give it at least two-thirds of your time. Download the syllabus of your subject from the official website and tick each unit as you finish it. Then solve the question papers that NTA has put on its website for your subject.')]),
+    'WBCS': ('The prelims is one General Studies paper with questions from eight areas. The mains then tests most of them again in more detail, so study each area once and study it well.', [
+        ('English composition', 'Synonyms and antonyms, idioms and phrases, phrasal verbs, one-word substitution, correct words and fill in the blanks.', 'This is mostly vocabulary. Learn ten items a day and revise them on Sunday.'),
+        ('General science', 'Everyday physics, chemistry and biology at school level, plus basic developments in science and technology.', 'Use Class 8 to 10 books. Give biology extra time: human body, vitamins, diseases and nutrition come up often in state exams.'),
+        ('Current events of national and international importance', 'Appointments, awards, sport, summits, schemes and news about West Bengal.', 'Cover the 12 months before the prelims. Make a separate page for West Bengal schemes and places.'),
+        ('History of India', 'Ancient, medieval and modern India, with dynasties, art, religion and administration.', 'Make one timeline for the whole subject. For Bengal, study the Palas, the Senas and the nawabs separately.'),
+        ('Geography of India, with special reference to West Bengal', 'Relief, rivers, climate, soils, crops, minerals, industry and population of India and of the state.', 'Study with a map. For West Bengal, learn the districts, the rivers of the north and the south, the Sundarbans, the tea areas and the Durgapur–Asansol belt.'),
+        ('Indian polity and economy', 'The Constitution, Parliament, the courts, the states and panchayats; planning, banking, the budget and Centre–state finance, including the role of the Reserve Bank.', 'Polity gives the surest marks. Learn important Articles, schedules and amendments. The mains has a full paper on the Constitution and economy, so make notes now that you can use later.'),
+        ('Indian National Movement', 'From the revolt of 1857 to independence: early associations, the Congress, the Partition of Bengal and the Swadeshi movement, revolutionaries, Gandhian movements and the transfer of power.', 'This is a separate area from general history, so give it separate time. Events and leaders of Bengal deserve special care.'),
+        ('General mental ability', 'Logical reasoning, series, coding, puzzles and simple arithmetic.', 'Practise 20 questions a day. The mains has a separate paper on arithmetic and reasoning, so this work counts twice.'),
+        ('Mains: language and optional papers', 'A descriptive paper in Bengali, Hindi, Urdu, Nepali or Santali and one in English: letters, reports, précis, composition and translation. Groups A and B also have two optional papers in one subject.', 'Write one full answer by hand every week, even before the prelims. Choose the optional from your degree subject.')]),
+    'NEET': ('The syllabus is the one fixed by the National Medical Commission. These are the main blocks, with the way to study each of them.', [
+        ('Physics: mechanics', 'Units, motion, laws of motion, work and energy, rotation, gravitation, solids and liquids.', 'Learn to draw a free-body diagram for every problem. Finish this block first, because later chapters use it.'),
+        ('Physics: heat, waves, electricity and magnetism', 'Thermodynamics, kinetic theory, oscillations and waves, electrostatics, current, magnetism, induction and alternating current.', 'Keep a formula sheet with units. Current electricity and electrostatics reward practice with circuits, so solve 20 a week.'),
+        ('Physics: optics and modern physics', 'Ray and wave optics, photoelectric effect, atoms, nuclei and semiconductors.', 'Modern physics is short, and most questions use one formula. Do it early for quick marks.'),
+        ('Physical chemistry', 'Mole concept, atomic structure, bonding, thermodynamics, equilibrium, solutions, electrochemistry and kinetics.', 'Treat it like physics: formula, units and 15 numericals a day.'),
+        ('Inorganic chemistry', 'Periodic trends, p-, d- and f-block elements, and coordination compounds.', 'NCERT lines are asked almost directly. Read each chapter three times and mark the exceptions.'),
+        ('Organic chemistry', 'Basic principles, hydrocarbons, compounds with halogens, oxygen and nitrogen, and biomolecules.', 'Learn the electronic effects first. Then draw reaction maps that link one group of compounds to the next.'),
+        ('Botany', 'Diversity of plants, structure, cell, photosynthesis, respiration, growth, reproduction, genetics and ecology.', 'Genetics and molecular basis of inheritance need practice as well as reading. Learn the labelled diagrams of NCERT.'),
+        ('Zoology', 'Animal kingdom, human physiology, reproduction, health and disease, evolution and biotechnology.', 'Human physiology is the largest part. Make one page for each organ system with the diagram, the hormones and the disorders.')]),
+    'CUET': ('CUET has three kinds of test. You choose up to five, so match them to the courses you want before you begin.', [
+        ('Language tests', 'Reading passages (factual, literary and narrative) and verbal ability: rearranging parts of a sentence, choosing the right word, synonyms, antonyms and vocabulary.', 'Passages carry most of the paper. Practise three passages a day with a timer. Almost every course asks for one language, so do not leave it for the last week.'),
+        ('Mathematics', 'Class 12 algebra, calculus, vectors and 3D geometry, linear programming and probability. Applied Mathematics adds numbers, financial mathematics, index numbers and time-based data.', 'Finish the NCERT exercises. Matrices, determinants, linear programming and probability are quick to master. Calculus needs steady practice.'),
+        ('Physics and Chemistry', 'The Class 12 NCERT chapters.', 'Learn the definitions and graphs as well as the formulas. Direct NCERT statements are common, so read the text and not only the solved examples.'),
+        ('Biology', 'Reproduction, genetics and evolution, human welfare, biotechnology and ecology from Class 12.', 'Read NCERT line by line. Learn the names, the diagrams and the examples given in the text.'),
+        ('Accountancy, Business Studies and Economics', 'Partnership and company accounts, analysis of statements; principles and functions of management, finance and marketing; micro and macro economics and Indian economic development.', 'In Accountancy, practise short adjustments, because long problems do not fit a one-minute question. In Business Studies, learn to spot the principle behind a case.'),
+        ('History, Political Science, Geography, Sociology and Psychology', 'The Class 12 NCERT books of each subject.', 'Make a timeline for History and a list of terms for the others. Match-the-following and correct-order questions come from such lists.'),
+        ('General Aptitude Test', 'General knowledge and current affairs, mental ability, numerical ability, quantitative reasoning, and logical and analytical reasoning.', 'Arithmetic is up to Class 8 level. Practise 20 reasoning and 20 arithmetic questions a day and read the news of the last 12 months.')]),
+    'JEEM': ('These are the main blocks of the JEE Main syllabus, with the way to study each of them.', [
+        ('Mathematics: algebra', 'Sets and functions, complex numbers, quadratic equations, matrices and determinants, permutations, binomial theorem, and sequences.', 'Matrices, determinants and sequences give quick marks. Do them before permutations.'),
+        ('Mathematics: calculus', 'Limits, continuity, differentiation, applications of derivatives, integration and differential equations.', 'This is the largest block. Do 15 integrals a day for a month, because later chapters depend on that speed.'),
+        ('Mathematics: coordinate geometry, vectors and 3D', 'Straight lines, circles, conic sections, vectors and three-dimensional geometry.', 'Vectors and 3D use a few standard formulas. Learn the shortest-distance and plane-line results well.'),
+        ('Physics', 'Mechanics, heat, waves, electricity, magnetism, optics, modern physics, electronic devices and experimental skills.', 'Finish mechanics and electricity first. Then do modern physics, which is short. Practise the numerical-value questions without options.'),
+        ('Physical chemistry', 'Atomic structure, bonding, thermodynamics, solutions, equilibrium, electrochemistry and kinetics.', 'Write units at every step. Most mistakes here are in units or in powers of ten.'),
+        ('Inorganic and organic chemistry', 'Periodic trends, block chemistry and coordination compounds; reaction basics, hydrocarbons, functional groups, biomolecules and practical chemistry.', 'Read NCERT for inorganic chemistry. For organic, learn the mechanism and then the named reaction.')]),
+    'AGNI': ('The written test (CEE) for General Duty covers four subjects at about Class 10 level. Technical candidates have Physics, Chemistry and Mathematics in place of general science and reasoning.', [
+        ('General knowledge', 'Indian history, geography, the Constitution, the armed forces, sport, awards, books, abbreviations and current affairs.', 'Learn army ranks, commands and gallantry awards. Read current affairs of the last six months.'),
+        ('General science', 'Human body, food and nutrition, diseases, matter, force, light, sound and electricity from school books.', 'Use Class 8 to 10 science books. Learn vitamins, diseases and units in table form.'),
+        ('Mathematics', 'LCM and HCF, percentage, profit and loss, interest, ratio, average, time and work, speed, mensuration and simple algebra.', 'Learn tables up to 20 and squares up to 25. Solve 30 questions a day without a calculator.'),
+        ('Logical reasoning', 'Series, coding, blood relations, direction, ranking and odd one out.', 'These questions are few and easy. Do ten a day so that you do not lose them.'),
+        ('Physical test', 'The rally that follows the written test has a 1.6 km run, pull-ups, a balance beam and a ditch jump, and then a medical check.', 'Start running on the first day of your study, not after the result. Add distance slowly and keep one rest day a week. If you have an injury or a health problem, see a doctor before you train.')]),
+}
+MORE = {'CDS': 4, 'CTET': 4, 'UPPC': 5, 'KLDC': 5, 'WBCS': 5, 'NEET': 7, 'JEEM': 4, 'CUET': 5, 'AGNI': 4, 'UGCNET': 12}
+
+
+def units_html(k, B):
+    """The syllabus unit by unit: what is asked and how to study it."""
+    if k not in UNITS: return ''
+    intro, L = UNITS[k]; sh = B['SHORT'][k]
+    return (f'<div class="panel" id="units"><h2>{e(sh)} syllabus explained, part by part</h2><p style="margin-top:4px">{e(intro)}</p>'
+            + ''.join(f'<h3 style="margin-top:14px">{e(a)}</h3><p><b>What it covers:</b> {e(b)}</p><p><b>How to study it:</b> {e(c)}</p>' for a, b, c in L) + '</div>')
+
+
+def schedule(k, B):
+    """An eight-week plan: six weeks of topics in order of weight, then two weeks of full papers."""
+    sh, slug, w = B['SHORT'][k], B['SLUG'][k], B['S'][k].get('weight') or {}
+    subs = [(a, [r[0] for r in sorted(rows, key=lambda r: (-r[2], -r[1]))]) for a, rows in w.items()]
+    subs = [(a, t) for a, t in subs if len(t) > 1][:4]
+    if not subs: return ''
+    rows = []
+    for wk in range(6):
+        cell = []
+        for a, t in subs:
+            t = t[:18]; q, m = divmod(len(t), 6); i = wk * q + min(wk, m); x = t[i:i + q + (wk < m)]
+            if x: cell.append(f'<b>{e(a)}:</b> {e(", ".join(x))}')
+        rows.append((f'Week {wk + 1}', '<br>'.join(cell) if cell else 'Second revision of the topics of weeks 1 to 3, with 50 mixed questions a day'))
+    mp = B['MODEL_OF'].get(k, []); nm = len(mp) + sum(1 for m in B['MOCKS'] if m['code'] == k and not m.get('model') and not m.get('lang'))
+    rows += [('Week 7', f'One full paper every second day. On the day between, redo every question you got wrong and note why.' + (f' A2Z Prep has {nm} free full papers for this exam.' if nm > 2 else '')), ('Week 8', 'One full paper a day at the time of your real exam. Stop new topics. Revise formulas, current affairs and your list of mistakes.')]
+    return (f'<div class="panel" id="schedule"><h2>{e(sh)} 8-week study plan</h2><p class="muted" style="margin-top:4px">Topics that carry the most questions come first, so that even a short preparation covers the larger part of the paper.</p><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Week</th><th>What to finish</th></tr></thead><tbody>'
+            + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rows) + '</tbody></table></div><p style="margin-top:8px">Give the last 30 minutes of each day to revising what you did the day before. If you have less than eight weeks, keep weeks 1, 2, 7 and 8. '
+            f'<a href="/tools/study-planner/">Make a plan for your own exam date →</a></p></div>')
+
+
+def papers(k, B):
+    """Every free full paper for the exam, on the exam page itself."""
+    sh = B['SHORT'][k]; L = [m for m in B['MOCKS'] if m['code'] == k and not m.get('lang') and all(B['os'].path.exists(B['os'].path.join(B['TOOLS'], 'mocks', x[1] + '.txt')) for x in m['sections'])]
+    if len(L) < 2: return ''
+    L.sort(key=lambda m: bool(m.get('model')))
+    rows = ''.join(f'<tr><td>{e(m["title"])}</td><td class="r">{sum(len(B["_parse_pool"](x[1])[0]) for x in m["sections"])}</td><td class="r">{m["mins"]}</td><td><a href="/mock-tests/{m["slug"]}/">Timed test</a>' + (f' · <a href="/model-papers/{m["slug"]}/">With answers</a>' if m.get('model') else '') + '</td></tr>' for m in L)
+    return (f'<div class="panel" id="papers"><h2>Free {e(sh)} mock tests and model papers ({len(L)})</h2><p class="muted" style="margin-top:4px">Written by A2Z Prep on the exam pattern and syllabus. They are not previous-year papers.</p>'
+            f'<div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Paper</th><th class="r">Questions</th><th class="r">Minutes</th><th>Open</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
+
+
 def samples(k, B):
     """Original practice questions with solutions, two per main subject (not the ones shown on the past-paper page)."""
     sh = B['SHORT'][k]; by = {}
-    for q in sorted((q for q in B['Q'] if k in q['ex'] and q['l'] == 'M' and len(q['o']) >= 4 and not q.get('p') and 40 < len(q['q']) < 330 and len(q['m']) > 60), key=lambda q: q['id']):
+    for q in sorted((q for q in B['Q'] if k in q['ex'] and (q['l'] == 'M' or k == 'UGCNET') and len(q['o']) >= 4 and not q.get('p') and 40 < len(q['q']) < 330 and len(q['m']) > 60), key=lambda q: q['id']):
         by.setdefault(q['s'], []).append(q)
     subs = [x for x in B['EXSUBJ'][k] if x in by][:4]
-    n = 2 if len(subs) > 1 else 5
+    n = MORE.get(k) or (3 if len(subs) > 1 else 6)
     pick = [q for x in subs for q in by[x][-n:]]
     if len(pick) < 3: return ''
     h = ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(B["SUBJ_NAME"].get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {e(q["q"])}</summary><ol type="A">'
@@ -431,7 +552,7 @@ def compare(k, B):
 
 def toc(blocks):
     names = [('glance', 'At a glance'), ('vacancy', 'Vacancies'), ('posts', 'Posts and salary'), ('inhand', 'In-hand pay'), ('age', 'Age limit'), ('fee', 'Fee'), ('apply', 'How to apply'), ('pattern', 'Exam pattern'),
-             ('syllabus', 'Syllabus'), ('weightage', 'Topic weightage'), ('cutoff', 'Cut-off'), ('prepare', 'How to prepare'), ('samples', 'Sample questions'), ('compare', 'Compare exams'), ('faq', 'FAQs')]
+             ('syllabus', 'Syllabus'), ('weightage', 'Topic weightage'), ('cutoff', 'Cut-off'), ('prepare', 'How to prepare'), ('units', 'Syllabus explained'), ('schedule', '8-week plan'), ('papers', 'Free papers'), ('samples', 'Sample questions'), ('compare', 'Compare exams'), ('faq', 'FAQs')]
     return '<nav class="ctoc dtoc" aria-label="On this page">' + ''.join(f'<a href="#{i}">{n}</a>' for i, n in names if f'id="{i}"' in blocks) + '</nav>'
 
 
@@ -452,7 +573,7 @@ def job(k, B):
     c = age_html(k, B) + apply_html(k, B) + topic_sections(k, B) + cut_html(k, B)
     if k == 'CGL':
         c += sec('centres', 'SSC regions and the states they cover', tbl(('SSC region', 'States and union territories'), REGIONS, num=False) + '<p style="margin-top:8px">SSC uses the same regions for its other exams too. Choose centres you can reach easily on the day before the exam.</p>', [CP('ssc-cgl', 'SSC CGL exam centres')])
-    c += plan_html(k, B) + samples(k, B) + compare(k, B)
+    c += units_html(k, B) + plan_html(k, B) + schedule(k, B) + papers(k, B) + samples(k, B) + compare(k, B)
     f = []
     if k in TREND:
         r = TREND[k][0]
@@ -473,7 +594,7 @@ def ent(k, B):
     """Sections for the entrance exam pages (these pages already have pattern and syllabus text)."""
     if k not in TOP30:
         return ''
-    return apply_html(k, B) + topic_sections(k, B, pattern=False) + cut_html(k, B) + plan_html(k, B) + samples(k, B)
+    return apply_html(k, B) + topic_sections(k, B, pattern=False) + cut_html(k, B) + units_html(k, B) + plan_html(k, B) + schedule(k, B) + papers(k, B) + samples(k, B)
 
 
 def pyq_extra(k, B):

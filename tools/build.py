@@ -4423,6 +4423,11 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
         setting=f'Set to the {SHORT[_c]} pattern ({_b["stage"]}): {_nq} questions in {_b["mins"]} minutes. Negative marking: {_b["neg"] or "as per the official notice"}. '
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
+# Round-3 model papers (tools/pool/new/r3_build.py): full papers for exams whose bodies do not publish past papers
+_r3 = os.path.join(TOOLS, 'mocks', 'r3_models.json')
+for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
+    MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None,
+                             sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + _MPNOTE, **({'marking': _b['marking']} if _b['marking'] else {})))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
