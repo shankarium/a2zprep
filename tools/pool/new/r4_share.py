@@ -128,6 +128,23 @@ def share(code, group, target, mix, sec=None, s=None, pref=None, tag=None, minlv
     have[code][group] += got
     if got < n: rep.append((code, group, sec, f'{have[code][group]}/{target}'))
 exec(open(os.path.join(HERE, 'r4_plan.py')).read())
+# Class 11 and 12 chapter practice (tools/school/senior/onemark.json) for exams on the same syllabus
+SEN = json.load(open(os.path.join(os.path.dirname(os.path.dirname(HERE)), 'school', 'senior', 'onemark.json')))
+def senior(code, group, n, s, keys):
+    L = [dict(x, k=k) for k in keys for x in SEN[k] if len(set([x['a']] + x['w'][:3])) == 4 and x['l'] > 0 and '<' not in x['q'] + x['a'] and norm(x['q']) not in used[code]]; R.shuffle(L)
+    by = collections.defaultdict(list)
+    for x in L: by[x['k'] + x['c']].append(x)
+    got = 0
+    while got < n and any(by.values()):
+        for k in list(by):
+            if by[k] and got < n:
+                x = by[k].pop(); t = x['q'].strip(); t = t[:-1].rstrip() + ' ________.' if t.endswith('…') else t; z = norm(t)
+                if z in used[code]: continue
+                used[code].add(z); got += 1; why = '' if x['s'].startswith('The correct answer is') else ' ' + x['s']
+                emit(code, s, x['c'].replace('-', ' ').capitalize(), dict(q=t, o=[x['a']] + x['w'][:3], m=f"{x['a']}.{why}", lv='EMH'[x['l']]))
+    have[code][group] += got; print('senior', code, group, got)
+senior('NEET', 'Biology', 110, 'Biology', ['11-biology', '12-biology']); senior('NEET', 'Chemistry', 60, 'Chemistry', ['11-chemistry', '12-chemistry']); senior('NEET', 'Physics', 40, 'Physics', ['11-physics', '12-physics'])
+senior('NDA', 'Mathematics', 130, 'Mathematics', ['11-maths', '12-maths']); senior('NDA', 'Science', 40, 'Physics', ['11-physics']); senior('CUET', 'Domain', 200, 'Physics', ['12-physics']) if 0 else None
 for it in NEW:
     for c in it['ex']: emit(c, it['s'], it['t'], it, it.get('sec') if not isinstance(it.get('sec'), dict) else it['sec'].get(c))
 json.dump(OUTQ, open(OUTF, 'w'), ensure_ascii=False, separators=(',', ':'))
