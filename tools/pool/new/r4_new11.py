@@ -1,6 +1,6 @@
 """Round 4, set 11: state civil services exams of ten more states and APPSC Group 2 (state GK texts in r9_gk1..4.py)."""
 import json, os, re
-import r9_gk1 as A, r9_gk2 as B2, r9_gk3 as C, r9_gk4 as D
+import r9_gk1 as A, r9_gk2 as B2, r9_gk3 as C, r9_gk4 as D, r9_uk as E1, r9_tgod as E2, r9_pbhr as E3, r9_gjhp as E4
 ITEMS = []; T_ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); GA_ = 'General Awareness'
 def add(txt, ex, t, sec):
     for r in txt.split('\n'):
@@ -8,6 +8,8 @@ def add(txt, ex, t, sec):
 STATE = [('TGG1', 'Telangana', A.TG, []), ('OCS', 'Odisha', A.OD, []), ('PPCS', 'Punjab', A.PB, ['PSPCL']), ('HCS', 'Haryana', A.HR, ['HTET']), ('GPSC', 'Gujarat', B2.GJ, []), ('JPSC', 'Jharkhand', B2.JH + '\n' + C.JH2, []),
          ('CGPSC', 'Chhattisgarh', B2.CG + '\n' + D.CG2, ['CSPC']), ('UKPSC', 'Uttarakhand', A.UK, []), ('HPAS', 'Himachal Pradesh', B2.HP, []), ('APSC', 'Assam', B2.AS + '\n' + D.AS2, [])]
 for c, st, txt, more in STATE: add(txt, [c] + more, st + ' GK', st + ' general knowledge')
+# second sets: about 200 questions for each of these seven states
+for c, st, txt in (('TGG1', 'Telangana', E2.TG2), ('OCS', 'Odisha', E2.OD2), ('PPCS', 'Punjab', E3.PB2), ('HCS', 'Haryana', E3.HR2), ('GPSC', 'Gujarat', E4.GJ2), ('UKPSC', 'Uttarakhand', E1.UK2), ('HPAS', 'Himachal Pradesh', E4.HP2)): add(txt, [c], st + ' GK', st + ' general knowledge')
 add(C.SOC, ['APG2'], 'Indian society', 'Indian society')
 import r9_comp as CP
 for r in CP.DEO.split('\n'):
