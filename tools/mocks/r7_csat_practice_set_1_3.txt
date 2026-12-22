@@ -1,116 +1,52 @@
 # CSAT Practice Set 1: Basic numeracy (30)
 
-Q: The average of 15, 25, 35 and 45 is:
-A) 25
-B) 30
-C) 32.5
-D) 35
+Q: A number leaves the remainder 37 when divided by 52. What remainder will it leave when divided by 13?
+A) 1
+B) 11
+C) 12
+D) 37
 ANS: B
-EXP: 120 / 4 = 30.
+EXP: 52 is a multiple of 13, so only the remainder matters: 37 ÷ 13 leaves 11.
 
-Q: How many prime numbers lie between 20 and 40?
-A) 3
-B) 4
-C) 5
-D) 6
-ANS: B
-EXP: The primes between 20 and 40 are 23, 29, 31 and 37. That makes 4.
-
-Q: An item is sold at a loss of 6%. If it had been sold for ₹30 more, there would have been a profit of 18%. What is the cost price?
-A) ₹166 2/3
-B) ₹125
-C) ₹85
-D) ₹185
-ANS: B
-EXP: The difference is 6 + 18 = 24% of the cost price = ₹30. Cost price = ₹125.
-
-Q: Two fair dice are thrown. What is the probability that the sum of the numbers shown is a prime number?
-A) 7/18
-B) 5/12
-C) 1/3
-D) 1/2
-ANS: B
-EXP: Prime sums possible: 2, 3, 5, 7, 11, occurring in 1, 2, 4, 6 and 2 ways. Total 15 of 36 outcomes, so the probability is 15/36 = 5/12.
-
-Q: An article marked at ₹1500 is sold at a discount of 20%, still giving a profit of 10%. What is its cost price?
-A) ₹1050
-B) ₹1090.91
-C) ₹1140.91
-D) ₹1200
-ANS: B
-EXP: SP = 1500 × 80/100 = ₹1200; CP = SP × 100/110 = ₹1090.91.
-
-Q: The average age of the 30 partners of a law firm is 48 years. Five partners whose average age is 62 years retire, and five new partners join. The average age of the 30 partners is now 45 years. What is the average age of the new partners?
-A) 40 years
-B) 44 years
-C) 47 years
-D) 59 years
-ANS: B
-EXP: Total age before = 30 × 48 = 1,440. After the 5 retire, the remaining 25 total 1,440 − 5 × 62 = 1,130. New total = 30 × 45 = 1,350, so the 5 new partners total 1,350 − 1,130 = 220 years, an average of 44 years.
-
-Q: ₹720 is divided between Amit and Sunil in the ratio 4 : 5. What is Sunil's share?
-A) ₹320
-B) ₹360
-C) ₹400
-D) ₹450
-ANS: C
-EXP: Sunil's share = 720 × 5/9 = ₹400.
-
-Q: The price of wheat flour rises by 10%. By what per cent should a family cut its use so that the spending on wheat flour does not change?
-A) 9 1/11%
-B) 6 1/11%
-C) 10%
-D) 14 1/11%
-ANS: A
-EXP: Cut = 10 ÷ (100 + 10) × 100 = 9 1/11%.
-
-Q: Walking at 3 km/h, a man reaches his office 10 minutes late. Walking at 4 km/h, he reaches 5 minutes early. What is the distance to his office?
-A) 2 km
-B) 3 km
-C) 4 km
-D) 5 km
-ANS: B
-EXP: The difference in time taken is 10 + 5 = 15 minutes = 1/4 hour. So d/3 − d/4 = 1/4, i.e. d/12 = 1/4, giving d = 3 km.
-
-Q: A invests ₹4000 for 12 months and B invests ₹6000 for 6 months. Out of a profit of ₹9000, what is A's share?
-A) ₹3857.14
-B) ₹4500
-C) ₹5142.86
-D) ₹5392.86
-ANS: C
-EXP: Ratio = 4000×12 : 6000×6 = 4 : 3; A gets 4/7 × 9000 = ₹5142.86.
-
-Q: A grocer mixes two varieties of rice costing ₹40 per kg and ₹55 per kg in the ratio 2 : 3 and sells the mixture at ₹60 per kg. What is his profit per cent, approximately?
-A) 9.1%
-B) 20%
-C) 22.4%
-D) 25%
-ANS: C
-EXP: Cost of 5 kg = 2 × 40 + 3 × 55 = ₹245, so the cost price is ₹49 per kg. Profit per kg = 60 − 49 = ₹11. Profit % = 11/49 × 100 ≈ 22.4%.
-
-Q: A and B together finish a job in 12 days. A alone takes 30 days. How long will B alone take?
-A) 18 days
-B) 20 days
-C) 24 days
-D) 40 days
-ANS: B
-EXP: B's one-day work = 1/12 − 1/30, so B takes 20 days.
-
-Q: Find the value of (1.25³ − 0.75³) ÷ (1.25² + 1.25 × 0.75 + 0.75²).
-A) 0.25
-B) 0.5
-C) 1.25
-D) 2
-ANS: B
-EXP: Use a³ − b³ = (a − b)(a² + ab + b²). Dividing by (a² + ab + b²) leaves a − b = 1.25 − 0.75 = 0.5.
-
-Q: A shopkeeper buys an item for ₹400 and sells it for ₹500. His profit percentage is:
-A) 10%
+Q: A shop offers "Buy 4, get 1 free". What discount per cent does this work out to?
+A) 16%
 B) 20%
 C) 25%
-D) 50%
+D) 30%
+ANS: B
+EXP: You pay for 4 and get 5. Discount = 1/5 × 100 = 20%.
+
+Q: What is the general solution of y″ − 4y′ + 13y = 0?
+A) y = c₁e^(2x) + c₂e^(3x)
+B) y = e^(3x)(c₁ cos 2x + c₂ sin 2x)
+C) y = e^(2x)(c₁ + c₂x)
+D) y = e^(2x)(c₁ cos 3x + c₂ sin 3x)
+ANS: D
+EXP: The auxiliary equation m² − 4m + 13 = 0 has roots 2 ± 3i, which give e^(2x) times a combination of cos 3x and sin 3x.
+
+Q: Neha and Meena can do a piece of work in 36 and 45 days. They work together for 3 days and then Neha leaves. In how many more days will Meena finish the work?
+A) 36.25 days
+B) 38.25 days
+C) 40.25 days
+D) 42 days
+ANS: B
+EXP: In 3 days they finish 3 × (1/36 + 1/45) = 3/20. The rest takes Meena 38.25 days.
+
+Q: A train 150 m long runs at 54 km/h. How long will it take to cross a platform 300 m long?
+A) 28 seconds
+B) 30 seconds
+C) 34 seconds
+D) 36 seconds
+ANS: B
+EXP: Speed = 54 × 5/18 = 15 m/s. Distance = 450 m. Time = 30 seconds.
+
+Q: A invests ₹12000 for 9 months and B invests ₹8000 for 12 months. Out of a profit of ₹7000, what is A's share?
+A) ₹3294.12
+B) ₹3500
+C) ₹3705.88
+D) ₹3955.88
 ANS: C
-EXP: Profit 100 on cost 400 = 25%.
+EXP: Ratio = 12000×9 : 8000×12 = 9 : 8; A gets 9/17 × 7000 = ₹3705.88.
 
 Q: The present ages of A and B are in the ratio 3 : 5. After 10 years, the ratio will be 5 : 7. What is A's present age in years?
 A) 10
@@ -120,45 +56,93 @@ D) 25
 ANS: B
 EXP: Let the ages be 3k and 5k. Then (3k + 10) : (5k + 10) = 5 : 7, so 7(3k + 10) = 5(5k + 10), which gives 21k + 70 = 25k + 50 and k = 5. A is 3 × 5 = 15 years old (and B is 25).
 
-Q: In how many years will a sum double itself at 12.5% per annum simple interest?
-A) 6 years
-B) 8 years
-C) 10 years
-D) 12 years
-ANS: B
-EXP: To double, the interest must equal the principal, i.e. 100%. Time = 100 ÷ 12.5 = 8 years.
+Q: A grocer mixes two varieties of rice costing ₹40 per kg and ₹55 per kg in the ratio 2 : 3 and sells the mixture at ₹60 per kg. What is his profit per cent, approximately?
+A) 9.1%
+B) 20%
+C) 22.4%
+D) 25%
+ANS: C
+EXP: Cost of 5 kg = 2 × 40 + 3 × 55 = ₹245, so the cost price is ₹49 per kg. Profit per kg = 60 − 49 = ₹11. Profit % = 11/49 × 100 ≈ 22.4%.
 
-Q: What is the ratio of 2 hours to 30 minutes?
-A) 2 : 30
-B) 4 : 1
-C) 1 : 4
-D) 1 : 15
+Q: In what ratio must a 15% acid solution be mixed with a 45% acid solution to get a 35% solution?
+A) 2 : 1
+B) 1 : 2
+C) 15 : 45
+D) 2 : 2
 ANS: B
-EXP: 2 hours = 120 minutes; 120 : 30 = 4 : 1.
+EXP: By alligation: (45 − 35) : (35 − 15) = 10 : 20 = 1 : 2.
 
-Q: What is the smallest number that leaves a remainder of 7 when divided by 20, 18 and 30?
-A) 180
-B) 187
-C) 207
-D) 367
+Q: If 8 workers finish a job in 6 days, how many days will 12 workers take?
+A) 3
+B) 4
+C) 5
+D) 9
 ANS: B
-EXP: LCM of 20, 18, 30 = 180; add the remainder: 187.
+EXP: 8 × 6 = 48 worker-days; 48 ÷ 12 = 4 days.
 
-Q: What is the simple interest on ₹13,500 at 8% a year for 2.5 years?
-A) ₹2,430
-B) ₹2,700
-C) ₹2,970
-D) ₹3,780
+Q: What single discount is equal to two successive discounts of 10% and 10%?
+A) 16%
+B) 19%
+C) 20%
+D) 23%
 ANS: B
-EXP: SI = P × R × T ÷ 100 = 13,500 × 8 × 2.5 ÷ 100 = ₹2,700.
+EXP: Single discount = 10 + 10 − (10 × 10)/100 = 19%.
 
-Q: What should come in place of the question mark? 18 × 6 + 243 ÷ 3 − 44 = ?
-A) 133
-B) 145
-C) 155
-D) 233
+Q: Latha starts a business with ₹50,000. Kiran joins 8 months later with ₹40,000. The profit at the end of the year is ₹28,500. What is Kiran's share?
+A) ₹12666 2/3
+B) ₹6,000
+C) ₹22,500
+D) ₹14,250
 ANS: B
-EXP: 18 × 6 = 108 and 243 ÷ 3 = 81. 108 + 81 − 44 = 145.
+EXP: Ratio = 50,000 × 12 : 40,000 × 4 = 15 : 4. Share = 4/19 of ₹28,500 = ₹6,000.
+
+Q: The compound interest on ₹10,000 at 10% a year for 2 years, compounded annually, is:
+A) ₹1,100
+B) ₹2,000
+C) ₹2,100
+D) ₹2,200
+ANS: C
+EXP: 10,000 × 1.1² = 12,100, so CI = ₹2,100.
+
+Q: The ages of A and B are in the ratio 3 : 5, and B is 16 years older than A. What will be the ratio of their ages after 6 years?
+A) 3 : 5
+B) 15 : 25
+C) 16 : 23
+D) 15 : 23
+ANS: D
+EXP: One ratio part = 16 ÷ 2 = 8, so ages are 24 and 40; after 6 years: 30 : 46 = 15 : 23.
+
+Q: A bag has 5 red, 4 blue and 3 green balls. Two balls are drawn at random. What is the probability that both are red?
+A) 25/144
+B) 5/33
+C) 5/36
+D) 10/33
+ANS: B
+EXP: ⁵C₂/¹²C₂ = 10/66 = 5/33.
+
+Q: The average of 8 numbers is 35. If 60 is added, what is the new average?
+A) 34.78
+B) 37.78
+C) 39.78
+D) 47.5
+ANS: B
+EXP: New total = 8 × 35 + 60 = 340; average = 340/9 = 37.78.
+
+Q: Find the simple interest on ₹5,000 at 8% a year for 2 years.
+A) ₹400
+B) ₹800
+C) ₹832
+D) ₹1,000
+ANS: B
+EXP: 5,000 × 8 × 2 / 100 = ₹800.
+
+Q: A train 150 m long running at 54 km/h overtakes another train 100 m long running at 36 km/h on a parallel track in the same direction. How long does it take to pass the slower train completely?
+A) 10 seconds
+B) 25 seconds
+C) 50 seconds
+D) 90 seconds
+ANS: C
+EXP: Relative speed in the same direction = 54 − 36 = 18 km/h = 18 × 5/18 = 5 m/s. Distance to be covered = sum of lengths = 150 + 100 = 250 m. Time = 250/5 = 50 seconds.
 
 Q: A circular park has a radius of 21 m. A path 3.5 m wide runs all around it on the outside. What is the area of the path? (Use π = 22/7)
 A) 385 m²
@@ -168,62 +152,6 @@ D) 539 m²
 ANS: C
 EXP: Outer radius = 21 + 3.5 = 24.5 m. Area of path = π(R² − r²) = 22/7 × (24.5² − 21²) = 22/7 × (24.5 + 21)(24.5 − 21) = 22/7 × 45.5 × 3.5 = 500.5 m².
 
-Q: A train 200 m long crosses a platform 300 m long in 25 seconds. What is the speed of the train in km/h?
-A) 48
-B) 60
-C) 72
-D) 80
-ANS: C
-EXP: Distance covered = train + platform = 500 m. Speed = 500/25 = 20 m/s = 20 × 18/5 = 72 km/h.
-
-Q: ₹660 is divided between A and B in the ratio 4 : 7. What is B's share?
-A) ₹240
-B) ₹330
-C) ₹420
-D) ₹480
-ANS: C
-EXP: B's share = 7/11 × 660 = ₹420.
-
-Q: What is the volume of a cylinder of base radius 7 cm and height 10 cm? (Take π = 22/7)
-A) 1,440 cm³
-B) 1,520 cm³
-C) 1,540 cm³
-D) 3,080 cm³
-ANS: C
-EXP: Volume = πr²h = (22/7) × 7 × 7 × 10 = 22 × 7 × 10 = 1,540 cm³.
-
-Q: The average weight of 8 persons increases by 2.5 kg when a new person comes in place of one of them who weighs 65 kg. What is the weight of the new person?
-A) 67.5 kg
-B) 75 kg
-C) 85 kg
-D) 90 kg
-ANS: C
-EXP: The total weight increases by 8 × 2.5 = 20 kg. So the new person weighs 20 kg more than the person replaced: 65 + 20 = 85 kg.
-
-Q: In what ratio must rice at ₹50/kg be mixed with rice at ₹30/kg to get a mixture worth ₹45/kg?
-A) 1 : 3
-B) 20 : 45
-C) 4 : 1
-D) 3 : 1
-ANS: D
-EXP: By alligation: (45 − 30) : (50 − 45) = 3 : 1.
-
-Q: The price of cooking oil rises by 25%, and a family increases its monthly budget for oil by 10%. By what percentage does the family's consumption of oil change?
-A) A decrease of 13.6%
-B) A decrease of 12%
-C) A decrease of 15%
-D) A decrease of 10%
-ANS: B
-EXP: Consumption = budget/price. New consumption = 1.10/1.25 = 0.88 of the old, a decrease of 12%.
-
-Q: The ages of A and B are in the ratio 3 : 5, and B is 12 years older than A. What will be the ratio of their ages after 8 years?
-A) 13 : 19
-B) 14 : 19
-C) 13 : 21
-D) 3 : 5
-ANS: A
-EXP: One ratio part = 12 ÷ 2 = 6, so ages are 18 and 30; after 8 years: 26 : 38 = 13 : 19.
-
 Q: A 60-litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio of milk to water 1 : 2?
 A) 20 litres
 B) 40 litres
@@ -232,10 +160,82 @@ D) 80 litres
 ANS: C
 EXP: Milk = 40 L and water = 20 L. For milk : water = 1 : 2 with 40 L of milk, water must be 80 L. Water to be added = 80 − 20 = 60 litres.
 
-Q: In what ratio must a 15% acid solution be mixed with a 45% acid solution to get a 35% solution?
-A) 2 : 1
-B) 15 : 45
-C) 1 : 2
-D) 2 : 2
+Q: The ratio of A to B is 4 : 5 and B to C is 10 : 3. What is A : C?
+A) 4 : 3
+B) 8 : 3
+C) 3 : 8
+D) 2 : 1
+ANS: B
+EXP: A : B = 8 : 10 and B : C = 10 : 3, so A : C = 8 : 3.
+
+Q: The incomes of A and B are in the ratio 5 : 4 and their expenditures in the ratio 3 : 2. Both save the same amount, and A saves ₹12,000. What is B's income?
+A) ₹18,000
+B) ₹20,000
+C) ₹24,000
+D) ₹30,000
 ANS: C
-EXP: By alligation: (45 − 35) : (35 − 15) = 10 : 20 = 1 : 2.
+EXP: Let incomes be 5x and 4x, expenditures 3y and 2y. Equal savings: 5x - 3y = 4x - 2y, so x = y. A's saving = 5x - 3x = 2x = 12000, so x = 6000. B's income = 4x = ₹24,000.
+
+Q: What is the value of 2/3 + 3/4 − 5/6?
+A) 5/12
+B) 2/3
+C) 1/2
+D) 7/12
+ANS: D
+EXP: With the common denominator 12: 8/12 + 9/12 − 10/12 = 7/12.
+
+Q: The average weight of 12 persons rises by 1.5 kg when a new person replaces one who weighs 45 kg. What is the weight of the new person?
+A) 46.5 kg
+B) 58 kg
+C) 63 kg
+D) 68 kg
+ANS: C
+EXP: The total rises by 12 × 1.5 = 18 kg. New person = 45 + 18 = 63 kg.
+
+Q: The average age of the 30 partners of a law firm is 48 years. Five partners whose average age is 62 years retire, and five new partners join. The average age of the 30 partners is now 45 years. What is the average age of the new partners?
+A) 40 years
+B) 44 years
+C) 47 years
+D) 59 years
+ANS: B
+EXP: Total age before = 30 × 48 = 1,440. After the 5 retire, the remaining 25 total 1,440 − 5 × 62 = 1,130. New total = 30 × 45 = 1,350, so the 5 new partners total 1,350 − 1,130 = 220 years, an average of 44 years.
+
+Q: ABCD is a square of side 10 cm. E is the midpoint of side BC, and F is the point on side CD with CF = 4 cm. What is the area of triangle AEF?
+A) 40 sq cm
+B) 30 sq cm
+C) 32.5 sq cm
+D) 35 sq cm
+ANS: D
+EXP: Area of AEF = square - triangles ABE, ECF and FDA. ABE = (1/2)(10)(5) = 25. ECF = (1/2)(CE)(CF) = (1/2)(5)(4) = 10. FDA = (1/2)(DF)(AD) = (1/2)(6)(10) = 30. Area = 100 - 25 - 10 - 30 = 35 sq cm. (With coordinates A(0, 0), E(10, 5), F(6, 10): (1/2)|10 x 10 - 5 x 6| = 35.)
+
+Q: In a written test, a candidate who scored 40% of the maximum marks failed by 20 marks, while another candidate who scored 52% got 16 marks more than the pass marks. What are the maximum marks of the test?
+A) 250
+B) 300
+C) 360
+D) 400
+ANS: B
+EXP: Let the maximum marks be M. Pass marks = 0.40M + 20 = 0.52M − 16. So 0.12M = 36 and M = 300. (Pass marks = 140.)
+
+Q: Simplify: 12 + 18 ÷ 3 × 2 − 5
+A) 5
+B) 15
+C) 19
+D) 25
+ANS: C
+EXP: BODMAS: 18 ÷ 3 = 6; 6 × 2 = 12; 12 + 12 − 5 = 19.
+
+Q: The HCF of two numbers is 14 and their LCM is 420. If one of the numbers is 84, what is the other?
+A) 42
+B) 56
+C) 70
+D) 98
+ANS: C
+EXP: Product of the numbers = HCF × LCM = 14 × 420 = 5,880, so the other number is 5,880 ÷ 84 = 70.
+
+Q: If 40% of a number is 200, what is the number?
+A) 250
+B) 500
+C) 600
+D) 1000
+ANS: B
+EXP: Number = 200 × 100 ÷ 40 = 500.

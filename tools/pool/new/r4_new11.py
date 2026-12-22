@@ -12,6 +12,10 @@ for c, st, txt, more in STATE: add(txt, [c] + more, st + ' GK', st + ' general k
 for c, st, txt in (('TGG1', 'Telangana', E2.TG2), ('OCS', 'Odisha', E2.OD2), ('PPCS', 'Punjab', E3.PB2), ('HCS', 'Haryana', E3.HR2), ('GPSC', 'Gujarat', E4.GJ2), ('UKPSC', 'Uttarakhand', E1.UK2), ('HPAS', 'Himachal Pradesh', E4.HP2)): add(txt, [c], st + ' GK', st + ' general knowledge')
 import r9_ajc as E5
 for c, st, txt in (('APSC', 'Assam', E5.AS3), ('JPSC', 'Jharkhand', E5.JH3), ('CGPSC', 'Chhattisgarh', E5.CG3)): add(txt, [c], st + ' GK', st + ' general knowledge')
+# older state PSC exams, raised to 200+ state questions each
+import r9_old1 as F1, r9_old2 as F2, r9_old3 as F3
+for cs, st, txt in ((['MPPSC'], 'Madhya Pradesh', F1.MP), (['BPSC'], 'Bihar', F1.BR), (['APG1', 'APG2'], 'Andhra Pradesh', F1.AP), (['UPPCS'], 'Uttar Pradesh', F2.UP), (['RAS'], 'Rajasthan', F2.RJ), (['MPSCRS'], 'Maharashtra', F2.MH),
+                    (['TNG1'], 'Tamil Nadu', F3.TN), (['KAS'], 'Kerala', F3.KL), (['KPSCGP'], 'Karnataka', F3.KA), (['WBCS'], 'West Bengal', F3.WB)): add(txt, cs, st + ' GK', st + ' general knowledge')
 add(C.SOC, ['APG2'], 'Indian society', 'Indian society')
 import r9_comp as CP
 for r in CP.DEO.split('\n'):
