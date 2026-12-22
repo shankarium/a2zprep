@@ -1,82 +1,83 @@
 # PSPCL Assistant Lineman Part II Model Paper 1: Reasoning (10)
 
-Q: What is the angle between the clock hands at 9:30?
-A) 90°
-B) 100°
-C) 105°
-D) 120°
-ANS: C
-EXP: |30 × 9 − 5.5 × 30| = |270 − 165| = 105°.
-
-Q: A is the brother of B. B is the daughter of C. D is the father of C. How is A related to D?
-A) Grandson
-B) Son
-C) Brother
-D) Nephew
-ANS: A
-EXP: C is D's child, and A is C's son (B's brother), so A is D's grandson.
-
-Q: A patrol leaves post P and walks 6 km north. It then turns right and walks 8 km, then turns right again and walks 12 km. How far is the patrol now from post P, and in which direction?
-A) 10 km north-east
-B) 10 km south-east
-C) 14 km south-east
-D) 8 km east
+Q: Asha walks 6 km north, turns right and walks 8 km, then turns right again and walks 6 km. How far is she from her starting point?
+A) 6 km
+B) 8 km
+C) 10 km
+D) 14 km
 ANS: B
-EXP: Take P as (0, 0). After 6 km north: (0, 6). Turning right from north means facing east: 8 km to (8, 6). Turning right again means facing south: 12 km to (8, −6). Distance = √(8² + 6²) = 10 km. The point is east and south of P, so the direction is south-east.
+EXP: She goes 6 km north, 8 km east, then 6 km south, ending 8 km due east of the start.
 
-Q: In a row of students, Meena is 14th from the left and 23th from the right. How many students are in the row?
-A) 35
-B) 36
-C) 37
-D) 38
-ANS: B
-EXP: Total = 14 + 23 − 1 = 36.
-
-Q: Find the next number: 3, 7, 11, 15, 19, ?
-A) 22
-B) 23
-C) 24
-D) 27
-ANS: B
-EXP: Each term increases by 4.
-
-Q: Find the next term: 14, 22, 30, 38, 46, ?
-A) 51
-B) 54
-C) 56
-D) 61
-ANS: B
-EXP: Here each term increases by 8, so the next term is 54.
-
-Q: Statements: Some A are B. All B are C.
-Conclusions: I. Some A are C. II. All C are A.
+Q: Statements: All constables are soldiers. No soldier is lazy.
+Conclusions: I. No constable is lazy. II. Some soldiers are constables.
+Which conclusion(s) follow?
 A) Only I follows
 B) Only II follows
-C) Both follow
-D) Neither follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: C
+EXP: Constables lie entirely inside soldiers, and soldiers share nothing with lazy people, so no constable is lazy (I follows). "All constables are soldiers" converts to "Some soldiers are constables" (II follows).
+
+Q: Which number comes next in the series 2, 3, 10, 15, 26, 35, ... ?
+A) 48
+B) 49
+C) 50
+D) 51
+ANS: C
+EXP: The terms are n² + 1 and n² − 1 alternately: 1² + 1 = 2, 2² − 1 = 3, 3² + 1 = 10, 4² − 1 = 15, 5² + 1 = 26, 6² − 1 = 35. The next term is 7² + 1 = 50.
+
+Q: What is the angle between the hour and minute hands of a clock at 10:15?
+A) 140°
+B) 142.5°
+C) 147.5°
+D) 172.5°
+ANS: B
+EXP: Angle = |30 × 10 − 5.5 × 15| = 142.5°.
+
+Q: Find the odd one out: GJM, RUY, ILO, EHK, CFI
+A) RUY
+B) GJM
+C) EHK
+D) CFI
 ANS: A
-EXP: The A's that are B are also C, so some A are C: I follows. Nothing says every C is an A, so II does not follow.
+EXP: In the others, each letter is 3 places after the one before it.
 
-Q: In a code language, "is water give" is "zu sa lu", "is sweet sky" is "sa ni fi" and "water sweet is" is "ni zu sa". What is the code for "sky"?
-A) zu
-B) lu
-C) fi
-D) sa
-ANS: C
-EXP: "is" is common to all three, so it is "sa". Comparing pairs gives "water" = "zu" and "sweet" = "ni". The code left for "sky" is "fi".
+Q: Which letter is 5th from the right end of the English alphabet?
+A) W
+B) V
+C) U
+D) E
+ANS: B
+EXP: Count from Z backwards: Z (1), Y (2), X (3), W (4), V (5). So the answer is V. (E is 5th from the left end.)
 
-Q: Complete the analogy: ACE : BDF :: GIK : ?
-A) HJK
-B) HIJ
-C) IKM
-D) HJL
+Q: Which number replaces the question mark? 3 : 27 :: 5 : ?
+A) 25
+B) 75
+C) 100
+D) 125
 ANS: D
-EXP: Each letter of ACE moves one step forward to give BDF. In the same way, G→H, I→J, K→L, giving HJL.
+EXP: 3³ = 27, so 5³ = 125.
 
-Q: Find the odd number: 27, 64, 144, 216
-A) 27
-B) 64
-C) 144
-D) 216
+Q: Find the next group of letters: ILW, KNX, MPY, ORZ, ?
+A) QUA
+B) RTA
+C) QTA
+D) QTZ
 ANS: C
-EXP: 27 = 3³, 64 = 4³ and 216 = 6³ are perfect cubes. 144 = 12² is a perfect square but not a perfect cube, so it is the odd one out.
+EXP: The first letters move by +2, the second by +2 and the third by +1. The next group is QTA.
+
+Q: 'A @ B' means 'A is the father of B', 'A $ B' means 'A is the brother of B' and 'A % B' means 'A is the sister of B'. If P @ Q $ R % S, how is P related to S?
+A) Grandfather
+B) Uncle
+C) Father
+D) Brother
+ANS: C
+EXP: P is the father of Q; Q is the brother of R and R is the sister of S, so Q, R and S are siblings. Hence P is the father of S.
+
+Q: In a certain code, NIGHT is written as KFDEQ. How will VOICE be written in that code?
+A) YRLFH
+B) BZFLS
+C) SLFZB
+D) TMGAC
+ANS: C
+EXP: In this code every letter moves 3 places back. So VOICE becomes SLFZB.

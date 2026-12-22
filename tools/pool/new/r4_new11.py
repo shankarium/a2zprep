@@ -1,0 +1,23 @@
+"""Round 4, set 11: state civil services exams of ten more states and APPSC Group 2 (state GK texts in r9_gk1..4.py)."""
+import json, os, re
+import r9_gk1 as A, r9_gk2 as B2, r9_gk3 as C, r9_gk4 as D
+ITEMS = []; T_ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); GA_ = 'General Awareness'
+def add(txt, ex, t, sec):
+    for r in txt.split('\n'):
+        p = r.split('|'); ITEMS.append(dict(ex=ex, s=GA_, t=t, sec=sec, q=p[0], o=p[1:5], m=p[5], lv='M'))
+STATE = [('TGG1', 'Telangana', A.TG, []), ('OCS', 'Odisha', A.OD, []), ('PPCS', 'Punjab', A.PB, ['PSPCL']), ('HCS', 'Haryana', A.HR, ['HTET']), ('GPSC', 'Gujarat', B2.GJ, []), ('JPSC', 'Jharkhand', B2.JH + '\n' + C.JH2, []),
+         ('CGPSC', 'Chhattisgarh', B2.CG + '\n' + D.CG2, ['CSPC']), ('UKPSC', 'Uttarakhand', A.UK, []), ('HPAS', 'Himachal Pradesh', B2.HP, []), ('APSC', 'Assam', B2.AS + '\n' + D.AS2, [])]
+for c, st, txt, more in STATE: add(txt, [c] + more, st + ' GK', st + ' general knowledge')
+add(C.SOC, ['APG2'], 'Indian society', 'Indian society')
+import r9_comp as CP
+for r in CP.DEO.split('\n'):
+    p = r.split('|'); ITEMS.append(dict(ex=['CSPC'], s='Computer', t='Data entry operator: computer knowledge', sec='Data Entry Operator: Computer knowledge', q=p[0], o=p[1:5], m=p[5], lv='M'))
+# state questions that sister exams already have
+_s = set()
+def take(frm, to, rx, t, sec, no=None):
+    for q in json.load(open(os.path.join(T_, 'data.json'), encoding='utf-8'))['questions']:
+        if set(q['ex']) & set(frm) and to not in q['ex'] and re.search(rx, q['t'] + ' ' + q['q']) and len(q['o']) == 4 and not q.get('set') and len(q['q']) < 300 and (to, q['q']) not in _s and not re.search(r'Consider the|passage', q['q']):
+            _s.add((to, q['q'])); ITEMS.append(dict(ex=[to], s=GA_, t=t, sec=sec, q=q['q'], o=[q['o'][q['a']]] + [o for i, o in enumerate(q['o']) if i != q['a']], m=q['m'], lv=q.get('l') or 'M'))
+take(['APG1'], 'APG2', 'Andhra', 'Andhra Pradesh GK', 'Andhra Pradesh: history, society and economy')
+take(['MPSCRS'], 'MPSCC', 'Maharashtra', 'Maharashtra GK', 'Maharashtra general knowledge')
+take(['MPPC'], 'MPPSC', 'Madhya Pradesh|^MP ', 'Madhya Pradesh GK', 'Madhya Pradesh general knowledge')

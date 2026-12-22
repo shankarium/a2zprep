@@ -102,3 +102,12 @@ for c, r_, q_, e_, h_, a_ in (('CSPC', 45, 45, 30, 30, 60), ('RVUNL', 30, 30, 30
     if h_: share(c, HI, h_, HG)
     if a_: have[c]['GK'] = 0; share(c, 'GK', a_, GK, sec='General knowledge')
 for c in ('CSPC', 'RVUNL', 'PSPCL'): share(c, 'SCI', 30, SCI, sec='Everyday science')
+have['CSPC']['DEO'] = 0; share('CSPC', 'DEO', 150, MIX['COMP'], sec='Data Entry Operator: Computer knowledge')
+# state civil services of ten more states, and APPSC Group 2 (state questions come from r4_new11.py)
+for c, g_, sc_, r_, q_ in (('TGG1', 260, 60, 60, 40), ('OCS', 210, 50, 110, 130), ('PPCS', 210, 50, 110, 130), ('HCS', 220, 50, 140, 160), ('GPSC', 420, 80, 60, 60), ('JPSC', 230, 60, 0, 0), ('CGPSC', 150, 40, 140, 160), ('UKPSC', 210, 50, 80, 80), ('HPAS', 210, 50, 140, 160), ('APSC', 190, 45, 110, 130)):
+    have[c]['GK'] = 0; share(c, 'GK', g_, GK, sec='General Studies'); have[c]['SCI'] = 0; share(c, 'SCI', sc_, SCI, sec='General Studies')
+    if r_:
+        nm = 'Mental ability' if c in ('TGG1', 'GPSC') else 'General aptitude' if c == 'UKPSC' else 'Paper II: Aptitude (reasoning and basic numeracy)'
+        have[c]['CS'] = 0; share(c, 'CS', r_, MIX['RS_SSC'], sec=nm); have[c]['CQ'] = 0; share(c, 'CQ', q_, MIX['QA_EASY'], sec=nm)
+for g_, mx, n, nm in (('H', Hi, 90, 'Indian history'), ('G', Ge, 90, 'Geography'), ('C', 'Current affairs', 90, 'Current affairs'), ('E', Ec, 45, 'Mains: economy and polity'), ('P', Po, 45, 'Mains: economy and polity')): have['APG2'][g_] = 0; share('APG2', g_, n, {(GA, mx): 1}, sec=nm)
+have['APG2']['M'] = 0; share('APG2', 'M', 50, MIX['RS_SSC'], sec='Mental ability'); have['APG2']['Q'] = 0; share('APG2', 'Q', 50, MIX['QA_EASY'], sec='Mental ability')

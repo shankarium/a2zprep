@@ -98,6 +98,11 @@ import state_psu as PSU   # state power companies (December 2026) and the hub /s
 for _k in PSU.ORDER:
     _v = PSU.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = _v[3]
 G.update(PSU.GUIDE); S.update(PSU.SYL); UPD.update(PSU.UPD); UPC.extend(PSU.UPC); AWAIT.extend(PSU.AWAIT)
+import psc_more as PS2   # civil services exams of ten more states and APPSC Group 2 (December 2026)
+for _k in PS2.ORDER:
+    _v = PS2.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = _v[3]
+G.update(PS2.GUIDE); S.update(PS2.SYL); UPD.update(PS2.UPD); UPC.extend(PS2.UPC); AWAIT.extend(PS2.AWAIT)
+REPORTED = set(PSU.ORDER) | set(PS2.ORDER)   # exams whose facts come from news reports, not from the official notice
 # Round 4 (tools/pool/new/r4_share.py): shared and new questions that bring thin practice sections up to 3x the real paper
 _r4 = os.path.join(TOOLS, 'pool', 'new', 'r4.json')
 if os.path.exists(_r4): Q.extend(json.load(open(_r4, encoding='utf-8')))
@@ -151,6 +156,7 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
 WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 WEBBOOK_OF.update({_k: PSU.NEW[_k][0] for _k in PSU.ORDER})
+WEBBOOK_OF.update({_k: PS2.NEW[_k][0] for _k in PS2.ORDER})
 WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
 import notes_x3 as _N3, notes_x4 as _N4, notes_x5 as _N5
 WEBBOOK_OF.update(_N5.WEBBOOK_OF)
@@ -206,12 +212,13 @@ TODAY_ISO = max(UPDATED_ISO, _dt.date.today().isoformat())
 CHECKED = json.load(open(os.path.join(TOOLS, 'checked.json')))
 CHECKED.update(TCH.CHECKED)
 CHECKED.update(PSU.CHECKED)
+CHECKED.update(PS2.CHECKED)
 CHECKED.update(_PC.CHECKED)
 
 
 def checked_line(code):
     d = _dt.date.fromisoformat(CHECKED.get(code, UPDATED_ISO))
-    return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports listed on this page; the official notice was not read' if code in PSU.ORDER else 'against the official sources listed on this page') + ' · '
+    return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports listed on this page; the official notice was not read' if code in REPORTED else 'against the official sources listed on this page') + ' · '
             f'<a href="/about/#how-we-check">How we check</a></p>')
 # multi-day events (with an 'end' date) stay listed until their last day
 # the Upcoming section lists only events that start on or after UPC_FROM; exam pages keep every date
@@ -349,6 +356,7 @@ FIND += [dict(code=_k, label=_v[4], q='grad', min=_v[5], max=_v[6], desc=_v[7]) 
 FIND += FIN.FIND
 FIND += TCH.FIND
 FIND += PSU.FIND
+FIND += PS2.FIND
 FIND += [_v['find'] for _v in EM.JOB_NEW.values()]
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -490,6 +498,7 @@ STATE_OF = {'KTET': 'Kerala', 'KSET': 'Kerala', 'KLSI': 'Kerala', 'KLDEG': 'Kera
 STATE_OF.update({_k: _v[2] for _k, _v in PSC_NEW.items()})
 STATE_OF.update({_k: TCH.NEW[_k][2] for _k in TCH.ORDER if TCH.NEW[_k][2]})
 STATE_OF.update({_k: PSU.NEW[_k][2] for _k in PSU.ORDER})
+STATE_OF.update({_k: PS2.NEW[_k][2] for _k in PS2.ORDER})
 STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': ['/study/bihar-'], 'Uttar Pradesh': ['/study/uttar-pradesh-'], 'Rajasthan': ['/study/rajasthan-'], 'Maharashtra': ['/study/maharashtra-', '/study/marathi-'], 'Madhya Pradesh': ['/study/madhya-pradesh-']}
 # Extra pages the state filter on hub pages must place in a state (study topics and state GK practice sets); used by stbar() only
 STATE_FILTER_EXTRA = {'Bihar': ['/study/bpsc-'], 'Uttar Pradesh': ['/study/upsssc-', '/study/upessc-', '/study/uppsc-'], 'Rajasthan': ['/study/rpsc-'],
@@ -702,7 +711,7 @@ HI_CHROME = [
     ('>About A2Z Prep</a>', '>A2Z Prep के बारे में</a>'),
     ('title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button>',
      'title="इस डिवाइस पर सेव की गई प्रगति हटाता है और साइट का नया संस्करण लोड करता है">↻ सेव किया डेटा हटाएँ और रिफ़्रेश करें</button>'),
-    ('A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.',
+    ('A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.',
      'A2Z Prep एक स्वतंत्र, मुफ़्त संसाधन है। इसका SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, किसी PSC या किसी सरकारी संस्था से कोई संबंध नहीं है। परीक्षा की जानकारी आधिकारिक अधिसूचनाओं से संक्षेप में ली गई है और बदल सकती है, इसलिए आवेदन से पहले आधिकारिक वेबसाइट पर ज़रूर जाँचें। अभ्यास प्रश्न मौलिक हैं और पिछले वर्षों के पैटर्न पर लिखे गए हैं।'),
 ]
 
@@ -822,7 +831,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
 <div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
 </div>
-<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
 {AUTHJS}</body>
@@ -1655,7 +1664,7 @@ def start_bar(k):
     items.append((f'/{slug}/syllabus/', 'Syllabus and pattern', 'Topic-wise, with weightage'))
     if k in BOOKS: items.append((BOOKS[k], 'Study notes', 'Read online, free'))
     if k in NEWS: items.append((news_url(k, 'admit-card'), 'Admit card and result', 'Status from the official site'))
-    elif k in UPD: items.append((f'/{slug}/{UPD_SLUG}/', 'Admit card and result', 'Status from the official site'))
+    elif k in UPD: items.append((f'/{slug}/{UPD_SLUG}/', 'Admit card and result', 'Status from news reports' if k in REPORTED else 'Status from the official site'))
     items.append(('/current-affairs/', 'Current affairs', 'Daily, with a quiz'))
     cards = ''.join(f'<a class="sbar-i" href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in items)
     return f'<nav class="sbar" aria-label="Prepare for {SHORT[k]}">{cards}</nav>'
@@ -1664,7 +1673,7 @@ def start_bar(k):
 def author_line(k):
     d = _dt.date.fromisoformat(CHECKED.get(k, UPDATED_ISO))
     return (f'<div class="byline"><span><b>Prepared by the A2Z Prep team</b> · Dr Kavya M J (MDS) and Shankar M S (MBA, IIM Bangalore)</span>'
-            f'<span>Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports named under Sources; the official notice was not read' if k in PSU.ORDER else 'against the official notification') + ' · '
+            f'<span>Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports named under Sources; the official notice was not read' if k in REPORTED else 'against the official notification') + ' · '
             f'<a href="#sources">Sources</a> · <a href="/about/#how-we-check">How we check</a></span></div>')
 
 
@@ -1735,7 +1744,7 @@ def official_html(k):
         return ''
     cols = ''.join(f'<div><h3>{e(sj)}</h3><ul class="clean">' + ''.join(f'<li>{e(it)}</li>' for it in its) + '</ul></div>' for sj, its in off.items())
     book = f'<p style="margin-top:10px"><a href="{BOOKS[k]}"{dl(k)}>Every point is covered in the free {SHORT[k]} study material →</a></p>' if k in BOOKS else ''
-    return (f'<div class="panel"><h2>{SHORT[k] + " syllabus (as reported)" if k in PSU.ORDER else "Official " + SHORT[k] + " syllabus (as in the notification)"}</h2><div class="grid3" style="margin-top:8px">{cols}</div>{book}'
+    return (f'<div class="panel"><h2>{SHORT[k] + " syllabus (as reported)" if k in REPORTED else "Official " + SHORT[k] + " syllabus (as in the notification)"}</h2><div class="grid3" style="margin-top:8px">{cols}</div>{book}'
             f'<p class="muted small" style="margin-top:6px">Source: <a href="{e(S[k]["officialSrc"][1])}" rel="nofollow noopener" target="_blank">{e(S[k]["officialSrc"][0])}</a></p></div>')
 
 
@@ -1747,7 +1756,7 @@ def papers_html(k):
     return (f'<div class="panel"><h2>{SHORT[k]} previous year question papers</h2>'
             + (f'<p style="margin-top:6px">Official past papers from the exam body. Solve them under exam conditions to learn which topics repeat.</p><ul class="clean" style="margin-top:8px">{li}</ul>' if ps else '')
             + (f'<p class="small{" muted" if ps else ""}" style="margin-top:6px">{e(note)}</p>' if note else '')
-            + (f'<p class="small" style="margin-top:6px"><b>Model papers with answers:</b> {model_links(k)}. These are our own original papers on the {"reported" if k in PSU.ORDER else "official"} pattern, not previous-year papers.</p>' if k in MODEL_OF else '')
+            + (f'<p class="small" style="margin-top:6px"><b>Model papers with answers:</b> {model_links(k)}. These are our own original papers on the {"reported" if k in REPORTED else "official"} pattern, not previous-year papers.</p>' if k in MODEL_OF else '')
             + ('' if ps or k in MODEL_OF else (f'<p class="small" style="margin-top:6px">Practise with the <a href="{MOCK_OF[k]}">free {e(SHORT[k])} mock test</a> instead, set to the real pattern.</p>' if k in MOCK_OF else ''))
             + '</div>')
 
@@ -2012,6 +2021,7 @@ READER = [  # library chapters: (slug, title, group, source files in tools/books
 ]
 READER += TCH.READER
 READER += PSU.READER
+READER += PS2.READER
 READER += _PC.READER
 READER += _GX.READER
 HINDI_SLUG = {'रस: नौ रस, स्थायी भाव और रस के अंग': 'ras-nau-ras-aur-sthayi-bhav', 'छंद: मात्रिक और वर्णिक छंद, दोहा से सवैया तक': 'chhand-matrik-aur-varnik', 'अलंकार: शब्दालंकार और अर्थालंकार के मानक उदाहरण': 'alankar-shabdalankar-arthalankar', 'हिंदी साहित्य का इतिहास: आदिकाल से आधुनिक काल तक': 'hindi-sahitya-ka-itihas', 'प्रमुख हिंदी रचनाएँ और उनके रचनाकार': 'pramukh-hindi-rachnayen-aur-rachnakar', 'अपठित गद्यांश हल करने की विधि: चरणबद्ध पद्धति और उदाहरण': 'apathit-gadyansh-hal-karne-ki-vidhi',
@@ -2059,6 +2069,7 @@ WEBBOOKS = [  # (slug, title, exams, make_book key)
 ]
 WEBBOOKS += TCH.WEBBOOKS
 WEBBOOKS += PSU.WEBBOOKS
+WEBBOOKS += PS2.WEBBOOKS
 WEBBOOKS += _PC.WEBBOOKS
 STUDY = {}
 
@@ -2294,10 +2305,12 @@ WEB_PARTS = {'kerala-psc': [('Part 1: Kerala General Knowledge and Important Act
 }
 WEB_PARTS.update(TCH.WEB_PARTS)
 WEB_PARTS.update(PSU.WEB_PARTS)
+WEB_PARTS.update(PS2.WEB_PARTS)
 WEB_PARTS.update({'up-police-constable': [('Part 1: Uttar Pradesh General Knowledge', ['up', 'up_deep']), ('Part 2: History of India', ['history']), ('Part 3: Geography', ['ga1', 'ga5']), ('Part 4: Polity and Economy (including banking)', ['polity', 'economy']), ('Part 5: Static GK, Awards and Books', ['ga2', 'ga3', 'ga6']), ('Part 6: General Science', ['science']), ('Part 7: Computer Awareness', ['computer']), ('Part 8: Current Affairs', ['current']), ('Part 9: General Hindi', ['hindi', 'hindi_deep']), ('Part 10: Numerical and Mental Ability', ['maths_a', 'maths_b']), ('Part 11: Mental Aptitude, IQ and Reasoning', ['reasoning', 'reasoning_nv'])], 'rrb-je': [('Part 1: Mathematics', ['maths_a', 'maths_b']), ('Part 2: General Intelligence and Reasoning', ['reasoning']), ('Part 3: General Awareness', ['current', 'ga2', 'ga3', 'history', 'polity', 'economy', 'ga1']), ('Part 4: General Science (Class 10)', ['science']), ('Part 5: CBT 2 Technical: Civil Engineering', ['rrbje_civil']), ('Part 6: CBT 2 Technical: Mechanical Engineering', ['rrbje_mech']), ('Part 7: CBT 2 Technical: Electrical Engineering', ['rrbje_elec']), ('Part 8: CBT 2 Technical: Electronics Engineering', ['rrbje_ece']), ('Part 9: CBT 2 Technical: Computer Science and IT', ['rrbje_cs']), ('Part 10: CBT 2 Technical: Chemical and Metallurgical', ['rrbje_chem']), ('Part 11: CBT 2: Basics of Computers and Applications', ['computer']), ('Part 12: CBT 2: Environment and Pollution Control', ['rrbje_env'])], 'upsc-capf': [('Part 1: General Mental Ability', ['reasoning', 'maths_a', 'maths_b']), ('Part 2: General Science', ['science']), ('Part 3: Current Events', ['current']), ('Part 4: Indian Polity, Economy, Internal Security and Human Rights', ['polity', 'economy', 'capf_security']), ('Part 5: History of India and the Freedom Movement', ['history']), ('Part 6: Indian and World Geography', ['ga1', 'ga5']), ('Part 7: Paper II: Essay, Comprehension and Language Skills', ['capf_paper2', 'english'])]})
 WEB_SCOPE = {'rrb-je': 'RRB JE CBT 1 and CBT 2 (Civil, Mechanical, Electrical, Electronics, Computer Science and Chemical & Metallurgical branches)', 'upsc-capf': 'UPSC CAPF (Assistant Commandants) Paper I and Paper II', 'kerala-psc': 'Kerala PSC LD Clerk, degree level Assistant main exams and the SI main exam', 'mba-entrance': 'CAT, XAT, SNAP, CMAT and MAT', 'upessc-tgt': 'UPESSC TGT: the general knowledge section and the main subject papers', 'upsc-ese': 'UPSC ESE Prelims Paper I (General Studies and Engineering Aptitude)', 'ca-foundation': 'CA Foundation, all four papers', 'ugc-net-paper-1': 'UGC NET Paper I', 'upsc-prelims': 'UPSC Prelims (GS Paper I and CSAT Paper II)'}
 WEB_SCOPE.update(TCH.WEB_SCOPE)
 WEB_SCOPE.update(PSU.WEB_SCOPE)
+WEB_SCOPE.update(PS2.WEB_SCOPE)
 WEB_SECTIONS = {'upessc-tgt': lambda k: not k.startswith('Other'), 'upsc-ese': lambda k: k.startswith('Paper I'), 'ugc-net-paper-1': lambda k: k.startswith('Paper I:'), 'upsc-prelims': lambda k: k.startswith('Prelims')}  # which official syllabus groups the notes cover
 WEB_COVER = {'KLSI': {'General knowledge (20): history, geography and economics (3 each), Kerala governance and administration (5), life science and public health (6)': ['Renaissance and Social Reform Movements', 'Travancore and Kochi', 'Geography of Kerala', 'Planning and Reforms', 'Kerala Governance and System of Administration', 'Public Health and Welfare in Kerala', 'Health, Disease and Nutrition'], 'Current affairs (5)': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'], 'Simple arithmetic, mental ability and reasoning (10)': ['Percentage', 'Profit, Loss and Discount', 'Simple and Compound Interest', 'Series: Numbers, Letters and Mixed', 'Analogy', 'Coding and Decoding', 'Blood Relations', 'Direction Sense'], 'General English (10)': ['Verbs, Tenses and Their Uses', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Subject–Verb Agreement', 'Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases'], 'Regional language: Malayalam, Kannada or Tamil (10)': ['Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics'], 'Special topic: Bharatiya Nyaya Sanhita, 2023 (5)': ['Bharatiya Nyaya Sanhita, 2023: General Principles', 'Bharatiya Nyaya Sanhita, 2023: Key Offences'], 'Special topic: Bharatiya Nagarik Suraksha Sanhita, 2023 (5)': ['Bharatiya Nagarik Suraksha Sanhita, 2023: Criminal Procedure'], 'Special topic: Bharatiya Sakshya Adhiniyam, 2023 (5)': ['Bharatiya Sakshya Adhiniyam, 2023: The Law of Evidence'], 'Special topic: Indian Constitution (7)': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Schedules and Important Amendments', 'Elections and Constitutional Bodies'], 'Special topic: Right to Information Act, 2005 (3)': ['Right to Information Act, 2005: Key Sections'], 'Special topic: Information Technology Act, 2000 (3)': ['Information Technology Act, 2000'], 'Special topic: basics of IT and cyber crime (7)': ['Basics of IT and Cyber Crime', 'Networking and Cyber Security'], 'Special topic: basics of human psychology (10)': ['Basics of Human Psychology']},
  'KLDC': {'History (5)': ['Ancient and Medieval Kerala', 'The Coming of the Europeans', 'Travancore and Kochi', 'Renaissance and Social Reform Movements', 'Kerala after 1956', 'The Gandhian Era, 1915–1947'], 'Geography (5)': ['Geography of Kerala', 'Indian Geography', 'River Systems'], 'Economics (5)': ['Planning and Reforms', 'Government Finance and Taxes', 'Money and Banking'], 'Indian Constitution (5)': ['The Preamble', 'Fundamental Rights (Part III, Articles 12–35)', 'Directive Principles and Fundamental Duties', 'Local Government', 'Schedules and Important Amendments'], 'Kerala: governance and administration (5)': ['Kerala Governance and System of Administration'], 'Life science and public health (6)': ['Public Health and Welfare in Kerala', 'Health, Disease and Nutrition', 'The Human Body: Systems in Brief'], 'Physics (3)': ['Motion, Force and Laws of Motion', 'Work, Energy and Power', 'Light: Reflection and Refraction', 'Sound'], 'Chemistry (3)': ['Structure of the Atom and the Periodic Table', 'Acids, Bases and Salts', 'Metals and Non-metals'], 'Arts, sports, literature and culture (5)': ['Arts, Literature, Culture and Sports of Kerala'], 'Basic computer knowledge (3)': ['Computer Organisation', 'Software and Operating Systems', 'Networking and Cyber Security'], 'Important laws: RTI, consumer protection, women and child protection (5)': ['Important Acts for Kerala PSC', 'Right to Information Act, 2005: Key Sections'], 'National and Kerala current affairs': ['Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026'], 'Simple arithmetic (5)': ['Percentage', 'Profit, Loss and Discount', 'Simple and Compound Interest', 'Time and Work', 'Time, Speed and Distance', 'Mensuration: Plane Figures'], 'Mental ability and observation (5)': ['Series: Numbers, Letters and Mixed', 'Analogy', 'Coding and Decoding', 'Blood Relations', 'Direction Sense', 'Clock', 'Calendar'], 'Grammar (5)': ['Verbs, Tenses and Their Uses', 'Active and Passive Voice', 'Direct and Indirect Speech', 'Subject–Verb Agreement'], 'Vocabulary (5)': ['Vocabulary: Synonyms and Antonyms', 'Idioms and Phrases', 'One-Word Substitution', 'Spelling'], 'Malayalam, Kannada or Tamil': ['Malayalam: Correct Word Forms and Sentence Errors', 'Malayalam: Synonyms and Antonyms', 'Malayalam: Gender, Number and Joining of Words', 'Malayalam: Idioms, Proverbs and Translation', 'Malayalam: Literature Basics']},
@@ -2571,6 +2584,7 @@ def level_note(cslug, chap_of):
 
 WEB_COVER.update(TCH.WEB_COVER)
 WEB_COVER.update(PSU.WEB_COVER)
+WEB_COVER.update(PS2.WEB_COVER)
 
 
 def _short_sec(x):
@@ -2713,18 +2727,18 @@ def build_reader():
                         wm = re.findall(r'\((\d+)\)', it)
                         PLAN[x]['subj'].setdefault(subj, []).append({'t': it, 'w': int(wm[-1]) if wm else 0, 'l': [[h, f'{STUDY["by_head"][h]}?b={bslug}'] for h in hs]})
                     rows += f'<tr><td>{e(it)}</td><td>{links or "<span class=muted>Being written: coming soon</span>"}</td></tr>'
-            cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>Official syllabus point</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>{'Syllabus point' if x in REPORTED else 'Official syllabus point'}</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
         n = len(seq[bslug])
         guides = f'<a class="btn ghost" href="/tools/study-planner/?exam={exams[0]}">Make a study timetable</a>' + ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
         body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study material · read online</p><h1>{e(btitle)} Study Material</h1>" +
-                (f"<p class=\"lead\">Complete theory for every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
+                (f"<p class=\"lead\">Theory for {e(SHORT[exams[0]])}: {e(WEB_SCOPE[bslug])}. It has {n} short topics you can read one after another, based on the syllabus as reported. " if exams[0] in REPORTED else f"<p class=\"lead\">Complete theory for every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
                  f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
                 f"Each topic has the rules, examples and the common traps. Practise each topic on the website the same day.</p>"
                 f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}?b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
                 f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
-                f"<div class=\"panel\"><h2>Official syllabus: where each point is covered</h2>{cov}</div>{_pyq_panel(bslug)}</div></section>")
+                f"<div class=\"panel\"><h2>{'Syllabus as reported' if exams[0] in REPORTED else 'Official syllabus'}: where each point is covered</h2>{cov}</div>{_pyq_panel(bslug)}</div></section>")
         write(f'/study-material/{bslug}/', page(f'/study-material/{bslug}/', f'{btitle} Study Material: Free, Read Online | A2Z Prep',
-                                                f'Free {btitle} study material online: {n} topics covering every point of the official syllabus, with rules, examples and traps. Free to read; sign-in is free.',
+                                                f'Free {btitle} study material online: {n} topics covering {"the reported" if exams[0] in REPORTED else "every point of the official"} syllabus, with rules, examples and traps. Free to read; sign-in is free.',
                                                 body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f'/study-material/{bslug}/', btitle)], nav='/study-material/'))
 
     # study material landing
@@ -3276,27 +3290,37 @@ def build_psu_hub():
 
 
 def build_psc_hub():
-    """State PSC exams in one place, grouped by state: each with its next date, mock test and practice."""
-    rows, n = '', 0
+    """State PSC exams in one place, grouped by state: each with its next date, papers and practice."""
+    rows, n, today = '', 0, TODAY_ISO
+    comm = {'Andhra Pradesh': 'APPSC', 'Assam': 'APSC', 'Bihar': 'BPSC', 'Chhattisgarh': 'CGPSC', 'Gujarat': 'GPSC', 'Haryana': 'HPSC', 'Himachal Pradesh': 'HPPSC', 'Jharkhand': 'JPSC', 'Karnataka': 'KPSC', 'Kerala': 'Kerala PSC', 'Madhya Pradesh': 'MPPSC', 'Maharashtra': 'MPSC', 'Odisha': 'OPSC', 'Punjab': 'PPSC', 'Rajasthan': 'RPSC', 'Tamil Nadu': 'TNPSC', 'Telangana': 'TGPSC', 'Uttar Pradesh': 'UPPSC', 'Uttarakhand': 'UKPSC', 'West Bengal': 'WBPSC'}
+    near, jump, sts = [], '', 0
     for st in sorted(STATE_PAGES):
-        ks = [k for k in SLUG if STATE_OF.get(k) == st and k in G and re.search(r'Public Service Commission|PSC|Service Selection|Subordinate Services', G[k].get('body', '') + ' ' + G[k].get('full', ''))]
+        ks = [k for k in SLUG if STATE_OF.get(k) == st and k in G and k not in PSU.ORDER and re.search(r'Public Service Commission|PSC|Service Selection|Subordinate Services|State Civil Services', G[k].get('body', '') + ' ' + G[k].get('full', ''))]
         if not ks: continue
-        n += len(ks)
+        n += len(ks); sts += 1
         items = ''
         for k in ks:
-            nxt = sorted([u for u in UPC if u['code'] == k], key=lambda u: u['d'])
-            nd = f'<span class="small muted"> · next: {e(nxt[0]["ev"])} {e(_dnice(nxt[0]["d"]))}</span>' if nxt and nxt[0].get('ev') else ''
-            links = (f' <a class="small" href="{MOCK_OF[k]}">Mock test</a>' if k in MOCK_OF else '') + (f' · <a class="small" href="{prac_url(k)}">Practice</a>' if qcount(k) else '') + f' · <a class="small" href="/{SLUG[k]}/syllabus/">Syllabus</a>'
-            items += f'<li><a href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b></a>{nd}<br>{links}</li>'
-        rows += f'<div class="panel"><h2><a href="{STATE_PAGES[st]}">{e(st)}</a></h2><ul class="clean stack-sm" style="margin-top:8px">{items}</ul><p class="small" style="margin-top:8px"><a href="{STATE_PAGES[st]}">All {e(st)} government exams →</a></p></div>'
-    body = f'''<section><div class="wrap"><p class="eyebrow">State exams</p><h1>State PSC Exams 2026–27: Syllabus, Mock Tests and Dates by State</h1>
-<p class="lead">{n} state public service commission and state selection board exams, grouped by state. Each has a free guide, syllabus, practice questions and, where ready, a full timed mock test. Dates come only from the official commission websites.</p>
+            nxt = sorted([u for u in UPC if u['code'] == k and u.get('end', u['d']) >= today], key=lambda u: u['d'])
+            near += nxt[:1]
+            nd = f'<br><span class="small"><b>{e(nxt[0]["when"])}</b>: {e(nxt[0]["event"])}</span>' if nxt else ''
+            papers = len(MODEL_OF.get(k, []))
+            L = ([f'<a href="{MOCK_OF[k]}">Mock test</a>'] if k in MOCK_OF else []) + ([f'<a href="/{SLUG[k]}/syllabus/">{papers} model papers</a>' if papers > 1 else f'<a href="/model-papers/{MODEL_OF[k][0]["slug"]}/">Model paper</a>'] if papers else []) + ([f'<a href="{prac_url(k)}">{qcount(k):,} questions</a>'] if qcount(k) else []) + [f'<a href="/{SLUG[k]}/syllabus/">Syllabus</a>']
+            items += f'<li><a href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b></a>{nd}<br><span class="small">{" · ".join(L)}</span></li>'
+        sid = re.sub(r'[^a-z]+', '-', st.lower())
+        jump += f'<a class="chip" href="#{sid}">{e(st)}</a>'
+        rows += f'<div class="panel" id="{sid}"><h2><a href="{STATE_PAGES[st]}">{e(st)}{f" ({comm[st]})" if st in comm else ""}</a></h2><ul class="clean stack-sm" style="margin-top:8px">{items}</ul><p class="small" style="margin-top:8px"><a href="{STATE_PAGES[st]}">All {e(st)} government exams →</a></p></div>'
+    near = ''.join(up_row(u) for u in sorted(near, key=lambda u: u['d'])[:10])
+    body = f'''<section><div class="wrap stack"><div><p class="eyebrow">State exams</p><h1>State PSC Exams 2026–27: Syllabus, Mock Tests and Dates by State</h1>
+<p class="lead">{n} exams of state public service commissions and selection boards in {sts} states and Union Territories. Each has a free guide, syllabus and practice questions, and most have full model papers.</p>
+<p class="small muted">Some dates come from the commissions and some from news reports; each exam page says which. Confirm every date on the commission’s website.</p></div>
+<div class="panel"><h2>Next State PSC dates</h2><ul class="uplist">{near}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">Full exam calendar →</a></p></div>
+<div class="panel"><h2>Choose your state</h2><div class="chips" style="margin-top:8px">{jump}</div></div>
 <div class="panel"><h2>Common to every State PSC</h2><p style="margin-top:6px">Most state exams share a general studies core: Indian history and national movement, geography, polity, economy, science and current affairs. Practise that core once, then add your state's own history, geography and culture.</p>
 <div class="btns" style="margin-top:10px"><a class="btn" href="/practice/">General studies practice</a><a class="btn ghost" href="/current-affairs/states/">State current affairs</a><a class="btn ghost" href="/question-of-the-day/">Question of the day</a></div></div>
 <div class="grid2">{rows}</div>
 </div></section>'''
     write('/state-psc/', page('/state-psc/', 'State PSC Exams 2026–27: Syllabus, Free Mock Tests, Dates by State | A2Z Prep',
-          f'Free preparation for {n} State PSC and state selection board exams: Kerala, Tamil Nadu, Karnataka, UP, MP, Bihar, Rajasthan, Maharashtra and more, with syllabus, mock tests and official dates.',
+          f'Free preparation for {n} State PSC and selection board exams in {sts} states: UP, MP, Bihar, Rajasthan, Telangana, Odisha, Gujarat, Kerala, Tamil Nadu and more, with syllabus, model papers and dates.',
           body, crumbs=[('/', 'Home'), (STATE_HUB, 'State exams'), ('/state-psc/', 'State PSC')], nav=STATE_HUB))
 
 
@@ -4476,7 +4500,7 @@ for _f in ('r3_models.json', 'r4_models.json', 'r5_models.json', 'r6_models.json
     _r3 = os.path.join(TOOLS, 'mocks', _f)
     for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
         MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] in '4567', also=_b.get('also') or [],
-                                 sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + (_PSNOTE if 'practice-set' in _b['slug'] else _MPNOTE.replace('official', 'reported') if _b['code'] in PSU.ORDER else _MPNOTE), **({'marking': _b['marking']} if _b['marking'] else {})))
+                                 sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + (_PSNOTE if 'practice-set' in _b['slug'] else _MPNOTE.replace('official', 'reported') if _b['code'] in REPORTED else _MPNOTE), **({'marking': _b['marking']} if _b['marking'] else {})))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
@@ -4841,7 +4865,7 @@ def build_events():
                                ('Where can I see the cut-off?', 'The official result notice gives category-wise cut-offs; our cut-off page lists the latest official figures.')]}[kind]
             fh, fld = faq_block(faqs)
             body = (f'<section><div class="wrap stack" style="max-width:860px"><div><h1>{e(name)} {label} {yr}</h1>'
-                    f'<p class="lead"><b>Status: {status}.</b> Last checked {e(u.get("updated", UPDATED))} {"from the reports named on this page, not from the official notice. Confirm each date on the official website." if k in PSU.ORDER else "against the official notices. This page lists only what the exam body has announced."}</p><div class="btns">{"".join(nexts)}</div></div>'
+                    f'<p class="lead"><b>Status: {status}.</b> Last checked {e(u.get("updated", UPDATED))} {"from the reports named on this page, not from the official notice. Confirm each date on the official website." if k in REPORTED else "against the official notices. This page lists only what the exam body has announced."}</p><div class="btns">{"".join(nexts)}</div></div>'
                     + P('Latest status', f'<table class="tbl"><thead><tr><th>Stage</th><th>Details</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table>')
                     + P(f'How to {"download the admit card" if kind == "admit-card" else "check the answer key" if kind == "answer-key" else "check the result"}', '<ol class="clean">' + ''.join(f'<li>{e(x)}</li>' for x in how) + '</ol>')
                     + (P('Official links', f'<ul class="clean">{off}</ul><p class="small muted">Always confirm dates on the official website.</p>') if off else '')
@@ -5190,7 +5214,7 @@ def build_model_papers():
         more = ''.join(f'<a class="chip" href="/mock-tests/{x["slug"]}/">{e(x["title"])}</a>' for x in others)
         body = (f'<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">{"Practice set" if "practice-set" in slug else "Model paper"} with answers · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
                 f'<p class="lead">{n} questions · {"%g" % maxm} marks · {m["mins"]} minutes. Every question has its answer and a worked explanation. {"Work out the answer, then open it to check." if any("numerical answer" in x_[0] for x_ in m["sections"]) else "Tap an option to check it."}</p>'
-                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_PSNOTE if "practice-set" in slug else _MPNOTE.replace("official", "reported") if k in PSU.ORDER else _MPNOTE)}</b> {e(m["setting"].replace(_PSNOTE, "").strip()) if "practice-set" in slug and m.get("r4") else m["setting"].replace(_MPNOTE.replace("official", "reported"), "").strip() if k in PSU.ORDER else "We wrote this full paper for extra practice, on the sections, marks and time of the real exam." if m.get("r4") else e(SHORT[k]) + " does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level."}</p>'
+                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_PSNOTE if "practice-set" in slug else _MPNOTE.replace("official", "reported") if k in REPORTED else _MPNOTE)}</b> {e(m["setting"].replace(_PSNOTE, "").strip()) if "practice-set" in slug and m.get("r4") else m["setting"].replace(_MPNOTE.replace("official", "reported"), "").strip() if k in REPORTED else "We wrote this full paper for extra practice, on the sections, marks and time of the real exam." if m.get("r4") else e(SHORT[k]) + " does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level."}</p>'
                 f'<div class="btns" style="margin-top:12px"><a class="btn alt" href="/mock-tests/{slug}/">Take it as a timed test</a><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus and pattern</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div></div>'
                 f'<nav class="ctoc ljtoc" aria-label="Sections">{toc}<a href="#key">Answer key</a></nav>'
                 + parts +

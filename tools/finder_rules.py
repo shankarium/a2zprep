@@ -198,3 +198,6 @@ ROUTES += _TCH_ROUTES
 
 from state_psu import ROUTES as _PSU_ROUTES
 ROUTES += _PSU_ROUTES
+
+from psc_more import ROUTES as _PS2_ROUTES
+ROUTES += _PS2_ROUTES

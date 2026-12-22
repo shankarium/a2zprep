@@ -32,7 +32,7 @@ cls = [(MA, r'math'), (EN, r'english|verbal|language compre'), (RS, r'reason|int
 secname, code_of, used = {}, {}, collections.defaultdict(set)
 for m in B['MOCKS']:
     for x in m['sections']:
-        if x[1].startswith('r4_') or (x[1].startswith('r7_') and m['code'] in ('CSPC', 'RVUNL', 'PSPCL', 'WBSETCL', 'MSETCL')) or not os.path.exists(os.path.join(MK, x[1] + '.txt')): continue
+        if x[1].startswith('r4_') or (x[1].startswith('r7_') and m['code'] in ('CSPC', 'RVUNL', 'PSPCL', 'WBSETCL', 'MSETCL', 'TGG1', 'OCS', 'PPCS', 'HCS', 'GPSC', 'JPSC', 'CGPSC', 'UKPSC', 'HPAS', 'APSC', 'APG2')) or not os.path.exists(os.path.join(MK, x[1] + '.txt')): continue
         code_of.setdefault(x[1], m['code']); secname.setdefault(x[1], x[0])
         used[m['code']] |= {norm(q['q']) for q in B['_parse_pool'](x[1])[0]}
 have = collections.defaultdict(collections.Counter)
