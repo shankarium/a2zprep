@@ -22,7 +22,7 @@ def build(G):
     import sys, importlib, hashlib
     SD = os.path.join(TOOLS, 'school'); sys.path.insert(0, SD)
     from beautify import beautify
-    import pucmock
+    import pucmock, pucmock2
     jsf = sorted(f for f in os.listdir(SD) if f.endswith('.js'))
     ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
     PRACT = ('<h2 class="sh" id="practice"><span class="si" aria-hidden="true">🎯</span>Practise this chapter</h2>'
@@ -114,8 +114,9 @@ def build(G):
                 f'<div data-share="Class 12 {e(name)} practice test with answers: https://www.a2zprep.in{TP}" data-lead="Share with your classmates."></div></div></section>')
         write(TP, page(TP, f'Class 12 Commerce {name} Practice Test with Answers | A2Z Prep', f'Karnataka II PUC {name} {T["maximum_marks"]}-mark practice test with model answers.', body,
                        crumbs=crumbs0 + [(SP, name), (TP, 'Practice test')], nav='/school/'))
-        MP = f'{SP}mock-paper-1/'
-        if mock:
+        MPS = []
+        for mno_, mock in enumerate(([mock] if mock else []) + pucmock2.EXTRA.get(ssl, []), 1):
+            MP = f'{SP}mock-paper-{mno_}/'; MPS.append((MP, mock['title']))
             qh_, k_ = '', 0
             for S_ in mock['sections']:
                 qh_ += f'<h2 class="sh">{e(S_["name"])}</h2><p class="muted">{e(S_["note"])}</p>'
@@ -126,25 +127,25 @@ def build(G):
                             f'<div class="bq-q">{q_}</div>{oh_}<details class="bq-a"><summary>Show answer</summary><div>{ans_}</div></details></div>')
             ins_ = ''.join(f'<li>{e(x)}</li>' for x in mock['instr'])
             mins_ = mock['mins']
-            body = (f'<section><div class="wrap lesson-sec sub-science"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Mock</small>1</div><div class="ch-t">'
+            body = (f'<section><div class="wrap lesson-sec sub-science"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Mock</small>{mno_}</div><div class="ch-t">'
                     f'<p class="ch-e">Class 12 Commerce · {e(name)} ({code})</p><h1>{e(mock["title"])} with Answers</h1>'
                     f'<p class="ch-s">An original full-length paper in the KSEAB pattern, covering the whole syllabus, with worked answers.</p><p class="ch-m"><span>⏱ {e(mock["time"])}</span><span>📝 Maximum {mock["marks"]} marks</span></p></div></div>'
                     f'<div class="panel"><h2>Instructions</h2><ul class="clean" style="margin-top:8px">{ins_}</ul>'
                     f'<div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="{mins_}">Start {mins_ // 60}h{f" {mins_ % 60}m" if mins_ % 60 else ""} timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div>'
                     f'<p class="small muted" id="pp-left" aria-live="polite"></p><p class="small muted">Write your answers on paper with the timer running, then check them. Questions are written by A2Z Prep for practice; they are not from any board paper.</p></div>'
-                    f'{qh_}<nav class="chnav"><a href="{SP}">← All {e(name)} chapters</a></nav>'
+                    f'{qh_}<nav class="chnav"><a href="{SP}">← All {e(name)} chapters and mock papers</a></nav>'
                     f'<div data-share="Free Class 12 {e(name)} mock paper with answers: https://www.a2zprep.in{MP}" data-lead="Share with your classmates."></div></div></section>'
                     + """<script>(function(){var t=document.getElementById('pp-timer'),l=document.getElementById('pp-left'),a=document.getElementById('pp-all'),iv;
 t.addEventListener('click',function(){if(iv){clearInterval(iv);iv=null;t.textContent='Restart timer';return}var end=Date.now()+(+t.dataset.mins)*60000;t.textContent='Stop timer';
 iv=setInterval(function(){var s=Math.max(0,Math.round((end-Date.now())/1000));l.textContent='Time left: '+Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+(s%60)+'s';if(!s){clearInterval(iv);iv=null;l.textContent='Time is up. Put your pen down and check your answers.'}},1000)});
 a.addEventListener('click',function(){var ds=document.querySelectorAll('details.bq-a'),open=a.dataset.o!=='1';ds.forEach(function(x){x.open=open});a.dataset.o=open?'1':'0';a.textContent=open?'Hide all answers':'Show all answers'})})();</script>""")
             write(MP, page(MP, f'{mock["title"]} with Answers (80 Marks) | A2Z Prep', f'Free {mock["title"]}: a full 80-mark paper in the KSEAB pattern with worked answers.', body,
-                           crumbs=crumbs0 + [(SP, name), (MP, 'Mock paper 1')], nav='/school/'))
+                           crumbs=crumbs0 + [(SP, name), (MP, f'Mock paper {mno_}')], nav='/school/'))
         body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">School · Class 12 · Commerce</p>'
                 f'<h1>Class 12 {e(name)} ({code}): chapter-wise notes and questions</h1>'
-                f'<p class="lead">Revision notes, a worked example and solved questions for every chapter of the 2026–27 syllabus, plus a short practice test.</p>{NOTE}'
+                f'<p class="lead">Revision notes, a worked example and solved questions for every chapter of the 2026–27 syllabus, plus {len(MPS)} full 80-mark mock papers and a short practice test.</p>{NOTE}'
                 f'<ul class="clean" style="margin-top:12px">{"".join(rows)}</ul>'
-                f'<div class="panel" style="margin-top:14px">' + (f'<p><a href="{MP}"><b>📝 Full 80-mark mock paper with answers →</b></a></p>' if mock else '') + f'<p><a href="{TP}"><b>Short practice test ({T["maximum_marks"]} marks) →</b></a></p></div>'
+                f'<div class="panel" style="margin-top:14px">' + ''.join(f'<p><a href="{u_}"><b>📝 {e(t_)}: full 80 marks, with answers →</b></a></p>' for u_, t_ in MPS) + f'<p><a href="{TP}"><b>Short practice test ({T["maximum_marks"]} marks) →</b></a></p></div>'
                 f'<p style="margin-top:12px"><a href="{BASE}">← All commerce subjects</a></p></div></section>')
         write(SP, page(SP, f'Class 12 Commerce {name} Notes and Questions (2026-27) | A2Z Prep',
                        f'Karnataka II PUC {name} chapter-wise revision notes, worked examples and practice questions with answers.', body,
