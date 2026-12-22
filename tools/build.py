@@ -6361,7 +6361,7 @@ def build_meta():
             _ll.append(f'- [{SHORT.get(_k, _k)}]({SITE}/{SLUG[_k]}/)')
     open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(_ll) + '\n')
     open(os.path.join(ROOT, '91524dc9cd1e4b78b8a869262884b63a.txt'), 'w').write('91524dc9cd1e4b78b8a869262884b63a')
-    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /assets/qb/\nDisallow: /tools/books/\nDisallow: /tools/mocks/\nDisallow: /tools/*.py\nDisallow: /tools/*.json\nDisallow: /tools/*.js\nDisallow: /tools/*.css\nDisallow: /tools/*.txt\nDisallow: /admin/\nSitemap: {SITE}/sitemap.xml\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')  # no blocks: Shankar asked to remove every block (22 Dec 2026)
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'vl.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
