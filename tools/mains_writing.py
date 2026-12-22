@@ -24,7 +24,8 @@ BR = [('br_his', 'gs-1-history-and-culture', 'GS Paper I, Section 1: History and
       ('br_geo', 'gs-2-economy-and-geography', 'GS Paper II, Section 2: Economy and Geography', 'economy and geography of India and Bihar'),
       ('br_sci', 'gs-2-science-and-technology', 'GS Paper II, Section 3: Science and Technology', 'space, energy, digital technology, health and Bihar’s needs'),
       ('br_ess', 'essay', 'Essay Paper', 'twelve essay outlines in three sections, with Bihar proverbs')]
-SETS = {'MPPSC': MP, 'BPSC': BR}
+_MP = [(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for f, psl, nm, about in MP[:-1] for j in (1, 2, 3)] + [(*MP[-1], 0)]
+SETS = {'MPPSC': _MP, 'BPSC': [(*x, 0) for x in BR]}
 SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce'}
 def hub(k): return f'/{SLUG_OF[k]}/{SUB}/'
 def rows(f): return [l.split('|') for l in open(os.path.join(D, f + '.txt'), encoding='utf-8').read().strip().split('\n')]
@@ -118,17 +119,22 @@ def build(G):
         src = (f'<p class="small muted">All questions and answers are original A2Z Prep practice. They are not past-paper questions, and there is more than one right way to answer. '
                f'Pattern as reported by <a href="{s[1]}" rel="nofollow noopener" target="_blank">{e(s[0])}</a>; check the notice on <a href="{s[3]}" rel="nofollow noopener" target="_blank">{s[2]}</a>.</p>')
         cards = ''
-        for i, (f, psl, nm, about) in enumerate(L):
-            n, b = body_of(k, f); path = f'{H}{psl}/'
+        for i, (f, psl, nm, about, st) in enumerate(L):
+            n, b = body_of(k, f); path = f'{H}{psl}/'; ns = nm + (f', Set {st}' if st else '')
             full = ' It has as many questions as one part of the real paper.' if k == 'MPPSC' and f != 'mp_hi' else ''
-            cards += f'<li><a href="{path}"><b>{e(nm)}</b></a> <span class="muted small">({n})</span><br><span class="small">{e(about[0].upper() + about[1:])}</span></li>'
+            if k == 'BPSC': full = ' That is enough for about three practice papers.'
+            if st:   # one line for a part, with its three sets
+                if st == 1: cards += f'<li><b>{e(nm)}</b><br><span class="small">{e(about[0].upper() + about[1:])}</span><br><span class="small">'
+                cards += f'<a href="{path}">Set {st}</a> ({n})' + (' · ' if st < 3 else '</span></li>')
+            else:
+                cards += f'<li><a href="{path}"><b>{e(nm)}</b></a> <span class="muted small">({n})</span><br><span class="small">{e(about[0].upper() + about[1:])}</span></li>'
             pv, nx = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
-            nav = '<div class="chnav" style="margin-top:20px">' + (f'<a href="{H}{pv[1]}/">← {e(pv[2])}</a>' if pv else '<span></span>') + (f'<a href="{H}{nx[1]}/">{e(nx[2])} →</a>' if nx else f'<a href="{H}">All papers →</a>') + '</div>'
-            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f in ('br_cur', 'br_sci', 'br_pol', 'mp_2a', 'mp_3a') else ''
-            body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains · Answer writing</p><h1>{e(sh)} Mains {e(nm)}: Practice Questions with Model Answers</h1>'
+            nav = '<div class="chnav" style="margin-top:20px">' + (f'<a href="{H}{pv[1]}/">← {e(pv[2] + (f", Set {pv[4]}" if pv[4] else ""))}</a>' if pv else '<span></span>') + (f'<a href="{H}{nx[1]}/">{e(nx[2] + (f", Set {nx[4]}" if nx[4] else ""))} →</a>' if nx else f'<a href="{H}">All papers →</a>') + '</div>'
+            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f[:5] in ('br_cu', 'br_sc', 'br_po', 'br_ge', 'mp_2a', 'mp_2b', 'mp_3a', 'mp_3b') else ''
+            body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains · Answer writing</p><h1>{e(sh)} Mains {e(ns)}: Practice Questions with Model Answers</h1>'
                     f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{b}{nav}'
                     f'<p class="small" style="margin-top:14px"><a href="{H}">Pattern and how to practise</a> · <a href="{G["BOOKS"].get(k, "/study-material/")}">{e(sh)} study notes</a> · <a href="{G["prac_url"](k)}">Prelims questions</a></p></div></section>')
-            write(path, page(path, f'{sh} Mains {nm.split(": ")[-1]}: {n} Questions, Model Answers | A2Z Prep', f'{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, nm)], nav=f'/{sl}/'))
+            write(path, page(path, f'{sh.replace(" State Service", "")} Mains {nm.split(": ")[-1]}{f" Set {st}" if st > 1 else ""}: {n} Questions, Model Answers | A2Z Prep', f'{f"Set {st}: " if st else ""}{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, ns)], nav=f'/{sl}/'))
         pat = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PAT[k])
         how = ''.join(f'<li>{e(x)}</li>' for x in HOW[k])
         body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains</p><h1>{e(sh)} Mains Answer Writing: Practice Questions with Model Answers</h1>'
