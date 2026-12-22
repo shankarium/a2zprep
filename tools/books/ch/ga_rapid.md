@@ -115,7 +115,7 @@ Cover the answer column and test yourself. Each line is a fact that has appeared
 | 92 | Swachh Bharat Mission launched on | 2 October 2014 |
 | 93 | Model behind the Second Five-Year Plan | Mahalanobis model |
 | 94 | Scheme giving income support to farmers | PM-KISAN |
-| 95 | Law guaranteeing 100 days of rural wage work | MGNREGA (2005) |
+| 95 | Law guaranteeing 125 days of rural wage work | VB-G RAM G Act, 2025 (replaced MGNREGA on 1 July 2026) |
 
 **Science**
 

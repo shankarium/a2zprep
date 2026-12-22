@@ -217,6 +217,6 @@ General Awareness carries the most marks in railway exams and a quarter of SSC p
 
 **Five-Year Plans.** First plan 1951–56 (agriculture, Harrod–Domar model); Second 1956–61 (industry, Mahalanobis model). Planning Commission replaced by NITI Aayog on 1 January 2015.
 
-**Schemes (static, frequently asked).** Jan Dhan Yojana (2014, bank accounts), Make in India (2014), Swachh Bharat Mission (2 October 2014), Digital India (2015), Ayushman Bharat PM-JAY (2018, health cover), PM-KISAN (2019, income support for farmers), MGNREGA (2005 Act, 100 days of wage employment).
+**Schemes (static, frequently asked).** Jan Dhan Yojana (2014, bank accounts), Make in India (2014), Swachh Bharat Mission (2 October 2014), Digital India (2015), Ayushman Bharat PM-JAY (2018, health cover), PM-KISAN (2019, income support for farmers), MGNREGA (2005 Act, 100 days of wage employment; replaced on 1 July 2026 by the VB-G RAM G Act, 2025, with 125 days).
 
 **Economic terms.** Repo rate; disinvestment (selling government stake); balance of payments; Sensex (BSE, Mumbai) and Nifty (NSE); SEBI regulates securities markets (1992).

@@ -1,0 +1,156 @@
+## Python Functions and Exceptions
+A **function** is a named block of code that is run when called. **Parameters** are in the definition; **arguments** are in the call.
+- **Default arguments** come after the ones without defaults: `def f(a, b=2)`.
+- **Keyword arguments** are passed by name: `f(b=5, a=1)`.
+- A function can return more than one value; they come back as a tuple.
+- **Scope:** a name assigned in a function is local. Use `global x` to change a global name.
+**Exceptions** are errors at run time. `try` holds risky code, `except` handles the error, `else` runs if there was none, and `finally` always runs.
+| Exception | Cause |
+| ZeroDivisionError | Dividing by zero |
+| ValueError | Right type but wrong value, as in int("a") |
+| TypeError | Wrong type, as in "a" + 1 |
+| IndexError | Index out of range |
+| KeyError | Key not in the dictionary |
+| FileNotFoundError | File does not exist |
+? What is printed by: def f(a, b=3): return a * b ⏎print(f(4)) | 12 | 7 | 43 | an error | b takes its default value 3.
+? Which function header is NOT valid? | def f(a=1, b): | def f(a, b=1): | def f(a, b): | def f(): | A parameter without a default cannot follow one with a default.
+? x = 5 ⏎def g(): ⏎    global x ⏎    x = x + 1 ⏎g() ⏎print(x) prints | 6 | 5 | 1 | an error | global lets the function change x.
+? What does a function return if it has no return statement? | None | 0 | an empty string | False | None is the default.
+? Which block always runs? | finally | except | else | raise | It is used to close files.
+? int("12a") raises | ValueError | TypeError | NameError | KeyError | The string is not a whole number.
+? Values given in a function call are | arguments | parameters | modules | returns | Parameters are in the header.
+? def h(): return 1, 2 ⏎print(type(h())) shows | tuple | list | int | dict | Several values are packed in a tuple.
+? Which statement raises an exception on purpose? | raise | except | try | throw | Example: raise ValueError.
+? [1, 2, 3][5] raises | IndexError | KeyError | ValueError | SyntaxError | The list has only indexes 0 to 2.
+! 2 | Distinguish between a parameter and an argument with an example. | A parameter is the name in the definition; an argument is the value in the call.⏎def sq(n): return n * n   # n is a parameter⏎sq(5)   # 5 is an argument
+! 3 | Write a function count_vowels(s) that returns the number of vowels in a string. | def count_vowels(s):⏎    c = 0⏎    for ch in s.lower():⏎        if ch in 'aeiou':⏎            c += 1⏎    return c
+! 3 | Write a program that reads two numbers and divides them. Handle division by zero and wrong input. | try:⏎    a = int(input())⏎    b = int(input())⏎    print(a / b)⏎except ZeroDivisionError:⏎    print('Cannot divide by zero')⏎except ValueError:⏎    print('Enter numbers only')
+! 2 | Find the output: ⏎def f(L): ⏎    L.append(4) ⏎A = [1, 2] ⏎f(A) ⏎print(A) | [1, 2, 4]. A list is mutable, so the function changes the same list.
+! 3 | Write a function largest(L) that returns the largest number of a list without using max(). | def largest(L):⏎    m = L[0]⏎    for x in L:⏎        if x > m:⏎            m = x⏎    return m
+! 2 | Distinguish between a local and a global variable. | A local variable is made in a function and can be used only there. A global variable is made outside all functions and can be read anywhere; `global` is needed to change it in a function.
+## File Handling in Python
+| File | Opened with | Read and write |
+| Text | open('a.txt', 'r') | read(), readline(), readlines(), write(), writelines() |
+| Binary | open('a.dat', 'rb') | pickle.load(), pickle.dump() |
+| CSV | open('a.csv', 'r', newline='') | csv.reader(), csv.writer(), writerow(), writerows() |
+**Modes:** r read, w write (old data is lost), a append, + for both. Add b for binary.
+**with** closes the file by itself. **tell()** gives the position; **seek(n)** moves to it.
+- `read(5)` reads 5 characters; `readline()` reads one line; `readlines()` gives a list of lines.
+- Reading a pickle file ends with **EOFError**.
+? Which mode deletes the old contents of a file? | 'w' | 'a' | 'r' | 'r+' | A new empty file is made.
+? readlines() returns | a list of strings | a single string | an integer | a dictionary | Each item is one line.
+? Which method writes an object to a binary file? | pickle.dump() | pickle.load() | write() | csv.writer() | load() reads it back.
+? What does f.seek(0) do? | moves to the start of the file | closes the file | deletes the file | moves to the end | The next read starts from the first byte.
+? Which method writes many rows to a CSV file at once? | writerows() | writerow() | writeline() | dump() | It takes a list of lists.
+? A CSV file is | a text file | a binary file | an image | a program | Values are separated by commas.
+? The function that gives the present position in a file is | tell() | seek() | pos() | read() | It returns the number of bytes from the start.
+? Which mode opens a binary file for reading? | 'rb' | 'r' | 'wb' | 'ab' | b stands for binary.
+? The advantage of 'with open(...) as f' is that | the file is closed automatically | the file is faster | it makes a copy | it needs no file name | It is closed even if an error occurs.
+? The error raised at the end of a pickle file is | EOFError | IndexError | KeyError | ValueError | It is used to stop the loop.
+! 3 | Write a function that prints the lines of 'notes.txt' that begin with 'T'. | def show():⏎    with open('notes.txt') as f:⏎        for line in f:⏎            if line.startswith('T'):⏎                print(line, end='')
+! 3 | Write a function that counts the words in 'story.txt'. | def words():⏎    with open('story.txt') as f:⏎        print(len(f.read().split()))
+! 4 | A binary file 'stu.dat' has records [roll, name, marks]. Write a function to show those with marks above 75. | import pickle⏎def show():⏎    with open('stu.dat', 'rb') as f:⏎        try:⏎            while True:⏎                r = pickle.load(f)⏎                if r[2] > 75:⏎                    print(r)⏎        except EOFError:⏎            pass
+! 4 | Write a program to add a record (id, name, salary) to 'emp.csv' and a function to count the records. | import csv⏎def add(i, n, s):⏎    with open('emp.csv', 'a', newline='') as f:⏎        csv.writer(f).writerow([i, n, s])⏎def count():⏎    with open('emp.csv', newline='') as f:⏎        print(len(list(csv.reader(f))))
+! 2 | Distinguish between text and binary files. | Text: stored as characters with an encoding, can be read in an editor, lines end with a newline.⏎Binary: stored as bytes, not readable in an editor, no line ends, faster for objects.
+! 3 | Write a function that copies all lines of 'a.txt' that do not have the word 'the' to 'b.txt'. | def copy():⏎    with open('a.txt') as f, open('b.txt', 'w') as g:⏎        for line in f:⏎            if 'the' not in line.lower().split():⏎                g.write(line)
+## Data Structure: Stack
+A **stack** is a linear structure that works on **LIFO** (last in, first out). Items are added and removed at one end, the **top**.
+- **Push** adds, **Pop** removes, **Peek** shows the top item.
+- **Underflow:** pop from an empty stack. **Overflow:** push to a full stack of fixed size.
+- In Python a list is used: `S.append(x)` to push, `S.pop()` to pop, `S[-1]` for the top.
+**Uses:** undo in editors, function calls, reversing a string, matching brackets.
+? A stack follows the rule | LIFO | FIFO | FILO and FIFO both | random access | The last item added is the first out.
+? Removing an item from an empty stack causes | underflow | overflow | a deadlock | recursion | There is nothing to remove.
+? Which list method is used to push? | append() | insert(0, x) | pop() | remove() | It adds at the end, which is the top.
+? Items 5, 8, 2 are pushed in that order and one is popped. The popped item is | 2 | 5 | 8 | none | It went in last.
+? After push 1, push 2, pop, push 3, push 4, pop, the top item is | 3 | 4 | 1 | 2 | The stack has 1, 3.
+? The operation that shows the top item without removing it is | peek | pop | push | sort | S[-1] gives it.
+? Which is an application of a stack? | undo in an editor | a printer queue | a ticket line | a sorted list | The last action is undone first.
+? For a stack kept in list S, the test for empty is | len(S) == 0 | S == 0 | S[0] == None | S.top() | `not S` also works.
+? S = [10, 20, 30] ⏎S.pop() ⏎S.append(5) ⏎print(S) shows | [10, 20, 5] | [5, 10, 20] | [20, 30, 5] | [10, 20, 30, 5] | 30 is removed and 5 added at the end.
+? The end at which items are added to a stack is the | top | front | rear | bottom | Queues have a front and a rear.
+! 3 | Write functions Push(S, x) and Pop(S) for a stack of numbers. | def Push(S, x):⏎    S.append(x)⏎def Pop(S):⏎    if len(S) == 0:⏎        print('Underflow')⏎    else:⏎        return S.pop()
+! 3 | A list has names. Write PushA(N) to push names that begin with 'A' on a stack and show the stack from the top. | def PushA(N):⏎    S = []⏎    for n in N:⏎        if n.startswith('A'):⏎            S.append(n)⏎    while S:⏎        print(S.pop())
+! 3 | Write a function that reverses a string using a stack. | def rev(s):⏎    S = []⏎    for ch in s:⏎        S.append(ch)⏎    r = ''⏎    while S:⏎        r += S.pop()⏎    return r
+! 2 | Give two real-life examples of a stack. | A pile of plates, where the top one is taken first; the back button of a browser.
+! 3 | D is a dictionary of item: price. Write a function that pushes items with a price above 500 on a stack and returns the number pushed. | def pushItems(D, S):⏎    c = 0⏎    for k in D:⏎        if D[k] > 500:⏎            S.append(k)⏎            c += 1⏎    return c
+## Computer Networks
+A **network** joins computers to share data and devices.
+| Type | Area |
+| PAN | A few metres |
+| LAN | A building or campus |
+| MAN | A city |
+| WAN | Countries, the world |
+| Device | Work |
+| Modem | Changes digital to analog and back |
+| Switch | Sends data to the right device in a LAN |
+| Router | Links different networks by IP address |
+| Repeater | Boosts a weak signal |
+| Gateway | Links networks with different protocols |
+**Topologies:** star, bus, tree, ring, mesh. **Switching:** circuit, packet. **Protocols:** HTTP/HTTPS (web), FTP (files), SMTP (send mail), POP3/IMAP (get mail), TCP/IP, VoIP, TELNET, PPP. **Address:** IP (logical), MAC (physical, 48 bits).
+? A network that covers a school building is a | LAN | WAN | MAN | PAN | It is small and privately owned.
+? The device that joins two different networks is a | router | repeater | hub | switch | It chooses a path for packets.
+? The protocol for sending e-mail is | SMTP | FTP | HTTP | POP3 | POP3 is for receiving.
+? In which topology does the failure of the central device stop all? | star | bus | ring | mesh | All nodes are joined to it.
+? A MAC address has | 48 bits | 32 bits | 128 bits | 16 bits | It is given by the maker of the card.
+? Data are broken into small pieces in | packet switching | circuit switching | a leased call | broadcasting only | Each packet may take its own path.
+? The medium that is not affected by electromagnetic noise is | optical fibre | twisted pair | coaxial cable | telephone wire | It carries light.
+? HTTPS differs from HTTP as it is | encrypted | slower only | for mail | for files only | It protects data in transit.
+? www.example.com is a | domain name | MAC address | protocol | port | DNS changes it to an IP address.
+? Which is a web scripting language that runs on the client? | JavaScript | PHP on the server | SQL | FTP | The browser runs it.
+! 2 | Expand: (a) TCP (b) VoIP (c) SMTP (d) URL. | Transmission Control Protocol; Voice over Internet Protocol; Simple Mail Transfer Protocol; Uniform Resource Locator.
+! 3 | Compare star and bus topology on three points. | <b>Star:</b> a cable for each node; easy to find faults; central failure stops all; more cable.⏎<b>Bus:</b> one main cable; hard to find faults; break in the main cable stops all; less cable.
+! 4 | A company has four blocks: A (100 computers), B (40), C (30), D (20), within 100 m of each other. Suggest (i) the block for the server (ii) topology (iii) device to join computers in a block (iv) the medium for fast links between blocks. | (i) Block A, as it has the most computers (80:20 rule).⏎(ii) Star, from A to the others.⏎(iii) Switch.⏎(iv) Optical fibre.
+! 2 | Distinguish between a switch and a router. | A switch joins devices of one network and uses MAC addresses. A router joins different networks and uses IP addresses.
+! 2 | What is the difference between a web server and a web browser? | A web server stores and sends pages. A web browser is the program on the user's side that asks for pages and shows them.
+## Databases and SQL
+A **relation** is a table. **Tuple** = row, **attribute** = column, **degree** = number of columns, **cardinality** = number of rows.
+| Key | Meaning |
+| Candidate | Can identify a row |
+| Primary | The candidate chosen |
+| Alternate | Candidates not chosen |
+| Foreign | Refers to the primary key of another table |
+| Group | Commands |
+| DDL | CREATE, ALTER, DROP |
+| DML | INSERT, UPDATE, DELETE, SELECT |
+**Clauses in order:** SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY. **Aggregate functions:** COUNT, SUM, AVG, MAX, MIN; they leave out NULL (COUNT(*) counts all rows). **LIKE:** % for any characters, _ for one. **Joins:** Cartesian product, equi-join, natural join.
+? A table has 6 columns and 10 rows. Its degree is | 6 | 10 | 60 | 16 | Cardinality is 10.
+? Which command removes a table with its structure? | DROP TABLE | DELETE | ALTER | UPDATE | DELETE removes only rows.
+? The clause used with a condition on groups is | HAVING | WHERE | ORDER BY | LIKE | WHERE works on rows.
+? Which finds names that begin with 'S'? | LIKE 'S%' | LIKE '%S' | LIKE '_S' | = 'S%' | % stands for any characters.
+? COUNT(*) counts | all rows | only rows without NULL | columns | tables | COUNT(col) leaves out NULL.
+? A column that refers to the primary key of another table is a | foreign key | candidate key | alternate key | super column | It links tables.
+? Tables of 4 and 5 rows give a Cartesian product of | 20 rows | 9 rows | 5 rows | 1 row | 4 × 5.
+? Which is a DDL command? | ALTER | INSERT | SELECT | UPDATE | It changes the structure.
+? To show rows from the highest to the lowest price use | ORDER BY price DESC | ORDER BY price | GROUP BY price | SORT price | ASC is the default.
+? Which condition checks for missing values? | IS NULL | = NULL | == NULL | LIKE NULL | NULL cannot be compared with =.
+! 4 | Table BOOK(BNo, Title, Price, Publisher). Write SQL to (a) show all books below ₹300 (b) raise prices of 'EPB' books by 10 (c) show the average price for each publisher (d) delete books without a price. | (a) SELECT * FROM BOOK WHERE Price < 300;⏎(b) UPDATE BOOK SET Price = Price + 10 WHERE Publisher = 'EPB';⏎(c) SELECT Publisher, AVG(Price) FROM BOOK GROUP BY Publisher;⏎(d) DELETE FROM BOOK WHERE Price IS NULL;
+! 3 | EMP(ENo, Name, DNo, Salary) and DEPT(DNo, DName). Show the name and department name of employees with salary above 50000. | SELECT Name, DName FROM EMP, DEPT⏎WHERE EMP.DNo = DEPT.DNo AND Salary > 50000;
+! 2 | Distinguish between DELETE and DROP. | DELETE removes rows and keeps the table; it is DML. DROP removes the table and its structure; it is DDL.
+! 2 | Distinguish between WHERE and HAVING. | WHERE filters rows before grouping and cannot use aggregate functions. HAVING filters groups after GROUP BY.
+! 3 | Write a command to make table STUDENT with RollNo (primary key), Name (not null) and DOB. | CREATE TABLE STUDENT (⏎  RollNo INT PRIMARY KEY,⏎  Name VARCHAR(30) NOT NULL,⏎  DOB DATE);
+! 3 | STUDENT(Roll, Name, City, Marks). Write SQL to (a) show different cities (b) count the students of each city (c) show only cities with more than 5 students. | (a) SELECT DISTINCT City FROM STUDENT;⏎(b) SELECT City, COUNT(*) FROM STUDENT GROUP BY City;⏎(c) SELECT City, COUNT(*) FROM STUDENT GROUP BY City HAVING COUNT(*) > 5;
+## Python and MySQL Connectivity
+**Steps**
+1. `import mysql.connector`
+2. `con = mysql.connector.connect(host='localhost', user='root', password='…', database='school')`
+3. `cur = con.cursor()`
+4. `cur.execute(query)`
+5. For SELECT: `fetchone()`, `fetchmany(n)`, `fetchall()`. For INSERT, UPDATE, DELETE: `con.commit()`
+6. `con.close()`
+**rowcount** gives the number of rows affected or fetched. Use **%s** as a place for values: `cur.execute('SELECT * FROM stu WHERE marks > %s', (75,))`. This is safer than joining strings.
+? Which method makes the changes permanent? | commit() | execute() | fetchall() | close() | Without it INSERT is not saved.
+? fetchone() returns | one row as a tuple, or None | a list of all rows | the row count | a string | None shows that no row is left.
+? The object used to run queries is the | cursor | connection string | table | module | It is made by con.cursor().
+? fetchall() returns | a list of tuples | one tuple | a dictionary | a number | Each tuple is a row.
+? The placeholder for a value in a query is | %s | %d only | ? only | @ | Values are given in a tuple.
+? Which gives the number of rows affected? | rowcount | len(con) | count() | rows() | It is a property of the cursor.
+? commit() is NOT needed for | SELECT | INSERT | UPDATE | DELETE | It does not change data.
+? The first step in connectivity is to | import mysql.connector | make a cursor | run a query | close the link | The module has the connect function.
+? fetchmany(3) returns | up to 3 rows | exactly 3 columns | the third row | 3 tables | If fewer are left, it returns those.
+? connect() needs host, user, password and | database | table | column | row | The database name can also be chosen later.
+! 4 | Write a program to add a row (roll, name, marks) read from the user to table STU. | import mysql.connector⏎con = mysql.connector.connect(host='localhost', user='root', password='pw', database='school')⏎cur = con.cursor()⏎r = int(input()); n = input(); m = int(input())⏎cur.execute('INSERT INTO STU VALUES (%s, %s, %s)', (r, n, m))⏎con.commit()⏎con.close()
+! 3 | Write the lines that show all rows of STU with marks above 90, given a cursor cur. | cur.execute('SELECT * FROM STU WHERE marks > 90')⏎for row in cur.fetchall():⏎    print(row)
+! 2 | Distinguish between fetchone() and fetchall(). | fetchone() gives the next row as a tuple or None. fetchall() gives all the remaining rows as a list of tuples.
+! 2 | Why should %s be used in place of joining strings in a query? | The connector handles quotes and types, and it guards against SQL injection.
+! 3 | Write the lines that raise the marks of roll number 12 by 5 and print the number of rows changed. | cur.execute('UPDATE STU SET marks = marks + 5 WHERE roll = 12')⏎con.commit()⏎print(cur.rowcount)

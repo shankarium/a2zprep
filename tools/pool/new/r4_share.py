@@ -48,12 +48,14 @@ BANK = collections.defaultdict(list); seen = set()
 def addb(k, q): 
     z = norm(q['q'])
     BANK[k].append(q)
+NOSCI = re.compile(r'headquarter|\bUPI\b|NPCI|\bWTO\b|\bICJ\b|International Court|Shanghai Coop|Research Organisation was est|current (?:asset|account|ratio|liabilit)|present value|Lotus Ltd|dividend|labour hours|population pyramid|first electric|Dandi March|JAM trinity|Professional codes|Curriculum Framework|Nobel Peace|matrix organisation|Anthony|Hall owner|Fixed costs|relevant cash flow|iron ore mining company|fertiliser plant stores|Human Development Index|Puli Thevar|QR code|CPU is|Maslow|conditioning|Erikson|Kohlberg|Gestalt|George Miller|frustration-aggression|Bobo doll|help a victim|hostile towards|Organisation : Headquarters', re.I)
 for q in json.load(open(os.path.join(TOOLS, 'pool', 'questions.json'))):
     q['uses'] = [u for u in q['uses'] if not str(u.get('id', '')).startswith('R4') and not str(u.get('file', '')).startswith('r4_')]   # so that a rerun gives the same result
     if not q['uses']: continue
     if not q.get('o') or q.get('passage') or len(q['o']) < 4 or len(q['q']) > 520 or bad.search(q['q']) or len(q.get('m') or '') < 12: continue
     fs = [u['file'] for u in q['uses'] if u['kind'] == 'mock']; ex = {u.get('exam') or code_of.get(u.get('file')) for u in q['uses']}
     prac = any(u['kind'] == 'practice' for u in q['uses']); s, t = q['subject'], q['topic']; z = norm(q['q'])
+    if t in ('Physics', 'Chemistry', 'Biology') and NOSCI.search(q['q']): continue   # filed under science only because of words like "organisation", "current" or "base"
     if s == 'Other':
         if z in T3: s, t = T3[z]
         else:

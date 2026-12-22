@@ -1,0 +1,155 @@
+## Computer Systems and Number Systems
+**Hardware** is the physical part; **software** is the set of programs. The **CPU** has the ALU, the control unit and registers.
+| Memory | Point |
+| RAM | Volatile, read and write |
+| ROM | Non-volatile, holds start-up program |
+| Cache | Very fast, between CPU and RAM |
+**Units:** 8 bits = 1 byte; 1,024 bytes = 1 KB; then MB, GB, TB, PB. **Software:** system (operating system, utility, drivers) and application.
+**Number systems:** binary (2), octal (8), decimal (10), hexadecimal (16).
+- Decimal to binary: divide by 2 and read the remainders from the bottom. 13 = 1101.
+- Binary to hexadecimal: group in fours. 1010 1111 = AF.
+**Codes:** ASCII (7 bits), ISCII, Unicode (UTF-8, UTF-16, UTF-32).
+? The binary of decimal 25 is | 11001 | 10101 | 11100 | 10011 | 16 + 8 + 1.
+? The hexadecimal digit for 14 is | E | D | F | C | A = 10 to F = 15.
+? Which memory loses its contents when power is off? | RAM | ROM | hard disk | pen drive | It is volatile.
+? 1 GB is equal to | 1,024 MB | 1,000 KB | 1,024 KB | 100 MB | Each step is 1,024.
+? The part of the CPU that does calculations is the | ALU | control unit | register | cache | ALU stands for Arithmetic Logic Unit.
+? An operating system is | system software | application software | hardware | a compiler | It manages the machine.
+? The decimal of binary 10110 is | 22 | 20 | 26 | 44 | 16 + 4 + 2.
+? The octal of binary 110101 is | 65 | 53 | 35 | 56 | 110 = 6 and 101 = 5.
+? Which code can show the scripts of most languages? | Unicode | ASCII | BCD | Morse | It has over a lakh characters.
+? A program that changes the whole source code into machine code at once is a | compiler | interpreter | loader | editor | An interpreter works line by line.
+! 2 | Convert (a) 45 to binary (b) (1F)₁₆ to decimal. | (a) 101101. (b) 1 × 16 + 15 = 31.
+! 2 | Distinguish between RAM and ROM. | RAM: volatile, read and write, holds running programs. ROM: non-volatile, mostly read only, holds start-up instructions.
+! 3 | Name three kinds of system software with an example of each. | Operating system: Linux. Utility: antivirus or disk cleaner. Device driver: printer driver.
+! 3 | Convert (725)₈ to binary, decimal and hexadecimal. | Binary 111 010 101. Decimal 7 × 64 + 2 × 8 + 5 = 469. Hexadecimal: 1 1101 0101 = 1D5.
+! 2 | What is cache memory? Why is it used? | A small, very fast memory near the CPU. It keeps data that are used often, so the CPU waits less for RAM.
+## Boolean Logic
+| Gate | Output is 1 when |
+| AND | All inputs are 1 |
+| OR | At least one input is 1 |
+| NOT | The input is 0 |
+| NAND | Not all inputs are 1 |
+| NOR | All inputs are 0 |
+| XOR | The inputs are different |
+**Universal gates:** NAND and NOR; any circuit can be made from them.
+**De Morgan's laws:** (A + B)′ = A′·B′ and (A·B)′ = A′ + B′.
+**Some laws:** A + 0 = A; A·1 = A; A + A′ = 1; A·A′ = 0; A + A = A; A + A·B = A.
+A **truth table** with n inputs has 2ⁿ rows.
+? A truth table for 3 inputs has | 8 rows | 6 rows | 3 rows | 9 rows | 2³ = 8.
+? The gate whose output is 1 only when both inputs are 0 is | NOR | NAND | AND | XOR | It is the opposite of OR.
+? The universal gates are | NAND and NOR | AND and OR | OR and NOT | XOR and AND | Either one can make all others.
+? (A·B)′ is equal to | A′ + B′ | A′·B′ | A + B | A·B′ | This is De Morgan's law.
+? A + A′ = | 1 | 0 | A | A′ | One of them is always 1.
+? XOR of 1 and 1 is | 0 | 1 | 2 | undefined | The inputs are the same.
+? A + A·B simplifies to | A | B | A·B | 1 | This is the absorption law.
+? NOT gate has how many inputs? | one | two | three | none | It inverts the input.
+? A·0 = | 0 | A | 1 | A′ | AND with 0 is always 0.
+? NAND of 1 and 0 is | 1 | 0 | 2 | undefined | AND gives 0, and NOT makes it 1.
+! 2 | State De Morgan's laws. | (A + B)′ = A′·B′.⏎(A·B)′ = A′ + B′.
+! 3 | Prove A + A′·B = A + B using a truth table. | A B: 00 → 0 and 0; 01 → 1 and 1; 10 → 1 and 1; 11 → 1 and 1. The two columns are the same.
+! 2 | Draw the truth table of a two-input NAND gate in words. | 0,0 → 1; 0,1 → 1; 1,0 → 1; 1,1 → 0.
+! 3 | Show how NAND gates can make a NOT gate and an AND gate. | NOT: join both inputs of a NAND to A, giving (A·A)′ = A′.⏎AND: pass A and B through a NAND, then through a NAND used as NOT, giving A·B.
+! 2 | Find the output of (A + B)·A′ for A = 0, B = 1. | (0 + 1)·1 = 1.
+## Python Basics
+**Python** is interpreted, case sensitive and uses indentation for blocks. **Tokens:** keywords, identifiers, literals, operators, punctuators.
+**Identifier rules:** letters, digits and underscore; cannot begin with a digit; cannot be a keyword.
+| Type | Example | Mutable? |
+| int, float, complex | 5, 2.5, 3+2j | No |
+| bool | True | No |
+| str | 'hi' | No |
+| tuple | (1, 2) | No |
+| list | [1, 2] | Yes |
+| dict | {'a': 1} | Yes |
+**Operators:** `/` true division, `//` floor division, `%` remainder, `**` power. **Order:** `**`, then unary minus, then `* / // %`, then `+ -`, then comparisons, then `not`, `and`, `or`.
+`input()` always returns a string. **Errors:** syntax, logical, run-time.
+? 17 // 5 gives | 3 | 3.4 | 2 | 4 | Floor division leaves out the fraction.
+? 2 ** 3 ** 2 gives | 512 | 64 | 36 | 81 | ** works from right to left: 2 ** 9.
+? Which is a valid identifier? | _total1 | 1total | total-1 | class | It may begin with an underscore.
+? The type of input() is | str | int | float | bool | Use int() to change it.
+? −7 // 2 gives | −4 | −3 | −3.5 | 3 | Floor goes to the lower whole number.
+? Which data type can be changed after it is made? | list | tuple | str | int | It is mutable.
+? 10 % 4 * 2 gives | 4 | 2 | 5 | 0 | 10 % 4 = 2, then 2 × 2.
+? not True or True gives | True | False | an error | None | not is done first: False or True.
+? A program runs but gives a wrong answer. The error is | logical | syntax | run-time | an indentation error | The rules of the language are met.
+? What is printed by print('5' + '6')? | 56 | 11 | an error | 5 6 | Strings are joined.
+! 2 | Find the output: ⏎a, b = 5, 2 ⏎print(a / b, a // b, a % b) | 2.5 2 1
+! 2 | Write a program to find the area of a circle whose radius is read from the user. | r = float(input('Radius: '))⏎print(3.14159 * r ** 2)
+! 2 | Distinguish between implicit and explicit type conversion. | Implicit: done by Python, as in 2 + 3.5 = 5.5. Explicit: done by the programmer, as in int('25').
+! 3 | Write a program to swap two numbers and explain it. | a, b = 5, 9⏎a, b = b, a⏎print(a, b)⏎The right side is made into a tuple (9, 5) first and then unpacked.
+! 2 | Name three types of error with an example of each. | Syntax: missing colon. Run-time: dividing by zero. Logical: using + in place of −.
+! 3 | Find the value of each: (a) 5 + 3 * 2 ** 2 (b) 20 // 3 % 4 (c) not 5 > 3 and True | (a) 5 + 3 × 4 = 17.⏎(b) 20 // 3 = 6, and 6 % 4 = 2.⏎(c) not (5 > 3) is False, so the result is False.
+## Flow of Control
+**Selection:** `if`, `if…else`, `if…elif…else`. **Iteration:** `for`, `while`.
+- `range(start, stop, step)` leaves out the stop value.
+- `break` ends the loop; `continue` goes to the next round.
+- `else` of a loop runs if the loop was not ended by `break`.
+- A **nested loop** is a loop inside a loop.
+| Pattern | Code |
+| Sum of 1 to n | for i in range(1, n + 1): s += i |
+| Factorial | for i in range(2, n + 1): f *= i |
+| Digits of n | while n > 0: d = n % 10; n //= 10 |
+? list(range(2, 10, 3)) gives | [2, 5, 8] | [2, 5, 8, 11] | [2, 3, 4] | [3, 6, 9] | It begins at 2 and stops before 10.
+? How many times does for i in range(5): run? | 5 | 4 | 6 | 0 | i goes from 0 to 4.
+? The statement that ends a loop at once is | break | continue | pass | return only | continue skips one round.
+? s = 0 ⏎for i in range(1, 5): s += i ⏎print(s) shows | 10 | 15 | 4 | 5 | 1 + 2 + 3 + 4.
+? A loop that never ends is | an infinite loop | a nested loop | a for-else | recursion | The condition never becomes false.
+? n = 123 ⏎while n > 0: ⏎    print(n % 10, end='') ⏎    n //= 10 prints | 321 | 123 | 6 | 111 | The last digit is taken each time.
+? pass is used to | do nothing | end the program | skip a round | return a value | It holds the place of a block.
+? Which is the right form? | if x == 5: | if x = 5: | if x == 5 | if (x == 5) then | = is for assignment.
+? for i in range(3): ⏎    if i == 1: continue ⏎    print(i, end=' ') prints | 0 2 | 0 1 2 | 1 2 | 0 | Round 1 is skipped.
+? The number of stars printed by two nested loops of 3 and 4 rounds is | 12 | 7 | 3 | 4 | 3 × 4.
+! 3 | Write a program to check whether a number is prime. | n = int(input())⏎if n < 2:⏎    print('Not prime')⏎else:⏎    for i in range(2, n // 2 + 1):⏎        if n % i == 0:⏎            print('Not prime')⏎            break⏎    else:⏎        print('Prime')
+! 3 | Write a program to print the first n terms of the Fibonacci series. | n = int(input())⏎a, b = 0, 1⏎for i in range(n):⏎    print(a, end=' ')⏎    a, b = b, a + b
+! 3 | Write a program to print this pattern: 1, 12, 123, 1234 on separate lines. | for i in range(1, 5):⏎    for j in range(1, i + 1):⏎        print(j, end='')⏎    print()
+! 2 | Distinguish between break and continue. | break ends the loop fully; continue leaves the rest of that round and goes to the next.
+! 3 | Write a program to check if a number is a palindrome. | n = int(input())⏎m, r = n, 0⏎while m > 0:⏎    r = r * 10 + m % 10⏎    m //= 10⏎print('Palindrome' if r == n else 'Not a palindrome')
+## Strings, Lists, Tuples and Dictionaries
+**Index** begins at 0; −1 is the last. **Slice** `s[start:stop:step]` leaves out stop. `s[::-1]` reverses.
+| Type | Useful methods |
+| str | upper(), lower(), find(), replace(), split(), join(), strip(), count(), isdigit() |
+| list | append(), extend(), insert(), pop(), remove(), sort(), reverse(), index() |
+| tuple | count(), index() |
+| dict | keys(), values(), items(), get(), update(), pop() |
+`sorted(L)` returns a new list; `L.sort()` changes L and returns None. A tuple with one item needs a comma: `(5,)`. Dictionary keys must be unique and immutable.
+? 'PYTHON'[1:4] gives | YTH | PYT | YTHO | THO | Index 1, 2 and 3.
+? 'abc'[::-1] gives | cba | abc | a | an error | Step −1 goes backwards.
+? L = [3, 1, 2] ⏎L.sort() ⏎print(L) shows | [1, 2, 3] | [3, 1, 2] | None | [3, 2, 1] | The list is changed in place.
+? Which makes a tuple with one item? | (5,) | (5) | [5] | {5} | The comma makes it a tuple.
+? D = {'a': 1, 'b': 2} ⏎D['c'] = 3 ⏎print(len(D)) shows | 3 | 2 | 1 | an error | A new pair is added.
+? 'a,b,c'.split(',') gives | ['a', 'b', 'c'] | 'abc' | ('a', 'b', 'c') | ['a,b,c'] | It returns a list.
+? [1, 2] + [3] gives | [1, 2, 3] | [4, 2] | [[1, 2], 3] | an error | Lists are joined.
+? [1, 2].append([3, 4]) makes a list of length | 3 | 4 | 2 | 1 | The new list is one item.
+? D.get('x', 0) returns, if 'x' is not a key, | 0 | None always | an error | 'x' | The second value is the default.
+? t = (1, 2) ⏎t[0] = 5 causes | TypeError | IndexError | no error | KeyError | A tuple cannot be changed.
+! 3 | Write a program to count the letters, digits and spaces in a string. | s = input()⏎a = d = b = 0⏎for c in s:⏎    if c.isalpha(): a += 1⏎    elif c.isdigit(): d += 1⏎    elif c == ' ': b += 1⏎print(a, d, b)
+! 3 | Write a program to count how many times each word occurs in a sentence, using a dictionary. | D = {}⏎for w in input().split():⏎    D[w] = D.get(w, 0) + 1⏎print(D)
+! 2 | Distinguish between append() and extend(). | append(x) adds x as one item; extend(L) adds each item of L. [1].append([2, 3]) → [1, [2, 3]]; [1].extend([2, 3]) → [1, 2, 3].
+! 3 | Write a program to find the second largest number in a list of distinct numbers. | L = [12, 45, 7, 33]⏎a = b = float('-inf')⏎for x in L:⏎    if x > a: a, b = x, a⏎    elif x > b: b = x⏎print(b)
+! 2 | Give two differences between a list and a tuple. | A list is mutable and uses [ ]; a tuple is immutable and uses ( ). A tuple can be a key of a dictionary; a list cannot.
+! 3 | Write a program to check whether a string is a palindrome, leaving out capital and small letters. | s = input().lower()⏎if s == s[::-1]:⏎    print('Palindrome')⏎else:⏎    print('Not a palindrome')
+## Society, Law and Ethics
+**Digital footprint:** the trail of data left online; active or passive. **Netiquette:** be ethical, respectful and responsible.
+| Term | Meaning |
+| Plagiarism | Using another's work as your own |
+| Copyright | Legal right over original work |
+| Phishing | Fake sites or mails to steal details |
+| Cyber bullying | Hurting or threatening online |
+| Identity theft | Using another's personal data |
+| Ransomware | Locks data and asks for money |
+**Licences:** GPL, Apache, Creative Commons. **IT Act, 2000** (amended in 2008) deals with cyber crime in India. **E-waste** must go to authorised recyclers. **Health:** right posture, breaks, eye exercises (20-20-20 rule).
+? The trail of data you leave on the internet is the | digital footprint | digital divide | cookie jar | firewall | Searches and posts are part of it.
+? A fake bank mail asking for a password is | phishing | plagiarism | hacking for good | spam filter | Never share passwords or OTPs.
+? The main law on cyber crime in India is the | Information Technology Act, 2000 | Copyright Act, 1957 | RTI Act, 2005 | Patents Act, 1970 | It was amended in 2008.
+? Copying a paragraph without naming the source is | plagiarism | fair use always | a patent | open source | Give credit to the author.
+? Software whose source code can be seen and changed is | open source | freeware | shareware | proprietary | Linux is an example.
+? Old phones and computers thrown away are | e-waste | bio-waste | wet waste | green waste | They have lead and mercury.
+? A program that locks files and asks for money is | ransomware | an antivirus | a cookie | a browser | Keep backups.
+? The gap between those with and without access to technology is the | digital divide | digital footprint | generation gap | bandwidth | Income and place both matter.
+? The right given by law to an inventor is a | patent | copyright | trademark | licence plate | Copyright is for creative work.
+? Which is good netiquette? | respecting others' privacy | sharing others' photos freely | using capital letters to shout | sending spam | Ask before you share.
+! 2 | What is a digital footprint? Give one example each of active and passive. | The data trail of a user online. Active: a post or mail that you send. Passive: sites that record your visits and place.
+! 3 | Suggest three ways to stay safe online. | Strong, different passwords with two-step login; do not open unknown links; keep software and antivirus updated; share little personal data (any three).
+! 2 | Why should e-waste be recycled? | It has harmful metals such as lead, mercury and cadmium that pollute soil and water; useful metals can be recovered.
+! 2 | Distinguish between copyright and patent. | Copyright protects creative work such as books and software; a patent protects an invention.
+! 3 | What steps should a victim of cyber bullying take? | Do not reply; save the proof (screenshots); block and report; tell a parent or teacher; complain on the national cyber crime portal or helpline 1930.

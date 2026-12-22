@@ -5877,7 +5877,7 @@ def build_school():
         if c in CL:
             C = f'/school/class-{c}/'
             if c == 10:
-                cells += f'<div><h3>Class 10</h3><p class="small" style="margin:6px 0 2px"><b>CBSE (NCERT)</b></p><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><p class="small" style="margin:10px 0 2px"><b>Kerala SCERT (SSLC)</b></p><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
+                cells += f'<div><h3>Class 10</h3><p class="small" style="margin:6px 0 2px"><b>CBSE (NCERT)</b></p><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><a href="{C}social-science/">Social Science (22) →</a><p class="small" style="margin:10px 0 2px"><b>Karnataka</b></p><a href="/school/karnataka-sslc/">SSLC Maths and Science →</a><p class="small" style="margin:10px 0 2px"><b>Kerala SCERT (SSLC)</b></p><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
             else:
                 cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
         else:
@@ -5885,7 +5885,9 @@ def build_school():
     cells2 = ''
     for c in (11, 12):
         cells2 += f'<div><h3>Class {c} Science ({"Plus One" if c == 11 else "Plus Two"})</h3><p class="small" style="margin:6px 0 2px"><b>CBSE and Kerala</b></p><a href="/school/class-{c}/#physics">Physics →</a><a href="/school/class-{c}/#chemistry">Chemistry →</a><a href="/school/class-{c}/#maths">Maths →</a><a href="/school/class-{c}/#biology">Biology →</a><a href="/school/class-{c}/#computer-science-kerala">Computer Science →</a></div>'
+    cells2 += '<div><h3>Class 11 Commerce</h3><a href="/school/class-11/commerce/accountancy/">Accountancy →</a><a href="/school/class-11/commerce/business-studies/">Business Studies →</a><a href="/school/class-11/commerce/economics/">Economics →</a></div>'
     cells2 += '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>Mock papers and all notes →</b></a></div>'
+    cells2 += '<div><h3>Class 12 Arts</h3><a href="/school/class-12/arts/#history">History →</a><a href="/school/class-12/arts/#political-science">Political Science →</a><a href="/school/class-12/arts/#geography">Geography →</a><a href="/school/class-12/arts/#sociology">Sociology →</a><a href="/school/class-12/arts/#psychology">Psychology →</a></div>'
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 12</p><h1>Learn each chapter, then practise until it sticks</h1>
@@ -5893,7 +5895,7 @@ def build_school():
 <div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
 <nav class="ctoc" aria-label="Sections"><a href="#class-6-10">Class 6 to 10</a><a href="#class-11-12">Class 11 and 12</a></nav>
 <div><h2 id="class-6-10">Class 6 to 10</h2><p class="muted small">Maths and Science chapter lessons with practice (NCERT; Kerala SCERT for Class 10).</p><div class="clsgrid">{cells}</div></div>
-<div><h2 id="class-11-12">Class 11 and 12</h2><p class="muted small">Science (Physics, Chemistry, Maths, Biology, Computer Science) and Class 12 Commerce.</p><div class="clsgrid">{cells2}</div></div>
+<div><h2 id="class-11-12">Class 11 and 12</h2><p class="muted small">Science (Physics, Chemistry, Maths, Biology, Computer Science), Commerce and Class 12 Arts.</p><div class="clsgrid">{cells2}</div></div>
 <div class="panel"><h2>How it works</h2><ol style="margin-top:8px"><li><b>Read the lesson.</b> The chapter in one line, a step-by-step explanation with diagrams, key ideas, a worked example and common mistakes.</li><li><b>Practise.</b> Questions start at level 1. Get 4 of 5 right and you move up; miss 2 in a row and you step back.</li><li><b>Learn from every answer.</b> Each question has a full solution, so a wrong answer teaches you the method.</li></ol>
 <p class="muted small" style="margin-top:8px">Books followed (2026–27): Class 6 Ganita Prakash and Curiosity; Class 7 and 8 Ganita Prakash Parts I and II and Curiosity; Class 9 Ganita Manjari Parts I and II and Exploration; Class 10 NCERT Mathematics and Science; Class 11 and 12 NCERT Physics, Chemistry, Mathematics and Biology. Questions are original, written for A2Z Prep. Progress is saved only in this browser.</p></div>
 </div></section>'''
@@ -5911,6 +5913,7 @@ def build_school():
 <div><p class="eyebrow">School · Class {c}</p><h1>Class {c} Maths and Science</h1><p class="lead">Every chapter of the NCERT Class {c} books: a short lesson with diagrams and adaptive practice with solutions.</p><p class="small">Other classes: {others}{' · <a href="/school/kerala-class-10/">Kerala SCERT Class 10 (SSLC)</a>' if c == 10 else ''}</p></div>{('<h2 style="margin-top:4px">Choose your board</h2>' + BOARDPICK + '<div class="ctapair">' + BOARDCTA + KBOARDCTA + '</div>') if c == 10 else ''}
 <div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}{mp_('maths')}</div>
 <div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}{mp_('science')}</div>
+{'<div class="panel"><h2>Social Science</h2><p style="margin-top:6px"><a href="/school/class-10/social-science/">Class 10 Social Science</a>: notes, questions with answers and practice papers for all 22 chapters of the NCERT books. Karnataka students: see the <a href="/school/karnataka-sslc/">SSLC Maths and Science list</a>.</p></div>' if c == 10 else ''}
 </div></section>{prog_js}'''
         write(C, page(C, f'Class {c} Maths and Science: Chapter Lessons and Practice | A2Z Prep', f'All Class {c} NCERT Maths and Science chapters with short lessons, diagrams, adaptive practice questions and step-by-step solutions. Free.', body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}')], nav='/school/'))
         for sub, (name, chs, pre, var, book) in SUBJ.items():
@@ -6037,6 +6040,64 @@ iv=setInterval(function(){var s=Math.max(0,Math.round((end-Date.now())/1000));l.
 a.addEventListener('click',function(){var ds=document.querySelectorAll('details.bq-a'),open=a.dataset.o!=='1';ds.forEach(function(x){x.open=open});a.dataset.o=open?'1':'0';a.textContent=open?'Hide all answers':'Show all answers'})})();</script>"""
 
 
+def build_extra():
+    """More school subjects from tools/school/ex/*.txt, the Class 11 commerce and Class 12 arts hubs, and the Karnataka SSLC list."""
+    import sys as _s
+    if os.path.join(TOOLS, 'school') not in _s.path: _s.path.insert(0, os.path.join(TOOLS, 'school'))
+    import extra as EX
+    info = EX.build(globals())
+    hm = lambda *x: [('/', 'Home'), ('/school/', 'School')] + list(x)
+    share = lambda t, P: f'<div data-share="{e(t)}: https://www.a2zprep.in{P}" data-lead="Share with your classmates."></div>'
+    # Class 11 commerce
+    P = '/school/class-11/commerce/'; ks = ['11-accountancy', '11-business-studies', '11-economics']
+    rows = ''.join(f'<a href="{info[k][0]}"><span class="n">{i + 1}</span><b>{e(info[k][1].replace("Class 11 ", ""))}</b><small>{info[k][2]} chapters, {info[k][3]} questions with answers, {info[k][4]} practice papers</small></a>' for i, k in enumerate(ks))
+    body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class 11 · Commerce</p><h1>Class 11 Commerce: Notes and Questions</h1><p class="lead">Accountancy, Business Studies and Economics: revision notes for each chapter, questions with answers and full practice papers.</p>'
+            '<p class="small muted">The chapters follow the NCERT books that CBSE uses. Accountancy and Business Studies are also close to the Karnataka 1st PUC course. Check your own textbook for the exact list.</p></div>'
+            f'<div><h2>Subjects</h2><div class="chlist">{rows}</div></div><div class="panel"><h2>Next year</h2><p style="margin-top:6px"><a href="/school/class-12/commerce/">Class 12 Commerce: all five subjects</a> · <a href="/ca-foundation/">CA Foundation guide</a></p></div>{share("Free Class 11 Commerce notes and questions", P)}</div></section>')
+    write(P, page(P, 'Class 11 Commerce Notes, Questions and Practice Papers | A2Z Prep', 'Free Class 11 Commerce notes: Accountancy, Business Studies and Economics with questions, answers and full practice papers.', body, crumbs=hm(('/school/class-11/', 'Class 11'), (P, 'Commerce')), nav='/school/'))
+    # Class 12 arts
+    P = '/school/class-12/arts/'; secs = tabs = ''; tot = 0
+    for name, sl, books in [('History', 'history', ['history-themes-indian-history-1-2', 'history-themes-indian-history-3']), ('Political Science', 'political-science', ['political-science-contemporary-world-politics', 'political-science-politics-in-india']),
+                            ('Geography', 'geography', ['geography-human-economic']), ('Economics', 'economics', ['economics-microeconomics', 'economics-macroeconomics-indian-economic-development']), ('Sociology', 'sociology', ['sociology-class-12']), ('Psychology', 'psychology', ['psychology-class-12'])]:
+        rows = ''; n = 0
+        for b in books:
+            idx = os.path.join(ROOT, 'study', b)
+            if not os.path.isdir(idx): continue
+            for u, t in ARTS_CH(b):
+                n += 1; rows += f'<a href="{u}"><span class="n">{n}</span><b>{e(t)}</b><small>Study notes</small></a>'
+        if not n: continue
+        tot += n; pp = [m for m in MODEL_PAPERS if m['slug'].startswith(f'cuet-ug-{sl}-model-paper-')]
+        chips = ''.join(f'<a class="chip" href="/mock-tests/{m["slug"]}/">Objective paper {i + 1}</a>' for i, m in enumerate(pp))
+        tabs += f'<a href="#{sl}">{name}</a>'
+        secs += f'<div><h2 id="{sl}">{name}</h2><p class="muted small">{n} chapters</p><div class="chlist">{rows}</div>' + (f'<p style="margin-top:10px"><b>CUET-style papers with explanations:</b></p><div class="chips" style="margin-top:6px">{chips}</div>' if chips else '') + '</div>'
+    body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class 12 · Arts</p><h1>Class 12 Arts and Humanities: Notes and Objective Papers</h1><p class="lead">Study notes for {tot} chapters and objective papers with explanations.</p>'
+            '<p class="small muted">The notes and papers were written for CUET UG, which is based on the Class 12 NCERT books. They help with objective questions in board exams too, but they do not have long written answers.</p></div>'
+            f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}{share("Free Class 12 Arts notes and papers", P)}</div></section>')
+    write(P, page(P, 'Class 12 Arts Notes and Objective Papers: History, Political Science, Geography | A2Z Prep', f'Free Class 12 Arts and Humanities notes for {tot} chapters: History, Political Science, Geography, Economics, Sociology and Psychology, with objective papers.', body, crumbs=hm(('/school/class-12/', 'Class 12'), (P, 'Arts')), nav='/school/'))
+    # Karnataka SSLC
+    P = '/school/karnataka-sslc/'
+    def lst(sub):
+        d = os.path.join(ROOT, 'school/class-10', sub); src = open(os.path.join(ROOT, 'school/class-10/index.html'), encoding='utf-8').read()
+        L = re.findall(rf'<a href="(/school/class-10/{sub}/[^"/]+/)"[^>]*><span class="n">(\d+)</span><b>(.*?)</b>', src)
+        return '<div class="chlist">' + ''.join(f'<a href="{u}"><span class="n">{n}</span><b>{t}</b><small>Lesson and practice</small></a>' for u, n, t in L) + '</div>'
+    body = ('<section><div class="wrap stack"><div><p class="eyebrow">School · Karnataka · SSLC</p><h1>Karnataka SSLC Maths and Science: Chapter Lessons</h1><p class="lead">Lessons and practice for the Maths and Science chapters of Class 10.</p>'
+            '<p class="small muted">The Karnataka SSLC list for these two subjects has the same chapter names as the NCERT Class 10 books, so our NCERT lessons cover them. The order and some details in the state textbook may differ. Check the KSEAB blueprint for 2026–27 for the marks of each chapter.</p></div>'
+            '<div class="panel"><h2>Exam in short</h2><ul class="clean" style="margin-top:8px"><li>Maths, Science and Social Science: 80 marks written and 20 marks internal each.</li><li>The board (KSEAB) has put model papers and blueprints for 2026–27 on its website. Practise with those too.</li></ul></div>'
+            f'<div><h2>Maths</h2>{lst("maths")}</div><div><h2>Science</h2>{lst("science")}</div>'
+            '<div class="panel"><h2>Not here yet</h2><p style="margin-top:6px">Social Science in Karnataka has its own textbook, and we do not have lessons for it. Our <a href="/school/class-10/social-science/">Class 10 Social Science</a> notes follow the NCERT books and match only in part. The languages are not covered.</p></div>'
+            f'<div class="panel"><h2>More practice</h2><p style="margin-top:6px"><a href="/school/class-10/board-exam/">Class 10 important questions and full model papers</a> (CBSE pattern) · <a href="/school/class-12/commerce/">2nd PUC Commerce</a></p></div>{share("Karnataka SSLC Maths and Science lessons", P)}</div></section>')
+    write(P, page(P, 'Karnataka SSLC Maths and Science Lessons and Practice | A2Z Prep', 'Free lessons and practice for Karnataka SSLC Class 10 Maths and Science chapters, with worked solutions.', body, crumbs=hm((P, 'Karnataka SSLC')), nav='/school/'))
+
+
+def ARTS_CH(b):
+    src = open(os.path.join(ROOT, 'study', b, 'index.html'), encoding='utf-8').read(); out = []
+    for h, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', src, re.S):
+        t = html.unescape(re.sub(r'<[^>]+>', '', t)).strip(); f = os.path.join(ROOT, 'study', b, h, 'index.html')
+        own = os.path.isfile(f) and 'http-equiv="refresh"' not in open(f, encoding='utf-8').read(3000)
+        if os.path.isdir(os.path.join(ROOT, 'study', b, h)): out.append((f'/study/{b}/{h}/' if own else f'/study/{b}/#{h}', t))
+    return out
+
+
 def build_senior():
     """Class 11 and 12 science (Plus One / Plus Two): revision notes and exam-style questions per chapter."""
     import sys as _s
@@ -6082,7 +6143,7 @@ def build_senior():
                        crumbs=[('/', 'Home'), ('/school/', 'School'), (f'/school/class-{c_}/', f'Class {c_}'), (MP, tt)], nav='/school/'))
     STREAMS12 = ('<h2 style="margin-bottom:8px">Choose your stream</h2><div class="clsgrid">'
                  '<div><h3>Class 12 Science</h3><a href="#physics">Physics →</a><a href="#chemistry">Chemistry →</a><a href="#maths">Maths →</a><a href="#biology">Biology →</a><a href="#computer-science-kerala">Computer Science →</a></div>'
-                 '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>All Commerce notes and mock papers →</b></a></div></div>')
+                 '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>All Commerce notes and mock papers →</b></a></div><div><h3>Class 12 Arts</h3><a href="/school/class-12/arts/#history">History →</a><a href="/school/class-12/arts/#political-science">Political Science →</a><a href="/school/class-12/arts/#geography">Geography →</a><a href="/school/class-12/arts/#sociology">Sociology →</a><a href="/school/class-12/arts/#psychology">Psychology →</a></div></div>')
     for c, subs in DATA.items():
         C = f'/school/class-{c}/'
         other = 12 if c == 11 else 11
@@ -6099,7 +6160,7 @@ def build_senior():
         body = (f'<section><div class="wrap stack"><div><p class="eyebrow">School · Class {c} ({PLUS[c]}) · Science</p><h1>Class {c} {"Science and Commerce" if c == 12 else "Science"}: notes and exam questions</h1>'
                 f'<p class="lead">Full chapter lessons with diagrams, step-by-step animations and adaptive practice for Class {c} Physics, Chemistry, Maths and Biology, plus revision notes and {nq} exam-style questions with answers (Computer Science included). For CBSE and Kerala {PLUS[c]} students.</p>'
                 f'<p class="small">Also: <a href="/school/class-{other}/">Class {other} science</a> · <a href="/school/">All classes</a></p></div>'
-                + (STREAMS12 if c == 12 else '') + f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
+                + (STREAMS12 if c == 12 else '<div class="panel"><h2>Class 11 Commerce</h2><p style="margin-top:6px"><a href="/school/class-11/commerce/accountancy/">Accountancy</a> · <a href="/school/class-11/commerce/business-studies/">Business Studies</a> · <a href="/school/class-11/commerce/economics/">Economics</a>: notes, questions and practice papers.</p></div>') + f'<p class="small"><b>CBSE Computer Science:</b> <a href="/school/class-{c}/computer-science-cbse/practice/">MCQs, programs and practice papers for Class {c}</a></p>' + f'<nav class="ctoc" aria-label="Subjects" style="flex-wrap:wrap;overflow:visible">{tabs}</nav>{secs}'
                 '<div class="panel"><h2>How to use these notes</h2><ul class="clean" style="margin-top:8px"><li>Read the chapter in your textbook first. These notes are for quick revision before tests, not a replacement.</li><li>Learn the formulas and derivations, then answer the questions without looking. Open each answer only after you try.</li><li>Check your board’s latest syllabus: chapters dropped or added by NCERT, CBSE or SCERT Kerala change from year to year.</li></ul></div>'
                 f'{fq}<div data-share="Free Class {c} science notes and exam questions: https://www.a2zprep.in{C}" data-lead="Share with your classmates."></div></div></section>')
         write(C, page(C, f'Class {c} ({PLUS[c]}) Physics, Chemistry, Maths, Biology Notes and Questions | A2Z Prep',
@@ -6245,7 +6306,7 @@ def build_meta():
 
 if __name__ == '__main__':
     import time as _time; _T0 = _time.time() - 1
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior(); build_extra()
     import caf_written; caf_written.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages

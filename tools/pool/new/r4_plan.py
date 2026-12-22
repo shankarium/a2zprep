@@ -90,3 +90,4 @@ share('KLSI', GA, 0, {}); have['KLSI']['CN'] = 0; share('KLSI', 'CN', 60, {(GA, 
 have['AISSEE']['L6'] = 26; share('AISSEE', 'L6', 90, {(EN, k): v for k, v in {'Synonyms and antonyms': 2, 'Fill in the blanks': 2, 'Grammar': 1, 'Synonyms': 1, 'Antonyms': 1}.items()}, sec='Class 6 entrance: Language (English)')
 for c in ('UPPCS', 'MPSCRS'): have[c]['CS'] = 0; share(c, 'CS', 160, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper II: CSAT (reasoning and basic numeracy)')
 share('MPPSC', 'cs', 200, {**MIX['RS_SSC'], **MIX['QA_EASY']}, sec='Paper 2: General Aptitude')
+for c in ('REET', 'MAHATET', 'KTET'): share(c, CDP, 110, CD, sec='Child Development and Pedagogy'); share(c, MA, 115, SM, no=r'parabola|integral|derivative|\bsin\b|\bcos\b|matrix|vector|eigen|ellipse|region bounded'); share(c, 'SCI', 110, SCI, sec='Science (upper primary level)'); share(c, GA, 110, SST, sec='Social Studies (upper primary level)'); share(c, EN, 110, MIX['EN_SSC'])
