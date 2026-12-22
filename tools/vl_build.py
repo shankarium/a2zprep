@@ -30,7 +30,7 @@ def build(G):
         d = os.path.join(ROOT, path.strip('/')); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
             f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A2Z Prep</title><link rel="canonical" href="{G["SITE"]}{to}">'
-            f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">Continue</a></p></body></html>')
+            f'<meta http-equiv="refresh" content="0; url={to}"></head><body><p><a href="{to}">Continue</a></p></body></html>')
     redirect(base, '/study-material/rrb-ntpc/')
     for slug, to in homes.items():
         redirect(f'{base}{slug}/', to)

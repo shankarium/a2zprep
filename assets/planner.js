@@ -17,7 +17,7 @@
 
   fetch('/assets/planner.json').then(function (r) { return r.json(); }).then(function (d) {
     D = d;
-    var q = (location.search.match(/[?&]exam=([A-Z0-9]+)/) || [])[1];
+    var q = (location.search.match(/[?&]exam=([A-Z0-9]+)/) || location.hash.match(/^#exam=([A-Z0-9]+)/) || [])[1];
     if (q && byCode(q)) { exSel.value = q; onExam(); if (st.code === q && st.date) { dateIn.value = st.date; hrsSel.value = st.hrs; offSel.value = st.off || ''; make(true); } }
     else if (st.code && byCode(st.code)) { exSel.value = st.code; dateIn.value = st.date; hrsSel.value = st.hrs; offSel.value = st.off || ''; onExam(true); make(true); }
   }).catch(function () { out.innerHTML = '<p class="panel">Could not load the planner. Please check your connection and reload.</p>'; });
@@ -37,7 +37,7 @@
   $('pl-reset').addEventListener('click', function () {
     if (!confirm('Delete your study plan and all its ticks on this device?')) return;
     st = { done: {} }; ls(KEY, null); out.innerHTML = ''; exSel.value = ''; dateIn.value = ''; hint.textContent = '';
-    if (location.search) history.replaceState(null, '', location.pathname);
+    if (location.search || /^#exam=/.test(location.hash)) history.replaceState(null, '', location.pathname);
   });
 
   function make(quiet) {

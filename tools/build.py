@@ -743,7 +743,7 @@ def more_box(path, title):
     need = urllib.parse.quote(f'More {kind}: {t}'[:80])
     return (f'<section><div class="wrap"><div class="panel morebox"><h2>Need more on this?</h2>'
             f'<p>Want more {e(kind)}, a topic explained in more detail, or a correction on this page? Send us a request on Instagram. We read every request and aim to add the new content within 24 hours.</p>'
-            f'<div class="btns"><a class="btn" href="/request/?from={urllib.parse.quote(path)}&amp;need={need}">Request more {e(kind)} →</a>'
+            f'<div class="btns"><a class="btn" href="/request/#from={urllib.parse.quote(path)}&amp;need={need}">Request more {e(kind)} →</a>'
             f'<a class="btn ghost" href="{IG_URL}" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>')
 
 
@@ -812,7 +812,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <main id="main">
 {place_stbar(body) if path in STBAR_PAGES else body}
 </main>
-{'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/?from={quote(path)}">Request it</a></div></aside>'}
+{'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/#from={quote(path)}">Request it</a></div></aside>'}
 <footer class="site"><div class="wrap cols">
 <div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
 <p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
@@ -1624,7 +1624,7 @@ def imp_links(k):
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">Open</a>'))
     if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k)))
-    if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/?exam={k}">Make a day-by-day timetable</a>'))
+    if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/#exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
     if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
@@ -2626,7 +2626,7 @@ def build_reader():
                 pre, rest = _split_preview(s['html'])
                 lockcard = ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full topic</h2>'
                             '<p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p>'
-                            f'<a class="btn" href="/login/?next={s["url"]}" data-signin>Continue with Google</a></div>')
+                            f'<a class="btn" href="/login/#next={s["url"]}" data-signin>Continue with Google</a></div>')
                 body_html = pre + (f'<div class="locked" data-locked>{rest}</div>{lockcard}' if rest else '')
                 ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': s['title'], 'isAccessibleForFree': False,
                        'publisher': {'@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE},
@@ -2647,7 +2647,7 @@ def build_reader():
             if _short_sec(s):  # merged into the chapter page; this address forwards there
                 anchor = s['url'].rstrip('/').rsplit('/', 1)[1]
                 to = f"/study/{c['slug']}/#{anchor}"
-                write(s['url'] + 'index.html', f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(s["title"])} | {e(c["title"])}</title><link rel="canonical" href="{SITE}/study/{c["slug"]}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This topic is now part of the chapter page: <a href="{to}">{e(s["title"])}</a></p></body></html>')
+                write(s['url'] + 'index.html', f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(s["title"])} | {e(c["title"])}</title><link rel="canonical" href="{SITE}/study/{c["slug"]}/"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>This topic is now part of the chapter page: <a href="{to}">{e(s["title"])}</a></p></body></html>')
                 continue
             write(s['url'], page(s['url'], f"{s['title']} | {c['title']} Study Material | A2Z Prep", study_desc(s, c), body,
                                  crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f"/study/{c['slug']}/", c['title']), (s['url'], s['title'])], jsonld=ld, nav='/study-material/'))
@@ -2666,7 +2666,7 @@ def build_reader():
         if anylock:
             full += ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full chapter</h2>'
                      '<p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p>'
-                     f'<a class="btn" href="/login/?next=/study/{c["slug"]}/" data-signin>Continue with Google</a></div>')
+                     f'<a class="btn" href="/login/#next=/study/{c["slug"]}/" data-signin>Continue with Google</a></div>')
         body = (f"<section><div class=\"wrap prose\" style=\"max-width:860px\"><p class=\"eyebrow\">Study material</p><h1>{e(c['title'])}</h1>{level_note(c['slug'], chap_of)}{c['intro']}"
                 f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>{full}"
                 f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{_href(ss[0])}\">Start reading</a><a class=\"btn ghost\" href=\"/study-material/#by-subject\">All study material</a></div></div></section>")
@@ -2682,7 +2682,7 @@ def build_reader():
             f'<a class="card" href="/study/{c["slug"]}/"><h3>{e(c["title"])}</h3><p class="muted small">{len(c["secs"])} topics' + (' · UPSC level' if c['slug'] in BASIC else ' · Basic level' if c['slug'] in DEEPER else '') + '</p></a>'
             for c in STUDY['chapters'] if c['group'] == g) + '</div>'
     write('/study/', '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Study material | A2Z Prep</title>'
-          f'<link rel="canonical" href="{SITE}/study-material/"><meta name="robots" content="noindex,follow">'
+          f'<link rel="canonical" href="{SITE}/study-material/">'
           '<meta http-equiv="refresh" content="0; url=/study-material/#by-subject"></head>'
           '<body><p>Moved to <a href="/study-material/#by-subject">Study material</a>.</p></body></html>')
     PAGES.remove('/study/')
@@ -2694,7 +2694,7 @@ def build_reader():
             inner = ''
             for c, ss in groups:
                 inner += (f'<details class="bch"><summary><b>{e(chap_of[c]["title"])}</b> <span class="muted small">({len(ss)} topics)</span></summary><ol>'
-                          + ''.join(f'<li><a href="{x["url"]}?b={bslug}">{e(x["title"])}</a></li>' for x in ss) + '</ol></details>')
+                          + ''.join(f'<li><a href="{x["url"]}#b={bslug}">{e(x["title"])}</a></li>' for x in ss) + '</ol></details>')
             tocs += (f'<h3 style="margin-top:18px">{e(ptitle)}</h3>' if ptitle else '') + inner
         cov, pending = '', 0
         for x in exams:
@@ -2707,20 +2707,20 @@ def build_reader():
                     hs = WEB_COVER.get(x, {}).get(it) or mb.COVER.get(x, {}).get(it, []) or [h for h in _N4.auto(x, subj, it, STUDY['chapters']) if h in STUDY['by_head']]
                     missing = [h for h in hs if h not in STUDY['by_head']]
                     assert not missing, ('coverage heading not found', bslug, missing)
-                    links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs)
+                    links = '; '.join(f'<a href="{STUDY["by_head"][h]}#b={bslug}">{e(h)}</a>' for h in hs)
                     pending += 0 if links else 1
                     if hs and PLAN.setdefault(x, {'book': bslug, 'subj': {}})['book'] == bslug:
                         wm = re.findall(r'\((\d+)\)', it)
-                        PLAN[x]['subj'].setdefault(subj, []).append({'t': it, 'w': int(wm[-1]) if wm else 0, 'l': [[h, f'{STUDY["by_head"][h]}?b={bslug}'] for h in hs]})
+                        PLAN[x]['subj'].setdefault(subj, []).append({'t': it, 'w': int(wm[-1]) if wm else 0, 'l': [[h, f'{STUDY["by_head"][h]}#b={bslug}'] for h in hs]})
                     rows += f'<tr><td>{e(it)}</td><td>{links or "<span class=muted>Being written: coming soon</span>"}</td></tr>'
             cov += f'<h3 style="margin-top:16px">{e(SHORT[x])}</h3><div class="tw"><table class="cov"><thead><tr><th>Official syllabus point</th><th>Read it here</th></tr></thead><tbody>{rows}</tbody></table></div>'
         n = len(seq[bslug])
-        guides = f'<a class="btn ghost" href="/tools/study-planner/?exam={exams[0]}">Make a study timetable</a>' + ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
+        guides = f'<a class="btn ghost" href="/tools/study-planner/#exam={exams[0]}">Make a study timetable</a>' + ''.join(f'<a class="btn ghost" href="/{SLUG[x]}/">{SHORT[x]} exam guide</a><a class="btn ghost" href="{prac_url(x)}">{SHORT[x]} practice</a>' for x in exams)
         body = (f"<section><div class=\"wrap stack\" style=\"max-width:900px\"><div><p class=\"eyebrow\">Free study material · read online</p><h1>{e(btitle)} Study Material</h1>" +
                 (f"<p class=\"lead\">Complete theory for every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus, in {n} short topics you can read one after another. " if not pending else
                  f"<p class=\"lead\">Being written part by part, to cover every point of the official {e(WEB_SCOPE.get(bslug) or ' and '.join(SHORT[x] for x in exams))} syllabus. Ready now: {e('; '.join(p for p, _ in toc[bslug]))} ({n} topics). The syllabus table below shows what is covered and what is coming. ") +
                 f"Each topic has the rules, examples and the common traps. Practise each topic on the website the same day.</p>"
-                f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}?b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
+                f"<div class=\"btns\"><a class=\"btn\" href=\"{seq[bslug][0]}#b={bslug}\" data-start=\"{bslug}\">Start reading</a>{guides}</div></div>"
                 f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
                 f"<div class=\"panel\"><h2>Official syllabus: where each point is covered</h2>{cov}</div>{_pyq_panel(bslug)}</div></section>")
         write(f'/study-material/{bslug}/', page(f'/study-material/{bslug}/', f'{btitle} Study Material: Free, Read Online | A2Z Prep',
@@ -3679,7 +3679,7 @@ def build_app_pages():
     body = f'''<section><div class="wrap stack" style="max-width:720px">
 <div><h1>Delete Your A2Z Prep Account</h1><p class="lead">You can delete your A2Z Prep account and all the data linked to it at any time.</p></div>
 <div class="panel" id="delacct"><h2>Delete my account</h2>
-<div id="da-out"><p style="margin-top:8px">Sign in with the Google account you used for A2Z Prep, then come back to this page.</p><p style="margin-top:10px"><a class="btn" href="/login/?next=/delete-account/">Sign in to delete</a></p></div>
+<div id="da-out"><p style="margin-top:8px">Sign in with the Google account you used for A2Z Prep, then come back to this page.</p><p style="margin-top:10px"><a class="btn" href="/login/#next=/delete-account/">Sign in to delete</a></p></div>
 <div id="da-in" hidden><p style="margin-top:8px">Signed in as <b id="da-email"></b>.</p>
 <p style="margin-top:8px">Deleting your account removes, straight away and for good:</p><ul class="clean" style="margin-top:6px"><li>your account (name, email address and profile picture link)</li><li>your saved progress in your account (mock scores and history, practice levels, study plan, quiz streak)</li><li>the activity log of pages you opened and tests you finished</li></ul>
 <p style="margin-top:8px">This cannot be undone. You can keep using A2Z Prep without an account.</p>
@@ -4808,7 +4808,7 @@ def build_events():
             path = f'/{SLUG[k]}/{kind}-{yr}/'
             if True:  # merged (Dec 2026): stage pages or the exam's tracker cover this; forward visitors and search engines there
                 to = news_url(k, kind) if k in NEWS else f'/{SLUG[k]}/{UPD_SLUG}/'
-                write(path, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{SHORT[k]} {label} {yr}</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>Moved: <a href="{to}">{SHORT[k]} {label} {yr}</a></p></body></html>')
+                write(path, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{SHORT[k]} {label} {yr}</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={to}"></head><body><p>Moved: <a href="{to}">{SHORT[k]} {label} {yr}</a></p></body></html>')
                 EVT_PAGES.setdefault(k, []).append((to, f'{label} {yr}'))
                 continue
             EVT_PAGES.setdefault(k, []).append((path, f'{label} {yr}'))
@@ -4867,7 +4867,7 @@ def build_events():
                          + P('कैसे देखें', '<ol class="clean">' + ''.join(f'<li>{x}</li>' for x in hhow) + '</ol>')
                          + (P('आधिकारिक लिंक', f'<ul class="clean">{off}</ul><p class="small muted">तारीखें हमेशा आधिकारिक वेबसाइट पर जाँचें।</p>') if off else '')
                          + P('सभी अपडेट', f'<p><a href="/hi/{SLUG[k]}/">{e(name)} हिंदी गाइड</a> · <a href="{path}">English page</a></p>') + '</div></section>')
-                write(hp + 'index.html', f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>{name} {hl} {yr}</title><link rel="canonical" href="{SITE}/hi/{SLUG[k]}/"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/hi/{SLUG[k]}/"></head><body><p><a href="/hi/{SLUG[k]}/">{name}</a></p></body></html>')
+                write(hp + 'index.html', f'<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>{name} {hl} {yr}</title><link rel="canonical" href="{SITE}/hi/{SLUG[k]}/"><meta http-equiv="refresh" content="0;url=/hi/{SLUG[k]}/"></head><body><p><a href="/hi/{SLUG[k]}/">{name}</a></p></body></html>')
                 continue
                 write(hp, page(hp, f'{name} {hl} {yr}: स्थिति, तारीख और कैसे देखें | A2Z Prep', f'{name} {hl} {yr}: आधिकारिक नोटिस के अनुसार ताज़ा स्थिति, कैसे देखें और आधिकारिक लिंक।', hbody,
                                crumbs=[('/hi/', 'हिंदी'), (f'/hi/{SLUG[k]}/', name), (hp, f'{hl} {yr}')]))
@@ -4914,7 +4914,7 @@ def build_mocks():
         if m['sectional']:
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
-                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'lang': m.get('lang'), 'plan': f"/tools/study-planner/?exam={m['code']}" if m['code'] in PLAN else None}
+                'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'lang': m.get('lang'), 'plan': f"/tools/study-planner/#exam={m['code']}" if m['code'] in PLAN else None}
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
         def mk(v): return ('%g' % round(v, 2))
@@ -5039,7 +5039,7 @@ def build_short_tests():
             out.append(d)
         data = {'id': t['slug'], 'title': t['title'], 'mins': t['mins'], 'sectional': False,
                 'sections': [{'name': 'Questions', 'marks': 1, 'neg': 0, 'mins': None, 'qs': out}], 'passages': [],
-                'qual': None, 'book': BOOKS.get(k), 'skip': None, 'code': k, 'lang': None, 'plan': f"/tools/study-planner/?exam={k}" if k in PLAN else None}
+                'qual': None, 'book': BOOKS.get(k), 'skip': None, 'code': k, 'lang': None, 'plan': f"/tools/study-planner/#exam={k}" if k in PLAN else None}
         open(os.path.join(ROOT, 'assets', 'mocks', t['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         kind = SHORT_TYPES[t['type']][1]
         path = f'/mock-tests/{t["slug"]}/'
@@ -5085,7 +5085,7 @@ def build_kids():
                 f'<a style="{st};background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text={msg}">WhatsApp</a>'
                 f'<a style="{st};background:#229ed9;color:#fff" target="_blank" rel="noopener" href="{tg}">Telegram</a>'
                 f'<p style="margin:12px 0 6px">Want more games on this topic? Send us a request and we aim to add it within 24 hours.</p>'
-                f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" href="/request/?from={urllib.parse.quote(path)}&amp;need={need}">Request more games</a>'
+                f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" href="/request/#from={urllib.parse.quote(path)}&amp;need={need}">Request more games</a>'
                 f'<a style="{st};background:#fff;color:#2b3a8c;border:1px solid #c9cde0" target="_blank" rel="noopener" href="{IG_URL}">Message @a2zprep.in</a></section>')
     def about(path, h):
         """A short, readable description of the game for parents, teachers and search engines (the game itself is interactive)."""

@@ -173,7 +173,7 @@
     function draw(){var q=inp.value;res=find(q).slice(0,full?40:8);sel=-1;
       if(!q.trim()){ul.innerHTML='';close();return}
       ul.innerHTML=res.length?res.map(function(x,i){return '<li role="option" id="'+ul.id+'-'+i+'"><a href="'+x.u+'"><b>'+esc(x.t)+'</b><span>'+esc(x.k)+'</span></a></li>'}).join('')+(full?'':'<li class="sall"><a href="/search/?q='+encodeURIComponent(q)+'">See all results</a></li>')
-        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET". Not on A2Z Prep yet? <a href="/request/?need='+encodeURIComponent(q)+'">Ask us to add it</a></li>';
+        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET". Not on A2Z Prep yet? <a href="/request/#need='+encodeURIComponent(q)+'">Ask us to add it</a></li>';
       ul.hidden=false;inp.setAttribute('aria-expanded','true')}
     function hi(){[].slice.call(ul.querySelectorAll('li[role=option]')).forEach(function(li,i){li.classList.toggle('on',i===sel);if(i===sel)inp.setAttribute('aria-activedescendant',li.id)})}
     inp.addEventListener('focus',function(){load().then(function(){if(inp.value)draw()})});
@@ -225,23 +225,23 @@
   var r=document.querySelector('.reader[data-books]');
   if(r){
     var rt=r.querySelector('.rtoc details'); if(rt&&window.innerWidth<900) rt.removeAttribute('open');
-    var b=new URLSearchParams(location.search).get('b'),d={};
+    var b=(location.hash.match(/^#b=([\w-]+)/)||[])[1]||new URLSearchParams(location.search).get('b'),d={};
     try{d=JSON.parse(r.getAttribute('data-books'))}catch(e){}
     var x=b&&d[b];
     if(x){
       var esc=function(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML};
       var bar=r.querySelector('.bookbar');bar.hidden=false;
       bar.innerHTML='Reading the <a href="/study-material/'+b+'/">'+esc(x[0])+' study material</a> · topic '+x[5]+' of '+x[6];
-      var h=x[1]?'<a class="pv" href="'+x[1]+'?b='+b+'"><span>Previous</span>'+esc(x[2])+'</a>':'<a class="pv" href="/study-material/'+b+'/"><span>Back to</span>Contents</a>';
-      h+=x[3]?'<a class="nx" href="'+x[3]+'?b='+b+'"><span>Next</span>'+esc(x[4])+'</a>':'<a class="nx" href="/study-material/'+b+'/"><span>Finished</span>Back to contents</a>';
+      var h=x[1]?'<a class="pv" href="'+x[1]+'#b='+b+'"><span>Previous</span>'+esc(x[2])+'</a>':'<a class="pv" href="/study-material/'+b+'/"><span>Back to</span>Contents</a>';
+      h+=x[3]?'<a class="nx" href="'+x[3]+'#b='+b+'"><span>Next</span>'+esc(x[4])+'</a>':'<a class="nx" href="/study-material/'+b+'/"><span>Finished</span>Back to contents</a>';
       r.querySelector('.pn').innerHTML=h;
-      r.querySelectorAll('.rtoc ol a').forEach(function(a){a.setAttribute('href',a.getAttribute('href')+'?b='+b)});
+      r.querySelectorAll('.rtoc ol a').forEach(function(a){var u=a.getAttribute('href');if(u.indexOf('#')<0)a.setAttribute('href',u+'#b='+b)});
       try{localStorage.setItem('a2z-last-'+b,location.pathname)}catch(e){}
     }
   }
   var s=document.querySelector('[data-start]');
   if(s){var bk=s.getAttribute('data-start'),p=null;try{p=localStorage.getItem('a2z-last-'+bk)}catch(e){}
-    if(p){var a=document.createElement('a');a.className='btn';a.href=p+'?b='+bk;a.textContent='Continue where you left off';s.parentNode.insertBefore(a,s);s.className='btn ghost'}}
+    if(p){var a=document.createElement('a');a.className='btn';a.href=p+'#b='+bk;a.textContent='Continue where you left off';s.parentNode.insertBefore(a,s);s.className='btn ghost'}}
 })();
 
 /* Daily quiz: 10 questions a day, same for everyone (India date), streak kept in this browser */
@@ -298,7 +298,7 @@
 /* Request page: builds a message and opens an Instagram DM (Instagram cannot pre-fill text, so we copy it first) */
 (function(){
   var f=document.getElementById('rq');if(!f)return;
-  var sp=new URLSearchParams(location.search),need=sp.get('need'),from=sp.get('from');
+  var sp=new URLSearchParams(location.search);if(!sp.get('need')&&!sp.get('from')&&location.hash.length>1)sp=new URLSearchParams(location.hash.slice(1));var need=sp.get('need'),from=sp.get('from');
   if(need)f.querySelector('#rq-other').value=need.slice(0,80);
   if(from&&/^\/[\w\-\/]*$/.test(from))f.querySelector('#rq-page').value='https://www.a2zprep.in'+from;
   var msg=function(){
@@ -400,7 +400,7 @@
     else if(cur==='national')html='Showing national exams only. For state exams like Kerala PSC, TNPSC or BPSC, choose your state, or All India, from the list.';
     else if(n&&here)html='Showing '+esc(cur)+(box&&!natOn?' exams.':' exams first, then national exams.')+clr;
     else if(n)html='There are no '+esc(cur)+' exams on this page yet, so national exams are shown.'+clr;
-    else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/?need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
+    else html='We do not cover any '+esc(cur)+' exams yet, so national exams are shown. <a href="/request/#need='+encodeURIComponent(cur+' state exams')+'">Ask us to add them</a>.'+clr;
     bars.forEach(function(b){b.querySelector('select').value=cur;var m=b.querySelector('.stmsg');m.innerHTML=pre+html;
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
     setTimeout(function(){busy=false;try{document.dispatchEvent(new Event('a2z-state'))}catch(e){}},0);
