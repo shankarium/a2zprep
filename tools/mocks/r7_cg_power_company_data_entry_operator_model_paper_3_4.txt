@@ -1,25 +1,26 @@
 # CG Power Company Data Entry Operator Model Paper 3: Reasoning (3)
 
-Q: Q is the son of R. R is the daughter of T. T is the husband of S. How is S related to Q?
-A) Mother
-B) Sister
+Q: A is the husband of B. C is the only son of B. D is C's sister. E is A's mother. How is E related to D?
+A) Sister
+B) Mother
 C) Grandmother
 D) Aunt
 ANS: C
-EXP: S is the mother of R, and R is the mother of Q. So S is the grandmother.
+EXP: A and B are a couple; C and D are their children. E is A's mother, so E is D's paternal grandmother.
 
-Q: In a certain code, BRIDGE is written as CQJCHD. How will MUSIC be written in that code?
-A) NVTJD
-B) LVRJB
-C) NTTHD
-D) LTRHB
-ANS: C
-EXP: In this code the letters move 1 forward and 1 back in turn. So MUSIC becomes NTTHD.
-
-Q: Which number will replace the question mark? 64, 32, 32, 48, 96, ?
-A) 238
-B) 240
-C) 244
-D) 246
+Q: In a code, each letter is replaced by its position in the reversed alphabet (Z = 1, Y = 2, ..., A = 26). What is the code for GOLD?
+A) 20-12-14-23
+B) 20-12-15-23
+C) 19-12-15-23
+D) 7-15-12-4
 ANS: B
-EXP: Here the terms are multiplied by 0.5, 1, 1.5, 2, 2.5. So the missing number is 240.
+EXP: Reversed position = 27 − normal position. G = 7 → 20, O = 15 → 12, L = 12 → 15, D = 4 → 23. So GOLD is 20-12-15-23. (7-15-12-4 uses the normal positions.)
+
+Q: Select the term that will come next in the series.
+A2, C4, E8, G16, ?
+A) H32
+B) H18
+C) I24
+D) I32
+ANS: D
+EXP: The letters skip one letter each time (A, C, E, G, I) and the numbers double (2, 4, 8, 16, 32). So the next term is I32.
