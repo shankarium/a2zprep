@@ -43,7 +43,7 @@ RA = [('ra_1', 'gs-1', 'General Studies I: History, Economics and Sociology', 'h
 
 
 def _sets(L, three): return [y for f, psl, nm, about in L for y in ([(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for j in (1, 2, 3)] if three(f) else [(f, psl, nm, about, 0)])]
-SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: False), 'RAS': _sets(RA, lambda f: False)}
+SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: False), 'RAS': _sets(RA, lambda f: True)}
 SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce', 'UPPCS': 'uppsc-pcs', 'RAS': 'rpsc-ras'}
 def hub(k): return f'/{SLUG_OF[k]}/{SUB}/'
 def rows(f): return [l.split('|') for l in open(os.path.join(D, f + '.txt'), encoding='utf-8').read().strip().split('\n')]
@@ -80,16 +80,16 @@ def body_of(k, f):
     h = lambda t, s: f'<h2 style="margin-top:26px">{t}</h2><p class="small muted">{s}</p>'
     p4 = f.startswith('mp_4')
     para = lambda t: f'<p style="margin-top:8px">{e(t)}</p>'
-    if re.fullmatch('up_[1-6]', f):
+    if re.fullmatch('up_[1-6](_[23])?', f):
         for t, nm, mk, w, how in (('S', 'Section A', 8, 125, 'Answers here are kept a little shorter than the limit.'), ('L', 'Section B', 12, 200, 'The model gives an outline; write it in full sentences.')):
             out += h(nm, f'{len(g(t))} questions, {mk} marks each. Limit: {w} words. {how}')
             for r in g(t): n += 1; out += card(n, r[1], f'{mk} marks, {w} words', para(r[2]) if t == 'S' else outline(*r[2:5]), show='Show model answer' if t == 'S' else 'Show answer outline')
-    elif re.fullmatch('ra_[1-3]', f):
+    elif re.fullmatch('ra_[1-3](_[23])?', f):
         for r in R:
             if r[0] == 'H': out += h(e(r[1]), e(r[2]) + '. Limits: 50 words for 5 marks and 150 words for 10 marks.')
             elif r[0] == 'S': n += 1; out += card(n, r[1], '5 marks, 50 words', para(r[2]))
             else: n += 1; out += card(n, r[1], '10 marks, 150 words', outline(*r[2:5]), show='Show answer outline')
-    elif '_gh' in f or f == 'ra_4':   # a full Hindi paper: H section, K question, N essay outline, P passage
+    elif '_gh' in f or f.startswith('ra_4'):   # a full Hindi paper: H section, K question, N essay outline, P passage
         box = lambda t: '<div style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:12px">' + ''.join(f'<p style="margin:4px 0">{e(x)}</p>' for x in t.split('~')) + '</div>'
         hi = True
         for r in R:
@@ -128,7 +128,7 @@ def body_of(k, f):
             n += 1; T = [x.split(';') for x in r[2].split('~')]
             tb = '<div class="tw"><table><thead><tr>' + ''.join(f'<th>{e(c)}</th>' for c in T[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in x) + '</tr>' for x in T[1:]) + '</tbody></table></div>'
             out += card(n, r[1], '36 marks', ''.join(f'<p style="margin-top:8px">{e(x)}</p>' for x in r[4].split(' // ')), extra=tb + f'<p>{e(r[3])}</p>', show='Show working')
-    elif f in ('br_ess', 'up_es'):
+    elif f[:5] in ('br_es', 'up_es'):
         br = f == 'br_ess'
         for sec, note in ((('I', 'Thought and values'), ('II', 'Society, science and the world'), ('III', 'Proverbs and sayings')) if br else (('I', 'Literature, culture and politics'), ('II', 'Science, resources and economy'), ('III', 'National and world issues'))):
             out += h(f'Section {sec}: {note}', 'Choose 1. 100 marks, about 700 to 800 words.' if br else 'Choose 1. 50 marks, up to about 700 words.')
@@ -176,8 +176,8 @@ def build(G):
         for i, (f, psl, nm, about, st) in enumerate(L):
             n, b = body_of(k, f); path = f'{H}{psl}/'; ns = nm + (f', Set {st}' if st else '')
             full = ' It has as many questions as one part of the real paper.' if k == 'MPPSC' and '_h' not in f and '_gh' not in f else ' It follows the full 200-mark paper, section by section.' if f.startswith('mp_gh') else ' It is one full 100-mark paper.' if f.startswith('br_gh') else ''
-            if re.fullmatch('up_[1-6]|ra_[1-3]', f): full = ' It has as many questions as one real paper.'
-            if f == 'up_gh': full = ' It is one full 150-mark paper.'
+            if re.fullmatch('(up_[1-6]|ra_[1-3])(_[23])?', f): full = ' It has as many questions as one real paper.'
+            if f.startswith('up_gh'): full = ' It is one full 150-mark paper.'
             if k == 'BPSC' and '_gh' not in f: full = ' That is enough for about three practice papers.'
             if st:   # one line for a part, with its three sets
                 if st == 1: cards += f'<li><b>{e(nm)}</b><br><span class="small">{e(about[0].upper() + about[1:])}</span><br><span class="small">'
@@ -186,9 +186,9 @@ def build(G):
                 cards += f'<li><a href="{path}"><b>{e(nm)}</b></a> <span class="muted small">({n})</span><br><span class="small">{e(about[0].upper() + about[1:])}</span></li>'
             pv, nx = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
             nav = '<div class="chnav" style="margin-top:20px">' + (f'<a href="{H}{pv[1]}/">← {e(pv[2] + (f", Set {pv[4]}" if pv[4] else ""))}</a>' if pv else '<span></span>') + (f'<a href="{H}{nx[1]}/">{e(nx[2] + (f", Set {nx[4]}" if nx[4] else ""))} →</a>' if nx else f'<a href="{H}">All papers →</a>') + '</div>'
-            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f[:5] in ('br_cu', 'br_sc', 'br_po', 'br_ge', 'mp_2a', 'mp_2b', 'mp_3a', 'mp_3b', 'up_2', 'up_3', 'up_5', 'up_6', 'ra_1', 'ra_3') else ''
+            fresh = '<p class="small"><b>Before you use these answers:</b> news moves on. Facts here were written in December 2026; add the latest figures and events.</p>' if f[:5].rstrip('_') in ('br_cu', 'br_sc', 'br_po', 'br_ge', 'mp_2a', 'mp_2b', 'mp_3a', 'mp_3b', 'up_2', 'up_3', 'up_5', 'up_6', 'ra_1', 'ra_3') else ''
             body = (f'<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">{e(sh)} mains · Answer writing</p><h1>{e(sh)} Mains {e(ns)}: Practice Questions with Model Answers</h1>'
-                    f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{SH if f.startswith('br_gh') else SH.replace('https://www.shiksha.com/exams/bpsc-exam-syllabus', 'https://oracleias.org/uppsc-general-hindi-paper-analysis/').replace('Shiksha', 'Oracle IAS') if f == 'up_gh' else SH2 if f in ('ra_1', 'ra_2', 'ra_3', 'ra_4') else ''}{b}{nav}'
+                    f'<p class="lead">{n} questions to answer in writing on {e(about)}.{full} Write first, then open the model answer.</p>{fresh}{src}{SH if f.startswith('br_gh') else SH.replace('https://www.shiksha.com/exams/bpsc-exam-syllabus', 'https://oracleias.org/uppsc-general-hindi-paper-analysis/').replace('Shiksha', 'Oracle IAS') if f.startswith('up_gh') else SH2 if f.startswith('ra_') else ''}{b}{nav}'
                     f'<p class="small" style="margin-top:14px"><a href="{H}">Pattern and how to practise</a> · <a href="{G["BOOKS"].get(k, "/study-material/")}">{e(sh)} study notes</a> · <a href="{G["prac_url"](k)}">Prelims questions</a></p></div></section>')
             write(path, page(path, f'{sh.replace(" State Service", "")} Mains {nm.split(": ")[-1]}{f" Set {st}" if st > 1 else ""}: {n} Questions, Model Answers | A2Z Prep', f'{f"Set {st}: " if st else ""}{n} original {sh} mains questions on {about}, with model answers and outlines within the word limit. Free.', body, crumbs=cr + [(H, 'Mains answer writing'), (path, ns)], nav=f'/{sl}/'))
         pat = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PAT[k])
