@@ -5982,6 +5982,12 @@ BOARDPICK = ('<div class="bpick"><a href="/school/class-10/#maths"><b>CBSE (NCER
 
 
 
+PP_JS = """<script>(function(){var t=document.getElementById('pp-timer'),l=document.getElementById('pp-left'),a=document.getElementById('pp-all'),iv;
+t.addEventListener('click',function(){if(iv){clearInterval(iv);iv=null;t.textContent='Restart timer';return}var end=Date.now()+(+t.dataset.mins)*60000;t.textContent='Stop timer';
+iv=setInterval(function(){var s=Math.max(0,Math.round((end-Date.now())/1000));l.textContent='Time left: '+Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+(s%60)+'s';if(!s){clearInterval(iv);iv=null;l.textContent='Time is up. Put your pen down and check your answers.'}},1000)});
+a.addEventListener('click',function(){var ds=document.querySelectorAll('details.bq-a'),open=a.dataset.o!=='1';ds.forEach(function(x){x.open=open});a.dataset.o=open?'1':'0';a.textContent=open?'Hide all answers':'Show all answers'})})();</script>"""
+
+
 def build_senior():
     """Class 11 and 12 science (Plus One / Plus Two): revision notes and exam-style questions per chapter."""
     import sys as _s
@@ -5996,6 +6002,35 @@ def build_senior():
     ver = hashlib.md5(b''.join(open(os.path.join(SD, f), 'rb').read() for f in jsf)).hexdigest()[:8]
     DATA = SN.load()
     PLUS = {11: 'Plus One', 12: 'Plus Two'}
+    import senpapers
+    SP_ = senpapers.papers(DATA, SN, 3)
+    SPL = {}
+    for P_ in SP_:
+        SPL.setdefault((P_['cls'], P_['sub']), []).append((f'/school/class-{P_["cls"]}/{P_["sub"]}/{P_["slug"]}/', f'Class {P_["cls"]} {P_["name"]} Model Paper {P_["no"]}'))
+    for P_ in SP_:
+        c_, k_, qh_ = P_['cls'], 0, ''
+        MP = f'/school/class-{c_}/{P_["sub"]}/{P_["slug"]}/'; tt = f'Class {c_} {P_["name"]} Model Paper {P_["no"]}'
+        for S_ in P_['secs']:
+            qh_ += f'<h2 class="sh">{e(S_["name"])}</h2><p class="muted">{e(S_["note"])}</p>'
+            for mk_, q_, opts_, ans_ in S_['qs']:
+                k_ += 1
+                oh_ = ('<ol class="bq-o" type="a">' + ''.join(f'<li>{o}</li>' for o in opts_) + '</ol>') if opts_ else ''
+                qh_ += (f'<div class="bq"><div class="bq-h"><span class="bq-n">Q{k_}</span><span class="bq-m">{mk_} mark{"s" if mk_ > 1 else ""}</span></div>'
+                        f'<div class="bq-q">{q_}</div>{oh_}<details class="bq-a"><summary>Show answer</summary><div>{ans_}</div></details></div>')
+        plan_ = ', '.join(f'{S_["name"]}: {S_["note"]}' for S_ in P_['secs'])
+        others_ = ''.join(f'<a class="chip" href="{u}">{e(t)}</a>' for u, t in SPL[(c_, P_['sub'])] if u != MP)
+        body = (f'<section><div class="wrap lesson-sec sub-science"><div class="chero"><div class="ch-n" aria-hidden="true"><small>Paper</small>{P_["no"]}</div><div class="ch-t">'
+                f'<p class="ch-e">Class {c_} ({PLUS[c_]}) · {e(P_["name"])}</p><h1>{e(tt)} with Answers</h1>'
+                f'<p class="ch-s">A full practice paper of {k_} questions on the whole NCERT syllabus, with answers.</p><p class="ch-m"><span>⏱ 3 hours</span><span>📝 {P_["marks"]} marks</span></p></div></div>'
+                f'<div class="panel"><h2>Before you start</h2><ul class="clean" style="margin-top:8px"><li>{e(plan_)}. All questions are compulsory.</li>'
+                f'<li>The questions are put together from our chapter question sets, spread over the syllabus. This is not a board paper. Board papers also have assertion–reason and case-based questions and some internal choice; see the sample paper on your board\'s website.</li></ul>'
+                '<div class="btns" style="margin-top:10px"><button type="button" class="btn" id="pp-timer" data-mins="180">Start 3h timer</button><button type="button" class="btn ghost" id="pp-all">Show all answers</button></div><p class="small muted" id="pp-left" aria-live="polite"></p></div>'
+                f'{qh_}' + (f'<div class="panel"><h2>More papers</h2><div class="chips" style="margin-top:8px">{others_}</div></div>' if others_ else '')
+                + f'<nav class="chnav"><a href="/school/class-{c_}/#{P_["sub"]}">← All {e(P_["name"])} chapters</a></nav>'
+                f'<div data-share="Free {e(tt)} with answers: https://www.a2zprep.in{MP}" data-lead="Share with your classmates."></div></div></section>'
+                + PP_JS)
+        write(MP, page(MP, f'{tt} with Answers ({P_["marks"]} Marks) | A2Z Prep', f'Free {tt}: {k_} questions for {P_["marks"]} marks on the whole syllabus, with answers. For CBSE and Kerala {PLUS[c_]} practice.', body,
+                       crumbs=[('/', 'Home'), ('/school/', 'School'), (f'/school/class-{c_}/', f'Class {c_}'), (MP, tt)], nav='/school/'))
     STREAMS12 = ('<h2 style="margin-bottom:8px">Choose your stream</h2><div class="clsgrid">'
                  '<div><h3>Class 12 Science</h3><a href="#physics">Physics →</a><a href="#chemistry">Chemistry →</a><a href="#maths">Maths →</a><a href="#biology">Biology →</a><a href="#computer-science-kerala">Computer Science →</a></div>'
                  '<div><h3>Class 12 Commerce</h3><a href="/school/class-12/commerce/accountancy/">Accountancy →</a><a href="/school/class-12/commerce/business-studies/">Business Studies →</a><a href="/school/class-12/commerce/economics/">Economics →</a><a href="/school/class-12/commerce/statistics/">Statistics →</a><a href="/school/class-12/commerce/basic-mathematics/">Basic Mathematics →</a><a href="/school/class-12/commerce/"><b>All Commerce notes and mock papers →</b></a></div></div>')
@@ -6006,7 +6041,7 @@ def build_senior():
         secs = ''
         for x in subs:
             rows = ''.join(f'<a href="{C}{x["sl"]}/{ch["sl"]}/"><span class="n">{ch["n"]}</span><b>{e(ch["t"])}</b><small>{"Full lesson, animation, practice · " if ch["sl"] in SR_LESSONS.get((c, x["sl"]), {}) else ""}{len(ch["qs"])} exam-style questions with answers</small></a>' for ch in x['chs'])
-            secs += f'<div><h2 id="{x["sl"]}">{e(x["name"])}</h2><p class="muted small">{e(x["note"])} · {len(x["chs"])} chapters</p><div class="chlist">{rows}</div></div>'
+            secs += f'<div><h2 id="{x["sl"]}">{e(x["name"])}</h2><p class="muted small">{e(x["note"])} · {len(x["chs"])} chapters</p><div class="chlist">{rows}</div>' + (f'<p style="margin-top:10px"><b>Full papers with answers:</b> ' + ' · '.join(f'<a href="{u}">{e(t)}</a>' for u, t in SPL[(c, x["sl"])]) + '</p>' if (c, x['sl']) in SPL else '') + '</div>'
         nq = sum(len(ch['qs']) for x in subs for ch in x['chs']); nch = sum(len(x['chs']) for x in subs)
         faqs = [(f'Is this for CBSE or Kerala {PLUS[c]}?', f'Both. Physics, Chemistry, Maths and Biology follow the NCERT Class {c} books, which CBSE and the Kerala Higher Secondary (DHSE) both use. Computer Science has two versions: the Kerala SCERT textbook and the CBSE Python course (code 083).'),
                 ('Are these real previous-year questions?', 'No. They are exam-style questions of the kinds asked in board exams (1-mark, short answer, derivation, numerical, case-based), with full answers. For real past papers, use your board’s official website.'),
@@ -6027,7 +6062,7 @@ def build_senior():
                 path = f'{C}{x["sl"]}/{ch["sl"]}/'
                 prv = chs[i - 1] if i else None; nxt = chs[i + 1] if i + 1 < len(chs) else None
                 nav_ = '<div class="chnav">' + (f'<a href="{C}{x["sl"]}/{prv["sl"]}/">← {prv["n"]}. {e(prv["t"])}</a>' if prv else '<span></span>') + (f'<a href="{C}{x["sl"]}/{nxt["sl"]}/">{nxt["n"]}. {e(nxt["t"])} →</a>' if nxt else f'<a href="{C}#{x["sl"]}">All {e(x["name"])} chapters →</a>') + '</div>'
-                inner, toc = SN.chapter_html(ch, x['code'])
+                inner, toc = SN.chapter_html(ch, x['code'], x['sl'])
                 LS = SR_LESSONS.get((c, x['sl']), {})
                 lesson_html, practice, scripts = '', '', ''
                 if ch['sl'] in LS:
