@@ -94,6 +94,9 @@ import deep as DEEP   # deeper sections for the top 30 exam pages, latest-update
 for _k in TCH.ORDER:
     _v = TCH.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'Teaching'; EXSUBJ[_k] = _v[3]
 G.update(TCH.GUIDE); S.update(TCH.SYL); UPD.update(TCH.UPD); Q.extend(TCH.QUESTIONS); UPC.extend(TCH.UPC); AWAIT.extend(TCH.AWAIT)
+# Round 4 (tools/pool/new/r4_share.py): shared and new questions that bring thin practice sections up to 3x the real paper
+_r4 = os.path.join(TOOLS, 'pool', 'new', 'r4.json')
+if os.path.exists(_r4): Q.extend(json.load(open(_r4, encoding='utf-8')))
 for _k, _v in EM.JOB_NEW.items():
     ORDER.insert(ORDER.index(_v['order_after']) + 1, _k); SLUG[_k] = _v['slug']; SHORT[_k] = _v['short']; BODY[_k] = 'SSC'; EXSUBJ[_k] = list(_v['exsubj'])
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
@@ -144,7 +147,8 @@ AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH
 WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
 WEBBOOK_OF.update(EM.WEBBOOK_OF_NEW)
-import notes_x3 as _N3
+import notes_x3 as _N3, notes_x4 as _N4
+WEBBOOK_OF.update(_N4.WEBBOOK_OF)
 WEBBOOK_OF.update(_N3.WEBBOOK_OF)
 BOOKS = {k: f'/study-material/{v}/' for k, v in WEBBOOK_OF.items()}
 BOOKVOLS = {}
@@ -2409,10 +2413,10 @@ READER += EM.READER_NEW
 WEBBOOKS += EM.WEBBOOKS_NEW
 WEB_PARTS.update(EM.WEB_PARTS_NEW)
 WEB_SCOPE.update(EM.WEB_SCOPE_NEW)
-READER += _N3.READER
-WEBBOOKS += _N3.WEBBOOKS
-WEB_PARTS.update(_N3.WEB_PARTS)
-WEB_SCOPE.update(_N3.WEB_SCOPE)
+READER += _N3.READER + _N4.READER
+WEBBOOKS += _N3.WEBBOOKS + _N4.WEBBOOKS
+WEB_PARTS.update(_N3.WEB_PARTS); WEB_PARTS.update(_N4.WEB_PARTS)
+WEB_SCOPE.update(_N3.WEB_SCOPE); WEB_SCOPE.update(_N4.WEB_SCOPE)
 WEB_COVER.update(EM.WEB_COVER_NEW)
 WEB_COVER.update(_N3.WEB_COVER)
 WEB_SCOPE['cuet-pg'] = 'CUET PG papers COQP11 (General), COQP12 (Management), LAQP01 (English), COQP08 (Commerce), SCQP19 (Mathematics) and SCQP09 (Computer Science)'
@@ -2683,7 +2687,7 @@ def build_reader():
                     continue
                 rows += f'<tr class="sub"><th colspan="2">{e(subj)}</th></tr>'
                 for it in items:
-                    hs = WEB_COVER.get(x, {}).get(it) or mb.COVER.get(x, {}).get(it, [])
+                    hs = WEB_COVER.get(x, {}).get(it) or mb.COVER.get(x, {}).get(it, []) or [h for h in _N4.auto(x, subj, it, STUDY['chapters']) if h in STUDY['by_head']]
                     missing = [h for h in hs if h not in STUDY['by_head']]
                     assert not missing, ('coverage heading not found', bslug, missing)
                     links = '; '.join(f'<a href="{STUDY["by_head"][h]}?b={bslug}">{e(h)}</a>' for h in hs)
@@ -2809,7 +2813,7 @@ def build_practice():
                     + (f', plus {n_sh} general studies questions that are shared with the other state civil services pages and marked as shared below.' if n_sh else '.')
                     + ' Each has a solution.')
         else:
-            lead = f'{len(qs)} original questions written only for {e(SHORT[k])}, following its official syllabus and the question types of its previous papers. Each has a step-by-step solution, a shortcut and the common trap.'
+            lead = f'{len(qs)} original questions for {e(SHORT[k])}, chosen to follow its official syllabus. Each has a worked solution. Questions on common topics also appear on our pages for other exams with the same syllabus.'
         body = f'''<section><div class="wrap">
 <p class="eyebrow">{e(SHORT[k])} practice</p>
 <h1>{e(SHORT[k])} Practice Questions with Solutions</h1>
@@ -4424,10 +4428,11 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
                 f'The questions come from A2Z Prep\'s own original question bank, chosen section by section to match the {SHORT[_c]} syllabus. This is a model paper, not a previous-year paper.',
         qual=None))
 # Round-3 model papers (tools/pool/new/r3_build.py): full papers for exams whose bodies do not publish past papers
-_r3 = os.path.join(TOOLS, 'mocks', 'r3_models.json')
-for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
-    MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None,
-                             sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + _MPNOTE, **({'marking': _b['marking']} if _b['marking'] else {})))
+for _f in ('r3_models.json', 'r4_models.json'):
+    _r3 = os.path.join(TOOLS, 'mocks', _f)
+    for _b in (json.load(open(_r3, encoding='utf-8')) if os.path.exists(_r3) else []):
+        MODEL_PAPERS.append(dict(slug=_b['slug'], code=_b['code'], title=_b['title'], mins=_b['mins'], sectional=_b['sectional'], model=True, alt=True, qual=None, r4=_f[1] == '4',
+                                 sections=[tuple(_x) for _x in _b['sections']], setting=_b['setting'] + ' ' + _MPNOTE, **({'marking': _b['marking']} if _b['marking'] else {})))
 MOCKS += TCH.MOCKS
 MOCKS += FIN.MOCKS
 MOCKS += EM.MOCKS_NEW
@@ -5141,7 +5146,7 @@ def build_model_papers():
         more = ''.join(f'<a class="chip" href="/mock-tests/{x["slug"]}/">{e(x["title"])}</a>' for x in others)
         body = (f'<section><div class="wrap stack" style="max-width:860px"><div><p class="eyebrow">Model paper with answers · {e(SHORT[k])}</p><h1>{e(m["title"])}</h1>'
                 f'<p class="lead">{n} questions · {"%g" % maxm} marks · {m["mins"]} minutes. Every question has its answer and a worked explanation. Tap an option to check it.</p>'
-                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_MPNOTE)}</b> {e(SHORT[k])} does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level.</p>'
+                f'<p class="mpnote small" style="margin-top:6px"><b>{e(_MPNOTE)}</b> {"We wrote this full paper for extra practice, on the sections, marks and time of the real exam." if m.get("r4") else e(SHORT[k]) + " does not publish its past papers openly, so we wrote this full paper to the same sections, number of questions, marks and level."}</p>'
                 f'<div class="btns" style="margin-top:12px"><a class="btn alt" href="/mock-tests/{slug}/">Take it as a timed test</a><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus and pattern</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div></div>'
                 f'<nav class="ctoc ljtoc" aria-label="Sections">{toc}<a href="#key">Answer key</a></nav>'
                 + parts +
