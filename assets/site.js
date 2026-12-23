@@ -625,3 +625,13 @@ function up(){var m=n.scrollWidth-n.clientWidth;w.classList.toggle('more-r',m>4&
 n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);up();setTimeout(up,400)})})();
 /* Practice pages: long topics show 10 questions first; one tap shows the rest */
 (function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.morebtn');if(!b)return;var s=document.getElementById(b.getAttribute('data-st'));if(s){s.classList.remove('cap');b.remove()}})})();
+/* Header: slides away while scrolling down so the page has room, comes back on any scroll up; always shown near the top and while anything in it has focus (search box, menu by keyboard) */
+(function(){var hd=document.querySelector('header.site'),R=document.documentElement;if(!hd||!window.requestAnimationFrame)return;
+var last=Math.max(0,window.pageYOffset||0),acc=0,tick=false,off=false;
+function set(h){if(h===off)return;off=h;hd.classList.toggle('tuck',h);R.classList.toggle('hd-tuck',h)}
+function busy(){var a=document.activeElement;return !!(a&&a!==document.body&&hd.contains(a))}
+function run(){tick=false;var max=Math.max(0,R.scrollHeight-window.innerHeight),y=Math.min(max,Math.max(0,window.pageYOffset||0)),d=y-last;last=y;
+if(y<=hd.offsetHeight||busy()){acc=0;set(false);return}
+if(d*acc<0)acc=0;acc+=d;if(acc>12)set(true);else if(acc<-12)set(false)}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+hd.addEventListener('focusin',function(){acc=0;set(false)})})();
