@@ -1,309 +1,52 @@
 # MAHATRANSCO Assistant Engineer (Transmission) Model Paper 2: Reasoning (40)
 
-Q: Each of the 50 students in a class studies at least one of French, German and Spanish. 25 study French, 20 study German and 22 study Spanish. 8 study both French and German, 7 study both French and Spanish, and 6 study both German and Spanish. How many students study exactly one of the three languages?
-A) 33
-B) 37
-C) 41
-D) 46
-ANS: B
-EXP: By inclusion–exclusion, 50 = 25 + 20 + 22 − 8 − 7 − 6 + x, so x (all three) = 4. Only French = 25 − 8 − 7 + 4 = 14; only German = 20 − 8 − 6 + 4 = 10; only Spanish = 22 − 7 − 6 + 4 = 13. Exactly one = 14 + 10 + 13 = 37. (Check: exactly two = 4 + 3 + 2 = 9, and 37 + 9 + 4 = 50.)
+Q: Six friends P, Q, R, S, T and U sit around a round table, all facing the centre. P sits opposite S. Q sits immediately to the right of P. R sits opposite Q. U is not next to S. Who sits immediately to the left of P?
+A) R
+B) T
+C) Q
+D) U
+ANS: D
+EXP: Place P, then S directly opposite. Q is next to P on P's right, and R is opposite Q, so R is next to S. The two empty seats are: one between Q and S, and one between R and P. U cannot be next to S, so U takes the seat between R and P, and T sits between Q and S. P's two neighbours are Q (right) and U (left). So U is immediately to the left of P.
 
-Q: Statement: Should mobile phones be banned in school classrooms?
-Arguments: I. Yes, they distract students during lessons. II. No, almost every student owns a mobile phone.
-A) Only argument II is strong
-B) Only argument I is strong
-C) Neither argument I nor II is strong
-D) Both arguments I and II are strong
-ANS: B
-EXP: Argument I gives a relevant reason linked to learning. Argument II only states a fact about ownership and does not show why phones should be allowed in class, so it is weak.
-
-Q: Find the odd one out: 43, 19, 59, 51, 31
-A) 31
-B) 43
-C) 51
-D) 59
+Q: Which of the following groups can be shown by three circles, where the smallest lies completely inside the second and the second lies completely inside the largest?
+A) Constables, Women, Graduates
+B) Rivers, Ganga, Yamuna
+C) Lucknow, Uttar Pradesh, India
+D) Doctors, Women, Mothers
 ANS: C
-EXP: The others are prime numbers.
+EXP: Lucknow is a part of Uttar Pradesh, which is a part of India: three nested circles. Constables, women and graduates overlap partly. Ganga and Yamuna are both rivers but separate from each other. Mothers lie inside women, but doctors only overlap them.
 
 Q: Statements: “Only a few digital payments are recurring payments. All recurring payments are scheduled payments.” Conclusions: I. Some digital payments are scheduled payments. II. All digital payments are scheduled payments. Which follows?
-A) Only I
-B) Only II
+A) Only II
+B) Only I
 C) Both I and II
 D) Neither I nor II
-ANS: A
+ANS: B
 EXP: “Only a few” guarantees that some digital payments are recurring and some are not recurring. Since all recurring payments are scheduled, those digital payments that are recurring are scheduled. It does not establish that all digital payments are scheduled. Watch out: Translate “only a few” into “some are” and “some are not”; do not convert it to “all”.
 
-Q: What is the smaller angle between the hands of a clock at 2:15?
-A) 12.5°
-B) 22.5°
-C) 27.5°
-D) 37.5°
+Q: If R means ÷, P means ×, Q means + and S means −, what is the value of 56 R 7 P 4 S 12?
+A) 17
+B) 20
+C) 24
+D) 29
 ANS: B
-EXP: Angle = |30 × 2 − 5.5 × 15| = 22.5°. The smaller angle is 22.5°.
-
-Q: In a group of 60 people, 35 like tea, 30 like coffee and 10 like neither. How many people like both tea and coffee?
-A) 5
-B) 10
-C) 15
-D) 20
-ANS: C
-EXP: People who like at least one drink = 60 − 10 = 50. Both = 35 + 30 − 50 = 15.
-
-Q: Arun is facing south-east. He turns 135° clockwise and then 45° anticlockwise. Which direction is he facing now?
-A) South
-B) West
-C) South-west
-D) North-west
-ANS: C
-EXP: Measure clockwise from north: south-east is 135°. Turning 135° clockwise gives 270°, which is west. Turning 45° anticlockwise from west gives 225°, which is south-west.
-
-Q: Find the next group of letters: WNI, BPM, GRQ, LTU, ?
-A) RVY
-B) QVX
-C) QWY
-D) QVY
-ANS: D
-EXP: The first letters move by +5, the second by +2 and the third by +4. The next group is QVY.
-
-Q: Pointing to a man, Riya says, "He is the son of the only son of my paternal grandfather." How is the man related to Riya?
-A) Uncle
-B) Father
-C) Brother
-D) Cousin
-ANS: C
-EXP: The only son of Riya's paternal grandfather is Riya's father. The son of Riya's father is Riya's brother.
+EXP: 56 ÷ 7 × 4 − 12 = 8 × 4 − 12 = 20.
 
 Q: The 3rd of a month is a Thursday. What day of the week is the 24th of the same month?
-A) Saturday
+A) Friday
 B) Thursday
 C) Wednesday
-D) Friday
+D) Saturday
 ANS: B
 EXP: From the 3rd to the 24th is 24 − 3 = 21 days. 21 days is exactly 3 weeks, so the day of the week is the same: Thursday.
 
-Q: Five friends P, Q, R, S and T sit in a row facing north. R sits exactly in the middle. P sits at the left end. T sits immediately to the right of R. Q does not sit next to P. Who sits second from the left?
-A) R
-B) T
-C) S
-D) Q
-ANS: C
-EXP: Seats 1 to 5 from the left: P = 1, R = 3, T = 4. Q and S take seats 2 and 5. Q cannot be next to P, so Q = 5 and S = 2.
-
-Q: 6 : 35 :: 11 : ?
-A) 110
-B) 120
-C) 121
-D) 132
-ANS: B
-EXP: 6² − 1 = 35. Similarly, 11² − 1 = 121 − 1 = 120.
-
-Q: In the morning after sunrise, Ravi and Mohan stand facing each other. Ravi's shadow falls exactly to his right. Which direction is Ravi facing?
-A) North
-B) West
-C) South
-D) East
-ANS: C
-EXP: In the morning the sun is in the east, so shadows fall to the west. Ravi's right is west, which means he faces south.
-
-Q: Which letter comes next: A, C, F, J, O, __?
-A) V
-B) T
-C) S
-D) U
-ANS: D
-EXP: Count the jumps: A to C is 2, C to F is 3, F to J is 4, J to O is 5. The next jump is 6: O + 6 = P, Q, R, S, T, U. So the next letter is U.
-
-Q: A man walks 4 km north, then 3 km east. How far is he from the start?
-A) 1 km
-B) 5 km
-C) 6 km
-D) 7 km
-ANS: B
-EXP: √(4² + 3²) = √25 = 5 km.
-
-Q: In a row of 40 students, Ajay is 15th from the left end and Bina is 18th from the right end. How many students are there between Ajay and Bina?
-A) 5
-B) 6
-C) 7
-D) 8
-ANS: C
-EXP: Bina is 40 − 18 + 1 = 23rd from the left. Ajay is 15th from the left, so the students between them are 23 − 15 − 1 = 7.
-
-Q: Six friends P, Q, R, S, T and U sit around a round table, all facing the centre. P sits opposite S. Q sits immediately to the right of P. R sits opposite Q. U is not next to S. Who sits immediately to the left of P?
-A) U
-B) Q
-C) T
-D) R
-ANS: A
-EXP: Place P, then S directly opposite. Q is next to P on P's right, and R is opposite Q, so R is next to S. The two empty seats are: one between Q and S, and one between R and P. U cannot be next to S, so U takes the seat between R and P, and T sits between Q and S. P's two neighbours are Q (right) and U (left). So U is immediately to the left of P.
-
-Q: If S means ÷, Q means ×, P means + and R means −, what is the value of 48 S 8 Q 3 P 10?
-A) 25
-B) 28
-C) 32
-D) 37
-ANS: B
-EXP: 48 ÷ 8 × 3 + 10 = 6 × 3 + 10 = 28.
-
-Q: Tanvi is facing east. She turns left, and then she turns left again. Which direction is she facing now?
-A) West
-B) East
-C) North
-D) South
-ANS: A
-EXP: Facing east, a left turn makes her face north. Another left turn from north makes her face west.
-
-Q: Fish is to water as camel is to __.
-A) River
-B) Tree
-C) Snow
-D) Desert
-ANS: D
-EXP: A fish lives in water. A camel lives in the desert. So the pair is fish : water :: camel : desert.
-
-Q: Find the missing number: 1, 2, 6, 24, 120, __
-A) 144
-B) 240
-C) 600
-D) 720
-ANS: D
-EXP: Each number is the one before multiplied by the next counting number: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120. Next: 120 × 6 = 720.
-
-Q: If CAT = 24 (adding letter positions C = 3, A = 1, T = 20), what is DOG?
-A) 24
-B) 25
-C) 26
-D) 27
-ANS: C
-EXP: D = 4, O = 15, G = 7, and 4 + 15 + 7 = 26.
-
-Q: On what day of the week did 15 August 1947 fall?
-A) Saturday
-B) Sunday
-C) Friday
-D) Thursday
-ANS: C
-EXP: Count odd days. 1600 years: 0. Next 300 years (1601–1900): 1. 1901–1946 (46 years, 11 leap years): 46 + 11 = 57, i.e. 1 odd day. 1947 up to 15 August: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 15 → 1, total 17 = 3 odd days. Total = 0 + 1 + 1 + 3 = 5, and 5 odd days = Friday (0 = Sunday).
-
-Q: Consider the following statements:<br>1. All teachers in the school are graduates.<br>2. Some graduates in the school are musicians.<br>Conclusions:<br>I. Some teachers in the school are musicians.<br>II. Some musicians in the school are graduates.<br>Which of the conclusions follow from the statements?
-A) Only conclusion I follows
-B) Only conclusion II follows
-C) Neither conclusion I nor II follows
-D) Both conclusions I and II follow
-ANS: B
-EXP: The musicians may overlap only with graduates who are not teachers, so conclusion I does not follow. "Some graduates are musicians" converts to "some musicians are graduates", so conclusion II follows.
-
-Q: In a code, each letter is moved two places forward in the alphabet and then the whole word is written backwards. So CAT becomes ECV and then VCE. How is RING written in this code?
-A) TKPI
-B) IPKU
-C) IPKT
-D) HPKT
-ANS: C
-EXP: Move each letter two places forward: R → T, I → K, N → P, G → I, giving TKPI. Write it backwards: IPKT.
-
-Q: If RAIN is coded as SBJO, then SNOW is coded as:
-A) ROPX
-B) TOQX
-C) TPOX
-D) TOPX
-ANS: D
-EXP: Each letter moves one step forward.
-
-Q: 2nd October of a year is a Friday. What day of the week is 25th December of the same year?
-A) Thursday
-B) Friday
-C) Saturday
-D) Sunday
-ANS: B
-EXP: Days from 2nd October to 25th December: 29 days to finish October (31 − 2), 30 days of November and 25 days of December. Total = 29 + 30 + 25 = 84 days. 84 = 12 × 7, so it is exactly 12 weeks later: Friday.
-
-Q: A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly two faces painted?
-A) 6
-B) 8
-C) 12
-D) 18
-ANS: C
-EXP: Exactly two faces painted are the edge cubes, excluding corners. A cube has 12 edges, and each edge of a 3 × 3 × 3 cube has 3 − 2 = 1 such cube. 12 × 1 = 12.
-
-Q: In a test, Asha scored more than Bina but less than Chitra. Deepa scored less than Bina. Esha scored more than Chitra. Who scored the second highest?
-A) Chitra
-B) Bina
-C) Esha
-D) Asha
-ANS: A
-EXP: Order: Esha > Chitra > Asha > Bina > Deepa. Second highest is Chitra.
-
-Q: Find the next term in the series: B, E, J, Q, ?
-A) Y
-B) W
-C) X
-D) Z
-ANS: D
-EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
-
-Q: The time on a wall clock is 3:40. What time does its mirror image show?
-A) 7:20
-B) 8:40
-C) 9:20
-D) 8:20
-ANS: D
-EXP: For a mirror image of a clock, subtract the time from 11:60 (that is, 12:00): 11:60 − 3:40 = 8:20.
-
-Q: Find the next pair in the series: AZ, BY, CX, ?
-A) EW
-B) DW
-C) CW
-D) DV
-ANS: B
-EXP: The first letter moves forward (A, B, C, D) and the second moves backward (Z, Y, X, W), giving DW.
-
 Q: In a code, each letter is written as the letter just before it in the alphabet. So BAT is written as AZS. How is CUP written in this code?
 A) BUO
-B) BTO
-C) ATN
-D) DVQ
-ANS: B
-EXP: Letter just before C is B, just before U is T, just before P is O. So CUP is written as BTO.
-
-Q: Find the next term in the series: 3, 7, 15, 31, 63, ?
-A) 95
-B) 126
-C) 127
-D) 129
+B) DVQ
+C) BTO
+D) ATN
 ANS: C
-EXP: Each term is double the previous term plus 1: 3 x 2 + 1 = 7, 7 x 2 + 1 = 15, and so on, so 63 x 2 + 1 = 127. Equivalently, the terms are 2^n - 1.
-
-Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
-A) 5 km
-B) 6 km
-C) 7 km
-D) 8 km
-ANS: A
-EXP: The path forms a 3-4-5 right triangle.
-
-Q: In a certain code, PLANT is written as QNDRY. How will YOUNG be written in that code?
-A) ZPVOH
-B) AQWPI
-C) YPWQK
-D) ZQXRL
-ANS: D
-EXP: In this code the letters move 1, 2, 3 ... places forward in turn. So YOUNG becomes ZQXRL.
-
-Q: In a code, each letter gets its position in the alphabet (A = 1, B = 2, ..., Z = 26) and a word's code is the sum. So MAT = 13 + 1 + 20 = 34. What is the code for PEN?
-A) 34
-B) 35
-C) 36
-D) 45
-ANS: B
-EXP: P = 16, E = 5, N = 14. Sum: 16 + 5 + 14 = 35.
-
-Q: Statements: All pencils are pens. Some pens are erasers. Conclusions: (I) Some pencils are erasers. (II) Some erasers are pens. Which conclusion(s) definitely follow?
-A) Only I
-B) Only II
-C) Both I and II
-D) Neither I nor II
-ANS: B
-EXP: From 'Some pens are erasers', the reverse 'Some erasers are pens' is always true, so II follows. The pens that are erasers may be pens that are not pencils, so we cannot be sure that any pencil is an eraser. I does not definitely follow.
+EXP: Letter just before C is B, just before U is T, just before P is O. So CUP is written as BTO.
 
 Q: Find the next number: 3, 4, 8, 17, 33, __
 A) 49
@@ -313,10 +56,269 @@ D) 66
 ANS: C
 EXP: Differences: 4 − 3 = 1, 8 − 4 = 4, 17 − 8 = 9, 33 − 17 = 16. These are 1², 2², 3², 4². The next difference is 5² = 25, so the next number is 33 + 25 = 58.
 
-Q: Ravi walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point and in which direction?
-A) 13 km north
-B) 3 km east
-C) 5 km south
-D) 3 km west
+Q: Find the odd one out: 8, 27, 64, 100, 125
+A) 27
+B) 64
+C) 100
+D) 125
+ANS: C
+EXP: 8, 27, 64 and 125 are cubes; 100 is not.
+
+Q: Which letter comes next: A, C, F, J, O, __?
+A) T
+B) S
+C) V
+D) U
+ANS: D
+EXP: Count the jumps: A to C is 2, C to F is 3, F to J is 4, J to O is 5. The next jump is 6: O + 6 = P, Q, R, S, T, U. So the next letter is U.
+
+Q: In a code, each letter gets its position in the alphabet (A = 1, B = 2, ..., Z = 26) and a word's code is the sum. So MAT = 13 + 1 + 20 = 34. What is the code for PEN?
+A) 34
+B) 35
+C) 36
+D) 45
 ANS: B
+EXP: P = 16, E = 5, N = 14. Sum: 16 + 5 + 14 = 35.
+
+Q: Find the missing number: 1, 2, 6, 24, 120, __
+A) 144
+B) 240
+C) 600
+D) 720
+ANS: D
+EXP: Each number is the one before multiplied by the next counting number: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120. Next: 120 × 6 = 720.
+
+Q: Statements: All constables are trained. Some trained persons are drivers.
+Conclusions:
+I. Some constables are drivers.
+II. Some drivers are trained.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Both I and II follow
+D) Neither I nor II follows
+ANS: A
+EXP: Constables lie inside the 'trained' group, and drivers overlap the trained group, but the overlap need not include any constable, so I does not follow. 'Some trained persons are drivers' can be reversed to 'some drivers are trained', so II follows.
+
+Q: Five friends P, Q, R, S and T sit in a row facing north. R sits exactly in the middle. P sits immediately to the left of R. T sits at the right end. S does not sit at either end. Who sits between R and T?
+A) P
+B) S
+C) Q
+D) No one
+ANS: B
+EXP: Positions 1 to 5 from left: R is at 3, so P (immediately left of R) is at 2 and T is at 5. Q and S take positions 1 and 4; since S is not at an end, S is at 4 and Q at 1. The order is Q, P, R, S, T, so S sits between R and T.
+
+Q: In a group of 80 people, 34 like cricket, 41 like football and 16 like both. How many like neither?
+A) 21
+B) 26
+C) 37
+D) 46
+ANS: A
+EXP: People who like at least one = 34 + 41 − 16 = 59. Neither = 80 − 59 = 21.
+
+Q: Tanvi is facing east. She turns left, and then she turns left again. Which direction is she facing now?
+A) South
+B) North
+C) West
+D) East
+ANS: C
+EXP: Facing east, a left turn makes her face north. Another left turn from north makes her face west.
+
+Q: Ravi walks 5 km north, turns right and walks 3 km, then turns right again and walks 5 km. How far is he from his starting point and in which direction?
+A) 3 km east
+B) 5 km south
+C) 3 km west
+D) 13 km north
+ANS: A
 EXP: The two 5 km walks (north, then south) cancel out, leaving only the 3 km eastward walk.
+
+Q: "Riya scored the highest marks in the mock test, so she will top the final examination." Which of the following is an assumption on which this argument depends?
+A) Performance in the mock test is a reliable indicator of performance in the final examination.
+B) The other students did not take the mock test.
+C) The final examination will be easier than the mock test.
+D) Riya studied harder than everyone else.
+ANS: A
+EXP: The conclusion about the final examination is drawn only from the mock test result, so the argument must assume that the mock test predicts the final result well. If that were false, the conclusion would collapse. A and D are not needed, and C contradicts the idea that Riya topped a test others took.
+
+Q: What is the smaller angle between the hands of a clock at 6:45?
+A) 57.5°
+B) 67.5°
+C) 72.5°
+D) 82.5°
+ANS: B
+EXP: Angle = |30 × 6 − 5.5 × 45| = 67.5°. The smaller angle is 67.5°.
+
+Q: Which letter comes next? V, Z, D, H, L, ?
+A) R
+B) O
+C) P
+D) Q
+ANS: C
+EXP: Each letter is 4 places after the one before it.
+
+Q: If 1 January 2027 is a Friday, what day of the week will 1 January 2030 be?
+A) Thursday
+B) Tuesday
+C) Wednesday
+D) Monday
+ANS: B
+EXP: From 1 Jan 2027 to 1 Jan 2030 we cross 2027 (ordinary, 1 odd day), 2028 (leap, 2 odd days) and 2029 (ordinary, 1 odd day): 4 odd days. Friday + 4 = Tuesday.
+
+Q: In a row, Joseph is at position 18 from the left and Rekha is at position 16 from the right. There are 6 persons between them, and Joseph is to the left of Rekha. How many persons are in the row?
+A) 34
+B) 39
+C) 40
+D) 41
+ANS: C
+EXP: Total = 18 + 6 + 16 = 40.
+
+Q: Ravi walks 10 m south, turns left and walks 6 m, turns left again and walks 18 m, then turns right and walks 9 m. How far and in which direction is he from his starting point?
+A) 17 m, north-east
+B) 23 m, north-east
+C) 17 m, south-east
+D) 15 m, east
+ANS: A
+EXP: Take the start as (0, 0). South 10 → (0, −10). Facing south, left is east: 6 m → (6, −10). Facing east, left is north: 18 m → (6, 8). Facing north, right is east: 9 m → (15, 8). Distance = √(15² + 8²) = √289 = 17 m; he is east and north of the start, i.e. north-east.
+
+Q: Arun is facing south-east. He turns 135° clockwise and then 45° anticlockwise. Which direction is he facing now?
+A) South
+B) South-west
+C) West
+D) North-west
+ANS: B
+EXP: Measure clockwise from north: south-east is 135°. Turning 135° clockwise gives 270°, which is west. Turning 45° anticlockwise from west gives 225°, which is south-west.
+
+Q: Suresh walks 2 km towards the south, then turns right and walks 5 km, then turns right and walks 2 km. In which direction is Suresh now from the starting point?
+A) North-west
+B) East
+C) North-east
+D) West
+ANS: D
+EXP: The net movement is 5 km west and 0 km south, so Suresh is to the west.
+
+Q: In a code, each letter is moved two places forward in the alphabet and then the whole word is written backwards. So CAT becomes ECV and then VCE. How is RING written in this code?
+A) IPKU
+B) TKPI
+C) IPKT
+D) HPKT
+ANS: C
+EXP: Move each letter two places forward: R → T, I → K, N → P, G → I, giving TKPI. Write it backwards: IPKT.
+
+Q: Asha is the wife of Manoj. Manoj is the only son of Gopal. Gopal has a daughter Suresh. How is Suresh related to Asha?
+A) Sister
+B) Sister-in-law
+C) Mother-in-law
+D) Daughter
+ANS: B
+EXP: Suresh is the sister of Asha's husband, so she is a sister-in-law.
+
+Q: A wooden cube of side 4 cm is painted red on all faces and then cut into 1 cm cubes. How many small cubes have exactly two faces painted?
+A) 8
+B) 16
+C) 24
+D) 36
+ANS: C
+EXP: Cubes with exactly two painted faces lie along the edges but not at the corners. Each edge has 4 small cubes, of which 2 are corners, leaving 2. A cube has 12 edges, so 12 × 2 = 24.
+
+Q: Find the next term in the series: B, E, J, Q, ?
+A) Z
+B) W
+C) Y
+D) X
+ANS: A
+EXP: Positions are 2, 5, 10, 17, i.e. 1² + 1, 2² + 1, 3² + 1, 4² + 1 (gaps 3, 5, 7, 9). The next is 5² + 1 = 26 = Z.
+
+Q: If MANGO is coded as NBOHP, how is APPLE coded?
+A) BQQME
+B) ZOOKD
+C) BQQMF
+D) BPQMF
+ANS: C
+EXP: Each letter moves one step forward: A→B, P→Q, P→Q, L→M, E→F.
+
+Q: Choose the number that completes the pair: 4 : 14 :: 8 : ?
+A) 24
+B) 26
+C) 27
+D) 34
+ANS: B
+EXP: The second number is three times the first plus 2. For 8 it is 26.
+
+Q: Find the next number: 3, 7, 15, 31, 63, ?
+A) 125
+B) 126
+C) 127
+D) 129
+ANS: C
+EXP: Each term is doubled and then 1 is added: 63 × 2 + 1 = 127.
+
+Q: A cube is painted yellow on all its faces and cut into 27 equal small cubes. How many small cubes have exactly one face painted?
+A) 6
+B) 8
+C) 10
+D) 18
+ANS: A
+EXP: Each edge is cut into 3 parts. These lie inside the 6 faces: 6 × (3 − 2)² = 6.
+
+Q: If TABLE is coded as 40, how is RIVER coded?
+A) 69
+B) 72
+C) 74
+D) 98
+ANS: B
+EXP: Add the positions of the letters in the alphabet. RIVER = 18 + 9 + 22 + 5 + 18 = 72.
+
+Q: In a test, Asha scored more than Bina but less than Chitra. Deepa scored less than Bina. Esha scored more than Chitra. Who scored the second highest?
+A) Chitra
+B) Esha
+C) Asha
+D) Bina
+ANS: A
+EXP: Order: Esha > Chitra > Asha > Bina > Deepa. Second highest is Chitra.
+
+Q: In a code language, each letter is replaced by the letter in the same position from the other end of the alphabet (A ↔ Z, B ↔ Y, and so on). How is GOLD written in that code?
+A) TLWO
+B) SLOW
+C) HPME
+D) TLOW
+ANS: D
+EXP: A letter at position n becomes the letter at position 27 − n. G (7) → T (20), O (15) → L (12), L (12) → O (15), D (4) → W (23). So GOLD → TLOW.
+
+Q: Statements: All pencils are pens. Some pens are erasers. Conclusions: (I) Some pencils are erasers. (II) Some erasers are pens. Which conclusion(s) definitely follow?
+A) Only I
+B) Only II
+C) Both I and II
+D) Neither I nor II
+ANS: B
+EXP: From 'Some pens are erasers', the reverse 'Some erasers are pens' is always true, so II follows. The pens that are erasers may be pens that are not pencils, so we cannot be sure that any pencil is an eraser. I does not definitely follow.
+
+Q: Fish is to water as camel is to __.
+A) Tree
+B) Desert
+C) Snow
+D) River
+ANS: B
+EXP: A fish lives in water. A camel lives in the desert. So the pair is fish : water :: camel : desert.
+
+Q: Find the next term in the series: AZ, CX, EV, GT, ?
+A) IS
+B) IR
+C) JR
+D) HS
+ANS: B
+EXP: The first letters move forward by two (A, C, E, G, I) and the second letters move backward by two (Z, X, V, T, R). The next term is IR.
+
+Q: A person walks 4 km north, then 3 km east. The straight-line distance from the start is:
+A) 5 km
+B) 6 km
+C) 7 km
+D) 8 km
+ANS: A
+EXP: The path forms a 3-4-5 right triangle.
+
+Q: The time on a wall clock is 3:40. What time does its mirror image show?
+A) 9:20
+B) 8:40
+C) 7:20
+D) 8:20
+ANS: D
+EXP: For a mirror image of a clock, subtract the time from 11:60 (that is, 12:00): 11:60 − 3:40 = 8:20.

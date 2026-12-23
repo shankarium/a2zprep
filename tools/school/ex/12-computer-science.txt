@@ -28,6 +28,13 @@ A **function** is a named block of code that is run when called. **Parameters** 
 ! 2 | Find the output: ⏎def f(L): ⏎    L.append(4) ⏎A = [1, 2] ⏎f(A) ⏎print(A) | [1, 2, 4]. A list is mutable, so the function changes the same list.
 ! 3 | Write a function largest(L) that returns the largest number of a list without using max(). | def largest(L):⏎    m = L[0]⏎    for x in L:⏎        if x > m:⏎            m = x⏎    return m
 ! 2 | Distinguish between a local and a global variable. | A local variable is made in a function and can be used only there. A global variable is made outside all functions and can be read anywhere; `global` is needed to change it in a function.
+? def f(x, L=[]): ⏎    L.append(x) ⏎    return L ⏎f(1) ⏎print(f(2)) shows | [1, 2] | [2] | [1] | an error | The default list is made once and kept.
+? Which call is correct for def area(l, b=2)? | area(l=5) | area(b=3) | area() | area(b=3, 5) | l has no default value.
+? def f(*a): return len(a) ⏎print(f(3, 4, 5)) shows | 3 | 12 | 1 | an error | The values go into a tuple.
+? 10 / 0 raises | ZeroDivisionError | ValueError | TypeError | NameError | It can be handled by except.
+? The else block of try runs when | no exception occurs | an exception occurs | always | the program ends | finally runs always.
+! 2 | Find the output: ⏎def f(a, b=2, c=3): ⏎    return a + b * c ⏎print(f(1), f(1, c=1)) | 7 3
+! 3 | Write a function count_even(L) that returns how many even numbers a list has. | def count_even(L):⏎    c = 0⏎    for x in L:⏎        if x % 2 == 0:⏎            c += 1⏎    return c
 ## File Handling in Python
 | File | Opened with | Read and write |
 | Text | open('a.txt', 'r') | read(), readline(), readlines(), write(), writelines() |
@@ -53,6 +60,15 @@ A **function** is a named block of code that is run when called. **Parameters** 
 ! 4 | Write a program to add a record (id, name, salary) to 'emp.csv' and a function to count the records. | import csv⏎def add(i, n, s):⏎    with open('emp.csv', 'a', newline='') as f:⏎        csv.writer(f).writerow([i, n, s])⏎def count():⏎    with open('emp.csv', newline='') as f:⏎        print(len(list(csv.reader(f))))
 ! 2 | Distinguish between text and binary files. | Text: stored as characters with an encoding, can be read in an editor, lines end with a newline.⏎Binary: stored as bytes, not readable in an editor, no line ends, faster for objects.
 ! 3 | Write a function that copies all lines of 'a.txt' that do not have the word 'the' to 'b.txt'. | def copy():⏎    with open('a.txt') as f, open('b.txt', 'w') as g:⏎        for line in f:⏎            if 'the' not in line.lower().split():⏎                g.write(line)
+? Which mode adds data at the end of a file? | 'a' | 'w' | 'r' | 'rb' | Old contents stay.
+? f.read(5) returns | the next 5 characters | 5 lines | the 5th line | 5 files | It reads from the present position.
+? csv.reader() gives each row as a | list of strings | dictionary | number | tuple of numbers | Numbers must be changed with int().
+? To avoid blank rows when writing a CSV file on Windows use | newline='' | mode='rb' | end='' | sep=',' | It is given in open().
+? The path 'data/marks.txt' is | a relative path | an absolute path | a URL | a mode | It begins from the present folder.
+! 2 | Distinguish between read() and readline(). | read() returns the whole file as one string. readline() returns only the next line.
+! 2 | What is the difference between the modes 'r+' and 'w+'? | Both read and write. 'r+' needs the file to exist and keeps its data. 'w+' makes a new file or clears the old one.
+! 3 | Write a function that reads 'marks.csv', with rows of name and marks and no heading, and prints the highest marks. | import csv⏎def top():⏎    m = 0⏎    with open('marks.csv', newline='') as f:⏎        for r in csv.reader(f):⏎            if int(r[1]) > m:⏎                m = int(r[1])⏎    print(m)
+! 3 | Write a function that counts the lines of 'a.txt' that end with a full stop. | def count_stop():⏎    c = 0⏎    with open('a.txt') as f:⏎        for line in f:⏎            if line.strip().endswith('.'):⏎                c += 1⏎    print(c)
 ## Data Structure: Stack
 A **stack** is a linear structure that works on **LIFO** (last in, first out). Items are added and removed at one end, the **top**.
 - **Push** adds, **Pop** removes, **Peek** shows the top item.
@@ -74,6 +90,13 @@ A **stack** is a linear structure that works on **LIFO** (last in, first out). I
 ! 3 | Write a function that reverses a string using a stack. | def rev(s):⏎    S = []⏎    for ch in s:⏎        S.append(ch)⏎    r = ''⏎    while S:⏎        r += S.pop()⏎    return r
 ! 2 | Give two real-life examples of a stack. | A pile of plates, where the top one is taken first; the back button of a browser.
 ! 3 | D is a dictionary of item: price. Write a function that pushes items with a price above 500 on a stack and returns the number pushed. | def pushItems(D, S):⏎    c = 0⏎    for k in D:⏎        if D[k] > 500:⏎            S.append(k)⏎            c += 1⏎    return c
+? Push A, B, C, then pop twice, then push D. The stack from bottom to top is | A, D | A, B, D | D, A | C, D | C and B are taken out.
+? A stack in Python is most easily made with a | list | set | string | file | append() and pop() are used.
+? Pop from a list S used as a stack is written | S.pop() | S.pop(0) | S.remove() | del S | pop(0) would take the first item.
+? The value of the postfix expression 5 3 + 2 * is | 16 | 11 | 13 | 10 | (5 + 3) × 2.
+? Which event uses a stack inside the computer? | a function calling another function | a print queue | a ticket line | a mail list | Return addresses are stacked.
+! 2 | What are overflow and underflow in a stack? | Overflow: a push when a stack of fixed size is full. Underflow: a pop when the stack is empty.
+! 3 | Write a function PushEven(N) that pushes the even numbers of list N on a stack S and shows them by popping. | def PushEven(N):⏎    S = []⏎    for x in N:⏎        if x % 2 == 0:⏎            S.append(x)⏎    while S:⏎        print(S.pop(), end=' ')⏎    print('Stack empty')
 ## Computer Networks
 A **network** joins computers to share data and devices.
 | Type | Area |
@@ -103,6 +126,13 @@ A **network** joins computers to share data and devices.
 ! 4 | A company has four blocks: A (100 computers), B (40), C (30), D (20), within 100 m of each other. Suggest (i) the block for the server (ii) topology (iii) device to join computers in a block (iv) the medium for fast links between blocks. | (i) Block A, as it has the most computers (80:20 rule).⏎(ii) Star, from A to the others.⏎(iii) Switch.⏎(iv) Optical fibre.
 ! 2 | Distinguish between a switch and a router. | A switch joins devices of one network and uses MAC addresses. A router joins different networks and uses IP addresses.
 ! 2 | What is the difference between a web server and a web browser? | A web server stores and sends pages. A web browser is the program on the user's side that asks for pages and shows them.
+? The device that sends data only to the computer it is meant for is a | switch | hub | repeater | modem | A hub sends to all.
+? An IPv4 address has | 32 bits | 48 bits | 64 bits | 128 bits | It is written as four numbers.
+? The device that changes digital signals to analog and back is a | modem | router | gateway | switch | It was used on telephone lines.
+? The protocol used to copy files between computers is | FTP | SMTP | POP3 | HTTPS only | File Transfer Protocol.
+? A repeater is used to | make a weak signal strong | join two unlike networks | store files | give IP addresses | It is needed over long cables.
+! 2 | Write two advantages of optical fibre over twisted pair cable. | It carries data much faster and over longer distances, and electric noise does not affect it.
+! 3 | Distinguish between circuit switching and packet switching. | Circuit: a fixed path is kept for the whole call. Packet: data go in small packets by any free path.⏎Circuit: the line is busy even in silence. Packet: the line is shared.⏎Circuit: old telephone. Packet: the internet.
 ## Databases and SQL
 A **relation** is a table. **Tuple** = row, **attribute** = column, **degree** = number of columns, **cardinality** = number of rows.
 | Key | Meaning |
@@ -130,6 +160,14 @@ A **relation** is a table. **Tuple** = row, **attribute** = column, **degree** =
 ! 2 | Distinguish between WHERE and HAVING. | WHERE filters rows before grouping and cannot use aggregate functions. HAVING filters groups after GROUP BY.
 ! 3 | Write a command to make table STUDENT with RollNo (primary key), Name (not null) and DOB. | CREATE TABLE STUDENT (⏎  RollNo INT PRIMARY KEY,⏎  Name VARCHAR(30) NOT NULL,⏎  DOB DATE);
 ! 3 | STUDENT(Roll, Name, City, Marks). Write SQL to (a) show different cities (b) count the students of each city (c) show only cities with more than 5 students. | (a) SELECT DISTINCT City FROM STUDENT;⏎(b) SELECT City, COUNT(*) FROM STUDENT GROUP BY City;⏎(c) SELECT City, COUNT(*) FROM STUDENT GROUP BY City HAVING COUNT(*) > 5;
+? The command that adds a column to a table is | ALTER TABLE | UPDATE | INSERT INTO | CREATE VIEW only | ALTER TABLE T ADD col type.
+? AVG(marks) of 40, 60, NULL and 80 is | 60 | 45 | 180 | NULL | NULL is left out: 180 / 3.
+? Which finds names whose second letter is 'a'? | LIKE '_a%' | LIKE 'a%' | LIKE '%a' | LIKE 'a_%' | _ stands for one letter.
+? A column or set of columns that can serve as the primary key is a | candidate key | foreign key | null key | check | One of them is chosen as primary.
+? SELECT DISTINCT City shows | each city once | all rows | cities in order | the count of cities | Repeated values are removed.
+! 2 | Write SQL to raise the price of all items costing below 100 by 10 in table ITEM(Code, Price). | UPDATE ITEM SET Price = Price + 10 WHERE Price < 100;
+! 3 | EMP(ENo, Dept, Salary). Write SQL to show the departments that have more than 3 employees, with the number and the average salary. | SELECT Dept, COUNT(*), AVG(Salary)⏎FROM EMP⏎GROUP BY Dept⏎HAVING COUNT(*) > 3;
+! 3 | Explain with an example each: primary key, foreign key and candidate key. | Primary key: names each row, as RollNo in STUDENT.⏎Foreign key: refers to a primary key of another table, as DNo in EMP.⏎Candidate key: any column that could be the primary key, as AadhaarNo and RollNo.
 ## Python and MySQL Connectivity
 **Steps**
 1. `import mysql.connector`
@@ -154,3 +192,10 @@ A **relation** is a table. **Tuple** = row, **attribute** = column, **degree** =
 ! 2 | Distinguish between fetchone() and fetchall(). | fetchone() gives the next row as a tuple or None. fetchall() gives all the remaining rows as a list of tuples.
 ! 2 | Why should %s be used in place of joining strings in a query? | The connector handles quotes and types, and it guards against SQL injection.
 ! 3 | Write the lines that raise the marks of roll number 12 by 5 and print the number of rows changed. | cur.execute('UPDATE STU SET marks = marks + 5 WHERE roll = 12')⏎con.commit()⏎print(cur.rowcount)
+? cursor() is a method of the | connection object | table | result set | database user | con.cursor().
+? After cur.execute('SELECT ...'), rows are taken by | fetch methods | commit() | connect() | rollback() | fetchone, fetchmany and fetchall.
+? rollback() is used to | cancel changes not yet saved | save changes | close the table | delete the database | It goes back to the last commit.
+? If no row is left, fetchall() returns | an empty list | None | 0 | an error | fetchone() would return None.
+? con.is_connected() returns | True or False | the table name | a cursor | the password | It tests the link.
+! 2 | Write the lines that connect to database 'school' on localhost for user 'root' with password 'abc'. | import mysql.connector⏎con = mysql.connector.connect(host='localhost', user='root', password='abc', database='school')
+! 3 | Write the lines that delete the rows of table STU with marks below 33 and print how many were deleted. | cur.execute('DELETE FROM STU WHERE marks < 33')⏎con.commit()⏎print(cur.rowcount)

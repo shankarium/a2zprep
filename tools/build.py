@@ -5972,9 +5972,9 @@ def build_school():
         if c in CL:
             C = f'/school/class-{c}/'
             if c == 10:
-                cells += f'<div><h3>Class 10</h3><p class="small" style="margin:6px 0 2px"><b>CBSE (NCERT)</b></p><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><a href="{C}social-science/">Social Science (22) →</a><p class="small" style="margin:10px 0 2px"><b>Karnataka</b></p><a href="/school/karnataka-sslc/">SSLC Maths and Science →</a><p class="small" style="margin:10px 0 2px"><b>Kerala SCERT (SSLC)</b></p><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
+                cells += f'<div><h3>Class 10</h3><p class="small" style="margin:6px 0 2px"><b>CBSE (NCERT)</b></p><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><a href="{C}social-science/">Social Science (22) →</a><p class="small" style="margin:10px 0 2px"><b>Karnataka</b></p><a href="/school/karnataka-sslc/">SSLC Maths and Science →</a><a href="/school/karnataka-sslc/social-science/">SSLC Social Science (33) →</a><p class="small" style="margin:10px 0 2px"><b>Kerala SCERT (SSLC)</b></p><a href="/school/kerala-class-10/#maths">Maths (13) →</a><a href="/school/kerala-class-10/#physics">Physics, Chemistry, Biology (20) →</a></div>'
             else:
-                cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a></div>'
+                cells += f'<div><h3>Class {c}</h3><a href="{C}#maths">Maths ({len(CL[c]["maths"])}) →</a><a href="{C}#science">Science ({len(CL[c]["science"])}) →</a><a href="{C}social-science/">Social Science ({dict([(6, 14), (7, 20), (8, 14), (9, 15)])[c]}) →</a><a href="/school/class-{9 if c == 9 else 8}/english-grammar/">English Grammar (8) →</a></div>'
         else:
             cells += f'<div><h3>Class {c}</h3><p class="soon">Coming soon</p></div>'
     cells2 = ''
@@ -6009,6 +6009,7 @@ def build_school():
 <div><h2 id="maths">Maths</h2><p class="muted small">{K['mbook']}</p>{chlist('maths')}{mp_('maths')}</div>
 <div><h2 id="science">Science</h2><p class="muted small">{K['sbook']}</p>{chlist('science')}{mp_('science')}</div>
 {'<div class="panel"><h2>Social Science</h2><p style="margin-top:6px"><a href="/school/class-10/social-science/">Class 10 Social Science</a>: notes, questions with answers and practice papers for all 22 chapters of the NCERT books. Karnataka students: see the <a href="/school/karnataka-sslc/">SSLC Maths and Science list</a>.</p></div>' if c == 10 else ''}
+{f'<div class="panel"><h2>Social Science and English</h2><p style="margin-top:6px"><a href="/school/class-{c}/social-science/">Class {c} Social Science</a>: notes, questions with answers and practice papers. <a href="/school/class-{9 if c == 9 else 8}/english-grammar/">English Grammar and Writing</a>: rules, questions and sample answers for {"Classes 9 and 10" if c == 9 else "Classes 6 to 8"}.</p></div>' if c < 10 else ''}
 </div></section>{prog_js}'''
         write(C, page(C, f'Class {c} Maths and Science: Chapter Lessons and Practice | A2Z Prep', f'All Class {c} NCERT Maths and Science chapters with short lessons, diagrams, adaptive practice questions and step-by-step solutions. Free.', body, crumbs=[('/', 'Home'), ('/school/', 'School'), (C, f'Class {c}')], nav='/school/'))
         for sub, (name, chs, pre, var, book) in SUBJ.items():
@@ -6179,7 +6180,8 @@ def build_extra():
             '<p class="small muted">The Karnataka SSLC list for these two subjects has the same chapter names as the NCERT Class 10 books, so our NCERT lessons cover them. The order and some details in the state textbook may differ. Check the KSEAB blueprint for 2026–27 for the marks of each chapter.</p></div>'
             '<div class="panel"><h2>Exam in short</h2><ul class="clean" style="margin-top:8px"><li>Maths, Science and Social Science: 80 marks written and 20 marks internal each.</li><li>The board (KSEAB) has put model papers and blueprints for 2026–27 on its website. Practise with those too.</li></ul></div>'
             f'<div><h2>Maths</h2>{lst("maths")}</div><div><h2>Science</h2>{lst("science")}</div>'
-            '<div class="panel"><h2>Not here yet</h2><p style="margin-top:6px">Social Science in Karnataka has its own textbook, and we do not have lessons for it. Our <a href="/school/class-10/social-science/">Class 10 Social Science</a> notes follow the NCERT books and match only in part. The languages are not covered.</p></div>'
+            '<div class="panel"><h2>Social Science</h2><p style="margin-top:6px"><a href="/school/karnataka-sslc/social-science/">Karnataka SSLC Social Science</a>: short notes and questions with answers for all 33 chapters of the state textbook, and three practice papers of 80 marks.</p></div>'
+            '<div class="panel"><h2>Not here yet</h2><p style="margin-top:6px">The language papers (Kannada, English, Hindi and others) are not covered yet. For English grammar and writing tasks you can use our <a href="/school/class-9/english-grammar/">English Grammar and Writing</a> pages.</p></div>'
             f'<div class="panel"><h2>More practice</h2><p style="margin-top:6px"><a href="/school/class-10/board-exam/">Class 10 important questions and full model papers</a> (CBSE pattern) · <a href="/school/class-12/commerce/">2nd PUC Commerce</a></p></div>{share("Karnataka SSLC Maths and Science lessons", P)}</div></section>')
     write(P, page(P, 'Karnataka SSLC Maths and Science Lessons and Practice | A2Z Prep', 'Free lessons and practice for Karnataka SSLC Class 10 Maths and Science chapters, with worked solutions.', body, crumbs=hm((P, 'Karnataka SSLC')), nav='/school/'))
 

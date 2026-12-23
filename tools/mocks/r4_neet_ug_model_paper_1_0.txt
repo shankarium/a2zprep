@@ -1,60 +1,324 @@
 # NEET UG Model Paper 1: Physics (45)
 
-Q: What is the kinetic energy of a 0.5 kg object moving at 20 m/s?
-A) 100 J
-B) 110 J
-C) 10 J
-D) 200 J
-ANS: A
-EXP: KE = ½mv² = 100 J.
-
-Q: A uniform solid cylinder and a thin ring are released from rest on the same rough inclined plane and roll down without slipping. What is the ratio of the acceleration of the solid cylinder to that of the ring?
-A) 3/2
-B) 3/4
-C) 4/3
-D) 1
+Q: What is the kinetic energy of a 10 kg object moving at 2 m/s?
+A) 40 J
+B) 21 J
+C) 20 J
+D) 30 J
 ANS: C
-EXP: For rolling without slipping, a = g sin θ / (1 + I/MR²). For the solid cylinder I/MR² = 1/2, so a = (2/3)g sin θ; for the ring I/MR² = 1, so a = (1/2)g sin θ. Ratio = (2/3)/(1/2) = 4/3.
+EXP: KE = ½mv² = 20 J.
 
-Q: The SI unit of electric potential difference is:
-A) Ampere
-B) Volt
-C) Coulomb
-D) Ohm
+Q: Which pair of angles gives the same range?
+A) 20° and 80°
+B) 30° and 60°
+C) 30° and 45°
+D) 45° and 60°
 ANS: B
-EXP: Potential difference is measured in volts.
+EXP: 30° and 60°. They add to 90°.
 
-Q: A conducting rod of length 1 m rotates in a plane perpendicular to a uniform magnetic field of 0.5 T, about an axis through one end, with angular speed 20 rad/s. What is the emf induced between its ends?
-A) 20 V
-B) 5 V
-C) 2.5 V
-D) 10 V
-ANS: B
-EXP: Each element dr at distance r moves with speed ωr, giving emf dε = Bωr dr. Integrating from 0 to L gives ε = BωL²/2 = 0.5 × 20 × 1² / 2 = 5 V.
-
-Q: Binding energy per nucleon is highest for ________.
-A) hydrogen
-B) uranium
-C) helium
-D) iron (A ≈ 56)
+Q: The output of a NAND gate when both inputs are 1 is:
+A) Same as input
+B) 1
+C) Undefined
+D) 0
 ANS: D
-EXP: iron (A ≈ 56). Peak of the curve.
+EXP: AND gives 1; NAND inverts it to 0.
 
-Q: The magnetic field at the centre of a circular loop of radius R carrying current I is:
-A) μ₀I/2R
-B) μ₀IR/2
-C) μ₀I/4R
-D) μ₀I/2πR
+Q: A prism disperses white light because ________.
+A) light diffracts
+B) light reflects
+C) n is the same for all
+D) n depends on wavelength
+ANS: D
+EXP: n depends on wavelength. Violet bends most.
+
+Q: What is the moment of inertia of a disc of mass 4 kg and radius 1 m about its central axis (for a sphere, about a diameter)?
+A) 4 kg m²
+B) 2.1 kg m²
+C) 5 kg m²
+D) 2 kg m²
+ANS: D
+EXP: I = 1/2 MR² = 1/2 × 4 × 1² = 2 kg m².
+
+Q: Doping silicon with boron makes it ________.
+A) p-type
+B) intrinsic
+C) metallic
+D) n-type
 ANS: A
-EXP: By the Biot–Savart law, B = μ₀I/2R at the centre of a loop.
+EXP: p-type. B has 3 valence electrons.
 
-Q: A Carnot cycle has two isothermal and two ________.
-A) isochoric steps
-B) cyclic steps
-C) isobaric steps
-D) adiabatic steps
+Q: What power is used by a 55 Ω resistor connected to 220 V?
+A) 440 W
+B) 880 W
+C) 12100 W
+D) 4 W
+ANS: B
+EXP: P = V²/R = 220²/55 = 880 W.
+
+Q: Energy in the Sun comes from ________.
+A) burning gas
+B) fusion of hydrogen into helium
+C) fission of uranium
+D) radioactive decay
+ANS: B
+EXP: fusion of hydrogen into helium. Proton–proton cycle.
+
+Q: A Carnot engine working with a sink at 300 K has an efficiency of 40%. Keeping the sink temperature unchanged, by how much must the temperature of the source be raised to make the efficiency 50%?
+A) 250 K
+B) 100 K
+C) 50 K
+D) 150 K
+ANS: B
+EXP: η = 1 − T₂/T₁. With η = 0.4 and T₂ = 300 K, T₁ = 300/0.6 = 500 K. For η = 0.5, T₁ = 300/0.5 = 600 K. The source temperature must rise by 600 − 500 = 100 K.
+
+Q: Cyclotron frequency depends on ________.
+A) radius
+B) q, B and m only
+C) speed
+D) energy
+ANS: B
+EXP: q, B and m only. ν = qB/2πm.
+
+Q: A body has initial velocity 5 m/s and acceleration 2 m/s². What is its velocity after 4 s?
+A) 7 m/s
+B) 8 m/s
+C) 13 m/s
+D) 18 m/s
+ANS: C
+EXP: v = u + at = 5 + 2×4 = 13 m/s.
+
+Q: The far field of a dipole falls off as ________.
+A) 1/r
+B) 1/r²
+C) 1/r⁴
+D) 1/r³
 ANS: D
-EXP: adiabatic steps. Reversible cycle.
+EXP: 1/r³. Dipole fields fall faster than a point charge’s 1/r².
+
+Q: The electric field inside a uniformly charged thin spherical shell is:
+A) equal to that on the surface
+B) zero everywhere inside
+C) proportional to the distance from the centre
+D) maximum at the centre
+ANS: B
+EXP: A Gaussian sphere inside the shell encloses no charge, and by symmetry E = 0.
+
+Q: Polarisation of light shows that light is a:
+A) transverse wave
+B) longitudinal wave
+C) sound wave
+D) stream of particles only
+ANS: A
+EXP: Only transverse waves can be polarised.
+
+Q: Two trains approach each other at 40 and 60 km/h. Relative speed is ________.
+A) 20 km/h
+B) 50 km/h
+C) 100 km/h
+D) 2400 km/h
+ANS: C
+EXP: 100 km/h. Speeds add.
+
+Q: In an elastic collision… is conserved.
+A) only KE
+B) only momentum
+C) both momentum and KE
+D) neither
+ANS: C
+EXP: both momentum and KE. Definition.
+
+Q: The peak value of an AC voltage is 220√2 V. Its rms value is:
+A) 440 V
+B) 220√2 V
+C) 110 V
+D) 220 V
+ANS: D
+EXP: V_rms = V_peak/√2 = 220 V.
+
+Q: Two point charges of 3 μC and 1 μC are 1 m apart in vacuum. What is the force between them? (k = 9 × 10⁹ N m²/C²)
+A) 3 × 10⁻³ N
+B) 27 × 10⁻³ N
+C) 36 × 10⁻³ N
+D) 270 × 10⁻³ N
+ANS: B
+EXP: F = kq₁q₂/r² = 9×10⁹ × 3×10⁻⁶ × 1×10⁻⁶ / 1² = 27 × 10⁻³ N.
+
+Q: Terminal velocity of a sphere is proportional to ________.
+A) r²
+B) r³
+C) 1/r
+D) r
+ANS: A
+EXP: r². v_t = 2r²(ρ − σ)g/9η.
+
+Q: Beams are made I-shaped to ________.
+A) resist bending with less material
+B) increase weight
+C) reduce stiffness
+D) look good
+ANS: A
+EXP: resist bending with less material. Material where stress is greatest.
+
+Q: An object is placed 15 cm in front of a convex lens of focal length 10 cm. Where is the image formed?
+A) 10 cm on the other side
+B) 30 cm on the other side
+C) 40 cm on the other side
+D) 30 cm on the same side
+ANS: B
+EXP: 1/v − 1/u = 1/f with u = −15: 1/v = 1/10 − 1/15, so v = 30 cm (real image).
+
+Q: The escape speed from a planet depends primarily on:
+A) Colour of the planet
+B) Mass of escaping object
+C) Mass and radius of the planet
+D) Atmospheric pressure alone
+ANS: C
+EXP: Escape speed = √(2GM/R), independent of the escaping object’s mass.
+
+Q: If the kinetic energy of a body is doubled without changing its mass, its momentum becomes:
+A) √2 times
+B) 2 times
+C) 4 times
+D) half
+ANS: A
+EXP: p = √(2mK). Doubling K multiplies p by √2.
+
+Q: Longest wavelength in the Lyman series comes from ________.
+A) n = ∞ → 1
+B) n = 2 → 1
+C) n = 3 → 2
+D) n = 3 → 1
+ANS: B
+EXP: n = 2 → 1. Smallest energy gap.
+
+Q: A pendulum’s period depends on ________.
+A) mass of bob
+B) colour
+C) amplitude (large)
+D) length and g
+ANS: D
+EXP: length and g. Not on mass.
+
+Q: A 4 kg mass on a spring of constant 400 N/m oscillates. What is the angular frequency?
+A) 0.1 rad/s
+B) 10 rad/s
+C) 20 rad/s
+D) 1600 rad/s
+ANS: B
+EXP: ω = √(k/m) = √(400/4) = 10 rad/s.
+
+Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
+A) Sixteen times
+B) Twice
+C) Four times
+D) Half
+ANS: B
+EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
+
+Q: A net force of 20 N acts on a 5 kg block on a smooth surface. What is its acceleration?
+A) 2 m/s²
+B) 4 m/s²
+C) 5 m/s²
+D) 100 m/s²
+ANS: B
+EXP: Newton's second law: a = F/m = 20/5 = 4 m/s².
+
+Q: In a series circuit, which quantity is the same through every resistor?
+A) Resistance
+B) Power
+C) Potential difference
+D) Current
+ANS: D
+EXP: The same current flows through all components in a series circuit.
+
+Q: Light of photon energy 5 eV falls on a metal of work function 2 eV. The stopping potential is:
+A) 2 V
+B) 5 V
+C) 3 V
+D) 7 V
+ANS: C
+EXP: KE_max = 5 − 2 = 3 eV, so the stopping potential is 3 V.
+
+Q: Charge on a 5 μF capacitor at 20 V is ________.
+A) 25 μC
+B) 100 μC
+C) 4 μC
+D) 0.25 μC
+ANS: B
+EXP: 100 μC. Q = CV = 5 × 20 = 100 μC.
+
+Q: Raising the intensity of light (above threshold) increases ________.
+A) stopping potential
+B) K_max
+C) the photocurrent
+D) threshold frequency
+ANS: C
+EXP: the photocurrent. More photons, more electrons.
+
+Q: Angle between true north and magnetic north is ________.
+A) azimuth
+B) dip
+C) declination
+D) inclination
+ANS: C
+EXP: declination. Declination (variation).
+
+Q: If the distance between two masses is doubled, the gravitational force between them becomes what?
+A) Half
+B) One-fourth
+C) Double
+D) Four times
+ANS: B
+EXP: F ∝ 1/r², so doubling r makes F one-fourth.
+
+Q: Lenz’s law is a consequence of conservation of ________.
+A) energy
+B) mass
+C) momentum
+D) charge
+ANS: A
+EXP: energy. Otherwise energy would appear from nothing.
+
+Q: A force of 20 N acts on a mass of 4 kg. What is the acceleration?
+A) 0.2 m/s²
+B) 5 m/s²
+C) 6 m/s²
+D) 80 m/s²
+ANS: B
+EXP: a = F/m = 20/4 = 5 m/s².
+
+Q: Speed of a wave on a string is ________.
+A) T/μ
+B) √(T/μ)
+C) Tμ
+D) √(μ/T)
+ANS: B
+EXP: √(T/μ). Tension and mass per length.
+
+Q: Moment of inertia of a ring about its axis is ________.
+A) ½MR²
+B) MR²/12
+C) ⅖MR²
+D) MR²
+ANS: D
+EXP: MR². All mass at R.
+
+Q: Dimensions of Planck’s constant are ________.
+A) [ML²T⁻²]
+B) [M⁻¹L³T⁻²]
+C) [MLT⁻¹]
+D) [ML²T⁻¹]
+ANS: D
+EXP: [ML²T⁻¹]. E = hν.
+
+Q: Fringe width in Young’s experiment is ________.
+A) Dd/λ
+B) λD/d
+C) λ/Dd
+D) λd/D
+ANS: B
+EXP: λD/d. β = λD/d.
 
 Q: In a common-emitter transistor amplifier, a change of 20 µA in the base current produces a change of 2 mA in the collector current. The common-base current gain α of the transistor is closest to:
 A) 0.01
@@ -64,298 +328,34 @@ D) 100
 ANS: B
 EXP: β = ΔI_C/ΔI_B = 2 mA/20 µA = 100. α = β/(1 + β) = 100/101 ≈ 0.99.
 
-Q: Two 6 μF capacitors in series give ________.
-A) 12 μF
-B) 3 μF
-C) 6 μF
-D) 36 μF
-ANS: B
-EXP: 3 μF. 1/C = 1/6 + 1/6, so C = 3 μF.
+Q: Which has the shortest wavelength?
+A) Gamma rays
+B) X-rays
+C) Radio waves
+D) Ultraviolet
+ANS: A
+EXP: Gamma rays. Gamma has the highest frequency.
 
-Q: A body has initial velocity 0 m/s and acceleration 4 m/s². What is its velocity after 6 s?
-A) 4 m/s
-B) 21 m/s
-C) 24 m/s
-D) 29 m/s
+Q: At a height equal to the Earth's radius above the surface, the acceleration due to gravity is:
+A) g/2
+B) 2g
+C) g/4
+D) g/8
 ANS: C
-EXP: v = u + at = 0 + 4×6 = 24 m/s.
+EXP: g′ = g R²/(R + h)². With h = R, g′ = g/4.
 
 Q: A bulb is rated 100 W, 220 V. Its resistance is:
-A) 0.45 Ω
-B) 484 Ω
-C) 22,000 Ω
-D) 2.2 Ω
-ANS: B
+A) 22,000 Ω
+B) 2.2 Ω
+C) 0.45 Ω
+D) 484 Ω
+ANS: D
 EXP: P = V²/R, so R = V²/P = 48,400/100 = 484 Ω.
 
-Q: For a simple harmonic oscillator, if the amplitude is doubled, the total energy becomes:
-A) four times
-B) half
-C) double
-D) the same
+Q: Steam burns are worse than boiling-water burns because steam has ________.
+A) extra latent heat
+B) lower temperature
+C) higher specific heat
+D) more mass
 ANS: A
-EXP: E = (1/2)kA², so doubling A multiplies E by 4.
-
-Q: A 5 kg mass falls freely from 10 m. What is its speed just before hitting the ground? (g = 10 m/s²)
-A) 10 m/s
-B) 14.14 m/s
-C) 17.14 m/s
-D) 200 m/s
-ANS: B
-EXP: v = √(2gh) = √(2×10×10) = 14.14 m/s (independent of mass).
-
-Q: A radioactive sample has a half-life of 10 days. What fraction remains after 30 days?
-A) 1/6
-B) 1/9
-C) 1/3
-D) 1/8
-ANS: D
-EXP: 30 days is 3 half-lives: (½)³ = 1/8.
-
-Q: Which Maxwell equation expresses that there are no magnetic monopoles?
-A) ∇×B = μ₀J
-B) ∇·B = 0
-C) ∇×E = −∂B/∂t
-D) ∇·E = ρ/ε₀
-ANS: B
-EXP: Zero divergence of B means magnetic field lines have no sources.
-
-Q: A planet has the same average density as the Earth but twice its radius. If the escape velocity from the Earth is 11.2 km/s, what is the escape velocity from this planet?
-A) 5.6 km/s
-B) 11.2 km/s
-C) 15.8 km/s
-D) 22.4 km/s
-ANS: D
-EXP: v = √(2GM/R) and M = (4/3)πR³ρ, so v = R√(8πGρ/3), i.e. v ∝ R when density is the same. Doubling R doubles v: 2 × 11.2 = 22.4 km/s.
-
-Q: Area under a velocity–time graph gives ________.
-A) displacement
-B) speed
-C) force
-D) acceleration
-ANS: A
-EXP: displacement. v × t.
-
-Q: Photon energy for n = 2 → n = 1 in hydrogen is ________.
-A) 10.2 eV
-B) 13.6 eV
-C) 12.1 eV
-D) 3.4 eV
-ANS: A
-EXP: 10.2 eV. 13.6 − 3.4.
-
-Q: Time of flight for u = 20 m/s at 30° (g = 10) is ________.
-A) 1 s
-B) 2 s
-C) 3.46 s
-D) 4 s
-ANS: B
-EXP: 2 s. 2u sin θ/g.
-
-Q: A full-wave rectifier is fed from a 50 Hz AC supply. What is the fundamental frequency of the ripple in its output?
-A) 50 Hz
-B) 25 Hz
-C) 100 Hz
-D) 200 Hz
-ANS: C
-EXP: A full-wave rectifier passes both half-cycles, giving two output pulses per input cycle, so the ripple frequency is 2 × 50 = 100 Hz.
-
-Q: A diode in reverse bias ________.
-A) doubles voltage
-B) passes almost no current
-C) conducts heavily
-D) acts as a short
-ANS: B
-EXP: passes almost no current. Barrier is raised.
-
-Q: Power of a lens of focal length 50 cm is ________.
-A) −2 D
-B) +0.5 D
-C) +50 D
-D) +2 D
-ANS: D
-EXP: +2 D. P = 1/0.5 m.
-
-Q: Horizontal component of Earth’s field is ________.
-A) B tan I
-B) B cos I
-C) B sin I
-D) B/cos I
-ANS: B
-EXP: B cos I. I is the dip angle.
-
-Q: Distance between two consecutive nodes is ________.
-A) λ
-B) λ/2
-C) 2λ
-D) λ/4
-ANS: B
-EXP: λ/2. Standing wave.
-
-Q: What is the kinetic energy of a body of mass 2 kg moving at 10 m/s?
-A) 50 J
-B) 100 J
-C) 110 J
-D) 200 J
-ANS: B
-EXP: KE = ½mv² = ½ × 2 × 10² = 100 J.
-
-Q: If the distance between two point charges is doubled, the electrostatic force between them becomes:
-A) Half
-B) One-fourth
-C) Four times
-D) Double
-ANS: B
-EXP: Coulomb's law: F ∝ 1/r². Doubling r makes F one-fourth.
-
-Q: The acceleration due to gravity on the Moon is about what fraction of that on Earth?
-A) 1/6
-B) 1/10
-C) 1/2
-D) 1/4
-ANS: A
-EXP: g on the Moon ≈ 1.62 m/s², about one-sixth of 9.8 m/s².
-
-Q: Hotter stars look ________.
-A) bluer
-B) darker
-C) the same
-D) redder
-ANS: A
-EXP: bluer. Wien’s law: shorter λ_max.
-
-Q: Detergents help cleaning because they ________.
-A) lower surface tension
-B) raise surface tension
-C) heat water
-D) raise viscosity
-ANS: A
-EXP: lower surface tension. Water wets better.
-
-Q: Torque is ________.
-A) F × r²
-B) r × F
-C) Iω²
-D) mv
-ANS: B
-EXP: r × F. Turning effect.
-
-Q: If speed doubles, KE becomes ________.
-A) double
-B) four times
-C) half
-D) the same
-ANS: B
-EXP: four times. KE ∝ v².
-
-Q: Brewster’s angle for glass (n = 1.5) is about ________.
-A) 34°
-B) 42°
-C) 45°
-D) 56°
-ANS: D
-EXP: 56°. tan i_B = 1.5.
-
-Q: The peak value of an AC voltage is 220√2 V. Its rms value is:
-A) 440 V
-B) 220 V
-C) 110 V
-D) 220√2 V
-ANS: B
-EXP: V_rms = V_peak/√2 = 220 V.
-
-Q: Two parallel wires with currents in the same direction ________.
-A) twist
-B) do not interact
-C) repel
-D) attract
-ANS: D
-EXP: attract. Like currents attract.
-
-Q: A radioactive sample has a half-life of 10 days. What fraction remains after 40 days?
-A) 1/8
-B) 1/16
-C) 1/32
-D) 1/4
-ANS: B
-EXP: 40/10 = 4 half-lives: (1/2)^4 = 1/16.
-
-Q: Planck's constant has the same dimensions as:
-A) Energy
-B) Power
-C) Linear momentum
-D) Angular momentum
-ANS: D
-EXP: h = E/ν has dimensions ML²T⁻² × T = ML²T⁻¹, the same as angular momentum (mvr).
-
-Q: The refractive index of glass is 1.5. The speed of light in glass is:
-A) 1.5 × 10⁸ m/s
-B) 3 × 10⁸ m/s
-C) 4.5 × 10⁸ m/s
-D) 2 × 10⁸ m/s
-ANS: D
-EXP: v = c/n = 3 × 10⁸/1.5 = 2 × 10⁸ m/s.
-
-Q: Period of a spring–mass system is ________.
-A) 2π√(k/m)
-B) m/k
-C) 2π√(l/g)
-D) 2π√(m/k)
-ANS: D
-EXP: 2π√(m/k). Heavier mass, slower.
-
-Q: A proton and an electron with the same momentum have ________.
-A) the proton longer
-B) equal wavelengths
-C) the electron longer
-D) no wavelength
-ANS: B
-EXP: equal wavelengths. λ depends only on p.
-
-Q: If the absolute temperature of a gas is made four times, its rms speed becomes:
-A) Four times
-B) Sixteen times
-C) Half
-D) Twice
-ANS: D
-EXP: v_rms = √(3RT/M), so v_rms ∝ √T. √4 = 2.
-
-Q: Beams are made I-shaped to ________.
-A) reduce stiffness
-B) increase weight
-C) look good
-D) resist bending with less material
-ANS: D
-EXP: resist bending with less material. Material where stress is greatest.
-
-Q: A charge q is at the centre of a cube. Flux through one face is ________.
-A) 6q/ε₀
-B) q/2ε₀
-C) q/ε₀
-D) q/6ε₀
-ANS: D
-EXP: q/6ε₀. Total flux q/ε₀ shared equally by 6 faces.
-
-Q: A body moves in a circle of radius 1 m, completing one revolution every 4 s. What is its centripetal acceleration? (π ≈ 3.14)
-A) 0.79 m/s²
-B) 1.57 m/s²
-C) 2.46 m/s²
-D) 4.93 m/s²
-ANS: C
-EXP: a = 4π²r/T² = 4 × 3.14² × 1/4² ≈ 2.46 m/s².
-
-Q: The ozone layer absorbs most ________.
-A) ultraviolet
-B) visible light
-C) radio waves
-D) infrared
-ANS: A
-EXP: ultraviolet. Protects life from UV.
-
-Q: A plano-convex lens of refractive index 1.5 has a curved surface of radius of curvature 20 cm. Its plane surface is silvered. The system behaves as:
-A) a concave mirror of focal length 20 cm
-B) a concave mirror of focal length 40 cm
-C) a concave mirror of focal length 20/3 cm (≈ 6.67 cm)
-D) a convex mirror of focal length 20 cm
-ANS: A
-EXP: Focal length of the lens: 1/f = (μ − 1)/R = 0.5/20, so f = 40 cm. Light passes through the lens twice and reflects once at the plane mirror (focal length infinite), so the power is P = 2/f + 0 = 2/40, giving an equivalent concave mirror of focal length 20 cm (equal to R/[2(μ − 1)]).
+EXP: extra latent heat. It gives 22.6 × 10⁵ J/kg on condensing.

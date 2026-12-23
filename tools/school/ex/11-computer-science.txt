@@ -24,6 +24,13 @@
 ! 3 | Name three kinds of system software with an example of each. | Operating system: Linux. Utility: antivirus or disk cleaner. Device driver: printer driver.
 ! 3 | Convert (725)₈ to binary, decimal and hexadecimal. | Binary 111 010 101. Decimal 7 × 64 + 2 × 8 + 5 = 469. Hexadecimal: 1 1101 0101 = 1D5.
 ! 2 | What is cache memory? Why is it used? | A small, very fast memory near the CPU. It keeps data that are used often, so the CPU waits less for RAM.
+? The binary of decimal 40 is | 101000 | 100100 | 110000 | 101010 | 32 + 8.
+? The hexadecimal number 2F in decimal is | 47 | 32 | 57 | 215 | 2 × 16 + 15.
+? Which is an input device? | scanner | plotter | speaker | projector | It sends a picture into the computer.
+? A device driver is a type of | system software | game | application software | hardware | It lets the system use a device.
+? ISCII was made to show | Indian scripts | Chinese scripts | music notes | only English | It is a code for Indian languages.
+! 2 | Convert (110111)₂ to decimal and octal. | Decimal: 32 + 16 + 4 + 2 + 1 = 55. Octal: 110 111 = 67.
+! 3 | Convert decimal 157 to binary, octal and hexadecimal. | Binary 10011101 (128 + 16 + 8 + 4 + 1).⏎Octal 235 (2 × 64 + 3 × 8 + 5).⏎Hexadecimal 9D (9 × 16 + 13).
 ## Boolean Logic
 | Gate | Output is 1 when |
 | AND | All inputs are 1 |
@@ -51,6 +58,13 @@ A **truth table** with n inputs has 2ⁿ rows.
 ! 2 | Draw the truth table of a two-input NAND gate in words. | 0,0 → 1; 0,1 → 1; 1,0 → 1; 1,1 → 0.
 ! 3 | Show how NAND gates can make a NOT gate and an AND gate. | NOT: join both inputs of a NAND to A, giving (A·A)′ = A′.⏎AND: pass A and B through a NAND, then through a NAND used as NOT, giving A·B.
 ! 2 | Find the output of (A + B)·A′ for A = 0, B = 1. | (0 + 1)·1 = 1.
+? The output of A XOR A is | 0 | 1 | A | A′ | Both inputs are the same.
+? (A′)′ is equal to | A | A′ | 1 | 0 | Two NOTs cancel.
+? A + 1 = | 1 | A | 0 | A′ | OR with 1 is always 1.
+? For A = 1, B = 0, the value of A·B′ is | 1 | 0 | 2 | undefined | B′ is 1, and 1·1 = 1.
+? A·(A + B) is equal to | A | B | A + B | 0 | This is the absorption law.
+! 2 | Write the Boolean expression of a gate that gives 0 only when both inputs are 1. Name the gate. | (A·B)′. It is the NAND gate.
+! 3 | Make the truth table of F = A·B + A′. | A B: 00 → 0 + 1 = 1; 01 → 0 + 1 = 1; 10 → 0 + 0 = 0; 11 → 1 + 0 = 1. So F is the same as A′ + B.
 ## Python Basics
 **Python** is interpreted, case sensitive and uses indentation for blocks. **Tokens:** keywords, identifiers, literals, operators, punctuators.
 **Identifier rules:** letters, digits and underscore; cannot begin with a digit; cannot be a keyword.
@@ -79,6 +93,14 @@ A **truth table** with n inputs has 2ⁿ rows.
 ! 3 | Write a program to swap two numbers and explain it. | a, b = 5, 9⏎a, b = b, a⏎print(a, b)⏎The right side is made into a tuple (9, 5) first and then unpacked.
 ! 2 | Name three types of error with an example of each. | Syntax: missing colon. Run-time: dividing by zero. Logical: using + in place of −.
 ! 3 | Find the value of each: (a) 5 + 3 * 2 ** 2 (b) 20 // 3 % 4 (c) not 5 > 3 and True | (a) 5 + 3 × 4 = 17.⏎(b) 20 // 3 = 6, and 6 % 4 = 2.⏎(c) not (5 > 3) is False, so the result is False.
+? What is printed by print(7 % 3 + 2 * 3)? | 7 | 9 | 3 | 13 | 1 + 6.
+? Which one is a keyword in Python? | elif | input | print | total | input and print are functions.
+? The value of int(8.9) is | 8 | 9 | 8.9 | an error | The fraction is dropped.
+? bool('') gives | False | True | an error | None | An empty string is false.
+? x = 4 ⏎x += 3 * 2 ⏎print(x) shows | 10 | 14 | 7 | 24 | 4 + 6.
+! 2 | Find the output: ⏎x, y = 4, 9 ⏎x, y = y, x + y ⏎print(x, y) | 9 13
+! 2 | Distinguish between = and == in Python. | = gives a value to a name, as in x = 5. == compares two values and gives True or False.
+! 3 | Write a program that reads marks of three subjects and prints the total and the average with two decimals. | a = float(input())⏎b = float(input())⏎c = float(input())⏎t = a + b + c⏎print('Total', t)⏎print('Average', round(t / 3, 2))
 ## Flow of Control
 **Selection:** `if`, `if…else`, `if…elif…else`. **Iteration:** `for`, `while`.
 - `range(start, stop, step)` leaves out the stop value.
@@ -104,6 +126,15 @@ A **truth table** with n inputs has 2ⁿ rows.
 ! 3 | Write a program to print this pattern: 1, 12, 123, 1234 on separate lines. | for i in range(1, 5):⏎    for j in range(1, i + 1):⏎        print(j, end='')⏎    print()
 ! 2 | Distinguish between break and continue. | break ends the loop fully; continue leaves the rest of that round and goes to the next.
 ! 3 | Write a program to check if a number is a palindrome. | n = int(input())⏎m, r = n, 0⏎while m > 0:⏎    r = r * 10 + m % 10⏎    m //= 10⏎print('Palindrome' if r == n else 'Not a palindrome')
+? list(range(10, 0, -4)) gives | [10, 6, 2] | [10, 6, 2, -2] | [10, 6] | [6, 2] | It stops before 0.
+? The else part of a for loop runs when | the loop ends without break | the loop has break | the list is empty only | there is an error | break skips it.
+? x = 7 ⏎print('Odd' if x % 2 else 'Even') shows | Odd | Even | 1 | an error | 7 % 2 is 1, which is true.
+? i = 1 ⏎while i < 20: i *= 3 ⏎print(i) shows | 27 | 9 | 20 | 21 | 1, 3, 9, 27.
+? Which loop is best when the number of rounds is known? | for | while | do-while | goto | range gives the count.
+! 2 | Find the output: ⏎for i in range(1, 6): ⏎    if i % 2 == 0: ⏎        print(i * i, end=' ') | 4 16
+! 2 | Rewrite with a while loop: ⏎for i in range(3, 10, 2): ⏎    print(i) | i = 3⏎while i < 10:⏎    print(i)⏎    i += 2
+! 3 | Write a program to find the factorial of a number. | n = int(input())⏎f = 1⏎for i in range(2, n + 1):⏎    f *= i⏎print(f)
+! 3 | Write a program to find the HCF of two numbers. | a = int(input())⏎b = int(input())⏎while b:⏎    a, b = b, a % b⏎print(a)
 ## Strings, Lists, Tuples and Dictionaries
 **Index** begins at 0; −1 is the last. **Slice** `s[start:stop:step]` leaves out stop. `s[::-1]` reverses.
 | Type | Useful methods |
@@ -128,6 +159,14 @@ A **truth table** with n inputs has 2ⁿ rows.
 ! 3 | Write a program to find the second largest number in a list of distinct numbers. | L = [12, 45, 7, 33]⏎a = b = float('-inf')⏎for x in L:⏎    if x > a: a, b = x, a⏎    elif x > b: b = x⏎print(b)
 ! 2 | Give two differences between a list and a tuple. | A list is mutable and uses [ ]; a tuple is immutable and uses ( ). A tuple can be a key of a dictionary; a list cannot.
 ! 3 | Write a program to check whether a string is a palindrome, leaving out capital and small letters. | s = input().lower()⏎if s == s[::-1]:⏎    print('Palindrome')⏎else:⏎    print('Not a palindrome')
+? 'Hello World'.count('l') gives | 3 | 2 | 4 | 1 | Two in Hello and one in World.
+? [5, 6, 7, 8][-2] gives | 7 | 6 | 8 | 5 | −1 is the last item.
+? 'python'.capitalize() gives | Python | PYTHON | python | pYTHON | Only the first letter is made capital.
+? L = [1, 2, 3] ⏎M = L ⏎M[0] = 9 ⏎print(L) shows | [9, 2, 3] | [1, 2, 3] | [9] | an error | Both names point to one list.
+? list({'a': 1, 'b': 2}) gives | ['a', 'b'] | [1, 2] | [('a', 1), ('b', 2)] | ['a', 1, 'b', 2] | A loop over a dictionary gives keys.
+! 2 | Find the output: ⏎s = 'COMPUTER' ⏎print(s[::2], s[-3:]) | CMUE TER
+! 3 | Write a program that removes duplicate items from a list and keeps the order. | L = [4, 2, 4, 7, 2]⏎R = []⏎for x in L:⏎    if x not in R:⏎        R.append(x)⏎print(R)
+! 3 | A dictionary has names and marks. Write a program to print the names of students with marks above 75. | D = {'Asha': 82, 'Ravi': 64, 'Meena': 91}⏎for n in D:⏎    if D[n] > 75:⏎        print(n)
 ## Society, Law and Ethics
 **Digital footprint:** the trail of data left online; active or passive. **Netiquette:** be ethical, respectful and responsible.
 | Term | Meaning |
@@ -153,3 +192,10 @@ A **truth table** with n inputs has 2ⁿ rows.
 ! 2 | Why should e-waste be recycled? | It has harmful metals such as lead, mercury and cadmium that pollute soil and water; useful metals can be recovered.
 ! 2 | Distinguish between copyright and patent. | Copyright protects creative work such as books and software; a patent protects an invention.
 ! 3 | What steps should a victim of cyber bullying take? | Do not reply; save the proof (screenshots); block and report; tell a parent or teacher; complain on the national cyber crime portal or helpline 1930.
+? Following someone online again and again to frighten them is | cyber stalking | phishing | piracy | spam | It is a crime under the law.
+? CC BY is a licence of | Creative Commons | Microsoft | BIS | the RBI | The work can be used with credit.
+? Two-step login adds safety because it needs | a second proof, such as an OTP | a longer name | a new phone | no password | A stolen password alone is not enough.
+? The Digital Personal Data Protection Act of India was passed in | 2023 | 2000 | 2005 | 1986 | It protects personal data.
+? Making and selling copies of a paid program without permission is | software piracy | open source | phishing | freeware | It breaks copyright.
+! 2 | Distinguish between freeware and open source software. | Freeware costs nothing, but its source code is not given. Open source gives the code, which can be changed and shared under its licence.
+! 3 | How does technology help people with disabilities? Give three examples. | Screen readers speak the text for blind users.⏎Captions and signs help deaf users.⏎Voice typing and special switches help those who cannot use their hands.
