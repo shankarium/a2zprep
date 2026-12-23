@@ -4,14 +4,14 @@ This chapter is built from the CMAT papers of 2021 to 2026, the coaching analyse
 
 ## CMAT: Exam Pattern, Marking and Strategy (2027)
 
-CMAT 2027 is on **Thursday, 11 February 2027**, conducted by the National Testing Agency (NTA) as a computer-based test. NTA says it may be held in more than one shift; your shift is printed on the admit card. **Registration is open** at cmat.nta.nic.in until **20 December 2026** (11:50 pm).
+CMAT 2027 is on **Thursday, 11 February 2027**, conducted by the National Testing Agency (NTA) as a computer-based test. NTA says it may be held in more than one shift; your shift is printed on the admit card. NTA extended registration at cmat.nta.nic.in to **23 December 2026** (11:50 pm); late registration with ₹500 extra runs from **25 to 28 December 2026**.
 
-| Event | Date (NTA CMAT-2027 Information Bulletin) |
+| Event | Date (NTA notice of 20 December 2026 and Information Bulletin) |
 |---|---|
-| Online application | 23 November to 20 December 2026 |
-| Last date for fee payment | 21 December 2026 |
-| Late application with ₹500 late fee | 22 to 25 December 2026 |
-| Correction window | 26 to 28 December 2026 |
+| Online application | 23 November to 23 December 2026 (extended) |
+| Last date for fee payment | 24 December 2026 |
+| Late application with ₹500 late fee | 25 to 28 December 2026 |
+| Correction window | 29 to 31 December 2026 |
 | Exam city intimation | 21 January 2027 |
 | Admit card | 4 February 2027 |
 | Exam | 11 February 2027, 180 minutes |

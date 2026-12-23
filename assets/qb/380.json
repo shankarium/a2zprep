@@ -1,1 +1,1 @@
-[["d7-jam-003","Evaluate lim (x → 0) (sin x − x) / x³.",["−1/6","0","−1/2","1/3"],0,"Using the Maclaurin series sin x = x − x³/6 + x⁵/120 − …, we get sin x − x = −x³/6 + O(x⁵). Dividing by x³ and letting x → 0 gives −1/6.",1,""]]
+[["d7-jam-004","Let y(x) satisfy dy/dx + y = e^(−x) with y(0) = 1. What is y(1)?",["1/e","2e","e/2","2/e"],3,"The integrating factor is eˣ, so d(y eˣ)/dx = 1, giving y eˣ = x + C. From y(0) = 1, C = 1, so y = (x + 1)e^(−x) and y(1) = 2/e.",1,""]]

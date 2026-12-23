@@ -159,7 +159,7 @@
   function pick(list, o, n, a) {
     // target level from recent accuracy: weak -> easy first, needs work -> moderate, strong -> hard
     var want = !o ? 1 : o.acc < 50 ? 0 : o.acc < 80 ? 1 : 2;
-    var score = function (q) { var x = a[q[0]], s = x ? (x.ok ? 30 : 10) : 0; return s + Math.abs(q[5] - want) * 4 + Math.random() * 3; };
+    var score = function (q) { var x = a[q[0]]; (q[7] || []).forEach(function (i) { x = x || a[i]; }); var s = x ? (x.ok ? 30 : 10) : 0; return s + Math.abs(q[5] - want) * 4 + Math.random() * 3; };
     return list.slice().sort(function (p, q) { return score(p) - score(q); }).slice(0, n);
   }
   function quiz(X, weak, work, strong) {

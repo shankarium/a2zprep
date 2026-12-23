@@ -91,9 +91,9 @@ def beautify(html):
             q = p.decode_contents().strip() if p else ''
             steps = ol.find_all('li', recursive=False) if ol else []
             st = ''.join(f'<li{" class=ans" if k == len(steps) - 1 and len(steps) > 1 else ""}><span class="xn" aria-hidden="true">{"✓" if k == len(steps) - 1 and len(steps) > 1 else k + 1}</span><div>{s.decode_contents()}</div></li>' for k, s in enumerate(steps))
-            out.append(_head('example', 'Worked example', 'example'))
+            out.append(_head('example', 'Worked example', 'example').replace('id="example"', '', 1) if any(x[0] == 'example' for x in toc) else _head('example', 'Worked example', 'example'))
             out.append(f'<div class="wex"><div class="wq"><span class="wl">Question</span>{q}</div><ol class="ws">{st}</ol></div>')
-            toc.append(('example', 'Example'))
+            if not any(x[0] == 'example' for x in toc): toc.append(('example', 'Example'))
             i += 1; continue
         if name == 'div' and cls == 'warn':
             lis = el.find_all('li')

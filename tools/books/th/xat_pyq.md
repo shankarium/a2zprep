@@ -4,7 +4,7 @@ This chapter is built from the XAT papers of 2021 to 2026 and from the XAT 2027 
 
 ## XAT: Exam Pattern, Marking and Strategy (2027)
 
-XAT 2027 is on **Sunday, 3 January 2027, from 2:00 pm to 5:00 pm**, as a computer-based test conducted by XLRI Jamshedpur. The admit card is due from **20 December 2026** (tentative) and the result in the **last week of January 2027**. Registration closed on 11 December 2026 after an extension.
+XAT 2027 is on **Sunday, 3 January 2027, from 2:00 pm to 5:00 pm**, as a computer-based test conducted by XLRI Jamshedpur. The admit card, first planned for 20 December, is now expected from **24 December 2026** (tentative) and the result in the **last week of January 2027**. Registration closed on 11 December 2026 after an extension, and reopened for one day on 23 December.
 
 | Item | What is notified for XAT 2027 |
 |---|---|

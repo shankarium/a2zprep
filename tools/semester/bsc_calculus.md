@@ -325,7 +325,7 @@ Divide by 2y₁ (y₁ ≠ 0):
 (1 − x²) y₂ − x y₁ − a² y = 0. … (1)
 
 **Step 3: Differentiate (1) n times by Leibniz's theorem.**
-- For (1 − x²)y₂: take u = y₂ and v = 1 − x², with v₁ = −2x, v₂ = −2, v₃ = 0. The nth derivative is (1 − x²)yₙ₊₂ + n(−2x)yₙ₊₁ + [n(n − 1)/2](−2)yₙ = (1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ.
+- For (1 − x²)y₂: take u = y₂ and v = 1 − x², with v₁ = −2x, v₂ = −2, v₃ = 0. The nth derivative is (1 − x²)yₙ₊₂ + n(−2x)yₙ₊₁ + [n(n − 1)/2] × (−2)yₙ = (1 − x²)yₙ₊₂ − 2nx yₙ₊₁ − n(n − 1)yₙ.
 - For x y₁: u = y₁, v = x. The nth derivative is x yₙ₊₁ + n yₙ.
 - For a² y: a² yₙ.
 

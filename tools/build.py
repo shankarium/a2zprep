@@ -15,8 +15,8 @@ TOOLS = os.path.join(ROOT, 'tools')
 import hashlib as _hl
 ASSET_V = _hl.md5(b''.join(open(os.path.join(TOOLS, f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
 SITE = 'https://www.a2zprep.in'
-UPDATED_ISO = '2026-12-23'
-UPDATED = '23 December 2026'
+UPDATED_ISO = '2026-12-24'
+UPDATED = '24 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
@@ -884,6 +884,25 @@ PAGE_HASH = {}
 PAGES = []
 PLAN = {}
 
+def same_key(s):
+    return re.sub(r'\s+', ' ', re.sub(r'[“”"‘’\'`.,:;?!]+', ' ', str(s).replace(' - ', ' '))).strip().lower() or str(s)
+
+
+def _once_per_exam(L):
+    """An exam's practice page shows a question once."""
+    seen, out = set(), []
+    for q in L:
+        k = None if q.get('set') or not q.get('o') else (q.get('x'), q.get('sec'), same_key(q['q']), tuple(sorted(same_key(o) for o in q['o'])))
+        if k and k in seen:
+            continue
+        seen.add(k); out.append(q)
+    return out
+
+
+_nq = len(Q)
+Q[:] = _once_per_exam(Q)
+print('repeated questions left out of exam practice pages:', _nq - len(Q))
+
 # ---------------------------------------------------------------- practice index structures
 def qcount(code):
     return sum(code in q['ex'] for q in Q)
@@ -906,7 +925,10 @@ def _topic_match(q):
 
 _tp_q = OrderedDict((t['slug'], []) for t in TP.TOPICS)
 _set_tp = {}
-_tp_seen = set()  # a topic page shows each question once, even when several exam sets carry the same question
+_tp_seen = {}  # a topic page shows each question once, even when several exam sets carry the same question (options may be in another order)
+TOPIC_DUP = {}  # id of a dropped copy -> id of the question that is kept
+
+
 for q in Q:
     if q.get('set') and q['set'] in _set_tp:
         sl = _set_tp[q['set']]  # a passage set stays together on the topic of its first question
@@ -915,15 +937,17 @@ for q in Q:
         if q.get('set'):
             _set_tp[q['set']] = sl
     if sl:
-        _k = None if q.get('set') else (sl, q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o']), q['a'])
+        _k = None if q.get('set') else (sl, same_key(q['q']), tuple(sorted(same_key(o) for o in q['o'])), same_key(q['o'][q['a']]) if isinstance(q['a'], int) and q['o'] else str(q['a']))
         if _k in _tp_seen:
+            TOPIC_DUP[q['id']] = _tp_seen[_k]
             continue
         if _k:
-            _tp_seen.add(_k)
+            _tp_seen[_k] = q['id']
         _tp_q[sl].append(q)
 TOPIC = OrderedDict((t['slug'], dict(t, qs=_tp_q[t['slug']], url=f"/practice/{SUBJ_SLUG[t['subj']]}/{t['slug']}/"))
                     for t in TP.TOPICS if len(_tp_q[t['slug']]) >= TP.MIN_QS)
 TOPIC_OF_Q = {q['id']: sl for sl, t in TOPIC.items() for q in t['qs']}
+TOPIC_OF_Q.update({d: TOPIC_OF_Q[k] for d, k in TOPIC_DUP.items() if k in TOPIC_OF_Q})
 
 
 def topics_for_exam(k):
@@ -2135,9 +2159,15 @@ def pool_book_files(bslug):
             (not c.get('books') and any(use.get(tuple(t), set()) & exams for t in c['topics']))]
 
 
+def md_tables(text):
+    """A table needs a blank line above it, or it shows as raw | signs."""
+    return re.sub(r'(?m)^((?![ \t]*\|)[^\n]*\S[^\n]*)\n(?=\|[^\n]*\|[ \t]*\n\|[ :|-]+\|?[ \t]*$)', r'\1\n\n', text)
+
+
 def _md_split(text):
     """Markdown -> (h1 title or None, intro html, [(section title, html)])."""
     import markdown
+    text = md_tables(text)
     h = markdown.markdown(text, extensions=['tables', 'admonition', 'sane_lists'])
     h = h.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')
     title = None
@@ -2857,6 +2887,7 @@ def build_practice():
                     sn = f'{st} questions'
                 elif _psc_shared(q):
                     sn = PSC_SHARED_SEC
+            sn = next((s_ for s_ in secs if s_ != sn and slugify(s_) == slugify(sn)), sn)  # 'A & B' and 'A and B' are one section
             secs.setdefault(sn, OrderedDict()).setdefault(q['t'], []).append(q)
         if st:
             if PSC_SHARED_SEC in secs:
@@ -5344,6 +5375,12 @@ def pyq_url(k):
     return f'/previous-year-papers/{SLUG[k]}/'
 
 
+def site_link(s):
+    """A full https address from a guide's site value such as 'ssc.gov.in' or 'licindia.in (Careers)'."""
+    m = re.search(r'(https?://\S+)|([a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[^\s()]*)?)', s, re.I)
+    return (m[1] or 'https://' + m[2]) if m else s
+
+
 def build_pyq_exams():
     """One detailed previous-papers page per exam: official sources (or an honest 'not published' note), pattern, topic weight,
     labelled model papers, a plan for using papers, and FAQs."""
@@ -5366,7 +5403,7 @@ def build_pyq_exams():
             status = (f'<div class="panel pyqno"><p class="eyebrow">Official papers not published</p><h2>Are {e(sh)} previous year papers available?</h2>'
                       f'<p>{e(note)}</p>'
                       '<p style="margin-top:8px"><b>About "previous papers" on other websites:</b> when the exam body does not publish its papers, the papers you find online are usually rebuilt from candidates\' memory. Questions can be incomplete or the answers wrong, so use them with care.</p>'
-                      + (f'<p style="margin-top:8px">The official website is <a href="{e(site)}" rel="nofollow noopener" target="_blank">{e(site.split("//")[-1].strip("/"))}</a>: check it for answer keys and notices.</p>' if site else '') + '</div>')
+                      + (f'<p style="margin-top:8px">The official website is <a href="{e(site_link(site))}" rel="nofollow noopener" target="_blank">{e(site_link(site).split("//")[-1].strip("/"))}</a>: check it for answer keys and notices.</p>' if site else '') + '</div>')
         mp = ''
         if k in MODEL_OF or k in MOCK_OF:
             mp = (f'<div class="panel"><h2>{e(sh)} model papers and mock tests (free)</h2>'

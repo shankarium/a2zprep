@@ -11,7 +11,8 @@
 CHECKED = '2026-12-15'
 # per-exam check dates: an exam moves to a newer date only when its official site was actually read that day
 # (SSC's site could not be reached from the cloud on 20 December 2026, so the six SSC exams stay at 15 December).
-CHECKED_AT = {k: '2026-12-20' for k in ('UPSC', 'NDA', 'CDS', 'ESE', 'JEEM', 'NEET', 'UGCNET', 'CTET', 'CLAT', 'GATE')}
+CHECKED_AT = {k: '2026-12-20' for k in ('UPSC', 'ESE', 'JEEM', 'NEET', 'UGCNET', 'CTET', 'CLAT', 'GATE')}
+CHECKED_AT.update({k: '2026-12-24' for k in ('NDA', 'CDS')})
 
 
 def checked(k):
@@ -129,8 +130,8 @@ NEWS = {
         'cut-off': ('none', 'UPSC publishes cut-off marks for CSE 2026 only after the final result, which is not out yet.', []),
     }),
     'NDA': dict(cycle='2027', portal=UPSC_NDA, body='upsc', stages={
-        'notification': ('out', 'NDA & NA (I) 2027 is notified (notice 03/2027). Apply by 22 December 2026, 6 pm.', [
-            ('2026-12-22', 'Last date to apply, NDA & NA (I) 2027 (6:00 pm, upsconline.gov.in)', *UPSC_NDA)]),
+        'notification': ('out', 'NDA & NA (I) 2027 is notified (notice 03/2027). UPSC extended the last date to apply to 24 December 2026, 6 pm.', [
+            ('2026-12-24', 'Extended last date to apply, NDA & NA (I) 2027 (6:00 pm, upsconline.gov.in)', *UPSC_NDA)]),
         'admit-card': ('none', 'The e-admit card is not out yet. The exam is on 11 April 2027.', [
             ('2027-04-11', 'NDA & NA (I) 2027 written exam', *UPSC_NDA)]),
         'answer-key': ('none', 'UPSC does not publish the answer key right after the exam; it releases it after the final result of the cycle.', []),
@@ -138,8 +139,8 @@ NEWS = {
         'cut-off': ('none', 'UPSC publishes NDA cut-off marks after the final result of the cycle.', []),
     }),
     'CDS': dict(cycle='2027', portal=UPSC_CDS, body='upsc', stages={
-        'notification': ('out', 'CDS (I) 2027 is notified (notice 04/2027). Apply by 22 December 2026, 6 pm.', [
-            ('2026-12-22', 'Last date to apply, CDS (I) 2027 (6:00 pm, upsconline.gov.in)', *UPSC_CDS)]),
+        'notification': ('out', 'CDS (I) 2027 is notified (notice 04/2027). UPSC extended the last date to apply to 24 December 2026, 6 pm.', [
+            ('2026-12-24', 'Extended last date to apply, CDS (I) 2027 (6:00 pm, upsconline.gov.in)', *UPSC_CDS)]),
         'admit-card': ('none', 'The e-admit card is not out yet. The exam is on 11 April 2027.', [
             ('2027-04-11', 'CDS (I) 2027 written exam', *UPSC_CDS)]),
         'answer-key': ('none', 'UPSC does not publish the answer key right after the exam; it releases it after the final result of the cycle.', []),

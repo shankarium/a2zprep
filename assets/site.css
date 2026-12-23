@@ -1225,3 +1225,8 @@ html.hd-tuck .side,html.hd-tuck .rtoc,html.hd-tuck .psecs{top:12px}
 .vz-more summary{cursor:pointer;font-weight:700;margin-top:10px;padding:10px 0;color:var(--navy)}.vz-ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vz-ex a{padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:.92rem;background:var(--bg)}
 .vz-go{background:linear-gradient(180deg,rgba(20,27,52,0) 35%,rgba(20,27,52,.72));justify-content:flex-end;padding-bottom:16px}.vz-go i{width:66px;height:66px}
 .vz-ban{display:flex;gap:14px;align-items:center;margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#1d2a6b,#3a2f8f 55%,#7a2f7f);color:#fff;text-decoration:none;max-width:560px}.vz-ban i{font-style:normal;flex:none;width:48px;height:48px;border-radius:50%;background:#ffc53d;color:#1d2a6b;font-size:20px;display:flex;align-items:center;justify-content:center;padding-left:4px}.vz-ban b{display:block;font-size:1.08rem}.vz-ban small{opacity:.9}
+/* long web addresses, code and data tables stay inside a phone screen */
+pre{overflow-x:auto;max-width:100%}
+.prose li,.prose p,main li a,main p a{overflow-wrap:anywhere}
+.q>table,.passage>table,.setwrap>table{display:block;overflow-x:auto;max-width:100%}
+main ol.clean>li,main ul.clean>li{overflow-wrap:anywhere}

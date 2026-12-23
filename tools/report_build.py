@@ -1,7 +1,19 @@
 """Personal strengths and weaknesses report: data files and the /my-report/ page."""
-import json, os
+import json, os, re
 
 REPORT = '/my-report/'
+
+
+def uniq(rows, same, dup=()):
+    """One copy of each question (same words, same options in any order). Ids of the other copies go in the last field, so saved answers still count."""
+    out = {}
+    for r in rows:
+        k = (same(r[1]), tuple(sorted(same(o) for o in r[2])), same(r[2][r[3]]) if isinstance(r[3], int) and r[3] < len(r[2]) else str(r[3]))
+        if k in out: out[k][7].append(r[0])
+        else: out[k] = r + [[]]
+    if dup:
+        for r in out.values(): r[7] += dup.get(r[0], [])
+    return [r if r[7] else r[:7] for r in out.values()]
 
 
 def build(G):
@@ -37,7 +49,7 @@ def build(G):
     mk = {m['slug']: m['title'] for m in G['MOCKS']}
     # mock-test topic -> practice topic, so weak topics from a mock can be drilled with practice questions.
     # Match only on the same name, the same study page, or when every word of the practice topic is in the mock topic name.
-    import glob, re
+    import glob
     words = lambda s: set(re.findall(r'[a-z0-9]+', s.lower())) - {'and', 'of', 'the', 'a', 'for', 'in', 'with', 'to', 'basics', 'method', 'questions'}
     byname = {t[0].lower(): i for i, t in enumerate(tp)}; bystudy = {}
     for i, t in enumerate(tp):
@@ -61,10 +73,14 @@ def build(G):
     open(os.path.join(d, 'report.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     qd = os.path.join(d, 'qb')
     os.makedirs(qd, exist_ok=True)
+    for f in os.listdir(qd):  # question files of topics that no longer exist
+        if f[:-5].isdigit() and int(f[:-5]) >= len(tp): os.remove(os.path.join(qd, f))
+    dups = {}
+    for d_, k_ in G['TOPIC_DUP'].items(): dups.setdefault(k_.lower(), []).append(d_.lower())
     for sl, t in TOPIC.items():
         rows = [[q['id'].lower(), q['q'], [str(o) for o in q['o']], q['a'], q.get('m', ''), lv.get(q['l'], 1), q.get('sc', '')]
                 for q in t['qs'] if not q.get('set')]
-        open(os.path.join(qd, f'{ti[sl]}.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+        open(os.path.join(qd, f'{ti[sl]}.json'), 'w', encoding='utf-8').write(json.dumps(uniq(rows, G['same_key'], dups), ensure_ascii=False, separators=(',', ':')))
     for i, qs in eq.items():
         seen, rows = set(), []
         for q in qs:
@@ -72,7 +88,7 @@ def build(G):
                 continue
             seen.add(q['id'].lower())
             rows.append([q['id'].lower(), q['q'], [str(o) for o in q['o']], q['a'], q.get('m', ''), lv.get(q['l'], 1), q.get('sc', '')])
-        open(os.path.join(qd, f'{i}.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+        open(os.path.join(qd, f'{i}.json'), 'w', encoding='utf-8').write(json.dumps(uniq(rows, G['same_key']), ensure_ascii=False, separators=(',', ':')))
     faqs = [
         ('How is my report worked out?', 'From the practice questions you answer on A2Z Prep. Each question belongs to a topic. For every topic we look at your last 10 answers: 80% or more correct is a strength, 50 to 79% needs work, below 50% is a weak topic. A topic needs at least 5 answers before it gets a label, so one unlucky guess does not count against you.'),
         ('What does "Fix my weak topics" do?', 'It builds a short set of 10 questions mostly from your weak topics, starting with easier questions and ones you have not tried or got wrong before. As your recent answers in a topic improve, the questions get harder and the topic moves up to "needs work" and then "strength". A couple of questions from your strong topics come back now and then so you do not forget them.'),

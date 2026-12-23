@@ -199,7 +199,7 @@ Light of wavelength 248 nm ejects electrons from a surface whose work function i
 
 - Parallel plate C = ε₀A/d; a slab of thickness t and constant K: C = ε₀A/[d − t + t/K]; a metal slab: C = ε₀A/(d − t).
 - Energy U = ½CV² = Q²/2C. With the battery connected, inserting a dielectric multiplies C, Q and U by K; with the battery removed, Q is fixed, V and U are divided by K.
-- **Charge sharing:** common potential (C₁V₁ + C₂V₂)/(C₁ + C₂); energy lost = ½[C₁C₂/(C₁ + C₂)](V₁ − V₂)².
+- **Charge sharing:** common potential (C₁V₁ + C₂V₂)/(C₁ + C₂); energy lost = ½[C₁C₂/(C₁ + C₂)] × (V₁ − V₂)².
 
 ### Circuits
 
@@ -245,7 +245,7 @@ Physical chemistry supplies most of the chemistry numerical-value questions. The
 
 - First order: k = (2.303/t) log[a/(a − x)]; t½ = 0.693/k, independent of concentration; t₉₉.₉ ≈ 10 t½; 75% completion = 2 t½.
 - Zero order: [A] = [A]₀ − kt; t½ = [A]₀/2k.
-- Arrhenius: log(k₂/k₁) = [Ea/(2.303R)](T₂ − T₁)/(T₁T₂). A rate that doubles for a 10 K rise near 300 K means Ea ≈ 53 kJ mol⁻¹.
+- Arrhenius: log(k₂/k₁) = [Ea/(2.303R)] × (T₂ − T₁)/(T₁T₂). A rate that doubles for a 10 K rise near 300 K means Ea ≈ 53 kJ mol⁻¹.
 - Units of k: (mol L⁻¹)^(1−n) s⁻¹.
 
 ### Electrochemistry

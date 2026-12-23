@@ -17,8 +17,8 @@
   function today() { var d = new Date(Date.now() + 5.5 * 36e5); return d.toISOString().slice(0, 10); }
   function loadR() { return R ? Promise.resolve(R) : fetch('/assets/report.json').then(function (r) { return r.json(); }).then(function (j) { return (R = j); }); }
   var QC = {};
-  function topicQs(t) { return QC[t] ? Promise.resolve(QC[t]) : fetch('/assets/qb/' + t + '.json').then(function (r) { return r.json(); }).then(function (rows) { return (QC[t] = rows.map(function (x) { return { id: x[0], q: x[1], o: x[2], a: x[3], e: x[4], t: t }; })); }); }
-  function qById(id) { var t = R.q[id]; if (t == null) return Promise.resolve(null); return topicQs(t).then(function (L) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }); }
+  function topicQs(t) { return QC[t] ? Promise.resolve(QC[t]) : fetch('/assets/qb/' + t + '.json').then(function (r) { return r.json(); }).then(function (rows) { return (QC[t] = rows.map(function (x) { return { id: x[0], q: x[1], o: x[2], a: x[3], e: x[4], t: t, al: x[7] || [] }; })); }); }
+  function qById(id) { var t = R.q[id]; if (t == null) return Promise.resolve(null); return topicQs(t).then(function (L) { for (var i = 0; i < L.length; i++) if (L[i].id === id || L[i].al.indexOf(id) >= 0) return L[i]; return null; }); }
   function tname(t) { return R.tp[t] ? R.tp[t][0] : ''; }
   function topicHelp(q) { var tp = R && R.tp[q.t]; if (!tp) return ''; return '<p class="small sq-help">Still unsure? ' + (tp[3] ? '<a href="' + esc(tp[3]) + '">Read the ' + esc(tp[0]) + ' lesson</a> · ' : '') + '<a href="' + esc(tp[2]) + '">More ' + esc(tp[0]) + ' questions</a></p>'; }
 
