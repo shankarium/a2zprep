@@ -1,364 +1,20 @@
 # RRB ALP CBT-2 Part B Electrical Trades Practice Set 1: Trade: Electrical (75)
 
-Q: A 1500 W appliance runs 9 hours a day. How many units does it use in 30 days?
-A) 13.5 units
-B) 45 units
-C) 405 units
-D) 4,050 units
-ANS: C
-EXP: Energy = 1500 × 9 × 30 ÷ 1,000 = 405 kWh.
-
-Q: A Thevenin equivalent circuit has:
-A) two current sources
-B) a current source in series with a resistance
-C) a voltage source in series with a resistance
-D) only a resistance
-ANS: C
-EXP: Norton's form has a current source in parallel.
-
-Q: As per standard wiring practice in India (IS 732), a lighting sub-circuit in domestic wiring should not have more than:
-A) 5 points
-B) 10 points
-C) 15 points
-D) 20 points
-ANS: B
-EXP: A lighting sub-circuit is limited to 10 points (light, fan and socket outlets of the lighting type) and a total load of 800 W. Power sub-circuits are limited to two outlets.
-
-Q: A balanced three-phase load takes 5 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 1.556 kW
-B) 4.669 kW
-C) 2.696 kW
-D) 3.594 kW
-ANS: C
-EXP: P = √3 V I cos φ = 1.732 × 415 × 5 × 0.75 = 2.696 kW.
-
-Q: What is the power factor of a circuit with a resistance of 8 Ω in series with an inductive reactance of 6 Ω?
-A) 0.6
-B) 0.75
-C) 0.8
-D) 1.333
-ANS: C
-EXP: cos φ = R ÷ Z = 8 ÷ 10 = 0.8 lagging.
-
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 0.44 V
-B) 8,800 V
-C) 44 V
-D) 22 V
+Q: A self-excited DC shunt generator fails to build up voltage. One possible reason is that:
+A) the field circuit resistance is less than the critical resistance
+B) the speed is above the critical speed
+C) the residual magnetism is too high
+D) the field circuit resistance is greater than the critical resistance
 ANS: D
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
-
-Q: A 100 W appliance runs 8 hours a day. How many units does it use in 30 days?
-A) 0.8 units
-B) 3 units
-C) 24 units
-D) 240 units
-ANS: C
-EXP: Energy = 100 × 8 × 30 ÷ 1,000 = 24 kWh.
-
-Q: A DC series motor should not be started without load because:
-A) it will not start
-B) its torque is zero
-C) it draws no current
-D) its speed becomes dangerously high
-ANS: D
-EXP: Weak flux at light load raises the speed.
-
-Q: A balanced three-phase load takes 13 A at 400 V (line values) and a power factor of 0.85. What is the power used?
-A) 7.656 kW
-B) 13.26 kW
-C) 9.007 kW
-D) 4.42 kW
-ANS: A
-EXP: P = √3 V I cos φ = 1.732 × 400 × 13 × 0.85 = 7.656 kW.
-
-Q: What is the combined resistance of 6 Ω and 53 Ω in parallel?
-A) 59 Ω
-B) 29.5 Ω
-C) 10.78 Ω
-D) 5.39 Ω
-ANS: D
-EXP: R = 6 × 53 ÷ (6 + 53) = 5.39 Ω.
-
-Q: Moving-coil instruments can measure:
-A) frequency
-B) DC only
-C) AC only
-D) both without change
-ANS: B
-EXP: The torque reverses with the current, so AC gives no steady reading.
-
-Q: A series circuit has a resistance of 3 Ω and an inductive reactance of 4 Ω. What is the impedance?
-A) 7 Ω
-B) 5 Ω
-C) 1 Ω
-D) 1.714 Ω
-ANS: B
-EXP: Z = √(3² + 4²) = 5 Ω.
+EXP: Build-up needs residual magnetism, correct field connection and a field circuit resistance below the critical resistance (and speed above the critical speed). A field resistance higher than critical stops build-up.
 
 Q: A resistor of 20 Ω is joined to a 220 V supply. What power does it use?
-A) 1,397.2 W
-B) 4,400 W
-C) 2,420 W
-D) 11 W
-ANS: C
+A) 4,400 W
+B) 1,397.2 W
+C) 11 W
+D) 2,420 W
+ANS: D
 EXP: P = V²/R = 220² ÷ 20 = 2,420 W.
-
-Q: A sine wave voltage has a peak value of 325 V. What is its RMS value?
-A) 162.5 V
-B) 459.5 V
-C) 229.8 V
-D) 207 V
-ANS: C
-EXP: RMS = peak ÷ √2 = 325 × 0.707 = 229.8 V.
-
-Q: A 8 kVA transformer has an iron loss of 891 W and a full-load copper loss of 448 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 81.7%
-C) 85.66%
-D) 86.61%
-ANS: C
-EXP: η = output ÷ (output + losses) = 8,000 ÷ 9,339 = 85.66%.
-
-Q: A copper coil has a resistance of 10 Ω at 0 °C. If its temperature coefficient of resistance at 0 °C is 0.004 per °C, its resistance at 50 °C is:
-A) 12 Ω
-B) 20 Ω
-C) 10.4 Ω
-D) 14 Ω
-ANS: A
-EXP: R50 = R0(1 + α0 t) = 10 × (1 + 0.004 × 50) = 10 × 1.2 = 12 Ω.
-
-Q: What is the combined resistance of 9 Ω and 18 Ω in parallel?
-A) 12 Ω
-B) 13.5 Ω
-C) 27 Ω
-D) 6 Ω
-ANS: D
-EXP: R = 9 × 18 ÷ (9 + 18) = 6 Ω.
-
-Q: The maximum theoretical rectification efficiency of a full-wave rectifier is:
-A) 40.6%
-B) 48.2%
-C) 81.2%
-D) 100%
-ANS: C
-EXP: A full-wave rectifier has a maximum efficiency of 81.2%, twice the 40.6% of a half-wave rectifier. 0.482 is the ripple factor of a full-wave rectifier.
-
-Q: A 40 W appliance runs 10 hours a day. How many units does it use in 30 days?
-A) 0.4 units
-B) 1.2 units
-C) 12 units
-D) 120 units
-ANS: C
-EXP: Energy = 40 × 10 × 30 ÷ 1,000 = 12 kWh.
-
-Q: A 100 W appliance runs 10 hours a day. How many units does it use in 30 days?
-A) 1 units
-B) 3 units
-C) 30 units
-D) 300 units
-ANS: C
-EXP: Energy = 100 × 10 × 30 ÷ 1,000 = 30 kWh.
-
-Q: The Buchholz relay protects a:
-A) DC motor
-B) transformer with oil
-C) transmission line
-D) battery
-ANS: B
-EXP: It senses gas from faults inside the tank.
-
-Q: A meter of 200 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 9,800 Ω
-B) 10,000 Ω
-C) 10,200 Ω
-D) 0.2 Ω
-ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 200 = 9,800 Ω.
-
-Q: A megger is used to measure:
-A) frequency
-B) very low resistance
-C) current
-D) insulation resistance
-ANS: D
-EXP: It gives a high test voltage.
-
-Q: What is the combined resistance of 16 Ω and 19 Ω in parallel?
-A) 17.5 Ω
-B) 35 Ω
-C) 17.37 Ω
-D) 8.686 Ω
-ANS: D
-EXP: R = 16 × 19 ÷ (16 + 19) = 8.686 Ω.
-
-Q: A series circuit has a resistance of 9 Ω and an inductive reactance of 12 Ω. What is the impedance?
-A) 5.143 Ω
-B) 21 Ω
-C) 3 Ω
-D) 15 Ω
-ANS: D
-EXP: Z = √(9² + 12²) = 15 Ω.
-
-Q: At parallel resonance of a coil and a capacitor (tank circuit), the current drawn from the supply is:
-A) minimum
-B) infinite
-C) equal to the capacitor current
-D) maximum
-ANS: A
-EXP: At parallel resonance the circuit offers maximum impedance (dynamic impedance L/CR), so the line current is minimum, while a large current circulates between L and C. In series resonance the current is maximum.
-
-Q: A milliammeter of internal resistance 5 Ω gives full-scale deflection at 10 mA. The shunt needed to extend its range to 1 A is approximately:
-A) 0.005 Ω
-B) 5.05 Ω
-C) 0.505 Ω
-D) 0.0505 Ω
-ANS: D
-EXP: Rsh = Im Rm/(I − Im) = (0.01 × 5)/(1 − 0.01) = 0.05/0.99 ≈ 0.0505 Ω, connected in parallel with the meter.
-
-Q: A resistor of 5 Ω is joined to a 12 V supply. What power does it use?
-A) 28.8 W
-B) 16.63 W
-C) 2.4 W
-D) 60 W
-ANS: A
-EXP: P = V²/R = 12² ÷ 5 = 28.8 W.
-
-Q: What is the power factor of a circuit with a resistance of 6 Ω in series with an inductive reactance of 8 Ω?
-A) 0.6
-B) 0.75
-C) 0.8
-D) 1.333
-ANS: A
-EXP: cos φ = R ÷ Z = 6 ÷ 10 = 0.6 lagging.
-
-Q: An energy meter has a meter constant of 1200 revolutions per kWh. If a 1 kW load is kept on for 30 minutes, the disc makes:
-A) 300 revolutions
-B) 600 revolutions
-C) 1200 revolutions
-D) 2400 revolutions
-ANS: B
-EXP: Energy = 1 kW × 0.5 h = 0.5 kWh. Revolutions = 1200 × 0.5 = 600.
-
-Q: Lenz's law gives the:
-A) direction of induced EMF
-B) size of the current
-C) flux density
-D) resistance of a coil
-ANS: A
-EXP: The induced current opposes the change that causes it.
-
-Q: An ammeter should have:
-A) no coil
-B) a high voltage drop
-C) very high resistance
-D) very low resistance
-ANS: D
-EXP: It is joined in series.
-
-Q: A resistor of 8 Ω is joined to a 110 V supply. What power does it use?
-A) 13.75 W
-B) 880 W
-C) 873.3 W
-D) 1,512.5 W
-ANS: D
-EXP: P = V²/R = 110² ÷ 8 = 1,512.5 W.
-
-Q: A voltmeter has a sensitivity of 20 kΩ/V. When used on its 50 V range, its total resistance is:
-A) 2.5 kΩ
-B) 1 MΩ
-C) 400 Ω
-D) 100 kΩ
-ANS: B
-EXP: Resistance = sensitivity × range = 20,000 × 50 = 10⁶ Ω = 1 MΩ. Higher sensitivity means less loading of the circuit under test.
-
-Q: A 60 W appliance runs 6 hours a day. How many units does it use in 30 days?
-A) 0.36 units
-B) 1.8 units
-C) 10.8 units
-D) 108 units
-ANS: C
-EXP: Energy = 60 × 6 × 30 ÷ 1,000 = 10.8 kWh.
-
-Q: The slip of an induction motor at standstill is:
-A) 1
-B) 0.5
-C) infinity
-D) 0
-ANS: A
-EXP: At synchronous speed the slip is zero.
-
-Q: A 28 kVA transformer has an iron loss of 131 W and a full-load copper loss of 752 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 90.3%
-C) 91.17%
-D) 96.94%
-ANS: D
-EXP: η = output ÷ (output + losses) = 28,000 ÷ 28,883 = 96.94%.
-
-Q: Kirchhoff's current law is based on the conservation of:
-A) mass
-B) charge
-C) energy
-D) momentum
-ANS: B
-EXP: The voltage law is based on conservation of energy.
-
-Q: A Zener diode is mostly used as a:
-A) amplifier
-B) rectifier for high power
-C) switch for AC motors
-D) voltage regulator
-ANS: D
-EXP: It works in reverse breakdown.
-
-Q: A resistor of 8 Ω is joined to a 220 V supply. What power does it use?
-A) 3,493.1 W
-B) 6,050 W
-C) 1,760 W
-D) 27.5 W
-ANS: B
-EXP: P = V²/R = 220² ÷ 8 = 6,050 W.
-
-Q: A 20 kVA transformer has an iron loss of 200 W and a full-load copper loss of 400 W. Its efficiency at full load and unity power factor is approximately:
-A) 96.0%
-B) 97.1%
-C) 97.6%
-D) 98.0%
-ANS: B
-EXP: Output = 20,000 W, losses = 200 + 400 = 600 W. η = 20,000/20,600 ≈ 0.9709, i.e. about 97.1%.
-
-Q: A sine wave voltage has a peak value of 141.4 V. What is its RMS value?
-A) 99.98 V
-B) 199.9 V
-C) 90.07 V
-D) 70.7 V
-ANS: A
-EXP: RMS = peak ÷ √2 = 141.4 × 0.707 = 99.98 V.
-
-Q: The device that protects equipment from lightning surges is a:
-A) fuse
-B) relay
-C) surge arrester
-D) isolator
-ANS: C
-EXP: It leads the surge to earth.
-
-Q: Improving the power factor of a factory reduces:
-A) the current drawn for the same power
-B) the voltage
-C) the real power needed
-D) the supply frequency
-ANS: A
-EXP: Capacitors are the usual method.
-
-Q: A DC shunt motor on a 440 V supply takes an armature current of 17 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 438.3 V
-B) 440 V
-C) 441.7 V
-D) 1.7 V
-ANS: A
-EXP: Eb = V − IaRa = 440 − 17 × 0.1 = 438.3 V.
 
 Q: A 1500 W appliance runs 3 hours a day. How many units does it use in 30 days?
 A) 4.5 units
@@ -368,165 +24,85 @@ D) 1,350 units
 ANS: C
 EXP: Energy = 1500 × 3 × 30 ÷ 1,000 = 135 kWh.
 
-Q: A meter of 200 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 466.7 Ω
-B) 866.7 Ω
-C) 3 Ω
-D) 666.7 Ω
-ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 200 = 466.7 Ω.
-
-Q: A series circuit has a resistance of 7 Ω and an inductive reactance of 24 Ω. What is the impedance?
-A) 25 Ω
-B) 31 Ω
-C) 5.419 Ω
-D) 17 Ω
-ANS: A
-EXP: Z = √(7² + 24²) = 25 Ω.
-
-Q: A 500 W appliance runs 3 hours a day. How many units does it use in 30 days?
-A) 1.5 units
-B) 15 units
-C) 45 units
-D) 450 units
-ANS: C
-EXP: Energy = 500 × 3 × 30 ÷ 1,000 = 45 kWh.
-
-Q: A series circuit has a resistance of 5 Ω and an inductive reactance of 12 Ω. What is the impedance?
-A) 3.529 Ω
-B) 13 Ω
-C) 17 Ω
-D) 7 Ω
-ANS: B
-EXP: Z = √(5² + 12²) = 13 Ω.
-
-Q: A 24 kVA transformer has an iron loss of 358 W and a full-load copper loss of 1024 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 85.42%
-C) 86.18%
-D) 94.56%
-ANS: D
-EXP: η = output ÷ (output + losses) = 24,000 ÷ 25,382 = 94.56%.
-
-Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 10.27 kW
-B) 7.907 kW
-C) 3.424 kW
-D) 5.93 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
-
-Q: A meter of 100 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 1.5 Ω
-B) 566.7 Ω
-C) 766.7 Ω
-D) 666.7 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 100 = 566.7 Ω.
-
-Q: A balanced three-phase load takes 12 A at 440 V (line values) and a power factor of 0.85. What is the power used?
-A) 13.46 kW
-B) 4.488 kW
-C) 7.773 kW
-D) 9.145 kW
-ANS: C
-EXP: P = √3 V I cos φ = 1.732 × 440 × 12 × 0.85 = 7.773 kW.
-
-Q: For the voltage v = 100 sin(314t + 30°) V, the RMS value and frequency are:
-A) 70.7 V and 314 Hz
-B) 63.7 V and 50 Hz
-C) 70.7 V and 50 Hz
-D) 100 V and 50 Hz
-ANS: C
-EXP: RMS = Vm/√2 = 100/1.414 = 70.7 V. ω = 314 rad/s, so f = 314/(2π) = 50 Hz. 63.7 V is the average value over a half cycle.
-
-Q: A resistor of 4 Ω is joined to a 220 V supply. What power does it use?
-A) 55 W
-B) 880 W
-C) 12,100 W
-D) 6,986.1 W
-ANS: C
-EXP: P = V²/R = 220² ÷ 4 = 12,100 W.
-
-Q: A meter of 50 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 716.7 Ω
-B) 616.7 Ω
-C) 0.75 Ω
-D) 666.7 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 50 = 616.7 Ω.
-
-Q: Bundled conductors are used in extra-high-voltage lines to reduce:
-A) cost of towers
-B) corona
-C) short circuits
-D) sag to zero
-ANS: B
-EXP: They also lower the line reactance.
-
-Q: Power is sent at high voltage mainly to:
-A) reduce line losses
-B) raise the current
-C) lower frequency
-D) avoid insulators
-ANS: A
-EXP: For the same power, higher voltage means lower current.
-
-Q: A 230 V DC shunt motor has an armature resistance of 0.5 Ω and draws an armature current of 20 A. The back EMF is:
-A) 240 V
-B) 230 V
-C) 220 V
-D) 210 V
-ANS: C
-EXP: Eb = V − Ia Ra = 230 − 20 × 0.5 = 220 V. In a motor the back EMF is less than the supply voltage; adding the drop (240 V) applies to a generator.
-
-Q: What is the combined resistance of 15 Ω and 2 Ω in parallel?
-A) 3.529 Ω
-B) 17 Ω
-C) 8.5 Ω
-D) 1.765 Ω
-ANS: D
-EXP: R = 15 × 2 ÷ (15 + 2) = 1.765 Ω.
-
-Q: What is the power factor of a circuit with a resistance of 5 Ω in series with an inductive reactance of 12 Ω?
-A) 0.385
-B) 0.417
-C) 0.923
-D) 2.4
-ANS: A
-EXP: cos φ = R ÷ Z = 5 ÷ 13 = 0.385 lagging.
-
 Q: A meter of 50 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 10,050 Ω
-B) 0.05 Ω
+A) 0.05 Ω
+B) 10,050 Ω
 C) 9,950 Ω
 D) 10,000 Ω
 ANS: C
 EXP: R = V/I − Rm = 10 ÷ 0.001 − 50 = 9,950 Ω.
 
-Q: A resistor of 46 Ω is joined to a 220 V supply. What power does it use?
-A) 10,120 W
-B) 1,052.2 W
-C) 607.5 W
-D) 4.783 W
+Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
+A) 22 V
+B) 8,800 V
+C) 44 V
+D) 0.44 V
+ANS: A
+EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
+
+Q: A series circuit has a resistance of 5 Ω and an inductive reactance of 12 Ω. What is the impedance?
+A) 7 Ω
+B) 17 Ω
+C) 3.529 Ω
+D) 13 Ω
+ANS: D
+EXP: Z = √(5² + 12²) = 13 Ω.
+
+Q: A resistor of 20 Ω is joined to a 230 V supply. What power does it use?
+A) 1,527.1 W
+B) 4,600 W
+C) 11.5 W
+D) 2,645 W
+ANS: D
+EXP: P = V²/R = 230² ÷ 20 = 2,645 W.
+
+Q: A 4-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
+A) 75 rpm
+B) 1,425 rpm
+C) 1,500 rpm
+D) 1,575 rpm
 ANS: B
-EXP: P = V²/R = 220² ÷ 46 = 1,052.2 W.
+EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,425 rpm.
 
-Q: A string of four suspension insulator discs supports a line whose voltage to earth is 66 kV. The voltage across the disc nearest the conductor is 20 kV. The string efficiency is:
-A) 70%
-B) 75%
-C) 82.5%
-D) 90%
+Q: A sine wave voltage has a peak value of 141.4 V. What is its RMS value?
+A) 199.9 V
+B) 90.07 V
+C) 99.98 V
+D) 70.7 V
 ANS: C
-EXP: String efficiency = voltage across string/(n × voltage across disc nearest the line) = 66/(4 × 20) = 0.825 = 82.5%.
+EXP: RMS = peak ÷ √2 = 141.4 × 0.707 = 99.98 V.
 
-Q: What is the synchronous speed of a 10-pole machine on a 60 Hz supply?
-A) 360 rpm
-B) 648 rpm
-C) 720 rpm
-D) 1,200 rpm
+Q: A balanced three-phase load takes 34 A at 440 V (line values) and a power factor of 0.8. What is the power used?
+A) 25.91 kW
+B) 35.9 kW
+C) 20.73 kW
+D) 11.97 kW
 ANS: C
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 10 = 720 rpm.
+EXP: P = √3 V I cos φ = 1.732 × 440 × 34 × 0.8 = 20.73 kW.
+
+Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
+A) 550 V
+B) 1,100 V
+C) 220,000 V
+D) 11 V
+ANS: A
+EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
+
+Q: Bundled conductors are used in extra-high-voltage lines to reduce:
+A) sag to zero
+B) corona
+C) cost of towers
+D) short circuits
+ANS: B
+EXP: They also lower the line reactance.
+
+Q: A meter of 200 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 866.7 Ω
+B) 666.7 Ω
+C) 3 Ω
+D) 466.7 Ω
+ANS: D
+EXP: R = V/I − Rm = 10 ÷ 0.015 − 200 = 466.7 Ω.
 
 Q: The number of diodes in a full-wave bridge rectifier is:
 A) 1
@@ -536,66 +112,490 @@ D) 6
 ANS: C
 EXP: Two diodes conduct in each half cycle.
 
-Q: A 21 kVA transformer has an iron loss of 417 W and a full-load copper loss of 727 W. What is its full-load efficiency at unity power factor?
+Q: A meter of 100 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 666.7 Ω
+B) 566.7 Ω
+C) 1.5 Ω
+D) 766.7 Ω
+ANS: B
+EXP: R = V/I − Rm = 10 ÷ 0.015 − 100 = 566.7 Ω.
+
+Q: A transformer has 1000 turns on the primary and 200 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
+A) 2,200 V
+B) 55,000 V
+C) 4,400 V
+D) 11 V
+ANS: A
+EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 200 ÷ 1000 = 2,200 V.
+
+Q: SF₆ is used in circuit breakers because it:
+A) conducts electricity
+B) is lighter than air
+C) puts out arcs very well
+D) is cheap
+ANS: C
+EXP: It is also a strong insulating gas.
+
+Q: What is the combined resistance of 30 Ω and 23 Ω in parallel?
+A) 53 Ω
+B) 26.04 Ω
+C) 13.02 Ω
+D) 26.5 Ω
+ANS: C
+EXP: R = 30 × 23 ÷ (30 + 23) = 13.02 Ω.
+
+Q: A sine wave voltage has a peak value of 311 V. What is its RMS value?
+A) 219.9 V
+B) 439.8 V
+C) 155.5 V
+D) 198.1 V
+ANS: A
+EXP: RMS = peak ÷ √2 = 311 × 0.707 = 219.9 V.
+
+Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
 A) 50%
-B) 87.84%
-C) 88.56%
-D) 94.83%
+B) 87.35%
+C) 91.95%
+D) 94.05%
 ANS: D
-EXP: η = output ÷ (output + losses) = 21,000 ÷ 22,144 = 94.83%.
+EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
 
-Q: The air-gap (rotor input) power of a three-phase induction motor is 20 kW and the slip is 5%. The gross mechanical power developed is:
-A) 1 kW
-B) 19 kW
-C) 21 kW
-D) 20 kW
-ANS: B
-EXP: Rotor copper loss = s × Pag = 0.05 × 20 = 1 kW, and gross mechanical power = (1 − s)Pag = 0.95 × 20 = 19 kW.
+Q: The motor used in a ceiling fan is generally a:
+A) universal motor
+B) DC series motor
+C) shaded-pole motor
+D) permanent capacitor (capacitor-run) single-phase induction motor
+ANS: D
+EXP: Ceiling fans use a permanent split capacitor motor, where the capacitor stays in circuit all the time, giving quiet running and a better power factor. Speed is controlled with a regulator.
 
-Q: A series circuit has a resistance of 8 Ω and an inductive reactance of 15 Ω. What is the impedance?
-A) 23 Ω
-B) 7 Ω
-C) 17 Ω
-D) 5.217 Ω
+Q: Maximum power goes to a load when its resistance equals:
+A) zero
+B) infinity
+C) twice the source resistance
+D) the internal resistance of the source
+ANS: D
+EXP: Efficiency is then 50%.
+
+Q: A 40 W appliance runs 10 hours a day. How many units does it use in 30 days?
+A) 0.4 units
+B) 1.2 units
+C) 12 units
+D) 120 units
 ANS: C
-EXP: Z = √(8² + 15²) = 17 Ω.
+EXP: Energy = 40 × 10 × 30 ÷ 1,000 = 12 kWh.
 
-Q: A 6-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 30 rpm
-B) 970 rpm
-C) 1,000 rpm
-D) 1,030 rpm
-ANS: B
-EXP: Ns = 1,000 rpm. N = Ns(1 − s) = 970 rpm.
+Q: What is the combined resistance of 16 Ω and 19 Ω in parallel?
+A) 17.5 Ω
+B) 35 Ω
+C) 17.37 Ω
+D) 8.686 Ω
+ANS: D
+EXP: R = 16 × 19 ÷ (16 + 19) = 8.686 Ω.
 
-Q: A balanced three-phase load takes 29 A at 415 V (line values) and a power factor of 0.85. What is the power used?
-A) 30.69 kW
-B) 20.85 kW
-C) 17.72 kW
-D) 10.23 kW
+Q: A DC shunt motor on a 250 V supply takes an armature current of 57 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 250 V
+B) 264.2 V
+C) 14.25 V
+D) 235.8 V
+ANS: D
+EXP: Eb = V − IaRa = 250 − 57 × 0.25 = 235.8 V.
+
+Q: A sine wave voltage has a peak value of 100 V. What is its RMS value?
+A) 141.4 V
+B) 50 V
+C) 70.71 V
+D) 63.7 V
 ANS: C
-EXP: P = √3 V I cos φ = 1.732 × 415 × 29 × 0.85 = 17.72 kW.
+EXP: RMS = peak ÷ √2 = 100 × 0.707 = 70.71 V.
+
+Q: A meter of 200 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 9,800 Ω
+B) 10,000 Ω
+C) 0.2 Ω
+D) 10,200 Ω
+ANS: A
+EXP: R = V/I − Rm = 10 ÷ 0.001 − 200 = 9,800 Ω.
+
+Q: A 60 W appliance runs 6 hours a day. How many units does it use in 30 days?
+A) 0.36 units
+B) 1.8 units
+C) 10.8 units
+D) 108 units
+ANS: C
+EXP: Energy = 60 × 6 × 30 ÷ 1,000 = 10.8 kWh.
+
+Q: A meter of 50 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 716.7 Ω
+B) 616.7 Ω
+C) 0.75 Ω
+D) 666.7 Ω
+ANS: B
+EXP: R = V/I − Rm = 10 ÷ 0.015 − 50 = 616.7 Ω.
+
+Q: A resistor of 4 Ω is joined to a 24 V supply. What power does it use?
+A) 6 W
+B) 144 W
+C) 83.14 W
+D) 96 W
+ANS: B
+EXP: P = V²/R = 24² ÷ 4 = 144 W.
+
+Q: A resistor of 5 Ω is joined to a 12 V supply. What power does it use?
+A) 16.63 W
+B) 2.4 W
+C) 28.8 W
+D) 60 W
+ANS: C
+EXP: P = V²/R = 12² ÷ 5 = 28.8 W.
+
+Q: What is the combined resistance of 29 Ω and 59 Ω in parallel?
+A) 88 Ω
+B) 44 Ω
+C) 19.44 Ω
+D) 38.89 Ω
+ANS: C
+EXP: R = 29 × 59 ÷ (29 + 59) = 19.44 Ω.
+
+Q: A current of 10 A is passed through a copper sulphate solution for 1 hour. If the electrochemical equivalent of copper is 0.329 mg/C, the mass of copper deposited is approximately:
+A) 1.18 g
+B) 3.29 g
+C) 11.84 g
+D) 118.4 g
+ANS: C
+EXP: By Faraday's first law, m = ZIt = 0.329 × 10⁻³ g/C × 10 A × 3600 s ≈ 11.84 g.
+
+Q: The primary winding of a 50 Hz single-phase transformer has 200 turns and the maximum core flux is 0.01 Wb. The RMS EMF induced in the primary is:
+A) 628 V
+B) 314 V
+C) 222 V
+D) 444 V
+ANS: D
+EXP: E = 4.44 f N Φm = 4.44 × 50 × 200 × 0.01 = 444 V.
 
 Q: What is the combined resistance of 30 Ω and 47 Ω in parallel?
-A) 36.62 Ω
-B) 77 Ω
-C) 18.31 Ω
+A) 18.31 Ω
+B) 36.62 Ω
+C) 77 Ω
 D) 38.5 Ω
-ANS: C
+ANS: A
 EXP: R = 30 × 47 ÷ (30 + 47) = 18.31 Ω.
 
-Q: A resistor of 40 Ω is joined to a 24 V supply. What power does it use?
-A) 14.4 W
-B) 960 W
-C) 8.314 W
-D) 0.6 W
-ANS: A
-EXP: P = V²/R = 24² ÷ 40 = 14.4 W.
+Q: A Thevenin equivalent circuit has:
+A) two current sources
+B) a current source in series with a resistance
+C) a voltage source in series with a resistance
+D) only a resistance
+ANS: C
+EXP: Norton's form has a current source in parallel.
 
-Q: A transformer has 800 turns on the primary and 200 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 825 V
-B) 4.125 V
-C) 13,200 V
-D) 1,650 V
+Q: A series circuit has a resistance of 7 Ω and an inductive reactance of 24 Ω. What is the impedance?
+A) 17 Ω
+B) 31 Ω
+C) 25 Ω
+D) 5.419 Ω
+ANS: C
+EXP: Z = √(7² + 24²) = 25 Ω.
+
+Q: A megger is used to measure:
+A) frequency
+B) current
+C) insulation resistance
+D) very low resistance
+ANS: C
+EXP: It gives a high test voltage.
+
+Q: A 1500 W appliance runs 9 hours a day. How many units does it use in 30 days?
+A) 13.5 units
+B) 45 units
+C) 405 units
+D) 4,050 units
+ANS: C
+EXP: Energy = 1500 × 9 × 30 ÷ 1,000 = 405 kWh.
+
+Q: The device that protects equipment from lightning surges is a:
+A) fuse
+B) relay
+C) isolator
+D) surge arrester
+ANS: D
+EXP: It leads the surge to earth.
+
+Q: A 100 W appliance runs 10 hours a day. How many units does it use in 30 days?
+A) 1 units
+B) 3 units
+C) 30 units
+D) 300 units
+ANS: C
+EXP: Energy = 100 × 10 × 30 ÷ 1,000 = 30 kWh.
+
+Q: A Zener diode is mostly used as a:
+A) rectifier for high power
+B) switch for AC motors
+C) voltage regulator
+D) amplifier
+ANS: C
+EXP: It works in reverse breakdown.
+
+Q: A 1000 W appliance runs 8 hours a day. How many units does it use in 30 days?
+A) 8 units
+B) 30 units
+C) 240 units
+D) 2,400 units
+ANS: C
+EXP: Energy = 1000 × 8 × 30 ÷ 1,000 = 240 kWh.
+
+Q: A resistor of 40 Ω is joined to a 12 V supply. What power does it use?
+A) 3.6 W
+B) 2.079 W
+C) 0.3 W
+D) 480 W
 ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 200 ÷ 800 = 825 V.
+EXP: P = V²/R = 12² ÷ 40 = 3.6 W.
+
+Q: Consider the following statements about bundled conductors in EHV transmission lines:<br>(a) They reduce corona loss and radio interference.<br>(b) They reduce the inductance of the line.<br>(c) They reduce the capacitance of the line.<br>Which of the statements are correct?
+A) (a) and (b) only
+B) (a), (b) and (c)
+C) (b) and (c) only
+D) (a) and (c) only
+ANS: A
+EXP: Bundling increases the effective (geometric mean) radius of the conductor, lowering the surface gradient (less corona) and inductance. The same larger radius increases line capacitance, so (c) is wrong.
+
+Q: The main purpose of earthing metal frames is to:
+A) reduce noise
+B) prevent electric shock
+C) save energy
+D) raise voltage
+ANS: B
+EXP: Leakage current finds a low-resistance path to earth.
+
+Q: Two magnetically coupled coils have self-inductances of 4 H and 9 H and a mutual inductance of 3 H. The coefficient of coupling is:
+A) 0.25
+B) 0.33
+C) 0.5
+D) 0.75
+ANS: C
+EXP: k = M/√(L1L2) = 3/√(4 × 9) = 3/6 = 0.5.
+
+Q: Power is sent at high voltage mainly to:
+A) lower frequency
+B) raise the current
+C) reduce line losses
+D) avoid insulators
+ANS: C
+EXP: For the same power, higher voltage means lower current.
+
+Q: A sine wave voltage has a peak value of 170 V. What is its RMS value?
+A) 108.3 V
+B) 120.2 V
+C) 240.4 V
+D) 85 V
+ANS: B
+EXP: RMS = peak ÷ √2 = 170 × 0.707 = 120.2 V.
+
+Q: What is the power factor of a circuit with a resistance of 4 Ω in series with an inductive reactance of 3 Ω?
+A) 0.6
+B) 0.75
+C) 0.8
+D) 1.333
+ANS: C
+EXP: cos φ = R ÷ Z = 4 ÷ 5 = 0.8 lagging.
+
+Q: A balanced three-phase load takes 13 A at 400 V (line values) and a power factor of 0.85. What is the power used?
+A) 9.007 kW
+B) 7.656 kW
+C) 13.26 kW
+D) 4.42 kW
+ANS: B
+EXP: P = √3 V I cos φ = 1.732 × 400 × 13 × 0.85 = 7.656 kW.
+
+Q: A 8-pole, 50 Hz induction motor runs with a slip of 4%. What is its speed?
+A) 30 rpm
+B) 720 rpm
+C) 750 rpm
+D) 780 rpm
+ANS: B
+EXP: Ns = 750 rpm. N = Ns(1 − s) = 720 rpm.
+
+Q: A balanced three-phase load takes 32 A at 415 V (line values) and a power factor of 0.9. What is the power used?
+A) 35.86 kW
+B) 23 kW
+C) 11.95 kW
+D) 20.7 kW
+ANS: D
+EXP: P = √3 V I cos φ = 1.732 × 415 × 32 × 0.9 = 20.7 kW.
+
+Q: A synchronous motor running with over-excitation operates at:
+A) zero power factor lagging
+B) leading power factor and supplies reactive power to the system
+C) unity power factor only
+D) lagging power factor and absorbs reactive power
+ANS: B
+EXP: Over-excitation makes the motor draw leading current, so it behaves like a capacitor and can improve system power factor. An over-excited synchronous motor running at no load is called a synchronous condenser.
+
+Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
+A) 3.424 kW
+B) 5.93 kW
+C) 7.907 kW
+D) 10.27 kW
+ANS: B
+EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
+
+Q: A 10 kVA transformer has an iron loss of 512 W and a full-load copper loss of 909 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 73.34%
+C) 85.79%
+D) 87.56%
+ANS: D
+EXP: η = output ÷ (output + losses) = 10,000 ÷ 11,421 = 87.56%.
+
+Q: A meter of 100 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 1,000 Ω
+B) 900 Ω
+C) 1 Ω
+D) 1,100 Ω
+ANS: B
+EXP: R = V/I − Rm = 10 ÷ 0.01 − 100 = 900 Ω.
+
+Q: A sine wave voltage has a peak value of 400 V. What is its RMS value?
+A) 200 V
+B) 565.6 V
+C) 254.8 V
+D) 282.8 V
+ANS: D
+EXP: RMS = peak ÷ √2 = 400 × 0.707 = 282.8 V.
+
+Q: What is the combined resistance of 9 Ω and 18 Ω in parallel?
+A) 6 Ω
+B) 27 Ω
+C) 12 Ω
+D) 13.5 Ω
+ANS: A
+EXP: R = 9 × 18 ÷ (9 + 18) = 6 Ω.
+
+Q: A DC shunt motor on a 230 V supply takes an armature current of 31 A. The armature resistance is 0.25 Ω. What is the back EMF?
+A) 222.2 V
+B) 230 V
+C) 7.75 V
+D) 237.8 V
+ANS: A
+EXP: Eb = V − IaRa = 230 − 31 × 0.25 = 222.2 V.
+
+Q: Moving-coil instruments can measure:
+A) AC only
+B) DC only
+C) frequency
+D) both without change
+ANS: B
+EXP: The torque reverses with the current, so AC gives no steady reading.
+
+Q: A meter movement of 100 Ω resistance gives full-scale deflection at 1 mA. The series multiplier needed to use it as a 0-100 V voltmeter is:
+A) 100 kΩ
+B) 99.9 kΩ
+C) 10 kΩ
+D) 99.9 Ω
+ANS: B
+EXP: Total resistance needed = V/Im = 100/0.001 = 100 kΩ. Multiplier Rs = 100,000 − 100 = 99,900 Ω = 99.9 kΩ.
+
+Q: A balanced three-phase load takes 45 A at 440 V (line values) and a power factor of 0.9. What is the power used?
+A) 30.87 kW
+B) 17.82 kW
+C) 34.29 kW
+D) 53.46 kW
+ANS: A
+EXP: P = √3 V I cos φ = 1.732 × 440 × 45 × 0.9 = 30.87 kW.
+
+Q: A load draws 10 kVA at a power factor of 0.8 lagging. The reactive power drawn by the load is:
+A) 10 kVAR
+B) 4.8 kVAR
+C) 6 kVAR
+D) 8 kVAR
+ANS: C
+EXP: P = S cos φ = 8 kW. Q = S sin φ = 10 × 0.6 = 6 kVAR (since sin φ = √(1 − 0.8²) = 0.6). 8 kW is the active power, not reactive.
+
+Q: A resistor of 8 Ω is joined to a 220 V supply. What power does it use?
+A) 3,493.1 W
+B) 1,760 W
+C) 27.5 W
+D) 6,050 W
+ANS: D
+EXP: P = V²/R = 220² ÷ 8 = 6,050 W.
+
+Q: A 8 kVA transformer has an iron loss of 891 W and a full-load copper loss of 448 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 81.7%
+C) 85.66%
+D) 86.61%
+ANS: C
+EXP: η = output ÷ (output + losses) = 8,000 ÷ 9,339 = 85.66%.
+
+Q: A resistor of 4 Ω is joined to a 220 V supply. What power does it use?
+A) 6,986.1 W
+B) 12,100 W
+C) 880 W
+D) 55 W
+ANS: B
+EXP: P = V²/R = 220² ÷ 4 = 12,100 W.
+
+Q: A transformer has an iron loss of 400 W and a full-load copper loss of 900 W. Maximum efficiency occurs at:
+A) 66.7% of full load
+B) 50% of full load
+C) 150% of full load
+D) 44.4% of full load
+ANS: A
+EXP: Maximum efficiency occurs when copper loss equals iron loss: x² × 900 = 400, so x = √(400/900) = 2/3 ≈ 66.7% of full load.
+
+Q: A series circuit has a resistance of 3 Ω and an inductive reactance of 4 Ω. What is the impedance?
+A) 1 Ω
+B) 5 Ω
+C) 1.714 Ω
+D) 7 Ω
+ANS: B
+EXP: Z = √(3² + 4²) = 5 Ω.
+
+Q: An energy meter used in homes is an:
+A) indicating instrument
+B) recording instrument
+C) integrating instrument
+D) absolute instrument
+ANS: C
+EXP: It adds up energy over time.
+
+Q: An ammeter should have:
+A) no coil
+B) very high resistance
+C) very low resistance
+D) a high voltage drop
+ANS: C
+EXP: It is joined in series.
+
+Q: A 100 W appliance runs 5 hours a day. How many units does it use in 30 days?
+A) 0.5 units
+B) 3 units
+C) 15 units
+D) 150 units
+ANS: C
+EXP: Energy = 100 × 5 × 30 ÷ 1,000 = 15 kWh.
+
+Q: What is the combined resistance of 23 Ω and 20 Ω in parallel?
+A) 21.4 Ω
+B) 10.7 Ω
+C) 21.5 Ω
+D) 43 Ω
+ANS: B
+EXP: R = 23 × 20 ÷ (23 + 20) = 10.7 Ω.
+
+Q: Kirchhoff's current law is based on the conservation of:
+A) energy
+B) momentum
+C) charge
+D) mass
+ANS: C
+EXP: The voltage law is based on conservation of energy.
+
+Q: In plate or pipe earthing, a layer of charcoal and salt is placed around the electrode in order to:
+A) keep the surrounding soil moist and reduce the earth resistance
+B) improve the mechanical strength of the pit
+C) prevent corrosion of the electrode completely
+D) increase the earth resistance
+ANS: A
+EXP: Charcoal holds moisture and salt increases the conductivity of the soil, so together they lower the earth resistance. Water is also poured periodically through a funnel for the same reason.

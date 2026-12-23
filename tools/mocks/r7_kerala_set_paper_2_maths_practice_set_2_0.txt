@@ -1,300 +1,100 @@
 # Kerala SET Paper II Mathematics Practice Set 2: Mathematics (80)
 
-Q: What is the square root of 225?
-A) 13
-B) 15
-C) 16
-D) 112
-ANS: B
-EXP: 15 × 15 = 225.
-
-Q: The term independent of x in the expansion of (2x² − 1/x)⁶ is:
-A) −160
-B) 15
-C) 60
-D) 240
-ANS: C
-EXP: T_{r+1} = ⁶C_r (2x²)^(6−r) (−1/x)^r = ⁶C_r 2^(6−r) (−1)^r x^(12 − 3r). For x⁰, r = 4: ⁶C₄ × 2² × (+1) = 15 × 4 = 60.
-
-Q: What is the derivative of 4x² + 2x + 4 at x = 1?
-A) 6
-B) 8
-C) 10
-D) 14
-ANS: C
-EXP: f′(x) = 8x + 2; at x = 1: 10.
-
-Q: By Lagrange's theorem, the order of a subgroup of a finite group:
-A) equals the order of the group
-B) is always prime
-C) divides the order of the group
-D) is always 2
-ANS: C
-EXP: Lagrange: |H| divides |G|.
-
-Q: Number of terms in (a + b)⁸ is ________.
-A) 7
-B) 8
-C) 9
-D) 16
-ANS: C
-EXP: 9. n + 1.
-
-Q: a × a equals ________.
-A) 1
-B) a
-C) |a|²
-D) 0 (zero vector)
+Q: What is (1 + i)(2 − 3i)?
+A) -1 − i
+B) 2 − 3i
+C) 5 − 5i
+D) 5 − i
 ANS: D
-EXP: 0 (zero vector). sin 0 = 0.
+EXP: (a + bi)(c + di) = (ac − bd) + (ad + bc)i = 5 − i.
 
-Q: y = Ce^x satisfies ________.
-A) dy/dx = −y
-B) dy/dx = 0
-C) dy/dx = x
-D) dy/dx = y
-ANS: D
-EXP: dy/dx = y. Differentiate.
-
-Q: Evaluate the definite integral of x² from 1 to 3.
-A) 26/3
-B) 4
-C) 26
-D) 29/3
-ANS: A
-EXP: ∫x² dx = x³/3; [3³ − 1³]/3 = 26/3.
-
-Q: (A ∪ B)′ equals ________.
-A) A − B
-B) A′ ∩ B′
-C) A′ ∪ B′
-D) A ∩ B
+Q: A function has an inverse only if it is ________.
+A) continuous
+B) one-one and onto
+C) a polynomial
+D) increasing
 ANS: B
-EXP: A′ ∩ B′. De Morgan.
+EXP: one-one and onto. Bijective.
 
-Q: What is 348 − 276?
-A) 71
+Q: If A is a 3 × 3 matrix with |A| = 21, what is |adj A|?
+A) 21
+B) 63
+C) 441
+D) 9,261
+ANS: C
+EXP: |adj A| = |A|² for a 3 × 3 matrix = 441.
+
+Q: What is 20% of 360?
+A) 18
 B) 72
 C) 82
-D) 624
+D) 720
 ANS: B
-EXP: 348 − 276 = 72.
+EXP: 20/100 × 360 = 72.
 
-Q: How many minutes are there in 3 hours 20 minutes?
-A) 180
-B) 200
-C) 210
-D) 320
-ANS: B
-EXP: 3 × 60 + 20 = 200 minutes.
-
-Q: d/dx (e^(3x)) is ________.
-A) 3xe^(3x − 1)
-B) e^(3x)
-C) e^(3x)/3
-D) 3e^(3x)
+Q: If Z has the same maximum at two corners, then ________.
+A) only those corners are optimal
+B) Z is zero
+C) there is no maximum
+D) every point on the edge joining them is optimal
 ANS: D
-EXP: 3e^(3x). Chain rule.
+EXP: every point on the edge joining them is optimal. Multiple optima.
 
-Q: A(adj A) equals ________.
-A) |A| I
-B) I
-C) 0
-D) A
-ANS: A
-EXP: |A| I. Standard result.
-
-Q: An item bought for ₹1200 is sold for ₹1050. What is the loss per cent?
-A) 12.5%
-B) 14.29%
-C) 17.5%
-D) 25%
-ANS: A
-EXP: Loss = ₹150; loss % = 150 ÷ 1200 × 100 = 12.5%.
-
-Q: ∫ (1/x) dx equals:
-A) −1/x² + C
-B) ln|x| + C
-C) 1/x² + C
-D) x⁰ + C
-ANS: B
-EXP: The power rule fails for n = −1; the integral of 1/x is ln|x|.
-
-Q: What is the variance of 4, 8, 6, 10, 12 (population variance)?
-A) 121/12
-B) 97/12
-C) 10
-D) 8
-ANS: D
-EXP: Mean = 8; average of squared deviations = 8.
-
-Q: Line with slope 2 and y-intercept −3 is ________.
-A) y = −3x + 2
-B) y = 2x − 3
-C) y = 2x + 3
-D) y = 3x − 2
-ANS: B
-EXP: y = 2x − 3. y = mx + c.
-
-Q: f(x) = x² is increasing on ________.
-A) ℝ
-B) nowhere
-C) (−∞, 0)
-D) (0, ∞)
-ANS: D
-EXP: (0, ∞). f′ = 2x > 0 for x > 0.
-
-Q: If tan θ = 3/2, what is sin θ (θ acute)?
-A) 2/√13
-B) 3/√13
-C) 3/2
-D) 3/5
-ANS: B
-EXP: Hypotenuse = √(3² + 2²) = √13; sin θ = 3/√13.
-
-Q: In how many ways can 2 prizes (first, second, …) be given to 7 students, one prize each?
-A) 21
-B) 22
-C) 42
-D) 49
-ANS: C
-EXP: Order matters: ⁿPᵣ = 7P2 = 42.
-
-Q: Euler's method with step 0.1 is applied to dy/dx = x + y, y(0) = 1. What is the estimate of y(0.2)?
-A) 1.2
-B) 1.21
-C) 1.22
-D) 1.2428
-ANS: C
-EXP: First step: y = 1 + 0.1(0 + 1) = 1.1 at x = 0.1. Second step: y = 1.1 + 0.1(0.1 + 1.1) = 1.22.
-
-Q: What are the roots of x² − 5x + 6 = 0?
-A) 3 and 0
-B) 3 and 2
-C) 4 and 2
-D) -3 and -2
-ANS: B
-EXP: Discriminant = 1; x = (5 ± 1)/2 gives 3 and 2.
-
-Q: If dy/dx = 2xy and y(0) = 1, then y(1) equals:
-A) e²
-B) e
-C) 1
-D) 2
-ANS: B
-EXP: Separate the variables: dy/y = 2x dx, so ln y = x² + C; y(0) = 1 gives C = 0 and y = e^(x²). Hence y(1) = e.
-
-Q: Domain of f(x) = √(x − 4) is ________.
-A) ℝ
-B) x ≥ 4
-C) x > 4
-D) x ≤ 4
-ANS: B
-EXP: x ≥ 4. Inside root ≥ 0.
-
-Q: What is each interior angle of a regular polygon with 10 sides?
-A) 36°
-B) 144°
-C) 154°
-D) 1440°
-ANS: B
-EXP: Each interior angle = (n − 2) × 180° ÷ n = 144°.
-
-Q: If A is a 3 × 3 matrix with |A| = 4, then |2A| equals:
-A) 8
-B) 16
-C) 32
-D) 64
-ANS: C
-EXP: |kA| = kⁿ|A| for an n × n matrix: 2³ × 4 = 32.
-
-Q: For the matrix A = [[1, 4], [3, 4]], what is the trace of A²?
-A) 17
-B) 25
-C) 29
-D) 41
-ANS: D
-EXP: trace(A²) = a² + 2bc + d² = 1 + 24 + 16 = 41.
-
-Q: The interval [2, 5) includes ________.
-A) 5 but not 2
-B) 2 but not 5
-C) both
-D) neither
-ANS: B
-EXP: 2 but not 5. Closed at 2, open at 5.
-
-Q: What is the derivative of 1x² + x + 4 at x = 1?
-A) 2
-B) 3
-C) 5
-D) 7
-ANS: B
-EXP: f′(x) = 2x + 1; at x = 1: 3.
-
-Q: Slope of the normal to y = x² at x = 1 is ________.
-A) 2
-B) −1/2
-C) 1/2
-D) −2
-ANS: B
-EXP: −1/2. Normal slope = −1/(tangent slope).
-
-Q: Two fair dice are rolled and both show odd numbers. What is the probability that their sum is 8?
-A) 2/9
-B) 5/36
-C) 1/3
-D) 1/9
-ANS: A
-EXP: There are 3 × 3 = 9 equally likely odd–odd outcomes, and only (3, 5) and (5, 3) sum to 8, giving 2/9.
-
-Q: If two rows of a determinant are equal, its value is ________.
-A) 0
-B) doubled
-C) negative
+Q: For ∫x² log x dx by parts, ILATE says take u =
+A) x²
+B) x² log x
+C) log x
 D) 1
-ANS: A
-EXP: 0. Standard property.
-
-Q: Handshakes among 10 people (each pair once) are ________.
-A) 20
-B) 45
-C) 90
-D) 100
-ANS: B
-EXP: 45. ¹⁰C₂.
-
-Q: A matrix with 3 rows and 2 columns has order ________.
-A) 3 × 2
-B) 2 × 3
-C) 3 + 2
-D) 6
-ANS: A
-EXP: 3 × 2. Rows × columns.
-
-Q: Vector equation of a line through a, parallel to b, is ________.
-A) r = λa + b
-B) r = a × b
-C) r · b = a
-D) r = a + λb
-ANS: D
-EXP: r = a + λb. Point plus direction.
-
-Q: What is the LCM of 36 and 60?
-A) 12
-B) 180
-C) 360
-D) 2160
-ANS: B
-EXP: LCM = (36 × 60) ÷ HCF 12 = 180.
-
-Q: Coefficient of variation is ________.
-A) σ²/x̄
-B) σ × x̄
-C) (σ/x̄) × 100
-D) (x̄/σ) × 100
 ANS: C
-EXP: (σ/x̄) × 100. Relative spread.
+EXP: log x. L (log) comes before A (algebraic).
+
+Q: What is the place value of the digit in the hundreds place of 9135?
+A) 1
+B) 10
+C) 100
+D) 1000
+ANS: C
+EXP: The hundreds digit is 1, so its place value is 100.
+
+Q: Domain of R above is ________.
+A) {1, 2, 3}
+B) ℝ
+C) {2, 4, 6}
+D) {1, 6}
+ANS: A
+EXP: {1, 2, 3}. First elements.
+
+Q: What is the magnitude of the vector 3i + 0j + 4k?
+A) 5
+B) 6
+C) 7
+D) 25
+ANS: A
+EXP: |v| = √(3² + 0² + 4²) = 5.
+
+Q: Sum of the first n odd numbers is ________.
+A) n²
+B) n²/2
+C) 2n
+D) n(n + 1)
+ANS: A
+EXP: n². 1 + 3 + 5 + …
+
+Q: Distance of (3, 4, 5) from the z-axis is ________.
+A) 4
+B) 5
+C) 3
+D) √50
+ANS: B
+EXP: 5. √(3² + 4²).
+
+Q: How many millimetres make one metre?
+A) 10
+B) 100
+C) 1000
+D) 10000
+ANS: C
+EXP: 1 m = 100 cm = 1000 mm.
 
 Q: What is the volume of a cube of side 6 cm?
 A) 36 cm³
@@ -304,125 +104,21 @@ D) 222 cm³
 ANS: B
 EXP: V = side³ = 6³ = 216 cm³.
 
-Q: If x = 5 and y = 2, what is x² − y²?
-A) 3
-B) 9
-C) 21
-D) 29
-ANS: C
-EXP: x² − y² = 25 − 4 = 21.
-
-Q: If 5^(k + 1) = 625, what is k?
-A) 2
-B) 3
-C) 4
-D) 5
+Q: Find the simple interest on ₹12000 at 5% per annum for 2 years.
+A) ₹600
+B) ₹1200
+C) ₹1400
+D) ₹13200
 ANS: B
-EXP: 625 = 5⁴, so k + 1 = 4 and k = 3.
+EXP: SI = P × R × T ÷ 100 = 12000 × 5 × 2 ÷ 100 = ₹1200.
 
-Q: The derivative of eˣ sin x is:
-A) eˣ (sin x − cos x)
-B) eˣ sin x
-C) eˣ (sin x + cos x)
-D) eˣ cos x
+Q: What is the coefficient of x² in the expansion of (1 + x)^8?
+A) 8
+B) 16
+C) 28
+D) 56
 ANS: C
-EXP: Product rule: eˣ sin x + eˣ cos x.
-
-Q: If x > 3, then −x is ________.
-A) less than −3
-B) positive
-C) greater than −3
-D) equal to −3
-ANS: A
-EXP: less than −3. Multiply by −1 and flip.
-
-Q: A bus travels at 72 km/h for 2 hours. How far does it go?
-A) 36 km
-B) 74 km
-C) 144 km
-D) 164 km
-ANS: C
-EXP: Distance = speed × time = 72 × 2 = 144 km.
-
-Q: What is the sum to infinity of the GP 2, 4/3, 8/9, …?
-A) 6/5
-B) 6
-C) 12
-D) 7
-ANS: B
-EXP: S∞ = a/(1 − r) = 2/(1 − 2/3) = 6.
-
-Q: ∫2x cos(x²) dx is ________.
-A) 2 sin(x²) + C
-B) sin(x²) + C
-C) x² sin x + C
-D) cos(x²) + C
-ANS: B
-EXP: sin(x²) + C. Put t = x².
-
-Q: What is the distance between the points (3, -1) and (-3, 7)?
-A) 10
-B) 11
-C) 14
-D) 20
-ANS: A
-EXP: d = √[(-6)² + (8)²] = 10.
-
-Q: Slope of 3x + 4y − 7 = 0 is ________.
-A) 4/3
-B) −3/4
-C) 3/4
-D) −4/3
-ANS: B
-EXP: −3/4. −A/B.
-
-Q: The p-series Σ 1/nᵖ converges if and only if:
-A) p < 1
-B) p ≥ 1
-C) p > 1
-D) p > 0
-ANS: C
-EXP: By the integral test, it converges for p > 1 and diverges for p ≤ 1 (p = 1 is the harmonic series).
-
-Q: Probability of two sixes in two throws of a die is ________.
-A) 1/6
-B) 1/12
-C) 2/6
-D) 1/36
-ANS: D
-EXP: 1/36. Independent: 1/6 × 1/6.
-
-Q: Children make different figures by arranging the seven pieces of a tangram. This activity mainly develops:
-A) spatial understanding of shapes and how they fit together
-B) knowledge of place value
-C) speed in written calculation
-D) memory of multiplication tables
-ANS: A
-EXP: Tangrams help children explore how shapes combine, turn and fit, which builds spatial and geometric thinking.
-
-Q: How many sides does a hexagon have?
-A) 5
-B) 6
-C) 7
-D) 8
-ANS: B
-EXP: Hexa means six.
-
-Q: Sum of the first n odd numbers is ________.
-A) n²/2
-B) n(n + 1)
-C) n²
-D) 2n
-ANS: C
-EXP: n². 1 + 3 + 5 + …
-
-Q: What is the magnitude of the vector i + 2j + 2k?
-A) 3
-B) 4
-C) 5
-D) 9
-ANS: A
-EXP: |v| = √(1² + 2² + 2²) = 3.
+EXP: Coefficient = ⁿC₂ = 8C2 = 28.
 
 Q: If f(x) = x + 1 and g(x) = 2x, then (f ∘ g)(3) is ________.
 A) 5
@@ -432,101 +128,301 @@ D) 8
 ANS: C
 EXP: 7. g(3) = 6, f(6) = 7.
 
-Q: What is the divergence of the vector field F = x i + y j + z k?
-A) x + y + z
-B) 1
-C) 0
-D) 3
-ANS: D
-EXP: ∇·F = ∂x/∂x + ∂y/∂y + ∂z/∂z = 1 + 1 + 1 = 3.
-
-Q: Inverse of f(x) = (x − 3)/2 is ________.
-A) (x − 2)/3
-B) 2x + 3
-C) 2x − 3
-D) (x + 3)/2
+Q: n(A) = 20, n(B) = 15, n(A ∩ B) = 5. n(A ∪ B) is ________.
+A) 25
+B) 30
+C) 35
+D) 40
 ANS: B
-EXP: 2x + 3. y = (x − 3)/2 ⇒ x = 2y + 3.
+EXP: 30. 20 + 15 − 5.
 
-Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
+Q: How many grams are there in 3 kg 250 g?
+A) 550
+B) 3000
+C) 3250
+D) 5500
+ANS: C
+EXP: 1 kg = 1000 g, so 3 kg 250 g = 3250 g.
+
+Q: What is the radius of the circle x² + y² − 8y − 20 = 0?
+A) 6
+B) 7
+C) 16
+D) 36
+ANS: A
+EXP: Centre (0, 4); r² = 0² + 4² − (-20) = 36, so r = 6.
+
+Q: Direction cosines satisfy ________.
+A) l + m + n = 1
+B) l² + m² + n² = 0
+C) l² + m² + n² = 1
+D) lmn = 1
+ANS: C
+EXP: l² + m² + n² = 1. Standard.
+
+Q: Area bounded by y² = 4x and x = 1 is ________.
+A) 8/3
+B) 4/3
+C) 4
+D) 2
+ANS: A
+EXP: 8/3. 2∫₀¹ 2√x dx.
+
+Q: What is the population variance of the data 2, 4, 6, 8?
+A) 4
+B) 5
+C) 6.67
+D) 20
+ANS: B
+EXP: Mean = 5. Squared deviations: 9, 1, 1, 9 = 20. Population variance = 20/4 = 5.
+
+Q: The Newton–Raphson method is used to find a root of f(x) = x² − 2 starting from x₀ = 1. What is the next approximation x₁?
+A) 1.25
+B) 1.4142
+C) 1.5
+D) 2
+ANS: C
+EXP: x₁ = x₀ − f(x₀)/f′(x₀). Here f(1) = 1 − 2 = −1 and f′(x) = 2x, so f′(1) = 2. x₁ = 1 − (−1/2) = 1.5.
+
+Q: In how many ways can 3 prizes (first, second, …) be given to 8 students, one prize each?
+A) 56
+B) 168
+C) 336
+D) 512
+ANS: C
+EXP: Order matters: ⁿPᵣ = 8P3 = 336.
+
+Q: What is the derivative of 1x² + 2x + 3 at x = 4?
+A) 6
+B) 8
+C) 10
+D) 13
+ANS: C
+EXP: f′(x) = 2x + 2; at x = 4: 10.
+
+Q: A matrix with Aᵀ = −A is ________.
+A) symmetric
+B) identity
+C) singular always
+D) skew-symmetric
+ANS: D
+EXP: skew-symmetric. Diagonal entries are 0.
+
+Q: sin 75° equals ________.
+A) √3/2
+B) 1/2
+C) (√3 + 1)/(2√2)
+D) (√3 − 1)/(2√2)
+ANS: C
+EXP: (√3 + 1)/(2√2). sin(45° + 30°).
+
+Q: Direction ratios are ________.
+A) always unit
+B) angles
+C) proportional to direction cosines
+D) unique
+ANS: C
+EXP: proportional to direction cosines. Any multiple works.
+
+Q: The sides of a triangle are 7 cm, 8 cm and 10 cm. What is its perimeter?
+A) 24 cm
+B) 25 cm
+C) 26 cm
+D) 56 cm
+ANS: B
+EXP: Perimeter is the total length of the boundary: 7 + 8 + 10 = 25 cm.
+
+Q: Polynomials are continuous ________.
+A) only for x > 0
+B) everywhere
+C) only at integers
+D) nowhere
+ANS: B
+EXP: everywhere. Standard fact.
+
+Q: What is the limit of sin(5x)/x as x → 0?
+A) 1/5
+B) 1
+C) 5
+D) 0
+ANS: C
+EXP: sin(5x)/x = 5 × sin(5x)/(5x) → 5 × 1 = 5.
+
+Q: A line making 45° with the x-axis has slope ________.
+A) −1
+B) √3
+C) 0
+D) 1
+ANS: D
+EXP: 1. tan 45°.
+
+Q: Which of these sets is countable?
+A) The interval [0, 1]
+B) The set of real numbers
+C) The set of irrational numbers
+D) The set of rational numbers
+ANS: D
+EXP: Rationals can be listed as a sequence; reals and intervals are uncountable.
+
+Q: |kA| for a 3 × 3 matrix equals ________.
+A) k³|A|
+B) k|A|
+C) k²|A|
+D) 3k|A|
+ANS: A
+EXP: k³|A|. Each row gets k.
+
+Q: How many real solutions does |x|² − 3|x| + 2 = 0 have?
 A) 0
 B) 2
+C) 3
+D) 4
+ANS: D
+EXP: (|x| − 1)(|x| − 2) = 0, so |x| = 1 or 2, giving x = ±1, ±2.
+
+Q: 0! equals ________.
+A) 0
+B) −1
 C) 1
 D) undefined
-ANS: B
-EXP: 2. x + 1 at x = 1.
-
-Q: Find the simple interest on ₹12000 at 5% per annum for 2 years.
-A) ₹600
-B) ₹1200
-C) ₹1400
-D) ₹13200
-ANS: B
-EXP: SI = P × R × T ÷ 100 = 12000 × 5 × 2 ÷ 100 = ₹1200.
-
-Q: P(two aces when drawing 2 cards) is ________.
-A) 1/169
-B) 1/26
-C) 2/52
-D) 1/221
-ANS: D
-EXP: 1/221. ⁴C₂/⁵²C₂.
-
-Q: tan 15° equals ________.
-A) 1/√3
-B) 2 − √3
-C) √3 − 1
-D) 2 + √3
-ANS: B
-EXP: 2 − √3. tan(45° − 30°).
-
-Q: What is the modulus of the complex number 1 + i?
-A) 1.41
-B) 2
-C) 2.41
-D) 3
-ANS: A
-EXP: |z| = √(1² + 1²) = 1.41.
-
-Q: How many minutes are there in 2 3/4 hours?
-A) 120
-B) 155
-C) 165
-D) 175
 ANS: C
-EXP: 2 × 60 + 45.
+EXP: 1. By definition.
 
-Q: What is 3/4 + 1/6?
-A) 12/12
-B) 4/10
-C) 11/14
-D) 11/12
-ANS: D
-EXP: Use the LCM of 4 and 6 as the common denominator: the sum is 11/12.
+Q: The sum of the first 20 natural numbers is:
+A) 200
+B) 210
+C) 220
+D) 400
+ANS: B
+EXP: n(n + 1)/2 = 20 × 21/2 = 210.
 
-Q: cos⁻¹(−x) equals ________.
-A) −cos⁻¹x
-B) π + cos⁻¹x
-C) π − cos⁻¹x
-D) cos⁻¹x
+Q: What is 36 × 25?
+A) 61
+B) 875
+C) 900
+D) 936
 ANS: C
-EXP: π − cos⁻¹x. Keeps the answer in [0, π].
+EXP: 36 × 25 = 900.
 
-Q: To find area between two curves, integrate ________.
-A) upper minus lower
-B) their sum
-C) their product
-D) lower minus upper
-ANS: A
-EXP: upper minus lower. Top curve minus bottom.
+Q: A bus travels at 60 km/h for 3 hours. How far does it go?
+A) 20 km
+B) 63 km
+C) 180 km
+D) 200 km
+ANS: C
+EXP: Distance = speed × time = 60 × 3 = 180 km.
 
-Q: What is the value of the contour integral of e^(2z)/(z − 1)² taken anticlockwise around the circle |z| = 2?
-A) 2πi e²
-B) 0
-C) πi e²
-D) 4πi e²
+Q: A and B are independent events with P(A) = 0.4 and P(B) = 0.6. What is P(A or B)?
+A) 0.24
+B) 0.76
+C) 0.81
+D) 1
+ANS: B
+EXP: P(A or B) = 0.4 + 0.6 − 0.24 = 0.76.
+
+Q: The derivative of x³ at x = 2 is:
+A) 3
+B) 6
+C) 8
+D) 12
 ANS: D
-EXP: z = 1 is a double pole inside the circle. By Cauchy's formula for derivatives the integral is 2πi times the derivative of e^(2z) at z = 1, that is 2πi × 2e² = 4πi e².
+EXP: d/dx (x³) = 3x², which is 12 at x = 2.
+
+Q: How many generators does the cyclic group Z_8 have?
+A) 4
+B) 5
+C) 7
+D) 10
+ANS: A
+EXP: The generators are the residues coprime to 8: φ(8) = 4.
+
+Q: An item bought for ₹250 is sold for ₹225. What is the loss per cent?
+A) 10%
+B) 11.11%
+C) 15%
+D) 20%
+ANS: A
+EXP: Loss = ₹25; loss % = 25 ÷ 250 × 100 = 10%.
+
+Q: Dividing both sides of an inequality by −2 ________.
+A) keeps the sign
+B) reverses the sign
+C) makes it an equation
+D) is not allowed
+ANS: B
+EXP: reverses the sign. Negative divisor.
+
+Q: The value of ∫₀^∞ e^(−x) dx is:
+A) 0
+B) e
+C) 1
+D) ∞
+ANS: C
+EXP: [−e^(−x)] from 0 to ∞ = 0 − (−1) = 1.
+
+Q: Before counting, a teacher asks children to guess how many beans are in a small jar, and then they count to check. This activity mainly develops:
+A) estimation and number sense
+B) the use of formulas
+C) handwriting
+D) measurement of weight
+ANS: A
+EXP: Guessing and then checking helps children develop a feel for quantities, which is called number sense, and the useful skill of estimation.
+
+Q: ∫ 2x dx =
+A) 2x² + C
+B) 2 + C
+C) x + C
+D) x² + C
+ANS: D
+EXP: ∫ 2x dx = 2 × x²/2 + C = x² + C.
+
+Q: Area of the parallelogram on a and b is ________.
+A) |a × b|
+B) ½|a × b|
+C) |a||b|
+D) a · b
+ANS: A
+EXP: |a × b|. Base × height.
+
+Q: What is 2/5 of 800?
+A) 160
+B) 320
+C) 330
+D) 2000
+ANS: B
+EXP: 2/5 × 800 = 320.
+
+Q: sin⁻¹(−x) equals ________.
+A) π − sin⁻¹x
+B) −sin⁻¹x
+C) sin⁻¹x
+D) π + sin⁻¹x
+ANS: B
+EXP: −sin⁻¹x. sin⁻¹ is odd.
+
+Q: Variance of 2, 4, 6, 8, 10 is ________.
+A) 2.83
+B) 4
+C) 8
+D) 40
+ANS: C
+EXP: 8. 40/5.
+
+Q: Which of the following functions of z = x + iy is analytic at every point of the complex plane?
+A) sin z
+B) z̄ (the conjugate of z)
+C) Re(z)
+D) |z|²
+ANS: A
+EXP: sin z is an entire function. The other three fail the Cauchy–Riemann equations everywhere except possibly at isolated points, so they are not analytic anywhere.
+
+Q: f(x) = x² is increasing on ________.
+A) ℝ
+B) (−∞, 0)
+C) (0, ∞)
+D) nowhere
+ANS: C
+EXP: (0, ∞). f′ = 2x > 0 for x > 0.
 
 Q: If A has 2 elements and B has 5, how many relations are there from A to B?
 A) 10
@@ -536,106 +432,210 @@ D) 1024
 ANS: D
 EXP: A × B has 10 elements, so there are 2^10 = 1024 relations.
 
-Q: What is 25% of 200?
-A) 8
-B) 50
-C) 60
-D) 500
+Q: How many days are there in February of a leap year?
+A) 28
+B) 29
+C) 30
+D) 31
 ANS: B
-EXP: 25/100 × 200 = 50.
+EXP: February has 28 days in an ordinary year and 29 days in a leap year.
 
-Q: A rectangular field is 20 m long and 14 m wide. What is its perimeter?
-A) 34 m
-B) 68 m
-C) 72 m
-D) 280 m
+Q: Two angles of a triangle are 65° and 45°. What is the third angle?
+A) 60°
+B) 70°
+C) 80°
+D) 90°
 ANS: B
-EXP: Perimeter = 2 × (l + b) = 2 × (20 + 14) = 68 m.
+EXP: The angles of a triangle add up to 180°, so the third angle = 180° − (65° + 45°) = 70°.
 
-Q: Eccentricity of that ellipse is ________.
-A) 4/5
-B) 3/5
-C) 5/3
-D) 1
-ANS: B
-EXP: 3/5. c/a.
-
-Q: What is 7/10 of 200?
-A) 140
-B) 20
-C) 150
-D) 2000/7
-ANS: A
-EXP: 7/10 × 200 = 140.
-
-Q: A bounded feasible region always has ________.
-A) only a minimum
-B) only a maximum
-C) both a maximum and a minimum
-D) neither
-ANS: C
-EXP: both a maximum and a minimum. Closed and bounded.
-
-Q: If A = [[2, 1], [0, 2]], what is the entry in the first row and second column of A¹⁰?
-A) 1024
-B) 2560
-C) 5120
-D) 10240
-ANS: C
-EXP: Write A = 2I + N with N = [[0, 1], [0, 0]], so N² = 0 and N commutes with I. By the binomial theorem, A¹⁰ = (2I)¹⁰ + 10(2I)⁹N = 2¹⁰I + 10 × 2⁹ N. The (1, 2) entry is 10 × 512 = 5120.
-
-Q: The foot of the perpendicular from (3, 4, 5) to the xy-plane is ________.
-A) (3, 4, 0)
-B) (0, 0, 5)
-C) (0, 4, 5)
-D) (3, 0, 5)
-ANS: A
-EXP: (3, 4, 0). Set z = 0.
-
-Q: The area of the parallelogram with adjacent sides a = i + 2j − k and b = 2i − j + k is:
-A) √21
-B) √30
-C) 5
-D) √35
+Q: The determinant of an orthogonal matrix is:
+A) always 0
+B) any real number
+C) always 2
+D) +1 or −1
 ANS: D
-EXP: a × b = i(2·1 − (−1)(−1)) − j(1·1 − (−1)·2) + k(1·(−1) − 2·2) = i − 3j − 5k. Area = |a × b| = √(1 + 9 + 25) = √35.
+EXP: AᵀA = I gives (det A)² = 1.
 
-Q: For f(x, y) = x⁴y² + x³y³, what is the value of x ∂f/∂x + y ∂f/∂y at the point (1, 1)?
-A) 2
-B) 6
-C) 12
-D) 24
+Q: What is the derivative of 4x² + x + 8 at x = 1?
+A) 5
+B) 8
+C) 9
+D) 17
 ANS: C
-EXP: Both terms are of degree 6, so f is homogeneous of degree 6 and Euler's theorem gives x f_x + y f_y = 6f. At (1, 1), f = 2, so the value is 12.
+EXP: f′(x) = 8x + 1; at x = 1: 9.
 
-Q: The multiplicative inverse of 1 + i is ________.
-A) −1 − i
-B) (1 − i)/2
-C) 1 − i
-D) (1 + i)/2
-ANS: B
-EXP: (1 − i)/2. z̄/|z|².
-
-Q: If y = sin x, d²y/dx² is ________.
-A) sin x
-B) −cos x
-C) cos x
-D) −sin x
+Q: (101)² by the binomial theorem is ________.
+A) 10001
+B) 10101
+C) 10200
+D) 10201
 ANS: D
-EXP: −sin x. Differentiate twice.
+EXP: 10201. 10000 + 200 + 1.
 
-Q: An event has probability 1/4 in each independent trial. What is the probability that it happens in all of 2 trials?
-A) 1/64
-B) 1/16
-C) 1/2
-D) 15/16
-ANS: B
-EXP: Independent: (1/4)^2 = 1/16.
+Q: x² = −4y opens ________.
+A) downward
+B) right
+C) left
+D) upward
+ANS: A
+EXP: downward. Negative y side.
 
-Q: The value of ∫₀^∞ e^(−x) dx is:
-A) ∞
+Q: sin⁻¹(sin 2π/3) equals ________.
+A) 2π/3
+B) −π/3
+C) π/6
+D) π/3
+ANS: D
+EXP: π/3. 2π/3 is outside the principal range.
+
+Q: lim_(x→0) (1 − cos x)/x is ________.
+A) 1/2
 B) 0
-C) e
-D) 1
+C) 1
+D) ∞
+ANS: B
+EXP: 0. Standard.
+
+Q: What is the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9?
+A) 1
+B) 2
+C) 2.5
+D) 4
+ANS: B
+EXP: Mean = 5, variance = 4, so SD = 2.
+
+Q: ∫2x cos(x²) dx is ________.
+A) cos(x²) + C
+B) 2 sin(x²) + C
+C) x² sin x + C
+D) sin(x²) + C
 ANS: D
-EXP: [−e^(−x)] from 0 to ∞ = 0 − (−1) = 1.
+EXP: sin(x²) + C. Put t = x².
+
+Q: If 2^(k + 1) = 16, what is k?
+A) 2
+B) 3
+C) 4
+D) 5
+ANS: B
+EXP: 16 = 2⁴, so k + 1 = 4 and k = 3.
+
+Q: |3 + 4i| equals ________.
+A) 1
+B) 5
+C) 7
+D) 25
+ANS: B
+EXP: 5. √(9 + 16).
+
+Q: Matrix multiplication is generally not ________.
+A) defined
+B) distributive
+C) associative
+D) commutative
+ANS: D
+EXP: commutative. AB ≠ BA.
+
+Q: Points (1, 2), (2, 4), (3, 6) are ________.
+A) a right triangle
+B) collinear
+C) not determinable
+D) an equilateral triangle
+ANS: B
+EXP: collinear. Area determinant is 0.
+
+Q: The area of a rectangle is 96 cm² and its length is 12 cm. Its perimeter is…
+A) 20 cm
+B) 40 cm
+C) 48 cm
+D) 108 cm
+ANS: B
+EXP: Breadth 8 cm; perimeter 2(12 + 8).
+
+Q: In a right-angled triangle the two shorter sides are 5 cm and 12 cm. What is the hypotenuse?
+A) 12 cm
+B) 13 cm
+C) 14 cm
+D) 17 cm
+ANS: B
+EXP: By Pythagoras, √(5² + 12²) = 13 cm.
+
+Q: n(A ∪ B) = 50, n(A) = 30, n(B) = 28. n(A ∩ B) is ________.
+A) 2
+B) 8
+C) 22
+D) 58
+ANS: B
+EXP: 8. 30 + 28 − 50.
+
+Q: Throwing two dice has how many outcomes?
+A) 6
+B) 12
+C) 18
+D) 36
+ANS: D
+EXP: 36. 6 × 6.
+
+Q: What is the LCM of 28 and 42?
+A) 14
+B) 84
+C) 168
+D) 1176
+ANS: B
+EXP: LCM = (28 × 42) ÷ HCF 14 = 84.
+
+Q: If tan θ = 9/9, what is sin θ (θ acute)?
+A) 9/√162
+B) 10/√162
+C) 9/18
+D) 9/9
+ANS: A
+EXP: Hypotenuse = √(9² + 9²) = √162; sin θ = 9/√162.
+
+Q: What is 5/8 of 64?
+A) 24
+B) 32
+C) 40
+D) 48
+ANS: C
+EXP: 64 ÷ 8 = 8, and 8 × 5 = 40.
+
+Q: If x = 8 and y = 7, what is x² − y²?
+A) 1
+B) 2
+C) 15
+D) 113
+ANS: C
+EXP: x² − y² = 64 − 49 = 15.
+
+Q: d/dx (sin x) =
+A) −cos x
+B) cos x
+C) sin x
+D) −sin x
+ANS: B
+EXP: The derivative of sin x is cos x.
+
+Q: Integrating factor of dy/dx − 2y = 1 is ________.
+A) −2x
+B) e^(2x)
+C) e^(−2x)
+D) e^(x²)
+ANS: C
+EXP: e^(−2x). e^(∫−2 dx).
+
+Q: Bayes’ theorem finds ________.
+A) independent events
+B) the sample space
+C) the probability of a cause given the result
+D) the mean
+ANS: C
+EXP: the probability of a cause given the result. Reverse conditional.
+
+Q: If y(x) satisfies dy/dx + y tan x = sec x with y(0) = 1, then y(π/3) equals:
+A) (√3 + 1)/2 ≈ 1.366
+B) (√3 − 1)/2 ≈ 0.366
+C) 2
+D) √3/2 ≈ 0.866
+ANS: A
+EXP: Integrating factor = e^(∫tan x dx) = sec x. Then d(y sec x)/dx = sec² x, so y sec x = tan x + C, that is y = sin x + C cos x. y(0) = 1 gives C = 1, so y = sin x + cos x and y(π/3) = √3/2 + 1/2 = (√3 + 1)/2.

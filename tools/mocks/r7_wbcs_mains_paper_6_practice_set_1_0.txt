@@ -1,69 +1,5 @@
 # WBCS Mains Paper VI Practice Set 1: Arithmetic (50)
 
-Q: At simple interest, a sum becomes 1.6 times itself in 5 years. In how many years will it become 2.5 times itself at the same rate?
-A) 7.5 years
-B) 10 years
-C) 12.5 years
-D) 15 years
-ANS: C
-EXP: Interest of 0.6P in 5 years means 12% a year. To earn 1.5P takes 1.5 ÷ 0.12 = 12.5 years.
-
-Q: What is the area of a circle of radius 14 cm? (Use π = 22/7)
-A) 88 cm²
-B) 616 cm²
-C) 638 cm²
-D) 1,232 cm²
-ANS: B
-EXP: πr² = 22/7 × 14 × 14 = 616 cm².
-
-Q: How many positive divisors of 7,200 are perfect squares?
-A) 8
-B) 12
-C) 18
-D) 24
-ANS: B
-EXP: 7,200 = 2⁵ × 3² × 5². A divisor is a perfect square when every exponent is even: the power of 2 can be 0, 2 or 4 (3 ways), of 3 can be 0 or 2 (2 ways), of 5 can be 0 or 2 (2 ways). Number = 3 × 2 × 2 = 12.
-
-Q: A car covers 300 km in 5 hours. If its speed is increased by 15 km/h, how long will it take to cover the same distance?
-A) 3.5 hours
-B) 3.75 hours
-C) 4 hours
-D) 4.5 hours
-ANS: C
-EXP: The speed is 300 ÷ 5 = 60 km/h. The new speed is 75 km/h, so the time = 300 ÷ 75 = 4 hours.
-
-Q: ₹2,100 is divided between P and Q in the ratio 3 : 4. What is Q's share?
-A) ₹900
-B) ₹1,050
-C) ₹1,200
-D) ₹1,250
-ANS: C
-EXP: Q gets 4/7 of 2,100 = ₹1,200.
-
-Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
-A) 1/9
-B) 25/216
-C) 5/36
-D) 1/8
-ANS: D
-EXP: Count ordered triples (a, b, c), each 1 to 6, with a + b + c = 10. Solutions of a + b + c = 10 with each at least 1: C(9, 2) = 36. Remove those where one die would need 7 or more: writing that die as 6 + a', we need a' + b + c = 4 with each at least 1, which has C(3, 2) = 3 solutions, and any of the 3 dice can be the large one, so 9 are removed (two dice cannot both exceed 6). That leaves 27, so the probability is 27/216 = 1/8.
-
-Q: The ages of A and B are in the ratio 3 : 4, and B is 4 years older than A. What will be the ratio of their ages after 4 years?
-A) 3 : 4
-B) 4 : 7
-C) 4 : 5
-D) 5 : 5
-ANS: C
-EXP: One ratio part = 4 ÷ 1 = 4, so ages are 12 and 16; after 4 years: 16 : 20 = 4 : 5.
-
-Q: The present ages of A and B are in the ratio 3 : 5. After 10 years, the ratio will be 5 : 7. What is A's present age in years?
-A) 10
-B) 15
-C) 20
-D) 25
-ANS: B
-EXP: Let the ages be 3k and 5k. Then (3k + 10) : (5k + 10) = 5 : 7, so 7(3k + 10) = 5(5k + 10), which gives 21k + 70 = 25k + 50 and k = 5. A is 3 × 5 = 15 years old (and B is 25).
-
 Q: A train 150 m long running at 54 km/h overtakes another train 100 m long running at 36 km/h on a parallel track in the same direction. How long does it take to pass the slower train completely?
 A) 10 seconds
 B) 25 seconds
@@ -72,141 +8,69 @@ D) 90 seconds
 ANS: C
 EXP: Relative speed in the same direction = 54 − 36 = 18 km/h = 18 × 5/18 = 5 m/s. Distance to be covered = sum of lengths = 150 + 100 = 250 m. Time = 250/5 = 50 seconds.
 
-Q: What should come in place of the question mark? 20² − 12² + √1296 = ?
-A) 280
-B) 282
-C) 292
-D) 310
+Q: What is the angle between two lines whose direction ratios are 1, 1, 2 and 2, −1, 1?
+A) 30°
+B) 45°
+C) 60°
+D) 90°
 ANS: C
-EXP: 20² = 400, 12² = 144 and √1296 = 36. So the value is 292.
+EXP: cos θ = (1 × 2 + 1 × (−1) + 2 × 1)/(√6 × √6) = 3/6 = 1/2, so θ = 60°.
 
-Q: What is the area of a square whose diagonal is 10 cm?
-A) 25 cm²
-B) 40 cm²
-C) 50 cm²
-D) 100 cm²
+Q: Which smallest number must be added to 4981 to get a multiple of 19?
+A) 3
+B) 16
+C) 18
+D) 19
+ANS: B
+EXP: 4981 leaves the remainder 3 when divided by 19. Add 19 − 3 = 16.
+
+Q: The LCM of 4, 6 and 8 is:
+A) 12
+B) 16
+C) 24
+D) 48
 ANS: C
-EXP: Area of a square = diagonal²/2 = 100/2 = 50 cm².
+EXP: 24 is the smallest number divisible by 4, 6 and 8.
 
-Q: The simple interest on ₹2,000 at 5% per year for 3 years is:
-A) ₹200
-B) ₹300
-C) ₹350
-D) ₹500
+Q: The ratio of A to B is 4 : 5 and B to C is 10 : 3. What is A : C?
+A) 2 : 1
+B) 8 : 3
+C) 3 : 8
+D) 4 : 3
 ANS: B
-EXP: 2,000 × 5 × 3 / 100 = ₹300.
-
-Q: What is the sum of all prime numbers between 30 and 50?
-A) 161
-B) 189
-C) 199
-D) 209
-ANS: C
-EXP: The primes are 31, 37, 41, 43 and 47; their sum is 199.
-
-Q: What is the smallest number that leaves a remainder of 5 when divided by 20, 30 and 18?
-A) 180
-B) 185
-C) 205
-D) 365
-ANS: B
-EXP: LCM of 20, 30, 18 = 180; add the remainder: 185.
-
-Q: What is the ratio of 2 hours to 30 minutes?
-A) 4 : 1
-B) 1 : 15
-C) 1 : 4
-D) 2 : 30
-ANS: A
-EXP: 2 hours = 120 minutes; 120 : 30 = 4 : 1.
-
-Q: The average of 8 numbers is 35. If 90 is added, what is the new average?
-A) 38.11
-B) 41.11
-C) 43.11
-D) 62.5
-ANS: B
-EXP: New total = 8 × 35 + 90 = 370; average = 370/9 = 41.11.
-
-Q: What is the difference between compound interest and simple interest on ₹12,000 for 2 years at 12% a year?
-A) ₹172.8
-B) ₹182.8
-C) ₹345.6
-D) ₹1,440
-ANS: A
-EXP: For 2 years the difference is P(r/100)² = 12,000 × (12/100)² = ₹172.8.
-
-Q: A, B and C can do a job alone in 12, 15 and 20 days. How long will they take working together?
-A) 5 days
-B) 6 days
-C) 10 days
-D) 15.67 days
-ANS: A
-EXP: Together they do 1/12 + 1/15 + 1/20 = 1/5 of the job a day, so 5 days.
-
-Q: An article marked at ₹2400 is sold at a discount of 25%, still giving a profit of 10%. What is its cost price?
-A) ₹1560
-B) ₹1636.36
-C) ₹1686.36
-D) ₹1800
-ANS: B
-EXP: SP = 2400 × 75/100 = ₹1800; CP = SP × 100/110 = ₹1636.36.
-
-Q: An item is sold at a loss of 12%. If it had been sold for ₹72 more, there would have been a profit of 20%. What is the cost price?
-A) ₹185
-B) ₹225
-C) ₹285
-D) ₹360
-ANS: B
-EXP: The difference is 12 + 20 = 32% of the cost price = ₹72. Cost price = ₹225.
-
-Q: A vessel contains 60 litres of a milk-water mixture in the ratio 7:3. How many litres of the mixture must be removed and replaced with water so that the final ratio becomes 7:5?
-A) 10 litres
-B) 12 litres
-C) 15 litres
-D) 18 litres
-ANS: A
-EXP: Initial milk = 42 L and water = 18 L. If x litres of mixture is removed, milk removed = 0.7x. Final milk = 42−0.7x; final water = 18−0.3x+x = 18+0.7x. Set (42−0.7x)/(18+0.7x)=7/5. Cross-multiplying gives 210−3.5x=126+4.9x, so 8.4x = 84 and x = 10 litres. Watch out: Removing mixture removes milk and water in the original ratio; do not subtract x only from milk.
-
-Q: ₹5,850 is divided among A, B and C such that 2 times A's share = 3 times B's share = 4 times C's share. What is C's share?
-A) ₹1,200
-B) ₹1,350
-C) ₹1,460
-D) ₹1,800
-ANS: B
-EXP: Let 2A = 3B = 4C = k. Then A : B : C = k/2 : k/3 : k/4 = 6 : 4 : 3 (multiply by 12). Total parts = 13, so one part = 5,850 ÷ 13 = ₹450. C = 3 × 450 = ₹1,350.
-
-Q: Imran and Latha can do a piece of work in 10 and 15 days. They work together for 4 days and then Imran leaves. In how many more days will Latha finish the work?
-A) 3 days
-B) 5 days
-C) 7 days
-D) 11 days
-ANS: B
-EXP: In 4 days they finish 4 × (1/10 + 1/15) = 2/3. The rest takes Latha 5 days.
+EXP: A : B = 8 : 10 and B : C = 10 : 3, so A : C = 8 : 3.
 
 Q: In what ratio must a 30% acid solution be mixed with a 60% acid solution to get a 40% solution?
-A) 3 : 1
-B) 1 : 2
-C) 2 : 1
+A) 1 : 2
+B) 2 : 1
+C) 3 : 1
 D) 30 : 60
-ANS: C
+ANS: B
 EXP: By alligation: (60 − 40) : (40 − 30) = 20 : 10 = 2 : 1.
 
-Q: A man sells two phones for ₹1,200 each. He gains 30% on one and loses 30% on the other. What is his overall result?
-A) No gain, no loss
-B) Gain of 9%
-C) Loss of 30%
-D) Loss of 9%
-ANS: D
-EXP: When the selling prices are equal and the gain and loss per cent are the same, there is always a loss of x²/100 = 9%.
+Q: The average of 5 numbers is 50. If 60 is added, what is the new average?
+A) 48.67
+B) 51.67
+C) 53.67
+D) 55
+ANS: B
+EXP: New total = 5 × 50 + 60 = 310; average = 310/6 = 51.67.
 
-Q: 40% of a number is 120 more than 25% of the same number. What is the number?
-A) 480
-B) 600
-C) 800
-D) 900
+Q: What is the compound interest on Rs 15,000 for 2 years at 10% per annum, compounded annually?
+A) Rs 3,000
+B) Rs 3,150
+C) Rs 3,050
+D) Rs 3,300
+ANS: B
+EXP: Amount = 15,000 × 1.1 × 1.1 = 15,000 × 1.21 = Rs 18,150. CI = 18,150 − 15,000 = Rs 3,150.
+
+Q: ₹480 is divided between A and B in the ratio 3 : 5. What is B's share?
+A) ₹180
+B) ₹240
+C) ₹300
+D) ₹360
 ANS: C
-EXP: 40% − 25% = 15% of the number = 120. So the number = 120 × 100 ÷ 15 = 800.
+EXP: B's share = 5/8 × 480 = ₹300.
 
 Q: A and B start at the same time from towns X and Y and travel towards each other. After they meet, A takes 9 more hours to reach Y and B takes 4 more hours to reach X. If A's speed is 40 km/h, what is B's speed?
 A) 30 km/h
@@ -216,6 +80,126 @@ D) 90 km/h
 ANS: C
 EXP: For two bodies that start together and meet, speed of A : speed of B = √(time B takes after meeting) : √(time A takes after meeting) = √4 : √9 = 2 : 3. So B's speed = 40 × 3/2 = 60 km/h.
 
+Q: A die is rolled. What is the probability of an even number?
+A) 1/2
+B) 2/3
+C) 1/6
+D) 1/3
+ANS: A
+EXP: 3 even numbers (2, 4, 6) out of 6.
+
+Q: What is the unit digit of 7⁹⁵ × 3⁵⁸?
+A) 1
+B) 3
+C) 7
+D) 9
+ANS: C
+EXP: Unit digits of powers of 7 repeat as 7, 9, 3, 1; 95 leaves remainder 3 on division by 4, so 7⁹⁵ ends in 3. Powers of 3 repeat as 3, 9, 7, 1; 58 leaves remainder 2, so 3⁵⁸ ends in 9. 3 × 9 = 27, so the unit digit is 7.
+
+Q: The sides of a triangle are 13 cm, 14 cm and 15 cm. What is its area?
+A) 84 cm²
+B) 96 cm²
+C) 168 cm²
+D) 273 cm²
+ANS: A
+EXP: Use Heron's formula with s = 21: area = 84 cm².
+
+Q: A Gini coefficient of 0 means
+A) zero growth of income
+B) complete inequality of income
+C) zero tax on income
+D) perfect equality of income
+ANS: D
+EXP: The value goes up to 1 when one person has all the income.
+
+Q: A invests ₹5000 for 9 months and B invests ₹7500 for 12 months. Out of a profit of ₹5000, what is A's share?
+A) ₹1666.67
+B) ₹1916.67
+C) ₹2500
+D) ₹3333.33
+ANS: A
+EXP: Ratio = 5000×9 : 7500×12 = 1 : 2; A gets 1/3 × 5000 = ₹1666.67.
+
+Q: A shopkeeper gives a discount of 15% on the marked price and still gains 19%. If the cost price is ₹500, find the marked price.
+A) ₹650
+B) ₹680
+C) ₹700
+D) ₹720
+ANS: C
+EXP: SP = 500 × 1.19 = ₹595. MP × 0.85 = 595 → MP = ₹700.
+
+Q: The ages of A and B are in the ratio 2 : 4, and B is 10 years older than A. What will be the ratio of their ages after 6 years?
+A) 2 : 4
+B) 8 : 13
+C) 8 : 15
+D) 9 : 13
+ANS: B
+EXP: One ratio part = 10 ÷ 2 = 5, so ages are 10 and 20; after 6 years: 16 : 26 = 8 : 13.
+
+Q: A's salary is 25% more than B's. By what percentage is B's salary less than A's?
+A) 15%
+B) 20%
+C) 25%
+D) 33.3%
+ANS: B
+EXP: 25/125 × 100 = 20%.
+
+Q: What is the smallest number that leaves a remainder of 7 when divided by 15, 30 and 12?
+A) 60
+B) 67
+C) 82
+D) 127
+ANS: B
+EXP: LCM of 15, 30, 12 = 60; add the remainder: 67.
+
+Q: Approximate value: 39.97% of 649.8 + 24.02 × 15.01 = ?
+A) 580
+B) 600
+C) 620
+D) 660
+ANS: C
+EXP: Round each number: 40% of 650 = 260 and 24 × 15 = 360. 260 + 360 = 620.
+
+Q: A can do a piece of work in 15 days and B can do it in 20 days. They work together for 6 days, after which A leaves. In how many days will B finish the remaining work?
+A) 4 days
+B) 5 days
+C) 6 days
+D) 8 days
+ANS: C
+EXP: Together they do 1/15 + 1/20 = 7/60 of the work per day, so in 6 days they do 42/60 = 7/10. The remaining 3/10 takes B 3/10 × 20 = 6 days.
+
+Q: A boat goes 30 km upstream and 44 km downstream in 10 hours. It goes 40 km upstream and 55 km downstream in 13 hours. What is the speed of the stream?
+A) 2.5 km/h
+B) 3 km/h
+C) 4 km/h
+D) 8 km/h
+ANS: B
+EXP: Let u and d be the upstream and downstream speeds: 30/u + 44/d = 10 and 40/u + 55/d = 13. Multiply the first by 4 and the second by 3: 120/u + 176/d = 40 and 120/u + 165/d = 39. Subtracting, 11/d = 1, so d = 11; then 30/u = 10 - 4 = 6, so u = 5. Stream speed = (11 - 5)/2 = 3 km/h.
+
+Q: A vessel contains 60 litres of a milk-water mixture in the ratio 7:3. How many litres of the mixture must be removed and replaced with water so that the final ratio becomes 7:5?
+A) 10 litres
+B) 12 litres
+C) 15 litres
+D) 18 litres
+ANS: A
+EXP: Initial milk = 42 L and water = 18 L. If x litres of mixture is removed, milk removed = 0.7x. Final milk = 42−0.7x; final water = 18−0.3x+x = 18+0.7x. Set (42−0.7x)/(18+0.7x)=7/5. Cross-multiplying gives 210−3.5x=126+4.9x, so 8.4x = 84 and x = 10 litres. Watch out: Removing mixture removes milk and water in the original ratio; do not subtract x only from milk.
+
+Q: The compound interest on ₹5,000 at 10% per year for 2 years is:
+A) ₹1,000
+B) ₹1,050
+C) ₹1,100
+D) ₹1,150
+ANS: B
+EXP: Amount = 5,000 × 1.21 = 6,050, so CI = ₹1,050.
+
+Q: An article marked at ₹800 is sold at a discount of 25%, still giving a profit of 20%. What is its cost price?
+A) ₹440
+B) ₹500
+C) ₹550
+D) ₹600
+ANS: B
+EXP: SP = 800 × 75/100 = ₹600; CP = SP × 100/120 = ₹500.
+
 Q: After a certain number of innings, a batter scores 120 in the next innings, which raises the batting average by 4. In the following innings the batter scores 26, and the average falls by 2. What is the batting average after these two innings?
 A) 56
 B) 58
@@ -224,93 +208,13 @@ D) 62
 ANS: B
 EXP: Let the average after n innings be a. Then (na + 120)/(n + 1) = a + 4 gives a = 116 - 4n. Next, (n + 1)(a + 4) + 26 = (n + 2)(a + 2) gives a = 2n + 26. So 116 - 4n = 2n + 26, n = 15 and a = 56. After the two innings the average is a + 4 - 2 = 58.
 
-Q: ₹5,100 is divided among Arjun, Suresh and Anita in the ratio 2 : 5 : 8. How much more does Anita get than Arjun?
-A) ₹1,020
-B) ₹1,700
-C) ₹2,040
-D) ₹2,720
-ANS: C
-EXP: One part = 5,100 ÷ 15 = ₹340. The difference is 8 − 2 = 6 parts = ₹2,040.
-
-Q: A invests ₹12000 for 12 months and B invests ₹8000 for 8 months. Out of a profit of ₹7000, what is A's share?
-A) ₹2153.85
-B) ₹3500
-C) ₹4846.15
-D) ₹5096.15
-ANS: C
-EXP: Ratio = 12000×12 : 8000×8 = 9 : 4; A gets 9/13 × 7000 = ₹4846.15.
-
-Q: In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture costs ₹50/kg?
-A) 3 : 2
-B) 1 : 2
-C) 2 : 3
-D) 2 : 1
+Q: What should come in place of the question mark? 19 × 3 + 24 ÷ 2 − 15 = ?
+A) 42
+B) 54
+C) 64
+D) 84
 ANS: B
-EXP: Alligation: cheaper : dearer = (55 − 50) : (50 − 40) = 5 : 10 = 1 : 2.
-
-Q: An article marked at ₹800 is sold at a discount of 10%, still giving a profit of 10%. What is its cost price?
-A) ₹640
-B) ₹654.55
-C) ₹704.55
-D) ₹720
-ANS: B
-EXP: SP = 800 × 90/100 = ₹720; CP = SP × 100/110 = ₹654.55.
-
-Q: 18² − 12² = ?
-A) 36
-B) 144
-C) 180
-D) 216
-ANS: C
-EXP: (18 + 12)(18 − 12) = 30 × 6 = 180.
-
-Q: The average weight of 12 people rises by 1.5 kg when one person weighing 58 kg is replaced by a new person. What does the new person weigh?
-A) 70 kg
-B) 74 kg
-C) 76 kg
-D) 80 kg
-ANS: C
-EXP: Total weight rises by 12 × 1.5 = 18 kg, so the new person weighs 58 + 18 = 76 kg.
-
-Q: Find the unit digit of 23^135 + 14^31.
-A) 1
-B) 3
-C) 5
-D) 8
-ANS: A
-EXP: Unit digits repeat in cycles. 23^135 ends in 7 and 14^31 ends in 4. The sum ends in 1.
-
-Q: The product of two numbers is 2,940 and their HCF is 7. What is their LCM?
-A) 210
-B) 380
-C) 420
-D) 490
-ANS: C
-EXP: LCM = product ÷ HCF = 2,940 ÷ 7 = 420.
-
-Q: If 25% of a number is 160, what is the number?
-A) 320
-B) 640
-C) 740
-D) 1280
-ANS: B
-EXP: Number = 160 × 100 ÷ 25 = 640.
-
-Q: A train 150 m long runs at 36 km/h. How long will it take to cross a signal pole?
-A) 13 seconds
-B) 15 seconds
-C) 19 seconds
-D) 21 seconds
-ANS: B
-EXP: Speed = 36 × 5/18 = 10 m/s. Distance = 150 m. Time = 15 seconds.
-
-Q: A grocer mixes two varieties of rice costing ₹40 per kg and ₹55 per kg in the ratio 2 : 3 and sells the mixture at ₹60 per kg. What is his profit per cent, approximately?
-A) 9.1%
-B) 20%
-C) 22.4%
-D) 25%
-ANS: C
-EXP: Cost of 5 kg = 2 × 40 + 3 × 55 = ₹245, so the cost price is ₹49 per kg. Profit per kg = 60 − 49 = ₹11. Profit % = 11/49 × 100 ≈ 22.4%.
+EXP: 19 × 3 = 57 and 24 ÷ 2 = 12. 57 + 12 − 15 = 54.
 
 Q: A 60-litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio of milk to water 1 : 2?
 A) 20 litres
@@ -320,37 +224,29 @@ D) 80 litres
 ANS: C
 EXP: Milk = 40 L and water = 20 L. For milk : water = 1 : 2 with 40 L of milk, water must be 80 L. Water to be added = 80 − 20 = 60 litres.
 
-Q: In a class, 25 boys average 64 marks and 15 girls average 72 marks. What is the class average?
-A) 66
-B) 67
-C) 67.5
-D) 68
-ANS: B
-EXP: (25 × 64 + 15 × 72) ÷ 40 = (1,600 + 1,080) ÷ 40 = 67.
-
-Q: What is the largest integer n such that 6ⁿ divides 50! ?
-A) 16
-B) 22
-C) 24
-D) 47
-ANS: B
-EXP: 6 = 2 × 3, so n is the smaller of the powers of 2 and 3 in 50!. Power of 3: [50/3] + [50/9] + [50/27] = 16 + 5 + 1 = 22. Power of 2: 25 + 12 + 6 + 3 + 1 = 47. The smaller is 22.
-
-Q: A invests ₹80,000 for 12 months. B invests ₹1,20,000 but withdraws ₹40,000 after 4 months. If the annual profit is ₹54,000, what is B’s share?
-A) ₹29,076.92 (approximately)
-B) ₹32,000
-C) ₹27,000
-D) ₹30,000
-ANS: A
-EXP: A’s capital-months=80,000×12=9,60,000. B’s=1,20,000×4+80,000×8=11,20,000. Ratio=6:7. B’s share=7/13×₹54,000=₹29,076.92 approximately. Watch out: Profit is divided by capital × time, not initial capital alone.
-
-Q: The average weight of 8 persons increases by 2.5 kg when a new person comes in place of one of them who weighs 65 kg. What is the weight of the new person?
-A) 67.5 kg
-B) 75 kg
-C) 85 kg
-D) 90 kg
+Q: A invests ₹30,000 for 12 months and B invests ₹45,000 for 6 months. Out of a profit of ₹14,000, what is A's share?
+A) ₹5,600
+B) ₹6,000
+C) ₹8,000
+D) ₹8,400
 ANS: C
-EXP: The total weight increases by 8 × 2.5 = 20 kg. So the new person weighs 20 kg more than the person replaced: 65 + 20 = 85 kg.
+EXP: Ratio = 30,000×12 : 45,000×6; A gets 360,000/630,000 of 14,000 = ₹8,000.
+
+Q: The present ages of A and B are in the ratio 3 : 5. After 10 years, the ratio will be 5 : 7. What is A's present age in years?
+A) 10
+B) 15
+C) 20
+D) 25
+ANS: B
+EXP: Let the ages be 3k and 5k. Then (3k + 10) : (5k + 10) = 5 : 7, so 7(3k + 10) = 5(5k + 10), which gives 21k + 70 = 25k + 50 and k = 5. A is 3 × 5 = 15 years old (and B is 25).
+
+Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
+A) 25/216
+B) 1/9
+C) 1/8
+D) 5/36
+ANS: C
+EXP: Count ordered triples (a, b, c), each 1 to 6, with a + b + c = 10. Solutions of a + b + c = 10 with each at least 1: C(9, 2) = 36. Remove those where one die would need 7 or more: writing that die as 6 + a', we need a' + b + c = 4 with each at least 1, which has C(3, 2) = 3 solutions, and any of the 3 dice can be the large one, so 9 are removed (two dice cannot both exceed 6). That leaves 27, so the probability is 27/216 = 1/8.
 
 Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
 A) 2.0%
@@ -360,37 +256,37 @@ D) 5.0%
 ANS: B
 EXP: Flagged and confirmed risky=0.05×0.40=0.02. Unflagged and later risky=0.95×0.02=0.019. Total=0.039=3.9%. Watch out: Add mutually exclusive flagged and unflagged pathways.
 
-Q: Find the simple interest on ₹6,000 at 9% a year for 4 years.
-A) ₹540
-B) ₹1,860
-C) ₹2,160
-D) ₹2,400
-ANS: C
-EXP: 6,000 × 9 × 4 / 100 = ₹2,160.
-
-Q: A fair die is thrown once. Probability of getting an even number is:
-A) 1/6
-B) 1/2
-C) 2/3
-D) 1/3
+Q: An article marked at ₹1200 is sold at a discount of 25%, still giving a profit of 20%. What is its cost price?
+A) ₹660
+B) ₹750
+C) ₹800
+D) ₹900
 ANS: B
-EXP: Even outcomes are 2,4,6: 3/6 = 1/2.
+EXP: SP = 1200 × 75/100 = ₹900; CP = SP × 100/120 = ₹750.
 
-Q: A number is first increased by x% and the result is then decreased by x%, giving a net decrease of 4%. If instead the original number were first decreased by 2x% and the result then increased by x%, what would be the net change?
-A) A decrease of 16%
-B) A decrease of 20%
-C) A decrease of 32%
-D) A decrease of 28%
-ANS: D
-EXP: (1 + x/100)(1 - x/100) = 1 - x²/10000 = 0.96, so x = 20. Then (1 - 0.40)(1 + 0.20) = 0.6 x 1.2 = 0.72, a decrease of 28%.
+Q: How many positive divisors of 7,200 are perfect squares?
+A) 8
+B) 12
+C) 18
+D) 24
+ANS: B
+EXP: 7,200 = 2⁵ × 3² × 5². A divisor is a perfect square when every exponent is even: the power of 2 can be 0, 2 or 4 (3 ways), of 3 can be 0 or 2 (2 ways), of 5 can be 0 or 2 (2 ways). Number = 3 × 2 × 2 = 12.
 
-Q: What is the place value of 7 in the number 47,325?
-A) 7
-B) 700
-C) 7,000
-D) 70,000
-ANS: C
-EXP: In 47,325 the digit 7 is in the thousands place, so its place value is 7 × 1,000 = 7,000. Its face value is 7.
+Q: At what time will a sum double itself at 20% simple interest per annum?
+A) 3 years
+B) 5 years
+C) 7 years
+D) 10 years
+ANS: B
+EXP: To double, SI = P, so T = 100/R = 100/20 = 5 years.
+
+Q: What is the largest integer n such that 6ⁿ divides 50! ?
+A) 16
+B) 22
+C) 24
+D) 47
+ANS: B
+EXP: 6 = 2 × 3, so n is the smaller of the powers of 2 and 3 in 50!. Power of 3: [50/3] + [50/9] + [50/27] = 16 + 5 + 1 = 22. Power of 2: 25 + 12 + 6 + 3 + 1 = 47. The smaller is 22.
 
 Q: A circular park has a radius of 21 m. A path 3.5 m wide runs all around it on the outside. What is the area of the path? (Use π = 22/7)
 A) 385 m²
@@ -399,3 +295,107 @@ C) 500.5 m²
 D) 539 m²
 ANS: C
 EXP: Outer radius = 21 + 3.5 = 24.5 m. Area of path = π(R² − r²) = 22/7 × (24.5² − 21²) = 22/7 × (24.5 + 21)(24.5 − 21) = 22/7 × 45.5 × 3.5 = 500.5 m².
+
+Q: A grocer mixes two varieties of rice costing ₹40 per kg and ₹55 per kg in the ratio 2 : 3 and sells the mixture at ₹60 per kg. What is his profit per cent, approximately?
+A) 9.1%
+B) 20%
+C) 22.4%
+D) 25%
+ANS: C
+EXP: Cost of 5 kg = 2 × 40 + 3 × 55 = ₹245, so the cost price is ₹49 per kg. Profit per kg = 60 − 49 = ₹11. Profit % = 11/49 × 100 ≈ 22.4%.
+
+Q: What is the area of a circle of radius 21 cm? (Use π = 22/7)
+A) 132 cm²
+B) 1,386 cm²
+C) 1,408 cm²
+D) 2,772 cm²
+ANS: B
+EXP: πr² = 22/7 × 21 × 21 = 1,386 cm².
+
+Q: The average of five consecutive even numbers is 36. What is the largest of these numbers?
+A) 38
+B) 40
+C) 42
+D) 44
+ANS: B
+EXP: For consecutive even numbers the average is the middle number, 36. The numbers are 32, 34, 36, 38, 40, so the largest is 40.
+
+Q: A invests ₹80,000 for 12 months. B invests ₹1,20,000 but withdraws ₹40,000 after 4 months. If the annual profit is ₹54,000, what is B’s share?
+A) ₹30,000
+B) ₹29,076.92 (approximately)
+C) ₹27,000
+D) ₹32,000
+ANS: B
+EXP: A’s capital-months=80,000×12=9,60,000. B’s=1,20,000×4+80,000×8=11,20,000. Ratio=6:7. B’s share=7/13×₹54,000=₹29,076.92 approximately. Watch out: Profit is divided by capital × time, not initial capital alone.
+
+Q: A can holds 60 litres of milk and water in the ratio 7 : 3. Some of the mixture is drawn off and replaced with water, after which the ratio of milk to water is 7 : 5. How many litres were drawn off?
+A) 8
+B) 10
+C) 12
+D) 15
+ANS: B
+EXP: Milk at first = 42 L. After removing x litres of mixture, milk = 42(1 - x/60); after adding water the volume is again 60 L with milk 7/12 of it, i.e. 35 L. So 42(1 - x/60) = 35, 1 - x/60 = 5/6, x = 10.
+
+Q: The mean of 12 observations was found to be 20. Later it was noticed that one observation, 35, had been wrongly copied as 53. What is the correct mean?
+A) 17.5
+B) 18.5
+C) 19
+D) 21.5
+ANS: B
+EXP: Wrong total = 12 × 20 = 240. Correct total = 240 − 53 + 35 = 222, so the correct mean is 222/12 = 18.5.
+
+Q: A car covers the first half of a journey at 40 km/h and the second half at 60 km/h. What is its average speed for the whole journey?
+A) 45 km/h
+B) 48 km/h
+C) 50 km/h
+D) 52 km/h
+ANS: B
+EXP: For equal distances, average speed = 2ab/(a + b) = 2 × 40 × 60 / 100 = 48 km/h.
+
+Q: In a college, 60% of the students are boys. 30% of the boys and 45% of the girls chose French as an elective. What percentage of the students who chose French are girls?
+A) 40%
+B) 45%
+C) 50%
+D) 55%
+ANS: C
+EXP: Take 100 students: 60 boys and 40 girls. French: 0.3 x 60 = 18 boys and 0.45 x 40 = 18 girls. Girls form 18/36 = 50% of French learners.
+
+Q: What is the principal argument of the complex number (1 + i√3)/(1 − i)?
+A) −π/12
+B) 5π/12
+C) 7π/12
+D) π/12
+ANS: C
+EXP: arg(1 + i√3) = π/3 and arg(1 − i) = −π/4. The argument of a quotient is the difference: π/3 − (−π/4) = 7π/12, which lies in (−π, π].
+
+Q: A trader buys an article for ₹500. At what price should it be marked so that after a discount of 10% there is still a profit of 12.5%?
+A) ₹562.5
+B) ₹612.5
+C) ₹625
+D) ₹665
+ANS: C
+EXP: Selling price = 500 × 112.5/100 = ₹562.5. Marked price = 562.5 × 100/90 = ₹625.
+
+Q: What is the smallest number that leaves a remainder of 7 when divided by 24, 12 and 30?
+A) 120
+B) 127
+C) 151
+D) 247
+ANS: B
+EXP: LCM of 24, 12, 30 = 120; add the remainder: 127.
+
+Q: The average of 10 numbers is 50. If 60 is added, what is the new average?
+A) 47.91
+B) 50.91
+C) 52.91
+D) 55
+ANS: B
+EXP: New total = 10 × 50 + 60 = 560; average = 560/11 = 50.91.
+
+Q: A sum at compound interest becomes 2 times itself in 6 years. In how many years will it become 8 times itself?
+A) 9 years
+B) 18 years
+C) 24 years
+D) 48 years
+ANS: B
+EXP: 8 = 2^3, so it takes 3 periods of 6 years = 18 years.
