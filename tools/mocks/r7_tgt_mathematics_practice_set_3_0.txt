@@ -1,165 +1,5 @@
 # TGT Mathematics Practice Set 3: Mathematics (100)
 
-Q: What is the square root of 64?
-A) 6
-B) 8
-C) 9
-D) 32
-ANS: B
-EXP: 8 × 8 = 64.
-
-Q: Variance of 5, 5, 5, 5 is ________.
-A) 0
-B) 1
-C) 5
-D) 25
-ANS: A
-EXP: 0. No spread.
-
-Q: Area bounded by y² = 4x and x = 1 is ________.
-A) 4
-B) 8/3
-C) 2
-D) 4/3
-ANS: B
-EXP: 8/3. 2∫₀¹ 2√x dx.
-
-Q: What is the value of the contour integral of e^(2z)/(z − 1)² taken anticlockwise around the circle |z| = 2?
-A) 0
-B) 2πi e²
-C) 4πi e²
-D) πi e²
-ANS: C
-EXP: z = 1 is a double pole inside the circle. By Cauchy's formula for derivatives the integral is 2πi times the derivative of e^(2z) at z = 1, that is 2πi × 2e² = 4πi e².
-
-Q: The system x + y + z = 4, 2x + y + 3z = 9, 3x + 2y + λz = μ has infinitely many solutions when:
-A) λ = 13, μ = 4
-B) λ ≠ 4, any μ
-C) λ = 4, μ = 13
-D) λ = 4, μ ≠ 13
-ANS: C
-EXP: The coefficient determinant is 1(λ − 6) − 1(2λ − 9) + 1(4 − 3) = 4 − λ, which is zero for λ = 4. Then the third left-hand side equals the sum of the first two, so the system is consistent only if μ = 4 + 9 = 13; it then has infinitely many solutions. For λ = 4, μ ≠ 13 there is no solution; for λ ≠ 4 the solution is unique.
-
-Q: The series Σ 1/n^3 (n = 1 to ∞) is:
-A) divergent
-B) oscillatory
-C) convergent
-D) convergent only for even n
-ANS: C
-EXP: The p-series converges iff p > 1; here p = 3.
-
-Q: If 3x + 2y = 18 and x − y = 1, what is x + y?
-A) 5
-B) 6
-C) 7
-D) 8
-ANS: C
-EXP: From x − y = 1, x = y + 1. Substitute: 3(y + 1) + 2y = 18 → 5y = 15 → y = 3, x = 4. x + y = 7.
-
-Q: Is 51 a prime number?
-A) It is neither prime nor composite
-B) No
-C) It is both prime and composite
-D) Yes
-ANS: B
-EXP: 51 = 3 × 17, so it is composite.
-
-Q: sin²θ + cos²θ equals:
-A) 0
-B) 2
-C) tan θ
-D) 1
-ANS: D
-EXP: The Pythagorean identity holds for every angle.
-
-Q: dy/dx = e^(x + y) can be written as ________.
-A) e^y dy = e^x dx
-B) e^(−y) dy = eˣ dx
-C) y = x + C
-D) dy = e^(xy) dx
-ANS: B
-EXP: e^(−y) dy = eˣ dx. eˣ⁺ʸ = eˣeʸ.
-
-Q: lim (x → 0) (1 − cos 2x)/x² equals:
-A) 2
-B) 4
-C) 1
-D) 1/2
-ANS: A
-EXP: 1 − cos 2x = 2 sin²x, so the limit is 2 (sin x/x)² → 2.
-
-Q: A garden is 80 m by 60 m. A path 2.5 m wide runs all around it on the outside. What is the area of the path?
-A) 356.25 m²
-B) 700 m²
-C) 725 m²
-D) 745 m²
-ANS: C
-EXP: Area = (80 + 5)(60 + 5) − 80 × 60 = 725 m².
-
-Q: Two fair dice are thrown together. What is the probability that the sum of the numbers is 8?
-A) 5/36
-B) 1/9
-C) 1/6
-D) 7/36
-ANS: A
-EXP: Total outcomes = 36. Sum 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 outcomes. Probability = 5/36.
-
-Q: Number of proper subsets of a 4-element set is ________.
-A) 4
-B) 8
-C) 15
-D) 16
-ANS: C
-EXP: 15. 2⁴ − 1.
-
-Q: Matrix multiplication is generally not ________.
-A) associative
-B) distributive
-C) defined
-D) commutative
-ANS: D
-EXP: commutative. AB ≠ BA.
-
-Q: In the third quadrant, the positive ratio is ________.
-A) sin
-B) sec
-C) cos
-D) tan
-ANS: D
-EXP: tan. ASTC.
-
-Q: What is the nature of the roots of x² + 2x + 5 = 0?
-A) Real and equal
-B) Real and distinct
-C) Rational and negative only
-D) Not real (complex)
-ANS: D
-EXP: Discriminant b² − 4ac = -16.
-
-Q: ∫x⁴ dx is ________.
-A) 5x⁵ + C
-B) 4x³ + C
-C) x⁵/5 + C
-D) x⁵ + C
-ANS: C
-EXP: x⁵/5 + C. Power rule.
-
-Q: Determinant of the 3 × 3 identity matrix is ________.
-A) 0
-B) 1
-C) 3
-D) 9
-ANS: B
-EXP: 1. Product of diagonal.
-
-Q: ⁵P₂ equals ________.
-A) 10
-B) 20
-C) 25
-D) 60
-ANS: B
-EXP: 20. 5 × 4.
-
 Q: If f(x) = x + 1 and g(x) = 2x, then (f ∘ g)(3) is ________.
 A) 5
 B) 6
@@ -168,85 +8,21 @@ D) 8
 ANS: C
 EXP: 7. g(3) = 6, f(6) = 7.
 
-Q: Area of the triangle with vertices (0, 0), (4, 0), (0, 3) is ________.
-A) 3.5
-B) 6
-C) 7
-D) 12
-ANS: B
-EXP: 6. ½ × 4 × 3.
-
-Q: If x > 3, then −x is ________.
-A) greater than −3
-B) positive
-C) equal to −3
-D) less than −3
-ANS: D
-EXP: less than −3. Multiply by −1 and flip.
-
-Q: How many terms are there in the expansion of (a + b + c)⁴?
-A) 5
-B) 12
-C) 15
-D) 81
-ANS: C
-EXP: Number of terms = C(n + 2, 2) = C(6, 2) = 15.
-
-Q: (x + 2)⁵ has the coefficient of x⁴ equal to ________.
-A) 5
-B) 10
-C) 32
-D) 80
-ANS: B
-EXP: 10. ⁵C₁ × 2.
-
-Q: Mutually exclusive events with non-zero probabilities are ________.
-A) equal
-B) not independent
-C) complementary
-D) always independent
-ANS: B
-EXP: not independent. P(A ∩ B) = 0 ≠ P(A)P(B).
-
-Q: Number of elements in a 4 × 3 matrix is ________.
-A) 3
-B) 4
-C) 7
-D) 12
-ANS: D
-EXP: 12. 4 × 3.
-
-Q: The value of lim (x→0) sin x / x is:
-A) Not defined
-B) ∞
-C) 1
-D) 0
-ANS: C
-EXP: A standard limit: sin x/x → 1 as x → 0 (x in radians).
-
-Q: Chords through 8 points on a circle:
-A) 16
-B) 28
-C) 56
-D) 64
-ANS: B
-EXP: 28. ⁸C₂.
-
-Q: What is the total surface area of a cube of side 8 cm?
-A) 256 cm²
-B) 384 cm²
-C) 396 cm²
-D) 512 cm²
-ANS: B
-EXP: TSA = 6a² = 6 × 8² = 384 cm².
-
 Q: The real part of an analytic function f(z) is u = x² − y² + 2x, and f(0) = 0. What is f(z)?
 A) z² + 2iz
 B) z² + 2
-C) z² + 2z
-D) z² + 2z + 1
-ANS: C
+C) z² + 2z + 1
+D) z² + 2z
+ANS: D
 EXP: Using the Cauchy–Riemann equations, v = 2xy + 2y, so f = (x + iy)² + 2(x + iy) = z² + 2z, which also satisfies f(0) = 0.
+
+Q: ∫2x cos(x²) dx is ________.
+A) x² sin x + C
+B) sin(x²) + C
+C) 2 sin(x²) + C
+D) cos(x²) + C
+ANS: B
+EXP: sin(x²) + C. Put t = x².
 
 Q: (101)² by the binomial theorem is ________.
 A) 10001
@@ -256,21 +32,157 @@ D) 10201
 ANS: D
 EXP: 10201. 10000 + 200 + 1.
 
-Q: x ≥ 0, y ≥ 0 are called ________.
-A) non-negative constraints
-B) optimal solutions
-C) corner points
-D) objective functions
-ANS: A
-EXP: non-negative constraints. Quantities cannot be negative.
+Q: For f(x) = x² eˣ, what is the fifth derivative f⁽⁵⁾(0)?
+A) 10
+B) 20
+C) 60
+D) 120
+ANS: B
+EXP: x² eˣ = Σ xⁿ⁺²/n!, so the coefficient of x⁵ is 1/3! = 1/6. Then f⁽⁵⁾(0) = 5! × 1/6 = 20.
 
-Q: The median of seven consecutive even numbers is 24. What is the largest of these numbers?
-A) 26
-B) 28
-C) 30
-D) 32
+Q: Variance of 2, 4, 6, 8, 10 is ________.
+A) 2.83
+B) 4
+C) 8
+D) 40
 ANS: C
-EXP: With seven numbers the median is the 4th. The numbers are 18, 20, 22, 24, 26, 28 and 30, so the largest is 30.
+EXP: 8. 40/5.
+
+Q: Two fair dice are thrown together. What is the probability that the sum of the numbers is 8?
+A) 1/6
+B) 5/36
+C) 7/36
+D) 1/9
+ANS: B
+EXP: Total outcomes = 36. Sum 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 outcomes. Probability = 5/36.
+
+Q: Points (1, 1), (2, 3), (3, 5) are ________.
+A) a right triangle
+B) a square
+C) collinear
+D) an equilateral triangle
+ANS: C
+EXP: collinear. Equal slopes 2.
+
+Q: A is a 3 × 3 matrix and |A| = −26. What is |3A|?
+A) −702
+B) −699
+C) −234
+D) −78
+ANS: A
+EXP: For a 3 × 3 matrix, |kA| = k³|A| = 27 × (−26) = −702.
+
+Q: What is the median of 64, 31, 60, 50, 26, 20, 23?
+A) 26
+B) 31
+C) 50
+D) 64
+ANS: B
+EXP: In order: 20, 23, 26, 31, 50, 60, 64. The middle value is 31.
+
+Q: n(A ∪ B) = 50, n(A) = 30, n(B) = 28. n(A ∩ B) is ________.
+A) 2
+B) 8
+C) 22
+D) 58
+ANS: B
+EXP: 8. 30 + 28 − 50.
+
+Q: If x² + y² = 25, dy/dx is ________.
+A) x/y
+B) −y/x
+C) 2x
+D) −x/y
+ANS: D
+EXP: −x/y. Implicit differentiation.
+
+Q: A(adj A) equals ________.
+A) A
+B) 0
+C) I
+D) |A| I
+ANS: D
+EXP: |A| I. Standard result.
+
+Q: Distance of (3, 4, 5) from the z-axis is ________.
+A) 3
+B) 5
+C) 4
+D) √50
+ANS: B
+EXP: 5. √(3² + 4²).
+
+Q: Centre of (x − 2)² + (y + 3)² = 16 is ________.
+A) (−2, 3)
+B) (2, −3)
+C) (4, −3)
+D) (2, 3)
+ANS: B
+EXP: (2, −3). (h, k).
+
+Q: What is the nature of the roots of 2x² + 5x + 2 = 0?
+A) Not real (complex)
+B) Real and equal
+C) Real and distinct
+D) Rational and negative only
+ANS: C
+EXP: Discriminant b² − 4ac = 9.
+
+Q: If Z has the same maximum at two corners, then ________.
+A) only those corners are optimal
+B) there is no maximum
+C) every point on the edge joining them is optimal
+D) Z is zero
+ANS: C
+EXP: every point on the edge joining them is optimal. Multiple optima.
+
+Q: In a tournament, 8 teams each play every other team once. The top 4 teams then play every other team among themselves once more. How many matches are played in all?
+A) 28
+B) 32
+C) 34
+D) 40
+ANS: C
+EXP: First round: 8C2 = 28 matches. Second round: 4C2 = 6 matches. Total = 34.
+
+Q: Side of a cube grows at 1 cm/s. At side 3 cm, volume grows at ________.
+A) 3 cm³/s
+B) 9 cm³/s
+C) 18 cm³/s
+D) 27 cm³/s
+ANS: D
+EXP: 27 cm³/s. dV/dt = 3s².
+
+Q: What is the value of the contour integral of e^(2z)/(z − 1)² taken anticlockwise around the circle |z| = 2?
+A) 4πi e²
+B) 0
+C) 2πi e²
+D) πi e²
+ANS: A
+EXP: z = 1 is a double pole inside the circle. By Cauchy's formula for derivatives the integral is 2πi times the derivative of e^(2z) at z = 1, that is 2πi × 2e² = 4πi e².
+
+Q: Proving that the angle sum of a triangle is 180° using the properties of parallel lines is an example of:
+A) rote learning
+B) deductive reasoning
+C) trial and error
+D) inductive reasoning
+ANS: B
+EXP: A proof derives the result logically from known facts and axioms, which is deductive reasoning.
+
+Q: Which quadratic equation has roots 5 and -3?
+A) x² − 2x + 15 = 0
+B) x² − 2x − 15 = 0
+C) x² + 2x + 15 = 0
+D) x² + 2x − 15 = 0
+ANS: B
+EXP: Sum of roots = 2 and product = -15, so the equation is x² − 2x − 15 = 0.
+
+Q: Area of the parallelogram on a and b is ________.
+A) a · b
+B) |a × b|
+C) ½|a × b|
+D) |a||b|
+ANS: B
+EXP: |a × b|. Base × height.
 
 Q: In how many ways can 10 identical chocolates be distributed among 4 children so that each child gets at least 1 and no child gets more than 4?
 A) 40
@@ -280,93 +192,277 @@ D) 84
 ANS: B
 EXP: Give each child 1 first; 6 remain, with each child getting at most 3 more. Without the upper limit: C(9, 3) = 84. Remove cases where some child gets 4 or more extra: fix that child at 4 extra, 2 remain among 4 children, C(5, 3) = 10 ways, for each of 4 children: 40. Two children cannot both exceed 3 (8 > 6). Answer 84 - 40 = 44.
 
-Q: What is the derivative of 1x² + 2x + 3 at x = 4?
-A) 6
-B) 8
-C) 10
-D) 13
-ANS: C
-EXP: f′(x) = 2x + 2; at x = 4: 10.
+Q: An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 60° at the circumference?
+A) 90° and 60°
+B) 180° and 120°
+C) 60° and 120°
+D) 90° and 120°
+ANS: D
+EXP: The angle in a semicircle is 90°; the angle at the centre is twice that at the circumference: 120°.
 
-Q: Principal value of cos⁻¹(1/2) is ________.
-A) π/3
+Q: What is the distance between (1, 2) and (4, 6)?
+A) 5
+B) 6
+C) 7
+D) 10
+ANS: A
+EXP: √((4−1)² + (6−2)²) = 5.
+
+Q: What is the distance of the line 8x + 6y − 20 = 0 from the origin?
+A) 10/7
+B) 4
+C) 2
+D) 20
+ANS: C
+EXP: |c| ÷ √(a² + b²) = 20 ÷ 10 = 2.
+
+Q: What is the unit digit of 9^45?
+A) 1
+B) 3
+C) 5
+D) 9
+ANS: D
+EXP: Unit digits of powers of 9 repeat in a cycle of 4; 45 mod 4 = 1, giving unit digit 9.
+
+Q: For the same X, Var(X) is ________.
+A) 1/4
+B) 1/2
+C) 1
+D) 3/2
+ANS: B
+EXP: 1/2. E(X²) = 1/2 + 1 = 3/2; minus 1.
+
+Q: What is the derivative of 3x² + 3x + 9 at x = 2?
+A) 9
+B) 12
+C) 15
+D) 24
+ANS: C
+EXP: f′(x) = 6x + 3; at x = 2: 15.
+
+Q: (x + 1)³ expands to ________.
+A) x³ + 3x² + 3x + 1
+B) x³ + 1
+C) x³ + x² + x + 1
+D) x³ + 3x + 1
+ANS: A
+EXP: x³ + 3x² + 3x + 1. Coefficients 1 3 3 1.
+
+Q: tan 15° equals ________.
+A) 2 − √3
+B) 2 + √3
+C) 1/√3
+D) √3 − 1
+ANS: A
+EXP: 2 − √3. tan(45° − 30°).
+
+Q: (a, b) = (2, 5) means ________.
+A) a + b = 7 only
+B) any order
+C) a = 2 and b = 5
+D) a = 5
+ANS: C
+EXP: a = 2 and b = 5. Ordered pairs are equal only if parts match.
+
+Q: Slope of a horizontal line is ________.
+A) ∞ only
+B) undefined
+C) 0
+D) 1
+ANS: C
+EXP: 0. No rise.
+
+Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
+A) 4
+B) 12
+C) 16
+D) 64
+ANS: C
+EXP: 16. |A|ⁿ⁻¹ = 4².
+
+Q: dy/dx = (x + y)/x is ________.
+A) homogeneous
+B) of order 2
+C) not linear
+D) separable only
+ANS: A
+EXP: homogeneous. Function of y/x.
+
+Q: Solution of dy/dx = x/y is ________.
+A) x² + y² = C
+B) y² − x² = C
+C) y = Cx
+D) xy = C
+ANS: B
+EXP: y² − x² = C. y dy = x dx.
+
+Q: sin⁻¹(sin 2π/3) equals ________.
+A) 2π/3
 B) −π/3
 C) π/6
-D) 5π/3
-ANS: A
-EXP: π/3. In [0, π].
-
-Q: Mean deviation about the mean of 2, 4, 6 is ________.
-A) 4/3
-B) 1
-C) 0
-D) 2
-ANS: A
-EXP: 4/3. (2 + 0 + 2)/3.
-
-Q: What is the range of the data 28, 10, 9, 22, 8, 29?
-A) 8
-B) 21
-C) 23
-D) 29
-ANS: B
-EXP: Range = largest − smallest = 29 − 8 = 21.
-
-Q: If A is a 3 × 3 matrix with |A| = 12, what is |adj A|?
-A) 12
-B) 36
-C) 144
-D) 1,728
-ANS: C
-EXP: |adj A| = |A|² for a 3 × 3 matrix = 144.
-
-Q: Solve −2x ≥ 8.
-A) x ≥ −4
-B) x ≤ −4
-C) x ≤ 4
-D) x ≥ 4
-ANS: B
-EXP: x ≤ −4. Divide by −2, flip.
-
-Q: Throwing two dice has how many outcomes?
-A) 6
-B) 12
-C) 18
-D) 36
+D) π/3
 ANS: D
-EXP: 36. 6 × 6.
+EXP: π/3. 2π/3 is outside the principal range.
 
-Q: Distance of (1, 2, 2) from the origin is ________.
-A) 5
-B) 3
-C) √5
-D) 9
-ANS: B
-EXP: 3. √(1 + 4 + 4).
-
-Q: Distance between parallel lines r = a₁ + λb and r = a₂ + μb is ________.
-A) (a₂ − a₁) · b
-B) |a₂ − a₁|
-C) |b × (a₂ − a₁)|/|b|
-D) |b|
+Q: How many lines of symmetry does a square have?
+A) 1
+B) 2
+C) 4
+D) 8
 ANS: C
-EXP: |b × (a₂ − a₁)|/|b|. Standard formula.
+EXP: A square has 2 lines of symmetry through the midpoints of opposite sides and 2 along its diagonals, 4 in all.
 
-Q: f(x) = −3x + 7 is ________.
-A) decreasing
-B) constant
-C) increasing
-D) neither
-ANS: A
-EXP: decreasing. f′ = −3.
-
-Q: ∫sec²x dx is ________.
-A) 2 sec x + C
-B) tan x + C
-C) sec x + C
-D) cot x + C
+Q: P(an even number on a die) is ________.
+A) 1/3
+B) 1/2
+C) 2/3
+D) 1/6
 ANS: B
-EXP: tan x + C. d(tan x) = sec²x.
+EXP: 1/2. 3 of 6.
+
+Q: 3 shirts and 4 trousers make how many outfits?
+A) 7
+B) 12
+C) 34
+D) 81
+ANS: B
+EXP: 12. 3 × 4.
+
+Q: If a + b = 10 and ab = 21, what is the value of a³ + b³?
+A) 370
+B) 430
+C) 580
+D) 1,000
+ANS: A
+EXP: a³ + b³ = (a + b)³ − 3ab(a + b) = 10³ − 3 × 21 × 10 = 1,000 − 630 = 370. Check: a and b are 3 and 7, and 27 + 343 = 370.
+
+Q: A matrix with Aᵀ = −A is ________.
+A) symmetric
+B) singular always
+C) skew-symmetric
+D) identity
+ANS: C
+EXP: skew-symmetric. Diagonal entries are 0.
+
+Q: The coordinate planes meet at ________.
+A) the origin
+B) the x-axis
+C) infinity
+D) a plane
+ANS: A
+EXP: the origin. All three meet at O.
+
+Q: A rectangle of perimeter 40 cm has maximum area ________.
+A) 80 cm²
+B) 96 cm²
+C) 100 cm²
+D) 400 cm²
+ANS: C
+EXP: 100 cm². A 10 × 10 square.
+
+Q: Area bounded by y² = 4x and x = 1 is ________.
+A) 8/3
+B) 4
+C) 2
+D) 4/3
+ANS: A
+EXP: 8/3. 2∫₀¹ 2√x dx.
+
+Q: If cos θ = 5/13 and θ is acute, what is 2 sin θ cos θ?
+A) 22/5
+B) 133/169
+C) 169/120
+D) 120/169
+ANS: D
+EXP: sin θ = 12/13. 2 × 12/13 × 5/13 = 120/169.
+
+Q: How many terms are there in the expansion of (a + b)^8?
+A) 8
+B) 9
+C) 10
+D) 16
+ANS: B
+EXP: (a + b)ⁿ has n + 1 terms: 9.
+
+Q: Bayes’ theorem finds ________.
+A) independent events
+B) the mean
+C) the probability of a cause given the result
+D) the sample space
+ANS: C
+EXP: the probability of a cause given the result. Reverse conditional.
+
+Q: Is 91 a prime number?
+A) It is neither prime nor composite
+B) Yes
+C) No
+D) It is both prime and composite
+ANS: C
+EXP: 91 = 7 × 13, so it is composite.
+
+Q: Conjugate of 3 − 4i is ________.
+A) −3 + 4i
+B) 4 − 3i
+C) 3 + 4i
+D) −3 − 4i
+ANS: C
+EXP: 3 + 4i. Change sign of imaginary part.
+
+Q: A = {1, 2, 3}, B = {2, 3, 4}. A ∩ B is ________.
+A) {2, 3}
+B) {1, 2, 3, 4}
+C) {4}
+D) {1}
+ANS: A
+EXP: {2, 3}. Common elements.
+
+Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
+A) 4 × 2
+B) 2 × 4
+C) not defined
+D) 3 × 3
+ANS: B
+EXP: 2 × 4. Outer numbers.
+
+Q: The series Σ 1/n^2 (n = 1 to ∞) is:
+A) divergent
+B) convergent
+C) oscillatory
+D) convergent only for even n
+ANS: B
+EXP: The p-series converges iff p > 1; here p = 2.
+
+Q: Angle between lines with d.r. (1, 0, 0) and (0, 1, 0) is ________.
+A) 0°
+B) 45°
+C) 60°
+D) 90°
+ANS: D
+EXP: 90°. Dot is 0.
+
+Q: lim (x → 0) (1 − cos 2x)/x² equals:
+A) 4
+B) 1/2
+C) 2
+D) 1
+ANS: C
+EXP: 1 − cos 2x = 2 sin²x, so the limit is 2 (sin x/x)² → 2.
+
+Q: Domain of sin⁻¹x is ________.
+A) [0, π]
+B) [−1, 1]
+C) ℝ
+D) (−1, 1)
+ANS: B
+EXP: [−1, 1]. sin takes values from −1 to 1.
+
+Q: Domain of f(x) = √(x − 4) is ________.
+A) x > 4
+B) x ≥ 4
+C) x ≤ 4
+D) ℝ
+ANS: B
+EXP: x ≥ 4. Inside root ≥ 0.
 
 Q: P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) is ________.
 A) 0.2
@@ -376,173 +472,101 @@ D) 1.1
 ANS: B
 EXP: 0.7. 0.5 + 0.4 − 0.2.
 
-Q: The sides of two similar triangles are in the ratio 4 : 5. If the area of the smaller one is 48 cm², what is the area of the larger one?
-A) 15 cm²
-B) 60 cm²
-C) 75 cm²
-D) 85 cm²
-ANS: C
-EXP: Areas are in the ratio of the squares of the sides, 16 : 25. Larger area = 75 cm².
-
-Q: Line through (0, 0) and (2, 6) is ________.
-A) y = x/3
-B) y = 2x
-C) y = 3x
-D) y = 6x
-ANS: C
-EXP: y = 3x. Slope 3.
-
-Q: cos⁻¹(cos 7π/6) equals ________.
-A) π/6
-B) 5π/6
-C) 7π/6
-D) −5π/6
-ANS: B
-EXP: 5π/6. cos 7π/6 = cos 5π/6 and 5π/6 ∈ [0, π].
-
-Q: P(A) = 0.3, P(B) = 0.4, independent. P(A ∩ B) is ________.
-A) 0.1
-B) 0.12
-C) 0.58
-D) 0.7
-ANS: B
-EXP: 0.12. 0.3 × 0.4.
-
-Q: The interval [2, 5) includes ________.
-A) 2 but not 5
-B) 5 but not 2
-C) both
-D) neither
-ANS: A
-EXP: 2 but not 5. Closed at 2, open at 5.
-
-Q: d/dx (e^(3x)) is ________.
-A) e^(3x)/3
-B) 3e^(3x)
-C) 3xe^(3x − 1)
-D) e^(3x)
-ANS: B
-EXP: 3e^(3x). Chain rule.
-
-Q: d/dx (x sin x) is ________.
-A) sin x + x cos x
-B) cos x
-C) sin x − x cos x
-D) x cos x
-ANS: A
-EXP: sin x + x cos x. Product rule.
-
-Q: lim_(x→0) sin x/x is ________.
+Q: Derivative of a constant is ________.
 A) 1
 B) 0
-C) π
-D) ∞
+C) the constant
+D) x
+ANS: B
+EXP: 0. No change.
+
+Q: What is the derivative of 3x² + 2x + 3 at x = 4?
+A) 14
+B) 24
+C) 26
+D) 29
+ANS: C
+EXP: f′(x) = 6x + 2; at x = 4: 26.
+
+Q: Batsman A: mean 50, σ 10. B: mean 40, σ 10. More consistent is ________.
+A) B
+B) A
+C) both
+D) neither
+ANS: B
+EXP: A. CV 20% vs 25%.
+
+Q: x ≥ 0, y ≥ 0 are called ________.
+A) corner points
+B) objective functions
+C) non-negative constraints
+D) optimal solutions
+ANS: C
+EXP: non-negative constraints. Quantities cannot be negative.
+
+Q: Area between y = x² and y = 4 is ________.
+A) 16
+B) 16/3
+C) 32/3
+D) 8
+ANS: C
+EXP: 32/3. ∫₋₂² (4 − x²) dx.
+
+Q: A binomial distribution has n = 10 and p = 0.4. Its variance is:
+A) 0.24
+B) 2.4
+C) 4
+D) 6
+ANS: B
+EXP: Variance = npq = 10 × 0.4 × 0.6 = 2.4.
+
+Q: A square matrix with 1s on the diagonal and 0s elsewhere is the ________.
+A) zero matrix
+B) row matrix
+C) scalar matrix with 0
+D) identity matrix
+ANS: D
+EXP: identity matrix. I.
+
+Q: What is the value of i^42?
+A) −1
+B) −i
+C) i
+D) 1
 ANS: A
-EXP: 1. x in radians.
+EXP: Powers of i repeat every 4; 42 leaves remainder 2, so i^42 = −1.
 
-Q: sin 765° equals ________.
-A) 1/2
-B) −1/√2
-C) 1/√2
-D) √3/2
+Q: If tan θ = 6/7, what is sin θ (θ acute)?
+A) 7/√85
+B) 6/7
+C) 6/√85
+D) 6/13
 ANS: C
-EXP: 1/√2. 765 − 720 = 45°.
+EXP: Hypotenuse = √(6² + 7²) = √85; sin θ = 6/√85.
 
-Q: If f(x) = 2x + 1 and g(x) = x², (f + g)(2) is ________.
-A) 5
-B) 7
-C) 9
-D) 25
+Q: The length of a rectangular hall is 1.5 times its width. Flooring the hall at ₹75 per square metre costs ₹16,200. What will it cost to fix skirting along all the walls at ₹40 per metre (ignore doors)?
+A) ₹1,200
+B) ₹2,000
+C) ₹2,400
+D) ₹2,880
 ANS: C
-EXP: 9. 5 + 4.
+EXP: Area = 16200/75 = 216 m². 1.5w^2 = 216 gives w = 12 m and length 18 m. Perimeter = 2(12 + 18) = 60 m. Cost = 60 x 40 = ₹2,400.
 
-Q: What is the remainder when 848684 is divided by 13?
-A) 4
-B) 5
-C) 6
-D) 7
-ANS: B
-EXP: 848684 = 13 × 65283 + 5.
-
-Q: d/dx (sin x²) is ________.
-A) 2x sin x²
-B) cos 2x
-C) cos x²
-D) 2x cos x²
-ANS: D
-EXP: 2x cos x². Chain rule.
-
-Q: What is the volume of a sphere of radius 21 cm? (Take π = 22/7)
-A) 5,544 cm³
-B) 19,404 cm³
-C) 36,808 cm³
-D) 38,808 cm³
-ANS: D
-EXP: Volume = (4/3)πr³ = (4/3) × (22/7) × 21 × 21 × 21 = 4 × 22 × 441 = 38,808 cm³.
-
-Q: Sum to infinity of 1 + 1/2 + 1/4 + … is ________.
+Q: What is the unit digit of 3⁴²?
 A) 1
-B) 3/2
-C) ∞
-D) 2
+B) 3
+C) 7
+D) 9
 ANS: D
-EXP: 2. 1/(1 − 1/2).
+EXP: The unit digits of powers of 3 repeat in the cycle 3, 9, 7, 1. 42 = 4 × 10 + 2, so the unit digit is the second in the cycle, 9.
 
-Q: In triangle ABC, I is the incentre and ∠A = 70°. What is ∠BIC?
-A) 110°
-B) 125°
-C) 135°
-D) 140°
-ANS: B
-EXP: For the incentre, ∠BIC = 90° + ∠A/2 = 90 + 35 = 125°.
-
-Q: Common ratio of 2, 6, 18, … is ________.
-A) 2
-B) 1/3
-C) 3
-D) 4
-ANS: C
-EXP: 3. 6/2.
-
-Q: Two fair dice are rolled and both show odd numbers. What is the probability that their sum is 8?
-A) 1/3
-B) 2/9
-C) 5/36
-D) 1/9
-ANS: B
-EXP: There are 3 × 3 = 9 equally likely odd–odd outcomes, and only (3, 5) and (5, 3) sum to 8, giving 2/9.
-
-Q: Points (1, 1), (2, 3), (3, 5) are ________.
-A) an equilateral triangle
-B) a square
-C) collinear
-D) a right triangle
-ANS: C
-EXP: collinear. Equal slopes 2.
-
-Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
-A) not defined
-B) 3 × 3
-C) 4 × 2
-D) 2 × 4
-ANS: D
-EXP: 2 × 4. Outer numbers.
-
-Q: (1 + i)² equals ________.
-A) 2
-B) 2i
-C) 1 + i²
-D) 0
-ANS: B
-EXP: 2i. 1 + 2i + i².
-
-Q: What is the value of i^59?
-A) i
-B) 1
-C) −1
-D) −i
-ANS: D
-EXP: Powers of i repeat every 4; 59 leaves remainder 3, so i^59 = −i.
+Q: Probability can be ________.
+A) between 0 and 1
+B) any number
+C) negative
+D) greater than 1
+ANS: A
+EXP: between 0 and 1. Axiom.
 
 Q: In how many ways can 3 prizes (first, second, …) be given to 8 students, one prize each?
 A) 56
@@ -552,21 +576,189 @@ D) 512
 ANS: C
 EXP: Order matters: ⁿPᵣ = 8P3 = 336.
 
-Q: Roots of x² + x + 1 = 0 are ________.
-A) (−1 ± i√3)/2
-B) (1 ± i√3)/2
-C) ±i
-D) −1 ± i
-ANS: A
-EXP: (−1 ± i√3)/2. D = −3.
-
-Q: A line making equal angles with the axes has l = m = n = ________.
-A) 1
-B) ±1/√3
-C) 1/3
-D) 1/√2
+Q: sin²θ + cos²θ equals:
+A) 2
+B) 1
+C) 0
+D) tan θ
 ANS: B
-EXP: ±1/√3. 3l² = 1.
+EXP: The Pythagorean identity holds for every angle.
+
+Q: If x > 3, then −x is ________.
+A) equal to −3
+B) positive
+C) less than −3
+D) greater than −3
+ANS: C
+EXP: less than −3. Multiply by −1 and flip.
+
+Q: P(A|A) equals ________.
+A) 0
+B) P(A)²
+C) P(A)
+D) 1
+ANS: D
+EXP: 1. Certain within A.
+
+Q: Term independent of x in (x + 1/x)⁴ is ________.
+A) 1
+B) 4
+C) 6
+D) 12
+ANS: C
+EXP: 6. r = 2: ⁴C₂.
+
+Q: The multiplicative inverse of 1 + i is ________.
+A) −1 − i
+B) 1 − i
+C) (1 − i)/2
+D) (1 + i)/2
+ANS: C
+EXP: (1 − i)/2. z̄/|z|².
+
+Q: Which quadratic equation has roots 2 and 3?
+A) x² + 5x − 6 = 0
+B) x² − 5x − 6 = 0
+C) x² + 5x + 6 = 0
+D) x² − 5x + 6 = 0
+ANS: D
+EXP: Sum of roots = 5 and product = 6, so the equation is x² − 5x + 6 = 0.
+
+Q: A box of 10 fuses contains 3 defective ones. Two fuses are drawn at random without replacement. The probability that both are good is:
+A) 7/15
+B) 49/100
+C) 2/15
+D) 21/50
+ANS: A
+EXP: P = (7/10) × (6/9) = 42/90 = 7/15. Equivalently ⁷C₂/¹⁰C₂ = 21/45 = 7/15.
+
+Q: The value of lim (x→0) sin x / x is:
+A) 1
+B) Not defined
+C) 0
+D) ∞
+ANS: A
+EXP: A standard limit: sin x/x → 1 as x → 0 (x in radians).
+
+Q: What is the median of 39, 64, 57, 53, 54, 59, 66?
+A) 53
+B) 54
+C) 57
+D) 59
+ANS: C
+EXP: In order: 39, 53, 54, 57, 59, 64, 66. The middle value is 57.
+
+Q: Direction ratios are ________.
+A) always unit
+B) angles
+C) unique
+D) proportional to direction cosines
+ANS: D
+EXP: proportional to direction cosines. Any multiple works.
+
+Q: Find the volume of a cylinder of radius 7 cm and height 12 cm. (Use π = 22/7)
+A) 528 cm³
+B) 616 cm³
+C) 1,848 cm³
+D) 1,958 cm³
+ANS: C
+EXP: Volume = 22/7 × 7² × 12 = 1,848 cm³.
+
+Q: The two shorter sides of a right triangle are 5 cm and 12 cm. What is its perimeter?
+A) 17 cm
+B) 27 cm
+C) 30 cm
+D) 32 cm
+ANS: C
+EXP: Hypotenuse = √(5² + 12²) = 13; perimeter = 5 + 12 + 13 = 30 cm.
+
+Q: 0! equals ________.
+A) −1
+B) 0
+C) undefined
+D) 1
+ANS: D
+EXP: 1. By definition.
+
+Q: Solve 3(x − 1) ≤ 2(x − 3).
+A) x ≤ 3
+B) x ≥ 3
+C) x ≥ −3
+D) x ≤ −3
+ANS: D
+EXP: x ≤ −3. 3x − 3 ≤ 2x − 6.
+
+Q: An arc of length 10 cm on a circle of radius 5 cm subtends ________.
+A) 0.5 rad
+B) 2 rad
+C) 10 rad
+D) 50 rad
+ANS: B
+EXP: 2 rad. θ = l/r.
+
+Q: d/dx (1/x) is ________.
+A) 1/x²
+B) −1/x²
+C) −1/x
+D) log x
+ANS: B
+EXP: −1/x². x⁻¹.
+
+Q: The system x + y + z = 4, 2x + y + 3z = 9, 3x + 2y + λz = μ has infinitely many solutions when:
+A) λ = 13, μ = 4
+B) λ ≠ 4, any μ
+C) λ = 4, μ ≠ 13
+D) λ = 4, μ = 13
+ANS: D
+EXP: The coefficient determinant is 1(λ − 6) − 1(2λ − 9) + 1(4 − 3) = 4 − λ, which is zero for λ = 4. Then the third left-hand side equals the sum of the first two, so the system is consistent only if μ = 4 + 9 = 13; it then has infinitely many solutions. For λ = 4, μ ≠ 13 there is no solution; for λ ≠ 4 the solution is unique.
+
+Q: Insert 2 GMs between 3 and 81:
+A) 9 and 18
+B) 9 and 27
+C) 27 and 54
+D) 6 and 12
+ANS: B
+EXP: 9 and 27. r = (81/3)^(1/3) = 3.
+
+Q: Sum to infinity of 1 + 1/2 + 1/4 + … is ________.
+A) ∞
+B) 3/2
+C) 2
+D) 1
+ANS: C
+EXP: 2. 1/(1 − 1/2).
+
+Q: ∫eˣ(sin x + cos x) dx is ________.
+A) eˣ sin x + C
+B) eˣ(sin x − cos x) + C
+C) −eˣ cos x + C
+D) eˣ cos x + C
+ANS: A
+EXP: eˣ sin x + C. ∫eˣ[f + f′] = eˣf.
+
+Q: GM of 4 and 16 is ________.
+A) 8
+B) 10
+C) 20
+D) 64
+ANS: A
+EXP: 8. √64.
+
+Q: Focus of y² = 12x is ________.
+A) (3, 0)
+B) (12, 0)
+C) (−3, 0)
+D) (0, 3)
+ANS: A
+EXP: (3, 0). 4a = 12.
+
+Q: Angle between î + ĵ and î is ________.
+A) 30°
+B) 45°
+C) 60°
+D) 90°
+ANS: B
+EXP: 45°. cos θ = 1/√2.
 
 Q: What is the modulus of the complex number 1 + 1i?
 A) 1.41
@@ -584,218 +776,26 @@ D) 120
 ANS: B
 EXP: 5 letters with L twice and E twice: 5!/(2! × 2!) = 120/4 = 30.
 
-Q: For positive a ≠ b, AM compared with GM is ________.
-A) greater
-B) equal
-C) zero
-D) smaller
-ANS: A
-EXP: greater. AM ≥ GM, equal only if a = b.
-
-Q: Inverse of f(x) = (x − 3)/2 is ________.
-A) 2x − 3
-B) (x − 2)/3
-C) 2x + 3
-D) (x + 3)/2
-ANS: C
-EXP: 2x + 3. y = (x − 3)/2 ⇒ x = 2y + 3.
-
-Q: For x²/16 − y²/9 = 1, c is ________.
-A) 3
-B) 4
-C) 5
-D) √7
-ANS: C
-EXP: 5. c² = 16 + 9.
-
-Q: What is the midpoint of the line segment joining (2, 4) and (6, 8)?
-A) (3, 5)
-B) (8, 12)
-C) (4, 6)
-D) (2, 2)
-ANS: C
-EXP: ((2 + 6)/2, (4 + 8)/2) = (4, 6).
-
-Q: In an LPP the objective function is ________.
-A) exponential
-B) quadratic
-C) linear
-D) any function
-ANS: C
-EXP: linear. Hence linear programming.
-
-Q: In (a − b)ⁿ the signs ________.
-A) are all +
-B) are all −
-C) are random
-D) alternate
-ANS: D
-EXP: alternate. Odd powers of b are negative.
-
-Q: I. x² + 5x + 6 = 0   II. y² + 7y + 12 = 0   What is the relation between x and y?
-A) x > y
-B) x < y
-C) x ≥ y
-D) x ≤ y
-ANS: C
-EXP: Roots: x = -2, -3 and y = -3, -4; comparing every pair gives "x ≥ y".
-
-Q: (AB)⁻¹ equals ________.
-A) BA
-B) A⁻¹B⁻¹
-C) AB
-D) B⁻¹A⁻¹
-ANS: D
-EXP: B⁻¹A⁻¹. Order reverses.
-
-Q: A × ∅ is ________.
-A) A
-B) {∅}
-C) undefined
-D) ∅
-ANS: D
-EXP: ∅. No pairs.
-
-Q: A point in the xz-plane has ________.
-A) x = 0
-B) y = 0
-C) x = z
-D) z = 0
-ANS: B
-EXP: y = 0. Lies in that plane.
-
-Q: A general solution of a second-order equation has ________.
-A) 2 arbitrary constants
-B) 3
-C) 0
-D) 1
-ANS: A
-EXP: 2 arbitrary constants. Equal to the order.
-
-Q: A circle has eccentricity ________.
-A) 0
-B) 1
-C) more than 1
-D) between 0 and 1
-ANS: A
-EXP: 0. Special ellipse.
-
-Q: Angle between î + ĵ and î is ________.
-A) 30°
-B) 45°
-C) 60°
-D) 90°
-ANS: B
-EXP: 45°. cos θ = 1/√2.
-
-Q: If P(A ∩ B) = 0.2 and P(B) = 0.5, P(A|B) is ________.
-A) 0.1
-B) 0.25
-C) 0.4
-D) 0.7
-ANS: C
-EXP: 0.4. 0.2/0.5.
-
-Q: Limits of integration for the area between two curves come from ________.
-A) the axes
-B) x = 0 and 1 always
-C) their maxima
-D) their points of intersection
-ANS: D
-EXP: their points of intersection. Solve them together.
-
-Q: A lower CV means the data are ________.
-A) less consistent
-B) smaller
-C) more consistent
-D) larger
-ANS: C
-EXP: more consistent. Less relative spread.
-
-Q: 1³ + 2³ + 3³ + 4³ equals ________.
+Q: The mean of 12 observations was 50. Later it was found that one value, 54, was wrongly copied as 74. What is the correct mean?
 A) 30
-B) 64
-C) 100
-D) 1000
+B) 142/3
+C) 145/3
+D) 155/3
 ANS: C
-EXP: 100. (4 × 5/2)².
+EXP: Correct total = 600 − 74 + 54 = 580; mean = 145/3.
 
-Q: Find the value of 3 sec² 45° + 5 cos 60° − cos² 30°.
-A) 7.5
-B) 7.75
-C) 8.25
-D) 8.75
+Q: Every differentiable function is ________.
+A) periodic
+B) continuous
+C) constant
+D) discontinuous
 ANS: B
-EXP: sec² 45° = 2, cos 60° = 0.5 and cos² 30° = 0.75. The value is 7.75.
+EXP: continuous. The reverse need not hold.
 
-Q: a × a equals ________.
-A) 0 (zero vector)
-B) a
-C) 1
-D) |a|²
+Q: “a ≤ b” on ℝ is not ________.
+A) symmetric
+B) a relation
+C) transitive
+D) reflexive
 ANS: A
-EXP: 0 (zero vector). sin 0 = 0.
-
-Q: |3 + 4i| equals ________.
-A) 1
-B) 5
-C) 7
-D) 25
-ANS: B
-EXP: 5. √(9 + 16).
-
-Q: What is the derivative of 3x² + 3x + 8 at x = 1?
-A) 6
-B) 7
-C) 9
-D) 17
-ANS: C
-EXP: f′(x) = 6x + 3; at x = 1: 9.
-
-Q: Two positive numbers add to 16. Their product is largest when they are ________.
-A) 8 and 8
-B) 6 and 10
-C) 1 and 15
-D) 4 and 12
-ANS: A
-EXP: 8 and 8. Equal numbers.
-
-Q: What is the distance of the line 3x + 4y − 10 = 0 from the origin?
-A) 4
-B) 10/7
-C) 2
-D) 10
-ANS: C
-EXP: |c| ÷ √(a² + b²) = 10 ÷ 5 = 2.
-
-Q: For f(x, y) = x²y/(x⁴ + y²) with (x, y) ≠ (0, 0), which statement about the behaviour at the origin is correct?
-A) The limit exists and equals 0
-B) The limit along every straight line through the origin is 0, but the limit does not exist
-C) The limit along the parabola y = x² is 0
-D) The limit exists and equals 1/2
-ANS: B
-EXP: Along y = mx the expression is mx/(x² + m²), which tends to 0, but along y = x² it equals 1/2. Two different path limits mean the limit does not exist.
-
-Q: Each interior angle of a regular polygon is 150°. How many sides does it have?
-A) 11
-B) 12
-C) 13
-D) 14
-ANS: B
-EXP: Exterior angle = 180° − 150° = 30°. Sides = 360 ÷ 30 = 12.
-
-Q: The number of breakdowns of a machine per week follows a Poisson distribution with mean 2. The probability of at most one breakdown in a week is approximately:
-A) 0.135
-B) 0.271
-C) 0.406
-D) 0.594
-ANS: C
-EXP: P(X ≤ 1) = e⁻²(1 + 2) = 3e⁻² = 3 × 0.1353 = 0.406.
-
-Q: How many four-digit numbers with all digits distinct are divisible by 5?
-A) 504
-B) 896
-C) 952
-D) 1008
-ANS: C
-EXP: The last digit must be 0 or 5. Ending in 0: the other three places take 9 x 8 x 7 = 504. Ending in 5: the first digit cannot be 0 or 5 (8 choices), then 8 and 7 for the middle places: 448. Total 952.
+EXP: symmetric. 2 ≤ 3 but 3 ≰ 2.

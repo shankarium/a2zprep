@@ -5122,9 +5122,9 @@ def build_kids():
                 f'<link rel="icon" href="/favicon.png" type="image/png">\n{GTAG}')
     def kshare(path, h):
         m = re.search(r'<title>(.*?)</title>', h, re.S); t = html_lib.unescape(m.group(1)).replace(' | A2Z Prep', '').strip() if m else 'A2Z Prep Kids'
-        url = f'{SITE}{path}?utm_source=share&utm_medium=whatsapp&utm_campaign=kids'
+        url, url_tg = (f'{SITE}{path}?utm_source={x}&utm_medium=social&utm_campaign=kids' for x in ('whatsapp', 'telegram'))  # medium 'social' is one Google Analytics knows; any other word lands in Unassigned
         msg = urllib.parse.quote(f'Fun free learning game for kids: {t} on A2Z Prep {url}')
-        tg = f'https://t.me/share/url?url={urllib.parse.quote(url)}&text={urllib.parse.quote("Fun free learning game for kids: " + t)}'
+        tg = f'https://t.me/share/url?url={urllib.parse.quote(url_tg)}&text={urllib.parse.quote("Fun free learning game for kids: " + t)}'
         need = urllib.parse.quote(f'More kids games: {t}'[:80])
         st = 'display:inline-block;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;margin:4px'
         return (f'<section style="max-width:760px;margin:24px auto;padding:16px;border-radius:16px;background:#f3f0ff;font-family:system-ui,sans-serif;text-align:center">'

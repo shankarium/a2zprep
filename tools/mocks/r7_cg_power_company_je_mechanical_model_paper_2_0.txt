@@ -1,396 +1,68 @@
 # CG Power Company JE Mechanical Model Paper 2: Mechanical engineering (80)
 
-Q: Petrol engines work on the:
-A) Brayton cycle
-B) Diesel cycle
-C) Otto cycle
-D) Rankine cycle
-ANS: C
-EXP: Gas turbines work on the Brayton cycle.
-
-Q: A spring of stiffness 20 N/mm is pressed by 64 mm. How much energy does it store?
-A) 40.96 J
-B) 81.92 J
-C) 1.28 J
-D) 20.48 J
-ANS: A
-EXP: U = ½kx² = 0.5 × 20 × 64² = 40.96 J.
-
-Q: A pulley of 150 mm diameter turning at 1,300 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 195 rpm
-B) 390 rpm
-C) 1,300 rpm
-D) 4,333.3 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 1,300 × 150 ÷ 500 = 390 rpm.
-
-Q: A pulley of 100 mm diameter turning at 1,400 rpm drives a pulley of 400 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 175 rpm
-B) 350 rpm
-C) 1,400 rpm
-D) 5,600 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 1,400 × 100 ÷ 400 = 350 rpm.
-
-Q: A job of 75 mm diameter is turned at 1,100 rpm. What is the cutting speed?
-A) 4.32 m/min
-B) 82.5 m/min
-C) 129.6 m/min
-D) 259.2 m/min
-ANS: D
-EXP: V = πDN/1000 = π × 75 × 1,100 ÷ 1,000 = 259.2 m/min.
-
-Q: A gear with 21 teeth turning at 500 rpm drives a gear with 88 teeth. What is the speed of the driven gear?
-A) 5.682 rpm
-B) 119.3 rpm
-C) 143.2 rpm
-D) 2,095.2 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 500 × 21 ÷ 88 = 119.3 rpm.
-
-Q: What is the gauge pressure at a depth of 41 m in water? (g = 9.81 m/s²)
-A) 41 kPa
-B) 4,022.1 kPa
-C) 402.2 kPa
-D) 503.5 kPa
-ANS: C
-EXP: p = ρgh = 1,000 × 9.81 × 41 = 402.2 kPa.
-
-Q: The mass moment of inertia of a uniform solid circular disc of mass M and radius R about its own axis (perpendicular to its face through the centre) is:
-A) MR²/2
-B) 2MR²/5
-C) MR²
-D) MR²/4
-ANS: A
-EXP: For a solid disc about its polar axis, I = MR²/2. MR² is for a thin ring and 2MR²/5 is for a solid sphere about a diameter.
-
-Q: Steam power plants work on the:
-A) Rankine cycle
-B) Otto cycle
-C) Stirling cycle
-D) Carnot cycle in practice
-ANS: A
-EXP: Its main parts are boiler, turbine, condenser and pump.
-
-Q: What is the section modulus of a rectangular beam 250 mm wide and 450 mm deep?
-A) 12.66 × 10⁶ mm³
-B) 8.438 × 10⁶ mm³
-C) 4.219 × 10⁶ mm³
-D) 1.875 × 10⁶ mm³
-ANS: B
-EXP: Z = bd²/6 = 250 × 450² ÷ 6 = 8.438 × 10⁶ mm³.
-
-Q: Babbitt metal is mainly used for:
-A) Cutting tools
-B) Springs
-C) Bearing linings
-D) Electrical heating elements
-ANS: C
-EXP: Babbitt is a tin- or lead-based white metal. It is soft, has low friction and embeds dirt, which makes it a classic sliding-bearing lining material.
-
-Q: A Carnot engine works between 653 K and 393 K. What is its efficiency?
-A) 19.91%
-B) 39.82%
-C) 60.18%
-D) 66.16%
-ANS: B
-EXP: η = 1 − T₂/T₁ = 1 − 393/653 = 39.82%.
-
-Q: A job of 25 mm diameter is turned at 1,000 rpm. What is the cutting speed?
-A) 1.309 m/min
-B) 25 m/min
-C) 39.27 m/min
-D) 78.54 m/min
-ANS: D
-EXP: V = πDN/1000 = π × 25 × 1,000 ÷ 1,000 = 78.54 m/min.
-
-Q: The process of making a hole larger with a single-point tool is:
-A) drilling
-B) boring
-C) reaming
-D) tapping
-ANS: B
-EXP: Reaming gives a fine finish to a drilled hole.
-
-Q: What is the gauge pressure at a depth of 28 m in water? (g = 9.81 m/s²)
-A) 28 kPa
-B) 274.7 kPa
-C) 376 kPa
-D) 2,746.8 kPa
-ANS: B
-EXP: p = ρgh = 1,000 × 9.81 × 28 = 274.7 kPa.
-
-Q: Water flows at 1 m/s in a pipe of 200 mm diameter, which then changes to 75 mm. What is the velocity in the second part?
-A) 0.141 m/s
-B) 1 m/s
+Q: Water flows at 2 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
+A) 1.125 m/s
+B) 2 m/s
 C) 2.667 m/s
-D) 7.111 m/s
+D) 3.556 m/s
 ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 1 × (200/75)² = 7.111 m/s.
+EXP: A₁v₁ = A₂v₂, so v₂ = 2 × (200/150)² = 3.556 m/s.
 
-Q: A pulley of 100 mm diameter turning at 600 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 60 rpm
-B) 120 rpm
-C) 600 rpm
-D) 3,000 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 600 × 100 ÷ 500 = 120 rpm.
+Q: Which gauge checks both the upper and lower limits of a hole?
+A) Go/no-go plug gauge
+B) Feeler gauge
+C) Radius gauge
+D) Ring gauge
+ANS: A
+EXP: A ring gauge checks a shaft.
 
-Q: A gear with 28 teeth turning at 1,300 rpm drives a gear with 66 teeth. What is the speed of the driven gear?
-A) 19.7 rpm
-B) 551.5 rpm
-C) 661.8 rpm
-D) 3,064.3 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,300 × 28 ÷ 66 = 551.5 rpm.
-
-Q: What is the gauge pressure at a depth of 6 m in water? (g = 9.81 m/s²)
-A) 160.2 kPa
-B) 58.86 kPa
-C) 6 kPa
-D) 588.6 kPa
-ANS: B
-EXP: p = ρgh = 1,000 × 9.81 × 6 = 58.86 kPa.
-
-Q: The maximum deflection of a simply supported beam of span L carrying a central point load W is:
-A) WL³/(8EI)
-B) WL³/(48EI)
-C) 5WL⁴/(384EI)
-D) WL³/(3EI)
-ANS: B
-EXP: For a central point load the mid-span deflection is WL³/48EI. WL³/3EI is for a cantilever with an end load, and 5wL⁴/384EI is for a UDL.
-
-Q: A steel bar of 10 mm diameter carries a pull of 12 kN. What is the stress in it?
-A) 611.2 N/mm²
-B) 120 N/mm²
-C) 152.8 N/mm²
-D) 382 N/mm²
-ANS: C
-EXP: Area = π × 10²/4 = 78.54 mm². Stress = 12,000 ÷ 78.54 = 152.8 N/mm².
-
-Q: A job of 40 mm diameter is turned at 1,400 rpm. What is the cutting speed?
-A) 2.932 m/min
-B) 56 m/min
-C) 87.96 m/min
-D) 175.9 m/min
+Q: A job of 50 mm diameter is turned at 600 rpm. What is the cutting speed?
+A) 1.571 m/min
+B) 30 m/min
+C) 47.12 m/min
+D) 94.25 m/min
 ANS: D
-EXP: V = πDN/1000 = π × 40 × 1,400 ÷ 1,000 = 175.9 m/min.
+EXP: V = πDN/1000 = π × 50 × 600 ÷ 1,000 = 94.25 m/min.
 
-Q: A gear with 29 teeth turning at 1,200 rpm drives a gear with 70 teeth. What is the speed of the driven gear?
-A) 17.14 rpm
-B) 497.1 rpm
-C) 596.6 rpm
-D) 2,896.6 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,200 × 29 ÷ 70 = 497.1 rpm.
-
-Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 9? (γ = 1.4)
-A) 41.52%
-B) 46.78%
-C) 58.48%
-D) 88.89%
-ANS: C
-EXP: η = 1 − 1/r^0.4 = 1 − 1/9^0.4 = 58.48%.
-
-Q: A shaft turns at 800 rpm with a torque of 99 N·m. What power does it carry?
-A) 0.498 kW
-B) 1.32 kW
-C) 8.294 kW
-D) 16.59 kW
-ANS: C
-EXP: P = 2πNT/60 = 2π × 800 × 99 ÷ 60 = 8.294 kW.
-
-Q: A gas at 5 bar and 8 m³ expands at constant temperature to 10 m³. What is its final pressure?
-A) 0.5 bar
-B) 3.658 bar
-C) 4 bar
-D) 6.25 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 5 × 8 ÷ 10 = 4 bar.
-
-Q: In orthogonal turning with a tool of 10° rake angle, the uncut chip thickness is 0.2 mm and the measured chip thickness is 0.5 mm. The shear plane angle is about
-A) 18.4°
-B) 21.8°
-C) 22.9°
-D) 26.6°
-ANS: C
-EXP: r = 0.2/0.5 = 0.4 and tan φ = r cos α/(1 − r sin α) = 0.394/0.931 ≈ 0.423, so φ ≈ 22.9°.
-
-Q: A job of 100 mm diameter is turned at 1,500 rpm. What is the cutting speed?
-A) 7.854 m/min
-B) 150 m/min
-C) 235.6 m/min
-D) 471.2 m/min
+Q: A job of 20 mm diameter is turned at 1,200 rpm. What is the cutting speed?
+A) 1.257 m/min
+B) 24 m/min
+C) 37.7 m/min
+D) 75.4 m/min
 ANS: D
-EXP: V = πDN/1000 = π × 100 × 1,500 ÷ 1,000 = 471.2 m/min.
+EXP: V = πDN/1000 = π × 20 × 1,200 ÷ 1,000 = 75.4 m/min.
 
-Q: Water flows at 4 m/s in a pipe of 300 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 1 m/s
+Q: A steel strip 25 mm thick is hot rolled between rolls of 600 mm diameter, and the coefficient of friction between strip and rolls is 0.1. The smallest strip thickness that can be obtained in a single pass is
+A) 19.0 mm
+B) 22.0 mm
+C) 24.0 mm
+D) 24.7 mm
+ANS: B
+EXP: The maximum draft is Δh = μ²R = 0.1² × 300 = 3 mm (R is the roll radius), so the strip can be reduced to 25 − 3 = 22 mm.
+
+Q: A furnace wall radiates as a grey body at 1450 K. Taking Wien's constant as 2898 μm·K, the wavelength at which its emitted spectral power is maximum is about
+A) 4.0 μm
+B) 2.0 μm
+C) 1.0 μm
+D) 0.5 μm
+ANS: B
+EXP: λmax = 2898/1450 ≈ 2.0 μm, in the infrared.
+
+Q: A steel bar of 12 mm diameter carries a pull of 6 kN. What is the stress in it?
+A) 41.67 N/mm²
+B) 159.2 N/mm²
+C) 212.2 N/mm²
+D) 53.05 N/mm²
+ANS: D
+EXP: Area = π × 12²/4 = 113.1 mm². Stress = 6,000 ÷ 113.1 = 53.05 N/mm².
+
+Q: Water flows at 4 m/s in a pipe of 300 mm diameter, which then changes to 50 mm. What is the velocity in the second part?
+A) 0.111 m/s
 B) 4 m/s
-C) 8 m/s
-D) 16 m/s
+C) 24 m/s
+D) 144 m/s
 ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 4 × (300/150)² = 16 m/s.
-
-Q: A circular blank of 50 mm diameter is to be cut from a 2 mm thick steel sheet whose ultimate shear strength is 300 MPa. With no shear provided on the punch or die, the blanking force required is about
-A) 94.2 kN
-B) 47.1 kN
-C) 188.5 kN
-D) 23.6 kN
-ANS: A
-EXP: F = πdtτ = π × 50 × 2 × 300 ≈ 94 248 N, about 94.2 kN.
-
-Q: Two helical springs, each of stiffness 10 N/mm, are connected in series. The combined stiffness is:
-A) 20 N/mm
-B) 2.5 N/mm
-C) 5 N/mm
-D) 10 N/mm
-ANS: C
-EXP: For springs in series, 1/k = 1/k1 + 1/k2 = 1/10 + 1/10, so k = 5 N/mm. In parallel the stiffnesses add to 20 N/mm.
-
-Q: A sand-cast cube of aluminium alloy takes 4 minutes to solidify. Under the same mould and pouring conditions, a cube of the same alloy whose side is twice as long will take about
-A) 4 minutes
-B) 8 minutes
-C) 16 minutes
-D) 32 minutes
-ANS: C
-EXP: By Chvorinov's rule t ∝ (V/A)², and V/A of a cube is side/6, so doubling the side doubles V/A and multiplies the time by 4, giving 16 minutes.
-
-Q: A refrigerator removes 20 kW of heat while using 3 kW of power. What is its coefficient of performance?
-A) 0.15
-B) 0.87
-C) 6.667
-D) 7.667
-ANS: C
-EXP: COP = heat removed ÷ work = 20 ÷ 3 = 6.667.
-
-Q: What is the section modulus of a rectangular beam 200 mm wide and 450 mm deep?
-A) 10.12 × 10⁶ mm³
-B) 1.5 × 10⁶ mm³
-C) 6.75 × 10⁶ mm³
-D) 3.375 × 10⁶ mm³
-ANS: C
-EXP: Z = bd²/6 = 200 × 450² ÷ 6 = 6.75 × 10⁶ mm³.
-
-Q: A shaft turns at 1,200 rpm with a torque of 51 N·m. What power does it carry?
-A) 1.02 kW
-B) 6.409 kW
-C) 0.385 kW
-D) 12.82 kW
-ANS: B
-EXP: P = 2πNT/60 = 2π × 1,200 × 51 ÷ 60 = 6.409 kW.
-
-Q: The vector field F = x i + 2y j + 3z k is defined everywhere in space. The net outward flux of F through the surface of a sphere of radius 1 centred at the origin is
-A) 4π
-B) 6π
-C) 8π
-D) 24π
-ANS: C
-EXP: By the Gauss divergence theorem the flux equals ∭ div F dV = 6 × (4/3)π(1)³ = 8π.
-
-Q: A gear with 28 teeth turning at 1,400 rpm drives a gear with 49 teeth. What is the speed of the driven gear?
-A) 28.57 rpm
-B) 800 rpm
-C) 960 rpm
-D) 2,450 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,400 × 28 ÷ 49 = 800 rpm.
-
-Q: A shaft turns at 2,300 rpm with a torque of 57 N·m. What power does it carry?
-A) 27.46 kW
-B) 2.185 kW
-C) 0.824 kW
-D) 13.73 kW
-ANS: D
-EXP: P = 2πNT/60 = 2π × 2,300 × 57 ÷ 60 = 13.73 kW.
-
-Q: A vernier caliper with 50 divisions on the vernier equal to 49 mm reads to:
-A) 0.01 mm
-B) 0.02 mm
-C) 0.05 mm
-D) 0.1 mm
-ANS: B
-EXP: Least count = 1 − 49/50 = 0.02 mm.
-
-Q: A shaft turns at 1,800 rpm with a torque of 291 N·m. What power does it carry?
-A) 8.73 kW
-B) 3.291 kW
-C) 54.85 kW
-D) 109.7 kW
-ANS: C
-EXP: P = 2πNT/60 = 2π × 1,800 × 291 ÷ 60 = 54.85 kW.
-
-Q: A spring of stiffness 30 N/mm is pressed by 65 mm. How much energy does it store?
-A) 126.8 J
-B) 1.95 J
-C) 31.69 J
-D) 63.38 J
-ANS: D
-EXP: U = ½kx² = 0.5 × 30 × 65² = 63.38 J.
-
-Q: What is the gauge pressure at a depth of 57 m in water? (g = 9.81 m/s²)
-A) 559.2 kPa
-B) 5,591.7 kPa
-C) 660.5 kPa
-D) 57 kPa
-ANS: A
-EXP: p = ρgh = 1,000 × 9.81 × 57 = 559.2 kPa.
-
-Q: A gas at 4 bar and 4 m³ expands at constant temperature to 25 m³. What is its final pressure?
-A) 0.16 bar
-B) 0.307 bar
-C) 0.64 bar
-D) 25 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 4 ÷ 25 = 0.64 bar.
-
-Q: A steel bar of 32 mm diameter carries a pull of 61 kN. What is the stress in it?
-A) 75.85 N/mm²
-B) 303.4 N/mm²
-C) 59.57 N/mm²
-D) 606.8 N/mm²
-ANS: A
-EXP: Area = π × 32²/4 = 804.2 mm². Stress = 61,000 ÷ 804.2 = 75.85 N/mm².
-
-Q: A Carnot engine works between 1140 K and 297 K. What is its efficiency?
-A) 26.05%
-B) 36.97%
-C) 73.95%
-D) 283.8%
-ANS: C
-EXP: η = 1 − T₂/T₁ = 1 − 297/1140 = 73.95%.
-
-Q: What is the gauge pressure at a depth of 16 m in water? (g = 9.81 m/s²)
-A) 258.3 kPa
-B) 1,569.6 kPa
-C) 16 kPa
-D) 157 kPa
-ANS: D
-EXP: p = ρgh = 1,000 × 9.81 × 16 = 157 kPa.
-
-Q: A steel bar of 20 mm diameter carries a pull of 44 kN. What is the stress in it?
-A) 140.1 N/mm²
-B) 110 N/mm²
-C) 700.3 N/mm²
-D) 560.2 N/mm²
-ANS: A
-EXP: Area = π × 20²/4 = 314.2 mm². Stress = 44,000 ÷ 314.2 = 140.1 N/mm².
-
-Q: A steel bar of 25 mm diameter carries a pull of 88 kN. What is the stress in it?
-A) 1,120.5 N/mm²
-B) 179.3 N/mm²
-C) 140.8 N/mm²
-D) 717.1 N/mm²
-ANS: B
-EXP: Area = π × 25²/4 = 490.9 mm². Stress = 88,000 ÷ 490.9 = 179.3 N/mm².
-
-Q: The unit of dynamic viscosity in SI is:
-A) stokes
-B) N/m
-C) m²/s
-D) Pa·s
-ANS: D
-EXP: Kinematic viscosity is in m²/s.
+EXP: A₁v₁ = A₂v₂, so v₂ = 4 × (300/50)² = 144 m/s.
 
 Q: What is the section modulus of a rectangular beam 230 mm wide and 300 mm deep?
 A) 1.15 × 10⁶ mm³
@@ -400,21 +72,45 @@ D) 1.725 × 10⁶ mm³
 ANS: C
 EXP: Z = bd²/6 = 230 × 300² ÷ 6 = 3.45 × 10⁶ mm³.
 
-Q: The carbon content of mild steel is about:
-A) above 4.3%
-B) 0.8 to 1.2%
-C) 2 to 4%
-D) 0.05 to 0.25%
-ANS: D
-EXP: Cast iron has more than 2% carbon.
+Q: A gear with 17 teeth turning at 1,300 rpm drives a gear with 46 teeth. What is the speed of the driven gear?
+A) 28.26 rpm
+B) 480.4 rpm
+C) 576.5 rpm
+D) 3,517.6 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,300 × 17 ÷ 46 = 480.4 rpm.
 
-Q: In a well-insulated vessel, 2 kg of water at 80 °C is mixed with 3 kg of water at 20 °C. Taking the specific heat of water as 4.18 kJ/kg·K and neglecting heat loss, the net entropy change of the water is about
-A) +0.088 kJ/K
-B) 0 kJ/K
-C) +0.176 kJ/K
-D) +0.987 kJ/K
-ANS: A
-EXP: The final temperature is (2 × 80 + 3 × 20)/5 = 44 °C = 317.15 K. ΔS = 2(4.18) ln(317.15/353.15) + 3(4.18) ln(317.15/293.15) ≈ −0.899 + 0.987 ≈ +0.088 kJ/K, positive because mixing is irreversible.
+Q: A steel bar of 32 mm diameter carries a pull of 175 kN. What is the stress in it?
+A) 870.4 N/mm²
+B) 1,740.8 N/mm²
+C) 170.9 N/mm²
+D) 217.6 N/mm²
+ANS: D
+EXP: Area = π × 32²/4 = 804.2 mm². Stress = 175,000 ÷ 804.2 = 217.6 N/mm².
+
+Q: A wheel rolls without slipping on a flat road, and its centre moves at velocity v. The velocity of the topmost point of the wheel is:
+A) v/2
+B) 2v
+C) Zero
+D) v
+ANS: B
+EXP: In pure rolling the contact point is the instantaneous centre. The top point is at distance 2R from it, so its speed is 2v; the contact point itself has zero velocity.
+
+Q: A gear with 21 teeth turning at 500 rpm drives a gear with 88 teeth. What is the speed of the driven gear?
+A) 5.682 rpm
+B) 119.3 rpm
+C) 143.2 rpm
+D) 2,095.2 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 500 × 21 ÷ 88 = 119.3 rpm.
+
+Q: A spring of stiffness 20 N/mm is pressed by 64 mm. How much energy does it store?
+A) 81.92 J
+B) 20.48 J
+C) 40.96 J
+D) 1.28 J
+ANS: C
+EXP: U = ½kx² = 0.5 × 20 × 64² = 40.96 J.
 
 Q: A pulley of 100 mm diameter turning at 400 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
 A) 40 rpm
@@ -424,101 +120,181 @@ D) 2,000 rpm
 ANS: B
 EXP: N₂ = N₁d₁/d₂ = 400 × 100 ÷ 500 = 80 rpm.
 
-Q: A steel bar of 10 mm diameter carries a pull of 6 kN. What is the stress in it?
-A) 60 N/mm²
-B) 305.6 N/mm²
-C) 76.39 N/mm²
-D) 191 N/mm²
+Q: A spring of stiffness 55 N/mm is pressed by 40 mm. How much energy does it store?
+A) 22 J
+B) 88 J
+C) 44 J
+D) 2.2 J
 ANS: C
-EXP: Area = π × 10²/4 = 78.54 mm². Stress = 6,000 ÷ 78.54 = 76.39 N/mm².
+EXP: U = ½kx² = 0.5 × 55 × 40² = 44 J.
 
-Q: A gear with 25 teeth turning at 500 rpm drives a gear with 43 teeth. What is the speed of the driven gear?
-A) 11.63 rpm
-B) 290.7 rpm
-C) 348.8 rpm
-D) 860 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 500 × 25 ÷ 43 = 290.7 rpm.
-
-Q: Water flows at 4 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 2.25 m/s
-B) 4 m/s
-C) 5.333 m/s
-D) 7.111 m/s
+Q: What is the section modulus of a rectangular beam 300 mm wide and 500 mm deep?
+A) 6.25 × 10⁶ mm³
+B) 2.5 × 10⁶ mm³
+C) 18.75 × 10⁶ mm³
+D) 12.5 × 10⁶ mm³
 ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 4 × (200/150)² = 7.111 m/s.
+EXP: Z = bd²/6 = 300 × 500² ÷ 6 = 12.5 × 10⁶ mm³.
 
-Q: A key shaped like a segment of a disc, fitted into a curved seat in the shaft, is called a:
-A) Gib-head key
-B) Saddle key
-C) Feather key
-D) Woodruff key
-ANS: D
-EXP: A Woodruff key is semicircular and can tilt to align itself with the hub, so it is common on tapered shafts. A feather key allows axial sliding of the hub.
-
-Q: A steel bar of 12 mm diameter carries a pull of 6 kN. What is the stress in it?
-A) 212.2 N/mm²
-B) 159.2 N/mm²
-C) 53.05 N/mm²
-D) 41.67 N/mm²
+Q: A governor is said to be isochronous when:
+A) It has a very large range of speed
+B) Its sleeve does not move at all
+C) Its equilibrium speed is the same for all radii of rotation of the balls
+D) It is very insensitive
 ANS: C
-EXP: Area = π × 12²/4 = 113.1 mm². Stress = 6,000 ÷ 113.1 = 53.05 N/mm².
+EXP: An isochronous governor has zero range of speed, so equilibrium speed is constant for all ball radii. In practice it tends to hunt.
 
-Q: A shaft is subjected to a bending moment M and a torque T together. According to the maximum shear stress theory, the equivalent twisting moment is:
-A) M + T
-B) √(M² − T²)
-C) √(M² + T²)
-D) ½[M + √(M² + T²)]
-ANS: C
-EXP: Te = √(M² + T²) is used with the maximum shear stress theory. ½[M + √(M² + T²)] is the equivalent bending moment used with the maximum normal stress theory.
-
-Q: A spring of stiffness 14 N/mm is pressed by 76 mm. How much energy does it store?
-A) 1.064 J
-B) 40.43 J
-C) 20.22 J
-D) 80.86 J
-ANS: B
-EXP: U = ½kx² = 0.5 × 14 × 76² = 40.43 J.
-
-Q: What is the section modulus of a rectangular beam 250 mm wide and 300 mm deep?
-A) 1.875 × 10⁶ mm³
-B) 3.75 × 10⁶ mm³
-C) 1.25 × 10⁶ mm³
-D) 5.625 × 10⁶ mm³
-ANS: B
-EXP: Z = bd²/6 = 250 × 300² ÷ 6 = 3.75 × 10⁶ mm³.
-
-Q: A spring of stiffness 51 N/mm is pressed by 23 mm. How much energy does it store?
-A) 6.745 J
-B) 1.173 J
-C) 26.98 J
-D) 13.49 J
-ANS: D
-EXP: U = ½kx² = 0.5 × 51 × 23² = 13.49 J.
-
-Q: A shaft turns at 700 rpm with a torque of 163 N·m. What power does it carry?
-A) 11.95 kW
-B) 0.717 kW
-C) 23.9 kW
-D) 1.902 kW
+Q: A floating body is in stable equilibrium when:
+A) The metacentre lies above the centre of gravity
+B) The metacentre coincides with the centre of gravity
+C) The centre of buoyancy lies above the metacentre
+D) The metacentre lies below the centre of gravity
 ANS: A
-EXP: P = 2πNT/60 = 2π × 700 × 163 ÷ 60 = 11.95 kW.
+EXP: A positive metacentric height (M above G) produces a restoring couple when the body tilts. M below G is unstable and M at G is neutral.
 
-Q: Water flows at 3 m/s in a pipe of 300 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 0.75 m/s
-B) 3 m/s
-C) 6 m/s
-D) 12 m/s
+Q: A steel bar of 20 mm diameter carries a pull of 44 kN. What is the stress in it?
+A) 560.2 N/mm²
+B) 700.3 N/mm²
+C) 140.1 N/mm²
+D) 110 N/mm²
+ANS: C
+EXP: Area = π × 20²/4 = 314.2 mm². Stress = 44,000 ÷ 314.2 = 140.1 N/mm².
+
+Q: A closed system takes in 127 kJ of heat and does 59 kJ of work. What is the change in its internal energy?
+A) 68 kJ
+B) 59 kJ
+C) 186 kJ
+D) 127 kJ
+ANS: A
+EXP: ΔU = Q − W = 127 − 59 = 68 kJ.
+
+Q: What is the gauge pressure at a depth of 41 m in water? (g = 9.81 m/s²)
+A) 402.2 kPa
+B) 41 kPa
+C) 503.5 kPa
+D) 4,022.1 kPa
+ANS: A
+EXP: p = ρgh = 1,000 × 9.81 × 41 = 402.2 kPa.
+
+Q: A refrigerator removes 8 kW of heat while using 7 kW of power. What is its coefficient of performance?
+A) 0.533
+B) 0.875
+C) 1.143
+D) 2.143
+ANS: C
+EXP: COP = heat removed ÷ work = 8 ÷ 7 = 1.143.
+
+Q: What is the section modulus of a rectangular beam 300 mm wide and 300 mm deep?
+A) 2.25 × 10⁶ mm³
+B) 1.5 × 10⁶ mm³
+C) 4.5 × 10⁶ mm³
+D) 6.75 × 10⁶ mm³
+ANS: C
+EXP: Z = bd²/6 = 300 × 300² ÷ 6 = 4.5 × 10⁶ mm³.
+
+Q: A gas at 3 bar and 4 m³ expands at constant temperature to 13 m³. What is its final pressure?
+A) 0.231 bar
+B) 0.576 bar
+C) 0.923 bar
+D) 9.75 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 3 × 4 ÷ 13 = 0.923 bar.
+
+Q: What is the gauge pressure at a depth of 48 m in water? (g = 9.81 m/s²)
+A) 4,708.8 kPa
+B) 48 kPa
+C) 572.2 kPa
+D) 470.9 kPa
 ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (300/150)² = 12 m/s.
+EXP: p = ρgh = 1,000 × 9.81 × 48 = 470.9 kPa.
 
-Q: A refrigerator removes 5 kW of heat while using 5 kW of power. What is its coefficient of performance?
-A) 0.5
-B) 1
-C) 1.5
-D) 2
+Q: A gas at 4 bar and 7 m³ expands at constant temperature to 15 m³. What is its final pressure?
+A) 0.267 bar
+B) 1.376 bar
+C) 1.867 bar
+D) 8.571 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 7 ÷ 15 = 1.867 bar.
+
+Q: Knocking in a petrol engine is reduced by using fuel with a higher:
+A) octane number
+B) cetane number
+C) sulphur content
+D) viscosity
+ANS: A
+EXP: The cetane number is for diesel.
+
+Q: A steel bar of 20 mm diameter carries a pull of 42 kN. What is the stress in it?
+A) 534.8 N/mm²
+B) 133.7 N/mm²
+C) 105 N/mm²
+D) 668.5 N/mm²
 ANS: B
-EXP: COP = heat removed ÷ work = 5 ÷ 5 = 1.
+EXP: Area = π × 20²/4 = 314.2 mm². Stress = 42,000 ÷ 314.2 = 133.7 N/mm².
+
+Q: A fire-tube boiler has:
+A) water inside the tubes
+B) steam outside the shell
+C) hot gases inside the tubes
+D) no tubes
+ANS: C
+EXP: Babcock and Wilcox is a water-tube boiler.
+
+Q: For a reversed Carnot cycle working between the same two temperatures, the COP of the heat pump and the COP of the refrigerator are related by:
+A) COP(heat pump) = COP(refrigerator)
+B) COP(heat pump) = COP(refrigerator) + 1
+C) COP(heat pump) = 1/COP(refrigerator)
+D) COP(heat pump) = COP(refrigerator) − 1
+ANS: B
+EXP: Q_H = Q_L + W, so Q_H/W = Q_L/W + 1. This holds for any refrigerating machine working between the same reservoirs.
+
+Q: A gear with 29 teeth turning at 1,200 rpm drives a gear with 70 teeth. What is the speed of the driven gear?
+A) 17.14 rpm
+B) 497.1 rpm
+C) 596.6 rpm
+D) 2,896.6 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,200 × 29 ÷ 70 = 497.1 rpm.
+
+Q: Bernoulli's equation in its simple form is valid for flow that is:
+A) Unsteady, compressible and viscous
+B) Rotational flow across different streamlines with heat addition
+C) Steady, incompressible, non-viscous and along a streamline
+D) Turbulent with large friction losses
+ANS: C
+EXP: The basic Bernoulli equation assumes steady, ideal (frictionless), incompressible flow along a streamline with no shaft work or heat transfer.
+
+Q: Bernoulli's equation is a statement of conservation of:
+A) momentum
+B) mass
+C) energy
+D) volume
+ANS: C
+EXP: It holds for steady, ideal, incompressible flow along a streamline.
+
+Q: A steel bar of 25 mm diameter carries a pull of 74 kN. What is the stress in it?
+A) 942.2 N/mm²
+B) 603 N/mm²
+C) 150.8 N/mm²
+D) 118.4 N/mm²
+ANS: C
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 74,000 ÷ 490.9 = 150.8 N/mm².
+
+Q: A 50 mm diameter bar is turned at 300 rpm. The cutting speed is about:
+A) 15 m/min
+B) 47.1 m/min
+C) 94.2 m/min
+D) 150 m/min
+ANS: B
+EXP: V = πDN/1000 = π × 50 × 300/1000 ≈ 47.1 m/min.
+
+Q: A job of 50 mm diameter is turned at 400 rpm. What is the cutting speed?
+A) 1.047 m/min
+B) 20 m/min
+C) 31.42 m/min
+D) 62.83 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 50 × 400 ÷ 1,000 = 62.83 m/min.
 
 Q: A gear with 24 teeth turning at 800 rpm drives a gear with 81 teeth. What is the speed of the driven gear?
 A) 9.877 rpm
@@ -528,29 +304,221 @@ D) 2,700 rpm
 ANS: B
 EXP: N₂ = N₁T₁/T₂ = 800 × 24 ÷ 81 = 237 rpm.
 
-Q: In arc welding, the electrode coating mainly:
-A) colours the weld
-B) cools the job
-C) shields the weld from air
-D) holds the plates
+Q: A shaft turns at 400 rpm with a torque of 101 N·m. What power does it carry?
+A) 4.231 kW
+B) 0.673 kW
+C) 8.461 kW
+D) 0.254 kW
+ANS: A
+EXP: P = 2πNT/60 = 2π × 400 × 101 ÷ 60 = 4.231 kW.
+
+Q: A job of 100 mm diameter is turned at 600 rpm. What is the cutting speed?
+A) 3.142 m/min
+B) 60 m/min
+C) 94.25 m/min
+D) 188.5 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 100 × 600 ÷ 1,000 = 188.5 m/min.
+
+Q: A pulley of 150 mm diameter turning at 1,100 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 137.5 rpm
+B) 275 rpm
+C) 1,100 rpm
+D) 4,400 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 1,100 × 150 ÷ 600 = 275 rpm.
+
+Q: Which additive manufacturing process uses a laser to fully melt successive thin layers of metal powder spread on a build platform?
+A) Selective laser melting (laser powder bed fusion)
+B) Stereolithography
+C) Fused deposition modelling
+D) Laminated object manufacturing
+ANS: A
+EXP: Selective laser melting is a powder bed fusion process that melts metal powder layer by layer with a laser. FDM extrudes polymer filament, stereolithography cures liquid resin and laminated object manufacturing bonds cut sheets.
+
+Q: A pulley of 200 mm diameter turning at 900 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 150 rpm
+B) 300 rpm
+C) 900 rpm
+D) 2,700 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 900 × 200 ÷ 600 = 300 rpm.
+
+Q: A shaft turns at 1,800 rpm with a torque of 291 N·m. What power does it carry?
+A) 8.73 kW
+B) 54.85 kW
+C) 109.7 kW
+D) 3.291 kW
+ANS: B
+EXP: P = 2πNT/60 = 2π × 1,800 × 291 ÷ 60 = 54.85 kW.
+
+Q: In the grinding wheel marking A 46 K 5 V, the letter V stands for:
+A) Very fine grain
+B) Open structure
+C) Vitrified bond
+D) Very hard grade
 ANS: C
-EXP: It burns to form gas and slag.
+EXP: In the standard marking, A is the abrasive (aluminium oxide), 46 the grain size, K the grade, 5 the structure and V the bond (vitrified).
 
-Q: A steel bar of 10 mm diameter carries a pull of 9 kN. What is the stress in it?
-A) 114.6 N/mm²
-B) 286.5 N/mm²
-C) 90 N/mm²
-D) 458.4 N/mm²
-ANS: A
-EXP: Area = π × 10²/4 = 78.54 mm². Stress = 9,000 ÷ 78.54 = 114.6 N/mm².
+Q: A job of 100 mm diameter is turned at 1,500 rpm. What is the cutting speed?
+A) 7.854 m/min
+B) 150 m/min
+C) 235.6 m/min
+D) 471.2 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 100 × 1,500 ÷ 1,000 = 471.2 m/min.
 
-Q: A steel bar of 25 mm diameter carries a pull of 82 kN. What is the stress in it?
-A) 167 N/mm²
-B) 668.2 N/mm²
-C) 131.2 N/mm²
-D) 1,044.1 N/mm²
+Q: A spring of stiffness 51 N/mm is pressed by 23 mm. How much energy does it store?
+A) 1.173 J
+B) 6.745 J
+C) 26.98 J
+D) 13.49 J
+ANS: D
+EXP: U = ½kx² = 0.5 × 51 × 23² = 13.49 J.
+
+Q: A gear with 17 teeth turning at 600 rpm drives a gear with 89 teeth. What is the speed of the driven gear?
+A) 6.742 rpm
+B) 114.6 rpm
+C) 137.5 rpm
+D) 3,141.2 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 600 × 17 ÷ 89 = 114.6 rpm.
+
+Q: The strain energy stored in a prismatic bar of length L and area A under a gradually applied axial load P is:
+A) PL/(2AE)
+B) P²L/(AE)
+C) P²L/(2AE)
+D) P²L²/(2AE)
+ANS: C
+EXP: U = ½ × P × δ = ½ × P × PL/(AE) = P²L/(2AE).
+
+Q: A job of 100 mm diameter is turned at 500 rpm. What is the cutting speed?
+A) 2.618 m/min
+B) 50 m/min
+C) 78.54 m/min
+D) 157.1 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 100 × 500 ÷ 1,000 = 157.1 m/min.
+
+Q: A steel bar of 10 mm diameter carries a pull of 12 kN. What is the stress in it?
+A) 152.8 N/mm²
+B) 120 N/mm²
+C) 611.2 N/mm²
+D) 382 N/mm²
 ANS: A
-EXP: Area = π × 25²/4 = 490.9 mm². Stress = 82,000 ÷ 490.9 = 167 N/mm².
+EXP: Area = π × 10²/4 = 78.54 mm². Stress = 12,000 ÷ 78.54 = 152.8 N/mm².
+
+Q: What is the section modulus of a rectangular beam 200 mm wide and 400 mm deep?
+A) 8 × 10⁶ mm³
+B) 2.667 × 10⁶ mm³
+C) 1.333 × 10⁶ mm³
+D) 5.333 × 10⁶ mm³
+ANS: D
+EXP: Z = bd²/6 = 200 × 400² ÷ 6 = 5.333 × 10⁶ mm³.
+
+Q: A gear with 22 teeth turning at 1,200 rpm drives a gear with 38 teeth. What is the speed of the driven gear?
+A) 31.58 rpm
+B) 694.7 rpm
+C) 833.7 rpm
+D) 2,072.7 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,200 × 22 ÷ 38 = 694.7 rpm.
+
+Q: Water flows at 5 m/s in a pipe of 300 mm diameter, which then changes to 50 mm. What is the velocity in the second part?
+A) 0.139 m/s
+B) 5 m/s
+C) 30 m/s
+D) 180 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 5 × (300/50)² = 180 m/s.
+
+Q: A steel bar of 25 mm diameter carries a pull of 22 kN. What is the stress in it?
+A) 44.82 N/mm²
+B) 280.1 N/mm²
+C) 35.2 N/mm²
+D) 179.3 N/mm²
+ANS: A
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 22,000 ÷ 490.9 = 44.82 N/mm².
+
+Q: Water flows at 6 m/s in a pipe of 300 mm diameter, which then changes to 50 mm. What is the velocity in the second part?
+A) 0.167 m/s
+B) 6 m/s
+C) 36 m/s
+D) 216 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 6 × (300/50)² = 216 m/s.
+
+Q: A shaft turns at 3,000 rpm with a torque of 298 N·m. What power does it carry?
+A) 14.9 kW
+B) 5.617 kW
+C) 187.2 kW
+D) 93.62 kW
+ANS: D
+EXP: P = 2πNT/60 = 2π × 3,000 × 298 ÷ 60 = 93.62 kW.
+
+Q: A refrigerator removes 26 kW of heat while using 9 kW of power. What is its coefficient of performance?
+A) 0.346
+B) 0.743
+C) 2.889
+D) 3.889
+ANS: C
+EXP: COP = heat removed ÷ work = 26 ÷ 9 = 2.889.
+
+Q: A closed system takes in 404 kJ of heat and does 95 kJ of work. What is the change in its internal energy?
+A) 309 kJ
+B) 404 kJ
+C) 499 kJ
+D) 95 kJ
+ANS: A
+EXP: ΔU = Q − W = 404 − 95 = 309 kJ.
+
+Q: A job of 40 mm diameter is turned at 700 rpm. What is the cutting speed?
+A) 1.466 m/min
+B) 28 m/min
+C) 43.98 m/min
+D) 87.96 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 40 × 700 ÷ 1,000 = 87.96 m/min.
+
+Q: A pulley of 250 mm diameter turning at 400 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 83.33 rpm
+B) 166.7 rpm
+C) 400 rpm
+D) 960 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 400 × 250 ÷ 600 = 166.7 rpm.
+
+Q: A spring of stiffness 47 N/mm is pressed by 11 mm. How much energy does it store?
+A) 0.517 J
+B) 5.687 J
+C) 2.844 J
+D) 1.422 J
+ANS: C
+EXP: U = ½kx² = 0.5 × 47 × 11² = 2.844 J.
+
+Q: A gas at 8 bar and 6 m³ expands at constant temperature to 22 m³. What is its final pressure?
+A) 0.364 bar
+B) 1.298 bar
+C) 2.182 bar
+D) 29.33 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 8 × 6 ÷ 22 = 2.182 bar.
+
+Q: A Carnot engine works between 926 K and 319 K. What is its efficiency?
+A) 32.78%
+B) 34.45%
+C) 65.55%
+D) 190.3%
+ANS: C
+EXP: η = 1 − T₂/T₁ = 1 − 319/926 = 65.55%.
+
+Q: A shaft turns at 2,100 rpm with a torque of 44 N·m. What power does it carry?
+A) 0.581 kW
+B) 19.35 kW
+C) 9.676 kW
+D) 1.54 kW
+ANS: C
+EXP: P = 2πNT/60 = 2π × 2,100 × 44 ÷ 60 = 9.676 kW.
 
 Q: Water flows at 3 m/s in a pipe of 100 mm diameter, which then changes to 250 mm. What is the velocity in the second part?
 A) 0.48 m/s
@@ -560,82 +528,114 @@ D) 18.75 m/s
 ANS: A
 EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (100/250)² = 0.48 m/s.
 
-Q: A steel bar of 32 mm diameter carries a pull of 175 kN. What is the stress in it?
-A) 217.6 N/mm²
-B) 870.4 N/mm²
-C) 1,740.8 N/mm²
-D) 170.9 N/mm²
-ANS: A
-EXP: Area = π × 32²/4 = 804.2 mm². Stress = 175,000 ÷ 804.2 = 217.6 N/mm².
-
-Q: A gas at 4 bar and 8 m³ expands at constant temperature to 19 m³. What is its final pressure?
-A) 0.21 bar
-B) 1.192 bar
-C) 1.684 bar
-D) 9.5 bar
+Q: What is the section modulus of a rectangular beam 250 mm wide and 450 mm deep?
+A) 1.875 × 10⁶ mm³
+B) 12.66 × 10⁶ mm³
+C) 8.438 × 10⁶ mm³
+D) 4.219 × 10⁶ mm³
 ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 8 ÷ 19 = 1.684 bar.
+EXP: Z = bd²/6 = 250 × 450² ÷ 6 = 8.438 × 10⁶ mm³.
 
-Q: A spring of stiffness 47 N/mm is pressed by 11 mm. How much energy does it store?
-A) 2.844 J
-B) 5.687 J
-C) 1.422 J
-D) 0.517 J
-ANS: A
-EXP: U = ½kx² = 0.5 × 47 × 11² = 2.844 J.
-
-Q: A simply supported beam of span 4 m carries a central point load of 20 kN. The maximum bending moment is:
-A) 20 kN·m
-B) 80 kN·m
-C) 10 kN·m
-D) 40 kN·m
-ANS: A
-EXP: For a central point load, M_max = WL/4 = 20 × 4/4 = 20 kN·m, occurring under the load.
-
-Q: A gas at 4 bar and 4 m³ expands at constant temperature to 12 m³. What is its final pressure?
-A) 0.333 bar
-B) 0.859 bar
-C) 1.333 bar
-D) 12 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 4 ÷ 12 = 1.333 bar.
-
-Q: A closed system takes in 159 kJ of heat and does 81 kJ of work. What is the change in its internal energy?
-A) 159 kJ
-B) 81 kJ
-C) 240 kJ
-D) 78 kJ
+Q: Wear and friction in a journal bearing are cut by:
+A) hardening the oil
+B) paint
+C) a higher load
+D) lubrication
 ANS: D
-EXP: ΔU = Q − W = 159 − 81 = 78 kJ.
+EXP: A film of oil separates the surfaces.
 
-Q: Scavenging, the removal of burnt gases using fresh charge, is an essential feature of:
-A) Steam turbines
-B) Reciprocating air compressors
-C) Two-stroke engines
-D) Four-stroke SI engines only
+Q: In the iron–carbon equilibrium diagram, the eutectoid reaction at about 0.76% carbon and 727 °C is
+A) austenite → ferrite + cementite
+B) liquid + δ-ferrite → austenite
+C) ferrite → austenite + cementite
+D) liquid → austenite + cementite
+ANS: A
+EXP: On cooling through 727 °C, austenite of eutectoid composition transforms into the ferrite–cementite mixture called pearlite. The liquid reaction at 4.3% C is the eutectic.
+
+Q: Water flows at 4 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
+A) 2.25 m/s
+B) 4 m/s
+C) 5.333 m/s
+D) 7.111 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 4 × (200/150)² = 7.111 m/s.
+
+Q: The carbon content of mild steel is about:
+A) 0.05 to 0.25%
+B) above 4.3%
+C) 2 to 4%
+D) 0.8 to 1.2%
+ANS: A
+EXP: Cast iron has more than 2% carbon.
+
+Q: A spring of stiffness 14 N/mm is pressed by 76 mm. How much energy does it store?
+A) 20.22 J
+B) 1.064 J
+C) 80.86 J
+D) 40.43 J
+ANS: D
+EXP: U = ½kx² = 0.5 × 14 × 76² = 40.43 J.
+
+Q: What is the gauge pressure at a depth of 26 m in water? (g = 9.81 m/s²)
+A) 26 kPa
+B) 356.4 kPa
+C) 2,550.6 kPa
+D) 255.1 kPa
+ANS: D
+EXP: p = ρgh = 1,000 × 9.81 × 26 = 255.1 kPa.
+
+Q: A steel bar of 10 mm diameter carries a pull of 6 kN. What is the stress in it?
+A) 191 N/mm²
+B) 305.6 N/mm²
+C) 76.39 N/mm²
+D) 60 N/mm²
 ANS: C
-EXP: In a two-stroke engine there is no separate exhaust stroke, so the incoming fresh charge must push the burnt gases out through the ports.
+EXP: Area = π × 10²/4 = 78.54 mm². Stress = 6,000 ÷ 78.54 = 76.39 N/mm².
 
-Q: In ISO-standard CNC part programming, the preparatory code G02 commands
-A) rapid positioning at maximum traverse rate
-B) circular interpolation in the clockwise direction
-C) linear interpolation at the programmed feed
-D) circular interpolation in the counter-clockwise direction
+Q: A pulley of 150 mm diameter turning at 900 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 135 rpm
+B) 270 rpm
+C) 900 rpm
+D) 3,000 rpm
 ANS: B
-EXP: G02 is clockwise circular interpolation; G00 is rapid traverse, G01 linear interpolation and G03 counter-clockwise circular interpolation.
+EXP: N₂ = N₁d₁/d₂ = 900 × 150 ÷ 500 = 270 rpm.
+
+Q: A steel bar of 25 mm diameter carries a pull of 66 kN. What is the stress in it?
+A) 537.8 N/mm²
+B) 840.3 N/mm²
+C) 105.6 N/mm²
+D) 134.5 N/mm²
+ANS: D
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 66,000 ÷ 490.9 = 134.5 N/mm².
 
 Q: The heat treatment that makes steel hard and brittle is:
 A) annealing
-B) quenching
-C) tempering
-D) normalising
-ANS: B
+B) tempering
+C) normalising
+D) quenching
+ANS: D
 EXP: Tempering is done after quenching to give back toughness.
 
-Q: A shaft turns at 3,000 rpm with a torque of 298 N·m. What power does it carry?
-A) 14.9 kW
-B) 187.2 kW
-C) 93.62 kW
-D) 5.617 kW
+Q: An air-standard Otto cycle has a compression ratio of 8. Taking γ = 1.4, its thermal efficiency is about
+A) 51.2%
+B) 56.5%
+C) 60.2%
+D) 87.5%
+ANS: B
+EXP: η = 1 − 1/8^0.4 = 1 − 0.435 ≈ 56.5%.
+
+Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 11? (γ = 1.4)
+A) 38.32%
+B) 49.34%
+C) 61.68%
+D) 90.91%
 ANS: C
-EXP: P = 2πNT/60 = 2π × 3,000 × 298 ÷ 60 = 93.62 kW.
+EXP: η = 1 − 1/r^0.4 = 1 − 1/11^0.4 = 61.68%.
+
+Q: What is the gauge pressure at a depth of 11 m in water? (g = 9.81 m/s²)
+A) 11 kPa
+B) 107.9 kPa
+C) 209.2 kPa
+D) 1,079.1 kPa
+ANS: B
+EXP: p = ρgh = 1,000 × 9.81 × 11 = 107.9 kPa.

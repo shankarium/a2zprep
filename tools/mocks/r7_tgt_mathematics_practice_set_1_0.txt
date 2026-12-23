@@ -9,20 +9,20 @@ ANS: B
 EXP: 103 × 97 = (100 + 3)(100 − 3) = 100² − 3² = 10,000 − 9 = 9,991, using (a + b)(a − b) = a² − b².
 
 Q: Lines that are neither parallel nor intersecting are ________.
-A) perpendicular
-B) coplanar
-C) equal
-D) skew
-ANS: D
+A) coplanar
+B) equal
+C) skew
+D) perpendicular
+ANS: C
 EXP: skew. They lie in different planes.
 
-Q: (1 + x)ⁿ with x = −1 gives Σ(−1)ʳ ⁿCᵣ =
-A) 1
-B) 2ⁿ
-C) 0
-D) −1
-ANS: C
-EXP: 0. (1 − 1)ⁿ.
+Q: Which is larger: (1.01)¹⁰⁰⁰⁰⁰⁰ or 10000?
+A) equal
+B) cannot tell
+C) 10000
+D) (1.01)¹⁰⁰⁰⁰⁰⁰
+ANS: D
+EXP: (1.01)¹⁰⁰⁰⁰⁰⁰. First two terms already exceed 10000.
 
 Q: The roots of x² − 5x + k = 0 differ by 3. What is the value of k?
 A) −4
@@ -40,28 +40,28 @@ D) 0.8
 ANS: C
 EXP: P(all four pass) = 0.8⁴ = 0.4096, so P(at least one fails) = 1 − 0.4096 = 0.5904.
 
-Q: The value of lim (x→0) sin 3x / x is:
-A) 1
-B) 0
-C) 1/3
-D) 3
-ANS: D
-EXP: sin 3x / x = 3 × (sin 3x / 3x), which tends to 3.
+Q: Find the value of 5 cosec 30° + 3 sin 30° − tan² 30°.
+A) 10 11/12
+B) 12 1/6
+C) 11 1/6
+D) 11 2/3
+ANS: C
+EXP: cosec 30° = 2, sin 30° = 0.5 and tan² 30° = 1/3. The value is 11 1/6.
 
-Q: If P(B) = 0.4 and P(A and B) = 0.4, what is P(A | B)?
-A) 1
-B) 4/25
-C) 1/5
-D) 15/14
-ANS: A
-EXP: P(A | B) = P(A and B) ÷ P(B) = 0.4 ÷ 0.4 = 1.
+Q: A and B are independent events with P(A) = 0.6 and P(B) = 0.4. What is P(A or B)?
+A) 0.24
+B) 0.76
+C) 0.81
+D) 1
+ANS: B
+EXP: P(A or B) = 0.6 + 0.4 − 0.24 = 0.76.
 
 Q: If tan θ = 4/3, what is sin θ (θ acute)?
-A) 3/√25
-B) 4/√25
-C) 4/7
-D) 4/3
-ANS: B
+A) 4/7
+B) 3/√25
+C) 4/3
+D) 4/√25
+ANS: D
 EXP: Hypotenuse = √(4² + 3²) = √25; sin θ = 4/√25.
 
 Q: How many terms are there in the expansion of (a + b)^10?
@@ -72,13 +72,13 @@ D) 20
 ANS: B
 EXP: (a + b)ⁿ has n + 1 terms: 11.
 
-Q: The value of 1·2 + 2·2² + 3·2³ + … + 10·2¹⁰ is:
-A) 20 482
-B) 18 432
-C) 16 386
-D) 18 434
+Q: d/dx (x⁵) is ________.
+A) 5x⁵
+B) x⁴
+C) x⁶/6
+D) 5x⁴
 ANS: D
-EXP: Let S = Σ k·2ᵏ (k = 1 to n). Then 2S − S = n·2ⁿ⁺¹ − (2 + 2² + … + 2ⁿ) = n·2ⁿ⁺¹ − (2ⁿ⁺¹ − 2), so S = (n − 1)2ⁿ⁺¹ + 2. For n = 10: 9 × 2048 + 2 = 18 434.
+EXP: 5x⁴. Power rule.
 
 Q: What is the largest integer n such that 6ⁿ divides 50! ?
 A) 16
@@ -105,43 +105,43 @@ ANS: C
 EXP: For an n × n matrix, det(kA) = kⁿ det A. Here n = 2, so det(2A) = 4 × 3 = 12.
 
 Q: Slope of the normal to y = x² at x = 1 is ________.
-A) −1/2
-B) −2
+A) −2
+B) −1/2
 C) 1/2
 D) 2
-ANS: A
+ANS: B
 EXP: −1/2. Normal slope = −1/(tangent slope).
 
 Q: What is the value of i^77?
-A) i
-B) −i
-C) 1
-D) −1
-ANS: A
+A) −i
+B) 1
+C) −1
+D) i
+ANS: D
 EXP: Powers of i repeat every 4; 77 leaves remainder 1, so i^77 = i.
 
 Q: sin 3x equals ________.
-A) 3 sin x − 4 sin³x
+A) 3 sin x + 4 sin³x
 B) 3 sin x
-C) 4 sin³x − 3 sin x
-D) 3 sin x + 4 sin³x
-ANS: A
+C) 3 sin x − 4 sin³x
+D) 4 sin³x − 3 sin x
+ANS: C
 EXP: 3 sin x − 4 sin³x. Triple angle.
 
 Q: Getting a head and a tail on one toss together is ________.
 A) equally likely
 B) impossible
-C) likely
-D) sure
+C) sure
+D) likely
 ANS: B
 EXP: impossible. Mutually exclusive.
 
 Q: The solution of a system of inequalities in two variables is ________.
-A) the overlap of the shaded regions
-B) one point always
+A) one point always
+B) the overlap of the shaded regions
 C) empty always
 D) the boundary lines
-ANS: A
+ANS: B
 EXP: the overlap of the shaded regions. All conditions together.
 
 Q: A right circular cone has base radius 5 cm and slant height 13 cm. A hemisphere is placed inside it with its flat face on the base of the cone and its centre at the centre of the base. What is the largest possible radius of the hemisphere?
@@ -169,43 +169,43 @@ ANS: C
 EXP: 1.4641. 1 + 0.4 + 0.06 + 0.004 + 0.0001.
 
 Q: I. x² + x − 12 = 0   II. y² + y − 2 = 0   What is the relation between x and y?
-A) x < y
-B) x ≥ y
-C) x > y
-D) x = y or no relation can be established
-ANS: D
+A) x = y or no relation can be established
+B) x > y
+C) x ≥ y
+D) x < y
+ANS: A
 EXP: Roots: x = -4, 3 and y = -2, 1; comparing every pair gives "x = y or no relation can be established".
 
-Q: Inverse of [[2, 1], [5, 3]] is ________.
-A) [[3, −1], [−5, 2]]
-B) [[2, −1], [−5, 3]]
-C) [[−3, 1], [5, −2]]
-D) [[3, 1], [5, 2]]
+Q: (AB)ᵀ equals ________.
+A) BᵀAᵀ
+B) AB
+C) BA
+D) AᵀBᵀ
 ANS: A
-EXP: [[3, −1], [−5, 2]]. det = 1; swap and change signs.
+EXP: BᵀAᵀ. Order reverses.
 
 Q: If two rows of a determinant are equal, its value is ________.
-A) negative
+A) 0
 B) 1
-C) 0
+C) negative
 D) doubled
-ANS: C
+ANS: A
 EXP: 0. Standard property.
 
 Q: Eccentricity of a parabola is ________.
 A) less than 1
-B) 1
-C) 2
+B) 2
+C) 1
 D) 0
-ANS: B
+ANS: C
 EXP: 1. Definition.
 
 Q: With the bags above, P(Bag I | red) is ________.
-A) 1/2
+A) 12/17
 B) 5/17
-C) 3/5
-D) 12/17
-ANS: D
+C) 1/2
+D) 3/5
+ANS: A
 EXP: 12/17. (3/10)/(17/40).
 
 Q: How many positive divisors of 7,200 are perfect squares?
@@ -218,19 +218,19 @@ EXP: 7,200 = 2⁵ × 3² × 5². A divisor is a perfect square when every expone
 
 Q: ∫₀ᵃ √(a² − x²) dx equals ________.
 A) πa
-B) πa²/2
-C) πa²/4
-D) a²/2
-ANS: C
+B) a²/2
+C) πa²/2
+D) πa²/4
+ANS: D
 EXP: πa²/4. Quarter circle area.
 
-Q: If A ⊆ B, then A ∪ B is ________.
-A) A ∩ B
-B) ∅
-C) B
-D) A
+Q: ⁿC₈ = ⁿC₂ means n is ________.
+A) 6
+B) 8
+C) 10
+D) 16
 ANS: C
-EXP: B. B already contains A.
+EXP: 10. ⁿCᵣ = ⁿCₙ₋ᵣ.
 
 Q: Evaluate the limit of (1 − cos x)/x² as x → 0.
 A) 2
@@ -243,9 +243,9 @@ EXP: 1 − cos x = 2 sin²(x/2) ≈ x²/2, so the limit is 1/2.
 Q: Distance between (1, −3, 4) and (−4, 1, 2) is ________.
 A) 9
 B) 5
-C) 3√5
-D) √45 + 1
-ANS: C
+C) √45 + 1
+D) 3√5
+ANS: D
 EXP: 3√5. √(25 + 16 + 4).
 
 Q: How many integers x satisfy |x − 2| + |x + 3| ≤ 9 ?
@@ -256,21 +256,21 @@ D) 11
 ANS: C
 EXP: For −3 ≤ x ≤ 2 the expression equals 5, so all 6 integers −3 to 2 work. For x > 2 it equals 2x + 1 ≤ 9, so x ≤ 4: x = 3, 4. For x < −3 it equals −2x − 1 ≤ 9, so x ≥ −5: x = −5, −4. Total 6 + 2 + 2 = 10.
 
-Q: The multiplicative inverse of 1 + i is ________.
-A) (1 + i)/2
-B) (1 − i)/2
-C) 1 − i
-D) −1 − i
+Q: |3 + 4i| equals ________.
+A) 1
+B) 5
+C) 7
+D) 25
 ANS: B
-EXP: (1 − i)/2. z̄/|z|².
+EXP: 5. √(9 + 16).
 
-Q: O is the centre of a circle. An arc makes an angle of 40° at O. What angle does the same arc make at a point on the remaining part of the circle?
-A) 20°
-B) 40°
-C) 70°
-D) 140°
-ANS: A
-EXP: The angle at the centre is twice the angle at the circle: 40° ÷ 2 = 20°.
+Q: What is the angle between the hour hand and the minute hand of a clock at exactly 3 o'clock?
+A) 45°
+B) 60°
+C) 90°
+D) 180°
+ANS: C
+EXP: The hands are 3 hour-marks apart. Each hour-mark is 360° ÷ 12 = 30°, so the angle is 3 × 30° = 90°, a right angle.
 
 Q: The third term of a geometric progression is 12 and its sixth term is 96. The first term is:
 A) 2
@@ -296,21 +296,21 @@ D) 29.0
 ANS: C
 EXP: Wrong total = 10 × 25 = 250. Correct total = 250 − 4 + 40 = 286. Correct mean = 286/10 = 28.6.
 
-Q: d/dx (sin⁻¹x) is ________.
-A) −1/√(1 − x²)
-B) 1/(1 + x²)
-C) cos x
-D) 1/√(1 − x²)
+Q: Inverse of [[2, 1], [5, 3]] is ________.
+A) [[2, −1], [−5, 3]]
+B) [[3, 1], [5, 2]]
+C) [[−3, 1], [5, −2]]
+D) [[3, −1], [−5, 2]]
 ANS: D
-EXP: 1/√(1 − x²). Standard.
+EXP: [[3, −1], [−5, 2]]. det = 1; swap and change signs.
 
-Q: If a + b = 10 and ab = 21, what is (a − b)²?
+Q: If 2x + 4y = 14 and 1x + 5y = 13, what is x + y?
 A) 4
-B) 16
-C) 20
-D) 58
+B) 5
+C) 6
+D) 7
 ANS: B
-EXP: (a − b)² = (a + b)² − 4ab = 100 − 84 = 16.
+EXP: Solving the two equations gives x = 3 and y = 2, so x + y = 5.
 
 Q: A triangle has sides 13 cm, 14 cm and 15 cm. What is the difference between the radius of its circumcircle and the radius of its incircle?
 A) 3.5 cm
@@ -352,13 +352,13 @@ D) −1
 ANS: C
 EXP: 0. aᵢᵢ = −aᵢᵢ.
 
-Q: cos(π + x) equals ________.
-A) −cos x
-B) −sin x
-C) cos x
-D) sin x
+Q: [−2.3] (greatest integer) is ________.
+A) −3
+B) −2.3
+C) −2
+D) 2
 ANS: A
-EXP: −cos x. Quadrant III.
+EXP: −3. Greatest integer ≤ −2.3.
 
 Q: What is the derivative of 4x² + 3x + 4 at x = 1?
 A) 7
@@ -368,28 +368,28 @@ D) 15
 ANS: C
 EXP: f′(x) = 8x + 3; at x = 1: 11.
 
-Q: Distance of (2, 3, 6) from the origin is ________.
-A) 49
-B) 7
-C) 11
-D) √13
-ANS: B
-EXP: 7. √49.
+Q: For x²/25 + y²/16 = 1, c is ________.
+A) 3
+B) 4
+C) 5
+D) 41
+ANS: A
+EXP: 3. c² = 25 − 16.
 
-Q: Find the volume of a cylinder of radius 3.5 cm and height 12 cm. (Use π = 22/7)
-A) 154 cm³
-B) 264 cm³
-C) 462 cm³
-D) 572 cm³
-ANS: C
-EXP: Volume = 22/7 × 3.5² × 12 = 462 cm³.
+Q: A right circular cone has base radius 7 cm and height 24 cm. What is its curved surface area? (Take π = 22/7)
+A) 528 cm²
+B) 550 cm²
+C) 616 cm²
+D) 704 cm²
+ANS: B
+EXP: Slant height = √(7² + 24²) = 25 cm. Curved surface area = πrl = (22/7) × 7 × 25 = 550 cm².
 
 Q: A point P lies on the line y = x + 1 and is equidistant from A(2, 5) and B(8, 3). What are the coordinates of P?
-A) (5, 6)
-B) (4, 5)
-C) (7, 8)
-D) (6, 7)
-ANS: D
+A) (4, 5)
+B) (6, 7)
+C) (5, 6)
+D) (7, 8)
+ANS: B
 EXP: P lies on the perpendicular bisector of AB. Midpoint of AB = (5, 4); slope of AB = -2/6 = -1/3, so the bisector has slope 3: y - 4 = 3(x - 5), i.e. y = 3x - 11. With y = x + 1: 3x - 11 = x + 1, x = 6, y = 7. Check: PA² = 16 + 4 = 20 = PB² = 4 + 16.
 
 Q: In how many ways can 5 people be seated around a round table?
@@ -400,13 +400,13 @@ D) 120
 ANS: A
 EXP: Circular arrangements of n people = (n − 1)! = 4! = 24.
 
-Q: f(x) = x² on ℝ → ℝ is ________.
-A) bijective
-B) one-one
-C) onto
-D) neither one-one nor onto
-ANS: D
-EXP: neither one-one nor onto. f(2) = f(−2) and −1 is not reached.
+Q: Mutually exclusive events have P(A ∩ B) =
+A) 1
+B) 0
+C) P(A)P(B)
+D) P(A) + P(B)
+ANS: B
+EXP: 0. Cannot occur together.
 
 Q: From a point P outside a circle of radius 9 cm, tangents PA and PB are drawn, touching the circle at A and B. If PA = 12 cm, what is the length of the chord AB?
 A) 12 cm
@@ -416,36 +416,36 @@ D) 15.6 cm
 ANS: C
 EXP: With centre O, triangle OAP is right-angled at A, so OP = sqrt(81 + 144) = 15. AB is perpendicular to OP, and half of AB is the altitude from A in triangle OAP: OA x PA / OP = 9 x 12/15 = 7.2. So AB = 14.4 cm.
 
-Q: A and B are independent events with P(A) = 0.6 and P(B) = 0.4. What is P(A or B)?
-A) 0.24
-B) 0.76
-C) 0.81
-D) 1
+Q: If P(B) = 0.4 and P(A and B) = 0.4, what is P(A | B)?
+A) 15/14
+B) 1
+C) 1/5
+D) 4/25
 ANS: B
-EXP: P(A or B) = 0.6 + 0.4 − 0.24 = 0.76.
+EXP: P(A | B) = P(A and B) ÷ P(B) = 0.4 ÷ 0.4 = 1.
 
 Q: The series Σ 1/n^0.5 (n = 1 to ∞) is:
-A) convergent only for even n
-B) divergent
+A) convergent
+B) convergent only for even n
 C) oscillatory
-D) convergent
-ANS: B
+D) divergent
+ANS: D
 EXP: The p-series converges iff p > 1; here p = 0.5.
 
-Q: A number leaves the remainder 21 when divided by 44. What remainder will it leave when divided by 11?
-A) 2
-B) 10
-C) 11
-D) 21
-ANS: B
-EXP: 44 is a multiple of 11, so only the remainder matters: 21 ÷ 11 leaves 10.
+Q: What is the least number which, when divided by 8, 12 and 18, leaves a remainder of 5 in each case?
+A) 67
+B) 72
+C) 77
+D) 149
+ANS: C
+EXP: LCM of 8, 12 and 18 is 72. The least such number is 72 + 5 = 77.
 
 Q: A 10 m long ladder leans against a vertical wall and makes an angle of 60° with the ground. How high up the wall does the ladder reach?
-A) 20 m
-B) 5√3 m
-C) 10√3 m
-D) 5 m
-ANS: B
+A) 5 m
+B) 10√3 m
+C) 20 m
+D) 5√3 m
+ANS: D
 EXP: The ladder is the hypotenuse. Height = 10 × sin 60° = 10 × (√3/2) = 5√3 m (about 8.66 m).
 
 Q: What is the modulus of the complex number 3 + 4i?
@@ -457,9 +457,9 @@ ANS: B
 EXP: |3 + 4i| = √(9 + 16) = 5.
 
 Q: f(x) = |x| on ℝ → ℝ is ________.
-A) one-one
+A) bijective
 B) onto
-C) bijective
+C) one-one
 D) neither one-one nor onto
 ANS: D
 EXP: neither one-one nor onto. |−1| = |1| and negatives are never reached.
@@ -481,20 +481,20 @@ ANS: B
 EXP: Let the tens digit be a and the ones digit b. Reversing changes the value by 9 × (b − a), so 9(b − a) = 27 and b − a = 3. With a + b = 11: b = 7, a = 4. The number is 47. Check: 74 − 47 = 27.
 
 Q: A fair die is thrown once. What is the probability of getting a number greater than 4?
-A) 1/6
+A) 2/3
 B) 1/2
-C) 2/3
-D) 1/3
-ANS: D
+C) 1/3
+D) 1/6
+ANS: C
 EXP: Numbers greater than 4 are 5 and 6, so there are 2 favourable outcomes out of 6. Probability = 2/6 = 1/3.
 
-Q: (AB)ᵀ equals ________.
-A) AᵀBᵀ
-B) BᵀAᵀ
-C) AB
-D) BA
-ANS: B
-EXP: BᵀAᵀ. Order reverses.
+Q: sin⁻¹x + cos⁻¹x equals ________.
+A) π/4
+B) π
+C) 0
+D) π/2
+ANS: D
+EXP: π/2. Standard identity.
 
 Q: A cylindrical tin has a radius of 3.5 cm and a height of 12 cm. What is its volume? (Take π = 22/7)
 A) 132 cm³
@@ -521,8 +521,8 @@ ANS: B
 EXP: An equilateral triangle has three equal sides, so the perimeter is 3 × 7 = 21 cm.
 
 Q: ∫₀¹ x dx equals ________.
-A) 0
-B) 2
+A) 2
+B) 0
 C) 1/2
 D) 1
 ANS: C
@@ -536,6 +536,14 @@ D) 10
 ANS: B
 EXP: Unit digits of powers of 5 repeat in a cycle of 1: 5, 5, 5, 5. 58 gives 5.
 
+Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
+A) 0
+B) 1
+C) 2
+D) undefined
+ANS: C
+EXP: 2. x + 1 at x = 1.
+
 Q: Mean of 2, 4, 6, 8, 10 is ________.
 A) 5
 B) 6
@@ -544,37 +552,29 @@ D) 30
 ANS: B
 EXP: 6. 30/5.
 
-Q: Mutually exclusive events have P(A ∩ B) =
-A) 1
-B) P(A)P(B)
-C) 0
-D) P(A) + P(B)
-ANS: C
-EXP: 0. Cannot occur together.
-
-Q: 1² + 2² + … + 5² equals ________.
-A) 15
-B) 30
-C) 55
-D) 225
-ANS: C
-EXP: 55. 5 × 6 × 11/6.
+Q: Common ratio of 2, 6, 18, … is ________.
+A) 3
+B) 4
+C) 2
+D) 1/3
+ANS: A
+EXP: 3. 6/2.
 
 Q: Corners of x + y ≤ 4, x, y ≥ 0 are ________.
 A) (0, 0), (4, 0), (0, 4)
-B) (4, 4) only
-C) (2, 2), (4, 0)
-D) (0, 0) only
+B) (2, 2), (4, 0)
+C) (0, 0) only
+D) (4, 4) only
 ANS: A
 EXP: (0, 0), (4, 0), (0, 4). A triangle.
 
-Q: For x²/25 + y²/16 = 1, c is ________.
-A) 3
-B) 4
+Q: Distance of (0, 0) from 3x + 4y − 10 = 0 is ________.
+A) 1
+B) 2
 C) 5
-D) 41
-ANS: A
-EXP: 3. c² = 25 − 16.
+D) 10
+ANS: B
+EXP: 2. |−10|/5.
 
 Q: (î + 2ĵ) · (3î − ĵ) equals ________.
 A) −1
@@ -585,28 +585,28 @@ ANS: B
 EXP: 1. 3 − 2.
 
 Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
-A) 1/9
-B) 5/36
-C) 1/8
-D) 25/216
-ANS: C
+A) 5/36
+B) 25/216
+C) 1/9
+D) 1/8
+ANS: D
 EXP: Count ordered triples (a, b, c), each 1 to 6, with a + b + c = 10. Solutions of a + b + c = 10 with each at least 1: C(9, 2) = 36. Remove those where one die would need 7 or more: writing that die as 6 + a', we need a' + b + c = 4 with each at least 1, which has C(3, 2) = 3 solutions, and any of the 3 dice can be the large one, so 9 are removed (two dice cannot both exceed 6). That leaves 27, so the probability is 27/216 = 1/8.
 
 Q: d/dx (xˣ) is ________.
-A) xˣ(1 + log x)
-B) x · xˣ⁻¹
+A) xˣ log x
+B) xˣ(1 + log x)
 C) xˣ
-D) xˣ log x
-ANS: A
+D) x · xˣ⁻¹
+ANS: B
 EXP: xˣ(1 + log x). Take logs first.
 
-Q: ⁶C₂ equals ________.
-A) 12
-B) 15
-C) 30
-D) 36
+Q: cos(π + x) equals ________.
+A) sin x
+B) −cos x
+C) cos x
+D) −sin x
 ANS: B
-EXP: 15. 6 × 5/2.
+EXP: −cos x. Quadrant III.
 
 Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
 A) 2.0%
@@ -617,20 +617,20 @@ ANS: B
 EXP: Flagged and confirmed risky=0.05×0.40=0.02. Unflagged and later risky=0.95×0.02=0.019. Total=0.039=3.9%. Watch out: Add mutually exclusive flagged and unflagged pathways.
 
 Q: Two circles of radii 9 cm and 4 cm touch each other externally. What is the length of their direct common tangent (between the two points of contact)?
-A) 13 cm
+A) 12 cm
 B) √97 cm
-C) 10 cm
-D) 12 cm
-ANS: D
+C) 13 cm
+D) 10 cm
+ANS: A
 EXP: Distance between centres d = 9 + 4 = 13. Direct common tangent = √(d² − (r₁ − r₂)²) = √(169 − 25) = √144 = 12 cm. For circles that touch externally this equals 2√(r₁r₂) = 2√36 = 12.
 
-Q: Distance of (0, 0) from 3x + 4y − 10 = 0 is ________.
-A) 1
-B) 2
-C) 5
-D) 10
+Q: ⁶C₂ equals ________.
+A) 12
+B) 15
+C) 30
+D) 36
 ANS: B
-EXP: 2. |−10|/5.
+EXP: 15. 6 × 5/2.
 
 Q: I. x² − 13x + 42 = 0   II. y² + 13y + 42 = 0   What is the relation between x and y?
 A) x > y
@@ -649,20 +649,20 @@ ANS: C
 EXP: Outer radius = 21 + 3.5 = 24.5 m. Area of path = π(R² − r²) = 22/7 × (24.5² − 21²) = 22/7 × (24.5 + 21)(24.5 − 21) = 22/7 × 45.5 × 3.5 = 500.5 m².
 
 Q: Evaluate lim (x → 0) (sin x − x) / x³.
-A) −1/2
-B) 0
-C) 1/3
+A) 0
+B) 1/3
+C) −1/2
 D) −1/6
 ANS: D
 EXP: Using the Maclaurin series sin x = x − x³/6 + x⁵/120 − …, we get sin x − x = −x³/6 + O(x⁵). Dividing by x³ and letting x → 0 gives −1/6.
 
-Q: What is the derivative of 1x² + x + 4 at x = 1?
-A) 2
-B) 3
-C) 5
-D) 7
-ANS: B
-EXP: f′(x) = 2x + 1; at x = 1: 3.
+Q: What is the derivative of 4x² + x + 8 at x = 1?
+A) 5
+B) 8
+C) 9
+D) 17
+ANS: C
+EXP: f′(x) = 8x + 1; at x = 1: 9.
 
 Q: What is the distance between the points (-2, 3) and (4, -5)?
 A) 10
@@ -682,18 +682,18 @@ EXP: (x+1/x)² = x² + 2 + 1/x² = 25. Hence x²+1/x² = 23. Watch out: The midd
 
 Q: Degree of (dy/dx)³ + y = x is ________.
 A) not defined
-B) 2
+B) 1
 C) 3
-D) 1
+D) 2
 ANS: C
 EXP: 3. Power of the highest derivative.
 
 Q: d/dx (sin x) is ________.
 A) −sin x
-B) sin x
-C) cos x
+B) cos x
+C) sin x
 D) −cos x
-ANS: C
+ANS: B
 EXP: cos x. Standard.
 
 Q: In how many ways can a committee of 2 be chosen from 7 people?
@@ -705,59 +705,59 @@ ANS: A
 EXP: ⁿCᵣ = 7C2 = 21.
 
 Q: (A ∪ B)′ equals ________.
-A) A − B
+A) A′ ∩ B′
 B) A ∩ B
 C) A′ ∪ B′
-D) A′ ∩ B′
-ANS: D
+D) A − B
+ANS: A
 EXP: A′ ∩ B′. De Morgan.
 
-Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
-A) undefined
-B) 0
-C) 2
-D) 1
+Q: Distance of (2, 3, 6) from the origin is ________.
+A) √13
+B) 11
+C) 7
+D) 49
 ANS: C
-EXP: 2. x + 1 at x = 1.
+EXP: 7. √49.
 
 Q: R = {(1, 2), (2, 4), (3, 6)}. Range is ________.
-A) {2, 4, 6}
-B) {6}
+A) {6}
+B) {2, 4, 6}
 C) {1, 2, 3, 4, 6}
 D) {1, 2, 3}
-ANS: A
+ANS: B
 EXP: {2, 4, 6}. Second elements.
 
-Q: Handshakes among 10 people (each pair once) are ________.
-A) 20
-B) 45
-C) 90
-D) 100
-ANS: B
-EXP: 45. ¹⁰C₂.
-
-Q: sin⁻¹x + cos⁻¹x equals ________.
-A) π
-B) 0
-C) π/2
-D) π/4
+Q: The value of 1·2 + 2·2² + 3·2³ + … + 10·2¹⁰ is:
+A) 18 432
+B) 16 386
+C) 18 434
+D) 20 482
 ANS: C
-EXP: π/2. Standard identity.
+EXP: Let S = Σ k·2ᵏ (k = 1 to n). Then 2S − S = n·2ⁿ⁺¹ − (2 + 2² + … + 2ⁿ) = n·2ⁿ⁺¹ − (2ⁿ⁺¹ − 2), so S = (n − 1)2ⁿ⁺¹ + 2. For n = 10: 9 × 2048 + 2 = 18 434.
 
-Q: [−2.3] (greatest integer) is ________.
-A) −3
-B) −2.3
-C) −2
-D) 2
+Q: f(x) = x² on ℝ → ℝ is ________.
+A) bijective
+B) one-one
+C) onto
+D) neither one-one nor onto
+ANS: D
+EXP: neither one-one nor onto. f(2) = f(−2) and −1 is not reached.
+
+Q: If A ⊆ B, then A ∪ B is ________.
+A) B
+B) A ∩ B
+C) A
+D) ∅
 ANS: A
-EXP: −3. Greatest integer ≤ −2.3.
+EXP: B. B already contains A.
 
 Q: Roots of x² + 4 = 0 are ________.
-A) ±2
-B) 2 ± i
-C) ±2i
-D) ±4i
-ANS: C
+A) 2 ± i
+B) ±2i
+C) ±4i
+D) ±2
+ANS: B
 EXP: ±2i. x² = −4.
 
 Q: If A = [[2, 1], [0, 2]], what is the entry in the first row and second column of A¹⁰?
@@ -770,10 +770,10 @@ EXP: Write A = 2I + N with N = [[0, 1], [0, 0]], so N² = 0 and N commutes with 
 
 Q: Adding 10 to every value changes the standard deviation by ________.
 A) √10
-B) 100
-C) 10
-D) nothing
-ANS: D
+B) 10
+C) nothing
+D) 100
+ANS: C
 EXP: nothing. Spread unchanged.
 
 Q: A triangle has sides of 13 cm, 14 cm and 15 cm. What is the radius of its circumscribed circle?
@@ -792,10 +792,10 @@ D) 7
 ANS: B
 EXP: |z| = √(3² + 4²) = 5.
 
-Q: What is the median of the data 12, 7, 15, 9, 21, 10, 18, 4?
-A) 10
-B) 10.5
-C) 11
-D) 12
-ANS: C
-EXP: In order: 4, 7, 9, 10, 12, 15, 18, 21. With 8 values the median is the mean of the 4th and 5th: (10 + 12)/2 = 11.
+Q: What is the range of the data 19, 23, 17, 4, 20, 22?
+A) 4
+B) 19
+C) 21
+D) 23
+ANS: B
+EXP: Range = largest − smallest = 23 − 4 = 19.

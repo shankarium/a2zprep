@@ -540,7 +540,7 @@ addEventListener('offline',net);addEventListener('online',net);if(navigator.onLi
   // every shared link says where it was shared from (utm_source) and what was shared (utm_campaign), so visits from shares can be counted
   var RX=/https:\/\/www\.a2zprep\.in[^\s]*/g;
   function camp(){var s=location.pathname.split('/').filter(Boolean);return s[0]==='hi'||s[0]==='ml'?(s[0]+'-'+(s[1]||'home')):(s[0]||'home')}
-  function tag(u,src,c){var h=u.indexOf('#'),b=h<0?u:u.slice(0,h),a=h<0?'':u.slice(h);return b+(b.indexOf('?')<0?'?':'&')+'utm_source='+src+'&utm_medium=share&utm_campaign='+encodeURIComponent(c)+a}
+  function tag(u,src,c){var h=u.indexOf('#'),b=h<0?u:u.slice(0,h),a=h<0?'':u.slice(h);return b+(b.indexOf('?')<0?'?':'&')+'utm_source='+src+'&utm_medium=social&utm_campaign='+encodeURIComponent(c)+a}
   function parts(text){text=String(text);var m=text.match(RX),u=m?m[m.length-1]:'https://www.a2zprep.in'+location.pathname;if(!m)text=text+' '+u;return {all:text,u:u,t:text.replace(u,'').replace(/[\s:–-]+$/,'').trim()}}
   function msg(text,src,c){var p=parts(text);return p.all.replace(p.u,tag(p.u,src,c))}
   function links(text,c){var p=parts(text);return {wa:'https://wa.me/?text='+encodeURIComponent(msg(text,'whatsapp',c)),tg:'https://t.me/share/url?url='+encodeURIComponent(tag(p.u,'telegram',c))+'&text='+encodeURIComponent(p.t)}}
