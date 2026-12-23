@@ -1,100 +1,92 @@
 # TGT Mathematics Practice Set 3: Mathematics (100)
 
-Q: 1³ + 2³ + 3³ + 4³ equals ________.
-A) 30
-B) 64
-C) 100
-D) 1000
-ANS: C
-EXP: 100. (4 × 5/2)².
-
-Q: In how many ways can 3 prizes (first, second, …) be given to 8 students, one prize each?
-A) 56
-B) 168
-C) 336
-D) 512
-ANS: C
-EXP: Order matters: ⁿPᵣ = 8P3 = 336.
-
-Q: Area of the ellipse x²/9 + y²/4 = 1 is ________.
-A) 6π
-B) 36π
-C) 9π
-D) 13π
+Q: |AB| equals ________.
+A) |A||B|
+B) |A| + |B|
+C) |A|²
+D) |A|/|B|
 ANS: A
-EXP: 6π. πab = π × 3 × 2.
+EXP: |A||B|. Product rule.
 
-Q: f(x) = x³ is increasing on ________.
-A) ℝ
-B) (−∞, 0) only
-C) nowhere
-D) (0, ∞) only
-ANS: A
-EXP: ℝ. f′ = 3x² ≥ 0.
-
-Q: Chords through 8 points on a circle:
-A) 16
-B) 28
-C) 56
-D) 64
+Q: What is the perpendicular distance of the point (2, −1) from the line 5x − 12y + 4 = 0?
+A) 3
+B) 2
+C) 26/5
+D) 1
 ANS: B
-EXP: 28. ⁸C₂.
+EXP: Distance = |5(2) − 12(−1) + 4| / √(5² + 12²) = |10 + 12 + 4| / 13 = 26/13 = 2.
 
-Q: Line with slope 2 and y-intercept −3 is ________.
-A) y = 3x − 2
-B) y = 2x + 3
-C) y = 2x − 3
-D) y = −3x + 2
-ANS: C
-EXP: y = 2x − 3. y = mx + c.
+Q: What is the modulus of the complex number 5 + 12i?
+A) 13
+B) 14
+C) 17
+D) 169
+ANS: A
+EXP: |z| = √(5² + 12²) = 13.
 
-Q: σ² = Σx²/n − ________.
-A) Σx
-B) x̄
-C) n
-D) x̄²
+Q: Angle between lines of slopes 1 and −1 is ________.
+A) 0°
+B) 45°
+C) 60°
+D) 90°
 ANS: D
-EXP: x̄². Shortcut formula.
+EXP: 90°. Product −1.
 
-Q: f is continuous at a if ________.
-A) f(a) = 0
-B) left limit = right limit = f(a)
-C) f′(a) exists only
-D) f is a polynomial
-ANS: B
-EXP: left limit = right limit = f(a). Definition.
-
-Q: Bag A contains 3 red and 2 black balls; bag B contains 2 red and 3 black balls. A bag is chosen at random and a ball drawn from it is red. What is the probability that it came from bag A?
-A) 3/10
-B) 1/2
-C) 3/5
-D) 2/5
-ANS: C
-EXP: By Bayes' theorem P(A | red) = (½ × 3/5)/(½ × 3/5 + ½ × 2/5) = (3/10)/(5/10) = 3/5.
-
-Q: What is the derivative of 4x² + 3x + 4 at x = 1?
-A) 7
+Q: What is the derivative of 4x² + 1x + 8 at x = 1?
+A) 5
 B) 8
-C) 11
-D) 15
+C) 9
+D) 17
 ANS: C
-EXP: f′(x) = 8x + 3; at x = 1: 11.
+EXP: f′(x) = 8x + 1; at x = 1: 9.
 
-Q: The length of a rectangle is increased by 25% and its width is reduced by 10%. What is the change in its area?
-A) 15% decrease
-B) 12.5% increase
-C) 15.5% decrease
-D) 18.5% increase
+Q: A random variable X has pdf f(x) = kx² for 0 ≤ x ≤ 3 and zero elsewhere. What is E[X]?
+A) 27/4
+B) 9/4
+C) 2
+D) 3/2
 ANS: B
-EXP: New area = 125/100 × 90/100 = 112.5% of the old area.
+EXP: The pdf must integrate to 1, so 9k = 1 and k = 1/9. Then E[X] = ∫₀³ x³/9 dx = 81/36 = 9/4.
 
-Q: A garden is 60 m by 45 m. A path 2.5 m wide runs all around it on the outside. What is the area of the path?
-A) 268.75 m²
-B) 525 m²
-C) 550 m²
-D) 570 m²
-ANS: C
-EXP: Area = (60 + 5)(45 + 5) − 60 × 45 = 550 m².
+Q: Which of these series diverges?
+A) Σ 1/n
+B) Σ 1/n²
+C) Σ 1/2ⁿ
+D) Σ 1/n!
+ANS: A
+EXP: The harmonic series Σ 1/n diverges; the others converge.
+
+Q: Two matrices can be added only if they have ________.
+A) the same determinant
+B) square shape
+C) equal first rows
+D) the same order
+ANS: D
+EXP: the same order. Entry by entry.
+
+Q: The sides of a triangle are 9 cm, 12 cm and 15 cm. What is its area?
+A) 54 cm²
+B) 66 cm²
+C) 108 cm²
+D) 162 cm²
+ANS: A
+EXP: Use Heron's formula with s = 18: area = 54 cm².
+
+Q: tan 15° equals ________.
+A) 2 − √3
+B) √3 − 1
+C) 2 + √3
+D) 1/√3
+ANS: A
+EXP: 2 − √3. tan(45° − 30°).
+
+Q: A Class 3 teacher is introducing the idea of a fraction for the first time. Which way of beginning is most suitable?
+A) Giving a worksheet of fraction sums to solve
+B) Explaining the rule for adding fractions with different denominators
+C) Writing the definition of a fraction on the board for children to memorise
+D) Letting children fold paper strips and share rotis into equal parts before writing symbols like 1/2 and 1/4
+ANS: D
+EXP: Young children understand new ideas best when they move from concrete experience to pictures and then to symbols. Equal sharing gives meaning to 1/2 and 1/4.
 
 Q: Degree of dy/dx + sin(dy/dx) = 0 is ________.
 A) 0
@@ -104,133 +96,29 @@ D) not defined
 ANS: D
 EXP: not defined. Not a polynomial in dy/dx.
 
-Q: For x²/16 − y²/9 = 1, c is ________.
-A) 3
-B) √7
-C) 5
-D) 4
+Q: tan⁻¹(√3) − sec⁻¹(−2) equals ________.
+A) π/3
+B) π
+C) −π/3
+D) 0
 ANS: C
-EXP: 5. c² = 16 + 9.
-
-Q: A × B = B × A when ________.
-A) always
-B) A = B (or one is empty)
-C) never
-D) n(A) = n(B)
-ANS: B
-EXP: A = B (or one is empty). Order of pairs matters.
-
-Q: What is the coefficient of x^4 in (1 + x)^8?
-A) 32
-B) 56
-C) 70
-D) 78
-ANS: C
-EXP: Coefficient = ⁿCᵣ = 8C4 = 70.
+EXP: −π/3. π/3 − 2π/3.
 
 Q: 1/i equals ________.
-A) i
-B) −i
-C) −1
-D) 1
-ANS: B
+A) −i
+B) −1
+C) 1
+D) i
+ANS: A
 EXP: −i. Multiply by i/i.
 
-Q: A box of 10 fuses contains 3 defective ones. Two fuses are drawn at random without replacement. The probability that both are good is:
-A) 7/15
-B) 21/50
-C) 2/15
-D) 49/100
+Q: In how many ways can a committee of 3 be chosen from 8 people?
+A) 56
+B) 70
+C) 112
+D) 336
 ANS: A
-EXP: P = (7/10) × (6/9) = 42/90 = 7/15. Equivalently ⁷C₂/¹⁰C₂ = 21/45 = 7/15.
-
-Q: Integrating factor of dy/dx + y/x = x² is ________.
-A) 1/x
-B) log x
-C) eˣ
-D) x
-ANS: D
-EXP: x. e^(log x).
-
-Q: Maximise Z = 3x + 2y at corners (0,0), (0,4), (1,3), (2,0). Maximum is ________.
-A) 6
-B) 8
-C) 9
-D) 12
-ANS: C
-EXP: 9. At (1, 3).
-
-Q: In how many ways can 10 identical chocolates be distributed among 4 children so that each child gets at least 1 and no child gets more than 4?
-A) 40
-B) 44
-C) 56
-D) 84
-ANS: B
-EXP: Give each child 1 first; 6 remain, with each child getting at most 3 more. Without the upper limit: C(9, 3) = 84. Remove cases where some child gets 4 or more extra: fix that child at 4 extra, 2 remain among 4 children, C(5, 3) = 10 ways, for each of 4 children: 40. Two children cannot both exceed 3 (8 > 6). Answer 84 - 40 = 44.
-
-Q: Direction cosines satisfy ________.
-A) lmn = 1
-B) l² + m² + n² = 0
-C) l² + m² + n² = 1
-D) l + m + n = 1
-ANS: C
-EXP: l² + m² + n² = 1. Standard.
-
-Q: In a probability distribution, Σpᵢ equals ________.
-A) 0
-B) the mean
-C) 1
-D) n
-ANS: C
-EXP: 1. Total probability.
-
-Q: What is each interior angle of a regular polygon with 10 sides?
-A) 36°
-B) 144°
-C) 154°
-D) 1440°
-ANS: B
-EXP: Each interior angle = (n − 2) × 180° ÷ n = 144°.
-
-Q: If A = [[2, 1], [0, 2]], what is the entry in the first row and second column of A¹⁰?
-A) 1024
-B) 2560
-C) 5120
-D) 10240
-ANS: C
-EXP: Write A = 2I + N with N = [[0, 1], [0, 0]], so N² = 0 and N commutes with I. By the binomial theorem, A¹⁰ = (2I)¹⁰ + 10(2I)⁹N = 2¹⁰I + 10 × 2⁹ N. The (1, 2) entry is 10 × 512 = 5120.
-
-Q: A function has an inverse only if it is ________.
-A) one-one and onto
-B) continuous
-C) a polynomial
-D) increasing
-ANS: A
-EXP: one-one and onto. Bijective.
-
-Q: If a + b = 16 and ab = 63, what is (a − b)²?
-A) 2
-B) 4
-C) 8
-D) 130
-ANS: B
-EXP: (a − b)² = (a + b)² − 4ab = 256 − 252 = 4.
-
-Q: The mode of 3, 5, 5, 7, 8, 5, 9 is:
-A) 3
-B) 5
-C) 7
-D) 8
-ANS: B
-EXP: 5 appears most often (three times).
-
-Q: A relation is any subset of ________.
-A) A × B
-B) A ∩ B
-C) A ∪ B
-D) A − B
-ANS: A
-EXP: A × B. Definition.
+EXP: ⁿCᵣ = 8C3 = 56.
 
 Q: Angle between lines with d.r. (1, 0, 0) and (0, 1, 0) is ________.
 A) 0°
@@ -240,461 +128,61 @@ D) 90°
 ANS: D
 EXP: 90°. Dot is 0.
 
-Q: Derivative of a constant is ________.
-A) x
+Q: A line making 45° with the x-axis has slope ________.
+A) √3
 B) 1
-C) 0
-D) the constant
-ANS: C
-EXP: 0. No change.
-
-Q: ∫₀^π sin x dx equals ________.
-A) 2
-B) π
-C) 0
-D) 1
-ANS: A
-EXP: 2. [−cos x]₀^π = 1 + 1.
-
-Q: For AX = B with |A| ≠ 0, the system has ________.
-A) two solutions
-B) a unique solution
-C) infinitely many
-D) no solution
-ANS: B
-EXP: a unique solution. X = A⁻¹B.
-
-Q: What is the sum to infinity of the GP 1, 1/4, 1/16, …?
-A) 7/3
-B) 8/3
-C) 4/5
-D) 4/3
-ANS: D
-EXP: S∞ = a/(1 − r) = 1/(1 − 1/4) = 4/3.
-
-Q: What is the distance between the points (-2, 3) and (4, -5)?
-A) 10
-B) 11
-C) 14
-D) 20
-ANS: A
-EXP: d = √[(6)² + (-8)²] = 10.
-
-Q: What is the median of 16, 58, 41, 68, 15, 27, 36?
-A) 27
-B) 36
-C) 41
-D) 68
-ANS: B
-EXP: In order: 15, 16, 27, 36, 41, 58, 68. The middle value is 36.
-
-Q: Number of elements in a 4 × 3 matrix is ________.
-A) 3
-B) 4
-C) 7
-D) 12
-ANS: D
-EXP: 12. 4 × 3.
-
-Q: A = {1, 2, 3}, B = {2, 3, 4}. A ∩ B is ________.
-A) {1}
-B) {2, 3}
-C) {4}
-D) {1, 2, 3, 4}
-ANS: B
-EXP: {2, 3}. Common elements.
-
-Q: 1² + 2² + … + 5² equals ________.
-A) 15
-B) 30
-C) 55
-D) 225
-ANS: C
-EXP: 55. 5 × 6 × 11/6.
-
-Q: Random variables X and Y have joint pdf f(x, y) = x + y on the unit square 0 ≤ x ≤ 1, 0 ≤ y ≤ 1. What is P(X + Y ≤ 1)?
-A) 1/3
-B) 2/3
-C) 1/6
-D) 1/2
-ANS: A
-EXP: Integrate over the triangle: ∫₀¹ ∫₀^(1−x) (x + y) dy dx = ∫₀¹ [x(1 − x) + (1 − x)²/2] dx = 1/6 + 1/6 = 1/3.
-
-Q: If x > 3, then −x is ________.
-A) greater than −3
-B) positive
-C) equal to −3
-D) less than −3
-ANS: D
-EXP: less than −3. Multiply by −1 and flip.
-
-Q: Number of proper subsets of a 4-element set is ________.
-A) 4
-B) 8
-C) 15
-D) 16
-ANS: C
-EXP: 15. 2⁴ − 1.
-
-Q: Cofactor of a₁₂ uses the sign ________.
-A) depends on value
-B) −
-C) +
-D) none
-ANS: B
-EXP: −. (−1)^(1+2).
-
-Q: 0! equals ________.
-A) 0
-B) −1
-C) 1
-D) undefined
-ANS: C
-EXP: 1. By definition.
-
-Q: The equation x^3 - 6x^2 + kx - 6 = 0 has three real roots in arithmetic progression. What is k?
-A) 9
-B) 11
-C) 12
-D) 13
-ANS: B
-EXP: Let the roots be m - d, m, m + d. Their sum 3m = 6 gives m = 2, so x = 2 is a root: 8 - 24 + 2k - 6 = 0, giving k = 11. Check: x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3).
-
-Q: If AB = O, then ________.
-A) B = O
-B) A or B need not be O
-C) A = O
-D) both are O
-ANS: B
-EXP: A or B need not be O. Matrices have zero divisors.
-
-Q: Which quadratic equation has roots 1/2 and 2?
-A) 2x² + 5x − 2 = 0
-B) 2x² + 5x + 2 = 0
-C) 2x² − 5x + 2 = 0
-D) 2x² − 5x − 2 = 0
-ANS: C
-EXP: Sum of roots = 5/2 and product = 1, so the equation is 2x² − 5x + 2 = 0.
-
-Q: What is the modulus of the complex number 8 + 6i?
-A) 10
-B) 11
-C) 14
-D) 100
-ANS: A
-EXP: |z| = √(8² + 6²) = 10.
-
-Q: What is the coefficient of x² in the expansion of (1 + x)^8?
-A) 8
-B) 16
-C) 28
-D) 56
-ANS: C
-EXP: Coefficient = ⁿC₂ = 8C2 = 28.
-
-Q: The value of lim (x→0) sin x / x is:
-A) 1
-B) 0
-C) ∞
-D) Not defined
-ANS: A
-EXP: A standard limit: sin x/x → 1 as x → 0 (x in radians).
-
-Q: sin 75° equals ________.
-A) √3/2
-B) 1/2
-C) (√3 + 1)/(2√2)
-D) (√3 − 1)/(2√2)
-ANS: C
-EXP: (√3 + 1)/(2√2). sin(45° + 30°).
-
-Q: Coefficient of x² in (1 + x)⁵ is ________.
-A) 1
-B) 5
-C) 10
-D) 20
-ANS: C
-EXP: 10. ⁵C₂.
-
-Q: How many four-digit numbers greater than 5000 have all their digits different?
-A) 1680
-B) 2268
-C) 2520
-D) 3024
-ANS: C
-EXP: The first digit can be 5, 6, 7, 8 or 9 (5 ways); the remaining three places are filled from the other 9 digits in 9 × 8 × 7 ways. Total = 5 × 504 = 2520. (5000 itself has repeated digits, so nothing needs to be removed.)
-
-Q: If PQ + QR = PR, then P, Q, R are ________.
-A) a right triangle
-B) collinear
-C) in different octants
-D) equidistant
-ANS: B
-EXP: collinear. Q lies between.
-
-Q: What is the range of the data 29, 17, 12, 30, 18, 9?
-A) 9
-B) 21
-C) 23
-D) 30
-ANS: B
-EXP: Range = largest − smallest = 30 − 9 = 21.
-
-Q: lim_(x→3) (x² − 9)/(x − 3) is ________.
-A) 0
-B) 3
-C) 6
-D) 9
-ANS: C
-EXP: 6. x + 3.
-
-Q: sin⁻¹(sin 2π/3) equals ________.
-A) π/6
-B) π/3
-C) 2π/3
-D) −π/3
-ANS: B
-EXP: π/3. 2π/3 is outside the principal range.
-
-Q: Direction cosines of the x-axis are ________.
-A) 0, 0, 1
-B) 0, 1, 0
-C) 1, 1, 1
-D) 1, 0, 0
-ANS: D
-EXP: 1, 0, 0. Angles 0°, 90°, 90°.
-
-Q: Does (0, 0) satisfy 2x + 3y ≤ 6?
-A) cannot tell
-B) no
-C) yes
-D) only at the line
-ANS: C
-EXP: yes. 0 ≤ 6.
-
-Q: A point on the y-axis has coordinates ________.
-A) (y, 0, 0)
-B) (y, y, 0)
-C) (0, 0, y)
-D) (0, y, 0)
-ANS: D
-EXP: (0, y, 0). x = z = 0.
-
-Q: A is a 3 × 3 matrix with |A| = 2. What is the value of |adj(2A)|?
-A) 64
-B) 128
-C) 256
-D) 512
-ANS: C
-EXP: |2A| = 2³|A| = 8 × 2 = 16. For any n × n matrix B, |adj B| = |B|^(n − 1). With n = 3, |adj(2A)| = |2A|² = 16² = 256.
-
-Q: Variance of 5, 5, 5, 5 is ________.
-A) 0
-B) 1
-C) 5
-D) 25
-ANS: A
-EXP: 0. No spread.
-
-Q: d/dx (sin x) is ________.
-A) cos x
-B) −sin x
-C) −cos x
-D) sin x
-ANS: A
-EXP: cos x. Standard.
-
-Q: (AB)ᵀ equals ________.
-A) AB
-B) AᵀBᵀ
-C) BᵀAᵀ
-D) BA
-ANS: C
-EXP: BᵀAᵀ. Order reverses.
-
-Q: If cos θ = 12/13 and θ is acute, what is 2 sin θ cos θ?
-A) 29/12
-B) 169/120
-C) 133/169
-D) 120/169
-ANS: D
-EXP: sin θ = 5/13. 2 × 5/13 × 12/13 = 120/169.
-
-Q: In how many ways can 5 different books be arranged in a row on a shelf?
-A) 25
-B) 60
-C) 120
-D) 720
-ANS: C
-EXP: 5 different items can be arranged in 5! = 5 × 4 × 3 × 2 × 1 = 120 ways.
-
-Q: What is the modulus of 5 + 12i?
-A) 7
-B) 13
-C) 14
-D) 17
-ANS: B
-EXP: |z| = √(5² + 12²) = 13.
-
-Q: Taking π = 22/7, what is the circumference of a circle of radius 14 cm?
-A) 44 cm
-B) 88 cm
-C) 102 cm
-D) 616 cm
-ANS: B
-EXP: C = 2πr = 2 × 22/7 × 14 = 88 cm.
-
-Q: X takes 0, 1, 2 with probabilities 1/4, 1/2, 1/4. E(X) is ________.
-A) 2
-B) 3/4
-C) 1
-D) 1/2
-ANS: C
-EXP: 1. 0 + 1/2 + 1/2.
-
-Q: Centre of (x − 2)² + (y + 3)² = 16 is ________.
-A) (4, −3)
-B) (2, 3)
-C) (2, −3)
-D) (−2, 3)
-ANS: C
-EXP: (2, −3). (h, k).
-
-Q: If f(x) = x + 1 and g(x) = 2x, then (g ∘ f)(3) is ________.
-A) 6
-B) 7
-C) 8
-D) 9
-ANS: C
-EXP: 8. f(3) = 4, g(4) = 8.
-
-Q: If Z has the same maximum at two corners, then ________.
-A) only those corners are optimal
-B) Z is zero
-C) there is no maximum
-D) every point on the edge joining them is optimal
-ANS: D
-EXP: every point on the edge joining them is optimal. Multiple optima.
-
-Q: Find the unit digit of 8^112 + 4^45.
-A) 0
-B) 2
-C) 4
-D) 6
-ANS: A
-EXP: Unit digits repeat in cycles. 8^112 ends in 6 and 4^45 ends in 4. The sum ends in 0.
-
-Q: What is the nature of the roots of x² + 2x + 5 = 0?
-A) Real and equal
-B) Rational and negative only
-C) Real and distinct
-D) Not real (complex)
-ANS: D
-EXP: Discriminant b² − 4ac = -16.
-
-Q: Which is the best way to find out whether a Class 3 child really understands the place value of 2-digit numbers?
-A) Asking the child to show 46 with bundles of ten sticks and loose sticks and explain it
-B) Giving a timed test of addition facts
-C) Asking the child to write the number names of 10 numbers
-D) Asking the child to recite numbers from 1 to 100
-ANS: A
-EXP: Showing 46 as 4 bundles of ten and 6 loose sticks, and explaining it, reveals whether the child understands that 4 means 4 tens. Reciting or writing number names can be done by rote.
-
-Q: What is the value of the contour integral of e^(2z)/(z − 1)² taken anticlockwise around the circle |z| = 2?
-A) πi e²
-B) 0
-C) 4πi e²
-D) 2πi e²
-ANS: C
-EXP: z = 1 is a double pole inside the circle. By Cauchy's formula for derivatives the integral is 2πi times the derivative of e^(2z) at z = 1, that is 2πi × 2e² = 4πi e².
-
-Q: What is each interior angle of a regular polygon with 8 sides?
-A) 45°
-B) 135°
-C) 145°
-D) 1080°
-ANS: B
-EXP: Each interior angle = (n − 2) × 180° ÷ n = 135°.
-
-Q: P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) is ________.
-A) 0.2
-B) 0.7
-C) 0.9
-D) 1.1
-ANS: B
-EXP: 0.7. 0.5 + 0.4 − 0.2.
-
-Q: What is the radius of the circle x² + y² − 4x + 6y − 3 = 0?
-A) 4
-B) 5
-C) 13
-D) 16
-ANS: A
-EXP: Centre (2, -3); r² = 2² + -3² − (-3) = 16, so r = 4.
-
-Q: Mutually exclusive events have P(A ∩ B) =
-A) P(A)P(B)
-B) 1
-C) P(A) + P(B)
+C) −1
 D) 0
-ANS: D
-EXP: 0. Cannot occur together.
-
-Q: (x + 2)⁵ has the coefficient of x⁴ equal to ________.
-A) 5
-B) 10
-C) 32
-D) 80
 ANS: B
-EXP: 10. ⁵C₁ × 2.
+EXP: 1. tan 45°.
 
-Q: If P(B) = 0.5 and P(A and B) = 0.3, what is P(A | B)?
-A) 3/20
-B) 2/5
-C) 3/5
-D) 47/70
+Q: In a tournament, 8 teams each play every other team once. The top 4 teams then play every other team among themselves once more. How many matches are played in all?
+A) 28
+B) 32
+C) 34
+D) 40
 ANS: C
-EXP: P(A | B) = P(A and B) ÷ P(B) = 0.3 ÷ 0.5 = 3/5.
+EXP: First round: 8C2 = 28 matches. Second round: 4C2 = 6 matches. Total = 34.
 
-Q: For positive a ≠ b, AM compared with GM is ________.
-A) zero
-B) greater
-C) smaller
-D) equal
-ANS: B
-EXP: greater. AM ≥ GM, equal only if a = b.
+Q: If x − 1/x = 8, what is x² + 1/x²?
+A) 62
+B) 64
+C) 66
+D) 68
+ANS: C
+EXP: Square both sides: x² + 1/x² = 8² + 2 = 66.
 
-Q: How many three-digit numbers leave a remainder of 2 when divided by 5 and a remainder of 3 when divided by 7?
-A) 25
-B) 26
-C) 27
+Q: What is the range of the data 28, 21, 25, 13, 22, 16?
+A) 13
+B) 15
+C) 17
 D) 28
 ANS: B
-EXP: The smallest positive number with both remainders is 17 (17 = 3 x 5 + 2 = 2 x 7 + 3). All such numbers are 17 + 35k. Three-digit ones: 17 + 35k >= 100 gives k >= 3 (122), and 17 + 35k <= 999 gives k <= 28 (997). So k = 3 to 28: 26 numbers.
+EXP: Range = largest − smallest = 28 − 13 = 15.
 
-Q: sin(cos⁻¹(3/5)) equals ________.
-A) 3/5
-B) 5/4
-C) 4/5
-D) 3/4
+Q: The series Σ 1/n^0.5 (n = 1 to ∞) is:
+A) convergent
+B) oscillatory
+C) divergent
+D) convergent only for even n
 ANS: C
-EXP: 4/5. 3-4-5 triangle.
+EXP: The p-series converges iff p > 1; here p = 0.5.
 
-Q: Parallel lines have ________.
-A) opposite slopes
-B) equal slopes
-C) zero slopes
-D) slopes multiplying to −1
+Q: The mean of a set of data is 34 and its median is 39. Using the empirical relation, what is the mode?
+A) 24
+B) 49
+C) 51
+D) 73
 ANS: B
-EXP: equal slopes. Same direction.
+EXP: Mode = 3 × median − 2 × mean = 117 − 68 = 49.
 
-Q: If 5 tan θ = 4, what is the value of (5 sin θ − 3 cos θ) ÷ (5 sin θ + 2 cos θ)?
-A) 7/6
-B) 1/6
-C) 1/2
-D) 1/3
+Q: A quiz team of 4 is to be chosen from 7 students. Two of them, Asha and Bala, refuse to be in the same team. How many different teams can be formed?
+A) 20
+B) 25
+C) 30
+D) 35
 ANS: B
-EXP: Divide the numerator and denominator by cos θ: (5 tan θ − 3)/(5 tan θ + 2) = (4 − 3)/(4 + 2) = 1/6.
+EXP: All teams: 7C4 = 35. Teams with both Asha and Bala: 5C2 = 10. So 35 − 10 = 25 teams.
 
 Q: Side of a cube grows at 1 cm/s. At side 3 cm, volume grows at ________.
 A) 3 cm³/s
@@ -704,21 +192,445 @@ D) 27 cm³/s
 ANS: D
 EXP: 27 cm³/s. dV/dt = 3s².
 
-Q: i⁴ equals ________.
-A) −1
-B) 1
-C) 0
-D) i
-ANS: B
-EXP: 1. (i²)².
+Q: d/dx (log(cos x)) is ________.
+A) tan x
+B) 1/cos x
+C) cot x
+D) −tan x
+ANS: D
+EXP: −tan x. (−sin x)/cos x.
 
-Q: What is the value of the contour integral of 1/(z² + 1) around the circle C: |z − i| = 1, traversed anticlockwise?
-A) 2π
-B) 0
-C) π
-D) πi
+Q: AM of 8 and 14 is ________.
+A) 6
+B) 11
+C) 22
+D) 112
+ANS: B
+EXP: 11. (8 + 14)/2.
+
+Q: f is continuous at a if ________.
+A) f(a) = 0
+B) left limit = right limit = f(a)
+C) f′(a) exists only
+D) f is a polynomial
+ANS: B
+EXP: left limit = right limit = f(a). Definition.
+
+Q: How many terms are there in the expansion of (a + b)^8?
+A) 8
+B) 9
+C) 10
+D) 16
+ANS: B
+EXP: (a + b)ⁿ has n + 1 terms: 9.
+
+Q: Dividing both sides of an inequality by −2 ________.
+A) makes it an equation
+B) keeps the sign
+C) reverses the sign
+D) is not allowed
 ANS: C
-EXP: 1/(z² + 1) = 1/[(z − i)(z + i)] has simple poles at z = i and z = −i. Only z = i lies inside C (|−i − i| = 2 > 1). Residue at z = i = 1/(2i). By the residue theorem, the integral = 2πi × 1/(2i) = π.
+EXP: reverses the sign. Negative divisor.
+
+Q: What is the derivative of 3x² + x + 7 at x = 4?
+A) 13
+B) 24
+C) 25
+D) 32
+ANS: C
+EXP: f′(x) = 6x + 1; at x = 4: 25.
+
+Q: Area of the ellipse x²/9 + y²/4 = 1 is ________.
+A) 6π
+B) 36π
+C) 9π
+D) 13π
+ANS: A
+EXP: 6π. πab = π × 3 × 2.
+
+Q: The multiplicative inverse of 1 + i is ________.
+A) (1 − i)/2
+B) (1 + i)/2
+C) −1 − i
+D) 1 − i
+ANS: A
+EXP: (1 − i)/2. z̄/|z|².
+
+Q: If AB = O, then ________.
+A) B = O
+B) A = O
+C) A or B need not be O
+D) both are O
+ANS: C
+EXP: A or B need not be O. Matrices have zero divisors.
+
+Q: The equation x^3 - 6x^2 + kx - 6 = 0 has three real roots in arithmetic progression. What is k?
+A) 9
+B) 11
+C) 12
+D) 13
+ANS: B
+EXP: Let the roots be m - d, m, m + d. Their sum 3m = 6 gives m = 2, so x = 2 is a root: 8 - 24 + 2k - 6 = 0, giving k = 11. Check: x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3).
+
+Q: Which quadratic equation has roots 5 and -3?
+A) x² − 2x − 15 = 0
+B) x² + 2x − 15 = 0
+C) x² + 2x + 15 = 0
+D) x² − 2x + 15 = 0
+ANS: A
+EXP: Sum of roots = 2 and product = -15, so the equation is x² − 2x − 15 = 0.
+
+Q: What is the value of tan 45° + sec 60° − cos 0°?
+A) 0
+B) 1
+C) 2
+D) 3
+ANS: C
+EXP: tan 45° = 1, sec 60° = 2 and cos 0° = 1, so the value is 1 + 2 − 1 = 2.
+
+Q: Number of terms in (x + y)¹⁰ + (x − y)¹⁰ after simplifying is ________.
+A) 5
+B) 6
+C) 11
+D) 22
+ANS: B
+EXP: 6. Odd terms cancel.
+
+Q: A card is drawn from a well-shuffled pack of 52. What is the probability that it is a heart?
+A) 1/4
+B) 7/12
+C) 1/2
+D) 7/26
+ANS: A
+EXP: 13 favourable cards out of 52: 1/4.
+
+Q: Latus rectum of x²/9 + y²/4 = 1 is ________.
+A) 8
+B) 8/3
+C) 9/2
+D) 4/3
+ANS: B
+EXP: 8/3. 2b²/a = 8/3.
+
+Q: Direction cosines satisfy ________.
+A) l + m + n = 1
+B) l² + m² + n² = 0
+C) lmn = 1
+D) l² + m² + n² = 1
+ANS: D
+EXP: l² + m² + n² = 1. Standard.
+
+Q: Derivative of a constant is ________.
+A) x
+B) the constant
+C) 0
+D) 1
+ANS: C
+EXP: 0. No change.
+
+Q: Number of elements in a 4 × 3 matrix is ________.
+A) 3
+B) 4
+C) 7
+D) 12
+ANS: D
+EXP: 12. 4 × 3.
+
+Q: Direction cosines of the x-axis are ________.
+A) 0, 0, 1
+B) 0, 1, 0
+C) 1, 1, 1
+D) 1, 0, 0
+ANS: D
+EXP: 1, 0, 0. Angles 0°, 90°, 90°.
+
+Q: tan⁻¹x + cot⁻¹x equals ________.
+A) 0
+B) π
+C) 1
+D) π/2
+ANS: D
+EXP: π/2. Standard identity.
+
+Q: The curved surface area of a cylinder is 880 cm² and its radius is 7 cm. Find its volume. (π = 22/7)
+A) 2,860 cm³
+B) 3,080 cm³
+C) 3,250 cm³
+D) 3,520 cm³
+ANS: B
+EXP: 2πrh = 880 → 2 × 22/7 × 7 × h = 880 → 44h = 880 → h = 20. Volume = 22/7 × 49 × 20 = 3,080 cm³.
+
+Q: If A is a 3 × 3 matrix with |A| = 4, then |2A| equals:
+A) 8
+B) 16
+C) 32
+D) 64
+ANS: C
+EXP: |kA| = kⁿ|A| for an n × n matrix: 2³ × 4 = 32.
+
+Q: Probability can be ________.
+A) negative
+B) any number
+C) greater than 1
+D) between 0 and 1
+ANS: D
+EXP: between 0 and 1. Axiom.
+
+Q: If A ⊆ B, then A ∪ B is ________.
+A) ∅
+B) B
+C) A ∩ B
+D) A
+ANS: B
+EXP: B. B already contains A.
+
+Q: A relation is any subset of ________.
+A) A ∩ B
+B) A − B
+C) A × B
+D) A ∪ B
+ANS: C
+EXP: A × B. Definition.
+
+Q: Distance of (2, 3, 6) from the origin is ________.
+A) 49
+B) √13
+C) 7
+D) 11
+ANS: C
+EXP: 7. √49.
+
+Q: If 2 sin²θ + 3 cos θ = 3 and 0° < θ < 90°, what is the value of θ?
+A) 30°
+B) 45°
+C) 60°
+D) 75°
+ANS: C
+EXP: Write sin²θ = 1 − cos²θ: 2 − 2cos²θ + 3cos θ = 3, so 2cos²θ − 3cos θ + 1 = 0, i.e. (2cos θ − 1)(cos θ − 1) = 0. cos θ = 1 gives θ = 0°, which is excluded, so cos θ = 1/2 and θ = 60°.
+
+Q: Period of tan x is ________.
+A) 2π
+B) π
+C) π/2
+D) 4π
+ANS: B
+EXP: π. Repeats every π.
+
+Q: Range of 4, 9, 2, 15, 7 is ________.
+A) 7
+B) 11
+C) 13
+D) 15
+ANS: C
+EXP: 13. 15 − 2.
+
+Q: What is each interior angle of a regular polygon with 10 sides?
+A) 36°
+B) 144°
+C) 154°
+D) 1440°
+ANS: B
+EXP: Each interior angle = (n − 2) × 180° ÷ n = 144°.
+
+Q: If Z has the same maximum at two corners, then ________.
+A) only those corners are optimal
+B) Z is zero
+C) every point on the edge joining them is optimal
+D) there is no maximum
+ANS: C
+EXP: every point on the edge joining them is optimal. Multiple optima.
+
+Q: Find the unit digit of 8^148 + 19^31.
+A) 2
+B) 5
+C) 7
+D) 9
+ANS: B
+EXP: Unit digits repeat in cycles. 8^148 ends in 6 and 19^31 ends in 9. The sum ends in 5.
+
+Q: σ² = Σx²/n − ________.
+A) x̄²
+B) Σx
+C) n
+D) x̄
+ANS: A
+EXP: x̄². Shortcut formula.
+
+Q: A is a 2 × 2 matrix with det A = 3. What is det(2A)?
+A) 6
+B) 9
+C) 12
+D) 24
+ANS: C
+EXP: For an n × n matrix, det(kA) = kⁿ det A. Here n = 2, so det(2A) = 4 × 3 = 12.
+
+Q: Chords through 8 points on a circle:
+A) 16
+B) 28
+C) 56
+D) 64
+ANS: B
+EXP: 28. ⁸C₂.
+
+Q: The locus of z satisfying |z − 1| = |z + 1| in the complex plane is:
+A) a circle of radius 1
+B) the imaginary axis
+C) the real axis
+D) the line y = x
+ANS: B
+EXP: z is equidistant from 1 and −1, so it lies on their perpendicular bisector, x = 0.
+
+Q: d/dx (1/x) is ________.
+A) −1/x
+B) 1/x²
+C) −1/x²
+D) log x
+ANS: C
+EXP: −1/x². x⁻¹.
+
+Q: Number of subsets of {a, b, c} is ________.
+A) 3
+B) 6
+C) 8
+D) 9
+ANS: C
+EXP: 8. 2³.
+
+Q: What is lim (x→0) sin(4x)/x?
+A) 0
+B) 1
+C) 1/4
+D) 4
+ANS: D
+EXP: sin(4x)/x = 4 × sin(4x)/(4x) → 4 × 1 = 4.
+
+Q: What is the nature of the roots of x² + 4x + 4 = 0?
+A) Rational and negative only
+B) Not real (complex)
+C) Real and equal
+D) Real and distinct
+ANS: C
+EXP: Discriminant b² − 4ac = 0.
+
+Q: The waiting time for a bus is exponentially distributed with rate 0.5 per minute. Given that a passenger has already waited 2 minutes, what is the probability that the wait exceeds 4 minutes in total?
+A) 1 − e^(−1) ≈ 0.632
+B) e^(−2) ≈ 0.135
+C) e^(−1) ≈ 0.368
+D) e^(−0.5) ≈ 0.607
+ANS: C
+EXP: By the memoryless property, P(X > 4 | X > 2) = P(X > 2) = e^(−0.5 × 2) = e^(−1) ≈ 0.368.
+
+Q: In a moderately skewed distribution the mean is 34 and the median is 30. Using the empirical relation, what is the mode?
+A) 18
+B) 22
+C) 26
+D) 38
+ANS: B
+EXP: Mode = 3 × median − 2 × mean = 90 − 68 = 22.
+
+Q: What is each interior angle of a regular polygon with 6 sides?
+A) 60°
+B) 120°
+C) 130°
+D) 720°
+ANS: B
+EXP: Each interior angle = (n − 2) × 180° ÷ n = 120°.
+
+Q: X takes 0, 1, 2 with probabilities 1/4, 1/2, 1/4. E(X) is ________.
+A) 2
+B) 3/4
+C) 1/2
+D) 1
+ANS: D
+EXP: 1. 0 + 1/2 + 1/2.
+
+Q: What is the radius of the circle x² + y² + 2x − 10y + 17 = 0?
+A) 3
+B) 4
+C) 9
+D) 26
+ANS: A
+EXP: Centre (-1, 5); r² = -1² + 5² − (17) = 9, so r = 3.
+
+Q: Inverse of f(x) = (x − 3)/2 is ________.
+A) 2x − 3
+B) (x + 3)/2
+C) (x − 2)/3
+D) 2x + 3
+ANS: D
+EXP: 2x + 3. y = (x − 3)/2 ⇒ x = 2y + 3.
+
+Q: (101)² by the binomial theorem is ________.
+A) 10001
+B) 10101
+C) 10200
+D) 10201
+ANS: D
+EXP: 10201. 10000 + 200 + 1.
+
+Q: Bag A contains 3 red and 2 black balls; bag B contains 2 red and 3 black balls. A bag is chosen at random and a ball drawn from it is red. What is the probability that it came from bag A?
+A) 3/10
+B) 1/2
+C) 3/5
+D) 2/5
+ANS: C
+EXP: By Bayes' theorem P(A | red) = (½ × 3/5)/(½ × 3/5 + ½ × 2/5) = (3/10)/(5/10) = 3/5.
+
+Q: The sum of the first n terms of an AP is 2n² + 5n. What is its 10th term?
+A) 41
+B) 43
+C) 45
+D) 47
+ANS: B
+EXP: T₁₀ = S₁₀ − S₉ = (200 + 50) − (162 + 45) = 250 − 207 = 43.
+
+Q: How many three-digit numbers leave a remainder of 2 when divided by 5 and a remainder of 3 when divided by 7?
+A) 25
+B) 26
+C) 27
+D) 28
+ANS: B
+EXP: The smallest positive number with both remainders is 17 (17 = 3 x 5 + 2 = 2 x 7 + 3). All such numbers are 17 + 35k. Three-digit ones: 17 + 35k >= 100 gives k >= 3 (122), and 17 + 35k <= 999 gives k <= 28 (997). So k = 3 to 28: 26 numbers.
+
+Q: For 3x² − 10x + 3 = 0, what is the sum of the squares of the roots?
+A) 1
+B) 100/9
+C) 82/9
+D) 101/9
+ANS: C
+EXP: α² + β² = (α + β)² − 2αβ = (10/3)² − 2(1) = 82/9.
+
+Q: If tan θ = 6/2, what is sin θ (θ acute)?
+A) 6/√40
+B) 6/2
+C) 6/8
+D) 2/√40
+ANS: A
+EXP: Hypotenuse = √(6² + 2²) = √40; sin θ = 6/√40.
+
+Q: For x²/25 + y²/16 = 1, c is ________.
+A) 3
+B) 4
+C) 5
+D) 41
+ANS: A
+EXP: 3. c² = 25 − 16.
+
+Q: If f(x) = x + 1 and g(x) = 2x, then (g ∘ f)(3) is ________.
+A) 6
+B) 7
+C) 8
+D) 9
+ANS: C
+EXP: 8. f(3) = 4, g(4) = 8.
+
+Q: f(x) = x³ is increasing on ________.
+A) nowhere
+B) ℝ
+C) (0, ∞) only
+D) (−∞, 0) only
+ANS: B
+EXP: ℝ. f′ = 3x² ≥ 0.
 
 Q: Probability of two sixes in two throws of a die is ________.
 A) 1/36
@@ -728,37 +640,29 @@ D) 1/12
 ANS: A
 EXP: 1/36. Independent: 1/6 × 1/6.
 
-Q: A is a 3 × 3 matrix with |A| = 3. Find |adj A|.
-A) 3
-B) 1/3
-C) 27
-D) 9
-ANS: D
-EXP: |adj A| = |A|ⁿ⁻¹ = 3² = 9.
-
-Q: cos(π + x) equals ________.
-A) sin x
-B) −sin x
-C) −cos x
-D) cos x
+Q: Coefficients of (a + b)⁴ are ________.
+A) 1, 4, 4, 1
+B) 1, 5, 10, 10, 5, 1
+C) 1, 4, 6, 4, 1
+D) 1, 3, 3, 1
 ANS: C
-EXP: −cos x. Quadrant III.
+EXP: 1, 4, 6, 4, 1. Pascal’s row 4.
 
-Q: If the curve is below the x-axis, the definite integral is ________.
-A) positive
-B) undefined
-C) negative
-D) zero
+Q: Integrating factor of dy/dx + y/x = x² is ________.
+A) 1/x
+B) log x
+C) x
+D) eˣ
 ANS: C
-EXP: negative. Take the absolute value for area.
+EXP: x. e^(log x).
 
-Q: d/dx (log(cos x)) is ________.
-A) 1/cos x
-B) tan x
-C) cot x
-D) −tan x
-ANS: D
-EXP: −tan x. (−sin x)/cos x.
+Q: A point is 13 cm from the centre of a circle of radius 5 cm. What is the length of the tangent from the point to the circle?
+A) 8 cm
+B) 10 cm
+C) 12 cm
+D) 14 cm
+ANS: C
+EXP: The radius meets the tangent at 90°. Tangent² = 13² − 5² = 169 − 25 = 144. Tangent = 12 cm.
 
 Q: If A(1, 2, 3) and B(4, 6, 3), then AB is ________.
 A) 3î + 4ĵ
@@ -768,34 +672,130 @@ D) 3î + 4ĵ + 3k̂
 ANS: A
 EXP: 3î + 4ĵ. B − A.
 
-Q: The series Σ 1/n^3 (n = 1 to ∞) is:
-A) convergent
-B) oscillatory
-C) divergent
-D) convergent only for even n
+Q: (1 + i)² equals ________.
+A) 1 + i²
+B) 2
+C) 0
+D) 2i
+ANS: D
+EXP: 2i. 1 + 2i + i².
+
+Q: If the curve is below the x-axis, the definite integral is ________.
+A) positive
+B) negative
+C) undefined
+D) zero
+ANS: B
+EXP: negative. Take the absolute value for area.
+
+Q: What is the modulus of the complex number 3 + 4i?
+A) 1
+B) 5
+C) 7
+D) 25
+ANS: B
+EXP: |3 + 4i| = √(9 + 16) = 5.
+
+Q: ∫₀^π sin x dx equals ________.
+A) 2
+B) π
+C) 0
+D) 1
 ANS: A
-EXP: The p-series converges iff p > 1; here p = 3.
+EXP: 2. [−cos x]₀^π = 1 + 1.
+
+Q: Maximise Z = 3x + 2y at corners (0,0), (0,4), (1,3), (2,0). Maximum is ________.
+A) 6
+B) 8
+C) 9
+D) 12
+ANS: C
+EXP: 9. At (1, 3).
+
+Q: ⁵P₂ equals ________.
+A) 10
+B) 20
+C) 25
+D) 60
+ANS: B
+EXP: 20. 5 × 4.
+
+Q: What is the total surface area of a cuboid 12 cm long, 8 cm wide and 6 cm high?
+A) 216 cm²
+B) 240 cm²
+C) 432 cm²
+D) 576 cm²
+ANS: C
+EXP: Surface area = 2(lb + bh + hl) = 2(96 + 48 + 72) = 432 cm².
+
+Q: A bag has 4 red and 6 blue balls. Two balls are drawn at random without replacement. What is the probability that both are red?
+A) 1/3
+B) 2/5
+C) 2/15
+D) 4/25
+ANS: C
+EXP: P = 4C2 ÷ 10C2 = 6/45 = 2/15.
+
+Q: Sum of the first n odd numbers is ________.
+A) 2n
+B) n²
+C) n(n + 1)
+D) n²/2
+ANS: B
+EXP: n². 1 + 3 + 5 + …
+
+Q: “At most 5” means ________.
+A) < 5
+B) ≤ 5
+C) > 5
+D) ≥ 5
+ANS: B
+EXP: ≤ 5. Not more than 5.
+
+Q: If n(A) = 3 and n(B) = 4, n(A × B) is ________.
+A) 7
+B) 12
+C) 64
+D) 81
+ANS: B
+EXP: 12. Product.
+
+Q: Distance of (3, 4, 5) from the z-axis is ________.
+A) √50
+B) 5
+C) 4
+D) 3
+ANS: B
+EXP: 5. √(3² + 4²).
+
+Q: What is the value of the contour integral of 1/(z² + 1) around the circle C: |z − i| = 1, traversed anticlockwise?
+A) 0
+B) πi
+C) 2π
+D) π
+ANS: D
+EXP: 1/(z² + 1) = 1/[(z − i)(z + i)] has simple poles at z = i and z = −i. Only z = i lies inside C (|−i − i| = 2 > 1). Residue at z = i = 1/(2i). By the residue theorem, the integral = 2πi × 1/(2i) = π.
 
 Q: For ∫x² log x dx by parts, ILATE says take u =
-A) x²
-B) log x
-C) 1
-D) x² log x
-ANS: B
+A) 1
+B) x²
+C) x² log x
+D) log x
+ANS: D
 EXP: log x. L (log) comes before A (algebraic).
 
-Q: Roots of x² + 4 = 0 are ________.
-A) ±2i
-B) ±2
-C) ±4i
-D) 2 ± i
-ANS: A
-EXP: ±2i. x² = −4.
+Q: P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) is ________.
+A) 0.2
+B) 0.7
+C) 0.9
+D) 1.1
+ANS: B
+EXP: 0.7. 0.5 + 0.4 − 0.2.
 
-Q: (1 + i)² equals ________.
+Q: A(adj A) equals ________.
 A) 0
-B) 2
-C) 2i
-D) 1 + i²
+B) I
+C) |A| I
+D) A
 ANS: C
-EXP: 2i. 1 + 2i + i².
+EXP: |A| I. Standard result.

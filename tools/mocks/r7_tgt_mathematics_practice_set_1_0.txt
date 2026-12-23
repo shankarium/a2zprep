@@ -1,140 +1,36 @@
 # TGT Mathematics Practice Set 1: Mathematics (100)
 
-Q: If the roots of the equation x² − px + q = 0 are in the ratio 2 : 3, then which relation holds?
-A) 5p² = 6q
-B) 25p² = 6q
-C) 6q² = 25p
-D) 6p² = 25q
-ANS: D
-EXP: Let the roots be 2k and 3k. Sum: 5k = p, so k = p/5. Product: 6k² = q, so 6p²/25 = q, which gives 6p² = 25q.
-
-Q: If y = 5x − 2, the rate of change of y with x is ________.
-A) −2
-B) 0
-C) 3
-D) 5
-ANS: D
-EXP: 5. Constant slope.
-
-Q: The roots of x² − 5x + k = 0 differ by 3. What is the value of k?
-A) −4
-B) 2
-C) 4
-D) 6
+Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
+A) not defined
+B) 4 × 2
+C) 2 × 4
+D) 3 × 3
 ANS: C
-EXP: If the roots are α and β, then α + β = 5 and αβ = k. (α − β)² = (α + β)² − 4αβ = 25 − 4k = 9, so k = 4. Check: roots 4 and 1 differ by 3.
+EXP: 2 × 4. Outer numbers.
+
+Q: Which of the following functions of z = x + iy is analytic at every point of the complex plane?
+A) sin z
+B) z̄ (the conjugate of z)
+C) Re(z)
+D) |z|²
+ANS: A
+EXP: sin z is an entire function. The other three fail the Cauchy–Riemann equations everywhere except possibly at isolated points, so they are not analytic anywhere.
+
+Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
+A) 4
+B) 12
+C) 16
+D) 64
+ANS: C
+EXP: 16. |A|ⁿ⁻¹ = 4².
 
 Q: If tan θ = 3/4 and θ is acute, what is sin θ?
 A) 5/3
-B) 4/5
-C) 3/5
+B) 3/5
+C) 4/5
 D) 3/4
-ANS: C
+ANS: B
 EXP: Opposite 3, adjacent 4, hypotenuse 5: sin θ = 3/5.
-
-Q: sin⁻¹x + cos⁻¹x equals ________.
-A) π/4
-B) 0
-C) π/2
-D) π
-ANS: C
-EXP: π/2. Standard identity.
-
-Q: How many positive divisors of 7,200 are perfect squares?
-A) 8
-B) 12
-C) 18
-D) 24
-ANS: B
-EXP: 7,200 = 2⁵ × 3² × 5². A divisor is a perfect square when every exponent is even: the power of 2 can be 0, 2 or 4 (3 ways), of 3 can be 0 or 2 (2 ways), of 5 can be 0 or 2 (2 ways). Number = 3 × 2 × 2 = 12.
-
-Q: (2 + 3i) + (4 − i) is ________.
-A) 2 + 2i
-B) 8 − 3i
-C) 6 + 2i
-D) 6 + 4i
-ANS: C
-EXP: 6 + 2i. Add parts.
-
-Q: A committee of 3 men and 2 women is to be chosen from 6 men and 5 women. In how many ways can it be formed if one particular man must be on it?
-A) 60
-B) 100
-C) 150
-D) 200
-ANS: B
-EXP: The particular man is already chosen, so pick 2 more men from the other 5 in C(5,2) = 10 ways and 2 women from 5 in C(5,2) = 10 ways: 10 × 10 = 100.
-
-Q: In how many ways can a committee of 5 be chosen from 12 people?
-A) 792
-B) 924
-C) 1584
-D) 95040
-ANS: A
-EXP: ⁿCᵣ = 12C5 = 792.
-
-Q: Distance of (1, 2, 2) from the origin is ________.
-A) √5
-B) 9
-C) 3
-D) 5
-ANS: C
-EXP: 3. √(1 + 4 + 4).
-
-Q: Which of the following functions of z = x + iy is analytic at every point of the complex plane?
-A) Re(z)
-B) z̄ (the conjugate of z)
-C) |z|²
-D) sin z
-ANS: D
-EXP: sin z is an entire function. The other three fail the Cauchy–Riemann equations everywhere except possibly at isolated points, so they are not analytic anywhere.
-
-Q: Each side of an equilateral triangle is 7 cm. What is its perimeter?
-A) 14 cm
-B) 21 cm
-C) 28 cm
-D) 49 cm
-ANS: B
-EXP: An equilateral triangle has three equal sides, so the perimeter is 3 × 7 = 21 cm.
-
-Q: Area between y = 3 and the x-axis from x = 1 to 5 is ________.
-A) 3
-B) 8
-C) 12
-D) 15
-ANS: C
-EXP: 12. Rectangle 4 × 3.
-
-Q: How many prime numbers are there between 10 and 30?
-A) 5
-B) 6
-C) 7
-D) 8
-ANS: B
-EXP: The primes between 10 and 30 are 11, 13, 17, 19, 23 and 29, which makes 6.
-
-Q: tan(−45°) equals ________.
-A) −1
-B) √3
-C) 0
-D) 1
-ANS: A
-EXP: −1. tan is odd.
-
-Q: A fair die is thrown once. What is the probability of getting a number greater than 4?
-A) 1/6
-B) 1/3
-C) 2/3
-D) 1/2
-ANS: B
-EXP: Numbers greater than 4 are 5 and 6, so there are 2 favourable outcomes out of 6. Probability = 2/6 = 1/3.
-
-Q: The series Σ 1/n^2 (n = 1 to ∞) is:
-A) convergent
-B) convergent only for even n
-C) oscillatory
-D) divergent
-ANS: A
-EXP: The p-series converges iff p > 1; here p = 2.
 
 Q: Sample space of tossing two coins has how many outcomes?
 A) 2
@@ -144,93 +40,45 @@ D) 8
 ANS: C
 EXP: 4. HH, HT, TH, TT.
 
-Q: What is the largest integer n such that 6ⁿ divides 50! ?
-A) 16
-B) 22
-C) 24
-D) 47
+Q: sin⁻¹x + cos⁻¹x equals ________.
+A) π/4
+B) π/2
+C) 0
+D) π
 ANS: B
-EXP: 6 = 2 × 3, so n is the smaller of the powers of 2 and 3 in 50!. Power of 3: [50/3] + [50/9] + [50/27] = 16 + 5 + 1 = 22. Power of 2: 25 + 12 + 6 + 3 + 1 = 47. The smaller is 22.
+EXP: π/2. Standard identity.
 
-Q: How many ordered pairs of integers (x, y) satisfy x² − y² = 60?
-A) 2
-B) 4
-C) 8
-D) 12
+Q: The solution of a system of inequalities in two variables is ________.
+A) empty always
+B) the boundary lines
+C) the overlap of the shaded regions
+D) one point always
 ANS: C
-EXP: (x − y)(x + y) = 60. Since x − y and x + y differ by 2y, they have the same parity; their product 60 is even, so both must be even. The even factor pairs of 60 are (2, 30), (6, 10), (10, 6), (30, 2) and the same with both negative: 8 pairs. Each gives one integer solution: (±16, ±14) and (±8, ±2) in all sign combinations, i.e. 8 ordered pairs.
+EXP: the overlap of the shaded regions. All conditions together.
 
-Q: Determinant of the 3 × 3 identity matrix is ________.
-A) 0
-B) 1
-C) 3
-D) 9
-ANS: B
-EXP: 1. Product of diagonal.
+Q: d/dx (e^(3x)) is ________.
+A) 3xe^(3x − 1)
+B) e^(3x)/3
+C) 3e^(3x)
+D) e^(3x)
+ANS: C
+EXP: 3e^(3x). Chain rule.
 
 Q: Sum to infinity of 1 + 1/2 + 1/4 + … is ________.
 A) 3/2
-B) ∞
+B) 1
 C) 2
-D) 1
+D) ∞
 ANS: C
 EXP: 2. 1/(1 − 1/2).
 
-Q: Common ratio of 2, 6, 18, … is ________.
-A) 2
-B) 3
-C) 1/3
-D) 4
-ANS: B
-EXP: 3. 6/2.
-
-Q: Two sets with the same mean but different σ differ in ________.
-A) total
-B) spread
-C) centre
-D) size
-ANS: B
-EXP: spread. σ measures spread.
-
-Q: What is the unit digit of 13^23?
-A) 1
-B) 3
-C) 7
-D) 9
+Q: The roots of x² − 5x + k = 0 differ by 3. What is the value of k?
+A) −4
+B) 2
+C) 4
+D) 6
 ANS: C
-EXP: Unit digits of powers of 13 repeat in a cycle of 4; 23 mod 4 = 3, giving unit digit 7.
-
-Q: The 10th term of the AP 3, 7, 11, ... is:
-A) 35
-B) 39
-C) 43
-D) 47
-ANS: B
-EXP: a10 = a + 9d = 3 + 9×4 = 39.
-
-Q: A 10 m long ladder leans against a vertical wall and makes an angle of 60° with the ground. How high up the wall does the ladder reach?
-A) 20 m
-B) 5√3 m
-C) 10√3 m
-D) 5 m
-ANS: B
-EXP: The ladder is the hypotenuse. Height = 10 × sin 60° = 10 × (√3/2) = 5√3 m (about 8.66 m).
-
-Q: A point in the xz-plane has ________.
-A) y = 0
-B) x = z
-C) z = 0
-D) x = 0
-ANS: A
-EXP: y = 0. Lies in that plane.
-
-Q: Radius of that circle is ________.
-A) √3
-B) 16
-C) 3
-D) 4
-ANS: D
-EXP: 4. √(4 + 9 + 3).
+EXP: If the roots are α and β, then α + β = 5 and αβ = k. (α − β)² = (α + β)² − 4αβ = 25 − 4k = 9, so k = 4. Check: roots 4 and 1 differ by 3.
 
 Q: In how many ways can the letters of the word MANAGER be arranged so that all the vowels come together?
 A) 240
@@ -240,77 +88,45 @@ D) 1440
 ANS: B
 EXP: MANAGER has 7 letters: M, A, N, A, G, E, R, with A repeated. Vowels A, A, E form one block. Units to arrange: M, N, G, R and the block = 5 units, in 5! = 120 ways. Inside the block, A, A, E can be arranged in 3!/2! = 3 ways. Total = 120 × 3 = 360.
 
-Q: The solution of a system of inequalities in two variables is ________.
-A) the boundary lines
-B) one point always
-C) empty always
-D) the overlap of the shaded regions
-ANS: D
-EXP: the overlap of the shaded regions. All conditions together.
-
-Q: Shortest distance formula uses ________.
-A) a₁ × a₂
-B) |a₁ − a₂|
-C) b₁ · b₂
-D) (b₁ × b₂) · (a₂ − a₁)
-ANS: D
-EXP: (b₁ × b₂) · (a₂ − a₁). Projection on the common perpendicular.
-
-Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
-A) 2.0%
-B) 3.9%
-C) 4.0%
-D) 5.0%
-ANS: B
-EXP: Flagged and confirmed risky=0.05×0.40=0.02. Unflagged and later risky=0.95×0.02=0.019. Total=0.039=3.9%. Watch out: Add mutually exclusive flagged and unflagged pathways.
-
-Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
-A) not defined
-B) 4 × 2
-C) 2 × 4
-D) 3 × 3
-ANS: C
-EXP: 2 × 4. Outer numbers.
-
-Q: What is the median of the data 12, 7, 15, 9, 21, 10, 18, 4?
-A) 10
-B) 10.5
-C) 11
+Q: How many ordered pairs of integers (x, y) satisfy x² − y² = 60?
+A) 2
+B) 4
+C) 8
 D) 12
 ANS: C
-EXP: In order: 4, 7, 9, 10, 12, 15, 18, 21. With 8 values the median is the mean of the 4th and 5th: (10 + 12)/2 = 11.
+EXP: (x − y)(x + y) = 60. Since x − y and x + y differ by 2y, they have the same parity; their product 60 is even, so both must be even. The even factor pairs of 60 are (2, 30), (6, 10), (10, 6), (30, 2) and the same with both negative: 8 pairs. Each gives one integer solution: (±16, ±14) and (±8, ±2) in all sign combinations, i.e. 8 ordered pairs.
 
-Q: Number of relations from a 2-set to a 3-set is ________.
-A) 6
-B) 8
-C) 32
-D) 64
-ANS: D
-EXP: 64. 2⁶.
-
-Q: The remainder when 7¹⁰³ is divided by 25 is:
-A) 1
-B) 7
-C) 18
-D) 24
+Q: How many factors does 120 have?
+A) 3
+B) 14
+C) 16
+D) 18
 ANS: C
-EXP: 7² = 49 = 50 − 1, so 7² ≡ −1 (mod 25) and 7⁴ ≡ 1. Since 103 = 4 × 25 + 3, 7¹⁰³ ≡ 7³ = 343 = 13 × 25 + 18, so the remainder is 18.
+EXP: 120 = 2^3 × 3^1 × 5^1. Number of factors = (3+1)(1+1)(1+1) = 16.
 
-Q: How many integers x satisfy |x − 2| + |x + 3| ≤ 9 ?
-A) 8
-B) 9
-C) 10
-D) 11
-ANS: C
-EXP: For −3 ≤ x ≤ 2 the expression equals 5, so all 6 integers −3 to 2 work. For x > 2 it equals 2x + 1 ≤ 9, so x ≤ 4: x = 3, 4. For x < −3 it equals −2x − 1 ≤ 9, so x ≥ −5: x = −5, −4. Total 6 + 2 + 2 = 10.
-
-Q: Eccentricity of a hyperbola is ________.
-A) less than 1
+Q: Determinant of the 3 × 3 identity matrix is ________.
+A) 0
 B) 1
-C) 0
-D) greater than 1
+C) 3
+D) 9
+ANS: B
+EXP: 1. Product of diagonal.
+
+Q: If y = 5x − 2, the rate of change of y with x is ________.
+A) −2
+B) 0
+C) 3
+D) 5
 ANS: D
-EXP: greater than 1. e = c/a > 1.
+EXP: 5. Constant slope.
+
+Q: Roots of x² + x + 1 = 0 are ________.
+A) (1 ± i√3)/2
+B) −1 ± i
+C) ±i
+D) (−1 ± i√3)/2
+ANS: D
+EXP: (−1 ± i√3)/2. D = −3.
 
 Q: What is the population variance of the data 2, 4, 6, 8?
 A) 4
@@ -320,93 +136,117 @@ D) 20
 ANS: B
 EXP: Mean = 5. Squared deviations: 9, 1, 1, 9 = 20. Population variance = 20/4 = 5.
 
-Q: The radius of a cylinder is increased by 20% while its height is unchanged. By what percentage does its volume increase?
-A) 20%
-B) 40%
-C) 44%
-D) 72.8%
-ANS: C
-EXP: V ∝ r²h: 1.2² = 1.44, a 44% increase.
-
-Q: A bag has 5 red and 3 blue balls. Two balls are drawn together at random. What is the probability that one is red and the other blue?
-A) 13/28
-B) 15/28
-C) 15/56
-D) 3/8
+Q: The 10th term of the AP 3, 7, 11, ... is:
+A) 35
+B) 39
+C) 43
+D) 47
 ANS: B
-EXP: Total ways = 8C2 = 28. Favourable ways = 5 × 3 = 15. Probability = 15/28.
+EXP: a10 = a + 9d = 3 + 9×4 = 39.
 
-Q: ∫eˣ(sin x + cos x) dx is ________.
-A) −eˣ cos x + C
-B) eˣ sin x + C
-C) eˣ(sin x − cos x) + C
-D) eˣ cos x + C
-ANS: B
-EXP: eˣ sin x + C. ∫eˣ[f + f′] = eˣf.
-
-Q: R = {(1, 2), (2, 1)} on {1, 2} is ________.
-A) an equivalence relation
-B) symmetric but not reflexive
-C) transitive
-D) reflexive
-ANS: B
-EXP: symmetric but not reflexive. (1, 1) is missing, so it is not reflexive (nor transitive).
-
-Q: A fair coin is tossed 10 times. What is the probability of getting exactly 4 heads?
-A) 2/5
-B) 1/16
-C) 211/1024
-D) 105/512
-ANS: D
-EXP: P = ⁿCₖ/2ⁿ = 210/1024 = 105/512.
-
-Q: Maximise Z = 5x + 3y at corners (0,0), (4,0), (0,5), (2,3). Maximum is ________.
-A) 15
-B) 19
-C) 20
-D) 25
-ANS: C
-EXP: 20. 5×4 = 20; 5×2 + 9 = 19; 15.
-
-Q: What is the sum of the binomial coefficients in (1 + x)^5?
-A) 16
+Q: In how many ways can 5 people be seated around a round table?
+A) 24
 B) 25
-C) 31
-D) 32
-ANS: D
-EXP: Put x = 1: sum = 2^5 = 32.
-
-Q: Using a suitable identity, find the value of 103 × 97.
-A) 9,909
-B) 9,991
-C) 9,999
-D) 10,009
-ANS: B
-EXP: 103 × 97 = (100 + 3)(100 − 3) = 100² − 3² = 10,000 − 9 = 9,991, using (a + b)(a − b) = a² − b².
-
-Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
-A) 5/36
-B) 25/216
-C) 1/9
-D) 1/8
-ANS: D
-EXP: Count ordered triples (a, b, c), each 1 to 6, with a + b + c = 10. Solutions of a + b + c = 10 with each at least 1: C(9, 2) = 36. Remove those where one die would need 7 or more: writing that die as 6 + a', we need a' + b + c = 4 with each at least 1, which has C(3, 2) = 3 solutions, and any of the 3 dice can be the large one, so 9 are removed (two dice cannot both exceed 6). That leaves 27, so the probability is 27/216 = 1/8.
-
-Q: Mutually exclusive events with non-zero probabilities are ________.
-A) not independent
-B) complementary
-C) always independent
-D) equal
+C) 60
+D) 120
 ANS: A
-EXP: not independent. P(A ∩ B) = 0 ≠ P(A)P(B).
+EXP: Circular arrangements of n people = (n − 1)! = 4! = 24.
 
-Q: The length of a rectangle is increased by 40% and its width is reduced by 10%. What is the change in its area?
-A) 30% decrease
-B) 32% increase
-C) 26% increase
-D) 29% decrease
+Q: The series Σ 1/n^2 (n = 1 to ∞) is:
+A) convergent
+B) oscillatory
+C) divergent
+D) convergent only for even n
+ANS: A
+EXP: The p-series converges iff p > 1; here p = 2.
+
+Q: What is the derivative of 3x² + 1x + 7 at x = 4?
+A) 13
+B) 24
+C) 25
+D) 32
 ANS: C
-EXP: New area = 140/100 × 90/100 = 126% of the old area.
+EXP: f′(x) = 6x + 1; at x = 4: 25.
+
+Q: A committee of 3 men and 2 women is to be chosen from 6 men and 5 women. In how many ways can it be formed if one particular man must be on it?
+A) 60
+B) 100
+C) 150
+D) 200
+ANS: B
+EXP: The particular man is already chosen, so pick 2 more men from the other 5 in C(5,2) = 10 ways and 2 women from 5 in C(5,2) = 10 ways: 10 × 10 = 100.
+
+Q: What is the unit digit of 13^23?
+A) 1
+B) 3
+C) 7
+D) 9
+ANS: C
+EXP: Unit digits of powers of 13 repeat in a cycle of 4; 23 mod 4 = 3, giving unit digit 7.
+
+Q: Shortest distance formula uses ________.
+A) |a₁ − a₂|
+B) (b₁ × b₂) · (a₂ − a₁)
+C) b₁ · b₂
+D) a₁ × a₂
+ANS: B
+EXP: (b₁ × b₂) · (a₂ − a₁). Projection on the common perpendicular.
+
+Q: How many integers x satisfy |x − 2| + |x + 3| ≤ 9 ?
+A) 8
+B) 9
+C) 10
+D) 11
+ANS: C
+EXP: For −3 ≤ x ≤ 2 the expression equals 5, so all 6 integers −3 to 2 work. For x > 2 it equals 2x + 1 ≤ 9, so x ≤ 4: x = 3, 4. For x < −3 it equals −2x − 1 ≤ 9, so x ≥ −5: x = −5, −4. Total 6 + 2 + 2 = 10.
+
+Q: A point in the xz-plane has ________.
+A) x = z
+B) z = 0
+C) x = 0
+D) y = 0
+ANS: D
+EXP: y = 0. Lies in that plane.
+
+Q: Radius of that circle is ________.
+A) 4
+B) √3
+C) 16
+D) 3
+ANS: A
+EXP: 4. √(4 + 9 + 3).
+
+Q: Two circles of radii 9 cm and 4 cm touch each other externally. What is the length of their direct common tangent (between the two points of contact)?
+A) 13 cm
+B) 12 cm
+C) √97 cm
+D) 10 cm
+ANS: B
+EXP: Distance between centres d = 9 + 4 = 13. Direct common tangent = √(d² − (r₁ − r₂)²) = √(169 − 25) = √144 = 12 cm. For circles that touch externally this equals 2√(r₁r₂) = 2√36 = 12.
+
+Q: Area between y = 3 and the x-axis from x = 1 to 5 is ________.
+A) 3
+B) 8
+C) 12
+D) 15
+ANS: C
+EXP: 12. Rectangle 4 × 3.
+
+Q: If m₁ = 2, a perpendicular line has slope ________.
+A) 1/2
+B) −2
+C) −1/2
+D) 2
+ANS: C
+EXP: −1/2. m₁m₂ = −1.
+
+Q: What is the largest integer n such that 6ⁿ divides 50! ?
+A) 16
+B) 22
+C) 24
+D) 47
+ANS: B
+EXP: 6 = 2 × 3, so n is the smaller of the powers of 2 and 3 in 50!. Power of 3: [50/3] + [50/9] + [50/27] = 16 + 5 + 1 = 22. Power of 2: 25 + 12 + 6 + 3 + 1 = 47. The smaller is 22.
 
 Q: The digits of a 2-digit number add up to 11. When the digits are reversed, the new number is 27 more than the original number. What is the original number?
 A) 38
@@ -416,13 +256,133 @@ D) 74
 ANS: B
 EXP: Let the tens digit be a and the ones digit b. Reversing changes the value by 9 × (b − a), so 9(b − a) = 27 and b − a = 3. With a + b = 11: b = 7, a = 4. The number is 47. Check: 74 − 47 = 27.
 
-Q: Arrangements of the letters of BOOK are ________.
-A) 4
-B) 6
-C) 12
-D) 24
+Q: What is the distance between (-2, 3) and (4, -5)?
+A) 10
+B) 11
+C) 14
+D) 20
+ANS: A
+EXP: √((4−-2)² + (-5−3)²) = 10.
+
+Q: A fair die is thrown once. What is the probability of getting a number greater than 4?
+A) 2/3
+B) 1/3
+C) 1/2
+D) 1/6
+ANS: B
+EXP: Numbers greater than 4 are 5 and 6, so there are 2 favourable outcomes out of 6. Probability = 2/6 = 1/3.
+
+Q: n(A) = 20, n(B) = 15, n(A ∩ B) = 5. n(A ∪ B) is ________.
+A) 25
+B) 30
+C) 35
+D) 40
+ANS: B
+EXP: 30. 20 + 15 − 5.
+
+Q: The median of 3, 9, 5, 7, 11, 13 is:
+A) 7
+B) 7.5
+C) 8
+D) 9
 ANS: C
-EXP: 12. 4!/2!.
+EXP: In order: 3, 5, 7, 9, 11, 13. With six values, the median is the average of the 3rd and 4th: (7 + 9)/2 = 8.
+
+Q: What is each interior angle of a regular polygon with 8 sides?
+A) 45°
+B) 135°
+C) 145°
+D) 1080°
+ANS: B
+EXP: Each interior angle = (n − 2) × 180° ÷ n = 135°.
+
+Q: A and B are independent events with P(A) = 0.6 and P(B) = 0.6. What is P(A or B)?
+A) 0.36
+B) 0.64
+C) 0.84
+D) 1.2
+ANS: C
+EXP: P(A or B) = 0.6 + 0.6 − 0.36 = 0.84.
+
+Q: ∫eˣ(sin x + cos x) dx is ________.
+A) −eˣ cos x + C
+B) eˣ(sin x − cos x) + C
+C) eˣ cos x + C
+D) eˣ sin x + C
+ANS: D
+EXP: eˣ sin x + C. ∫eˣ[f + f′] = eˣf.
+
+Q: R = {(1, 2), (2, 1)} on {1, 2} is ________.
+A) symmetric but not reflexive
+B) transitive
+C) reflexive
+D) an equivalence relation
+ANS: A
+EXP: symmetric but not reflexive. (1, 1) is missing, so it is not reflexive (nor transitive).
+
+Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
+A) 2.0%
+B) 3.9%
+C) 4.0%
+D) 5.0%
+ANS: B
+EXP: Flagged and confirmed risky=0.05×0.40=0.02. Unflagged and later risky=0.95×0.02=0.019. Total=0.039=3.9%. Watch out: Add mutually exclusive flagged and unflagged pathways.
+
+Q: Two sets with the same mean but different σ differ in ________.
+A) size
+B) total
+C) spread
+D) centre
+ANS: C
+EXP: spread. σ measures spread.
+
+Q: What is the sum of the binomial coefficients in (1 + x)^5?
+A) 16
+B) 25
+C) 31
+D) 32
+ANS: D
+EXP: Put x = 1: sum = 2^5 = 32.
+
+Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
+A) 1/9
+B) 1/8
+C) 5/36
+D) 25/216
+ANS: B
+EXP: Count ordered triples (a, b, c), each 1 to 6, with a + b + c = 10. Solutions of a + b + c = 10 with each at least 1: C(9, 2) = 36. Remove those where one die would need 7 or more: writing that die as 6 + a', we need a' + b + c = 4 with each at least 1, which has C(3, 2) = 3 solutions, and any of the 3 dice can be the large one, so 9 are removed (two dice cannot both exceed 6). That leaves 27, so the probability is 27/216 = 1/8.
+
+Q: In how many ways can a committee of 5 be chosen from 12 people?
+A) 792
+B) 924
+C) 1584
+D) 95040
+ANS: A
+EXP: ⁿCᵣ = 12C5 = 792.
+
+Q: Mutually exclusive events with non-zero probabilities are ________.
+A) equal
+B) complementary
+C) always independent
+D) not independent
+ANS: D
+EXP: not independent. P(A ∩ B) = 0 ≠ P(A)P(B).
+
+Q: Find the volume of a cylinder of radius 14 cm and height 20 cm. (Use π = 22/7)
+A) 4106 2/3 cm³
+B) 1,760 cm³
+C) 12,320 cm³
+D) 12,430 cm³
+ANS: C
+EXP: Volume = 22/7 × 14² × 20 = 12,320 cm³.
+
+Q: Sum of 3 + 6 + 12 + … to 8 terms is ________.
+A) 381
+B) 765
+C) 768
+D) 1530
+ANS: B
+EXP: 765. 3(2⁸ − 1).
 
 Q: x/2 + y/3 = 1 cuts the y-axis at ________.
 A) 1
@@ -434,19 +394,11 @@ EXP: 3. Intercept form.
 
 Q: Which quadratic equation has roots 2 and 3?
 A) x² + 5x + 6 = 0
-B) x² − 5x + 6 = 0
-C) x² + 5x − 6 = 0
+B) x² + 5x − 6 = 0
+C) x² − 5x + 6 = 0
 D) x² − 5x − 6 = 0
-ANS: B
+ANS: C
 EXP: Sum of roots = 5 and product = 6, so the equation is x² − 5x + 6 = 0.
-
-Q: In how many ways can 5 people be seated around a round table?
-A) 24
-B) 25
-C) 60
-D) 120
-ANS: A
-EXP: Circular arrangements of n people = (n − 1)! = 4! = 24.
 
 Q: If A is a 3 × 3 identity matrix, what is det A?
 A) 0
@@ -457,36 +409,28 @@ ANS: B
 EXP: The determinant of an identity matrix of any size is 1 (the product of its diagonal entries).
 
 Q: lim (x → 0) (1 − cos 2x)/x² equals:
-A) 2
+A) 1
 B) 1/2
-C) 4
-D) 1
-ANS: A
+C) 2
+D) 4
+ANS: C
 EXP: 1 − cos 2x = 2 sin²x, so the limit is 2 (sin x/x)² → 2.
 
-Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
-A) 4
-B) 12
-C) 16
+Q: Number of relations from a 2-set to a 3-set is ________.
+A) 6
+B) 8
+C) 32
 D) 64
-ANS: C
-EXP: 16. |A|ⁿ⁻¹ = 4².
+ANS: D
+EXP: 64. 2⁶.
 
-Q: What is the distance between (-2, 3) and (4, -5)?
-A) 10
-B) 11
-C) 14
-D) 20
-ANS: A
-EXP: √((4−-2)² + (-5−3)²) = 10.
-
-Q: If x − 1/x = 3, then x² + 1/x² = ?
-A) 7
-B) 9
-C) 11
-D) 13
+Q: The circumference of a circle is 88 cm. What is its area? (Take π = 22/7)
+A) 154 cm²
+B) 308 cm²
+C) 616 cm²
+D) 1,232 cm²
 ANS: C
-EXP: Square both sides: x² − 2 + 1/x² = 9 → x² + 1/x² = 11.
+EXP: 2πr = 88 gives r = 14 cm. Area = 22/7 × 14 × 14 = 616 cm².
 
 Q: A cylindrical tin has a radius of 3.5 cm and a height of 12 cm. What is its volume? (Take π = 22/7)
 A) 132 cm³
@@ -496,6 +440,70 @@ D) 462 cm³
 ANS: D
 EXP: Volume = πr²h = 22/7 × 3.5 × 3.5 × 12 = 11 × 3.5 × 12 = 462 cm³.
 
+Q: If the roots of the equation x² − px + q = 0 are in the ratio 2 : 3, then which relation holds?
+A) 6q² = 25p
+B) 5p² = 6q
+C) 6p² = 25q
+D) 25p² = 6q
+ANS: C
+EXP: Let the roots be 2k and 3k. Sum: 5k = p, so k = p/5. Product: 6k² = q, so 6p²/25 = q, which gives 6p² = 25q.
+
+Q: tan(−45°) equals ________.
+A) 1
+B) 0
+C) √3
+D) −1
+ANS: D
+EXP: −1. tan is odd.
+
+Q: Area of the parallelogram on a and b is ________.
+A) ½|a × b|
+B) a · b
+C) |a × b|
+D) |a||b|
+ANS: C
+EXP: |a × b|. Base × height.
+
+Q: Each side of an equilateral triangle is 7 cm. What is its perimeter?
+A) 14 cm
+B) 21 cm
+C) 28 cm
+D) 49 cm
+ANS: B
+EXP: An equilateral triangle has three equal sides, so the perimeter is 3 × 7 = 21 cm.
+
+Q: If x − 1/x = 3, then x² + 1/x² = ?
+A) 7
+B) 9
+C) 11
+D) 13
+ANS: C
+EXP: Square both sides: x² − 2 + 1/x² = 9 → x² + 1/x² = 11.
+
+Q: Maximise Z = 5x + 3y at corners (0,0), (4,0), (0,5), (2,3). Maximum is ________.
+A) 15
+B) 19
+C) 20
+D) 25
+ANS: C
+EXP: 20. 5×4 = 20; 5×2 + 9 = 19; 15.
+
+Q: How many positive divisors of 7,200 are perfect squares?
+A) 8
+B) 12
+C) 18
+D) 24
+ANS: B
+EXP: 7,200 = 2⁵ × 3² × 5². A divisor is a perfect square when every exponent is even: the power of 2 can be 0, 2 or 4 (3 ways), of 3 can be 0 or 2 (2 ways), of 5 can be 0 or 2 (2 ways). Number = 3 × 2 × 2 = 12.
+
+Q: If x + 1/x = 5, where x is non-zero, what is x² + 1/x²?
+A) 21
+B) 23
+C) 25
+D) 27
+ANS: B
+EXP: (x+1/x)² = x² + 2 + 1/x² = 25. Hence x²+1/x² = 23. Watch out: The middle term 2 must be subtracted.
+
 Q: What is the derivative of 4x² + 2x + 4 at x = 1?
 A) 6
 B) 8
@@ -503,46 +511,6 @@ C) 10
 D) 14
 ANS: C
 EXP: f′(x) = 8x + 2; at x = 1: 10.
-
-Q: Area of the parallelogram on a and b is ________.
-A) ½|a × b|
-B) |a × b|
-C) a · b
-D) |a||b|
-ANS: B
-EXP: |a × b|. Base × height.
-
-Q: d/dx (e^(3x)) is ________.
-A) 3xe^(3x − 1)
-B) e^(3x)/3
-C) e^(3x)
-D) 3e^(3x)
-ANS: D
-EXP: 3e^(3x). Chain rule.
-
-Q: What is the length of the tangent drawn from the point (5, 3) to the circle x² + y² − 4x + 2y − 4 = 0?
-A) 6
-B) 2√5
-C) 4
-D) 16
-ANS: C
-EXP: Length = √S₁, where S₁ = 5² + 3² − 4 × 5 + 2 × 3 − 4 = 25 + 9 − 20 + 6 − 4 = 16. So the length is 4.
-
-Q: Two circles of radii 9 cm and 4 cm touch each other externally. What is the length of their direct common tangent (between the two points of contact)?
-A) √97 cm
-B) 12 cm
-C) 10 cm
-D) 13 cm
-ANS: B
-EXP: Distance between centres d = 9 + 4 = 13. Direct common tangent = √(d² − (r₁ − r₂)²) = √(169 − 25) = √144 = 12 cm. For circles that touch externally this equals 2√(r₁r₂) = 2√36 = 12.
-
-Q: Find the value of sin²30° + cos²60° + tan²45°.
-A) 3/2
-B) 2
-C) 1
-D) 5/4
-ANS: A
-EXP: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1. So 1/4 + 1/4 + 1 = 3/2.
 
 Q: A circular park has a radius of 21 m. A path 3.5 m wide runs all around it on the outside. What is the area of the path? (Use π = 22/7)
 A) 385 m²
@@ -569,60 +537,52 @@ ANS: C
 EXP: f′(x) = 8x + 1; at x = 1: 9.
 
 Q: What is the area of the triangle with vertices (1, 2), (4, 6) and (7, -1)?
-A) 18.5 square units
-B) 33 square units
-C) 16.5 square units
-D) 15 square units
-ANS: C
-EXP: Area = (1/2)|x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)| = (1/2)|1(6 + 1) + 4(-1 - 2) + 7(2 - 6)| = (1/2)|7 - 12 - 28| = 33/2 = 16.5.
-
-Q: If x + 1/x = 5, where x is non-zero, what is x² + 1/x²?
-A) 21
-B) 23
-C) 25
-D) 27
+A) 15 square units
+B) 16.5 square units
+C) 33 square units
+D) 18.5 square units
 ANS: B
-EXP: (x+1/x)² = x² + 2 + 1/x² = 25. Hence x²+1/x² = 23. Watch out: The middle term 2 must be subtracted.
+EXP: Area = (1/2)|x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)| = (1/2)|1(6 + 1) + 4(-1 - 2) + 7(2 - 6)| = (1/2)|7 - 12 - 28| = 33/2 = 16.5.
 
 Q: Solution of dy/dx = x is ________.
 A) y = eˣ + C
-B) y = x + C
-C) y = x²/2 + C
-D) y = 2x + C
-ANS: C
+B) y = x²/2 + C
+C) y = 2x + C
+D) y = x + C
+ANS: B
 EXP: y = x²/2 + C. Integrate.
 
-Q: n(A) = 20, n(B) = 15, n(A ∩ B) = 5. n(A ∪ B) is ________.
-A) 25
-B) 30
-C) 35
-D) 40
-ANS: B
-EXP: 30. 20 + 15 − 5.
+Q: The remainder when 7¹⁰³ is divided by 25 is:
+A) 1
+B) 7
+C) 18
+D) 24
+ANS: C
+EXP: 7² = 49 = 50 − 1, so 7² ≡ −1 (mod 25) and 7⁴ ≡ 1. Since 103 = 4 × 25 + 3, 7¹⁰³ ≡ 7³ = 343 = 13 × 25 + 18, so the remainder is 18.
 
-Q: ⁶C₂ equals ________.
-A) 12
-B) 15
-C) 30
-D) 36
-ANS: B
-EXP: 15. 6 × 5/2.
+Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
+A) 0
+B) undefined
+C) 1
+D) 2
+ANS: D
+EXP: 2. x + 1 at x = 1.
 
 Q: For the same sets, A − B is ________.
-A) {4}
-B) {2, 3}
-C) {1, 4}
-D) {1}
-ANS: D
+A) {2, 3}
+B) {1}
+C) {4}
+D) {1, 4}
+ANS: B
 EXP: {1}. In A, not in B.
 
-Q: A matrix with Aᵀ = −A is ________.
-A) symmetric
-B) identity
-C) skew-symmetric
-D) singular always
-ANS: C
-EXP: skew-symmetric. Diagonal entries are 0.
+Q: Distance of (1, 2, 2) from the origin is ________.
+A) 5
+B) 3
+C) 9
+D) √5
+ANS: B
+EXP: 3. √(1 + 4 + 4).
 
 Q: [−2.3] (greatest integer) is ________.
 A) −3
@@ -632,29 +592,29 @@ D) 2
 ANS: A
 EXP: −3. Greatest integer ≤ −2.3.
 
-Q: What is the sum of the first 15 terms of the AP 5, 8, 11, …?
-A) 47
-B) 380
-C) 390
-D) 435
-ANS: C
-EXP: S = n/2 [2a + (n − 1)d] = 15/2 [10 + 14×3] = 390.
+Q: Find the value of sin²30° + cos²60° + tan²45°.
+A) 1
+B) 2
+C) 5/4
+D) 3/2
+ANS: D
+EXP: sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1. So 1/4 + 1/4 + 1 = 3/2.
 
 Q: i² equals ________.
-A) i
+A) −1
 B) −i
-C) −1
-D) 1
-ANS: C
+C) 1
+D) i
+ANS: A
 EXP: −1. Definition.
 
-Q: (AB)⁻¹ equals ________.
-A) B⁻¹A⁻¹
-B) BA
-C) A⁻¹B⁻¹
-D) AB
-ANS: A
-EXP: B⁻¹A⁻¹. Order reverses.
+Q: [[1, 2], [0, 1]] × [[1, 0], [3, 1]] equals ________.
+A) [[1, 0], [0, 1]]
+B) [[4, 2], [3, 1]]
+C) [[1, 2], [3, 1]]
+D) [[7, 2], [3, 1]]
+ANS: D
+EXP: [[7, 2], [3, 1]]. Row·column: 1+6=7, 0+2=2, 0+3=3, 0+1=1.
 
 Q: Mean of 2, 4, 6, 8, 10 is ________.
 A) 5
@@ -665,72 +625,56 @@ ANS: B
 EXP: 6. 30/5.
 
 Q: Range of cos⁻¹x is ________.
-A) [−π/2, π/2]
-B) [0, π]
-C) (0, π)
-D) ℝ
-ANS: B
+A) ℝ
+B) [−π/2, π/2]
+C) [0, π]
+D) (0, π)
+ANS: C
 EXP: [0, π]. Principal range.
 
-Q: If m₁ = 2, a perpendicular line has slope ________.
-A) 2
-B) −1/2
-C) 1/2
-D) −2
-ANS: B
-EXP: −1/2. m₁m₂ = −1.
-
-Q: What is the range of the data 24, 10, 14, 30, 4, 19?
-A) 4
-B) 26
-C) 28
-D) 30
-ANS: B
-EXP: Range = largest − smallest = 30 − 4 = 26.
+Q: P(a sum of 7 with two dice) is ________.
+A) 1/6
+B) 1/36
+C) 1/12
+D) 7/36
+ANS: A
+EXP: 1/6. 6 of 36.
 
 Q: d/dx (x sin x) is ________.
 A) sin x + x cos x
-B) x cos x
-C) cos x
-D) sin x − x cos x
+B) sin x − x cos x
+C) x cos x
+D) cos x
 ANS: A
 EXP: sin x + x cos x. Product rule.
 
-Q: What is the derivative of 3x² + 1x + 7 at x = 4?
-A) 13
-B) 24
-C) 25
-D) 32
+Q: Common ratio of 2, 6, 18, … is ________.
+A) 1/3
+B) 4
+C) 3
+D) 2
 ANS: C
-EXP: f′(x) = 6x + 1; at x = 4: 25.
-
-Q: What is (1 + 1i)(2 − 3i)?
-A) -1 − 1i
-B) 2 − 3i
-C) 5 − 1i
-D) 5 − 5i
-ANS: C
-EXP: (a + bi)(c + di) = (ac − bd) + (ad + bc)i = 5 − 1i.
+EXP: 3. 6/2.
 
 Q: An equivalence relation must be ________.
-A) only symmetric
-B) only transitive
-C) reflexive, symmetric and transitive
+A) only transitive
+B) reflexive, symmetric and transitive
+C) only symmetric
 D) one-one
-ANS: C
+ANS: B
 EXP: reflexive, symmetric and transitive. All three properties.
 
-Q: What is the value of i^77?
-A) 1
-B) −i
-C) i
-D) −1
+Q: A matrix with Aᵀ = −A is ________.
+A) symmetric
+B) identity
+C) skew-symmetric
+D) singular always
 ANS: C
-EXP: Powers of i repeat every 4; 77 leaves remainder 1, so i^77 = i.
+EXP: skew-symmetric. Diagonal entries are 0.
 
 Q: What is the area of an equilateral triangle of side 6 cm?
-A) 18 cm²
-B) 12√3 cm²
+A) 12√3 cm²
+B) 18 cm²
 C) 36√3 cm²
 D) 9√3 cm²
 ANS: D
@@ -744,19 +688,11 @@ D) 8.125 cm
 ANS: C
 EXP: Semi-perimeter s = 21. Area by Heron's formula = √(21 × 8 × 7 × 6) = 84 cm². Inradius r = Area/s = 84/21 = 4 cm. Circumradius R = abc/(4 × Area) = (13 × 14 × 15)/336 = 2730/336 = 8.125 cm. R − r = 4.125 cm.
 
-Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
-A) 2
-B) undefined
+Q: (1 + x)ⁿ with x = −1 gives Σ(−1)ʳ ⁿCᵣ =
+A) 2ⁿ
+B) −1
 C) 0
 D) 1
-ANS: A
-EXP: 2. x + 1 at x = 1.
-
-Q: (1 + x)ⁿ with x = −1 gives Σ(−1)ʳ ⁿCᵣ =
-A) −1
-B) 1
-C) 0
-D) 2ⁿ
 ANS: C
 EXP: 0. (1 − 1)ⁿ.
 
@@ -792,10 +728,74 @@ D) 129
 ANS: B
 EXP: x^2 + 1/x^2 = 3^2 - 2 = 7. x^3 + 1/x^3 = 3^3 - 3 x 3 = 18. Then (x^2 + 1/x^2)(x^3 + 1/x^3) = x^5 + 1/x^5 + x + 1/x, so x^5 + 1/x^5 = 7 x 18 - 3 = 123.
 
-Q: P(a sum of 7 with two dice) is ________.
-A) 1/36
-B) 1/12
-C) 1/6
-D) 7/36
+Q: What is (1 + 1i)(2 − 3i)?
+A) -1 − 1i
+B) 5 − 5i
+C) 5 − 1i
+D) 2 − 3i
 ANS: C
-EXP: 1/6. 6 of 36.
+EXP: (a + bi)(c + di) = (ac − bd) + (ad + bc)i = 5 − 1i.
+
+Q: A fair coin is tossed 10 times. What is the probability of getting exactly 4 heads?
+A) 2/5
+B) 211/1024
+C) 1/16
+D) 105/512
+ANS: D
+EXP: P = ⁿCₖ/2ⁿ = 210/1024 = 105/512.
+
+Q: In how many ways can a committee of 2 be chosen from 7 people?
+A) 21
+B) 35
+C) 42
+D) 43
+ANS: A
+EXP: ⁿCᵣ = 7C2 = 21.
+
+Q: Using a suitable identity, find the value of 103 × 97.
+A) 9,909
+B) 9,991
+C) 9,999
+D) 10,009
+ANS: B
+EXP: 103 × 97 = (100 + 3)(100 − 3) = 100² − 3² = 10,000 − 9 = 9,991, using (a + b)(a − b) = a² − b².
+
+Q: What is the range of the data 7, 17, 15, 22, 23, 13?
+A) 7
+B) 16
+C) 18
+D) 23
+ANS: B
+EXP: Range = largest − smallest = 23 − 7 = 16.
+
+Q: Eccentricity of a hyperbola is ________.
+A) 0
+B) less than 1
+C) 1
+D) greater than 1
+ANS: D
+EXP: greater than 1. e = c/a > 1.
+
+Q: Arrangements of the letters of BOOK are ________.
+A) 4
+B) 6
+C) 12
+D) 24
+ANS: C
+EXP: 12. 4!/2!.
+
+Q: What is the value of i^77?
+A) i
+B) −i
+C) −1
+D) 1
+ANS: A
+EXP: Powers of i repeat every 4; 77 leaves remainder 1, so i^77 = i.
+
+Q: A 10 m long ladder leans against a vertical wall and makes an angle of 60° with the ground. How high up the wall does the ladder reach?
+A) 5√3 m
+B) 5 m
+C) 20 m
+D) 10√3 m
+ANS: A
+EXP: The ladder is the hypotenuse. Height = 10 × sin 60° = 10 × (√3/2) = 5√3 m (about 8.66 m).

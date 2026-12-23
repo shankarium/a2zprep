@@ -1,28 +1,28 @@
 # PSPCL Assistant Lineman Part II Model Paper 1: Electrician and wireman trade (50)
 
-Q: A resistor of 4 Ω is joined to a 24 V supply. What power does it use?
-A) 144 W
-B) 83.14 W
-C) 96 W
-D) 6 W
-ANS: A
-EXP: P = V²/R = 24² ÷ 4 = 144 W.
-
-Q: A resistor of 46 Ω is joined to a 220 V supply. What power does it use?
-A) 4.783 W
-B) 1,052.2 W
-C) 10,120 W
-D) 607.5 W
-ANS: B
-EXP: P = V²/R = 220² ÷ 46 = 1,052.2 W.
+Q: A transformer has 500 primary and 50 secondary turns. With 230 V on the primary, the secondary voltage is
+A) 46 V
+B) 230 V
+C) 23 V
+D) 2,300 V
+ANS: C
+EXP: 230 × 50 ÷ 500.
 
 Q: The electrolyte in a lead-acid battery is
-A) caustic soda
-B) dilute sulphuric acid
-C) common salt solution
+A) common salt solution
+B) caustic soda
+C) dilute sulphuric acid
 D) hydrochloric acid
-ANS: B
+ANS: C
 EXP: Its specific gravity shows the state of charge.
+
+Q: A Zener diode used as a voltage regulator is operated in:
+A) forward bias above the cut-in voltage
+B) forward bias below the cut-in voltage
+C) reverse bias in the breakdown region
+D) reverse bias below the breakdown voltage
+ANS: C
+EXP: In the reverse breakdown region the Zener voltage stays nearly constant over a wide range of current, so it holds the load voltage steady. A series resistor limits the current.
 
 Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
 A) 240 rpm
@@ -32,149 +32,29 @@ D) 3,000 rpm
 ANS: D
 EXP: Ns = 120f ÷ P = 120 × 50 ÷ 2 = 3,000 rpm.
 
-Q: A coil having a resistance of 30 Ω and an inductive reactance of 40 Ω is connected to an AC supply. The power factor of the circuit is:
-A) 0.6 lagging
-B) 0.6 leading
-C) 0.75 lagging
-D) 0.8 lagging
-ANS: A
-EXP: Z = √(30² + 40²) = 50 Ω, so pf = R/Z = 30/50 = 0.6. Current lags voltage in an inductive circuit, so it is 0.6 lagging.
-
-Q: A resistor of 20 Ω is joined to a 230 V supply. What power does it use?
-A) 11.5 W
-B) 2,645 W
-C) 1,527.1 W
-D) 4,600 W
-ANS: B
-EXP: P = V²/R = 230² ÷ 20 = 2,645 W.
-
-Q: The Bureau of Energy Efficiency gives appliances
-A) hallmarks
-B) ISI marks
-C) Agmark
-D) star ratings
-ANS: D
-EXP: More stars mean less energy use.
-
 Q: A meter of 200 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 3 Ω
+A) 666.7 Ω
 B) 466.7 Ω
-C) 666.7 Ω
-D) 866.7 Ω
+C) 866.7 Ω
+D) 3 Ω
 ANS: B
 EXP: R = V/I − Rm = 10 ÷ 0.015 − 200 = 466.7 Ω.
 
-Q: A meter of 200 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 10,200 Ω
-B) 0.2 Ω
-C) 10,000 Ω
-D) 9,800 Ω
-ANS: D
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 200 = 9,800 Ω.
-
-Q: The number of diodes in a full-wave bridge rectifier is:
-A) 1
-B) 2
-C) 4
-D) 6
-ANS: C
-EXP: Two diodes conduct in each half cycle.
-
-Q: A meter of 50 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 616.7 Ω
-B) 0.75 Ω
-C) 666.7 Ω
-D) 716.7 Ω
-ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 50 = 616.7 Ω.
-
-Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 5.93 kW
-B) 3.424 kW
-C) 10.27 kW
-D) 7.907 kW
-ANS: A
-EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
-
-Q: The device that protects equipment from lightning surges is a:
-A) fuse
-B) isolator
-C) surge arrester
-D) relay
-ANS: C
-EXP: It leads the surge to earth.
-
-Q: A 500 W appliance runs 3 hours a day. How many units does it use in 30 days?
-A) 1.5 units
-B) 15 units
-C) 45 units
-D) 450 units
-ANS: C
-EXP: Energy = 500 × 3 × 30 ÷ 1,000 = 45 kWh.
-
-Q: The resistance of a wire is halved if its area is
-A) doubled
-B) unchanged
-C) halved
-D) made four times
-ANS: A
-EXP: R is inversely proportional to area.
-
-Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.35%
-C) 91.95%
-D) 94.05%
-ANS: D
-EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
-
-Q: In a delta-connected balanced load, the line current is
-A) 3 times the phase current
-B) half the phase current
-C) √3 times the phase current
-D) equal to the phase current
-ANS: C
-EXP: Line voltage equals phase voltage in delta.
-
-Q: A 100 W appliance runs 8 hours a day. How many units does it use in 30 days?
-A) 0.8 units
-B) 3 units
-C) 24 units
-D) 240 units
-ANS: C
-EXP: Energy = 100 × 8 × 30 ÷ 1,000 = 24 kWh.
-
-Q: Rubber gloves for electrical work must be
-A) made of cotton
-B) tested and free of holes
-C) used only in winter
-D) wet
+Q: A resistor of 46 Ω is joined to a 220 V supply. What power does it use?
+A) 4.783 W
+B) 1,052.2 W
+C) 10,120 W
+D) 607.5 W
 ANS: B
-EXP: An air test by rolling the cuff shows leaks.
+EXP: P = V²/R = 220² ÷ 46 = 1,052.2 W.
 
-Q: A balanced three-phase load takes 12 A at 440 V (line values) and a power factor of 0.85. What is the power used?
-A) 4.488 kW
-B) 9.145 kW
-C) 13.46 kW
-D) 7.773 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 440 × 12 × 0.85 = 7.773 kW.
-
-Q: Earthing of a metal appliance body protects against
-A) high bills
-B) electric shock from leakage
-C) noise
-D) low voltage
-ANS: B
-EXP: Leakage current flows to earth and blows the fuse.
-
-Q: Which clamp-type meter measures current without opening the circuit?
-A) megger
-B) wattmeter
-C) tong tester
-D) voltmeter
-ANS: C
-EXP: It works like a current transformer.
+Q: In a nuclear reactor the control rods
+A) absorb neutrons
+B) cool the fuel
+C) speed up neutrons
+D) produce steam
+ANS: A
+EXP: Boron and cadmium are used.
 
 Q: What is the combined resistance of 15 Ω and 2 Ω in parallel?
 A) 8.5 Ω
@@ -184,61 +64,37 @@ D) 1.765 Ω
 ANS: D
 EXP: R = 15 × 2 ÷ (15 + 2) = 1.765 Ω.
 
-Q: A sine wave voltage has a peak value of 100 V. What is its RMS value?
-A) 141.4 V
-B) 50 V
-C) 63.7 V
-D) 70.71 V
+Q: Which clamp-type meter measures current without opening the circuit?
+A) wattmeter
+B) voltmeter
+C) megger
+D) tong tester
 ANS: D
-EXP: RMS = peak ÷ √2 = 100 × 0.707 = 70.71 V.
-
-Q: The machine that generates power in a power station is a
-A) transformer
-B) induction motor
-C) DC series motor
-D) synchronous generator
-ANS: D
-EXP: It is also called an alternator.
-
-Q: A megger is used to measure:
-A) very low resistance
-B) current
-C) insulation resistance
-D) frequency
-ANS: C
-EXP: It gives a high test voltage.
-
-Q: A series circuit has a resistance of 8 Ω and an inductive reactance of 15 Ω. What is the impedance?
-A) 5.217 Ω
-B) 7 Ω
-C) 17 Ω
-D) 23 Ω
-ANS: C
-EXP: Z = √(8² + 15²) = 17 Ω.
-
-Q: A resistor of 40 Ω is joined to a 12 V supply. What power does it use?
-A) 0.3 W
-B) 480 W
-C) 2.079 W
-D) 3.6 W
-ANS: D
-EXP: P = V²/R = 12² ÷ 40 = 3.6 W.
-
-Q: A three-phase synchronous motor is by itself:
-A) self-starting
-B) not self-starting
-C) a generator only
-D) a DC machine
-ANS: B
-EXP: Damper windings are used to start it.
+EXP: It works like a current transformer.
 
 Q: An ammeter should have:
-A) very high resistance
+A) a high voltage drop
 B) very low resistance
 C) no coil
-D) a high voltage drop
+D) very high resistance
 ANS: B
 EXP: It is joined in series.
+
+Q: A meter of 50 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 0.75 Ω
+B) 716.7 Ω
+C) 616.7 Ω
+D) 666.7 Ω
+ANS: C
+EXP: R = V/I − Rm = 10 ÷ 0.015 − 50 = 616.7 Ω.
+
+Q: A megger is used to measure:
+A) current
+B) insulation resistance
+C) very low resistance
+D) frequency
+ANS: B
+EXP: It gives a high test voltage.
 
 Q: What is the power factor of a circuit with a resistance of 8 Ω in series with an inductive reactance of 6 Ω?
 A) 0.6
@@ -248,13 +104,189 @@ D) 1.333
 ANS: C
 EXP: cos φ = R ÷ Z = 8 ÷ 10 = 0.8 lagging.
 
-Q: In a string of suspension insulators the disc nearest the conductor has
-A) the same voltage as all others
-B) zero voltage
-C) the highest voltage
-D) the lowest voltage
+Q: Load shedding is done when
+A) frequency is above 60 Hz
+B) supply is more than demand
+C) demand is more than supply
+D) meters are faulty
 ANS: C
-EXP: The string efficiency is below 100% for this reason.
+EXP: It protects the grid from a low frequency.
+
+Q: The resistance of a wire is halved if its area is
+A) halved
+B) doubled
+C) unchanged
+D) made four times
+ANS: B
+EXP: R is inversely proportional to area.
+
+Q: A sine wave voltage has a peak value of 100 V. What is its RMS value?
+A) 70.71 V
+B) 50 V
+C) 141.4 V
+D) 63.7 V
+ANS: A
+EXP: RMS = peak ÷ √2 = 100 × 0.707 = 70.71 V.
+
+Q: Vegetation near overhead lines is trimmed to
+A) raise the voltage
+B) reduce the tariff
+C) prevent earth faults and tripping
+D) give shade
+ANS: C
+EXP: Branches touching a line cause outages.
+
+Q: A 100 W appliance runs 8 hours a day. How many units does it use in 30 days?
+A) 0.8 units
+B) 3 units
+C) 24 units
+D) 240 units
+ANS: C
+EXP: Energy = 100 × 8 × 30 ÷ 1,000 = 24 kWh.
+
+Q: Crimping of a lug is done to
+A) cut a pole
+B) measure voltage
+C) join a cable end to a terminal
+D) test oil
+ANS: C
+EXP: A loose joint heats up.
+
+Q: A balanced three-phase load takes 12 A at 440 V (line values) and a power factor of 0.85. What is the power used?
+A) 7.773 kW
+B) 4.488 kW
+C) 9.145 kW
+D) 13.46 kW
+ANS: A
+EXP: P = √3 V I cos φ = 1.732 × 440 × 12 × 0.85 = 7.773 kW.
+
+Q: A fuse element should have
+A) a low melting point
+B) a very low resistance and high melting point
+C) a high density only
+D) a high melting point
+ANS: A
+EXP: It melts when the current is too high.
+
+Q: The apex body that regulates inter-state transmission tariffs is the
+A) BEE
+B) CEA
+C) NTPC
+D) CERC
+ANS: D
+EXP: State commissions regulate tariffs inside a state.
+
+Q: A PMMC ammeter connected in a circuit carrying pure sinusoidal alternating current of 50 Hz will read:
+A) the peak value
+B) the average value of a half cycle
+C) the RMS value
+D) zero
+ANS: D
+EXP: PMMC deflection depends on the average current. The average of a full sine wave is zero, and the pointer cannot follow 50 Hz, so it reads zero (it may just vibrate).
+
+Q: The device that protects equipment from lightning surges is a:
+A) isolator
+B) relay
+C) surge arrester
+D) fuse
+ANS: C
+EXP: It leads the surge to earth.
+
+Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
+A) 7.907 kW
+B) 5.93 kW
+C) 10.27 kW
+D) 3.424 kW
+ANS: B
+EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
+
+Q: A solar cell converts light directly into
+A) steam
+B) heat only
+C) DC electricity
+D) AC electricity
+ANS: C
+EXP: An inverter changes DC to AC.
+
+Q: The number of diodes in a full-wave bridge rectifier is:
+A) 1
+B) 2
+C) 4
+D) 6
+ANS: C
+EXP: Two diodes conduct in each half cycle.
+
+Q: A meter of 200 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 10,200 Ω
+B) 0.2 Ω
+C) 10,000 Ω
+D) 9,800 Ω
+ANS: D
+EXP: R = V/I − Rm = 10 ÷ 0.001 − 200 = 9,800 Ω.
+
+Q: A series circuit has a resistance of 8 Ω and an inductive reactance of 15 Ω. What is the impedance?
+A) 23 Ω
+B) 17 Ω
+C) 5.217 Ω
+D) 7 Ω
+ANS: B
+EXP: Z = √(8² + 15²) = 17 Ω.
+
+Q: A resistor of 40 Ω is joined to a 12 V supply. What power does it use?
+A) 3.6 W
+B) 480 W
+C) 0.3 W
+D) 2.079 W
+ANS: A
+EXP: P = V²/R = 12² ÷ 40 = 3.6 W.
+
+Q: A three-phase synchronous motor is by itself:
+A) a DC machine
+B) a generator only
+C) not self-starting
+D) self-starting
+ANS: C
+EXP: Damper windings are used to start it.
+
+Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 87.35%
+C) 91.95%
+D) 94.05%
+ANS: D
+EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+
+Q: A resistor of 20 Ω is joined to a 230 V supply. What power does it use?
+A) 2,645 W
+B) 11.5 W
+C) 1,527.1 W
+D) 4,600 W
+ANS: A
+EXP: P = V²/R = 230² ÷ 20 = 2,645 W.
+
+Q: A ceiling fan uses a
+A) three-phase induction motor
+B) single-phase capacitor motor
+C) synchronous motor
+D) DC series motor
+ANS: B
+EXP: The capacitor gives the starting torque.
+
+Q: The motor traditionally preferred for electric traction with DC supply is the:
+A) DC differential compound motor
+B) DC shunt motor
+C) synchronous motor
+D) DC series motor
+ANS: D
+EXP: The DC series motor gives very high starting torque, a speed that falls as load rises, and automatic load sharing, which suit traction duty.
+
+Q: SCADA in a control room is used to
+A) train new staff
+B) monitor and control the network from a distance
+C) store oil
+D) print bills only
+ANS: B
+EXP: It stands for Supervisory Control and Data Acquisition.
 
 Q: The number of parallel paths in a simplex wave-wound armature of a 6-pole DC machine is:
 A) 2
@@ -264,53 +296,45 @@ D) 12
 ANS: A
 EXP: A simplex wave winding always has two parallel paths, whatever the number of poles. A simplex lap winding has as many parallel paths as poles (6 here).
 
-Q: SCADA in a control room is used to
-A) monitor and control the network from a distance
-B) train new staff
-C) store oil
-D) print bills only
-ANS: A
-EXP: It stands for Supervisory Control and Data Acquisition.
-
-Q: A universal motor, used in mixers and vacuum cleaners, is essentially a:
-A) reluctance motor
-B) series-wound commutator motor that runs on AC or DC
-C) DC shunt motor
-D) repulsion motor
-ANS: B
-EXP: A universal motor is a series motor with a laminated field and armature so that it runs on both AC and DC. It gives high speed and high starting torque in small appliances.
-
-Q: Which conductor has the lowest resistance for the same size?
-A) aluminium
-B) iron
-C) silver
-D) copper
+Q: Transformer cores are laminated to reduce
+A) copper loss
+B) leakage of oil
+C) eddy current loss
+D) hysteresis loss only
 ANS: C
-EXP: Copper and aluminium are used because they cost less.
+EXP: Thin insulated sheets raise the resistance to eddy currents.
 
-Q: In a star connection the line voltage is
-A) √3 times the phase voltage
-B) 3 times the phase voltage
-C) equal to the phase voltage
-D) 1/√3 times the phase voltage
-ANS: A
-EXP: For example, 400 V line and about 230 V phase.
-
-Q: What is the combined resistance of 6 Ω and 53 Ω in parallel?
-A) 5.39 Ω
-B) 10.78 Ω
-C) 29.5 Ω
-D) 59 Ω
-ANS: A
-EXP: R = 6 × 53 ÷ (6 + 53) = 5.39 Ω.
+Q: A 500 W appliance runs 3 hours a day. How many units does it use in 30 days?
+A) 1.5 units
+B) 15 units
+C) 45 units
+D) 450 units
+ANS: C
+EXP: Energy = 500 × 3 × 30 ÷ 1,000 = 45 kWh.
 
 Q: The motor with very high starting torque, used in traction, is the
-A) DC shunt motor
-B) DC series motor
-C) synchronous motor
+A) DC series motor
+B) synchronous motor
+C) DC shunt motor
 D) shaded-pole motor
-ANS: B
+ANS: A
 EXP: It must not be started without load.
+
+Q: What is the combined resistance of 6 Ω and 53 Ω in parallel?
+A) 10.78 Ω
+B) 5.39 Ω
+C) 29.5 Ω
+D) 59 Ω
+ANS: B
+EXP: R = 6 × 53 ÷ (6 + 53) = 5.39 Ω.
+
+Q: The Bureau of Energy Efficiency gives appliances
+A) ISI marks
+B) hallmarks
+C) Agmark
+D) star ratings
+ANS: D
+EXP: More stars mean less energy use.
 
 Q: What is the power factor of a circuit with a resistance of 4 Ω in series with an inductive reactance of 3 Ω?
 A) 0.6
@@ -320,18 +344,18 @@ D) 1.333
 ANS: C
 EXP: cos φ = R ÷ Z = 4 ÷ 5 = 0.8 lagging.
 
-Q: A ceiling fan uses a
-A) three-phase induction motor
-B) synchronous motor
-C) single-phase capacitor motor
-D) DC series motor
-ANS: C
-EXP: The capacitor gives the starting torque.
+Q: Earthing of a metal appliance body protects against
+A) high bills
+B) electric shock from leakage
+C) low voltage
+D) noise
+ANS: B
+EXP: Leakage current flows to earth and blows the fuse.
 
 Q: A balanced three-phase load takes 16 A at 400 V (line values) and a power factor of 0.85. What is the power used?
-A) 16.32 kW
+A) 5.44 kW
 B) 9.422 kW
-C) 5.44 kW
+C) 16.32 kW
 D) 11.09 kW
 ANS: B
 EXP: P = √3 V I cos φ = 1.732 × 400 × 16 × 0.85 = 9.422 kW.
@@ -344,45 +368,13 @@ D) 0.5
 ANS: B
 EXP: At synchronous speed the slip is zero.
 
-Q: The standard supply frequency in India is
-A) 50 Hz
-B) 100 Hz
-C) 25 Hz
-D) 60 Hz
-ANS: A
-EXP: All the grid runs at a nominal 50 Hz.
-
-Q: The direction of a three-phase induction motor is reversed by
-A) changing all three lines in order
-B) adding a capacitor
-C) interchanging any two supply lines
-D) reducing the voltage
-ANS: C
-EXP: The rotating field turns the other way.
-
-Q: Maximum power goes to a load when its resistance equals:
-A) twice the source resistance
-B) the internal resistance of the source
-C) zero
-D) infinity
+Q: A resistor of 4 Ω is joined to a 24 V supply. What power does it use?
+A) 6 W
+B) 144 W
+C) 83.14 W
+D) 96 W
 ANS: B
-EXP: Efficiency is then 50%.
-
-Q: A solar cell converts light directly into
-A) AC electricity
-B) heat only
-C) steam
-D) DC electricity
-ANS: D
-EXP: An inverter changes DC to AC.
-
-Q: A DC series motor should never be started on no load because:
-A) its armature current will be zero
-B) its field winding will burn out
-C) its speed will rise to a dangerously high value
-D) it will not develop any starting torque
-ANS: C
-EXP: In a series motor flux depends on load current. At no load the current and flux are very small, and since N ∝ 1/Φ the speed rises dangerously high, so series motors are always coupled to the load directly or through gears.
+EXP: P = V²/R = 24² ÷ 4 = 144 W.
 
 Q: A 1500 W appliance runs 9 hours a day. How many units does it use in 30 days?
 A) 13.5 units
@@ -392,10 +384,18 @@ D) 4,050 units
 ANS: C
 EXP: Energy = 1500 × 9 × 30 ÷ 1,000 = 405 kWh.
 
-Q: Crimping of a lug is done to
-A) cut a pole
-B) measure voltage
-C) join a cable end to a terminal
-D) test oil
-ANS: C
-EXP: A loose joint heats up.
+Q: Resistors of 4 Ω, 6 Ω and 10 Ω in series give
+A) 20 Ω
+B) 14 Ω
+C) 2 Ω
+D) 10 Ω
+ANS: A
+EXP: In series the values add.
+
+Q: Maximum power goes to a load when its resistance equals:
+A) twice the source resistance
+B) infinity
+C) zero
+D) the internal resistance of the source
+ANS: D
+EXP: Efficiency is then 50%.

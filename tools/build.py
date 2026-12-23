@@ -148,6 +148,12 @@ EXAM_LIST = 'SSC, Railway, Bank, UPSC, Teaching, Defence and State exams'
 # Sign-in: when tools/auth.json exists, books live in a private Supabase bucket (local copies in tools/books/out, not published)
 _AP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'auth.json')
 AUTH = json.load(open(_AP)) if os.path.exists(_AP) else None
+if not AUTH:   # a fresh clone has no auth.json: reuse the public address and publishable key that every live page already carries
+    try:
+        _m = re.search(r'window\.A2Z_AUTH=(\{.*?\});', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html'), encoding='utf-8').read())
+        AUTH = json.loads(_m.group(1)) if _m else None
+    except OSError: pass
+    print('sign-in settings:', 'taken from the live home page' if AUTH else 'MISSING - the Sign in button and login page would be lost; do not publish this build')
 BOOKDIR = os.path.join(ROOT, 'study-material')
 ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
 AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//')[1].split('.')[0] + "-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>") if AUTH else ''
