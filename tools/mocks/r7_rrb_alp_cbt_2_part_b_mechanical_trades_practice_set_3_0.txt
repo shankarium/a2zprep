@@ -1,220 +1,124 @@
 # RRB ALP CBT-2 Part B Mechanical Trades Practice Set 3: Trade: Mechanical (75)
 
-Q: In a throttling process, what stays constant?
-A) Entropy
-B) Pressure
-C) Enthalpy
-D) Volume
-ANS: C
-EXP: There is no heat or work transfer.
-
-Q: Water flows at 5 m/s in a pipe of 300 mm diameter, which then changes to 50 mm. What is the velocity in the second part?
-A) 0.139 m/s
-B) 5 m/s
-C) 30 m/s
-D) 180 m/s
-ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 5 × (300/50)² = 180 m/s.
-
-Q: A shaft turns at 700 rpm with a torque of 163 N·m. What power does it carry?
-A) 0.717 kW
-B) 23.9 kW
-C) 1.902 kW
-D) 11.95 kW
-ANS: D
-EXP: P = 2πNT/60 = 2π × 700 × 163 ÷ 60 = 11.95 kW.
-
-Q: A gear with 22 teeth turning at 1,200 rpm drives a gear with 38 teeth. What is the speed of the driven gear?
-A) 31.58 rpm
-B) 694.7 rpm
-C) 833.7 rpm
-D) 2,072.7 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,200 × 22 ÷ 38 = 694.7 rpm.
-
-Q: For a flat belt drive (neglecting centrifugal tension), the ratio of tight-side tension T1 to slack-side tension T2 is:
-A) 1 + μθ
-B) e^(θ/μ)
-C) e^(μθ)
-D) μθ
-ANS: C
-EXP: The Euler–Eytelwein relation gives T1/T2 = e^(μθ), where μ is the coefficient of friction and θ is the angle of lap in radians.
-
-Q: A draft tube is fitted to:
-A) Centrifugal pumps, to reduce priming
-B) Reciprocating pumps, to smooth discharge
-C) Pelton wheels, to increase jet velocity
-D) Reaction turbines, to recover kinetic energy at exit and allow the turbine to be set above tail race
-ANS: D
-EXP: The diverging draft tube converts exit velocity head into pressure and creates suction below the runner, raising the net head used by a reaction turbine. Impulse turbines do not use one.
-
-Q: A gas at 4 bar and 7 m³ expands at constant temperature to 15 m³. What is its final pressure?
-A) 0.267 bar
-B) 1.376 bar
-C) 1.867 bar
-D) 8.571 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 7 ÷ 15 = 1.867 bar.
-
-Q: Scavenging, the removal of burnt gases using fresh charge, is an essential feature of:
-A) Four-stroke SI engines only
-B) Steam turbines
-C) Reciprocating air compressors
-D) Two-stroke engines
-ANS: D
-EXP: In a two-stroke engine there is no separate exhaust stroke, so the incoming fresh charge must push the burnt gases out through the ports.
-
-Q: A closed system takes in 159 kJ of heat and does 81 kJ of work. What is the change in its internal energy?
-A) 78 kJ
-B) 81 kJ
-C) 159 kJ
-D) 240 kJ
+Q: For an ideal gas undergoing a reversible isothermal process, the change in internal energy is:
+A) Zero
+B) Equal to the work done
+C) Equal to the change in enthalpy plus work
+D) Equal to the heat supplied
 ANS: A
-EXP: ΔU = Q − W = 159 − 81 = 78 kJ.
+EXP: The internal energy of an ideal gas depends only on temperature. With no temperature change, ΔU = 0, and the heat supplied equals the work done.
 
-Q: Priming of a centrifugal pump is done to:
-A) Remove air from the suction pipe and casing by filling them with liquid
-B) Reduce the delivery head
-C) Prevent water hammer in the delivery pipe
-D) Increase the speed of the impeller
+Q: Two helical springs, each of stiffness 10 N/mm, are connected in series. The combined stiffness is:
+A) 5 N/mm
+B) 20 N/mm
+C) 2.5 N/mm
+D) 10 N/mm
 ANS: A
-EXP: The head an impeller develops depends on the density of the fluid in it. With air inside, the pressure rise is too small to lift water, so the pump must be filled with liquid before starting.
+EXP: For springs in series, 1/k = 1/k1 + 1/k2 = 1/10 + 1/10, so k = 5 N/mm. In parallel the stiffnesses add to 20 N/mm.
 
-Q: A gas at 3 bar and 4 m³ expands at constant temperature to 13 m³. What is its final pressure?
-A) 0.231 bar
-B) 0.576 bar
-C) 0.923 bar
-D) 9.75 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 3 × 4 ÷ 13 = 0.923 bar.
-
-Q: A Kaplan turbine is best described as:
-A) A radial-flow impulse turbine for medium head
-B) A mixed-flow pump for high head
-C) An axial-flow reaction turbine for low head and large discharge
-D) A tangential-flow impulse turbine for high head
-ANS: C
-EXP: Kaplan turbines have adjustable runner blades and axial flow, giving high efficiency at low heads and large flows. Francis turbines are mixed or radial-flow reaction turbines for medium heads.
-
-Q: Which of the following is a water-tube boiler?
-A) Lancashire boiler
-B) Babcock and Wilcox boiler
-C) Cornish boiler
-D) Cochran boiler
+Q: A pulley of 100 mm diameter turning at 400 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 40 rpm
+B) 80 rpm
+C) 400 rpm
+D) 2,000 rpm
 ANS: B
-EXP: In Babcock and Wilcox boilers water flows inside the tubes and hot gases outside. Cochran, Lancashire and Cornish are fire-tube boilers.
-
-Q: The function of a flywheel in an engine is to:
-A) Balance the reciprocating masses
-B) Increase the engine's power output
-C) Reduce fluctuations of speed within each cycle by storing and releasing energy
-D) Control the mean speed of the engine as the load changes over many cycles
-ANS: C
-EXP: A flywheel smooths cyclic speed variation by acting as an energy reservoir. Matching mean speed to load over many cycles is the job of the governor.
-
-Q: In the grinding wheel marking A 46 K 5 V, the letter V stands for:
-A) Vitrified bond
-B) Very fine grain
-C) Open structure
-D) Very hard grade
-ANS: A
-EXP: In the standard marking, A is the abrasive (aluminium oxide), 46 the grain size, K the grade, 5 the structure and V the bond (vitrified).
-
-Q: In a four-stroke cycle engine, one power stroke is obtained in every:
-A) Half a revolution of the crankshaft
-B) Two revolutions of the crankshaft
-C) One revolution of the crankshaft
-D) Four revolutions of the crankshaft
-ANS: B
-EXP: A four-stroke cycle takes four piston strokes, which is two crank revolutions, per power stroke. A two-stroke engine gives one power stroke per revolution.
-
-Q: A cemented carbide tool is mainly made of:
-A) high carbon steel
-B) tungsten carbide
-C) aluminium oxide
-D) diamond dust only
-ANS: B
-EXP: Cobalt is the usual binder.
+EXP: N₂ = N₁d₁/d₂ = 400 × 100 ÷ 500 = 80 rpm.
 
 Q: A process at constant entropy is:
-A) isothermal
-B) isochoric
+A) isentropic
+B) isothermal
 C) isobaric
-D) isentropic
-ANS: D
+D) isochoric
+ANS: A
 EXP: It is a reversible adiabatic process.
 
-Q: A spring of stiffness 14 N/mm is pressed by 76 mm. How much energy does it store?
-A) 80.86 J
-B) 40.43 J
-C) 20.22 J
-D) 1.064 J
-ANS: B
-EXP: U = ½kx² = 0.5 × 14 × 76² = 40.43 J.
-
-Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 6? (γ = 1.4)
-A) 40.93%
-B) 48.84%
-C) 51.16%
-D) 83.33%
-ANS: C
-EXP: η = 1 − 1/r^0.4 = 1 − 1/6^0.4 = 51.16%.
-
-Q: A shaft turns at 1,600 rpm with a torque of 26 N·m. What power does it carry?
-A) 4.356 kW
-B) 8.712 kW
-C) 0.261 kW
-D) 0.693 kW
-ANS: A
-EXP: P = 2πNT/60 = 2π × 1,600 × 26 ÷ 60 = 4.356 kW.
-
-Q: A gas at 8 bar and 6 m³ expands at constant temperature to 22 m³. What is its final pressure?
-A) 0.364 bar
-B) 1.298 bar
-C) 2.182 bar
-D) 29.33 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 8 × 6 ÷ 22 = 2.182 bar.
-
-Q: Steam power plants work on the:
-A) Otto cycle
-B) Stirling cycle
-C) Carnot cycle in practice
-D) Rankine cycle
+Q: A shaft is subjected to a bending moment M and a torque T together. According to the maximum shear stress theory, the equivalent twisting moment is:
+A) ½[M + √(M² + T²)]
+B) M + T
+C) √(M² − T²)
+D) √(M² + T²)
 ANS: D
-EXP: Its main parts are boiler, turbine, condenser and pump.
+EXP: Te = √(M² + T²) is used with the maximum shear stress theory. ½[M + √(M² + T²)] is the equivalent bending moment used with the maximum normal stress theory.
 
-Q: A pulley of 150 mm diameter turning at 900 rpm drives a pulley of 500 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 135 rpm
-B) 270 rpm
-C) 900 rpm
-D) 3,000 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 900 × 150 ÷ 500 = 270 rpm.
-
-Q: Which method of taper turning on a lathe is commonly used for long jobs with small taper angles?
-A) Tailstock set-over method
-B) Compound rest method
-C) Form tool method
-D) Facing with cross slide
-ANS: A
-EXP: Offsetting the tailstock makes the job axis inclined to the lathe axis, which suits long, gentle tapers. The compound rest method suits short, steep tapers.
-
-Q: In the polytropic process pVⁿ = constant, the value n = 0 represents:
-A) An isothermal process
-B) A constant-pressure process
-C) A reversible adiabatic process
-D) A constant-volume process
-ANS: B
-EXP: With n = 0, pV⁰ = p = constant. n = 1 is isothermal (ideal gas), n = γ is reversible adiabatic, and n → ∞ is constant volume.
-
-Q: Water flows through a pipe that reduces from 200 mm to 100 mm diameter. If the velocity in the 200 mm section is 2 m/s, the velocity in the 100 mm section is:
-A) 1 m/s
-B) 4 m/s
-C) 8 m/s
-D) 16 m/s
+Q: A gas at 4 bar and 8 m³ expands at constant temperature to 19 m³. What is its final pressure?
+A) 0.21 bar
+B) 1.192 bar
+C) 1.684 bar
+D) 9.5 bar
 ANS: C
-EXP: By continuity A1V1 = A2V2. Halving the diameter makes the area one quarter, so V2 = 4 × 2 = 8 m/s.
+EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 8 ÷ 19 = 1.684 bar.
+
+Q: The reference fuels used to determine the cetane number of a diesel fuel are:
+A) Ethanol and methanol
+B) n-heptane and benzene
+C) Iso-octane and n-heptane
+D) n-cetane (n-hexadecane) and alpha-methylnaphthalene
+ANS: D
+EXP: n-Cetane is given 100 and alpha-methylnaphthalene 0. A higher cetane number means shorter ignition delay and less diesel knock.
+
+Q: A job of 100 mm diameter is turned at 1,300 rpm. What is the cutting speed?
+A) 6.807 m/min
+B) 130 m/min
+C) 204.2 m/min
+D) 408.4 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 100 × 1,300 ÷ 1,000 = 408.4 m/min.
+
+Q: A key shaped like a segment of a disc, fitted into a curved seat in the shaft, is called a:
+A) Saddle key
+B) Feather key
+C) Gib-head key
+D) Woodruff key
+ANS: D
+EXP: A Woodruff key is semicircular and can tilt to align itself with the hub, so it is common on tapered shafts. A feather key allows axial sliding of the hub.
+
+Q: The coefficient of fluctuation of speed of a flywheel is defined as (N1 = maximum speed, N2 = minimum speed, N = mean speed):
+A) (N1 − N2)/(N1 + N2)
+B) N/(N1 − N2)
+C) (N1 − N2)/N
+D) (N1 + N2)/N
+ANS: C
+EXP: Cs = (N1 − N2)/N, where N = (N1 + N2)/2. A smaller Cs needs a heavier flywheel.
+
+Q: A job of 75 mm diameter is turned at 1,100 rpm. What is the cutting speed?
+A) 4.32 m/min
+B) 82.5 m/min
+C) 129.6 m/min
+D) 259.2 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 75 × 1,100 ÷ 1,000 = 259.2 m/min.
+
+Q: Two identical spherical rain drops fall through air, each with terminal velocity v. They coalesce to form a single drop. Assuming Stokes' law, the terminal velocity of the bigger drop is:
+A) 4v
+B) 2^(2/3) v
+C) 2v
+D) 2^(1/3) v
+ANS: B
+EXP: Terminal velocity ∝ r². Volume doubles, so the new radius is 2^(1/3) r and the new terminal velocity is (2^(1/3))² v = 2^(2/3) v ≈ 1.59v.
+
+Q: On a vernier caliper, 50 divisions of the vernier scale coincide with 49 divisions of the main scale, and each main scale division is 1 mm. The least count is:
+A) 0.01 mm
+B) 0.02 mm
+C) 0.05 mm
+D) 0.1 mm
+ANS: B
+EXP: Least count = 1 MSD − 1 VSD = 1 − 49/50 = 1/50 = 0.02 mm.
+
+Q: A pulley of 150 mm diameter turning at 1,100 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 137.5 rpm
+B) 275 rpm
+C) 1,100 rpm
+D) 4,400 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 1,100 × 150 ÷ 600 = 275 rpm.
+
+Q: A pulley of 200 mm diameter turning at 500 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 83.33 rpm
+B) 166.7 rpm
+C) 500 rpm
+D) 1,500 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 500 × 200 ÷ 600 = 166.7 rpm.
 
 Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 9? (γ = 1.4)
 A) 41.52%
@@ -224,53 +128,37 @@ D) 88.89%
 ANS: C
 EXP: η = 1 − 1/r^0.4 = 1 − 1/9^0.4 = 58.48%.
 
-Q: A 10 kg block rests on a horizontal floor. The coefficient of static friction is 0.3. What horizontal force is needed to just start sliding it? (g = 9.81 m/s²)
-A) 29.43 N
-B) 32.7 N
-C) 98.1 N
-D) 3 N
-ANS: A
-EXP: Limiting friction F = μN = μmg = 0.3 × 10 × 9.81 = 29.43 N. The applied force must just equal this.
+Q: For a ball bearing, if the equivalent dynamic load is halved (dynamic load rating unchanged), its rated life in million revolutions becomes:
+A) 2 times the original
+B) 8 times the original
+C) 16 times the original
+D) 4 times the original
+ANS: B
+EXP: Ball bearing life L = (C/P)³. Halving P doubles C/P, so life becomes 2³ = 8 times. For roller bearings the exponent is 10/3.
 
-Q: A closed system takes in 762 kJ of heat and does 41 kJ of work. What is the change in its internal energy?
-A) 762 kJ
-B) 803 kJ
-C) 41 kJ
-D) 721 kJ
-ANS: D
-EXP: ΔU = Q − W = 762 − 41 = 721 kJ.
-
-Q: A spring of stiffness 55 N/mm is pressed by 40 mm. How much energy does it store?
-A) 44 J
-B) 22 J
-C) 88 J
-D) 2.2 J
-ANS: A
-EXP: U = ½kx² = 0.5 × 55 × 40² = 44 J.
+Q: An engine develops an indicated power of 50 kW and a brake power of 40 kW. Its mechanical efficiency is:
+A) 20%
+B) 80%
+C) 90%
+D) 125%
+ANS: B
+EXP: Mechanical efficiency = BP/IP = 40/50 = 0.8 = 80%. The 10 kW difference is friction power.
 
 Q: Martensite is formed in steel when austenite is:
 A) Cooled slowly in the furnace
-B) Cooled very rapidly (quenched) below the martensite start temperature
-C) Held at a constant temperature just below the eutectoid temperature
-D) Heated above the melting point
-ANS: B
+B) Heated above the melting point
+C) Cooled very rapidly (quenched) below the martensite start temperature
+D) Held at a constant temperature just below the eutectoid temperature
+ANS: C
 EXP: Rapid quenching prevents carbon from diffusing out, trapping it in a distorted body-centred tetragonal lattice. This gives a very hard, brittle structure that is usually tempered afterwards.
 
-Q: A shaft turns at 500 rpm with a torque of 225 N·m. What power does it carry?
-A) 11.78 kW
-B) 23.56 kW
-C) 1.875 kW
-D) 0.707 kW
-ANS: A
-EXP: P = 2πNT/60 = 2π × 500 × 225 ÷ 60 = 11.78 kW.
-
-Q: A floating body is in stable equilibrium when:
-A) The metacentre lies above the centre of gravity
-B) The centre of buoyancy lies above the metacentre
-C) The metacentre lies below the centre of gravity
-D) The metacentre coincides with the centre of gravity
-ANS: A
-EXP: A positive metacentric height (M above G) produces a restoring couple when the body tilts. M below G is unstable and M at G is neutral.
+Q: A gear with 28 teeth turning at 1,500 rpm drives a gear with 75 teeth. What is the speed of the driven gear?
+A) 20 rpm
+B) 560 rpm
+C) 672 rpm
+D) 4,017.9 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,500 × 28 ÷ 75 = 560 rpm.
 
 Q: A refrigerator removes 5 kW of heat while using 5 kW of power. What is its coefficient of performance?
 A) 0.5
@@ -280,13 +168,373 @@ D) 2
 ANS: B
 EXP: COP = heat removed ÷ work = 5 ÷ 5 = 1.
 
-Q: The maximum shear stress in a solid circular shaft of diameter d transmitting a torque T is:
-A) T/(πd²)
-B) 16T/(πd³)
-C) 32T/(πd³)
-D) 16T/(πd⁴)
+Q: Steam power plants work on the:
+A) Otto cycle
+B) Rankine cycle
+C) Stirling cycle
+D) Carnot cycle in practice
 ANS: B
-EXP: From T/J = τ/r with J = πd⁴/32 and r = d/2, τ_max = 16T/(πd³). 32/(πd³) appears in the bending stress formula, not torsion.
+EXP: Its main parts are boiler, turbine, condenser and pump.
+
+Q: A gas at 2 bar and 3 m³ expands at constant temperature to 16 m³. What is its final pressure?
+A) 0.125 bar
+B) 0.192 bar
+C) 0.375 bar
+D) 10.67 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 2 × 3 ÷ 16 = 0.375 bar.
+
+Q: A refrigerator removes 26 kW of heat while using 9 kW of power. What is its coefficient of performance?
+A) 0.346
+B) 0.743
+C) 2.889
+D) 3.889
+ANS: C
+EXP: COP = heat removed ÷ work = 26 ÷ 9 = 2.889.
+
+Q: A shaft turns at 1,800 rpm with a torque of 291 N·m. What power does it carry?
+A) 54.85 kW
+B) 3.291 kW
+C) 109.7 kW
+D) 8.73 kW
+ANS: A
+EXP: P = 2πNT/60 = 2π × 1,800 × 291 ÷ 60 = 54.85 kW.
+
+Q: A gas at 3 bar and 4 m³ expands at constant temperature to 13 m³. What is its final pressure?
+A) 0.231 bar
+B) 0.576 bar
+C) 0.923 bar
+D) 9.75 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 3 × 4 ÷ 13 = 0.923 bar.
+
+Q: A gas at 6 bar and 5 m³ expands at constant temperature to 25 m³. What is its final pressure?
+A) 0.24 bar
+B) 0.63 bar
+C) 1.2 bar
+D) 30 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 6 × 5 ÷ 25 = 1.2 bar.
+
+Q: A gear with 28 teeth turning at 1,300 rpm drives a gear with 66 teeth. What is the speed of the driven gear?
+A) 19.7 rpm
+B) 551.5 rpm
+C) 661.8 rpm
+D) 3,064.3 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,300 × 28 ÷ 66 = 551.5 rpm.
+
+Q: Scavenging, the removal of burnt gases using fresh charge, is an essential feature of:
+A) Two-stroke engines
+B) Four-stroke SI engines only
+C) Reciprocating air compressors
+D) Steam turbines
+ANS: A
+EXP: In a two-stroke engine there is no separate exhaust stroke, so the incoming fresh charge must push the burnt gases out through the ports.
+
+Q: A spring of stiffness 47 N/mm is pressed by 11 mm. How much energy does it store?
+A) 1.422 J
+B) 2.844 J
+C) 5.687 J
+D) 0.517 J
+ANS: B
+EXP: U = ½kx² = 0.5 × 47 × 11² = 2.844 J.
+
+Q: Lami's theorem can be applied only to a body in equilibrium under the action of:
+A) Three concurrent coplanar forces
+B) Two parallel forces
+C) Any number of non-coplanar forces
+D) Four or more non-concurrent forces
+ANS: A
+EXP: Lami's theorem states that each of three concurrent coplanar forces in equilibrium is proportional to the sine of the angle between the other two. It does not apply to other force systems.
+
+Q: In a throttling process, what stays constant?
+A) Entropy
+B) Volume
+C) Pressure
+D) Enthalpy
+ANS: D
+EXP: There is no heat or work transfer.
+
+Q: In oxy-acetylene gas welding, a neutral flame is obtained when oxygen and acetylene are supplied in the ratio of about:
+A) 3 : 1
+B) 2 : 1
+C) 1 : 2
+D) 1 : 1
+ANS: D
+EXP: Equal volumes give a neutral flame, used for most steels. Excess acetylene gives a carburising flame, and excess oxygen gives an oxidising flame (used for brass).
+
+Q: A 10 kg block rests on a horizontal floor. The coefficient of static friction is 0.3. What horizontal force is needed to just start sliding it? (g = 9.81 m/s²)
+A) 98.1 N
+B) 29.43 N
+C) 32.7 N
+D) 3 N
+ANS: B
+EXP: Limiting friction F = μN = μmg = 0.3 × 10 × 9.81 = 29.43 N. The applied force must just equal this.
+
+Q: What is the gauge pressure at a depth of 41 m in water? (g = 9.81 m/s²)
+A) 402.2 kPa
+B) 503.5 kPa
+C) 41 kPa
+D) 4,022.1 kPa
+ANS: A
+EXP: p = ρgh = 1,000 × 9.81 × 41 = 402.2 kPa.
+
+Q: A steel rod 2 m long with a cross-section of 100 mm² carries an axial tensile load of 10 kN. If E = 200 GPa, the elongation is:
+A) 0.1 mm
+B) 1 mm
+C) 2 mm
+D) 10 mm
+ANS: B
+EXP: δ = PL/(AE) = (10,000 N × 2000 mm)/(100 mm² × 2 × 10⁵ N/mm²) = 1 mm.
+
+Q: The octane number of a petrol is found by comparing its knocking behaviour with a mixture of:
+A) Iso-octane and normal heptane
+B) Benzene and toluene
+C) Methane and ethane
+D) Cetane and alpha-methylnaphthalene
+ANS: A
+EXP: Iso-octane is rated 100 and n-heptane 0. Cetane and alpha-methylnaphthalene are the reference fuels for cetane number of diesel.
+
+Q: "It is impossible to construct a device that, working in a cycle, transfers heat from a colder body to a hotter body without any external work." This is:
+A) The first law of thermodynamics
+B) The Kelvin–Planck statement of the second law
+C) The Clausius statement of the second law
+D) The zeroth law of thermodynamics
+ANS: C
+EXP: This is the Clausius statement. The Kelvin–Planck statement is about a heat engine being unable to convert all the heat from a single reservoir into work.
+
+Q: A governor is said to be isochronous when:
+A) It is very insensitive
+B) Its equilibrium speed is the same for all radii of rotation of the balls
+C) Its sleeve does not move at all
+D) It has a very large range of speed
+ANS: B
+EXP: An isochronous governor has zero range of speed, so equilibrium speed is constant for all ball radii. In practice it tends to hunt.
+
+Q: A refrigerator removes 6 kW of heat while using 6 kW of power. What is its coefficient of performance?
+A) 0.5
+B) 1
+C) 1.5
+D) 2
+ANS: B
+EXP: COP = heat removed ÷ work = 6 ÷ 6 = 1.
+
+Q: The device that mixes air and petrol in older engines is the:
+A) injector
+B) carburettor
+C) radiator
+D) governor
+ANS: B
+EXP: Newer engines use fuel injection.
+
+Q: The specific speed of a hydraulic turbine is given by (N = speed, P = power, H = head):
+A) N√P / H^(5/4)
+B) N√P / H^(3/4)
+C) N√Q / H^(3/4)
+D) N√H / P^(5/4)
+ANS: A
+EXP: Turbine specific speed Ns = N√P/H^(5/4). N√Q/H^(3/4) is the specific speed of a pump.
+
+Q: A closed system takes in 114 kJ of heat and does 30 kJ of work. What is the change in its internal energy?
+A) 114 kJ
+B) 144 kJ
+C) 30 kJ
+D) 84 kJ
+ANS: D
+EXP: ΔU = Q − W = 114 − 30 = 84 kJ.
+
+Q: In a steam boiler, the economiser is used to:
+A) Remove dissolved oxygen from feed water
+B) Preheat the combustion air
+C) Heat the feed water using the heat of the flue gases
+D) Superheat the steam above saturation temperature
+ANS: C
+EXP: The economiser recovers heat from the exhaust flue gases to warm the feed water before it enters the boiler drum. The air preheater warms combustion air instead.
+
+Q: Water flows through a pipe that reduces from 200 mm to 100 mm diameter. If the velocity in the 200 mm section is 2 m/s, the velocity in the 100 mm section is:
+A) 1 m/s
+B) 4 m/s
+C) 8 m/s
+D) 16 m/s
+ANS: C
+EXP: By continuity A1V1 = A2V2. Halving the diameter makes the area one quarter, so V2 = 4 × 2 = 8 m/s.
+
+Q: A closed system takes in 404 kJ of heat and does 95 kJ of work. What is the change in its internal energy?
+A) 95 kJ
+B) 499 kJ
+C) 404 kJ
+D) 309 kJ
+ANS: D
+EXP: ΔU = Q − W = 404 − 95 = 309 kJ.
+
+Q: A tank standing on the ground is filled with water to a height of 5 m. A small hole is made in its side 1.25 m below the water surface. At what horizontal distance from the tank does the water jet first strike the ground? (g = 10 m s⁻²)
+A) 2.50 m
+B) 3.75 m
+C) 4.33 m
+D) 5.00 m
+ANS: C
+EXP: Efflux speed v = √(2gh) = √(2 × 10 × 1.25) = 5 m/s. The hole is 5 − 1.25 = 3.75 m above the ground, so the fall time is √(2 × 3.75/10) = √0.75 ≈ 0.866 s. Range = 5 × 0.866 ≈ 4.33 m.
+
+Q: A load P is applied suddenly to a prismatic bar of cross-sectional area A. The maximum instantaneous stress produced in the bar is:
+A) 2P/A
+B) P/(2A)
+C) P/A
+D) 3P/A
+ANS: A
+EXP: Equating work done P·δ to strain energy σ²AL/(2E), with δ = σL/E, gives σ = 2P/A, twice the stress of the same load applied gradually. 3P/A has no basis here.
+
+Q: A cantilever of length 4 m carries a uniformly distributed load of 5 kN/m over its whole length. The maximum bending moment at the fixed end is:
+A) 40 kN·m
+B) 80 kN·m
+C) 20 kN·m
+D) 10 kN·m
+ANS: A
+EXP: For a cantilever with UDL, M_max = wL²/2 = 5 × 16/2 = 40 kN·m at the fixed support.
+
+Q: The endurance limit of a material is the:
+A) Stress at which creep begins at high temperature
+B) Stress at which the material begins to yield
+C) Stress below which the material can withstand an infinite number of stress reversals without failure
+D) Maximum stress at which the material fractures under a static load
+ANS: C
+EXP: For steels, the S–N curve flattens at the endurance limit, roughly half the ultimate tensile strength for polished specimens. Below it, fatigue failure does not occur.
+
+Q: A gas at 4 bar and 7 m³ expands at constant temperature to 15 m³. What is its final pressure?
+A) 0.267 bar
+B) 1.376 bar
+C) 1.867 bar
+D) 8.571 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 7 ÷ 15 = 1.867 bar.
+
+Q: A shaft turns at 700 rpm with a torque of 163 N·m. What power does it carry?
+A) 23.9 kW
+B) 1.902 kW
+C) 11.95 kW
+D) 0.717 kW
+ANS: C
+EXP: P = 2πNT/60 = 2π × 700 × 163 ÷ 60 = 11.95 kW.
+
+Q: In a vapour-compression refrigeration cycle, the process in the expansion (throttle) valve is:
+A) Isentropic
+B) Isochoric
+C) Isothermal
+D) Isenthalpic
+ANS: D
+EXP: Throttling is an irreversible process with no work and no heat transfer, so enthalpy before and after the valve is the same. Entropy increases.
+
+Q: Bernoulli's equation in its simple form is valid for flow that is:
+A) Steady, incompressible, non-viscous and along a streamline
+B) Turbulent with large friction losses
+C) Unsteady, compressible and viscous
+D) Rotational flow across different streamlines with heat addition
+ANS: A
+EXP: The basic Bernoulli equation assumes steady, ideal (frictionless), incompressible flow along a streamline with no shaft work or heat transfer.
+
+Q: A fire-tube boiler has:
+A) steam outside the shell
+B) water inside the tubes
+C) no tubes
+D) hot gases inside the tubes
+ANS: D
+EXP: Babcock and Wilcox is a water-tube boiler.
+
+Q: Which method of taper turning on a lathe is commonly used for long jobs with small taper angles?
+A) Compound rest method
+B) Tailstock set-over method
+C) Facing with cross slide
+D) Form tool method
+ANS: B
+EXP: Offsetting the tailstock makes the job axis inclined to the lathe axis, which suits long, gentle tapers. The compound rest method suits short, steep tapers.
+
+Q: Petrol engines work on the:
+A) Otto cycle
+B) Brayton cycle
+C) Diesel cycle
+D) Rankine cycle
+ANS: A
+EXP: Gas turbines work on the Brayton cycle.
+
+Q: A refrigerator removes 17 kW of heat while using 3 kW of power. What is its coefficient of performance?
+A) 0.176
+B) 0.85
+C) 5.667
+D) 6.667
+ANS: C
+EXP: COP = heat removed ÷ work = 17 ÷ 3 = 5.667.
+
+Q: The lift on an aircraft wing is mainly explained by:
+A) Pascal's law
+B) Archimedes' principle
+C) Bernoulli's principle
+D) Boyle's law
+ANS: C
+EXP: Air flows faster over the curved upper surface, lowering pressure above the wing relative to below.
+
+Q: In Euler's column theory, the effective length of a column of actual length L with both ends fixed is:
+A) L/√2
+B) L/2
+C) 2L
+D) L
+ANS: B
+EXP: Both ends fixed gives Le = L/2. One end fixed and the other free gives 2L; one fixed and one hinged gives L/√2; both hinged gives L.
+
+Q: A job of 40 mm diameter is turned at 1,400 rpm. What is the cutting speed?
+A) 2.932 m/min
+B) 56 m/min
+C) 87.96 m/min
+D) 175.9 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 40 × 1,400 ÷ 1,000 = 175.9 m/min.
+
+Q: Babbitt metal is mainly used for:
+A) Bearing linings
+B) Cutting tools
+C) Electrical heating elements
+D) Springs
+ANS: A
+EXP: Babbitt is a tin- or lead-based white metal. It is soft, has low friction and embeds dirt, which makes it a classic sliding-bearing lining material.
+
+Q: A closed system takes in 762 kJ of heat and does 41 kJ of work. What is the change in its internal energy?
+A) 762 kJ
+B) 721 kJ
+C) 41 kJ
+D) 803 kJ
+ANS: B
+EXP: ΔU = Q − W = 762 − 41 = 721 kJ.
+
+Q: During sensible heating of moist air, which property remains constant?
+A) Relative humidity
+B) Specific humidity (humidity ratio)
+C) Enthalpy
+D) Dry bulb temperature
+ANS: B
+EXP: Sensible heating adds heat without adding or removing moisture, so the humidity ratio stays constant while dry bulb temperature and enthalpy rise and relative humidity falls.
+
+Q: A spring of stiffness 20 N/mm is pressed by 64 mm. How much energy does it store?
+A) 81.92 J
+B) 20.48 J
+C) 40.96 J
+D) 1.28 J
+ANS: C
+EXP: U = ½kx² = 0.5 × 20 × 64² = 40.96 J.
+
+Q: Water flows at 6 m/s in a pipe of 300 mm diameter, which then changes to 75 mm. What is the velocity in the second part?
+A) 0.375 m/s
+B) 6 m/s
+C) 24 m/s
+D) 96 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 6 × (300/75)² = 96 m/s.
+
+Q: Water flows at 3 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
+A) 1.688 m/s
+B) 3 m/s
+C) 4 m/s
+D) 5.333 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (200/150)² = 5.333 m/s.
 
 Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 7? (γ = 1.4)
 A) 43.27%
@@ -296,110 +544,6 @@ D) 85.71%
 ANS: C
 EXP: η = 1 − 1/r^0.4 = 1 − 1/7^0.4 = 54.08%.
 
-Q: According to Grashof's law for a four-bar chain (s = shortest, l = longest, p and q = other two links), at least one link can make a full revolution relative to another if:
-A) s + l ≤ p + q
-B) s + l > p + q
-C) s + p ≤ l + q only when s is fixed
-D) l − s ≥ p + q
-ANS: A
-EXP: Grashof's condition s + l ≤ p + q ensures that at least one link can rotate completely. If s + l > p + q, no link can fully rotate (triple-rocker).
-
-Q: A shaft is subjected to a bending moment M and a torque T together. According to the maximum shear stress theory, the equivalent twisting moment is:
-A) √(M² + T²)
-B) M + T
-C) √(M² − T²)
-D) ½[M + √(M² + T²)]
-ANS: A
-EXP: Te = √(M² + T²) is used with the maximum shear stress theory. ½[M + √(M² + T²)] is the equivalent bending moment used with the maximum normal stress theory.
-
-Q: A reversible adiabatic process is also called:
-A) An isenthalpic process
-B) An isobaric process
-C) An isochoric process
-D) An isentropic process
-ANS: D
-EXP: In a reversible adiabatic process no heat is transferred and there is no entropy generation, so entropy stays constant (isentropic). Throttling is isenthalpic, not isentropic.
-
-Q: A refrigerator removes 8 kW of heat while using 7 kW of power. What is its coefficient of performance?
-A) 0.533
-B) 0.875
-C) 1.143
-D) 2.143
-ANS: C
-EXP: COP = heat removed ÷ work = 8 ÷ 7 = 1.143.
-
-Q: A load P is applied suddenly to a prismatic bar of cross-sectional area A. The maximum instantaneous stress produced in the bar is:
-A) 2P/A
-B) P/(2A)
-C) 3P/A
-D) P/A
-ANS: A
-EXP: Equating work done P·δ to strain energy σ²AL/(2E), with δ = σL/E, gives σ = 2P/A, twice the stress of the same load applied gradually. 3P/A has no basis here.
-
-Q: Babbitt metal is mainly used for:
-A) Electrical heating elements
-B) Cutting tools
-C) Bearing linings
-D) Springs
-ANS: C
-EXP: Babbitt is a tin- or lead-based white metal. It is soft, has low friction and embeds dirt, which makes it a classic sliding-bearing lining material.
-
-Q: In a steam boiler, the economiser is used to:
-A) Remove dissolved oxygen from feed water
-B) Superheat the steam above saturation temperature
-C) Preheat the combustion air
-D) Heat the feed water using the heat of the flue gases
-ANS: D
-EXP: The economiser recovers heat from the exhaust flue gases to warm the feed water before it enters the boiler drum. The air preheater warms combustion air instead.
-
-Q: A pulley of 200 mm diameter turning at 1,100 rpm drives a pulley of 300 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 366.7 rpm
-B) 733.3 rpm
-C) 1,100 rpm
-D) 1,650 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 1,100 × 200 ÷ 300 = 733.3 rpm.
-
-Q: A gas at 4 bar and 4 m³ expands at constant temperature to 25 m³. What is its final pressure?
-A) 0.16 bar
-B) 0.307 bar
-C) 0.64 bar
-D) 25 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 4 × 4 ÷ 25 = 0.64 bar.
-
-Q: For a short solid circular column of diameter d, a compressive load must act within a central core (kernel) for no tensile stress to develop anywhere in the section. The diameter of this core is:
-A) d/8
-B) d/3
-C) d/4
-D) d/2
-ANS: C
-EXP: No tension requires eccentricity e ≤ Z/A = (πd³/32)/(πd²/4) = d/8, so the core is a circle of radius d/8, that is diameter d/4. d/8 is the radius, the common slip; d/3 is the middle-third rule for a rectangle.
-
-Q: A job of 20 mm diameter is turned at 1,200 rpm. What is the cutting speed?
-A) 1.257 m/min
-B) 24 m/min
-C) 37.7 m/min
-D) 75.4 m/min
-ANS: D
-EXP: V = πDN/1000 = π × 20 × 1,200 ÷ 1,000 = 75.4 m/min.
-
-Q: In a vapour absorption refrigeration system, the compressor of the vapour compression system is replaced by:
-A) An expansion valve and a receiver
-B) A turbine and a nozzle
-C) A condenser and an evaporator
-D) An absorber, a pump and a generator
-ANS: D
-EXP: In the ammonia–water system, vapour is absorbed into weak solution in the absorber, pumped as a liquid to the generator, and driven off by heat. This replaces mechanical compression.
-
-Q: For maximum power transmission by a belt drive, the centrifugal tension Tc should be equal to (T = maximum allowable tension):
-A) 2T/3
-B) T/2
-C) T
-D) T/3
-ANS: D
-EXP: Power is maximum when Tc = T/3, which gives the optimum belt speed v = √(T/3m).
-
 Q: A refrigerator removes 23 kW of heat while using 9 kW of power. What is its coefficient of performance?
 A) 0.391
 B) 0.719
@@ -408,194 +552,50 @@ D) 3.556
 ANS: C
 EXP: COP = heat removed ÷ work = 23 ÷ 9 = 2.556.
 
-Q: A shaft turns at 3,000 rpm with a torque of 298 N·m. What power does it carry?
-A) 93.62 kW
-B) 14.9 kW
-C) 5.617 kW
-D) 187.2 kW
-ANS: A
-EXP: P = 2πNT/60 = 2π × 3,000 × 298 ÷ 60 = 93.62 kW.
+Q: A shaft turns at 500 rpm with a torque of 225 N·m. What power does it carry?
+A) 1.875 kW
+B) 0.707 kW
+C) 11.78 kW
+D) 23.56 kW
+ANS: C
+EXP: P = 2πNT/60 = 2π × 500 × 225 ÷ 60 = 11.78 kW.
 
-Q: The ideal air-standard cycle for a simple gas turbine plant is the:
-A) Otto cycle
-B) Rankine cycle
-C) Stirling cycle
-D) Brayton (Joule) cycle
+Q: A single-cylinder engine has a bore of 100 mm and a stroke of 120 mm. Its swept volume is about:
+A) 754 cc
+B) 942 cc
+C) 1200 cc
+D) 3770 cc
+ANS: B
+EXP: Vs = (π/4)D²L = 0.7854 × 10² × 12 cm³ ≈ 942.5 cm³.
+
+Q: What is the air-standard efficiency of an Otto cycle with a compression ratio of 6? (γ = 1.4)
+A) 40.93%
+B) 48.84%
+C) 51.16%
+D) 83.33%
+ANS: C
+EXP: η = 1 − 1/r^0.4 = 1 − 1/6^0.4 = 51.16%.
+
+Q: In a four-stroke cycle engine, one power stroke is obtained in every:
+A) Four revolutions of the crankshaft
+B) One revolution of the crankshaft
+C) Half a revolution of the crankshaft
+D) Two revolutions of the crankshaft
 ANS: D
-EXP: The Brayton cycle has isentropic compression, constant-pressure heat addition, isentropic expansion and constant-pressure heat rejection, which matches a gas turbine.
+EXP: A four-stroke cycle takes four piston strokes, which is two crank revolutions, per power stroke. A two-stroke engine gives one power stroke per revolution.
 
-Q: The octane number of a petrol is found by comparing its knocking behaviour with a mixture of:
-A) Methane and ethane
-B) Iso-octane and normal heptane
-C) Cetane and alpha-methylnaphthalene
-D) Benzene and toluene
-ANS: B
-EXP: Iso-octane is rated 100 and n-heptane 0. Cetane and alpha-methylnaphthalene are the reference fuels for cetane number of diesel.
-
-Q: The elliptical trammel is an inversion of the:
-A) Double slider crank chain
-B) Cam and follower pair
-C) Four-bar chain
-D) Single slider crank chain
+Q: Which follower motion has zero acceleration at the beginning and end of the rise, so that there is no sudden change of acceleration?
+A) Cycloidal motion
+B) Uniform acceleration and retardation motion
+C) Simple harmonic motion
+D) Uniform velocity motion
 ANS: A
-EXP: The elliptical trammel and the Oldham coupling are inversions of the double slider crank chain. The Whitworth quick-return mechanism is an inversion of the single slider crank chain.
+EXP: Cycloidal motion starts and ends with zero acceleration, so it suits high-speed cams. Uniform velocity gives infinite acceleration at the ends, and SHM and uniform acceleration motion have sudden acceleration changes at the ends.
 
-Q: The reference fuels used to determine the cetane number of a diesel fuel are:
-A) n-heptane and benzene
-B) n-cetane (n-hexadecane) and alpha-methylnaphthalene
-C) Ethanol and methanol
-D) Iso-octane and n-heptane
+Q: A vernier caliper with 50 divisions on the vernier equal to 49 mm reads to:
+A) 0.01 mm
+B) 0.02 mm
+C) 0.05 mm
+D) 0.1 mm
 ANS: B
-EXP: n-Cetane is given 100 and alpha-methylnaphthalene 0. A higher cetane number means shorter ignition delay and less diesel knock.
-
-Q: The strain energy stored in a prismatic bar of length L and area A under a gradually applied axial load P is:
-A) PL/(2AE)
-B) P²L²/(2AE)
-C) P²L/(2AE)
-D) P²L/(AE)
-ANS: C
-EXP: U = ½ × P × δ = ½ × P × PL/(AE) = P²L/(2AE).
-
-Q: What is the gauge pressure at a depth of 48 m in water? (g = 9.81 m/s²)
-A) 48 kPa
-B) 470.9 kPa
-C) 572.2 kPa
-D) 4,708.8 kPa
-ANS: B
-EXP: p = ρgh = 1,000 × 9.81 × 48 = 470.9 kPa.
-
-Q: The carbon content of mild steel is about:
-A) 0.8 to 1.2%
-B) above 4.3%
-C) 2 to 4%
-D) 0.05 to 0.25%
-ANS: D
-EXP: Cast iron has more than 2% carbon.
-
-Q: Which gauge checks both the upper and lower limits of a hole?
-A) Ring gauge
-B) Feeler gauge
-C) Go/no-go plug gauge
-D) Radius gauge
-ANS: C
-EXP: A ring gauge checks a shaft.
-
-Q: A closed system takes in 769 kJ of heat and does 60 kJ of work. What is the change in its internal energy?
-A) 769 kJ
-B) 709 kJ
-C) 60 kJ
-D) 829 kJ
-ANS: B
-EXP: ΔU = Q − W = 769 − 60 = 709 kJ.
-
-Q: Water flows at 3 m/s in a pipe of 100 mm diameter, which then changes to 250 mm. What is the velocity in the second part?
-A) 0.48 m/s
-B) 1.2 m/s
-C) 3 m/s
-D) 18.75 m/s
-ANS: A
-EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (100/250)² = 0.48 m/s.
-
-Q: A refrigerator removes 15 kW of heat while using 5 kW of power. What is its coefficient of performance?
-A) 0.333
-B) 0.75
-C) 3
-D) 4
-ANS: C
-EXP: COP = heat removed ÷ work = 15 ÷ 5 = 3.
-
-Q: Lami's theorem can be applied only to a body in equilibrium under the action of:
-A) Three concurrent coplanar forces
-B) Any number of non-coplanar forces
-C) Two parallel forces
-D) Four or more non-concurrent forces
-ANS: A
-EXP: Lami's theorem states that each of three concurrent coplanar forces in equilibrium is proportional to the sine of the angle between the other two. It does not apply to other force systems.
-
-Q: A gas at 1 bar and 7 m³ expands at constant temperature to 13 m³. What is its final pressure?
-A) 0.077 bar
-B) 0.42 bar
-C) 0.538 bar
-D) 1.857 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 1 × 7 ÷ 13 = 0.538 bar.
-
-Q: What is the gauge pressure at a depth of 41 m in water? (g = 9.81 m/s²)
-A) 4,022.1 kPa
-B) 402.2 kPa
-C) 503.5 kPa
-D) 41 kPa
-ANS: B
-EXP: p = ρgh = 1,000 × 9.81 × 41 = 402.2 kPa.
-
-Q: The device that mixes air and petrol in older engines is the:
-A) carburettor
-B) injector
-C) radiator
-D) governor
-ANS: A
-EXP: Newer engines use fuel injection.
-
-Q: Water flows at 3 m/s in a pipe of 300 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 0.75 m/s
-B) 3 m/s
-C) 6 m/s
-D) 12 m/s
-ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (300/150)² = 12 m/s.
-
-Q: A projectile is fired with a speed of 20 m/s. Taking g = 10 m/s², what is the maximum horizontal range it can achieve on level ground?
-A) 10 m
-B) 20 m
-C) 40 m
-D) 80 m
-ANS: C
-EXP: Maximum range occurs at 45° and equals u²/g = 400/10 = 40 m.
-
-Q: A gas at 6 bar and 3 m³ expands at constant temperature to 23 m³. What is its final pressure?
-A) 0.261 bar
-B) 0.346 bar
-C) 0.783 bar
-D) 46 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 6 × 3 ÷ 23 = 0.783 bar.
-
-Q: Water flows at 6 m/s in a pipe of 300 mm diameter, which then changes to 50 mm. What is the velocity in the second part?
-A) 0.167 m/s
-B) 6 m/s
-C) 36 m/s
-D) 216 m/s
-ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 6 × (300/50)² = 216 m/s.
-
-Q: The lift on an aircraft wing is mainly explained by:
-A) Pascal's law
-B) Boyle's law
-C) Bernoulli's principle
-D) Archimedes' principle
-ANS: C
-EXP: Air flows faster over the curved upper surface, lowering pressure above the wing relative to below.
-
-Q: A body of mass 2 kg moves with a velocity of 10 m/s. Its kinetic energy is:
-A) 200 J
-B) 100 J
-C) 50 J
-D) 20 J
-ANS: B
-EXP: KE = ½mv² = ½ × 2 × 100 = 100 J.
-
-Q: A gear with 21 teeth turning at 1,500 rpm drives a gear with 56 teeth. What is the speed of the driven gear?
-A) 26.79 rpm
-B) 562.5 rpm
-C) 675 rpm
-D) 4,000 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,500 × 21 ÷ 56 = 562.5 rpm.
-
-Q: A shaft turns at 1,000 rpm with a torque of 66 N·m. What power does it carry?
-A) 1.1 kW
-B) 6.912 kW
-C) 0.415 kW
-D) 13.82 kW
-ANS: B
-EXP: P = 2πNT/60 = 2π × 1,000 × 66 ÷ 60 = 6.912 kW.
+EXP: Least count = 1 − 49/50 = 0.02 mm.
