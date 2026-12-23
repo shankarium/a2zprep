@@ -60,6 +60,8 @@ Exchanges and clearing corporations use margins (initial, mark-to-market and oth
 ### Objectives
 The SCRA prevents undesirable transactions in securities by regulating stock exchanges and the business of dealing in securities. It defines securities widely: shares, debentures, bonds, derivatives, units of collective investment schemes and mutual funds, government securities, security receipts and other instruments declared by the government.
 
+**Possible change ahead.** The Securities Markets Code Bill, introduced in the Lok Sabha on 18 December 2025, would replace the SCRA, the SEBI Act, 1992 and the Depositories Act, 1996 with one law. A Parliament committee reported on it on 23 July 2026. Check its status and ICSI's notice before your exam.
+
 ### Recognised stock exchanges
 Only a stock exchange recognised by the Central Government (powers delegated to SEBI) may operate. Recognition depends on rules, bye-laws, fair dealing and investor protection. Stock exchanges must be corporatised and demutualised, which means ownership, management and trading rights are separated so that brokers do not control the exchange.
 

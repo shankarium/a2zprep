@@ -3,6 +3,7 @@ import kit
 A6, A9, S9, SS, I6 = 'sainik-school-class-6-mathematics/aissee-class-6-maths-', 'sainik-school-class-9-mathematics/aissee-class-9-maths-', 'sainik-school-class-9-science/aissee-class-9-science-', 'sainik-school-class-9-social-science-english-intelligence/aissee-class-9-', 'sainik-school-class-6-intelligence-english-gk/aissee-class-6-'
 CP, CM, GA, CT = 'cuet-pg-general-paper-coqp11/cuet-pg-general-', 'cuet-pg-management-coqp12/cuet-pg-management-', 'gate-general-aptitude/gate-ga-', 'cat-quant-dilr-varc-topic-notes/cat-'
 MORE = {
+ 'reasoning--reasoning-summary-of-rules': ['ese-general-studies-engineering-aptitude/engineering-aptitude-and-analytical-ability'],
  'general-hindi--sandhi': ['sanskrit-ctet-uptet-reet/sanskrit-sandhi-and-samasa'],
  'criminal-law-bns-bnss-bsa--bharatiya-nyaya-sanhita-2023-general-principles': ['upsc-governance-rights-issues/criminal-law-and-justice-reforms'],
  'cs-executive-p5--structure-of-the-indian-capital-market-and-its-instruments': ['upsc-economy-macro-money-public-finance/financial-markets-and-regulators'],
@@ -26,7 +27,7 @@ MORE = {
  'mathematics--probability-basics': [A9 + 'data-handling-probability-and-introduction-to-graphs'],
  'mathematics--trigonometry': ['maths-trigonometry-statistics-probability/trigonometric-ratios-and-identities'],
  'mathematics--heights-and-distances': ['maths-trigonometry-statistics-probability/properties-of-triangles-and-heights-and-distances'],
- 'mathematics--data-interpretation': [CM + 'data-interpretation', 'going-deeper/data-interpretation-formats', 'reasoning/interpretation-of-graphs', 'bank-quant-data-interpretation/data-interpretation-line-graphs-pie-charts-and-mixed-graphs', 'mba-entrance-verbal-reasoning-decision-making/data-interpretation-sets-for-mba-tests', 'upsc-csat-paper-2/data-interpretation-and-data-sufficiency'],
+ 'mathematics--data-interpretation': ['upsc-ese-prelims-past-papers-2027/upsc-ese-prelims-engineering-aptitude-and-data-interpretation-in-depth', CM + 'data-interpretation', 'going-deeper/data-interpretation-formats', 'reasoning/interpretation-of-graphs', 'bank-quant-data-interpretation/data-interpretation-line-graphs-pie-charts-and-mixed-graphs', 'mba-entrance-verbal-reasoning-decision-making/data-interpretation-sets-for-mba-tests', 'upsc-csat-paper-2/data-interpretation-and-data-sufficiency'],
  'reasoning--analogy': [I6 + 'intelligence-analogies-classification-and-series', SS + 'intelligence-analogies-series-classification-patterns-and-family-relations'],
  'reasoning--blood-relations': [I6 + 'intelligence-patterns-visual-reasoning-critical-thinking-and-family-relations'],
  'reasoning--coding-and-decoding': [CM + 'series-coding-analogies-and-relations'],

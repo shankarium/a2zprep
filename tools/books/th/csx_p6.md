@@ -31,7 +31,7 @@ Under the Liberalised Remittance Scheme (LRS), a resident individual may remit u
 ### Foreign direct investment
 FDI is investment by a person resident outside India in an unlisted Indian company, or 10% or more of the post-issue paid-up equity of a listed Indian company. Investment below that level in a listed company is foreign portfolio investment. FDI is governed by the Foreign Exchange Management (Non-debt Instruments) Rules, 2019 and the consolidated FDI policy.
 - Automatic route: no prior approval needed; only post-investment reporting.
-- Government route: prior approval of the concerned ministry through the foreign investment facilitation portal. Investment from countries sharing a land border with India must come through the government route.
+- Government route: prior approval of the concerned ministry through the foreign investment facilitation portal. Investment by an entity of a country sharing a land border with India must come through the government route. **Change in March 2026 (Press Note 2 of 2026):** an investor in which land-border beneficial owners hold up to **10%**, without control, may use the automatic route, with reporting.
 - Prohibited sectors include lottery, gambling and betting (including casinos), chit funds, Nidhi companies, trading in transferable development rights, real estate business or construction of farm houses, manufacture of cigars and cigarettes of tobacco, and activities not open to private investment such as atomic energy.
 - Pricing guidelines require shares issued to non-residents to be priced at not less than fair value.
 - Reporting: the Indian company reports issue of shares to a non-resident in Form FC-GPR on the RBI's FIRMS portal within the time allowed (30 days from the date of issue under the current rules); transfers are reported in Form FC-TRS; and an annual return on foreign liabilities and assets is filed.
@@ -42,11 +42,11 @@ Indian entities may invest abroad under the Overseas Investment Rules and Regula
 ### External commercial borrowings
 ECBs are commercial loans raised by eligible Indian residents from recognised non-resident lenders. The framework sets eligible borrowers (entities eligible for FDI, and others notified), recognised lenders (residents of FATF or IOSCO compliant countries, multilateral institutions and others), minimum average maturity, all-in-cost ceilings and end-use restrictions (such as no real estate or speculative use). Proceeds raised for use in India may be parked abroad or in India in permitted forms pending use. Borrowers report the loan to obtain a loan registration number and file a monthly return (Form ECB 2).
 
-**Worked illustration.** A US company wants to buy 15% of a listed Indian manufacturing company in a sector open under the automatic route. Since the stake is 10% or more of a listed company, it is FDI, not portfolio investment. No prior approval is needed, but the price must meet the pricing guidelines and the Indian company must file Form FC-GPR for the fresh shares. If the investor were from a country sharing a land border with India, prior government approval would be required.
+**Worked illustration.** A US company wants to buy 15% of a listed Indian manufacturing company in a sector open under the automatic route. Since the stake is 10% or more of a listed company, it is FDI, not portfolio investment. No prior approval is needed, but the price must meet the pricing guidelines and the Indian company must file Form FC-GPR for the fresh shares. If the investor were an entity of a country sharing a land border with India, prior government approval would be required.
 
 **Remember:**
 - 10% or more in a listed company is FDI; below that is portfolio investment.
-- Land border countries need the government route.
+- Entities of land border countries need the government route; from March 2026, non-controlling beneficial ownership up to 10% is automatic.
 - FC-GPR reports fresh issue; FC-TRS reports transfer.
 - ECB proceeds cannot be used for real estate or speculation.
 

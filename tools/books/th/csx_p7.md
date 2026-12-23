@@ -174,16 +174,16 @@ A firm or LLP is taxed as a separate entity at a flat rate. Interest and remuner
 ### Companies
 A domestic company is taxed at a flat rate, with options for concessional rates if it forgoes certain deductions and incentives. A foreign company is taxed on Indian income at a different rate. Key concepts:
 - Dividends are taxed in the hands of shareholders, and companies deduct tax on dividends paid.
-- Minimum alternate tax (MAT) applies to companies under the normal regime when tax on book profit exceeds tax on normal income, with credit for MAT paid allowed against later normal tax.
+- Minimum alternate tax (MAT) applies to companies under the normal regime when tax on book profit exceeds tax on normal income, with credit for MAT paid allowed against later normal tax up to 31 March 2026. **From tax year 2026-27 (Finance Act, 2026)** the MAT rate is **14%** instead of 15%, MAT is a **final tax**, and no new MAT credit arises. Check which year's law applies to your session.
 - Equalisation levy was introduced on specified online advertising and e-commerce payments to non-residents and has since been withdrawn in stages; check whether it is still examinable for your session.
 - Income from transfer of carbon credits is taxed at a concessional rate.
 
-**Worked illustration.** Assume a company's tax on normal total income is ₹12,00,000 and its book profit is ₹1,00,00,000, with a MAT rate of 15% (ignore surcharge and cess). Tax on book profit = ₹15,00,000. Since this exceeds normal tax, the company pays ₹15,00,000 and gets a MAT credit of ₹3,00,000 to set off in a later year when its normal tax exceeds MAT, within the time allowed.
+**Worked illustration.** Assume a company's tax on normal total income is ₹12,00,000 and its book profit is ₹1,00,00,000, with a MAT rate of 15%, as the law stood before 1 April 2026 (ignore surcharge and cess). Tax on book profit = ₹15,00,000. Since this exceeds normal tax, the company pays ₹15,00,000 and gets a MAT credit of ₹3,00,000 to set off in a later year when its normal tax exceeds MAT, within the time allowed. From tax year 2026-27 the same company would pay 14% of book profit, ₹14,00,000, as a final tax with no credit.
 
 **Remember:**
 - A partner's share of profit is exempt; interest and remuneration are taxable.
 - Charitable trust exemption depends on registration and application of income.
-- MAT credit is the excess of MAT over normal tax.
+- MAT credit was the excess of MAT over normal tax; from tax year 2026-27 MAT is a final tax at 14%, with no new credit.
 - Companies opting for concessional rates give up certain deductions.
 
 ## Tax Deduction at Source, Advance Tax and Returns
