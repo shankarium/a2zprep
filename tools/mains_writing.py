@@ -57,26 +57,27 @@ MH = [('mh_1', 'gs-1', 'General Studies I: History, Culture, Society and Geograp
 WB = [('wb_en', 'english', 'Paper II: English', 'letters, reports, précis, composition, translation from Bengali and grammar'),
       ('wb_be', 'bengali', 'Paper I: Bengali', 'letters, report, summary, composition and translation into Bengali')]
 
-TN = [('tn_1', 'gs-history-and-society', 'General Studies: Modern History, Culture, Society and Aptitude', 'modern Indian history, the freedom movement in Tamil Nadu, culture, social issues and aptitude', 0),
-      ('tn_2', 'gs-polity-ethics-and-tamil-society', 'General Studies: Polity, Ethics, Technology and Tamil Society', 'Constitution, politics, ethics, technology, Sangam literature and Tamil culture', 0),
-      ('tn_3', 'gs-geography-environment-and-economy', 'General Studies: Geography, Environment and Economy', 'geography, environment, disasters and the economy of India and Tamil Nadu', 0)]
-KA = [('ka_1', 'gs-1', 'General Studies I: History, Culture and Society', 'history and culture of India and Karnataka, unification of the state and society', 0),
-      ('ka_2', 'gs-2', 'General Studies II: Constitution, Governance and World Affairs', 'Constitution, governance, social justice, river disputes and international relations', 0),
-      ('ka_3', 'gs-3', 'General Studies III: Economy, Technology, Environment and Security', 'economy of India and Karnataka, farming, technology, environment, disasters and security', 0),
-      ('ka_4', 'gs-4-ethics', 'General Studies IV: Ethics', 'ethics, values, thinkers, probity and three case studies', 0),
-      ('ka_es', 'essay', 'Essay Paper', 'world and national issues, and issues of Karnataka', 0)]
-KL = [('kl_1', 'paper-1', 'Paper I: History and Culture', 'history of India, Kerala and the world, and the cultural heritage of Kerala', 0),
-      ('kl_2', 'paper-2', 'Paper II: Constitution, Governance, Science and Environment', 'Constitution, administration, science, technology, environment and disasters', 0),
-      ('kl_3', 'paper-3', 'Paper III: Economy and Geography', 'Indian economy, Kerala economy and geography', 0)]
-AP = [('ap_es', 'general-essay', 'Paper I: General Essay', 'regional, national and world issues', 0),
-      ('ap_2', 'paper-2-history-culture-and-geography', 'Paper II: History, Culture and Geography', 'history, culture and geography of India and Andhra Pradesh', 0),
-      ('ap_3', 'paper-3-polity-governance-law-and-ethics', 'Paper III: Polity, Governance, Law and Ethics', 'Constitution, administration, law and ethics', 0),
-      ('ap_4', 'paper-4-economy-and-development', 'Paper IV: Economy and Development', 'economy and development of India and Andhra Pradesh', 0),
-      ('ap_5', 'paper-5-science-technology-and-environment', 'Paper V: Science, Technology and Environment', 'science, technology, environment, disasters and data', 0)]
+TN = [('tn_1', 'gs-history-and-society', 'General Studies: Modern History, Culture, Society and Aptitude', 'modern Indian history, the freedom movement in Tamil Nadu, culture, social issues and aptitude'),
+      ('tn_2', 'gs-polity-ethics-and-tamil-society', 'General Studies: Polity, Ethics, Technology and Tamil Society', 'Constitution, politics, ethics, technology, Sangam literature and Tamil culture'),
+      ('tn_3', 'gs-geography-environment-and-economy', 'General Studies: Geography, Environment and Economy', 'geography, environment, disasters and the economy of India and Tamil Nadu')]
+KA = [('ka_1', 'gs-1', 'General Studies I: History, Culture and Society', 'history and culture of India and Karnataka, unification of the state and society'),
+      ('ka_2', 'gs-2', 'General Studies II: Constitution, Governance and World Affairs', 'Constitution, governance, social justice, river disputes and international relations'),
+      ('ka_3', 'gs-3', 'General Studies III: Economy, Technology, Environment and Security', 'economy of India and Karnataka, farming, technology, environment, disasters and security'),
+      ('ka_4', 'gs-4-ethics', 'General Studies IV: Ethics', 'ethics, values, thinkers, probity and three case studies'),
+      ('ka_es', 'essay', 'Essay Paper', 'world and national issues, and issues of Karnataka')]
+KL = [('kl_1', 'paper-1', 'Paper I: History and Culture', 'history of India, Kerala and the world, and the cultural heritage of Kerala'),
+      ('kl_2', 'paper-2', 'Paper II: Constitution, Governance, Science and Environment', 'Constitution, administration, science, technology, environment and disasters'),
+      ('kl_3', 'paper-3', 'Paper III: Economy and Geography', 'Indian economy, Kerala economy and geography')]
+AP = [('ap_es', 'general-essay', 'Paper I: General Essay', 'regional, national and world issues'),
+      ('ap_2', 'paper-2-history-culture-and-geography', 'Paper II: History, Culture and Geography', 'history, culture and geography of India and Andhra Pradesh'),
+      ('ap_3', 'paper-3-polity-governance-law-and-ethics', 'Paper III: Polity, Governance, Law and Ethics', 'Constitution, administration, law and ethics'),
+      ('ap_4', 'paper-4-economy-and-development', 'Paper IV: Economy and Development', 'economy and development of India and Andhra Pradesh'),
+      ('ap_5', 'paper-5-science-technology-and-environment', 'Paper V: Science, Technology and Environment', 'science, technology, environment, disasters and data')]
 
 
-def _sets(L, three): return [y for f, psl, nm, about in L for y in ([(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for j in (1, 2, 3)] if three(f) else [(f, psl, nm, about, 0)])]
-SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: True), 'RAS': _sets(RA, lambda f: True), 'MPSCRS': _sets(MH, lambda f: True), 'WBCS': _sets(WB, lambda f: True), 'TNG1': TN, 'KPSCGP': KA, 'KAS': KL, 'APG1': AP}
+NSET = lambda f: next(j for j in (3, 2, 1) if j == 1 or os.path.isfile(os.path.join(D, f'{f}_{j}.txt')))
+def _sets(L, three): return [y for f, psl, nm, about in L for y in ([(f + (f'_{j}' if j > 1 else ''), psl + (f'-set-{j}' if j > 1 else ''), nm, about, j) for j in range(1, NSET(f) + 1)] if three(f) else [(f, psl, nm, about, 0)])]
+SETS = {'MPPSC': _sets(MP, lambda f: True), 'BPSC': _sets(BR, lambda f: f == 'br_gh'), 'UPPCS': _sets(UP, lambda f: True), 'RAS': _sets(RA, lambda f: True), 'MPSCRS': _sets(MH, lambda f: True), 'WBCS': _sets(WB, lambda f: True), **{k: _sets(L, lambda f: True) for k, L in (('TNG1', TN), ('KPSCGP', KA), ('KAS', KL), ('APG1', AP))}}
 SLUG_OF = {'MPPSC': 'mppsc-state-service', 'BPSC': 'bpsc-cce', 'UPPCS': 'uppsc-pcs', 'RAS': 'rpsc-ras', 'MPSCRS': 'mpsc-rajyaseva', 'WBCS': 'wbcs', 'TNG1': 'tnpsc-group-1', 'KPSCGP': 'kpsc-kas', 'KAS': 'kerala-kas', 'APG1': 'appsc-group-1'}
 def hub(k): return f'/{SLUG_OF[k]}/{SUB}/'
 def rows(f): return [l.split('|') for l in open(os.path.join(D, f + '.txt'), encoding='utf-8').read().strip().split('\n')]
@@ -143,7 +144,7 @@ def body_of(k, f):
         if g('C'):
             out += h('Section B: Case studies', f'{len(g("C"))} questions, 20 marks each. Limit: 250 words. The model gives an outline; more than one answer can be right.')
             for r in g('C'): n += 1; out += card(n, r[1], '20 marks, 250 words', outline(*r[2:5]), show='Show answer outline')
-    elif re.fullmatch('(tn|ka|kl|ap)_[1-5]', f):
+    elif re.fullmatch('(tn|ka|kl|ap)_[1-5](_[23])?', f):
         mk = {'tn': (10, 15), 'ka': (10, 15), 'kl': (5, 5), 'ap': (10, 10)}[f[:2]]; wd = {'tn': (150, 250), 'ka': (150, 250), 'kl': (100, 100), 'ap': (150, 200)}[f[:2]]
         if f[:2] in ('tn', 'ka'):
             for t, nm in (('S', 'Section A'), ('L', 'Section B'), ('C', 'Section C: Case studies')):
@@ -156,11 +157,11 @@ def body_of(k, f):
                 if r[0] == 'H': out += h(e(r[1]), e(r[2]) + ('. Some models give an outline; write those in full sentences.' if f[:2] == 'ap' else '. About 6 minutes for each.'))
                 elif r[0] == 'S': n += 1; out += card(n, r[1], f'{mk[0]} marks', para(r[2]))
                 else: n += 1; out += card(n, r[1], f'{mk[1]} marks', outline(*r[2:5]), show='Show answer outline')
-    elif f in ('ka_es', 'ap_es'):
-        for sec, note in ((('1', 'International and national importance'), ('2', 'State and local importance')) if f == 'ka_es' else (('1', 'Regional issues'), ('2', 'National issues'), ('3', 'World and social issues'))):
-            out += h(f'Section {sec}: {note}', 'Choose 1. 125 marks, about 1,000 to 1,200 words.' if f == 'ka_es' else 'Choose 1. We suggest 50 marks and about 800 words for each essay.')
+    elif f[:5] in ('ka_es', 'ap_es'):
+        for sec, note in ((('1', 'International and national importance'), ('2', 'State and local importance')) if f[:2] == 'ka' else (('1', 'Regional issues'), ('2', 'National issues'), ('3', 'World and social issues'))):
+            out += h(f'Section {sec}: {note}', 'Choose 1. 125 marks, about 1,000 to 1,200 words.' if f[:2] == 'ka' else 'Choose 1. We suggest 50 marks and about 800 words for each essay.')
             for r in R:
-                if r[1] == sec: n += 1; out += card(n, r[2], '125 marks' if f == 'ka_es' else '50 marks', outline(*r[3:6]), show='Show essay outline')
+                if r[1] == sec: n += 1; out += card(n, r[2], '125 marks' if f[:2] == 'ka' else '50 marks', outline(*r[3:6]), show='Show essay outline')
     elif f.startswith('mh_es'):
         for sec, note in (('A', 'Society, history and values'), ('B', 'Resources, cities, technology and farming')):
             out += h(f'Section {sec}: {note}', 'Choose 1. 125 marks, about 1,000 to 1,200 words.')
@@ -281,11 +282,11 @@ def build(G):
             if re.fullmatch('mh_[1-4](_[23])?', f): full = ' It is one full 250-mark paper.'
             if re.match('mh_(ma|en)', f): full = ' It is one full 300-mark paper.'
             if f.startswith('up_gh'): full = ' It is one full 150-mark paper.'
-            if re.fullmatch('(tn|ka|kl|ap)_[1-5]', f): full = ' ' + {'t': 'The marks add up to one 250-mark paper.', 'k': 'The marks add up to one 250-mark paper.', 'a': 'The marks add up to one 150-mark paper.'}[f[0]] if not f.startswith('kl') else ' The marks add up to one 100-mark paper.'
+            if re.fullmatch('(tn|ka|kl|ap)_[1-5](_[23])?', f): full = ' ' + {'t': 'The marks add up to one 250-mark paper.', 'k': 'The marks add up to one 250-mark paper.', 'a': 'The marks add up to one 150-mark paper.'}[f[0]] if not f.startswith('kl') else ' The marks add up to one 100-mark paper.'
             if k == 'BPSC' and '_gh' not in f: full = ' That is enough for about three practice papers.'
             if st:   # one line for a part, with its three sets
                 if st == 1: cards += f'<li><b>{e(nm)}</b><br><span class="small">{e(about[0].upper() + about[1:])}</span><br><span class="small">'
-                cards += f'<a href="{path}">Set {st}</a> ({n})' + (' · ' if st < 3 else '</span></li>')
+                cards += f'<a href="{path}">Set {st}</a> ({n})' + (' · ' if st < NSET(f[:-2] if re.search('_[23]$', f) and st > 1 else f) else '</span></li>')
             else:
                 cards += f'<li><a href="{path}"><b>{e(nm)}</b></a> <span class="muted small">({n})</span><br><span class="small">{e(about[0].upper() + about[1:])}</span></li>'
             pv, nx = (L[i - 1] if i else None), (L[i + 1] if i + 1 < len(L) else None)
