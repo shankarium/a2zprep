@@ -501,7 +501,8 @@ ENT.update({
   about='IIT JAM is the entrance exam for a master\'s in science at the IITs and IISc. It is the route for B.Sc graduates who want an M.Sc at India\'s top institutes, often leading to research careers.',
   stream='B.Sc or equivalent', freq='Once a year, in February', mode='Computer-based test (CBT)',
   cands='Tens of thousands of science graduates every year',
-  dates=[('JAM 2027 exam', 'Sunday, 14 February 2027', 'official'),
+  dates=[('Admit card', 'From 5 January 2027 on JOAPS', 'official'),
+         ('JAM 2027 exam', 'Sunday, 14 February 2027', 'official'),
          ('Result', 'Expected March 2027', 'expected'),
          ('Admission (JOAPS, CCMN)', 'April – June 2027', 'expected')],
   elig=[('Qualification', 'Bachelor\'s degree, or in the final year; programme-specific subject requirements apply'),
@@ -523,6 +524,7 @@ ENT.update({
        ('How many papers can I take?', 'One or two, provided they are in different sessions.'),
        ('Which institutes accept JAM?', 'The IITs, IISc and, through CCMN, NITs and other central institutes; several IISERs and other institutes also use JAM.')],
   src=[('JAM 2027 official website', 'https://jam.iitkgp.ac.in/test-schedule.html'),
+       ('JAM 2027 Information Brochure (official)', 'https://jam.iitkgp.ac.in/docs/Info_Brochure.pdf'),
        ('Careers360: IIT JAM 2027', 'https://university.careers360.com/articles/iit-jam-2027')]),
 
  'SNAP': dict(level='pg',
