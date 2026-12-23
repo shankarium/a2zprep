@@ -5,7 +5,7 @@ Runs after every page is written:
 - English and Hindi versions of the same page point at each other (hreflang), so Google shows the right one;
 - duplicate titles get the page's own heading in front; titles longer than 65 characters drop the brand suffix
   (Google cuts them off anyway, and the brand still shows as the site name)."""
-import os, re, glob, json, hashlib, html, datetime
+import os, re, glob, json, hashlib, html, datetime, collections
 
 SITE = 'https://www.a2zprep.in'
 SUFFIX = ' | A2Z Prep'
@@ -204,22 +204,79 @@ def run(root, tools, t0=None, pages=None):
     return len(idx), len(changed), len(pairs) // 2
 
 
+_SKIP = re.compile(r'<(script|style|svg|nav|template)\b.*?</\1>|<div class="byline">.*?</div>|<p class="updated">.*?</p>|<!--.*?-->', re.S)
+
+
+def blocks(s):
+    """The page's own text, as a set of pieces: the shared header, footer, share box and date lines are left out."""
+    m = re.search(r'<main[^>]*>(.*)</main>', s, re.S)
+    b = _SKIP.sub(' ', m.group(1) if m else s)
+    b = re.sub(r'<section><div class="wrap"><div (?:data-share|class="panel morebox").*?</section>', ' ', b, flags=re.S)
+    b = re.sub(r'<div class="panel" id="samples">.*?(?=<div class="panel"|</section>)', ' ', b, flags=re.S)  # sample questions are re-picked when the bank grows
+    b = re.sub(r'</?(?:b|i|em|strong|span|a|sup|sub|small|mark|time|code)\b[^>]*>', '', b)
+    return {t for t in (re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in re.split(r'<[^>]+>', b)) if len(t) > 3}
+
+
+def changed_pages(old, new, common=40):
+    """Pages whose own content changed. old and new: path -> set of text pieces. Text that turns up on many pages
+    at once is a change of the shared layout, not of the page, so it does not count."""
+    add = {p: b - old[p] for p, b in new.items() if p in old}
+    gone = {p: old[p] - b for p, b in new.items() if p in old}
+    n = collections.Counter(t for b in add.values() for t in b); g = collections.Counter(t for b in gone.values() for t in b)
+    return {p for p in add if any(n[t] < common for t in add[p]) or any(g[t] < common and len(t) > 40 for t in gone[p])}
+
+
+def _published_version(root, idx):
+    """The last published version of each page (git HEAD) and its dates."""
+    import subprocess
+    f = {p: (p.strip('/') + '/' if p != '/' else '') + 'index.html' for p in idx}; ps = sorted(idx)
+    r = subprocess.run(['git', 'cat-file', '--batch'], cwd=root, input=''.join(f'HEAD:{x}\n' for x in [f[p] for p in ps] + ['tools/lastmod_real.json']).encode(), capture_output=True, check=True).stdout
+    out, i = [], 0
+    for _ in range(len(ps) + 1):
+        e_ = r.index(b'\n', i); h = r[i:e_].split()
+        if h[-1] == b'missing': out.append(None); i = e_ + 1; continue
+        n = int(h[2]); out.append(r[e_ + 1:e_ + 1 + n].decode('utf-8', 'replace')); i = e_ + 1 + n + 1
+    lm = json.loads(out[-1] or '{}')
+    return {p: blocks(x) for p, x in zip(ps, out) if x and 'http-equiv="refresh"' not in x[:3000]}, {p: v if isinstance(v, str) else v[1] for p, v in lm.items()}
+
+
 def sitemap(root, tools, head, idx, today):
-    # lastmod from the main content only (ignores the shared header and footer)
+    """lastmod = the day a page's own content last changed (tools/lastmod_real.json). It is compared with the last
+    published version, so a rebuild or a change of the shared layout does not move the dates."""
     lmf = os.path.join(tools, 'lastmod_real.json')
-    old = json.load(open(lmf)) if os.path.exists(lmf) else {}
-    lm = {}
-    for p in sorted(idx):
-        s = head[p]
-        m = re.search(r'<main[^>]*>(.*)</main>', s, re.S)
-        body = m.group(1) if m else s
-        body = re.sub(r'Last updated[^<]*', '', body)
-        h = hashlib.md5(body.encode('utf-8')).hexdigest()[:12]
-        lm[p] = old[p] if p in old and old[p][0] == h else [h, today]
+    try: old, was = _published_version(root, idx)
+    except Exception as ex:  # no git history here: keep the saved dates
+        print('lastmod: could not read the published version:', ex)
+        was = {p: v if isinstance(v, str) else v[1] for p, v in json.load(open(lmf)).items()}; old = {p: blocks(head[p]) for p in was if p in idx}
+    ch = changed_pages(old, {p: blocks(head[p]) for p in idx})
+    lm = {p: was[p] if p in old and p in was and p not in ch else today for p in sorted(idx)}
     json.dump(lm, open(lmf, 'w'), separators=(',', ':'))
+    print('pages whose own content changed since the last publish:', sum(v == today for v in lm.values()))
+    pf = os.path.join(tools, 'published.json'); pub = json.load(open(pf)) if os.path.exists(pf) else {}
+    lm = {p: [0, max(d, pub.get(p, d))] for p, d in lm.items()}
     _dates(root, tools, head, idx, lm, today)
     urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{lm[p][1]}</lastmod></url>' for p in sorted(idx, key=lambda x: (x.count('/'), x)))
     open(os.path.join(root, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+
+
+# No date line on these: current affairs is kept without dates at the top (Shankar, December 2026); lessons, games and legal pages do not need one.
+_NO_LINE = re.compile(r'^/(current-affairs|daily-quiz|daily|kids|school|login|admin|my-prep|request|search|contact|terms|privacy-policy|delete-account|ml)/|^/$')
+
+
+def _show_date(p, s, d):
+    """One visible date a page, the same as in the page data and the sitemap: Google asks for the two to agree."""
+    a, k, b = s.partition('</h1>')
+    y = datetime.date.fromisoformat(d); hi = p.startswith('/hi/')
+    t = f'<time datetime="{d}">{y.day} {y:%B %Y}</time>'
+    s = re.sub(r'(Facts last checked )<time datetime="[^"]*">([^<]*)</time>', r'\1\2', s)
+    line = f'<p class="updated">{"अंतिम अपडेट" if hi else "Last updated"}: {t}</p>'
+    if '<p class="updated">Last updated ' in s: return re.sub(r'(<p class="updated">)Last updated \d{1,2} \w+ \d{4}', lambda m: f'{m.group(1)}Last updated: {t}', s, count=1)
+    if _NO_LINE.match(p) or not k: return s
+    if '<div class="byline">' in s: return s.replace('<div class="byline">', f'<div class="byline"><span>Last updated: {t}</span>', 1)
+    a, k, b = s.partition('</h1>')
+    m = re.match(r'\s*<p class="lead"[^>]*>.*?</p>', b, re.S)
+    cut = m.end() if m else 0
+    return a + k + b[:cut] + line + b[cut:]
 
 
 _DATES = re.compile(r'<script type="application/ld\+json" id="a2z-dates">.*?</script>', re.S)
@@ -246,5 +303,6 @@ def _dates(root, tools, head, idx, lm, today):
         else:
             ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': SITE + p, 'datePublished': d0, 'dateModified': d1})
             s = s.replace('</head>', f'<script type="application/ld+json" id="a2z-dates">{ld}</script></head>', 1)
+        s = _show_date(p, s, d1)
         if s != orig:
             open(os.path.join(root, p.strip('/'), 'index.html') if p != '/' else os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(s); head[p] = s
