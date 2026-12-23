@@ -6433,7 +6433,7 @@ def build_meta():
     open(os.path.join(ROOT, '91524dc9cd1e4b78b8a869262884b63a.txt'), 'w').write('91524dc9cd1e4b78b8a869262884b63a')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')  # no blocks: Shankar asked to remove every block (22 Dec 2026)
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'vl.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
@@ -6442,7 +6442,7 @@ if __name__ == '__main__':
     build_home(); build_categories(); build_upcoming(); build_updates(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_psu_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior(); build_extra()
     import caf_written; caf_written.build(globals())
     MW.build(globals())
-    import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vl_build; vl_build.build(globals())
+    import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vz_build; vz_build.build(globals())
     try:  # refresh the internal common pool (tools/pool): not published as pages
         import subprocess
         subprocess.run([_sys.executable, os.path.join(TOOLS, 'pool', 'pool.py'), 'build'], check=True)
