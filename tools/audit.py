@@ -15,8 +15,24 @@ CHECKS = [
  ('practice', f'Practice questions ({MINQ}+)', lambda k: B.qcount(k) >= MINQ),
  ('own', 'Every question belongs to this exam only', lambda k: all(q.get('x') == k and q['ex'] == [k] for q in B.Q if k in q['ex'])),
 ]
+def google_check():
+    """What Google reads on every sitemap page must be right: open to search, own address, and one honest date
+    (page data = visible "Last updated" = sitemap). No hidden first-published date, except on daily current affairs."""
+    import re
+    root, site, bad = os.path.join(HERE, '..'), 'https://www.a2zprep.in', []
+    for u, d in re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>', open(os.path.join(root, 'sitemap.xml'), encoding='utf-8').read()):
+        p = u[len(site):]; f = os.path.join(root, p.strip('/'), 'index.html')
+        if not os.path.exists(f): bad.append((p, 'page missing')); continue
+        s = open(f, encoding='utf-8').read()
+        if 'datePublished' in s and not p.startswith('/current-affairs/'): bad.append((p, 'hidden published date'))
+        if set(re.findall(r'"dateModified": ?"([^"]*)"', s)) != {d}: bad.append((p, 'page data date is not the sitemap date'))
+        if any(x != d for x in re.findall(r'Last updated: <time datetime="([^"]*)"', s)): bad.append((p, 'visible date is not the sitemap date'))
+        if f'<link rel="canonical" href="{u}"' not in s: bad.append((p, 'wrong canonical address'))
+        if re.search(r'<meta name="(robots|googlebot)" content="[^"]*noindex', s): bad.append((p, 'closed to Google'))
+    for b in bad[:10]: print('GOOGLE CHECK:', *b)
+    return len(bad)
 def main():
-    bad = 0
+    bad = google_check()
     print(f'{"exam":10}' + ''.join(f'{c[0]:>10}' for c in CHECKS))
     for k in B.ALLX:
         row = []
