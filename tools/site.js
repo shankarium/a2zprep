@@ -32,7 +32,7 @@
     var upd=function(lastQ){
       var ids=qs.map(function(q){return q.id}),att=0,cor=0;
       ids.forEach(function(id){if(ans[id]){att++;if(ans[id].ok)cor++}});
-      if(score){$('#sc-att').textContent=att+' / '+ids.length;$('#sc-cor').textContent=cor;
+      if(score){score.classList.toggle('on',att>0);$('#sc-att').textContent=att+' / '+ids.length;$('#sc-cor').textContent=cor;
       $('#sc-acc').textContent=att?Math.round(cor/att*100)+'%':'–';}
       shareRes(att,cor,lastQ);
     };

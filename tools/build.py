@@ -774,8 +774,22 @@ def share_box(path, title, body):
             f'data-lead="Found this useful? Share it with a friend who is preparing too."></div></div></section>')
 
 
+def EXAM_OF_PATH(path):
+    """The exam an inner page belongs to: /<exam>/<anything>/ or /previous-year-papers/<exam>/."""
+    a = path.strip('/').split('/')
+    if len(a) < 2 or 'visual-lessons' in a: return None
+    s_ = a[1] if a[0] == 'previous-year-papers' else a[0]
+    return next((k for k, v in SLUG.items() if v == s_), None)
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True, lang=None):
     url = SITE + path
+    _pk = EXAM_OF_PATH(path)
+    if _pk and '<nav class="prep' not in body:
+        _pm = re.search(r'<p class="lead"[^>]*>.*?</p>(?:\s*<p class="updated">.*?</p>)?', body, re.S) or re.search(r'</h1>', body)
+        if _pm:
+            body = body[:_pm.end()] + prep_bar(_pk, path) + body[_pm.end():]
+            if 'prep-s' in body: body = re.sub(r'<span class="plinks">.*?</span>', '', body, count=1, flags=re.S)
     body = body + share_box(path, title, body) + more_box(path, title)
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
@@ -1639,7 +1653,7 @@ def imp_links(k):
     if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
     if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">Open</a>'))
-    if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k)))
+    if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k) if len(MODEL_OF[k]) < 3 else f'<details class="mpl"><summary>See all {len(MODEL_OF[k])} papers</summary>{model_links(k)}</details>'))
     if k in MW.SETS: rows.append(('Mains answer writing', f'<a href="{MW.hub(k)}">{MW.count(k)} questions with model answers</a>'))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/#exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
@@ -1647,7 +1661,8 @@ def imp_links(k):
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
     if k in HI_KEYS: rows.append(('हिंदी में गाइड', f'<a href="/hi/{slug}/" lang="hi">पढ़ें</a>'))
     if k not in ENT: rows.append(('Am I eligible?', '<a href="/eligibility-checker/">Eligibility checker</a>'))
-    tr = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in rows)
+    lk = lambda b: '<div class="lk">' + b.replace('</a> · <a', '</a><a') + '</div>'
+    tr = ''.join(f'<tr><th scope="row">{a}</th><td>{lk(b)}</td></tr>' for a, b in rows)
     return f'<div class="panel implinks"><h2>{e(short)}: important links</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{tr}</tbody></table></div></div>'
 
 
@@ -1663,20 +1678,39 @@ def upbox(k):
     return f'<div class="panel uphi"><h2>{SHORT[k]}: upcoming dates</h2>{cd}<ul class="uplist">{rows}</ul><p class="small" style="margin-top:6px">{upd}<a href="/upcoming-exams/">All upcoming exams →</a></p></div>'
 
 
+def study_links(k):
+    """The study links of an exam, in the order a student uses them: (kind, url, icon, label, detail).
+    kind sets the colour everywhere on the site: s = study notes, p = practice, m = mock tests, q = question papers."""
+    slug, L = SLUG[k], []
+    if k in BOOKS: L.append(('s', BOOKS[k], '📖', 'Study notes', 'Full syllabus, read online'))
+    if qcount(k): L.append(('p', prac_url(k), '✏️', 'Practice', f'{qcount(k):,} solved questions'))
+    if k in MOCK_OF:
+        n = sum(m['code'] == k for m in MOCKS)
+        L.append(('m', f'/mock-tests/#{k.lower()}' if n > 1 else MOCK_OF[k], '⏱️', 'Mock tests' if n > 1 else 'Mock test', f'{n} timed tests' if n > 1 else 'Timed, with solutions'))
+    if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): L.append(('q', f'/previous-year-papers/{slug}/', '📄', 'Past papers', 'And model papers' if k in MODEL_OF else 'Where to find them'))
+    elif k in MODEL_OF: L.append(('q', f'/model-papers/{MODEL_OF[k][0]["slug"]}/', '📄', 'Model papers', 'With answers'))
+    if k in MW.SETS: L.append(('w', MW.hub(k), '🖊️', 'Mains answer writing', f'{MW.count(k)} questions with model answers'))
+    return L
+
+
+def prep_bar(k, path=''):
+    """Coloured buttons to notes, practice, mocks and papers. On an exam's inner pages the page's own button is left out."""
+    L = [x for x in study_links(k) if x[1].split('#')[0] != path and not (x[0] == 'w' and path.startswith(x[1]))]
+    if len(L) < 2: return ''
+    small = ' prep-s' if path else ''
+    return (f'<nav class="prep{small}" aria-label="Prepare for {SHORT[k]}"><p class="prep-h">{"Prepare for " + e(SHORT[k]) if path else "Start preparing, free"}</p><div class="prep-g">'
+            + ''.join(f'<a class="pb pb-{c}" href="{u}"><span class="pi" aria-hidden="true">{i}</span><span class="pt"><b>{t}</b><small>{d}</small></span></a>' for c, u, i, t, d in L) + '</div></nav>')
+
+
 def start_bar(k):
-    """The first thing on an exam page: everything a student can do for this exam, in one row."""
-    slug = SLUG[k]
-    items = []
-    if k in MOCK_OF: items.append((MOCK_OF[k], 'Free mock test', 'Timed, with answers'))
-    if qcount(k): items.append((prac_url(k), 'Practice questions', f'{qcount(k)} with explanations'))
-    items.append((f'/{slug}/syllabus/', 'Syllabus and pattern', 'Topic-wise, with weightage'))
-    if k in BOOKS: items.append((BOOKS[k], 'Study notes', 'Read online, free'))
-    if k in MW.SETS: items.append(MW.bar(k))
+    """Under the study buttons: the information links for this exam."""
+    slug, items = SLUG[k], [(f'/{SLUG[k]}/syllabus/', 'Syllabus and pattern', 'Topic-wise, with weightage')]
     if k in NEWS: items.append((news_url(k, 'admit-card'), 'Admit card and result', 'Status from the official site'))
     elif k in UPD: items.append((f'/{slug}/{UPD_SLUG}/', 'Admit card and result', 'Status from news reports' if k in REPORTED else 'Status from the official site'))
+    if UPD.get(k, {}).get('cutoff') or k in DEEP.CUTS: items.append((f'/cut-off/#{slug}', 'Previous cut-offs', 'Year by year'))
     items.append(('/current-affairs/', 'Current affairs', 'Daily, with a quiz'))
     cards = ''.join(f'<a class="sbar-i" href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in items)
-    return f'<nav class="sbar" aria-label="Prepare for {SHORT[k]}">{cards}</nav>'
+    return f'<nav class="sbar" aria-label="{SHORT[k]} information">{cards}</nav>'
 
 
 def author_line(k):
@@ -1707,7 +1741,7 @@ def build_guides():
 <p class="eyebrow">{e(g['body'])}</p>
 <h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
-{DEEP.update_box(k, globals())}{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
+{prep_bar(k)}{DEEP.update_box(k, globals())}{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
 <div class="fact"><small>Qualification</small><b>{ex_qual(k)}</b></div>
 <div class="fact"><small>Age (General)</small><b class="num">{agefull(g)}</b></div>
@@ -3365,7 +3399,7 @@ def build_entrance():
                      + ''.join(f'<li><a href="/study/{r[0]}/">{e(r[1])}</a></li>' for r in READER if ('AISSEE' if k == 'AISSEE' else 'Olympiads') in r[2]) + '</ul></div>')
         body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">{ {"12": "Entrance exam after 12th", "pg": "Exam after graduation", "sch": "School entrance exam" if k == "AISSEE" else "School olympiad"}[lv]}</p><h1>{e(x["short"])} {yr}: Exam Date, Eligibility, Pattern and Syllabus</h1>
-<p class="lead">{e(x["about"])}</p>{DEEP.update_box(k, globals())}{checked_line(k)}
+<p class="lead">{e(x["about"])}</p>{prep_bar(k)}{DEEP.update_box(k, globals())}{checked_line(k)}
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(x["site_url"])}" rel="nofollow noopener" target="_blank">Official website: {e(x["site"])}</a><a class="btn ghost" href="{hub}">{HUB_NAME[lv]}</a></div></div>
 <div class="panel"><h2>{e(x["short"])} at a glance</h2><div class="tscroll" style="margin-top:8px"><table class="kvt"><tbody>{facts_h}</tbody></table></div></div>
 <div class="panel"><h2>{e(x["short"])} {yr} important dates</h2><ul class="uplist">{dates}</ul><p class="muted small" style="margin-top:6px">Expected dates follow previous years and change once the official notice is out. <a href="/upcoming-exams/">Exam calendar →</a></p></div>
@@ -5016,6 +5050,7 @@ def build_mocks():
                   lang_switch(path), (f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="en" title="English">EN</a>' if hi else f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="hi" title="हिंदी में">हि</a>') if twin else ('<a class="lswitch" href="/mock-tests/" lang="en" title="English">EN</a>' if hi else lang_switch(path)), 1))
         cards.setdefault(k, []).append((path, m, nq, maxm))
     order = sorted(cards, key=lambda k: upc_by[k]['d'] if k in upc_by else '9999')
+    def fold(c, what, n=4): return ''.join(c) + '</div>' if len(c) <= n + 1 else ''.join(c[:n]) + f'</div><details class="mk-more"><summary>Show {len(c) - n} more {what}</summary><div class="mk-list">{"".join(c[n:])}</div></details>'
     html_ = ''
     for k in order:
         up = upc_by.get(k)
@@ -5023,8 +5058,8 @@ def build_mocks():
         nxt = (('<p class="small muted">Coming up: ' + ' · '.join(f'{e(u["event"])}, {e(u["when"])}' for u in ups) + '</p>') if len(ups) > 1
                else (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else ''))
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '') + '<div class="mk-list" style="margin-top:10px">'
-                  + ''.join(f'<div class="mk-card"><b>{e(m["title"])}</b> ' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}">Take the test</a></div>' for p, m, nq, maxm in cards[k])
-                  + '</div></div>')
+                  + fold([f'<div class="mk-card"><b>{e(m["title"])}</b> ' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}" aria-label="Take the test: {e(m["title"])}">Start</a></div>' for p, m, nq, maxm in cards[k]], 'tests')
+                  + '</div>')
     soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
