@@ -209,7 +209,7 @@
         {
           "marks": 2,
           "question": "Differentiate between $_GET and $_POST in PHP.",
-          "answer": "$_GET retrieves form data sent via URL parameters (visible, size-limited); $_POST retrieves data sent in the HTTP request body (secure, no practical size limit)."
+          "answer": "$_GET retrieves form data sent via URL parameters (visible, size-limited); $_POST retrieves data sent in the HTTP request body (not shown in the URL, so more secure than GET, and suited to large amounts of data)."
         }
       ]
     },

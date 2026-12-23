@@ -293,8 +293,8 @@
           "question_type": "Short Answer",
           "marks": 2,
           "topic": "Increment/Decrement",
-          "question": "If a = 5, find the value of b = ++a + a++.",
-          "detailed_answer": "++a makes a=6 (6); a++ uses 6 then makes a=7. b = 6 + 6 = 12 (a becomes 7)."
+          "question": "If a = 5, find the values of x, y, b and a after: x = ++a; y = a++; b = x + y;",
+          "detailed_answer": "x = ++a makes a = 6 and x = 6; y = a++ uses 6 then makes a = 7, so y = 6. b = x + y = 6 + 6 = 12 (a becomes 7). (Writing ++a + a++ in one expression is undefined behaviour in C++.)"
         },
         {
           "exam_source": "Kerala DHSE Improvement Exam",
@@ -472,7 +472,7 @@
           "marks": 3,
           "topic": "Character Functions",
           "question": "What is the output of: cout << (char)toupper('a') << isdigit('7');?",
-          "detailed_answer": "A1 (toupper converts 'a' to 'A', isdigit('7') returns non-zero/true)."
+          "detailed_answer": "A followed by a non-zero integer, e.g. A1 (toupper converts 'a' to 'A'; isdigit('7') returns a non-zero/true value whose exact value depends on the compiler, e.g. some compilers print A2048)."
         },
         {
           "exam_source": "Kerala DHSE Pre-Model",
