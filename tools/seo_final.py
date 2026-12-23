@@ -294,15 +294,18 @@ def _dates(root, tools, head, idx, lm, today):
     for p in idx:
         s = head[p]; orig = s
         d0, d1 = pub[p], max(lm[p][1], pub[p])
+        # The page shows only "Last updated", so the page data gives only that date too: a hidden first-published date made search
+        # results show the old day. Daily current affairs pages keep theirs: it is the day of the news.
+        P = f', "datePublished": "{d0}"' if p.startswith('/current-affairs/') else ''
         s = _DATES.sub('', s)
         if '"@type": "Article"' in s:  # exam guides already carry an Article block: give it the real dates
             t = re.sub(r'("@type": "Article"[^<]*?)"dateModified": "[^"]*"(, "datePublished": "[^"]*")?',
-                       lambda m: f'{m.group(1)}"dateModified": "{d1}", "datePublished": "{d0}"', s, count=1)
+                       lambda m: f'{m.group(1)}"dateModified": "{d1}"{P}', s, count=1)
             if t == s and not re.search(r'"@type": "Article"[^<]*?"dateModified"', s):
-                t = s.replace('"@type": "Article", ', f'"@type": "Article", "dateModified": "{d1}", "datePublished": "{d0}", ', 1)
+                t = s.replace('"@type": "Article", ', f'"@type": "Article", "dateModified": "{d1}"{P}, ', 1)
             s = t
         else:
-            ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': SITE + p, 'datePublished': d0, 'dateModified': d1})
+            ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': SITE + p, **({'datePublished': d0} if P else {}), 'dateModified': d1})
             s = s.replace('</head>', f'<script type="application/ld+json" id="a2z-dates">{ld}</script></head>', 1)
         s = _show_date(p, s, d1)
         if s != orig:
