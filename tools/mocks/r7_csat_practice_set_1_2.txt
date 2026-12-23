@@ -16,13 +16,13 @@ D) P243
 ANS: B
 EXP: The letters move 3 places forward: C, F, I, L, O. The numbers are multiplied by 3: 3, 9, 27, 81, 243. So the next term is O243.
 
-Q: A cube is painted red on all its faces and cut into 216 equal small cubes. How many small cubes have no face painted?
+Q: A cube is painted blue on all its faces and cut into 216 equal small cubes. How many small cubes have exactly one face painted?
 A) 8
-B) 64
-C) 68
-D) 76
+B) 96
+C) 100
+D) 108
 ANS: B
-EXP: Each edge is cut into 6 parts. These lie inside: (6 − 2)³ = 64.
+EXP: Each edge is cut into 6 parts. These lie inside the 6 faces: 6 × (6 − 2)² = 96.
 
 Q: If each letter is shifted one place forward, BANK becomes:
 A) CBML
@@ -96,41 +96,38 @@ D) 64
 ANS: B
 EXP: Here each term increases by 9, so the next term is 57.
 
-Q: In a group of 200 people, 77 like Hindi, 87 like English and 16 like both. How many like neither?
-A) 52
-B) 57
-C) 68
-D) 123
+Q: In a group of 200 people, 84 like Hindi, 80 like English and 21 like both. How many like neither?
+A) 57
+B) 62
+C) 78
+D) 116
 ANS: A
-EXP: People who like at least one = 77 + 87 − 16 = 148. Neither = 200 − 148 = 52.
+EXP: People who like at least one = 84 + 80 − 21 = 143. Neither = 200 − 143 = 57.
 
-Q: Statements: No soldier is lazy. Some lazy persons are rich.
-Conclusions:
-I. Some rich persons are not soldiers.
-II. No rich person is a soldier.
-Which of the conclusions follow from the statements?
-A) Only I follows
-B) Only II follows
-C) Both I and II follow
-D) Neither I nor II follows
-ANS: A
-EXP: The rich persons who are lazy cannot be soldiers, so some rich persons are not soldiers and I follows. Other rich persons may or may not be soldiers, so II does not follow.
-
-Q: Which one is different from the others?
-A) 17
-B) 23
-C) 27
-D) 29
+Q: Select the option that is related to the third number in the same way as the second number is related to the first number.
+7 : 50 :: 9 : ?
+A) 72
+B) 81
+C) 82
+D) 90
 ANS: C
-EXP: 27 is the odd one out: all others are prime numbers.
+EXP: 7² + 1 = 50, so 9² + 1 = 82.
 
-Q: Find the missing term: 2, 6, 12, 20, 30, ?
+Q: Find the odd one out: 43, 71, 17, 19, 51
+A) 17
+B) 19
+C) 51
+D) 71
+ANS: C
+EXP: The others are prime numbers.
+
+Q: Find the next number in the series: 2, 6, 12, 20, 30, ___.
 A) 36
 B) 40
 C) 42
 D) 44
 ANS: C
-EXP: The terms are 1×2, 2×3, 3×4, 4×5, 5×6, so the next is 6×7 = 42. The gaps 4, 6, 8, 10, 12 also lead to 30 + 12 = 42.
+EXP: The differences are 4, 6, 8, 10, so the next difference is 12. 30 + 12 = 42. (Also 1×2, 2×3, 3×4, 4×5, 5×6, 6×7 = 42.)
 
 Q: In a certain code, PLANET is written as QNDRJZ. How is GARDEN written in that code?
 A) HBSEFO
@@ -172,21 +169,21 @@ D) Saturday
 ANS: A
 EXP: Days from 2nd October to 25th December: 29 days to finish October (31 − 2), 30 days of November and 25 days of December. Total = 29 + 30 + 25 = 84 days. 84 = 12 × 7, so it is exactly 12 weeks later: Friday.
 
-Q: Starting from point K, Meera walks 12 m west, turns right and walks 5 m, turns right and walks 24 m, then turns right again and walks 5 m. Where is she now with respect to K?
-A) 12 m east
-B) 12 m west
-C) 13 m north-east
-D) 24 m east
+Q: Sunil walks 8 km towards south, turns left and walks 6 km, then turns left again and walks 16 km. How far and in which direction is he now from his starting point?
+A) 10 km, North-East
+B) 10 km, South-East
+C) 10 km, North-West
+D) 14 km, North-East
 ANS: A
-EXP: She goes 12 m west, 5 m north, then 24 m east (12 m beyond K) and finally 5 m south, back to K's line. She is 12 m east of K.
+EXP: After the turns he walks 8 km south, 6 km east and 16 km north, so he is 8 km north and 6 km east of the start. Distance = √(8² + 6²) = 10 km, towards the north-east.
 
-Q: Choose the number that completes the pair: 7 : 56 :: 4 : ?
-A) 18
-B) 20
-C) 21
-D) 24
+Q: Choose the number that completes the pair: 8 : 65 :: 10 : ?
+A) 99
+B) 101
+C) 102
+D) 111
 ANS: B
-EXP: The second number is the first multiplied by the next number. For 4 it is 20.
+EXP: The second number is the square of the first plus 1. For 10 it is 101.
 
 Q: Today is Wednesday. What day of the week will it be 60 days from today?
 A) Friday
@@ -196,13 +193,13 @@ D) Monday
 ANS: C
 EXP: Every 7 days the same day comes back. 60 = 8 × 7 + 4, so after 56 days it is Wednesday again, and 4 more days take us to Sunday.
 
-Q: If today is Friday, what day will it be after 44 days?
+Q: 1 January 2026 is a Thursday. Which day of the week is 26 January 2026?
 A) Wednesday
-B) Sunday
-C) Monday
+B) Monday
+C) Sunday
 D) Tuesday
 ANS: B
-EXP: 44 = 7 × 6 + 2. Move 2 day(s) ahead of Friday: Sunday.
+EXP: 26 January is 25 days after 1 January. 25 = 3 × 7 + 4, so the day moves 4 places forward: Thursday → Friday, Saturday, Sunday, Monday.
 
 Q: In a certain code language:
 'crop loan for farmers' is written as 'zi ta mo ku',
@@ -216,29 +213,30 @@ D) ku
 ANS: C
 EXP: crop is common to sentences 1 and 3, whose only common code is ta. early is common to 2 and 3: pa. farmers and loan are common to 1 and 2: mo and ku (in some order). In sentence 2 (mo ku pa le), with mo, ku and pa used, repay = le.
 
-Q: If S means ÷, Q means ×, R means + and P means −, what is the value of 72 S 12 Q 4 R 15?
-A) 36
-B) 39
-C) 43
-D) 48
+Q: If '+' means '×', '−' means '÷', '×' means '−' and '÷' means '+', then what is the value of 16 − 4 + 3 × 5 ÷ 2?
+A) 7
+B) 9
+C) 10
+D) 11
 ANS: B
-EXP: 72 ÷ 12 × 4 + 15 = 6 × 4 + 15 = 39.
+EXP: After replacing signs: 16 ÷ 4 × 3 − 5 + 2 = 4 × 3 − 5 + 2 = 12 − 5 + 2 = 9.
 
-Q: Data sufficiency: Is X older than Y? I. X was born in 2001. II. Y is 25 years old in 2026.
-A) I alone is sufficient
-B) II alone is sufficient
-C) Both together are not sufficient
-D) Both together are sufficient
-ANS: C
-EXP: Y was born in 2000 or 2001 depending on the birthday, and X in 2001. Without exact dates we cannot be sure who is older.
+Q: Statement: "The railway has started a new train between two cities to reduce overcrowding."
+Conclusions: I. The trains already running on that route were overcrowded. II. The new train will run at a loss.
+A) Only conclusion II follows
+B) Only conclusion I follows
+C) Neither I nor II follows
+D) Both I and II follow
+ANS: B
+EXP: A train started to reduce overcrowding implies the existing trains were overcrowded. Nothing in the statement is about loss.
 
-Q: In a row of children, A is 15th from the left and B is 22nd from the right. When A and B swap places, A becomes 26th from the left. How many children are in the row?
-A) 37
-B) 46
-C) 47
-D) 48
-ANS: C
-EXP: After the swap A is in B's old place, which is 26th from the left and 22nd from the right. Total = 26 + 22 − 1 = 47.
+Q: In a row facing north, Asha is at position 16 from the left and Gopal is at position 17 from the right. When they exchange places, Asha is at position 23 from the left. How many persons are in the row?
+A) 32
+B) 39
+C) 40
+D) 41
+ANS: B
+EXP: After the exchange Asha is at position 23 from the left and 17 from the right. Total = 23 + 17 − 1 = 39.
 
 Q: In the series 7 K # 3 M @ 9 P % 2 Q, how many numbers are immediately followed by a letter?
 A) 2
@@ -264,13 +262,13 @@ D) MJMZ
 ANS: C
 EXP: Each letter moves 2 places forward: R→T, O→Q, S→U, E→G. So L→N, I→K, L→N, and Y→A (after Z the alphabet starts again at A). LILY becomes NKNA.
 
-Q: In a code language, "clean is give" is "fi jo ro", "clean fruits water" is "lu ro zu" and "is fruits clean" is "ro lu fi". What is the code for "water"?
-A) fi
-B) jo
-C) zu
-D) ro
+Q: In a code language, "are trees sky" is "ti ge ni", "are we blue" is "ti mo pe" and "trees we are" is "ge ti pe". What is the code for "sky"?
+A) ge
+B) ti
+C) ni
+D) pe
 ANS: C
-EXP: "clean" is common to all three, so it is "ro". Comparing pairs gives "is" = "fi" and "fruits" = "lu". The code left for "water" is "zu".
+EXP: "are" is common to all three, so it is "ti". Comparing pairs gives "trees" = "ge" and "we" = "pe". The code left for "sky" is "ni".
 
 Q: Find the next number in the series: 4, 7, 13, 25, 49, ?
 A) 73

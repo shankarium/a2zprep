@@ -1,0 +1,42 @@
+# IIT JAM Mathematics mock 2: c2
+
+Q: Let A have rows (4, 1) and (2, 3). The larger eigenvalue of A is ____.
+ANS: 5
+EXP: λ² − 7λ + 10 = 0 gives λ = 2 and 5.
+
+Q: The maximum value of 3x + 4y on the circle x² + y² = 4 is ____.
+ANS: 10
+EXP: By the Cauchy–Schwarz inequality the maximum is √(9 + 16) × 2 = 10.
+
+Q: If y″ + 3y′ + 2y = 0, y(0) = 0 and y′(0) = 1, the value of 4y(ln 2) is ____.
+ANS: 1
+EXP: y = e⁻ˣ − e⁻²ˣ. At x = ln 2 it is 1/2 − 1/4 = 1/4, so 4y = 1.
+
+Q: The outward flux of F = (x, y, z) through the surface of the cube 0 ≤ x, y, z ≤ 2 is ____.
+ANS: 24
+EXP: By the divergence theorem the flux is 3 × volume = 3 × 8 = 24.
+
+Q: The number of elements of order 6 in Z₆ × Z₂ is ____.
+ANS: 6
+EXP: Total 12 elements. An element (a, b) has order 6 if a has order 6 (2 choices, any b: 4 elements), or a has order 3 and b = 1 (2 elements). The total is 6.
+
+Q: The value of ∫₀^∞ x³ e⁻ˣ dx is ____.
+ANS: 6
+EXP: It is Γ(4) = 3! = 6.
+
+Q: Let T: R³ → R³ be T(x, y, z) = (x + y, y + z, z + x). The determinant of T is ____.
+ANS: 2
+EXP: The matrix has rows (1, 1, 0), (0, 1, 1) and (1, 0, 1). Its determinant is 1(1 − 0) − 1(0 − 1) = 2.
+
+Q: The area enclosed by the curve r = 2 cos θ is kπ. The value of k is ____.
+ANS: 1
+EXP: The curve is a circle of radius 1 centred at (1, 0), so its area is π.
+
+Q: The value of lim (n→∞) n(√(n² + 8) − n) is ____.
+ANS: 4
+EXP: Multiply by the conjugate: 8n/(√(n² + 8) + n) → 4.
+
+Q: The length of the curve y = (2/3)x^(3/2) from x = 0 to x = 3 is L. The value of 3L is ____.
+ANS: 14
+EXP: y′ = √x, so L = ∫₀³ √(1 + x) dx = (2/3)(8 − 1) = 14/3 and 3L = 14.
+

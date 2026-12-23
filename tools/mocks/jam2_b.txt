@@ -1,0 +1,82 @@
+# IIT JAM Mathematics mock 2: b
+
+Q: Which of the following statements about real sequences are true?
+A) If (aₙ²) converges then (aₙ) converges
+B) Every bounded sequence converges
+C) Every Cauchy sequence converges
+D) Every bounded monotone sequence converges
+ANS: [CD]
+EXP: The first two follow from the completeness of R. The sequence (−1)ⁿ is bounded and its square converges, but it does not converge.
+
+Q: Let A be an n × n real matrix. Which of the following always hold?
+A) If A is skew-symmetric and n is odd, then det A = 0
+B) If A² = 0 then A = 0
+C) If A is invertible then A + I is invertible
+D) A and its transpose have the same eigenvalues
+ANS: [AD]
+EXP: det(A − λI) does not change under transpose. For odd n, det A = det(Aᵀ) = −det A. A matrix with a single 1 above the diagonal squares to 0. A = −I gives A + I = 0.
+
+Q: Which of the following groups are cyclic?
+A) The group of units modulo 7
+B) The group of units modulo 8
+C) Z₃ × Z₅
+D) Z₂ × Z₂
+ANS: [AC]
+EXP: Zₘ × Zₙ is cyclic only if gcd(m, n) = 1. The units modulo a prime form a cyclic group. The units modulo 8 are 1, 3, 5 and 7, and each has square 1.
+
+Q: Which of the following series are convergent but not absolutely convergent?
+A) Σ (−1)ⁿ n/(n + 1)
+B) Σ (−1)ⁿ/n²
+C) Σ (−1)ⁿ/√n
+D) Σ (−1)ⁿ/(n + 1)
+ANS: [CD]
+EXP: The first two satisfy the alternating series test, while Σ 1/√n and Σ 1/(n + 1) diverge. Σ 1/n² converges, so that series converges absolutely. The terms of the last do not tend to 0.
+
+Q: For the equation y′ = y^(2/3) with y(0) = 0, which of the following are solutions on R?
+A) y = x³/27
+B) y = x³
+C) y = x³/9
+D) y = 0
+ANS: [AD]
+EXP: For y = x³/27, y′ = x²/9 and y^(2/3) = x²/9. For y = x³, y′ = 3x² but y^(2/3) = x². For y = x³/9, y′ = x²/3 but y^(2/3) = x²/9^(2/3). The solution is not unique.
+
+Q: Which of the following functions are uniformly continuous on (0, 1)?
+A) √x
+B) x sin(1/x)
+C) 1/x
+D) sin(1/x)
+ANS: [AB]
+EXP: A continuous function on (0, 1) is uniformly continuous exactly when it has finite limits at both ends. √x and x sin(1/x) do. 1/x is unbounded and sin(1/x) has no limit at 0.
+
+Q: Let S = {(x, y, z) in R³ : x + y + z = 0}. Which of the following are correct?
+A) S is a subspace of dimension 2
+B) {(1, −1, 0), (0, 1, −1)} is a basis of S
+C) (1, 1, 1) is orthogonal to every vector of S
+D) S contains the vector (1, 1, −1)
+ANS: [ABC]
+EXP: One linear condition on R³ leaves dimension 2. The two listed vectors are independent and satisfy the equation. The dot product with (1, 1, 1) is x + y + z = 0. For (1, 1, −1) the sum is 1.
+
+Q: Let f(x, y) = x² − y². Which of the following are correct?
+A) f has a minimum on R²
+B) The gradient at (1, 1) is (2, −2)
+C) f is harmonic
+D) (0, 0) is a saddle point
+ANS: [BCD]
+EXP: fₓₓ f_yy − f_xy² = −4 < 0. fₓₓ + f_yy = 2 − 2 = 0. ∇f = (2x, −2y). f takes values as low as we like along the y-axis.
+
+Q: Let H be a subgroup of a finite group G. Which of the following are true?
+A) The order of H divides the order of G
+B) If the index of H in G is 2, H is normal
+C) If H is abelian, H is normal in G
+D) If n divides |G|, G has a subgroup of order n
+ANS: [AB]
+EXP: The first is Lagrange’s theorem. For index 2 the left and right cosets agree. A₄ has order 12 but no subgroup of order 6. In S₃ the subgroup {e, (1 2)} is abelian and not normal.
+
+Q: Which of the following improper integrals converge?
+A) ∫₁^∞ dx/√x
+B) ∫₁^∞ dx/x²
+C) ∫₀¹ dx/√x
+D) ∫₀^∞ e⁻ˣ x² dx
+ANS: [BCD]
+EXP: The values are 1, 2 and Γ(3) = 2. For the last, 2√x grows without limit.
+

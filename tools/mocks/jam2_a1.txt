@@ -1,0 +1,82 @@
+# IIT JAM Mathematics mock 2: a1
+
+Q: The limit of the sequence aₙ = (1 + 2/n)³ⁿ as n → ∞ is
+A) e³
+B) e⁶
+C) e⁵
+D) e²
+ANS: B
+EXP: (1 + 2/n)ⁿ → e², and the cube of this is e⁶.
+
+Q: Which of the following series converges?
+A) Σ n/(n + 1), n ≥ 1
+B) Σ 1/√n, n ≥ 1
+C) Σ 1/(n (ln n)²), n ≥ 2
+D) Σ 1/(n ln n), n ≥ 2
+ANS: C
+EXP: By the integral test ∫ dx/(x (ln x)²) = −1/ln x is finite. The integral of 1/(x ln x) is ln ln x, which is not. The other two diverge as a p-series and by the nth-term test.
+
+Q: The radius of convergence of Σ (n!/nⁿ) xⁿ is
+A) ∞
+B) e
+C) 1/e
+D) 1
+ANS: B
+EXP: aₙ/aₙ₊₁ = (1 + 1/n)ⁿ → e.
+
+Q: The number of generators of the cyclic group Z₂₄ is
+A) 4
+B) 8
+C) 6
+D) 12
+ANS: B
+EXP: It is φ(24) = 24 × 1/2 × 2/3 = 8.
+
+Q: The order of the permutation (1 2 3)(4 5 6 7) in S₇ is
+A) 24
+B) 7
+C) 12
+D) 4
+ANS: C
+EXP: The order of disjoint cycles is the LCM of their lengths: lcm(3, 4) = 12.
+
+Q: If T: R⁵ → R³ is a linear map onto R³, the dimension of its kernel is
+A) 0
+B) 5
+C) 2
+D) 3
+ANS: C
+EXP: Rank + nullity = 5 and the rank is 3.
+
+Q: The value of the integral ∫₀¹ ∫ₓ¹ e^(y²) dy dx is
+A) (e − 1)/2
+B) e/2
+C) (e + 1)/2
+D) e − 1
+ANS: A
+EXP: Change the order: ∫₀¹ ∫₀^y e^(y²) dx dy = ∫₀¹ y e^(y²) dy = (e − 1)/2.
+
+Q: An integrating factor of the equation dy/dx + (2/x) y = x, x > 0, is
+A) eˣ
+B) 2x
+C) 1/x²
+D) x²
+ANS: D
+EXP: The factor is exp(∫ 2/x dx) = x².
+
+Q: The divergence of the vector field F = (x²y, y²z, z²x) at (1, 1, 1) is
+A) 3
+B) 2
+C) 6
+D) 0
+ANS: C
+EXP: div F = 2xy + 2yz + 2zx = 6 at (1, 1, 1).
+
+Q: The set {1/n : n = 1, 2, 3, …} as a subset of R is
+A) both open and closed
+B) closed but not open
+C) neither open nor closed
+D) open but not closed
+ANS: C
+EXP: Its limit point 0 is missing, so it is not closed. No point has an interval around it inside the set, so it is not open.
+
