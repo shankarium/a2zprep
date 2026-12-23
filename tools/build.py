@@ -1643,7 +1643,7 @@ def imp_links(k):
     if k in MW.SETS: rows.append(('Mains answer writing', f'<a href="{MW.hub(k)}">{MW.count(k)} questions with model answers</a>'))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/#exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
-    if UPD.get(k, {}).get('cutoff'): rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
+    if UPD.get(k, {}).get('cutoff') or k in DEEP.CUTS: rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
     if k in HI_KEYS: rows.append(('हिंदी में गाइड', f'<a href="/hi/{slug}/" lang="hi">पढ़ें</a>'))
     if k not in ENT: rows.append(('Am I eligible?', '<a href="/eligibility-checker/">Eligibility checker</a>'))
@@ -5399,28 +5399,37 @@ def build_pyq_exams():
 def build_cutoffs():
     """Hub of previous-year cut-offs (from data.json updates[*].cutoff) with links to past papers and the admit card/result pages."""
     ks = [k for k, u in UPD.items() if u.get('cutoff')]
+    ks += [k for k in DEEP.CUTS if k in SLUG and k in SHORT and k not in ks]
     cards = ''
     for k in ks:
-        c = UPD[k]['cutoff']
+        more = ''
+        if k in DEEP.CUTS:
+            t_, head_, rows_, note_, ss_ = DEEP.CUTS[k]
+            more = f'<h3 style="margin-top:14px">{e(t_)}</h3>' + DEEP.tbl(head_, rows_) + f'<p class="small muted" style="margin-top:6px">{e(note_)} Source: {DEEP.src(ss_)}</p>'
+        c = UPD.get(k, {}).get('cutoff')
+        if not c:
+            cards += (f'<div class="panel" id="{SLUG[k]}"><h2>{e(SHORT[k])}</h2>{more}<p class="small" style="margin-top:6px"><a href="/{SLUG[k]}/">Exam guide</a> · <a href="/{SLUG[k]}/syllabus/">Syllabus and pattern</a>'
+                      + (f' · <a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f' · <a href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</p></div>')
+            continue
         rows = ''.join(f'<tr><td>{e(a)}</td><td class="r num">{e(b)}</td></tr>' for a, b in c['rows'])
         pp = G.get(k, {}).get('papers') or []
         ppl = ' · '.join(f'<a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a>' for t, u in pp[:3])
         cards += (f'<div class="panel" id="{SLUG[k]}"><h2>{e(SHORT[k])}</h2><p class="muted small">{e(c["title"])}</p>'
                   f'<div class="tscroll"><table><thead><tr><th>Category</th><th class="r">Cut-off</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                  f'<p class="small muted" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p>'
+                  f'<p class="small muted" style="margin-top:6px">{e(c["note"])} Source: <a href="{e(c["src"][1])}" rel="nofollow noopener" target="_blank">{e(c["src"][0])}</a></p>{more}'
                   f'<p class="small" style="margin-top:6px"><a href="/{SLUG[k]}/{UPD_SLUG}/">Admit card, answer key and result</a> · <a href="/{SLUG[k]}/syllabus/">Syllabus and pattern</a>'
                   + (f' · <a href="{MOCK_OF[k]}">Free mock test</a>' if k in MOCK_OF else '') + (f' · <a href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</p>'
                   + (f'<p class="small" style="margin-top:4px"><b>Previous papers:</b> {ppl}</p>' if ppl else '') + '</div>')
     toc = ''.join(f'<a href="#{SLUG[k]}">{e(SHORT[k])}</a>' for k in ks)
     body = f"""<section><div class="wrap stack" style="max-width:900px"><div><p class="eyebrow">Previous year cut-offs</p><h1>Previous Year Cut-Off Marks for SSC, UPSC and Bank Exams</h1>
-<p class="lead">The last official cut-offs for the most-searched government exams, category by category, with links to the official result pages, previous papers and our free mock tests. Use them to set a target score: aim comfortably above the last cut-off for your category.</p></div>
+<p class="lead">Past cut-offs for {len(ks)} exams, by category and year, with links to previous papers and our free mock tests. State PSC, defence, bank, railway and entrance exams are included. Use them to set a target score: aim comfortably above the last cut-off for your category.</p></div>
 <nav class="ctoc ljtoc" aria-label="Exams">{toc}</nav>
 {cards}
 <div class="panel"><h2>How cut-offs work</h2><ul class="clean" style="margin-top:8px"><li>A cut-off is the score of the last candidate who qualified in a category. It changes every year with the difficulty of the paper, the number of vacancies and the number of candidates.</li>
 <li>Exams held in many shifts (SSC, RRB, NTA) <b>normalise</b> scores, so cut-offs can have decimals.</li><li>Many exams also have <b>sectional</b> or <b>minimum qualifying</b> marks you must clear separately.</li>
 <li>Use your mock test scores to compare: if you are consistently 10–15 marks above the last cut-off for your category, you are in a good position.</li></ul></div>
 <div data-share="Previous year cut-offs for SSC CGL, CHSL, GD, UPSC and IBPS PO in one place: https://www.a2zprep.in/cut-off/" data-lead="Share with your exam group."></div>
-<p class="muted small">Cut-offs are copied from official result notices as reported by the sources linked. Always check the official PDF on the exam body's website.</p>
+<p class="muted small">Cut-offs are as reported by the sources linked, which copy them from the result notices. Always check the official PDF on the exam body's website.</p>
 </div></section>"""
     write('/cut-off/', page('/cut-off/', 'Previous Year Cut-Off Marks: SSC CGL, CHSL, GD, UPSC, IBPS PO | A2Z Prep',
                             'Previous year cut-off marks for SSC CGL, SSC CHSL, SSC GD, UPSC Civil Services and IBPS PO, category-wise with official sources, past papers and free mock tests.',
