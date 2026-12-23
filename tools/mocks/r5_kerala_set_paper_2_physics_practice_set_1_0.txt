@@ -105,16 +105,16 @@ ANS: A
 EXP: 5.2. Two significant figures; the dropped 5 follows an even digit, so 5.2 stays.
 
 Q: Capacitive reactance is ________.
-A) C/ω
-B) 1/ωC
-C) ωL
-D) ωC
-ANS: B
+A) ωL
+B) ωC
+C) C/ω
+D) 1/ωC
+ANS: D
 EXP: 1/ωC. X_C falls with frequency.
 
 Q: In an elastic collision… is conserved.
-A) only momentum
-B) only KE
+A) only KE
+B) only momentum
 C) both momentum and KE
 D) neither
 ANS: C
@@ -129,11 +129,11 @@ ANS: D
 EXP: ½kA². Constant.
 
 Q: Nuclear density ________.
-A) rises with A
-B) falls with A
-C) is zero
-D) is about the same for all nuclei
-ANS: D
+A) is about the same for all nuclei
+B) rises with A
+C) falls with A
+D) is zero
+ANS: A
 EXP: is about the same for all nuclei. Since volume ∝ A.
 
 Q: Telescope with f_o = 100 cm, f_e = 5 cm. Length in normal adjustment is ________.
@@ -184,13 +184,13 @@ D) 30 km/s
 ANS: C
 EXP: 11.2 km/s. √(2gR).
 
-Q: A dipole in a uniform electric field feels ________.
-A) a net force but no torque
-B) a torque but no net force
-C) both force and torque
-D) neither
+Q: The far field of a dipole falls off as ________.
+A) 1/r²
+B) 1/r³
+C) 1/r⁴
+D) 1/r
 ANS: B
-EXP: a torque but no net force. Forces +qE and −qE are equal and opposite but act at different points.
+EXP: 1/r³. Dipole fields fall faster than a point charge’s 1/r².
 
 Q: Work done in an isochoric process is ________.
 A) PΔV
@@ -224,28 +224,28 @@ D) n = 3 → 2
 ANS: A
 EXP: n = 2 → 1. Smallest energy gap.
 
-Q: The unit of capacitance is the ________.
-A) henry
-B) farad
-C) ohm
-D) weber
+Q: Two 6 μF capacitors in parallel give ________.
+A) 3 μF
+B) 12 μF
+C) 6 μF
+D) 1.5 μF
 ANS: B
-EXP: farad. 1 F = 1 C/V.
+EXP: 12 μF. In parallel C = C₁ + C₂.
 
 Q: Light travels slower in glass because ________.
-A) n < 1
-B) glass is opaque
-C) frequency rises
-D) v = c/n
-ANS: D
+A) v = c/n
+B) frequency rises
+C) glass is opaque
+D) n < 1
+ANS: A
 EXP: v = c/n. Huygens’ construction shows this.
 
 Q: Heat flowing by itself from cold to hot is forbidden by the ________.
-A) Clausius statement
-B) first law
-C) zeroth law
+A) zeroth law
+B) Clausius statement
+C) first law
 D) Boyle’s law
-ANS: A
+ANS: B
 EXP: Clausius statement. Second law.
 
 Q: Photons travel in vacuum at ________.
@@ -256,13 +256,13 @@ D) depends on energy
 ANS: B
 EXP: the speed of light. All photons move at c.
 
-Q: The far field of a dipole falls off as ________.
-A) 1/r³
-B) 1/r²
-C) 1/r
-D) 1/r⁴
+Q: Field at 2 m from an infinite line charge is E. At 4 m it is ________.
+A) E/2
+B) E
+C) E/4
+D) 2E
 ANS: A
-EXP: 1/r³. Dipole fields fall faster than a point charge’s 1/r².
+EXP: E/2. E = λ/2πε₀r ∝ 1/r.
 
 Q: 1 kWh equals ________.
 A) 1000 J
@@ -272,13 +272,13 @@ D) 3.6 × 10³ J
 ANS: B
 EXP: 3.6 × 10⁶ J. 1000 W × 3600 s.
 
-Q: Two 6 μF capacitors in parallel give ________.
-A) 12 μF
-B) 1.5 μF
-C) 3 μF
-D) 6 μF
-ANS: A
-EXP: 12 μF. In parallel C = C₁ + C₂.
+Q: Two 6 μF capacitors in series give ________.
+A) 6 μF
+B) 12 μF
+C) 36 μF
+D) 3 μF
+ANS: D
+EXP: 3 μF. 1/C = 1/6 + 1/6, so C = 3 μF.
 
 Q: Gravitational PE at distance r is ________.
 A) GMm/r²
@@ -305,19 +305,19 @@ ANS: C
 EXP: holes. Extra holes from acceptors.
 
 Q: Cyclotron frequency depends on ________.
-A) q, B and m only
-B) radius
-C) energy
-D) speed
-ANS: A
+A) radius
+B) speed
+C) q, B and m only
+D) energy
+ANS: C
 EXP: q, B and m only. ν = qB/2πm.
 
 Q: Output ripple frequency of a full-wave rectifier on 50 Hz is ________.
 A) 50 Hz
-B) 200 Hz
-C) 100 Hz
-D) 25 Hz
-ANS: C
+B) 25 Hz
+C) 200 Hz
+D) 100 Hz
+ANS: D
 EXP: 100 Hz. Two pulses per cycle.
 
 Q: Energy stored per unit volume in a stretched wire is ________.
@@ -329,11 +329,11 @@ ANS: A
 EXP: ½ stress × strain. Area under the curve.
 
 Q: Excess pressure inside a soap bubble is ________.
-A) S/r
+A) 4S/r
 B) 2S/r
-C) 4S/r
-D) 8S/r
-ANS: C
+C) 8S/r
+D) S/r
+ANS: A
 EXP: 4S/r. Two surfaces.
 
 Q: In a pure resistor, current and voltage are ________.
@@ -344,19 +344,19 @@ D) 180° apart
 ANS: C
 EXP: in phase. V = IR at every instant.
 
-Q: Potential due to a point charge varies as ________.
-A) 1/r
-B) 1/r²
-C) r
-D) 1/r³
+Q: A charged capacitor is disconnected and a dielectric K is inserted. Its energy becomes ________.
+A) U/K
+B) KU
+C) U
+D) K²U
 ANS: A
-EXP: 1/r. V = kq/r.
+EXP: U/K. Q fixed, C becomes KC, U = Q²/2C falls by K.
 
 Q: When a shell explodes in flight, its centre of mass ________.
-A) moves up
+A) disappears
 B) stops
 C) continues on the same path
-D) disappears
+D) moves up
 ANS: C
 EXP: continues on the same path. Internal forces only.
 
@@ -370,18 +370,18 @@ EXP: four times. KE ∝ v².
 
 Q: Waves carry ________.
 A) the medium
-B) matter
+B) mass
 C) energy
-D) mass
+D) matter
 ANS: C
 EXP: energy. Particles only oscillate.
 
 Q: In a meter bridge, balance is at 40 cm with R = 2 Ω in the left gap. S is ________.
 A) 1.33 Ω
 B) 2 Ω
-C) 3 Ω
-D) 5 Ω
-ANS: C
+C) 5 Ω
+D) 3 Ω
+ANS: D
 EXP: 3 Ω. R/S = 40/60, so S = 2 × 60/40 = 3 Ω.
 
 Q: Safe speed on a frictionless banked road is ________.
@@ -400,13 +400,13 @@ D) at 45° to B
 ANS: C
 EXP: parallel to B. τ = NIAB sin θ, θ measured between normal and B.
 
-Q: Two 6 μF capacitors in series give ________.
-A) 6 μF
-B) 3 μF
-C) 12 μF
-D) 36 μF
+Q: The unit of capacitance is the ________.
+A) ohm
+B) farad
+C) henry
+D) weber
 ANS: B
-EXP: 3 μF. 1/C = 1/6 + 1/6, so C = 3 μF.
+EXP: farad. 1 F = 1 C/V.
 
 Q: Field at the centre of a circular loop of radius R is ________.
 A) μ₀I/2R
@@ -433,11 +433,11 @@ ANS: B
 EXP: r × F. Turning effect.
 
 Q: A cell of emf 3 V and r = 1 Ω drives 0.5 A. Terminal voltage is ________.
-A) 2.5 V
-B) 3.5 V
-C) 3 V
+A) 3 V
+B) 2.5 V
+C) 3.5 V
 D) 0.5 V
-ANS: A
+ANS: B
 EXP: 2.5 V. V = ε − Ir = 3 − 0.5.
 
 Q: Focal length of a mirror with R = 40 cm is ________.
@@ -481,11 +481,11 @@ ANS: B
 EXP: short focal length. High magnification needs short f_o.
 
 Q: A pressure cooker cooks faster because ________.
-A) boiling point rises with pressure
-B) steam escapes
-C) water heats less
-D) boiling point falls
-ANS: A
+A) water heats less
+B) boiling point falls
+C) steam escapes
+D) boiling point rises with pressure
+ANS: D
 EXP: boiling point rises with pressure. Higher temperature.
 
 Q: Moment of inertia of a disc about its axis is ________.
@@ -520,13 +520,13 @@ D) 4 s
 ANS: C
 EXP: 2 s. About 1 m long.
 
-Q: Two charges 1 μC each are 1 m apart in air. The force is ________.
-A) 1 N
-B) 9 × 10⁻³ N
-C) 9 × 10⁹ N
-D) 9 × 10⁻⁶ N
+Q: The field inside a uniformly charged thin spherical shell is ________.
+A) infinite
+B) zero
+C) kq/R²
+D) kq/r²
 ANS: B
-EXP: 9 × 10⁻³ N. F = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / 1 = 9 × 10⁻³ N.
+EXP: zero. A Gaussian sphere inside encloses no charge.
 
 Q: Two cars move the same way at 70 and 50 km/h. Relative speed is ________.
 A) 20 km/h
@@ -545,11 +545,11 @@ ANS: A
 EXP: iron (A ≈ 56). Peak of the curve.
 
 Q: EM waves are produced by ________.
-A) neutral atoms at rest
+A) accelerated charges
 B) steady currents
 C) charges at rest
-D) accelerated charges
-ANS: D
+D) neutral atoms at rest
+ANS: A
 EXP: accelerated charges. A changing field needs acceleration.
 
 Q: A 5 kg body accelerates at 2 m/s². Net force is ________.
@@ -563,18 +563,18 @@ EXP: 10 N. F = ma.
 Q: Eddy currents are reduced in transformer cores by ________.
 A) using copper
 B) using solid iron
-C) adding more turns
-D) laminating the core
-ANS: D
+C) laminating the core
+D) adding more turns
+ANS: C
 EXP: laminating the core. Thin insulated sheets break the current paths.
 
-Q: Field lines and equipotential surfaces are ________.
-A) perpendicular
-B) at 45°
-C) unrelated
-D) parallel
+Q: Energy in a 2 μF capacitor at 100 V is ________.
+A) 0.01 J
+B) 200 J
+C) 10⁻⁴ J
+D) 0.02 J
 ANS: A
-EXP: perpendicular. E is always normal to equipotentials.
+EXP: 0.01 J. U = ½CV² = ½ × 2 × 10⁻⁶ × 10⁴ = 0.01 J.
 
 Q: A north pole moves towards a coil. The near face of the coil becomes ________.
 A) neutral
@@ -585,11 +585,11 @@ ANS: D
 EXP: a north pole. It repels the approaching magnet.
 
 Q: Viscosity of liquids with rising temperature ________.
-A) stays same
+A) becomes infinite
 B) increases
-C) becomes infinite
-D) decreases
-ANS: D
+C) decreases
+D) stays same
+ANS: C
 EXP: decreases. Honey flows more easily when warm.
 
 Q: An emf is induced in a coil when the flux through it ________.
@@ -609,11 +609,11 @@ ANS: D
 EXP: modulus of rigidity. G.
 
 Q: 1 newton equals ________.
-A) 1 g cm s⁻²
-B) 1 kg m s⁻¹
-C) 1 kg m s⁻²
-D) 1 kg m² s⁻²
-ANS: C
+A) 1 kg m s⁻²
+B) 1 kg m² s⁻²
+C) 1 g cm s⁻²
+D) 1 kg m s⁻¹
+ANS: A
 EXP: 1 kg m s⁻². F = ma.
 
 Q: Horizontal component of a 10 N force at 60° to the horizontal is ________.
@@ -625,11 +625,11 @@ ANS: C
 EXP: 5 N. 10 cos 60°.
 
 Q: The unit of stress is ________.
-A) J
-B) N
-C) N/m²
-D) m
-ANS: C
+A) m
+B) J
+C) N
+D) N/m²
+ANS: D
 EXP: N/m². Pascal.
 
 Q: A wire is stretched to twice its length. Its resistance becomes ________.
@@ -665,11 +665,11 @@ ANS: B
 EXP: N m. Force × distance.
 
 Q: A photon of 620 nm has energy about (hc = 1240 eV nm) ________.
-A) 0.5 eV
-B) 2 eV
-C) 3 eV
-D) 1 eV
-ANS: B
+A) 1 eV
+B) 3 eV
+C) 0.5 eV
+D) 2 eV
+ANS: D
 EXP: 2 eV. 1240/620.
 
 Q: AC ammeters and voltmeters read ________.
@@ -803,18 +803,18 @@ EXP: solid sphere. Smallest k²/R².
 Q: g is greater at the ________.
 A) same everywhere
 B) equator
-C) tropics
-D) poles
-ANS: D
+C) poles
+D) tropics
+ANS: C
 EXP: poles. Smaller radius, no spin effect.
 
-Q: If the distance between two charges is doubled, the force becomes ________.
-A) four times
-B) double
-C) one quarter
-D) half
-ANS: C
-EXP: one quarter. F ∝ 1/r², so F becomes F/4.
+Q: A dipole in a uniform electric field feels ________.
+A) a torque but no net force
+B) a net force but no torque
+C) both force and torque
+D) neither
+ANS: A
+EXP: a torque but no net force. Forces +qE and −qE are equal and opposite but act at different points.
 
 Q: Centripetal acceleration is ________.
 A) v/r
@@ -825,11 +825,11 @@ ANS: C
 EXP: v²/r. Also ω²r.
 
 Q: In uniform circular motion speed is ________.
-A) constant
-B) zero
-C) increasing
-D) changing direction only in magnitude
-ANS: A
+A) changing direction only in magnitude
+B) constant
+C) zero
+D) increasing
+ANS: B
 EXP: constant. Direction changes, speed doesn’t.
 
 Q: The flat middle of the B/A curve shows that the nuclear force ________.
@@ -858,10 +858,10 @@ EXP: a small resistance in parallel. The shunt carries most current.
 
 Q: γ for a monatomic gas is ________.
 A) 1
-B) 4/3
-C) 7/5
-D) 5/3
-ANS: D
+B) 7/5
+C) 5/3
+D) 4/3
+ANS: C
 EXP: 5/3. C_p/C_v = (5/2)/(3/2).
 
 Q: Power radiated by a blackbody ∝ ________.
@@ -881,10 +881,10 @@ ANS: C
 EXP: 6. n(n − 1)/2 = 6.
 
 Q: Inductive reactance is ________.
-A) 1/ωL
-B) ωC
+A) ωC
+B) L/ω
 C) ωL
-D) L/ω
+D) 1/ωL
 ANS: C
 EXP: ωL. X_L grows with frequency.
 
@@ -897,27 +897,27 @@ ANS: C
 EXP: the atom is mostly empty space. The nucleus is tiny.
 
 Q: The ozone layer absorbs most ________.
-A) radio waves
+A) infrared
 B) ultraviolet
-C) infrared
+C) radio waves
 D) visible light
 ANS: B
 EXP: ultraviolet. Protects life from UV.
 
 Q: 1 light year is a unit of ________.
 A) light intensity
-B) time
-C) distance
-D) speed
-ANS: C
+B) speed
+C) time
+D) distance
+ANS: D
 EXP: distance. Distance light travels in a year.
 
 Q: Doing Young’s experiment in water makes fringes ________.
-A) narrower
-B) wider
-C) unchanged
-D) vanish
-ANS: A
+A) unchanged
+B) narrower
+C) vanish
+D) wider
+ANS: B
 EXP: narrower. λ in water is λ/n.
 
 Q: Below the threshold frequency ________.
@@ -937,19 +937,19 @@ ANS: A
 EXP: 2 Ω. 1/R = 3/6.
 
 Q: Kinetic friction is generally ________.
-A) more than limiting friction
+A) less than limiting friction
 B) equal
 C) zero
-D) less than limiting friction
-ANS: D
+D) more than limiting friction
+ANS: A
 EXP: less than limiting friction. μ_k < μ_s.
 
 Q: Forward bias means ________.
-A) n-side to positive
-B) p-side to positive terminal
+A) p-side to positive terminal
+B) n-side to positive
 C) p-side to negative
 D) no battery
-ANS: B
+ANS: A
 EXP: p-side to positive terminal. Barrier is lowered.
 
 Q: Where speed increases, pressure ________.

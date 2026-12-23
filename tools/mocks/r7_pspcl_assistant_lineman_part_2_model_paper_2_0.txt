@@ -1,20 +1,300 @@
 # PSPCL Assistant Lineman Part II Model Paper 2: Electrician and wireman trade (50)
 
-Q: A meter of 50 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 950 Ω
-B) 1,050 Ω
-C) 0.5 Ω
-D) 1,000 Ω
+Q: For the same power and loss, raising the transmission voltage
+A) raises the current
+B) raises the copper loss
+C) reduces the current and the conductor size
+D) has no effect
+ANS: C
+EXP: P = VI cos φ, so a higher V needs less I.
+
+Q: The written permission to work on isolated equipment is called a
+A) permit to work
+B) gate pass
+C) load sheet
+D) bill of material
 ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.01 − 50 = 950 Ω.
+EXP: It is returned after the work is over and all people are clear.
+
+Q: Maximum efficiency of a transformer occurs when copper loss equals:
+A) zero
+B) iron loss
+C) output
+D) stray loss
+ANS: B
+EXP: This holds at any power factor.
+
+Q: The steel core in an ACSR conductor is used to
+A) increase conductivity
+B) prevent corona only
+C) reduce weight
+D) increase mechanical strength
+ANS: D
+EXP: Most of the current flows in the aluminium strands.
+
+Q: The colour of the B phase in the old R-Y-B system is
+A) blue
+B) green
+C) black
+D) brown
+ANS: A
+EXP: R is red and Y is yellow.
+
+Q: The usual ratio of a distribution transformer in India is
+A) 400 kV / 220 kV
+B) 33 kV / 11 kV
+C) 11 kV / 433 V
+D) 132 kV / 33 kV
+ANS: C
+EXP: 433 V at no load gives about 400 V to consumers.
+
+Q: Bundled conductors are used in extra high voltage lines mainly to
+A) reduce corona loss
+B) raise resistance
+C) raise sag
+D) reduce the number of towers only
+ANS: A
+EXP: They also lower the inductance.
+
+Q: A balanced three-phase load takes 13 A at 400 V (line values) and a power factor of 0.85. What is the power used?
+A) 4.42 kW
+B) 7.656 kW
+C) 13.26 kW
+D) 9.007 kW
+ANS: B
+EXP: P = √3 V I cos φ = 1.732 × 400 × 13 × 0.85 = 7.656 kW.
+
+Q: A 60 W appliance runs 6 hours a day. How many units does it use in 30 days?
+A) 0.36 units
+B) 1.8 units
+C) 10.8 units
+D) 108 units
+ANS: C
+EXP: Energy = 60 × 6 × 30 ÷ 1,000 = 10.8 kWh.
+
+Q: The heat produced in a conductor is proportional to
+A) the square of the current
+B) the square root of the current
+C) the current
+D) the inverse of time
+ANS: A
+EXP: H = I²Rt.
+
+Q: Iron loss of a transformer is found by the
+A) polarity test
+B) short-circuit test
+C) load test only
+D) open-circuit test
+ANS: D
+EXP: The short-circuit test gives copper loss.
+
+Q: In pipe or plate earthing, charcoal and salt are added to
+A) raise the earth resistance
+B) hold the pipe tight
+C) prevent rust fully
+D) lower the earth resistance
+ANS: D
+EXP: They keep the soil moist and conducting.
+
+Q: A series circuit has a resistance of 5 Ω and an inductive reactance of 12 Ω. What is the impedance?
+A) 17 Ω
+B) 3.529 Ω
+C) 13 Ω
+D) 7 Ω
+ANS: C
+EXP: Z = √(5² + 12²) = 13 Ω.
+
+Q: Once an SCR has been triggered into conduction, it can be turned off by:
+A) applying a positive gate pulse again
+B) removing the gate signal
+C) reducing the anode current below the holding current
+D) increasing the anode voltage
+ANS: C
+EXP: After latching, the gate loses control. The SCR turns off only when its anode current falls below the holding current (natural or forced commutation), for example when the AC supply reverses.
+
+Q: A sine wave voltage has a peak value of 400 V. What is its RMS value?
+A) 254.8 V
+B) 200 V
+C) 282.8 V
+D) 565.6 V
+ANS: C
+EXP: RMS = peak ÷ √2 = 400 × 0.707 = 282.8 V.
+
+Q: The Buchholz relay is fitted
+A) between the main tank and the conservator
+B) inside the breather
+C) on the pole
+D) on the LT bushing
+ANS: A
+EXP: It detects gas from faults inside an oil-filled transformer.
+
+Q: A DC shunt motor on a 220 V supply takes an armature current of 43 A. The armature resistance is 0.1 Ω. What is the back EMF?
+A) 215.7 V
+B) 220 V
+C) 224.3 V
+D) 4.3 V
+ANS: A
+EXP: Eb = V − IaRa = 220 − 43 × 0.1 = 215.7 V.
 
 Q: An energy meter used in homes is an:
-A) indicating instrument
-B) absolute instrument
-C) integrating instrument
-D) recording instrument
-ANS: C
+A) absolute instrument
+B) indicating instrument
+C) recording instrument
+D) integrating instrument
+ANS: D
 EXP: It adds up energy over time.
+
+Q: The secondary side of a common 11 kV distribution transformer is connected in
+A) open delta
+B) delta
+C) zigzag only
+D) star with neutral
+ANS: D
+EXP: The neutral gives single-phase 230 V supply.
+
+Q: A transformer has 400 turns on the primary and 100 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
+A) 8.25 V
+B) 1,650 V
+C) 13,200 V
+D) 825 V
+ANS: D
+EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 100 ÷ 400 = 825 V.
+
+Q: A 25 kVA transformer has an iron loss of 851 W and a full-load copper loss of 998 W. What is its full-load efficiency at unity power factor?
+A) 50%
+B) 81.51%
+C) 86.23%
+D) 93.11%
+ANS: D
+EXP: η = output ÷ (output + losses) = 25,000 ÷ 26,849 = 93.11%.
+
+Q: Among the following types of internal wiring, the cheapest one, mainly used for temporary installations, is:
+A) casing and capping wiring
+B) conduit wiring
+C) cleat wiring
+D) concealed conduit wiring
+ANS: C
+EXP: Cleat wiring uses porcelain cleats fixed on walls with VIR or PVC cables, so it is quick and cheapest, but it looks untidy and gives little protection, so it is used for temporary work. Concealed conduit is the costliest.
+
+Q: The direction of a three-phase induction motor is reversed by
+A) reducing the voltage
+B) adding a capacitor
+C) interchanging any two supply lines
+D) changing all three lines in order
+ANS: C
+EXP: The rotating field turns the other way.
+
+Q: A meter of 100 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 1,100 Ω
+B) 1,000 Ω
+C) 900 Ω
+D) 1 Ω
+ANS: C
+EXP: R = V/I − Rm = 10 ÷ 0.01 − 100 = 900 Ω.
+
+Q: A resistor of 8 Ω is joined to a 110 V supply. What power does it use?
+A) 880 W
+B) 873.3 W
+C) 1,512.5 W
+D) 13.75 W
+ANS: C
+EXP: P = V²/R = 110² ÷ 8 = 1,512.5 W.
+
+Q: A 1000 W appliance runs 8 hours a day. How many units does it use in 30 days?
+A) 8 units
+B) 30 units
+C) 240 units
+D) 2,400 units
+ANS: C
+EXP: Energy = 1000 × 8 × 30 ÷ 1,000 = 240 kWh.
+
+Q: What is the combined resistance of 29 Ω and 59 Ω in parallel?
+A) 38.89 Ω
+B) 88 Ω
+C) 19.44 Ω
+D) 44 Ω
+ANS: C
+EXP: R = 29 × 59 ÷ (29 + 59) = 19.44 Ω.
+
+Q: A transformer connected to a DC supply will
+A) step up the voltage
+B) draw a heavy current and may burn
+C) work at half load
+D) work normally
+ANS: B
+EXP: There is no back EMF without a changing flux.
+
+Q: The best first step when a person is held by a live wire is to
+A) call a doctor and wait
+B) pour water
+C) pull the person by the hand
+D) switch off the supply
+ANS: D
+EXP: If it cannot be switched off, use a dry insulating object to free the person.
+
+Q: Four 25 W lamps burn 5 hours a day for 30 days. The energy used is
+A) 1.5 units
+B) 3 units
+C) 15 units
+D) 150 units
+ANS: C
+EXP: 100 W × 150 h = 15,000 Wh.
+
+Q: Bundled conductors are used in extra-high-voltage lines to reduce:
+A) cost of towers
+B) short circuits
+C) sag to zero
+D) corona
+ANS: D
+EXP: They also lower the line reactance.
+
+Q: A resistor of 8 Ω is joined to a 220 V supply. What power does it use?
+A) 27.5 W
+B) 1,760 W
+C) 6,050 W
+D) 3,493.1 W
+ANS: C
+EXP: P = V²/R = 220² ÷ 8 = 6,050 W.
+
+Q: A meter of 50 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 0.05 Ω
+B) 10,050 Ω
+C) 9,950 Ω
+D) 10,000 Ω
+ANS: C
+EXP: R = V/I − Rm = 10 ÷ 0.001 − 50 = 9,950 Ω.
+
+Q: Moving-coil instruments can measure:
+A) AC only
+B) frequency
+C) DC only
+D) both without change
+ANS: C
+EXP: The torque reverses with the current, so AC gives no steady reading.
+
+Q: The standard supply frequency in India is
+A) 60 Hz
+B) 50 Hz
+C) 100 Hz
+D) 25 Hz
+ANS: B
+EXP: All the grid runs at a nominal 50 Hz.
+
+Q: A Thevenin equivalent circuit has:
+A) two current sources
+B) a current source in series with a resistance
+C) only a resistance
+D) a voltage source in series with a resistance
+ANS: D
+EXP: Norton's form has a current source in parallel.
+
+Q: A resistor of 5 Ω is joined to a 12 V supply. What power does it use?
+A) 28.8 W
+B) 60 W
+C) 16.63 W
+D) 2.4 W
+ANS: A
+EXP: P = V²/R = 12² ÷ 5 = 28.8 W.
 
 Q: A 40 W appliance runs 10 hours a day. How many units does it use in 30 days?
 A) 0.4 units
@@ -24,13 +304,77 @@ D) 120 units
 ANS: C
 EXP: Energy = 40 × 10 × 30 ÷ 1,000 = 12 kWh.
 
-Q: Grid frequency falls when
-A) voltage is high
-B) lines are idle
-C) generation is more than load
-D) load is more than generation
+Q: In a miniature circuit breaker (MCB), protection against a short circuit is provided by:
+A) a fuse wire inside the MCB
+B) the electromagnetic (magnetic) trip coil
+C) the bimetallic strip
+D) an earth leakage sensing coil
+ANS: B
+EXP: A short circuit current energises the magnetic coil, which trips the MCB almost instantly. The bimetallic (thermal) strip gives a time-delayed trip on sustained overload. Earth leakage sensing belongs to an RCCB.
+
+Q: Insulation resistance is measured with a
+A) tong tester
+B) megger
+C) ammeter
+D) lux meter
+ANS: B
+EXP: The reading is in megaohms.
+
+Q: A balanced three-phase load takes 32 A at 415 V (line values) and a power factor of 0.9. What is the power used?
+A) 35.86 kW
+B) 11.95 kW
+C) 20.7 kW
+D) 23 kW
+ANS: C
+EXP: P = √3 V I cos φ = 1.732 × 415 × 32 × 0.9 = 20.7 kW.
+
+Q: A series circuit has a resistance of 20 Ω and an inductive reactance of 21 Ω. What is the impedance?
+A) 10.24 Ω
+B) 1 Ω
+C) 41 Ω
+D) 29 Ω
 ANS: D
-EXP: The generators slow down a little.
+EXP: Z = √(20² + 21²) = 29 Ω.
+
+Q: A fire on live electrical equipment should be put out with
+A) wet cloth
+B) water
+C) a carbon dioxide extinguisher
+D) a foam extinguisher
+ANS: C
+EXP: Water and foam conduct electricity.
+
+Q: A meter of 50 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
+A) 1,000 Ω
+B) 1,050 Ω
+C) 0.5 Ω
+D) 950 Ω
+ANS: D
+EXP: R = V/I − Rm = 10 ÷ 0.01 − 50 = 950 Ω.
+
+Q: What is the combined resistance of 23 Ω and 20 Ω in parallel?
+A) 43 Ω
+B) 21.4 Ω
+C) 21.5 Ω
+D) 10.7 Ω
+ANS: D
+EXP: R = 23 × 20 ÷ (23 + 20) = 10.7 Ω.
+
+Q: What is the combined resistance of 22 Ω and 48 Ω in parallel?
+A) 70 Ω
+B) 15.09 Ω
+C) 35 Ω
+D) 30.17 Ω
+ANS: B
+EXP: R = 22 × 48 ÷ (22 + 48) = 15.09 Ω.
+
+Q: A hall of 20 m × 10 m is to be lit to 200 lux using lamps of 4000 lumens each. The utilisation factor is 0.5 and the maintenance factor is 0.8. The number of lamps required is:
+A) 10
+B) 20
+C) 25
+D) 50
+ANS: C
+EXP: Lumens required = E × A/(UF × MF) = 200 × 200/(0.5 × 0.8) = 40,000/0.4 = 100,000 lm. Number of lamps = 100,000/4000 = 25.
 
 Q: What is the power factor of a circuit with a resistance of 5 Ω in series with an inductive reactance of 12 Ω?
 A) 0.385
@@ -40,362 +384,18 @@ D) 2.4
 ANS: A
 EXP: cos φ = R ÷ Z = 5 ÷ 13 = 0.385 lagging.
 
-Q: The Buchholz relay protects a:
-A) battery
-B) DC motor
-C) transmission line
-D) transformer with oil
-ANS: D
-EXP: It senses gas from faults inside the tank.
-
-Q: A resistor of 20 Ω is joined to a 220 V supply. What power does it use?
-A) 4,400 W
-B) 11 W
-C) 1,397.2 W
-D) 2,420 W
-ANS: D
-EXP: P = V²/R = 220² ÷ 20 = 2,420 W.
-
-Q: In a star connection the line voltage is
-A) equal to the phase voltage
-B) 1/√3 times the phase voltage
-C) √3 times the phase voltage
-D) 3 times the phase voltage
-ANS: C
-EXP: For example, 400 V line and about 230 V phase.
-
-Q: The part of a DC machine that changes AC in the armature to DC outside is the
-A) yoke
-B) bearing
-C) pole shoe
-D) commutator
-ANS: D
-EXP: Brushes rest on it.
-
-Q: The instrument transformer that must never be open on the secondary side under load is the
-A) auto-transformer
-B) potential transformer
-C) power transformer
-D) current transformer
-ANS: D
-EXP: A dangerous high voltage would appear.
-
-Q: What is the power factor of a circuit with a resistance of 8 Ω in series with an inductive reactance of 15 Ω?
-A) 0.471
-B) 0.533
-C) 0.882
-D) 1.875
+Q: Power factor is the ratio of
+A) active power to apparent power
+B) voltage to current
+C) reactive power to active power
+D) apparent power to reactive power
 ANS: A
-EXP: cos φ = R ÷ Z = 8 ÷ 17 = 0.471 lagging.
-
-Q: The danger board on an HT pole should carry
-A) the voltage and a skull-and-bones sign
-B) the pole price
-C) the lineman's name
-D) the bill rate
-ANS: A
-EXP: It is written in the local language too.
-
-Q: A Zener diode is mostly used as a:
-A) amplifier
-B) voltage regulator
-C) rectifier for high power
-D) switch for AC motors
-ANS: B
-EXP: It works in reverse breakdown.
-
-Q: Pin insulators are generally used up to about
-A) 400 kV
-B) 132 kV
-C) 33 kV
-D) 220 kV
-ANS: C
-EXP: Above this they become heavy and costly.
-
-Q: A 100 W appliance runs 5 hours a day. How many units does it use in 30 days?
-A) 0.5 units
-B) 3 units
-C) 15 units
-D) 150 units
-ANS: C
-EXP: Energy = 100 × 5 × 30 ÷ 1,000 = 15 kWh.
-
-Q: What is the combined resistance of 30 Ω and 23 Ω in parallel?
-A) 53 Ω
-B) 26.5 Ω
-C) 26.04 Ω
-D) 13.02 Ω
-ANS: D
-EXP: R = 30 × 23 ÷ (30 + 23) = 13.02 Ω.
-
-Q: What is the synchronous speed of a 2-pole machine on a 60 Hz supply?
-A) 240 rpm
-B) 1,800 rpm
-C) 3,240 rpm
-D) 3,600 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
-
-Q: An isolator is operated:
-A) on no load
-B) during a fault
-C) on full load
-D) at any time
-ANS: A
-EXP: It has no arc-quenching ability.
-
-Q: What is the combined resistance of 9 Ω and 18 Ω in parallel?
-A) 13.5 Ω
-B) 27 Ω
-C) 12 Ω
-D) 6 Ω
-ANS: D
-EXP: R = 9 × 18 ÷ (9 + 18) = 6 Ω.
-
-Q: Which Act is the main law on electricity in India?
-A) Electricity Act, 1910
-B) Energy Conservation Act, 2001
-C) Factories Act, 1948
-D) Electricity Act, 2003
-ANS: D
-EXP: It replaced the Acts of 1910, 1948 and 1998.
-
-Q: A balanced three-phase load takes 32 A at 415 V (line values) and a power factor of 0.9. What is the power used?
-A) 11.95 kW
-B) 23 kW
-C) 20.7 kW
-D) 35.86 kW
-ANS: C
-EXP: P = √3 V I cos φ = 1.732 × 415 × 32 × 0.9 = 20.7 kW.
-
-Q: A resistor of 5 Ω is joined to a 12 V supply. What power does it use?
-A) 60 W
-B) 2.4 W
-C) 28.8 W
-D) 16.63 W
-ANS: C
-EXP: P = V²/R = 12² ÷ 5 = 28.8 W.
-
-Q: A 100 W appliance runs 10 hours a day. How many units does it use in 30 days?
-A) 1 units
-B) 3 units
-C) 30 units
-D) 300 units
-ANS: C
-EXP: Energy = 100 × 10 × 30 ÷ 1,000 = 30 kWh.
-
-Q: A DC shunt motor on a 440 V supply takes an armature current of 17 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 441.7 V
-B) 1.7 V
-C) 438.3 V
-D) 440 V
-ANS: C
-EXP: Eb = V − IaRa = 440 − 17 × 0.1 = 438.3 V.
-
-Q: A resistor of 4 Ω is joined to a 220 V supply. What power does it use?
-A) 55 W
-B) 880 W
-C) 12,100 W
-D) 6,986.1 W
-ANS: C
-EXP: P = V²/R = 220² ÷ 4 = 12,100 W.
-
-Q: Below magnetic saturation, the torque of a DC series motor is proportional to:
-A) √Ia
-B) Ia
-C) Ia²
-D) 1/Ia
-ANS: C
-EXP: T ∝ ΦIa and, in a series motor, Φ ∝ Ia before saturation, so T ∝ Ia². After saturation flux is nearly constant and T ∝ Ia.
+EXP: It equals cos φ in a sine-wave circuit.
 
 Q: The turbine suited to a high head and low flow is the
-A) Kaplan turbine
-B) Francis turbine
+A) Francis turbine
+B) Kaplan turbine
 C) propeller turbine
 D) Pelton wheel
 ANS: D
 EXP: It is an impulse turbine.
-
-Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
-A) the conductor weight is minimum
-B) the annual cost of energy wasted equals the annual interest and depreciation on the part of the capital cost proportional to cross-section
-C) the voltage drop is minimum
-D) the annual cost of energy wasted is zero
-ANS: B
-EXP: A thicker conductor reduces energy loss but raises capital cost. Total annual cost is minimum when the variable annual charge on capital equals the annual cost of energy lost (I²R).
-
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 44 V
-B) 8,800 V
-C) 0.44 V
-D) 22 V
-ANS: D
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
-
-Q: A series test lamp is used to check
-A) speed
-B) frequency
-C) power factor
-D) continuity of a circuit
-ANS: D
-EXP: The lamp glows if the path is complete.
-
-Q: The written permission to work on isolated equipment is called a
-A) load sheet
-B) permit to work
-C) gate pass
-D) bill of material
-ANS: B
-EXP: It is returned after the work is over and all people are clear.
-
-Q: A fuse element should have
-A) a low melting point
-B) a high density only
-C) a very low resistance and high melting point
-D) a high melting point
-ANS: A
-EXP: It melts when the current is too high.
-
-Q: A balanced three-phase load takes 5 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 1.556 kW
-B) 4.669 kW
-C) 3.594 kW
-D) 2.696 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 415 × 5 × 0.75 = 2.696 kW.
-
-Q: Compared with direct-on-line starting, a star-delta starter reduces the starting line current and starting torque of a cage induction motor to:
-A) √3 times the DOL values
-B) 1/√3 of the DOL values
-C) 1/3 of the DOL values
-D) 1/2 of the DOL values
-ANS: C
-EXP: In star each phase gets VL/√3, so phase current falls by √3; line current in delta is √3 times phase current, giving an overall 1/3 reduction in line current. Torque ∝ V², so it also falls to 1/3.
-
-Q: Corona on a line is seen as
-A) a red flame
-B) smoke
-C) water drops
-D) a faint violet glow with a hissing sound
-ANS: D
-EXP: Air near the conductor becomes ionised.
-
-Q: What is the synchronous speed of a 12-pole machine on a 50 Hz supply?
-A) 250 rpm
-B) 450 rpm
-C) 500 rpm
-D) 1,440 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 12 = 500 rpm.
-
-Q: A meter of 100 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 666.7 Ω
-B) 566.7 Ω
-C) 766.7 Ω
-D) 1.5 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 100 = 566.7 Ω.
-
-Q: A safety belt is needed for
-A) driving
-B) reading meters on the ground
-C) office work
-D) work on poles and at height
-ANS: D
-EXP: It prevents falls.
-
-Q: Kirchhoff's current law is based on the conservation of:
-A) energy
-B) momentum
-C) mass
-D) charge
-ANS: D
-EXP: The voltage law is based on conservation of energy.
-
-Q: When maximum power is transferred from a DC source to a load, the efficiency of power transfer is:
-A) 25%
-B) 50%
-C) 75%
-D) 100%
-ANS: B
-EXP: At maximum power transfer the load resistance equals the source (Thevenin) resistance, so equal power is lost inside the source and delivered to the load, giving 50% efficiency.
-
-Q: Power factor is the ratio of
-A) active power to apparent power
-B) apparent power to reactive power
-C) voltage to current
-D) reactive power to active power
-ANS: A
-EXP: It equals cos φ in a sine-wave circuit.
-
-Q: What is the combined resistance of 19 Ω and 50 Ω in parallel?
-A) 34.5 Ω
-B) 13.77 Ω
-C) 69 Ω
-D) 27.54 Ω
-ANS: B
-EXP: R = 19 × 50 ÷ (19 + 50) = 13.77 Ω.
-
-Q: In a delta-connected balanced load, the line current is
-A) 3 times the phase current
-B) half the phase current
-C) equal to the phase current
-D) √3 times the phase current
-ANS: D
-EXP: Line voltage equals phase voltage in delta.
-
-Q: A fire on live electrical equipment should be put out with
-A) wet cloth
-B) a foam extinguisher
-C) a carbon dioxide extinguisher
-D) water
-ANS: C
-EXP: Water and foam conduct electricity.
-
-Q: Before work starts on a dead line, a lineman must
-A) only shout to others
-B) touch it with the hand
-C) remove the gloves
-D) test that it is dead and earth it
-ANS: D
-EXP: Discharge rods and temporary earths protect against back-feed.
-
-Q: Iron loss of a transformer is found by the
-A) open-circuit test
-B) short-circuit test
-C) polarity test
-D) load test only
-ANS: A
-EXP: The short-circuit test gives copper loss.
-
-Q: A series circuit has a resistance of 6 Ω and an inductive reactance of 8 Ω. What is the impedance?
-A) 14 Ω
-B) 10 Ω
-C) 3.429 Ω
-D) 2 Ω
-ANS: B
-EXP: Z = √(6² + 8²) = 10 Ω.
-
-Q: A meter of 50 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 0.05 Ω
-B) 9,950 Ω
-C) 10,050 Ω
-D) 10,000 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 50 = 9,950 Ω.
-
-Q: A series circuit has a resistance of 9 Ω and an inductive reactance of 12 Ω. What is the impedance?
-A) 5.143 Ω
-B) 3 Ω
-C) 21 Ω
-D) 15 Ω
-ANS: D
-EXP: Z = √(9² + 12²) = 15 Ω.
-
-Q: A meter of 100 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 900 Ω
-B) 1,000 Ω
-C) 1 Ω
-D) 1,100 Ω
-ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.01 − 100 = 900 Ω.

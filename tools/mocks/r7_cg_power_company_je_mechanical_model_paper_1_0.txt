@@ -1,52 +1,12 @@
 # CG Power Company JE Mechanical Model Paper 1: Mechanical engineering (80)
 
-Q: A gas at 6 bar and 3 m³ expands at constant temperature to 23 m³. What is its final pressure?
-A) 0.261 bar
-B) 0.346 bar
-C) 0.783 bar
-D) 46 bar
-ANS: C
-EXP: P₁V₁ = P₂V₂, so P₂ = 6 × 3 ÷ 23 = 0.783 bar.
-
-Q: The entropy of an isolated system in a spontaneous process:
-A) stays zero
-B) becomes negative
-C) increases
-D) decreases
-ANS: C
-EXP: Second law of thermodynamics.
-
-Q: A steel bar of 10 mm diameter carries a pull of 6 kN. What is the stress in it?
-A) 305.6 N/mm²
-B) 60 N/mm²
-C) 76.39 N/mm²
-D) 191 N/mm²
-ANS: C
-EXP: Area = π × 10²/4 = 78.54 mm². Stress = 6,000 ÷ 78.54 = 76.39 N/mm².
-
-Q: Water flows at 6 m/s in a pipe of 300 mm diameter, which then changes to 75 mm. What is the velocity in the second part?
-A) 0.375 m/s
-B) 6 m/s
-C) 24 m/s
-D) 96 m/s
+Q: What is the gauge pressure at a depth of 22 m in water? (g = 9.81 m/s²)
+A) 2,158.2 kPa
+B) 317.1 kPa
+C) 22 kPa
+D) 215.8 kPa
 ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 6 × (300/75)² = 96 m/s.
-
-Q: The zeroth law of thermodynamics is the basis of:
-A) temperature measurement
-B) enthalpy
-C) work transfer
-D) entropy
-ANS: A
-EXP: Two bodies in balance with a third are in balance with each other.
-
-Q: What is the section modulus of a rectangular beam 300 mm wide and 500 mm deep?
-A) 18.75 × 10⁶ mm³
-B) 6.25 × 10⁶ mm³
-C) 2.5 × 10⁶ mm³
-D) 12.5 × 10⁶ mm³
-ANS: D
-EXP: Z = bd²/6 = 300 × 500² ÷ 6 = 12.5 × 10⁶ mm³.
+EXP: p = ρgh = 1,000 × 9.81 × 22 = 215.8 kPa.
 
 Q: A job of 100 mm diameter is turned at 1,300 rpm. What is the cutting speed?
 A) 6.807 m/min
@@ -56,189 +16,29 @@ D) 408.4 m/min
 ANS: D
 EXP: V = πDN/1000 = π × 100 × 1,300 ÷ 1,000 = 408.4 m/min.
 
-Q: A Carnot engine works between 809 K and 296 K. What is its efficiency?
-A) 31.71%
-B) 36.59%
-C) 63.41%
-D) 173.3%
-ANS: C
-EXP: η = 1 − T₂/T₁ = 1 − 296/809 = 63.41%.
-
-Q: Power radiated by a blackbody ∝ ________.
-A) T⁴
-B) T²
-C) T
-D) 1/T
+Q: A spring of stiffness 40 N/mm is pressed by 11 mm. How much energy does it store?
+A) 2.42 J
+B) 1.21 J
+C) 4.84 J
+D) 0.44 J
 ANS: A
-EXP: T⁴. Stefan–Boltzmann.
+EXP: U = ½kx² = 0.5 × 40 × 11² = 2.42 J.
 
-Q: For the same compression ratio and the same heat input, the correct order of air-standard efficiencies is:
-A) Otto > Dual > Diesel
-B) Dual > Otto > Diesel
-C) Diesel > Dual > Otto
-D) Otto = Diesel > Dual
+Q: Marginal cost is the change in:
+A) Total cost from one additional unit
+B) Fixed cost
+C) Selling price
+D) Average fixed cost
 ANS: A
-EXP: At equal compression ratio and heat input, the Otto cycle is most efficient and the Diesel least, with Dual in between. The order reverses for the same maximum pressure and temperature.
+EXP: Marginal cost measures the addition to total cost from producing one more unit.
 
-Q: A steel bar of 20 mm diameter carries a pull of 42 kN. What is the stress in it?
-A) 133.7 N/mm²
-B) 668.5 N/mm²
-C) 105 N/mm²
-D) 534.8 N/mm²
-ANS: A
-EXP: Area = π × 20²/4 = 314.2 mm². Stress = 42,000 ÷ 314.2 = 133.7 N/mm².
-
-Q: In the short run:
-A) Output cannot change
-B) At least one factor is fixed
-C) All factors are variable
-D) No factor is fixed
-ANS: B
-EXP: The short run is defined by at least one fixed factor.
-
-Q: Wear and friction in a journal bearing are cut by:
-A) hardening the oil
-B) paint
-C) lubrication
-D) a higher load
-ANS: C
-EXP: A film of oil separates the surfaces.
-
-Q: A steel bar of 25 mm diameter carries a pull of 66 kN. What is the stress in it?
-A) 537.8 N/mm²
-B) 105.6 N/mm²
-C) 134.5 N/mm²
-D) 840.3 N/mm²
-ANS: C
-EXP: Area = π × 25²/4 = 490.9 mm². Stress = 66,000 ÷ 490.9 = 134.5 N/mm².
-
-Q: Which gauge checks both the upper and lower limits of a hole?
-A) Radius gauge
-B) Ring gauge
-C) Feeler gauge
-D) Go/no-go plug gauge
+Q: When the marginal product of a variable factor is zero, total product is:
+A) zero
+B) rising at an increasing rate
+C) falling
+D) at its maximum
 ANS: D
-EXP: A ring gauge checks a shaft.
-
-Q: A key is used to:
-A) join a shaft and a hub
-B) support a bearing
-C) seal a joint
-D) hold two plates
-ANS: A
-EXP: It stops relative rotation.
-
-Q: A priming operation is needed in a:
-A) centrifugal pump
-B) screw pump
-C) reciprocating pump
-D) gear pump
-ANS: A
-EXP: Air in the casing must be replaced by water.
-
-Q: A closed system takes in 720 kJ of heat and does 94 kJ of work. What is the change in its internal energy?
-A) 720 kJ
-B) 626 kJ
-C) 814 kJ
-D) 94 kJ
-ANS: B
-EXP: ΔU = Q − W = 720 − 94 = 626 kJ.
-
-Q: A shaft turns at 2,100 rpm with a torque of 44 N·m. What power does it carry?
-A) 1.54 kW
-B) 9.676 kW
-C) 19.35 kW
-D) 0.581 kW
-ANS: B
-EXP: P = 2πNT/60 = 2π × 2,100 × 44 ÷ 60 = 9.676 kW.
-
-Q: What is the gauge pressure at a depth of 22 m in water? (g = 9.81 m/s²)
-A) 215.8 kPa
-B) 317.1 kPa
-C) 2,158.2 kPa
-D) 22 kPa
-ANS: A
-EXP: p = ρgh = 1,000 × 9.81 × 22 = 215.8 kPa.
-
-Q: Heat lost by hot bodies = heat gained by cold bodies is the principle of ________.
-A) conduction
-B) calorimetry
-C) radiation
-D) expansion
-ANS: B
-EXP: calorimetry. Energy conservation.
-
-Q: Cavitation in a pump is caused by:
-A) high discharge pressure
-B) cold water
-C) pressure falling to vapour pressure
-D) too much oil
-ANS: C
-EXP: Bubbles form and then collapse on the blades.
-
-Q: A shaft turns at 1,600 rpm with a torque of 26 N·m. What power does it carry?
-A) 4.356 kW
-B) 0.693 kW
-C) 0.261 kW
-D) 8.712 kW
-ANS: A
-EXP: P = 2πNT/60 = 2π × 1,600 × 26 ÷ 60 = 4.356 kW.
-
-Q: In the short run, the law of variable proportions explains changes in output when:
-A) One or more factors are fixed and a variable factor changes
-B) Market demand is held constant
-C) Technology necessarily changes
-D) All factors are varied in the same proportion
-ANS: A
-EXP: At least one factor is fixed while quantities of variable factors are changed.
-
-Q: A spring of stiffness 55 N/mm is pressed by 40 mm. How much energy does it store?
-A) 44 J
-B) 2.2 J
-C) 88 J
-D) 22 J
-ANS: A
-EXP: U = ½kx² = 0.5 × 55 × 40² = 44 J.
-
-Q: A steel bar of 25 mm diameter carries a pull of 22 kN. What is the stress in it?
-A) 179.3 N/mm²
-B) 35.2 N/mm²
-C) 280.1 N/mm²
-D) 44.82 N/mm²
-ANS: D
-EXP: Area = π × 25²/4 = 490.9 mm². Stress = 22,000 ÷ 490.9 = 44.82 N/mm².
-
-Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 3000 K emit most strongly?
-A) 483 nm
-B) 966 nm
-C) 1066 nm
-D) 1932 nm
-ANS: B
-EXP: λmax = b/T = 2.898 × 10⁻³ / 3000 m ≈ 966 nm.
-
-Q: A job of 20 mm diameter is turned at 1,200 rpm. What is the cutting speed?
-A) 1.257 m/min
-B) 24 m/min
-C) 37.7 m/min
-D) 75.4 m/min
-ANS: D
-EXP: V = πDN/1000 = π × 20 × 1,200 ÷ 1,000 = 75.4 m/min.
-
-Q: Failure under repeated loads below the static strength is:
-A) fatigue
-B) creep
-C) yielding
-D) buckling
-ANS: A
-EXP: Creep is slow strain under steady load at high temperature.
-
-Q: Steam burns are worse than boiling-water burns because steam has ________.
-A) more mass
-B) lower temperature
-C) extra latent heat
-D) higher specific heat
-ANS: C
-EXP: extra latent heat. It gives 22.6 × 10⁵ J/kg on condensing.
+EXP: TP rises while MP is positive and is at its maximum when MP = 0.
 
 Q: A gear with 17 teeth turning at 1,300 rpm drives a gear with 46 teeth. What is the speed of the driven gear?
 A) 28.26 rpm
@@ -249,12 +49,116 @@ ANS: B
 EXP: N₂ = N₁T₁/T₂ = 1,300 × 17 ÷ 46 = 480.4 rpm.
 
 Q: Under the law of variable proportions, a rational producer operates in Stage II, where:
-A) total product is falling
+A) marginal product of the variable factor is negative
 B) average product of the variable factor is rising
-C) marginal product of the variable factor is negative
+C) total product is falling
 D) both average product and marginal product of the variable factor are positive but falling
 ANS: D
 EXP: Stage II starts where AP of the variable factor is at its maximum (AP = MP) and ends where MP = 0 (TP is at its maximum). Throughout it, AP and MP are positive and declining. In Stage I, AP is still rising, so it pays to add more of the variable factor; in Stage III, MP is negative and TP falls.
+
+Q: A circular blank of 50 mm diameter is to be cut from a 2 mm thick steel sheet whose ultimate shear strength is 300 MPa. With no shear provided on the punch or die, the blanking force required is about
+A) 188.5 kN
+B) 47.1 kN
+C) 23.6 kN
+D) 94.2 kN
+ANS: D
+EXP: F = πdtτ = π × 50 × 2 × 300 ≈ 94 248 N, about 94.2 kN.
+
+Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 6000 K emit most strongly?
+A) 241 nm
+B) 483 nm
+C) 583 nm
+D) 966 nm
+ANS: B
+EXP: λmax = b/T = 2.898 × 10⁻³ / 6000 m ≈ 483 nm.
+
+Q: In the short run:
+A) Output cannot change
+B) At least one factor is fixed
+C) All factors are variable
+D) No factor is fixed
+ANS: B
+EXP: The short run is defined by at least one fixed factor.
+
+Q: A 50 mm diameter bar is turned at 300 rpm. The cutting speed is about:
+A) 15 m/min
+B) 47.1 m/min
+C) 94.2 m/min
+D) 150 m/min
+ANS: B
+EXP: V = πDN/1000 = π × 50 × 300/1000 ≈ 47.1 m/min.
+
+Q: A gear with 21 teeth turning at 1,500 rpm drives a gear with 56 teeth. What is the speed of the driven gear?
+A) 26.79 rpm
+B) 562.5 rpm
+C) 675 rpm
+D) 4,000 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 1,500 × 21 ÷ 56 = 562.5 rpm.
+
+Q: Which gauge checks both the upper and lower limits of a hole?
+A) Feeler gauge
+B) Ring gauge
+C) Radius gauge
+D) Go/no-go plug gauge
+ANS: D
+EXP: A ring gauge checks a shaft.
+
+Q: Water flows at 6 m/s in a pipe of 300 mm diameter, which then changes to 75 mm. What is the velocity in the second part?
+A) 0.375 m/s
+B) 6 m/s
+C) 24 m/s
+D) 96 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 6 × (300/75)² = 96 m/s.
+
+Q: A priming operation is needed in a:
+A) centrifugal pump
+B) reciprocating pump
+C) screw pump
+D) gear pump
+ANS: A
+EXP: Air in the casing must be replaced by water.
+
+Q: What is the gauge pressure at a depth of 26 m in water? (g = 9.81 m/s²)
+A) 255.1 kPa
+B) 26 kPa
+C) 2,550.6 kPa
+D) 356.4 kPa
+ANS: A
+EXP: p = ρgh = 1,000 × 9.81 × 26 = 255.1 kPa.
+
+Q: A job of 100 mm diameter is turned at 600 rpm. What is the cutting speed?
+A) 3.142 m/min
+B) 60 m/min
+C) 94.25 m/min
+D) 188.5 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 100 × 600 ÷ 1,000 = 188.5 m/min.
+
+Q: Wear and friction in a journal bearing are cut by:
+A) a higher load
+B) hardening the oil
+C) paint
+D) lubrication
+ANS: D
+EXP: A film of oil separates the surfaces.
+
+Q: A closed system takes in 720 kJ of heat and does 94 kJ of work. What is the change in its internal energy?
+A) 94 kJ
+B) 626 kJ
+C) 814 kJ
+D) 720 kJ
+ANS: B
+EXP: ΔU = Q − W = 720 − 94 = 626 kJ.
+
+Q: Cavitation in a pump is caused by:
+A) pressure falling to vapour pressure
+B) cold water
+C) high discharge pressure
+D) too much oil
+ANS: A
+EXP: Bubbles form and then collapse on the blades.
 
 Q: A refrigerator removes 17 kW of heat while using 3 kW of power. What is its coefficient of performance?
 A) 0.176
@@ -264,45 +168,109 @@ D) 6.667
 ANS: C
 EXP: COP = heat removed ÷ work = 17 ÷ 3 = 5.667.
 
-Q: A Kaplan turbine is best described as:
-A) A tangential-flow impulse turbine for high head
-B) An axial-flow reaction turbine for low head and large discharge
-C) A radial-flow impulse turbine for medium head
-D) A mixed-flow pump for high head
-ANS: B
-EXP: Kaplan turbines have adjustable runner blades and axial flow, giving high efficiency at low heads and large flows. Francis turbines are mixed or radial-flow reaction turbines for medium heads.
-
-Q: What is the gauge pressure at a depth of 53 m in water? (g = 9.81 m/s²)
-A) 519.9 kPa
-B) 5,199.3 kPa
-C) 621.2 kPa
-D) 53 kPa
+Q: In the short run, the law of variable proportions explains changes in output when:
+A) One or more factors are fixed and a variable factor changes
+B) Market demand is held constant
+C) Technology necessarily changes
+D) All factors are varied in the same proportion
 ANS: A
-EXP: p = ρgh = 1,000 × 9.81 × 53 = 519.9 kPa.
+EXP: At least one factor is fixed while quantities of variable factors are changed.
 
-Q: Heat to raise 2 kg of water by 10 °C (c = 4200 J/kg K) is ________.
-A) 84 000 J
-B) 42 000 J
-C) 8400 J
-D) 2100 J
-ANS: A
-EXP: 84 000 J. mcΔT.
-
-Q: A shaft turns at 1,000 rpm with a torque of 66 N·m. What power does it carry?
-A) 0.415 kW
-B) 6.912 kW
-C) 1.1 kW
-D) 13.82 kW
-ANS: B
-EXP: P = 2πNT/60 = 2π × 1,000 × 66 ÷ 60 = 6.912 kW.
-
-Q: When the marginal product of a variable factor is zero, total product is:
-A) zero
-B) rising at an increasing rate
-C) falling
-D) at its maximum
+Q: A spring of stiffness 55 N/mm is pressed by 40 mm. How much energy does it store?
+A) 2.2 J
+B) 88 J
+C) 22 J
+D) 44 J
 ANS: D
-EXP: TP rises while MP is positive and is at its maximum when MP = 0.
+EXP: U = ½kx² = 0.5 × 55 × 40² = 44 J.
+
+Q: Water flows at 3 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
+A) 1.688 m/s
+B) 3 m/s
+C) 4 m/s
+D) 5.333 m/s
+ANS: D
+EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (200/150)² = 5.333 m/s.
+
+Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 3000 K emit most strongly?
+A) 483 nm
+B) 966 nm
+C) 1066 nm
+D) 1932 nm
+ANS: B
+EXP: λmax = b/T = 2.898 × 10⁻³ / 3000 m ≈ 966 nm.
+
+Q: A pulley of 200 mm diameter turning at 500 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 83.33 rpm
+B) 166.7 rpm
+C) 500 rpm
+D) 1,500 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 500 × 200 ÷ 600 = 166.7 rpm.
+
+Q: Failure under repeated loads below the static strength is:
+A) fatigue
+B) creep
+C) yielding
+D) buckling
+ANS: A
+EXP: Creep is slow strain under steady load at high temperature.
+
+Q: Sea breezes are caused by ________.
+A) radiation
+B) reflection
+C) conduction
+D) convection
+ANS: D
+EXP: convection. Warm air rises over land.
+
+Q: A gas at 1 bar and 7 m³ expands at constant temperature to 13 m³. What is its final pressure?
+A) 0.077 bar
+B) 0.42 bar
+C) 0.538 bar
+D) 1.857 bar
+ANS: C
+EXP: P₁V₁ = P₂V₂, so P₂ = 1 × 7 ÷ 13 = 0.538 bar.
+
+Q: Steam burns are worse than boiling-water burns because steam has ________.
+A) extra latent heat
+B) higher specific heat
+C) lower temperature
+D) more mass
+ANS: A
+EXP: extra latent heat. It gives 22.6 × 10⁵ J/kg on condensing.
+
+Q: A fire-tube boiler has:
+A) steam outside the shell
+B) water inside the tubes
+C) no tubes
+D) hot gases inside the tubes
+ANS: D
+EXP: Babcock and Wilcox is a water-tube boiler.
+
+Q: A key is used to:
+A) join a shaft and a hub
+B) seal a joint
+C) hold two plates
+D) support a bearing
+ANS: A
+EXP: It stops relative rotation.
+
+Q: During melting the temperature ________.
+A) stays constant
+B) falls
+C) rises
+D) fluctuates
+ANS: A
+EXP: stays constant. Heat goes into latent heat.
+
+Q: A closed system takes in 399 kJ of heat and does 32 kJ of work. What is the change in its internal energy?
+A) 399 kJ
+B) 367 kJ
+C) 431 kJ
+D) 32 kJ
+ANS: B
+EXP: ΔU = Q − W = 399 − 32 = 367 kJ.
 
 Q: The minimum number of links in a closed kinematic chain with turning pairs is:
 A) 2
@@ -311,14 +279,6 @@ C) 4
 D) 5
 ANS: C
 EXP: This is the four-bar chain.
-
-Q: A gear with 17 teeth turning at 600 rpm drives a gear with 89 teeth. What is the speed of the driven gear?
-A) 6.742 rpm
-B) 114.6 rpm
-C) 137.5 rpm
-D) 3,141.2 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 600 × 17 ÷ 89 = 114.6 rpm.
 
 Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 5000 K emit most strongly?
 A) 29 nm
@@ -345,60 +305,52 @@ ANS: B
 EXP: N₂ = N₁d₁/d₂ = 900 × 150 ÷ 500 = 270 rpm.
 
 Q: A spring of stiffness 51 N/mm is pressed by 24 mm. How much energy does it store?
-A) 1.224 J
-B) 7.344 J
-C) 29.38 J
-D) 14.69 J
-ANS: D
+A) 14.69 J
+B) 29.38 J
+C) 7.344 J
+D) 1.224 J
+ANS: A
 EXP: U = ½kx² = 0.5 × 51 × 24² = 14.69 J.
 
-Q: A shaft turns at 500 rpm with a torque of 225 N·m. What power does it carry?
-A) 23.56 kW
-B) 1.875 kW
-C) 0.707 kW
-D) 11.78 kW
-ANS: D
-EXP: P = 2πNT/60 = 2π × 500 × 225 ÷ 60 = 11.78 kW.
-
 Q: In casting, extra metal to feed shrinkage is kept in the:
-A) chaplet
-B) core
-C) gate
+A) core
+B) gate
+C) chaplet
 D) riser
 ANS: D
 EXP: It should be the last part to freeze.
 
-Q: What is the gauge pressure at a depth of 26 m in water? (g = 9.81 m/s²)
-A) 26 kPa
-B) 2,550.6 kPa
-C) 356.4 kPa
-D) 255.1 kPa
+Q: A Carnot engine works between 670 K and 338 K. What is its efficiency?
+A) 24.78%
+B) 49.55%
+C) 50.45%
+D) 98.22%
+ANS: B
+EXP: η = 1 − T₂/T₁ = 1 − 338/670 = 49.55%.
+
+Q: A flywheel in an engine:
+A) sets the average speed with load
+B) starts the ignition
+C) cools the engine
+D) smooths changes in speed within a cycle
 ANS: D
-EXP: p = ρgh = 1,000 × 9.81 × 26 = 255.1 kPa.
+EXP: The governor controls mean speed when the load changes.
 
-Q: In ISO-standard CNC part programming, the preparatory code G02 commands
-A) circular interpolation in the counter-clockwise direction
-B) circular interpolation in the clockwise direction
-C) linear interpolation at the programmed feed
-D) rapid positioning at maximum traverse rate
-ANS: B
-EXP: G02 is clockwise circular interpolation; G00 is rapid traverse, G01 linear interpolation and G03 counter-clockwise circular interpolation.
-
-Q: A pulley of 200 mm diameter turning at 500 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 83.33 rpm
-B) 166.7 rpm
-C) 500 rpm
-D) 1,500 rpm
-ANS: B
-EXP: N₂ = N₁d₁/d₂ = 500 × 200 ÷ 600 = 166.7 rpm.
-
-Q: In the grinding wheel marking A 46 K 5 V, the letter V stands for:
-A) Vitrified bond
-B) Very hard grade
-C) Very fine grain
-D) Open structure
+Q: What is the gauge pressure at a depth of 53 m in water? (g = 9.81 m/s²)
+A) 519.9 kPa
+B) 5,199.3 kPa
+C) 621.2 kPa
+D) 53 kPa
 ANS: A
-EXP: In the standard marking, A is the abrasive (aluminium oxide), 46 the grain size, K the grade, 5 the structure and V the bond (vitrified).
+EXP: p = ρgh = 1,000 × 9.81 × 53 = 519.9 kPa.
+
+Q: A steel bar of 25 mm diameter carries a pull of 66 kN. What is the stress in it?
+A) 134.5 N/mm²
+B) 840.3 N/mm²
+C) 105.6 N/mm²
+D) 537.8 N/mm²
+ANS: A
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 66,000 ÷ 490.9 = 134.5 N/mm².
 
 Q: In production planning and control, deciding the path or sequence of operations a product follows through the plant is called:
 A) Routing
@@ -408,173 +360,109 @@ D) Scheduling
 ANS: A
 EXP: Routing fixes the path and sequence of operations. Scheduling fixes the timing of each operation, dispatching releases orders to start work, and expediting follows up to keep work on track.
 
-Q: A plant forecasts monthly demand for a valve by simple exponential smoothing with α = 0.3. The forecast for month 1 was 500 units; actual demand was 560 units in month 1 and 540 units in month 2. The forecast for month 3 is
-A) 518.0 units
-B) 524.6 units
-C) 530.0 units
-D) 536.0 units
+Q: A shaft turns at 1,000 rpm with a torque of 66 N·m. What power does it carry?
+A) 0.415 kW
+B) 6.912 kW
+C) 1.1 kW
+D) 13.82 kW
 ANS: B
-EXP: F₂ = 500 + 0.3(560 − 500) = 518; F₃ = 518 + 0.3(540 − 518) = 524.6 units.
+EXP: P = 2πNT/60 = 2π × 1,000 × 66 ÷ 60 = 6.912 kW.
 
-Q: In the iron–carbon equilibrium diagram, the eutectoid reaction at about 0.76% carbon and 727 °C is
-A) liquid → austenite + cementite
-B) austenite → ferrite + cementite
-C) ferrite → austenite + cementite
-D) liquid + δ-ferrite → austenite
-ANS: B
-EXP: On cooling through 727 °C, austenite of eutectoid composition transforms into the ferrite–cementite mixture called pearlite. The liquid reaction at 4.3% C is the eutectic.
+Q: A shaft turns at 500 rpm with a torque of 225 N·m. What power does it carry?
+A) 23.56 kW
+B) 1.875 kW
+C) 0.707 kW
+D) 11.78 kW
+ANS: D
+EXP: P = 2πNT/60 = 2π × 500 × 225 ÷ 60 = 11.78 kW.
 
-Q: Good conductors of heat are usually ________.
-A) metals
-B) wool
-C) wood
-D) air
+Q: A pressure cooker cooks faster because ________.
+A) boiling point rises with pressure
+B) water heats less
+C) steam escapes
+D) boiling point falls
 ANS: A
-EXP: metals. Free electrons.
+EXP: boiling point rises with pressure. Higher temperature.
 
 Q: Bernoulli's equation is a statement of conservation of:
 A) energy
 B) volume
-C) mass
-D) momentum
+C) momentum
+D) mass
 ANS: A
 EXP: It holds for steady, ideal, incompressible flow along a streamline.
 
-Q: Budgeted sales are 20,000 units. Opening stock of finished goods is 3,000 units and the desired closing stock is 4,500 units. The production budget is:
-A) 18,500 units
-B) 20,000 units
-C) 21,500 units
-D) 27,500 units
-ANS: C
-EXP: Production = budgeted sales + desired closing stock - opening stock = 20,000 + 4,500 - 3,000 = 21,500 units. 18,500 reverses the stock adjustment.
+Q: Babbitt metal is mainly used for:
+A) Electrical heating elements
+B) Bearing linings
+C) Springs
+D) Cutting tools
+ANS: B
+EXP: Babbitt is a tin- or lead-based white metal. It is soft, has low friction and embeds dirt, which makes it a classic sliding-bearing lining material.
 
 Q: Two identical spherical rain drops fall through air, each with terminal velocity v. They coalesce to form a single drop. Assuming Stokes' law, the terminal velocity of the bigger drop is:
-A) 2^(2/3) v
-B) 2^(1/3) v
-C) 4v
-D) 2v
-ANS: A
+A) 2v
+B) 2^(2/3) v
+C) 2^(1/3) v
+D) 4v
+ANS: B
 EXP: Terminal velocity ∝ r². Volume doubles, so the new radius is 2^(1/3) r and the new terminal velocity is (2^(1/3))² v = 2^(2/3) v ≈ 1.59v.
 
 Q: In an adiabatic process:
-A) no heat is exchanged with the surroundings
-B) pressure remains constant
-C) temperature remains constant
-D) volume remains constant
-ANS: A
+A) volume remains constant
+B) temperature remains constant
+C) no heat is exchanged with the surroundings
+D) pressure remains constant
+ANS: C
 EXP: Adiabatic means Q = 0.
 
-Q: What is the section modulus of a rectangular beam 200 mm wide and 600 mm deep?
-A) 12 × 10⁶ mm³
-B) 18 × 10⁶ mm³
-C) 2 × 10⁶ mm³
-D) 6 × 10⁶ mm³
-ANS: A
-EXP: Z = bd²/6 = 200 × 600² ÷ 6 = 12 × 10⁶ mm³.
-
-Q: The property that lets a metal be drawn into wire is:
-A) brittleness
-B) hardness
-C) ductility
-D) malleability
-ANS: C
-EXP: Malleability lets it be beaten into sheets.
-
 Q: What is the section modulus of a rectangular beam 230 mm wide and 600 mm deep?
-A) 2.3 × 10⁶ mm³
-B) 13.8 × 10⁶ mm³
-C) 20.7 × 10⁶ mm³
-D) 6.9 × 10⁶ mm³
-ANS: B
+A) 13.8 × 10⁶ mm³
+B) 6.9 × 10⁶ mm³
+C) 2.3 × 10⁶ mm³
+D) 20.7 × 10⁶ mm³
+ANS: A
 EXP: Z = bd²/6 = 230 × 600² ÷ 6 = 13.8 × 10⁶ mm³.
 
-Q: A steel has a yield strength of 250 MPa. If the factor of safety is 2.5, the allowable working stress is:
-A) 250 MPa
-B) 100 MPa
-C) 625 MPa
-D) 40 MPa
-ANS: B
-EXP: Working stress = yield strength/FOS = 250/2.5 = 100 MPa.
-
-Q: In a four-stroke cycle engine, one power stroke is obtained in every:
-A) Two revolutions of the crankshaft
-B) Four revolutions of the crankshaft
-C) Half a revolution of the crankshaft
-D) One revolution of the crankshaft
-ANS: A
-EXP: A four-stroke cycle takes four piston strokes, which is two crank revolutions, per power stroke. A two-stroke engine gives one power stroke per revolution.
-
-Q: The ratio of lateral strain to longitudinal strain is:
-A) Young's modulus
-B) modulus of rigidity
-C) bulk modulus
-D) Poisson's ratio
-ANS: D
-EXP: It is about 0.3 for steel.
-
-Q: Using Wien's law (b = 2.898 × 10⁻³ m K), at what wavelength does a black body at 6000 K emit most strongly?
-A) 241 nm
-B) 483 nm
-C) 583 nm
-D) 966 nm
-ANS: B
-EXP: λmax = b/T = 2.898 × 10⁻³ / 6000 m ≈ 483 nm.
-
-Q: A job of 100 mm diameter is turned at 600 rpm. What is the cutting speed?
-A) 3.142 m/min
-B) 60 m/min
-C) 94.25 m/min
-D) 188.5 m/min
-ANS: D
-EXP: V = πDN/1000 = π × 100 × 600 ÷ 1,000 = 188.5 m/min.
-
 Q: A cemented carbide tool is mainly made of:
-A) tungsten carbide
+A) high carbon steel
 B) aluminium oxide
-C) high carbon steel
-D) diamond dust only
-ANS: A
+C) diamond dust only
+D) tungsten carbide
+ANS: D
 EXP: Cobalt is the usual binder.
 
-Q: A flywheel in an engine:
-A) cools the engine
-B) sets the average speed with load
-C) smooths changes in speed within a cycle
-D) starts the ignition
+Q: A steel bar of 25 mm diameter carries a pull of 74 kN. What is the stress in it?
+A) 118.4 N/mm²
+B) 942.2 N/mm²
+C) 150.8 N/mm²
+D) 603 N/mm²
 ANS: C
-EXP: The governor controls mean speed when the load changes.
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 74,000 ÷ 490.9 = 150.8 N/mm².
 
-Q: Water flows at 3 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 1.688 m/s
-B) 3 m/s
-C) 4 m/s
-D) 5.333 m/s
-ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 3 × (200/150)² = 5.333 m/s.
+Q: Bernoulli's equation in its simple form is valid for flow that is:
+A) Steady, incompressible, non-viscous and along a streamline
+B) Unsteady, compressible and viscous
+C) Rotational flow across different streamlines with heat addition
+D) Turbulent with large friction losses
+ANS: A
+EXP: The basic Bernoulli equation assumes steady, ideal (frictionless), incompressible flow along a streamline with no shaft work or heat transfer.
 
-Q: A gear with 21 teeth turning at 1,500 rpm drives a gear with 56 teeth. What is the speed of the driven gear?
-A) 26.79 rpm
-B) 562.5 rpm
-C) 675 rpm
-D) 4,000 rpm
-ANS: B
-EXP: N₂ = N₁T₁/T₂ = 1,500 × 21 ÷ 56 = 562.5 rpm.
-
-Q: Water flows at 2 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
-A) 1.125 m/s
-B) 2 m/s
-C) 2.667 m/s
-D) 3.556 m/s
-ANS: D
-EXP: A₁v₁ = A₂v₂, so v₂ = 2 × (200/150)² = 3.556 m/s.
-
-Q: A refrigerator removes 9 kW of heat while using 3 kW of power. What is its coefficient of performance?
-A) 0.333
-B) 0.75
-C) 3
-D) 4
+Q: What is the section modulus of a rectangular beam 300 mm wide and 300 mm deep?
+A) 2.25 × 10⁶ mm³
+B) 1.5 × 10⁶ mm³
+C) 4.5 × 10⁶ mm³
+D) 6.75 × 10⁶ mm³
 ANS: C
-EXP: COP = heat removed ÷ work = 9 ÷ 3 = 3.
+EXP: Z = bd²/6 = 300 × 300² ÷ 6 = 4.5 × 10⁶ mm³.
+
+Q: A steel bar of 20 mm diameter carries a pull of 42 kN. What is the stress in it?
+A) 133.7 N/mm²
+B) 534.8 N/mm²
+C) 105 N/mm²
+D) 668.5 N/mm²
+ANS: A
+EXP: Area = π × 20²/4 = 314.2 mm². Stress = 42,000 ÷ 314.2 = 133.7 N/mm².
 
 Q: A job of 50 mm diameter is turned at 600 rpm. What is the cutting speed?
 A) 1.571 m/min
@@ -584,45 +472,133 @@ D) 94.25 m/min
 ANS: D
 EXP: V = πDN/1000 = π × 50 × 600 ÷ 1,000 = 94.25 m/min.
 
-Q: Marginal cost is the change in:
-A) Total cost from one additional unit
-B) Fixed cost
-C) Selling price
-D) Average fixed cost
-ANS: A
-EXP: Marginal cost measures the addition to total cost from producing one more unit.
-
-Q: A fire-tube boiler has:
-A) no tubes
-B) steam outside the shell
-C) hot gases inside the tubes
-D) water inside the tubes
+Q: A gas at 6 bar and 3 m³ expands at constant temperature to 23 m³. What is its final pressure?
+A) 0.261 bar
+B) 0.346 bar
+C) 0.783 bar
+D) 46 bar
 ANS: C
-EXP: Babcock and Wilcox is a water-tube boiler.
+EXP: P₁V₁ = P₂V₂, so P₂ = 6 × 3 ÷ 23 = 0.783 bar.
 
-Q: A pulley of 150 mm diameter turning at 1,100 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
-A) 137.5 rpm
-B) 275 rpm
-C) 1,100 rpm
-D) 4,400 rpm
+Q: Budgeted sales are 20,000 units. Opening stock of finished goods is 3,000 units and the desired closing stock is 4,500 units. The production budget is:
+A) 18,500 units
+B) 20,000 units
+C) 21,500 units
+D) 27,500 units
+ANS: C
+EXP: Production = budgeted sales + desired closing stock - opening stock = 20,000 + 4,500 - 3,000 = 21,500 units. 18,500 reverses the stock adjustment.
+
+Q: A closed-loop temperature controller acts on a type-0 plant. Which controller action ensures zero steady-state error after a step change in the set point?
+A) Integral action
+B) Derivative action
+C) Proportional action
+D) On–off (two-position) action
+ANS: A
+EXP: Integral action keeps changing the output as long as any error remains, which drives the steady-state error to a step input to zero; proportional action alone leaves an offset.
+
+Q: What is the section modulus of a rectangular beam 200 mm wide and 600 mm deep?
+A) 6 × 10⁶ mm³
+B) 2 × 10⁶ mm³
+C) 18 × 10⁶ mm³
+D) 12 × 10⁶ mm³
+ANS: D
+EXP: Z = bd²/6 = 200 × 600² ÷ 6 = 12 × 10⁶ mm³.
+
+Q: In Taylor's tool life equation VTⁿ = C with n = 0.25, if the cutting speed is halved, the tool life becomes:
+A) 2 times
+B) 4 times
+C) 8 times
+D) 16 times
+ANS: D
+EXP: V1T1ⁿ = V2T2ⁿ gives T2/T1 = (V1/V2)^(1/n) = 2⁴ = 16.
+
+Q: The ratio of lateral strain to longitudinal strain is:
+A) Young's modulus
+B) bulk modulus
+C) modulus of rigidity
+D) Poisson's ratio
+ANS: D
+EXP: It is about 0.3 for steel.
+
+Q: A shaft turns at 2,100 rpm with a torque of 44 N·m. What power does it carry?
+A) 1.54 kW
+B) 9.676 kW
+C) 19.35 kW
+D) 0.581 kW
 ANS: B
-EXP: N₂ = N₁d₁/d₂ = 1,100 × 150 ÷ 600 = 275 rpm.
+EXP: P = 2πNT/60 = 2π × 2,100 × 44 ÷ 60 = 9.676 kW.
+
+Q: In a punching press, the maximum fluctuation of energy of the flywheel over a cycle is 3 kJ. The mean speed is 300 rpm, and the total fluctuation of speed (ωmax − ωmin) must not exceed 2% of the mean speed. The moment of inertia required for the flywheel is about
+A) 152 kg·m²
+B) 304 kg·m²
+C) 76 kg·m²
+D) 1520 kg·m²
+ANS: A
+EXP: ω = 2π × 300/60 ≈ 31.42 rad/s and ΔE = Iω²Cs, so I = 3000/(31.42² × 0.02) ≈ 152 kg·m².
+
+Q: A job of 20 mm diameter is turned at 1,200 rpm. What is the cutting speed?
+A) 1.257 m/min
+B) 24 m/min
+C) 37.7 m/min
+D) 75.4 m/min
+ANS: D
+EXP: V = πDN/1000 = π × 20 × 1,200 ÷ 1,000 = 75.4 m/min.
+
+Q: The zeroth law of thermodynamics is the basis of:
+A) entropy
+B) temperature measurement
+C) work transfer
+D) enthalpy
+ANS: B
+EXP: Two bodies in balance with a third are in balance with each other.
+
+Q: A steel bar of 25 mm diameter carries a pull of 22 kN. What is the stress in it?
+A) 179.3 N/mm²
+B) 35.2 N/mm²
+C) 44.82 N/mm²
+D) 280.1 N/mm²
+ANS: C
+EXP: Area = π × 25²/4 = 490.9 mm². Stress = 22,000 ÷ 490.9 = 44.82 N/mm².
+
+Q: The entropy of an isolated system in a spontaneous process:
+A) stays zero
+B) becomes negative
+C) increases
+D) decreases
+ANS: C
+EXP: Second law of thermodynamics.
+
+Q: The ideal Rankine cycle for a steam power plant consists of:
+A) Two isothermal processes and two constant-volume processes
+B) Two isentropic processes and two constant-pressure processes
+C) Two isothermal processes and two isentropic processes
+D) Two constant-volume processes and two isentropic processes
+ANS: B
+EXP: Pump (isentropic), boiler (constant pressure), turbine (isentropic) and condenser (constant pressure). Two isothermal plus two isentropic is the Carnot cycle.
+
+Q: The property that lets a metal be drawn into wire is:
+A) brittleness
+B) malleability
+C) hardness
+D) ductility
+ANS: D
+EXP: Malleability lets it be beaten into sheets.
 
 Q: What is the gauge pressure at a depth of 11 m in water? (g = 9.81 m/s²)
 A) 1,079.1 kPa
-B) 209.2 kPa
+B) 107.9 kPa
 C) 11 kPa
-D) 107.9 kPa
-ANS: D
+D) 209.2 kPa
+ANS: B
 EXP: p = ρgh = 1,000 × 9.81 × 11 = 107.9 kPa.
 
-Q: A spring of stiffness 40 N/mm is pressed by 11 mm. How much energy does it store?
-A) 4.84 J
-B) 1.21 J
-C) 0.44 J
-D) 2.42 J
-ANS: D
-EXP: U = ½kx² = 0.5 × 40 × 11² = 2.42 J.
+Q: A gear with 17 teeth turning at 600 rpm drives a gear with 89 teeth. What is the speed of the driven gear?
+A) 6.742 rpm
+B) 114.6 rpm
+C) 137.5 rpm
+D) 3,141.2 rpm
+ANS: B
+EXP: N₂ = N₁T₁/T₂ = 600 × 17 ÷ 89 = 114.6 rpm.
 
 Q: A job of 50 mm diameter is turned at 400 rpm. What is the cutting speed?
 A) 1.047 m/min
@@ -632,10 +608,34 @@ D) 62.83 m/min
 ANS: D
 EXP: V = πDN/1000 = π × 50 × 400 ÷ 1,000 = 62.83 m/min.
 
-Q: What is the section modulus of a rectangular beam 200 mm wide and 400 mm deep?
-A) 8 × 10⁶ mm³
-B) 1.333 × 10⁶ mm³
-C) 2.667 × 10⁶ mm³
-D) 5.333 × 10⁶ mm³
+Q: What is the section modulus of a rectangular beam 300 mm wide and 450 mm deep?
+A) 15.19 × 10⁶ mm³
+B) 2.25 × 10⁶ mm³
+C) 10.12 × 10⁶ mm³
+D) 5.062 × 10⁶ mm³
+ANS: C
+EXP: Z = bd²/6 = 300 × 450² ÷ 6 = 10.12 × 10⁶ mm³.
+
+Q: A shaft turns at 1,600 rpm with a torque of 26 N·m. What power does it carry?
+A) 8.712 kW
+B) 4.356 kW
+C) 0.261 kW
+D) 0.693 kW
+ANS: B
+EXP: P = 2πNT/60 = 2π × 1,600 × 26 ÷ 60 = 4.356 kW.
+
+Q: A pulley of 150 mm diameter turning at 1,100 rpm drives a pulley of 600 mm diameter by a belt without slip. What is the speed of the driven pulley?
+A) 137.5 rpm
+B) 275 rpm
+C) 1,100 rpm
+D) 4,400 rpm
+ANS: B
+EXP: N₂ = N₁d₁/d₂ = 1,100 × 150 ÷ 600 = 275 rpm.
+
+Q: Water flows at 2 m/s in a pipe of 200 mm diameter, which then changes to 150 mm. What is the velocity in the second part?
+A) 1.125 m/s
+B) 2 m/s
+C) 2.667 m/s
+D) 3.556 m/s
 ANS: D
-EXP: Z = bd²/6 = 200 × 400² ÷ 6 = 5.333 × 10⁶ mm³.
+EXP: A₁v₁ = A₂v₂, so v₂ = 2 × (200/150)² = 3.556 m/s.
