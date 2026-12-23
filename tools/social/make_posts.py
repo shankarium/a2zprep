@@ -71,6 +71,16 @@ POSTS = {
    ('Negative marking', '⅓ mark per wrong answer'), ('Prelims', 'qualifying for mains')])
    + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>135 topics, Bihar special first, read online</li><li>Full mock + sectional drills, with explanations</li><li>Past-paper trends for BPSC prelims</li></ul></div>'
    + '<div class="sub" style="font-size:26px">Always confirm on the official BPSC website.</div>' + FOOT),
+ '13-rajasthan-cet': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">RAJASTHAN CET (GRADUATE) · 16–18 JAN</div><h1>Free notes +<br><em>2 full mock tests</em></h1>' + rows([
+   ('Exam dates', '16–18 Jan 2027'), ('Paper', '150 Qs · 300 marks · 3 hours'), ('Negative marking', '⅓ of the marks per wrong answer'),
+   ('Qualifying marks', '40% (35% for SC and ST)'), ('Score valid for', '3 years of RSSB recruitments')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>210 topics, Rajasthan GK first, read online</li><li>2 full mocks in the real pattern + Rajasthan GK sets</li><li>Hindi, English, reasoning, maths and computer</li></ul></div>'
+   + '<div class="sub" style="font-size:26px">Always confirm on the official RSSB website.</div>' + FOOT),
+ '14-mpsc-group-c': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">MPSC GROUP C PRELIMS · 24 JAN</div><h1>Free notes +<br><em>full mock test</em></h1>' + rows([
+   ('Prelims date', '24 Jan 2027'), ('Posts', '16,717 across 27 cadres'), ('Paper', '100 Qs · 100 marks · 1 hour'),
+   ('Negative marking', '¼ mark per wrong answer'), ('Posts include', 'clerk-typist, tax assistant, talathi')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>174 topics, read online</li><li>Full prelims mock in the real timing</li><li>3 model papers, a solution for every question</li></ul></div>'
+   + '<div class="sub" style="font-size:26px">Always confirm on the official MPSC website.</div>' + FOOT),
 }
 LOGO = f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>*{{margin:0}}body{{width:1080px;height:1080px;background:#1d2a6b;display:grid;place-items:center;font:700 300px "Space Grotesk","DM Sans",sans-serif;color:#fff;letter-spacing:-6px}}b{{color:#ff7a30}}small{{display:block;font:800 70px Inter;letter-spacing:22px;text-align:center;margin-top:-10px}}</style></head><body><div>A<b>2</b>Z<small>PREP</small></div></body></html>'
 
