@@ -33,6 +33,7 @@ def _forward(root, f, files):
             to = par
         else:
             par = par.rstrip('/').rsplit('/', 1)[0] + '/'
+    if os.path.exists(f) and f'content="0;url={to}"' in open(f, encoding='utf-8').read(): return   # already forwards there: leave it, so builds do not flip its form
     open(f, 'w', encoding='utf-8').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}">'
                                          f'<meta http-equiv="refresh" content="0;url={to}"></head><body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>')
 

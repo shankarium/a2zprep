@@ -2149,6 +2149,7 @@ def _md_split(text):
     return title, parts[0].strip(), secs
 
 
+NOTES_OPEN = True   # study notes are open to everyone; False brings back the first part + Google sign-in (sign-in itself stays, for saving progress)
 def _split_preview(h, words=90):
     """First top-level blocks (about `words` words) stay open; the rest is for signed-in readers."""
     from bs4 import BeautifulSoup
@@ -2679,7 +2680,7 @@ def build_reader():
                              order[j + 1] if j + 1 < len(order) else '', titles.get(order[j + 1], '') if j + 1 < len(order) else '', j + 1, len(order)]
             side = ''.join(f'<li><a href="{x["url"]}"' + (' aria-current="page"' if k == i else '') + f'>{e(x["title"])}</a></li>' for k, x in enumerate(ss))
             ld = None
-            if AUTH:
+            if AUTH and not NOTES_OPEN:
                 pre, rest = _split_preview(s['html'])
                 lockcard = ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full topic</h2>'
                             '<p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p>'
@@ -2714,7 +2715,7 @@ def build_reader():
         for x in ss:
             if not _short_sec(x): continue
             anc = x['url'].rstrip('/').rsplit('/', 1)[1]
-            if AUTH:
+            if AUTH and not NOTES_OPEN:
                 pre, rest = _split_preview(x['html'])
                 xh = pre + (f'<div class="locked" data-locked>{rest}</div>' if rest else ''); anylock = anylock or bool(rest)
             else:
@@ -2781,7 +2782,7 @@ def build_reader():
                 f"<div class=\"panel\"><h2>Contents</h2>{tocs}</div>"
                 f"<div class=\"panel\"><h2>{'Syllabus as reported' if exams[0] in REPORTED else 'Official syllabus'}: where each point is covered</h2>{cov}</div>{_pyq_panel(bslug)}</div></section>")
         write(f'/study-material/{bslug}/', page(f'/study-material/{bslug}/', f'{btitle} Study Material: Free, Read Online | A2Z Prep',
-                                                f'Free {btitle} study material online: {n} topics covering {"the reported" if exams[0] in REPORTED else "every point of the official"} syllabus, with rules, examples and traps. Free to read; sign-in is free.',
+                                                f'Free {btitle} study material online: {n} topics covering {"the reported" if exams[0] in REPORTED else "every point of the official"} syllabus, with rules, examples and traps. Free to read, no sign-in needed.',
                                                 body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f'/study-material/{bslug}/', btitle)], nav='/study-material/'))
 
     # study material landing
@@ -2798,7 +2799,7 @@ def build_reader():
         first_d.setdefault(u['code'], u['d'])
     soon = ', '.join(SHORT[k] for k in sorted((k for k in ORDER if k not in have), key=lambda k: (first_d.get(k, '9999'), ORDER.index(k)))[:6])
     body = (f"<section><div class=\"wrap stack\"><div><p class=\"eyebrow\">Free study material</p><h1>Free Study Material for Job and Admission Exams</h1>"
-            f"<p class=\"lead\">Complete study material you read right here on the website: clear theory for every point of the official syllabus, aligned with recent papers and our practice questions. Read it in the order of your exam, or by subject. Free to read: sign-in is free, with your Google account.</p>"
+            f"<p class=\"lead\">Complete study material you read right here on the website: clear theory for every point of the official syllabus, aligned with recent papers and our practice questions. Read it in the order of your exam, or by subject. Free to read, with no sign-in needed.</p>"
             f"<p class=\"updated\">Last updated {UPDATED}</p><div class=\"chips\" style=\"margin-top:10px\"><a class=\"chip\" href=\"#by-exam\">By exam</a><a class=\"chip\" href=\"#by-subject\">By subject</a></div></div>"
             f"<div id=\"by-exam\"><h2>By exam</h2><p class=\"muted\" style=\"margin:4px 0 12px\">The full syllabus of one exam, in the order to read it, with a map of every official syllabus point.</p><div class=\"grid3\">{cards}</div></div>"
             f"<div id=\"by-subject\"><h2>By subject</h2><p class=\"muted\" style=\"margin-top:4px\">All {total} topics in {len(STUDY['chapters'])} chapters. Basic-level chapters suit SSC, Railway, Bank and Defence exams; UPSC-level chapters go deeper.</p>{grp}</div>"
@@ -3630,7 +3631,7 @@ def build_login():
         return
     body = '''<section><div class="wrap" style="max-width:520px"><div class="panel" id="login">
 <h1 style="font-size:1.6rem">Sign in to A2Z Prep</h1>
-<p class="lead" style="font-size:1rem">Sign-in is free. A free account saves your mock test scores, practice levels and study plan, so you can continue on any phone or computer. Signed in, you also see your performance and where to focus for your exam on My preparation. Mock tests and practice questions are open to everyone without signing in; full study topics need a sign-in.</p>
+<p class="lead" style="font-size:1rem">Sign-in is free. A free account saves your mock test scores, practice levels and study plan, so you can continue on any phone or computer. Signed in, you also see your performance and where to focus for your exam on My preparation. Study notes, practice questions and mock tests are open to everyone without signing in.</p>
 <div id="l-form"><button class="btn gbtn" type="button" id="l-google" style="width:100%;margin-top:14px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
 <div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p><p><a class="btn" href="/my-prep/">See my performance and where to focus</a></p>

@@ -38,87 +38,144 @@
 <a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li aria-current="page">GATE EE: Electrical Engineering Revision Notes</li></ol></nav>
 <main id="main">
-<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Study material</p><h1>GATE EE: Electrical Engineering Revision Notes</h1><p class="updated">Last updated: <time datetime="2026-12-21">21 December 2026</time></p><p>These notes cover the subject part of the GATE Electrical Engineering (EE) paper, one section per area of the official syllabus. The subject part carries 85 marks in 55 questions, of which about 13 marks are Engineering Mathematics. Multiple-choice questions lose one third of their marks for a wrong answer; numerical-answer questions have no negative marking, so always attempt them. Each section gives the formulas that are asked again and again, one short worked example, and the traps that cost marks.</p><h2>Topics in this chapter (10)</h2><ol class="chlist"><li><a href="/study/gate-electrical-engineering/gate-ee-engineering-mathematics/">GATE EE: Engineering Mathematics</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-electric-circuits/">GATE EE: Electric Circuits</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-electromagnetic-fields">GATE EE: Electromagnetic Fields</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-signals-and-systems">GATE EE: Signals and Systems</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-electrical-machines/">GATE EE: Electrical Machines</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-power-systems/">GATE EE: Power Systems</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-control-systems">GATE EE: Control Systems</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-electrical-and-electronic-measurements">GATE EE: Electrical and Electronic Measurements</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-analog-and-digital-electronics">GATE EE: Analog and Digital Electronics</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-power-electronics">GATE EE: Power Electronics</a></li></ol><h2 id="gate-ee-electromagnetic-fields">GATE EE: Electromagnetic Fields</h2><h3>Electrostatics</h3><ul>
+<section><div class="wrap prose" style="max-width:860px"><p class="eyebrow">Study material</p><h1>GATE EE: Electrical Engineering Revision Notes</h1><p class="updated">Last updated: <time datetime="2026-12-21">21 December 2026</time></p><p>These notes cover the subject part of the GATE Electrical Engineering (EE) paper, one section per area of the official syllabus. The subject part carries 85 marks in 55 questions, of which about 13 marks are Engineering Mathematics. Multiple-choice questions lose one third of their marks for a wrong answer; numerical-answer questions have no negative marking, so always attempt them. Each section gives the formulas that are asked again and again, one short worked example, and the traps that cost marks.</p><h2>Topics in this chapter (10)</h2><ol class="chlist"><li><a href="/study/gate-electrical-engineering/gate-ee-engineering-mathematics/">GATE EE: Engineering Mathematics</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-electric-circuits/">GATE EE: Electric Circuits</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-electromagnetic-fields">GATE EE: Electromagnetic Fields</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-signals-and-systems">GATE EE: Signals and Systems</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-electrical-machines/">GATE EE: Electrical Machines</a></li><li><a href="/study/gate-electrical-engineering/gate-ee-power-systems/">GATE EE: Power Systems</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-control-systems">GATE EE: Control Systems</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-electrical-and-electronic-measurements">GATE EE: Electrical and Electronic Measurements</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-analog-and-digital-electronics">GATE EE: Analog and Digital Electronics</a></li><li><a href="/study/gate-electrical-engineering/#gate-ee-power-electronics">GATE EE: Power Electronics</a></li></ol><h2 id="gate-ee-electromagnetic-fields">GATE EE: Electromagnetic Fields</h2>
+<h3>Electrostatics</h3>
+<ul>
 <li>Coulomb: F = q₁q₂/(4πε₀r²), ε₀ = 8.854 × 10⁻¹² F/m. Point charge field E = Q/(4πε₀r²).</li>
 <li>Gauss's law: ∯ D·dS = Q_enclosed. Infinite line charge: E = ρ_L/(2πε₀r). Infinite sheet: E = ρ_s/(2ε₀). Uniformly charged sphere of radius a: E = Qr/(4πε₀a³) inside, Q/(4πε₀r²) outside.</li>
 <li>Potential V = −∫E·dl; E = −∇V. Energy density ½εE².</li>
 <li>Capacitance: parallel plate C = εA/d; coaxial C = 2πεl/ln(b/a); isolated sphere C = 4πεa. Dielectric layers in series: add d/ε terms.</li>
 <li>Boundary conditions: tangential E continuous; normal D jumps by the surface charge.</li>
-</ul><div class="locked" data-locked><h3>Magnetostatics and induction</h3><ul>
+</ul>
+<h3>Magnetostatics and induction</h3>
+<ul>
 <li>Biot–Savart: dB = μ₀I dl × â_R/(4πR²). Infinite straight wire: B = μ₀I/(2πr). Centre of a circular loop: B = μ₀I/(2a). Long solenoid: B = μ₀nI.</li>
 <li>Ampère's law: ∮H·dl = I_enclosed.</li>
 <li>Lorentz force F = q(E + v × B); force on a conductor F = I l × B.</li>
 <li>Faraday's law: emf = −dλ/dt. Motional emf of a rod of length l moving at v perpendicular to B: e = Blv.</li>
 <li>Inductance L = Nφ/I = N²/ℜ, with reluctance ℜ = l/(μA). Mutual inductance M = k√(L₁L₂). Energy ½LI².</li>
 <li>Magnetic circuits mirror resistive circuits: mmf NI = φ × total reluctance; an air gap usually dominates.</li>
-</ul><p>Worked example: a rod 0.4 m long moves at 5 m/s across B = 0.5 T on rails closed by a 1 Ω resistor. e = 0.5 × 0.4 × 5 = 1 V, I = 1 A, and the force needed to keep it moving is BIl = 0.2 N, exactly balancing the electrical power I²R = 1 W = F × v.</p><p>Traps: centre of a loop has no π in the denominator but a long wire does; inside a uniformly charged sphere the field rises linearly with r.</p></div><h2 id="gate-ee-signals-and-systems">GATE EE: Signals and Systems</h2><h3>Signals and system properties</h3><ul>
+</ul>
+<p>Worked example: a rod 0.4 m long moves at 5 m/s across B = 0.5 T on rails closed by a 1 Ω resistor. e = 0.5 × 0.4 × 5 = 1 V, I = 1 A, and the force needed to keep it moving is BIl = 0.2 N, exactly balancing the electrical power I²R = 1 W = F × v.</p>
+<p>Traps: centre of a loop has no π in the denominator but a long wire does; inside a uniformly charged sphere the field rises linearly with r.</p>
+<h2 id="gate-ee-signals-and-systems">GATE EE: Signals and Systems</h2>
+<h3>Signals and system properties</h3>
+<ul>
 <li>Sum of sinusoids is periodic only if the ratio of frequencies is rational; the fundamental frequency is the HCF of the individual frequencies.</li>
 <li>Linearity: additivity and homogeneity (y = x + 1 fails). Time invariance: a shift of input only shifts the output (y = t·x(t) and y = x(2t) fail). Causal: output depends on present and past input only. BIBO stable LTI system: ∫|h(t)|dt finite.</li>
 <li>RMS of a sum of a DC term and sinusoids of different frequencies: √(V_dc² + Σ V_rms,k²). A sinusoid of peak Vm has RMS Vm/√2 and full-cycle average 0.</li>
-</ul><div class="locked" data-locked><h3>Transforms</h3><ul>
+</ul>
+<h3>Transforms</h3>
+<ul>
 <li>Fourier series of a periodic signal; Parseval's theorem relates power to the sum of |cₖ|².</li>
 <li>Fourier transform pairs: rect ↔ sinc; e^(−at)u(t) ↔ 1/(a + jω). Time shift multiplies by e^(−jωt₀).</li>
 <li>Laplace: e^(−at)u(t) ↔ 1/(s + a), tⁿe^(−at)u(t) ↔ n!/(s + a)ⁿ⁺¹. Initial value: x(0⁺) = lim sX(s) as s → ∞; final value: lim sX(s) as s → 0, only if all poles of sX(s) are in the left half-plane.</li>
 <li>Z-transform: aⁿu[n] ↔ z/(z − a), ROC |z| &gt; |a|; −aⁿu[−n−1] ↔ z/(z − a), ROC |z| &lt; |a|. A two-sided sequence has an annular ROC. An LTI system is stable if the ROC contains the unit circle, causal if the ROC is outside the outermost pole.</li>
-</ul><h3>Sampling</h3><ul>
+</ul>
+<h3>Sampling</h3>
+<ul>
 <li>Nyquist rate = 2 f_max. A tone of frequency f sampled at f_s appears at |f − k f_s| for the integer k that brings it into 0 to f_s/2 (aliasing).</li>
-</ul><p>Worked example: x(t) = cos(60πt) + cos(90πt) has frequencies 30 Hz and 45 Hz; their HCF is 15 Hz, so the period is 1/15 s.</p><p>Traps: same algebraic X(z) can belong to different sequences; always state the ROC. The final value theorem gives nonsense for unstable or oscillatory signals.</p></div><h2 id="gate-ee-control-systems">GATE EE: Control Systems</h2><h3>Modelling</h3><ul>
+</ul>
+<p>Worked example: x(t) = cos(60πt) + cos(90πt) has frequencies 30 Hz and 45 Hz; their HCF is 15 Hz, so the period is 1/15 s.</p>
+<p>Traps: same algebraic X(z) can belong to different sequences; always state the ROC. The final value theorem gives nonsense for unstable or oscillatory signals.</p>
+<h2 id="gate-ee-control-systems">GATE EE: Control Systems</h2>
+<h3>Modelling</h3>
+<ul>
 <li>Closed-loop transfer function with negative feedback: G/(1 + GH). Mason's gain formula: T = Σ P_kΔ_k/Δ.</li>
 <li>Standard second-order: ω_n²/(s² + 2ζω_n s + ω_n²). Peak overshoot M_p = e^(−πζ/√(1−ζ²)); peak time π/ω_d; 2% settling time ≈ 4/(ζω_n); ω_d = ω_n√(1−ζ²).</li>
-</ul><h3>Steady-state error (unity feedback)</h3><ul>
+</ul>
+<h3>Steady-state error (unity feedback)</h3>
+<ul>
 <li>K_p = lim G(s), K_v = lim sG(s), K_a = lim s²G(s), all as s → 0.</li>
 <li>Step error 1/(1 + K_p), ramp error 1/K_v, parabola error 1/K_a. A type-1 system has zero step error and finite ramp error.</li>
-</ul><h3>Stability</h3><ul>
+</ul>
+<h3>Stability</h3>
+<ul>
 <li>Routh–Hurwitz: number of sign changes in the first column = number of right-half-plane roots. A full row of zeros signals symmetric roots; the auxiliary polynomial gives the frequency of sustained oscillation.</li>
 <li>For s³ + as² + bs + K: stable when 0 &lt; K &lt; ab, oscillating at ω = √b when K = ab.</li>
 <li>Nyquist: Z = N + P (clockwise encirclements of −1 plus open-loop right-half-plane poles).</li>
 <li>Gain margin = 1/|G(jω_pc)| at the phase crossover (phase −180°); phase margin = 180° + ∠G(jω_gc) at the gain crossover (|G| = 1).</li>
-</ul><div class="locked" data-locked><h3>Compensators and state space</h3><ul>
+</ul>
+<h3>Compensators and state space</h3>
+<ul>
 <li>Lead compensator adds phase near crossover and speeds response; lag improves steady-state error; PI removes step error, PD adds damping, PID does both.</li>
 <li>State model ẋ = Ax + Bu, y = Cx + Du. Transfer function C(sI − A)⁻¹B + D. State transition matrix Φ(t) = L⁻¹[(sI − A)⁻¹]. Controllability: rank [B AB …] = n.</li>
-</ul><p>Worked example: G(s) = 4/(s(s + 2)) with unity feedback gives s² + 2s + 4, so ω_n = 2 rad/s and ζ = 0.5; overshoot ≈ 16.3%.</p><p>Traps: ramp error is infinite for a type-0 system, not zero; a gain margin in dB is 20 log₁₀ of the ratio.</p></div><h2 id="gate-ee-electrical-and-electronic-measurements">GATE EE: Electrical and Electronic Measurements</h2><h3>Instruments</h3><ul>
+</ul>
+<p>Worked example: G(s) = 4/(s(s + 2)) with unity feedback gives s² + 2s + 4, so ω_n = 2 rad/s and ζ = 0.5; overshoot ≈ 16.3%.</p>
+<p>Traps: ramp error is infinite for a type-0 system, not zero; a gain margin in dB is 20 log₁₀ of the ratio.</p>
+<h2 id="gate-ee-electrical-and-electronic-measurements">GATE EE: Electrical and Electronic Measurements</h2>
+<h3>Instruments</h3>
+<ul>
 <li>PMMC: deflecting torque ∝ I, uniform scale, DC only, reads average. Moving iron: torque ∝ I², reads RMS, AC or DC. Electrodynamometer wattmeter: reads average of v·i.</li>
 <li>Ammeter shunt R_sh = R_m/(m − 1) for range multiplication m. Voltmeter series multiplier R_se = V/I_fs − R_m.</li>
 <li>Instrument transformers: CT secondary must never be left open; ratio and phase-angle errors depend on burden.</li>
 <li>Energy meter constant in revolutions per kWh; creep is rotation at no load.</li>
-</ul><h3>Power measurement</h3><ul>
+</ul>
+<h3>Power measurement</h3>
+<ul>
 <li>Two-wattmeter method for a balanced load: P = W₁ + W₂, tan φ = √3(W₁ − W₂)/(W₁ + W₂). At pf 0.5 one wattmeter reads zero; below 0.5 one reads negative.</li>
-</ul><div class="locked" data-locked><h3>Bridges</h3><ul>
+</ul>
+<h3>Bridges</h3>
+<ul>
 <li>Wheatstone: P/Q = R/S. Maxwell inductance–capacitance bridge: L_x = R₂R₃C₁, R_x = R₂R₃/R₁, where R₁ is in parallel with C₁ in the arm opposite the unknown. Schering bridge: capacitance and loss angle. Wien bridge: frequency, f = 1/(2π√(R₁R₂C₁C₂)).</li>
 <li>General balance rule: products of opposite-arm impedances are equal, both in magnitude and angle.</li>
-</ul><h3>Errors and digital instruments</h3><ul>
+</ul>
+<h3>Errors and digital instruments</h3>
+<ul>
 <li>Limiting error of a product or quotient: add the percentage errors. Of a sum: add the absolute errors.</li>
 <li>Resolution of an n-bit converter: full scale/2ⁿ. A 3½-digit meter shows up to 1999.</li>
 <li>Oscilloscope Lissajous figures: f_y/f_x = horizontal tangencies/vertical tangencies.</li>
-</ul><p>Worked example: a meter of 50 Ω with 2 mA full scale is to read 1 A. m = 500, so R_sh = 50/499 ≈ 0.1002 Ω.</p><p>Traps: the two-wattmeter formula uses the difference over the sum; a voltmeter multiplier subtracts the meter's own resistance.</p></div><h2 id="gate-ee-analog-and-digital-electronics">GATE EE: Analog and Digital Electronics</h2><h3>Diodes and transistors</h3><ul>
+</ul>
+<p>Worked example: a meter of 50 Ω with 2 mA full scale is to read 1 A. m = 500, so R_sh = 50/499 ≈ 0.1002 Ω.</p>
+<p>Traps: the two-wattmeter formula uses the difference over the sum; a voltmeter multiplier subtracts the meter's own resistance.</p>
+<h2 id="gate-ee-analog-and-digital-electronics">GATE EE: Analog and Digital Electronics</h2>
+<h3>Diodes and transistors</h3>
+<ul>
 <li>Half-wave rectifier average Vm/π; full-wave 2Vm/π. A clamper shifts the waveform; a clipper cuts it.</li>
 <li>Zener regulator: I_s = (V_in − V_z)/R_s, I_L = V_z/R_L, I_z = I_s − I_L. The zener must keep I_z above its knee current.</li>
 <li>BJT voltage-divider bias (base current neglected): V_B = V_CC R₂/(R₁ + R₂), I_E = (V_B − V_BE)/R_E, V_CE = V_CC − I_C R_C − I_E R_E.</li>
-</ul><h3>Op-amps and circuits</h3><ul>
+</ul>
+<h3>Op-amps and circuits</h3>
+<ul>
 <li>Ideal op-amp with negative feedback: virtual short, no input current. Inverting gain −R_f/R_in; non-inverting 1 + R_f/R₁; summing amplifier V_o = −R_f Σ(V_k/R_k).</li>
 <li>Integrator V_o = −(1/RC)∫V_in dt; differentiator V_o = −RC dV_in/dt. Schmitt trigger uses positive feedback for hysteresis.</li>
 <li>Barkhausen criterion for oscillation: loop gain 1 with phase 0° or 360°. RC phase-shift oscillator: f = 1/(2πRC√6), gain ≥ 29. Wien bridge: f = 1/(2πRC), gain 3.</li>
 <li>555 astable: t_high = 0.693(R_A + R_B)C, t_low = 0.693R_B C.</li>
-</ul><div class="locked" data-locked><h3>Digital logic</h3><ul>
+</ul>
+<h3>Digital logic</h3>
+<ul>
 <li>Boolean algebra and K-maps: group 1s in powers of two, as large as possible. A 2ⁿ-to-1 multiplexer implements any n-variable function; a decoder with an OR gate does too.</li>
 <li>Flip-flops: D (Q⁺ = D), JK (Q⁺ = JQ′ + K′Q), T (Q⁺ = T ⊕ Q). An n-bit ring counter has n states; an n-bit Johnson counter has 2n.</li>
 <li>A synchronous counter is analysed by writing next-state equations from the flip-flop inputs and tabulating.</li>
 <li>ADC/DAC resolution = full scale/2ⁿ. Successive-approximation ADC takes n clock cycles; flash ADC uses 2ⁿ − 1 comparators.</li>
-</ul><p>Worked example: an inverting amplifier with R_f = 47 kΩ and R_in = 4.7 kΩ driven by 0.3 V gives V_o = −3 V.</p><p>Traps: in a zener regulator, the load can starve the zener; base current is ignored only when the question says β is large.</p></div><h2 id="gate-ee-power-electronics">GATE EE: Power Electronics</h2><h3>Devices</h3><ul>
+</ul>
+<p>Worked example: an inverting amplifier with R_f = 47 kΩ and R_in = 4.7 kΩ driven by 0.3 V gives V_o = −3 V.</p>
+<p>Traps: in a zener regulator, the load can starve the zener; base current is ignored only when the question says β is large.</p>
+<h2 id="gate-ee-power-electronics">GATE EE: Power Electronics</h2>
+<h3>Devices</h3>
+<ul>
 <li>SCR: turned on by gate pulse when forward biased; turned off only when current falls below holding current. Latching current &gt; holding current.</li>
 <li>MOSFET: voltage-controlled, fast, used at high frequency; IGBT combines MOSFET gate with bipolar conduction, used at medium frequency and high power.</li>
-</ul><h3>DC–DC converters (continuous conduction, ideal)</h3><ul>
+</ul>
+<h3>DC–DC converters (continuous conduction, ideal)</h3>
+<ul>
 <li>Buck: V_o = DV_in; inductor ripple ΔI = (V_in − V_o)D/(Lf).</li>
 <li>Boost: V_o = V_in/(1 − D); average inductor current = I_o/(1 − D).</li>
 <li>Buck–boost: |V_o| = V_in D/(1 − D), polarity reversed; average inductor current = I_o/(1 − D).</li>
-</ul><div class="locked" data-locked><h3>Rectifiers</h3><ul>
+</ul>
+<h3>Rectifiers</h3>
+<ul>
 <li>Single-phase full converter with continuous current: V_o = (2Vm/π) cos α. Semi-converter: (Vm/π)(1 + cos α).</li>
 <li>Three-phase full converter: V_o = (3√2 V_L/π) cos α ≈ 1.35 V_L cos α. Three-phase diode bridge: 1.35 V_L.</li>
 <li>Input power factor = distortion factor × displacement factor. For a single-phase full converter with ripple-free current, the supply current is a square wave with distortion factor 2√2/π ≈ 0.9.</li>
-</ul><h3>Inverters</h3><ul>
+</ul>
+<h3>Inverters</h3>
+<ul>
 <li>Single-phase full bridge, square wave: fundamental RMS = 4V_dc/(π√2) ≈ 0.9V_dc. Half bridge: half of this.</li>
 <li>Three-phase 180° conduction: line voltage RMS = 0.816V_dc. Sinusoidal PWM: fundamental amplitude proportional to modulation index m_a for m_a ≤ 1; harmonics move to around the carrier frequency.</li>
-</ul><p>Worked example: a buck converter with V_in = 60 V, D = 0.5, L = 0.5 mH and f = 30 kHz has V_o = 30 V and ripple ΔI = 30 × 0.5/(0.5 × 10⁻³ × 30 × 10³) = 1 A.</p><p>Traps: the boost and buck–boost inductor carries more than the load current; cos α applies to the full converter, (1 + cos α)/2 shape to the semi-converter.</p></div><div class="lockcard" data-lockcard><h2>Sign in free to read the full chapter</h2><p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p><a class="btn" href="/login/#next=/study/gate-electrical-engineering/" data-signin>Continue with Google</a></div><div class="btns" style="margin-top:16px"><a class="btn" href="/study/gate-electrical-engineering/gate-ee-engineering-mathematics/">Start reading</a><a class="btn ghost" href="/study-material/#by-subject">All study material</a></div></div></section><section><div class="wrap"><div data-share="GATE EE: Electrical Engineering Revision Notes: Free Study Material for Competitive Exams (free on A2Z Prep): https://www.a2zprep.in/study/gate-electrical-engineering/" data-lead="Found this useful? Share it with a friend who is preparing too."></div></div></section><section><div class="wrap"><div class="panel morebox"><h2>Need more on this?</h2><p>Want more study material, a topic explained in more detail, or a correction on this page? Send us a request on Instagram. We read every request and aim to add the new content within 24 hours.</p><div class="btns"><a class="btn" href="/request/#from=/study/gate-electrical-engineering/&amp;need=More%20study%20material%3A%20GATE%20EE%3A%20Electrical%20Engineering%20Revision%20Notes%3A%20Free%20Study%20">Request more study material →</a><a class="btn ghost" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>
+</ul>
+<p>Worked example: a buck converter with V_in = 60 V, D = 0.5, L = 0.5 mH and f = 30 kHz has V_o = 30 V and ripple ΔI = 30 × 0.5/(0.5 × 10⁻³ × 30 × 10³) = 1 A.</p>
+<p>Traps: the boost and buck–boost inductor carries more than the load current; cos α applies to the full converter, (1 + cos α)/2 shape to the semi-converter.</p><div class="btns" style="margin-top:16px"><a class="btn" href="/study/gate-electrical-engineering/gate-ee-engineering-mathematics/">Start reading</a><a class="btn ghost" href="/study-material/#by-subject">All study material</a></div></div></section><section><div class="wrap"><div data-share="GATE EE: Electrical Engineering Revision Notes: Free Study Material for Competitive Exams (free on A2Z Prep): https://www.a2zprep.in/study/gate-electrical-engineering/" data-lead="Found this useful? Share it with a friend who is preparing too."></div></div></section><section><div class="wrap"><div class="panel morebox"><h2>Need more on this?</h2><p>Want more study material, a topic explained in more detail, or a correction on this page? Send us a request on Instagram. We read every request and aim to add the new content within 24 hours.</p><div class="btns"><a class="btn" href="/request/#from=/study/gate-electrical-engineering/&amp;need=More%20study%20material%3A%20GATE%20EE%3A%20Electrical%20Engineering%20Revision%20Notes%3A%20Free%20Study%20">Request more study material →</a><a class="btn ghost" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>
 </main>
 <aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/#from=/study/gate-electrical-engineering/">Request it</a></div></aside>
 <footer class="site"><div class="wrap cols">
