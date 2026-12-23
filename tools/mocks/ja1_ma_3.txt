@@ -1,0 +1,22 @@
+# JEE Advanced mock 1: ja1_ma_3
+
+Q: How many integers from 1 to 1000 are divisible by 6 or by 15, but not by 10? ____.
+ANS: 166
+EXP: By 6: 166. By 15: 66. By both, that is by 30: 33. So by 6 or 15: 199. Those also divisible by 10: multiples of 30, which are 33 (a multiple of 6 and 10 is a multiple of 30, and the same holds for 15 and 10). 199 − 33 = 166.
+REF: Permutations and Combinations: Counting Methods
+
+Q: The area bounded by the curve y = x² and the lines y = |x| + 2 is A. The value of 3A is ____.
+ANS: 20
+EXP: The curves meet where x² = x + 2 with x > 0, so x = 2. By symmetry A = 2∫₀² (x + 2 − x²) dx = 2(2 + 4 − 8/3) = 20/3. So 3A = 20.
+REF: Definite Integration and Area
+
+Q: If α and β are the roots of x² − 4x + 1 = 0, the value of α⁵ + β⁵ is ____.
+ANS: 724
+EXP: Let Sₙ = αⁿ + βⁿ. Then Sₙ = 4Sₙ₋₁ − Sₙ₋₂ with S₀ = 2 and S₁ = 4. S₂ = 14, S₃ = 52, S₄ = 194 and S₅ = 724.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: The number of arrangements of the letters of BALLOON in which the two L’s are not together and the two O’s are not together is ____.
+ANS: 660
+EXP: Total 7!/(2! 2!) = 1260. L’s together: 6!/2! = 360. O’s together: 360. Both together: 5! = 120. Required = 1260 − 360 − 360 + 120 = 660.
+REF: Permutations and Combinations: Counting Methods
+

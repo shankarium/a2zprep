@@ -1,0 +1,46 @@
+# JEE Advanced mock 1: ja1_ma_4
+
+Q: Match each limit in List-I with its value in List-II.
+List-I: (P) lim (x→0) (1 − cos 4x)/x²; (Q) lim (x→∞) [√(x² + 6x) − x]; (R) lim (x→0) (e⁵ˣ − 1)/sin x; (S) lim (x→0) (tan x − sin x)/x³.
+List-II: (1) 4; (2) 3; (3) 1/2; (4) 5; (5) 8.
+A) P→2, Q→3, R→4, S→1
+B) P→3, Q→1, R→4, S→2
+C) P→5, Q→2, R→4, S→3
+D) P→5, Q→2, R→3, S→1
+ANS: C
+EXP: P: 1 − cos 4x ≈ 8x², so 8. Q: multiply by the conjugate, 6x/(√(x² + 6x) + x) → 3. R: 5x/x → 5. S: tan x (1 − cos x)/x³ → 1/2.
+REF: Limits
+
+Q: Match each curve in List-I with its eccentricity in List-II.
+List-I: (P) x²/25 + y²/9 = 1; (Q) x²/16 − y²/9 = 1; (R) y² = 4x; (S) xy = 4.
+List-II: (1) 4/5; (2) 5/4; (3) 5/3; (4) √2; (5) 1.
+A) P→1, Q→2, R→5, S→4
+B) P→5, Q→3, R→2, S→4
+C) P→4, Q→2, R→5, S→1
+D) P→2, Q→4, R→5, S→1
+ANS: A
+EXP: P: √(1 − 9/25) = 4/5. Q: √(1 + 9/16) = 5/4. R: a parabola has eccentricity 1. S: a rectangular hyperbola has eccentricity √2.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: Match each differential equation with the required value in List-II.
+List-I: (P) dy/dx = y, y(0) = 1; find y(ln 3); (Q) dy/dx = 2x, y(0) = 1; find y(2); (R) x dy/dx = y, y(1) = 4; find y(2); (S) x dy/dx = −y, y(1) = 12; find y(2).
+List-II: (1) 6; (2) 5; (3) 3; (4) 9; (5) 8.
+A) P→5, Q→2, R→4, S→1
+B) P→3, Q→2, R→5, S→1
+C) P→1, Q→2, R→5, S→4
+D) P→5, Q→2, R→1, S→3
+ANS: B
+EXP: P: y = eˣ, so 3. Q: y = x² + 1, so 5. R: y = 4x, so 8. S: xy = 12, so 6.
+REF: Differential Equations: Forming and Solving
+
+Q: Let a = i + 2j + 2k and b = 2i − j + 2k. Match the lists.
+List-I: (P) |a × b|²; (Q) |a + b|²; (R) |a − b|²; (S) (a · b)².
+List-II: (1) 10; (2) 65; (3) 16; (4) 26; (5) 18.
+A) P→1, Q→5, R→4, S→3
+B) P→2, Q→4, R→1, S→3
+C) P→3, Q→2, R→1, S→4
+D) P→4, Q→1, R→2, S→3
+ANS: B
+EXP: |a|² = |b|² = 9 and a · b = 2 − 2 + 4 = 4. So (a · b)² = 16, |a × b|² = 81 − 16 = 65, |a + b|² = 18 + 8 = 26 and |a − b|² = 18 − 8 = 10.
+REF: Vector Algebra: Products and Applications
+

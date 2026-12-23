@@ -1,0 +1,47 @@
+# JEE Advanced mock 1: ja2_ma_2
+
+Q: Tangents are drawn from (7, 1) to the circle x² + y² = 25. Which of the following are correct?
+A) Each tangent has length 5
+B) The chord of contact is 7x + y = 25
+C) The tangents and the chord of contact form a triangle of area 25
+D) The two tangents are perpendicular
+ANS: [ABD]
+EXP: Length = √(49 + 1 − 25) = 5, equal to the radius, so the centre, the point and the points of contact form a square and the tangents are perpendicular. The area of the triangle is ½ × 5 × 5 = 12.5.
+REF: Circles
+
+Q: Let f(x) = x³ − 6x² + 9x + 2. Which of the following are correct?
+A) f(x) = k has three distinct real roots for 2 < k < 6
+B) f has a local maximum at x = 3
+C) f is increasing on (1, 3)
+D) The graph has a point of inflection at x = 2
+ANS: [AD]
+EXP: f′ = 3(x − 1)(x − 3), so f rises to 6 at x = 1, falls to 2 at x = 3 and then rises. f″ = 6x − 12 changes sign at x = 2.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: Let ω be a complex cube root of unity. Which of the following are correct?
+A) |1 − ω| = √3
+B) (1 + ω)⁶ = 1
+C) ω¹⁰⁰ = ω²
+D) (1 − ω)(1 − ω²) = 3
+ANS: [ABD]
+EXP: 1 + ω = −ω², and its sixth power is ω¹² = 1. The product is 1 − (ω + ω²) + ω³ = 3. As 1 − ω² is the conjugate of 1 − ω, |1 − ω|² = 3. ω¹⁰⁰ = ω⁹⁹ · ω = ω.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: Let aₙ be the integral of tanⁿ x from 0 to π/4. Which of the following are correct?
+A) aₙ increases as n increases
+B) a₁ = ln 2
+C) a₂ = 1 − π/4
+D) aₙ + aₙ₊₂ = 1/(n + 1)
+ANS: [CD]
+EXP: aₙ + aₙ₊₂ is the integral of tanⁿ x sec² x, which is 1/(n + 1). With a₀ = π/4, a₂ = 1 − π/4. a₁ = ln √2 = (ln 2)/2. On (0, π/4) tan x < 1, so aₙ decreases.
+REF: Definite Integration and Area
+
+Q: Two fair dice are thrown. A: the sum is 7. B: the first die shows 3. C: the sum is 8. Which of the following are correct?
+A) A and B are independent
+B) B and C are independent
+C) P(A ∪ C) = 1/3
+D) A and C are mutually exclusive
+ANS: [AD]
+EXP: P(A) = 1/6, P(B) = 1/6 and P(A ∩ B) = 1/36, so A and B are independent. P(C) = 5/36 and P(B ∩ C) = 1/36, not 5/216. A and C cannot happen together, and P(A ∪ C) = 6/36 + 5/36 = 11/36.
+REF: Probability: Conditional, Bayes and Binomial
+

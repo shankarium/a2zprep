@@ -1,0 +1,38 @@
+# JEE Advanced mock 1: ja1_ma_2
+
+Q: Let f(x) = |x| sin x for all real x. Which of the following are correct?
+A) f is an odd function
+B) The integral of f from −π to π is 0
+C) f is differentiable at x = 0
+D) f is twice differentiable at x = 0
+ANS: [ABC]
+EXP: f(0 + h)/h = |h| sin h / h → 0, so f′(0) = 0. |x| is even and sin x is odd, so f is odd and its integral over a symmetric interval is 0. For x > 0, f″ = 2 cos x − x sin x → 2, and for x < 0 it → −2, so f″(0) does not exist.
+REF: Differentiation: Rules and Methods
+
+Q: A is a 3 × 3 real matrix with A² = 3A − 2I. Which of the following must be true?
+A) det A = 6
+B) A³ = 7A − 6I
+C) A is invertible
+D) A is either I or 2I
+ANS: [BC]
+EXP: A(3I − A) = 2I, so A is invertible. A³ = 3A² − 2A = 3(3A − 2I) − 2A = 7A − 6I. Every eigenvalue is 1 or 2, so det A is 1, 2, 4 or 8 and can never be 6. diag(1, 1, 2) satisfies the equation, so A need not be I or 2I.
+REF: Matrices and Determinants
+
+Q: For the parabola y² = 8x, which of the following are correct?
+A) The normal at (2, 4) meets the parabola again at (18, −12)
+B) The normal chord at (2, 4) has length 16
+C) Its focus is (4, 0)
+D) The line y = x + 2 touches it at (2, 4)
+ANS: [AD]
+EXP: Here a = 2, so the focus is (2, 0). For slope 1 the tangent is y = x + 2, touching at (a, 2a) = (2, 4), where t = 1. The normal at t = 1 meets the curve again at t = −1 − 2 = −3, that is (18, −12). The chord has length √(16² + 16²) = 16√2.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: P(A) = 0.4, P(B) = 0.5 and P(A ∪ B) = 0.7. Which of the following are correct?
+A) P(neither A nor B) = 0.3
+B) A and B are independent
+C) P(A | B) = 0.4
+D) P(A ∪ B′) = 0.5
+ANS: [ABC]
+EXP: P(A ∩ B) = 0.4 + 0.5 − 0.7 = 0.2 = 0.4 × 0.5, so they are independent and P(A | B) = 0.4. Neither: 1 − 0.7 = 0.3. P(A ∪ B′) = 1 − P(B but not A) = 1 − 0.3 = 0.7.
+REF: Probability: Conditional, Bayes and Binomial
+

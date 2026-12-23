@@ -4090,6 +4090,14 @@ MOCKS = [
                    ('Physics: Section A (MCQ)', 'jee_phy_a', 4, 1, None), ('Physics: Section B (numerical value)', 'jee_phy_b', 4, 1, None),
                    ('Chemistry: Section A (MCQ)', 'jee_che_a', 4, 1, None), ('Chemistry: Section B (numerical value)', 'jee_che_b', 4, 1, None)],
          setting='As in JEE Main Paper 1 (B.E./B.Tech.): 75 questions for 300 marks in 3 hours. Each subject has 20 multiple-choice questions in Section A and 5 numerical value questions in Section B, all compulsory. Every correct answer earns 4 marks and every wrong answer, including a wrong numerical answer, costs 1 mark. For Section B questions, type a whole number in the answer box, as you would on the NTA keypad.'),
+    dict(slug='jee-advanced-paper-1-mock-test-1', code='JEEA', title='JEE Advanced Paper 1: Full Mock Test 1', mins=180, sectional=False, partial=1,
+         sections=[(f'{n}: {t}', f'ja1_{c}_{i}', mk, ng, None) for n, c in (('Mathematics', 'ma'), ('Physics', 'ph'), ('Chemistry', 'ch')) for i, t, mk, ng in ((1, 'one correct', 3, 1), (2, 'one or more correct', 4, 2), (3, 'numerical', 4, 0), (4, 'match the lists', 4, 1))],
+         marking='one correct +3, −1; one or more correct +4 for the full answer, +3, +2 or +1 when you choose only correct options but miss some, −2 if you choose a wrong one; numerical +4, no negative marking; match the lists +4, −1; 0 for a question left unanswered.',
+         setting='As in Paper 1 of JEE Advanced 2026, as reported: 48 questions for 180 marks in 3 hours. Each subject has 4 questions of each type: one correct, one or more correct, numerical, and match the lists. The IITs change the pattern almost every year and tell it only in the exam hall, so the 2027 paper can differ. All questions are original.'),
+    dict(slug='jee-advanced-paper-2-mock-test-1', code='JEEA', title='JEE Advanced Paper 2: Full Mock Test 1', mins=180, sectional=False, partial=1,
+         sections=[(f'{n}: {t}', f'ja2_{c}_{i}', mk, ng, None) for n, c in (('Mathematics', 'ma'), ('Physics', 'ph'), ('Chemistry', 'ch')) for i, t, mk, ng in ((1, 'one correct', 3, 1), (2, 'one or more correct', 4, 2), (3, 'numerical', 4, 0), (4, 'numerical on a stem', 2, 0))],
+         marking='one correct +3, −1; one or more correct +4 for the full answer, +3, +2 or +1 when you choose only correct options but miss some, −2 if you choose a wrong one; numerical +4 and numerical on a stem +2, no negative marking; 0 for a question left unanswered.',
+         setting='Based on reports of Paper 2 of JEE Advanced 2026: 54 questions for 180 marks in 3 hours. Each subject has 4 one-correct, 5 one-or-more-correct, 5 numerical and 4 numerical questions on two stems. Reports differ on negative marks for the numerical questions; this mock has none. The IITs change the pattern almost every year, so the 2027 paper can differ. All questions are original.'),
     dict(slug='kerala-psc-ldc-mock-test-1', code='KLDC', title='Kerala PSC LDC: Full Mock Test 1', mins=90, sectional=False,
          sections=[('General Knowledge: History, Geography, Economics and Constitution', 'kl_gk1', 1, 1/3, None), ('General Knowledge: Kerala Governance and Important Laws', 'kl_gov', 1, 1/3, None),
                    ('General Knowledge: Science, Public Health and Computer', 'kl_sci', 1, 1/3, None), ('Current Affairs', 'kl_ca', 1, 1/3, None), ('Current Affairs (continued)', 'si_ca', 1, 1/3, None),
@@ -4559,7 +4567,8 @@ def _parse_pool(name):
                 elif tag.endswith(')'): mode = 'o'; q['o'].append(rest)
                 elif tag == 'ANS:':
                     rest = rest.strip(); mode = 'x'
-                    if rest in list('ABCDE'): q['a'] = 'ABCDE'.index(rest)
+                    if re.fullmatch(r'\[[A-D]+\]', rest): q['ms'] = ['ABCD'.index(x) for x in rest[1:-1]]; q['a'] = q['ms'][0]
+                    elif rest in list('ABCDE'): q['a'] = 'ABCDE'.index(rest)
                     else: q['n'] = float(rest)
                 elif tag == 'EXP:': q['e'] = rest; mode = 'e'
                 elif tag == 'REF:': q['r'] = rest.strip(); mode = 'x'
@@ -4935,6 +4944,7 @@ def build_mocks():
                 if 'n' in q:
                     d['n'] = q['n']
                     if m.get('tita_free'): d['z'] = 1  # typed-answer question with no negative marking (CAT TITA)
+                elif 'ms' in q: d['ms'] = q['ms']; d['pm'] = 1 if m.get('partial') else 0
                 elif mixable(q['o'], q['e']): d['m'] = 1
                 if r: d['r'] = r; d['t'] = q['r']
                 if 'p' in q: d['p'] = q['p'] + off
@@ -4948,6 +4958,7 @@ def build_mocks():
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
                 'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'lang': m.get('lang'), 'plan': f"/tools/study-planner/#exam={m['code']}" if m['code'] in PLAN else None}
+        if any('ms' in y for x in secs for y in x['qs']): data['nort'] = 1  # no quick retry box for ticked answers
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
         def mk(v): return ('%g' % round(v, 2))

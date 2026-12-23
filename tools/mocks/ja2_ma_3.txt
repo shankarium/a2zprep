@@ -1,0 +1,27 @@
+# JEE Advanced mock 1: ja2_ma_3
+
+Q: The number of ordered pairs (x, y) of positive integers with 1/x + 1/y = 1/12 is ____.
+ANS: 15
+EXP: The equation becomes (x − 12)(y − 12) = 144. As x and y must be more than 12, each positive divisor of 144 = 2⁴ × 3² gives one pair: 5 × 3 = 15.
+REF: Permutations and Combinations: Counting Methods
+
+Q: Let A be the matrix with rows (1, 2, 3), (2, 3, 1) and (3, 1, 2). The value of det(adj A) is ____.
+ANS: 324
+EXP: det A = 1(6 − 1) − 2(4 − 3) + 3(2 − 9) = 5 − 2 − 21 = −18. For a 3 × 3 matrix det(adj A) = (det A)² = 324.
+REF: Matrices and Determinants
+
+Q: The remainder when 2⁵⁰ is divided by 17 is ____.
+ANS: 4
+EXP: 2⁴ = 16 leaves −1, so 2⁸ leaves 1. 50 = 8 × 6 + 2, so 2⁵⁰ leaves 2² = 4.
+REF: Binomial Theorem: General Term, Coefficients and Remainders
+
+Q: f(x) = [√(1 + kx) − √(1 − kx)]/x for x < 0 and f(x) = 2x + 5 for x ≥ 0. If f is continuous at x = 0, the value of k is ____.
+ANS: 5
+EXP: Multiply by the conjugate: 2kx/(x[√(1 + kx) + √(1 − kx)]) → k. This must equal f(0) = 5.
+REF: Limits
+
+Q: The sum of all real solutions of |x − 3|² + |x − 3| − 12 = 0 is ____.
+ANS: 6
+EXP: Let t = |x − 3| ≥ 0. Then (t − 3)(t + 4) = 0, so t = 3 and x = 0 or 6. The sum is 6.
+REF: Quadratic Equations: Roots, Signs and Location
+

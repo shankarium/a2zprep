@@ -108,7 +108,10 @@
   // Each attempt gets its own question order within every section (passages stay together)
   // and, where order does not matter, its own option order, as in real computer-based tests.
   function ng(sec, q) { return q && q.z ? 0 : sec.neg; }  // q.z: typed answer with no negative marking
-  function right(q, a) { if (a === null || a === undefined) return false; if (q.n !== undefined) { var v = parseFloat(String(a).replace(/\s/g, '')); return !isNaN(v) && Math.abs(v - q.n) < 1e-6; } return a === q.a; }
+  function right(q, a) { if (a === null || a === undefined) return false; if (q.ms) return a.length === q.ms.length && a.every(function (x) { return q.ms.indexOf(x) >= 0; }); if (q.n !== undefined) { var v = parseFloat(String(a).replace(/\s/g, '')); return !isNaN(v) && Math.abs(v - q.n) < 1e-6; } return a === q.a; }
+  // One or more correct options: +3, +2 or +1 when only correct options are chosen but some are missed (JEE Advanced rule).
+  function part(q, a) { return q.ms && q.pm && a && !right(q, a) && a.every(function (x) { return q.ms.indexOf(x) >= 0; }) ? Math.min(a.length, 3) : 0; }
+  function lost(sec, q, a) { return part(q, a) ? -part(q, a) : ng(sec, q); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function build(ord, perm) {
     flat = [];
@@ -210,19 +213,20 @@
     root.querySelectorAll('.mk-tab').forEach(function (b) { b.onclick = function () { show(firstOf(+b.getAttribute('data-sec'))); }; });
     var qno = i - firstOf(it.s) + 1;
     var pas = (q.p !== undefined && T.passages) ? '<div class="mk-passage"><div class="mk-plabel small muted">' + L('Read the passage and answer the questions that follow.') + '</div>' + T.passages[q.p] + '</div>' : '';
+    var on = function (k) { return q.ms ? !!S.ans[i] && S.ans[i].indexOf(k) >= 0 : S.ans[i] === k; };
     var opts = q.n !== undefined ? '<label class="mk-num"><span class="small muted">' + L('Type your answer (a number):') + '</span><input type="text" inputmode="decimal" autocomplete="off" id="mk-numin" maxlength="12" value="' + (S.ans[i] === null ? '' : esc(String(S.ans[i]))) + '"></label>' : q.o.map(function (o, k) {
-      return '<label class="mk-opt' + (S.ans[i] === k ? ' on' : '') + '"><input type="radio" name="mk-o" value="' + k + '"' + (S.ans[i] === k ? ' checked' : '') + '><span class="mk-ol">' + 'ABCDE'[k] + '</span><span>' + o + '</span></label>';
+      return '<label class="mk-opt' + (on(k) ? ' on' : '') + '"><input type="' + (q.ms ? 'checkbox' : 'radio') + '" name="mk-o" value="' + k + '"' + (on(k) ? ' checked' : '') + '><span class="mk-ol">' + 'ABCDE'[k] + '</span><span>' + o + '</span></label>';
     }).join('');
     $('#mk-main').innerHTML =
       '<div class="mk-qhead"><b>' + L('Question {0}', qno) + '</b> <span class="small muted">' + L('of {0} in {1}', sec.qs.length, esc(sec.name)) + ' · +' + num(sec.marks) + (ng(sec, q) ? ', −' + num(sec.neg) : L(', no negative marking')) + '</span></div>' +
-      pas + '<div class="mk-q">' + q.q + '</div><div class="mk-opts" role="radiogroup">' + opts + '</div>' +
+      pas + '<div class="mk-q">' + q.q + '</div>' + (q.ms ? '<p class="small muted">One or more options are correct. Tick all that are.</p>' : '') + '<div class="mk-opts" role="' + (q.ms ? 'group' : 'radiogroup') + '">' + opts + '</div>' +
       '<div class="mk-actions"><button type="button" class="btn ghost" id="mk-prev"' + (i === firstOf(T.sectional ? S.sec : 0) ? ' disabled' : '') + '>' + L('Previous') + '</button>' +
       '<button type="button" class="btn ghost" id="mk-clear">' + L('Clear response') + '</button>' +
       '<button type="button" class="btn ghost" id="mk-mark">' + L('Mark for review &amp; next') + '</button>' +
       '<button type="button" class="btn" id="mk-next">' + L('Save &amp; next') + '</button></div>';
     if (T.lang) $('#mk-main').querySelectorAll('.mk-q,.mk-opts,.mk-pas,.mk-passage').forEach(function (el) { el.setAttribute('lang', T.lang); });
     root.querySelectorAll('input[name=mk-o]').forEach(function (r) {
-      r.onchange = function () { S.ans[i] = +r.value; root.querySelectorAll('.mk-opt').forEach(function (l, k) { l.classList.toggle('on', k === S.ans[i]); }); grid(); save(); };
+      r.onchange = function () { if (q.ms) { var A = []; root.querySelectorAll('input[name=mk-o]').forEach(function (x) { if (x.checked) A.push(+x.value); }); S.ans[i] = A.length ? A : null; } else S.ans[i] = +r.value; root.querySelectorAll('.mk-opt').forEach(function (l, k) { l.classList.toggle('on', on(k)); }); grid(); save(); };
     });
     var ni = $('#mk-numin');
     if (ni) ni.oninput = function () { var v = ni.value.replace(/[^0-9.\-]/g, ''); if (v !== ni.value) ni.value = v; S.ans[i] = v === '' || v === '-' || v === '.' ? null : v; grid(); save(); };
@@ -281,7 +285,7 @@
       var c = 0, w = 0, u = 0, t = 0, nl = 0;
       for (var i = firstOf(si); i <= lastOf(si); i++) {
         t += S.time[i];
-        if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else { w++; nl += ng(sec, flat[i].q); }
+        if (S.ans[i] === null) u++; else if (right(flat[i].q, S.ans[i])) c++; else { w++; nl += lost(sec, flat[i].q, S.ans[i]); }
       }
       var sc = c * sec.marks - nl, mx = sec.qs.length * sec.marks;
       secPct.push(mx ? Math.max(0, sc) / mx * 100 : 0); secArr.push([c, w, u, num(sc), mx, t]);
@@ -302,7 +306,7 @@
       var avg = a ? tt2 / a : 0;
       for (var i2 = firstOf(si); i2 <= lastOf(si); i2++) {
         var q = flat[i2].q, an = S.ans[i2], k2 = an === null ? 'u' : right(q, an) ? 'c' : 'w';
-        if (k2 === 'w') { negLost += ng(sec, q); w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; slowL.push(i2); } }
+        if (k2 === 'w') { negLost += part(q, an) ? 0 : ng(sec, q); w2++; if (avg && S.time[i2] > 1.5 * avg && S.time[i2] > 40) { slowW++; slowT += S.time[i2]; slowL.push(i2); } }
         if (k2 === 'c') c2++;
         if (q.t) { if (!tp[q.t]) { tp[q.t] = { t: q.t, r: q.r, c: 0, w: 0, u: 0 }; order.push(q.t); } tp[q.t][k2]++; }
       }
@@ -355,12 +359,12 @@
       '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
       '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/#next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') + shareBox(num(tot), max) +
       '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana +
-      (wa ? '<div class="btns"><button class="btn" type="button" id="mk-retry">' + L('Retry only the {0} you got wrong', wa) + '</button></div><div id="mk-rq"></div>' : '') + '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
+      (wa && !T.nort ? '<div class="btns"><button class="btn" type="button" id="mk-retry">' + L('Retry only the {0} you got wrong', wa) + '</button></div><div id="mk-rq"></div>' : '') + '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
       '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
     var rb = $('#mk-retry'); if (rb) rb.onclick = function () {
-      var W = []; flat.forEach(function (it, i) { if (S.ans[i] !== null && !right(it.q, S.ans[i]) && it.q.n === undefined) W.push(it.q); });
+      var W = []; flat.forEach(function (it, i) { if (S.ans[i] !== null && !right(it.q, S.ans[i]) && it.q.n === undefined && !it.q.ms) W.push(it.q); });
       for (var k = W.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = W[k]; W[k] = W[j]; W[j] = t; }
       var box = $('#mk-rq'), n = 0, sc = 0; rb.disabled = true;
       function nx() {
@@ -389,8 +393,8 @@
       if (f !== 'all' && f !== k) return;
       if (q.p !== undefined && q.p !== lastP) { h += '<details class="mk-passage"><summary>' + L('Passage') + '</summary>' + T.passages[q.p] + '</details>'; }
       lastP = q.p === undefined ? -1 : q.p;
-      h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + L(k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted') + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
-        (q.n !== undefined ? '' : q.o.map(function (o, j) { return '<li class="' + (j === q.a ? 'ok' : j === a ? 'no' : '') + '">' + o + (j === q.a ? ' ✓' : j === a ? L(' ✗ (your answer)') : '') + '</li>'; }).join('')) +
+      h += '<div class="mk-s mk-' + k + '"><div class="small muted">' + esc(T.sections[it.s].name) + ' · Q' + (i - firstOf(it.s) + 1) + ' · ' + (part(q, a) ? 'Partly correct: +' + part(q, a) : L(k === 'c' ? 'Correct' : k === 'w' ? 'Wrong' : 'Not attempted')) + ' · ' + fmt(S.time[i]) + '</div><div class="mk-q">' + q.q + '</div><ol type="A">' +
+        (q.n !== undefined ? '' : q.o.map(function (o, j) { var g = q.ms ? q.ms.indexOf(j) >= 0 : j === q.a, y = q.ms ? !!a && a.indexOf(j) >= 0 : j === a; return '<li class="' + (g ? 'ok' : y ? 'no' : '') + '">' + o + (g ? ' ✓' + (q.ms && y ? ' (you ticked this)' : '') : y ? L(' ✗ (your answer)') : '') + '</li>'; }).join('')) +
         '</ol>' + (q.n !== undefined ? '<p class="small"><b>' + L('Correct answer: {0}', num(q.n)) + '</b>' + (a === null ? '' : L(' · your answer: ') + esc(String(a)) + (k === 'c' ? ' ✓' : ' ✗')) + '</p>' : '') + '<p class="mk-e"><b>' + L('Explanation:') + '</b> ' + q.e + '</p><p class="rq-wrap"><button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button></p>' + (q.r ? '<p class="small"><a href="' + q.r + '">' + L('Study this topic →') + '</a></p>' : '') + '</div>';
     });
     $('#mk-sol').innerHTML = h || '<p class="muted">' + L('Nothing here.') + '</p>';

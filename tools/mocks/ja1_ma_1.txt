@@ -1,0 +1,38 @@
+# JEE Advanced mock 1: ja1_ma_1
+
+Q: Let f(x) = x³ − 3x + 1. The number of distinct real solutions of f(f(x)) = 0 is
+A) 5
+B) 7
+C) 3
+D) 9
+ANS: B
+EXP: f has a local maximum 3 at x = −1 and a local minimum −1 at x = 1. Its three zeros lie near −1.88, 0.35 and 1.53. The line y = 1.53 and the line y = 0.35 each cut the graph at 3 points, since both lie between −1 and 3. The line y = −1.88 lies below −1 and cuts it once. Total 3 + 3 + 1 = 7.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: The value of ∫₋₁¹ (x⁴ + 3x²)/(1 + 5ˣ) dx is
+A) 6/5
+B) 3/5
+C) 1
+D) 12/5
+ANS: A
+EXP: The numerator g(x) is even. Adding I and the form got by x → −x gives 1/(1 + 5ˣ) + 1/(1 + 5⁻ˣ) = 1, so I = ∫₀¹ (x⁴ + 3x²) dx = 1/5 + 1 = 6/5.
+REF: Definite Integration and Area
+
+Q: A bag has 5 red and 4 blue balls. Three balls are drawn together. Given that at least one is blue, the probability that exactly two are blue is
+A) 10/37
+B) 15/37
+C) 5/14
+D) 15/42
+ANS: B
+EXP: All draws: ⁹C₃ = 84. No blue: ⁵C₃ = 10, so at least one blue: 74. Exactly two blue: ⁴C₂ × ⁵C₁ = 30. Probability = 30/74 = 15/37.
+REF: Probability: Conditional, Bayes and Binomial
+
+Q: The shortest distance between the lines (x − 1)/2 = (y − 2)/1 = z/2 and (x − 3)/1 = y/2 = (z − 1)/2 is
+A) 1/√17
+B) 3/√17
+C) 3/√13
+D) 5/√17
+ANS: B
+EXP: Directions (2, 1, 2) and (1, 2, 2) have cross product (−2, −2, 3), of length √17. The vector between the points (1, 2, 0) and (3, 0, 1) is (2, −2, 1). Its dot product with the cross product is −4 + 4 + 3 = 3. Distance = 3/√17.
+REF: Three-Dimensional Geometry: Lines and Planes
+

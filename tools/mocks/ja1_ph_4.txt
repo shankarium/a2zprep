@@ -1,0 +1,46 @@
+# JEE Advanced mock 1: ja1_ph_4
+
+Q: Match each quantity with its dimensional formula.
+List-I: (P) Planck constant; (Q) Boltzmann constant; (R) Gravitational constant; (S) Surface tension.
+List-II: (1) [M T⁻²]; (2) [M L² T⁻² K⁻¹]; (3) [M L² T⁻¹]; (4) [M⁻¹ L³ T⁻²]; (5) [M L T⁻²].
+A) P→3, Q→2, R→4, S→1
+B) P→3, Q→5, R→1, S→4
+C) P→2, Q→1, R→4, S→3
+D) P→3, Q→4, R→5, S→1
+ANS: A
+EXP: h = E/ν gives [M L² T⁻¹]. k = E/T gives [M L² T⁻² K⁻¹]. G = Fr²/m² gives [M⁻¹ L³ T⁻²]. Surface tension is force per length, [M T⁻²].
+REF: Units, Dimensions and Errors
+
+Q: Each body has mass M and radius R. Match it with its moment of inertia.
+List-I: (P) Ring, about its axis; (Q) Disc, about a diameter; (R) Solid sphere, about a tangent; (S) Disc, about its axis.
+List-II: (1) MR²; (2) MR²/2; (3) 7MR²/5; (4) 2MR²/5; (5) MR²/4.
+A) P→1, Q→5, R→3, S→2
+B) P→4, Q→5, R→2, S→3
+C) P→3, Q→5, R→4, S→1
+D) P→2, Q→5, R→3, S→4
+ANS: A
+EXP: Ring: MR². Disc about its axis: MR²/2, and about a diameter half of that. Solid sphere: 2MR²/5 + MR² = 7MR²/5 about a tangent.
+REF: Centre of Mass and Rotational Motion
+
+Q: One mole of a monatomic ideal gas is heated from T to 2T, or stays as stated. Match the process with the heat absorbed.
+List-I: (P) At constant volume; (Q) At constant pressure; (R) Adiabatically; (S) With pressure proportional to volume.
+List-II: (1) 0; (2) 3RT; (3) 2RT; (4) 3RT/2; (5) 5RT/2.
+A) P→4, Q→3, R→5, S→2
+B) P→4, Q→5, R→1, S→3
+C) P→1, Q→2, R→5, S→3
+D) P→5, Q→2, R→4, S→3
+ANS: B
+EXP: Constant volume: Cᵥ = 3R/2. Constant pressure: Cₚ = 5R/2. Adiabatic: no heat. For P = kV, work = RΔT/2, so C = 3R/2 + R/2 = 2R.
+REF: Thermodynamics
+
+Q: Match the source with the way its electric field varies with distance r, for large r where it applies.
+List-I: (P) Point charge; (Q) Infinite line charge; (R) Infinite plane sheet; (S) Short electric dipole.
+List-II: (1) 1/r⁴; (2) 1/r; (3) 1/r³; (4) Does not depend on r; (5) 1/r².
+A) P→2, Q→3, R→4, S→5
+B) P→3, Q→2, R→1, S→4
+C) P→1, Q→2, R→5, S→4
+D) P→5, Q→2, R→4, S→3
+ANS: D
+EXP: By Gauss’s law the field is λ/(2πε₀r) for a line and σ/(2ε₀) for a sheet. For a point charge it is kq/r², and for a short dipole it falls as 1/r³.
+REF: Electric Charge and Coulomb's Law
+
