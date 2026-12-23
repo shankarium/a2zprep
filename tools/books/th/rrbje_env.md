@@ -217,9 +217,9 @@ For treated effluent discharged into inland surface water, the general standards
 
 ### Municipal solid waste (MSW)
 
-**Solid waste** is unwanted solid material from homes, shops, institutions, industry and agriculture. In India, MSW is governed by the **Solid Waste Management Rules, 2016**, which replaced the Municipal Solid Wastes (Management and Handling) Rules, 2000.
+**Solid waste** is unwanted solid material from homes, shops, institutions, industry and agriculture. In India, MSW is governed by the **Solid Waste Management Rules, 2026**, in force from 1 April 2026. They replaced the 2016 rules, which had replaced the Municipal Solid Wastes (Management and Handling) Rules, 2000. Homes must keep four kinds of waste apart: **wet, dry, sanitary and special care**.
 
-- The 2016 rules require **segregation at source** into three streams: **biodegradable (wet)**, **non-biodegradable (dry)** and **domestic hazardous waste**.
+- The 2016 rules had asked for **three** streams: biodegradable (wet), non-biodegradable (dry) and domestic hazardous waste. The 2026 rules make it **four**.
 - Functional elements of SWM: generation, storage, collection, transfer and transport, processing, and disposal.
 - The waste hierarchy (most preferred first): reduce, reuse, recycle, recover (energy), and finally dispose. This is often summarised as the **3Rs** (reduce, reuse, recycle).
 

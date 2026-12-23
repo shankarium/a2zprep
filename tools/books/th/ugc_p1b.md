@@ -206,7 +206,7 @@ This chapter covers units 6 to 10 of UGC NET Paper I: logical reasoning (includi
 - **Soil pollution:** pesticides, fertilisers, industrial waste, **biomagnification** (DDT).
 - **Noise pollution:** measured in **decibels (dB)**; ambient limits (daytime) — industrial 75, commercial 65, residential 55, silence zone 50 dB; Noise Pollution (Regulation and Control) Rules, 2000.
 - **Waste:**
-    - **Solid Waste Management Rules, 2016**; segregation at source (wet, dry, hazardous).
+    - **Solid Waste Management Rules, 2026** (from 1 April 2026, replacing the 2016 rules); segregation at source into wet, dry, sanitary and special care waste.
     - **Biomedical Waste Management Rules, 2016**: colour coding — **yellow** (anatomical, infectious), **red** (contaminated recyclable plastics), **white** (sharps; translucent puncture-proof), **blue** (glassware, metallic implants).
     - **E-Waste (Management) Rules, 2022** (extended producer responsibility).
     - **Hazardous waste**, **plastic waste** (single-use plastic ban, **1 July 2022**).

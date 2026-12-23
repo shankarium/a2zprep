@@ -48,7 +48,7 @@ This part covers climate science, the international climate regime, pollution an
 
 ## Waste Management
 
-- **Solid Waste Management Rules, 2016:** segregation at source into wet, dry and domestic hazardous waste; **extended producer responsibility (EPR)**. **Plastic Waste Management Rules** (2016; amended 2021–24): **ban on identified single-use plastics from 1 July 2022**; carry bags thicker than **120 microns**; EPR for plastic packaging.
+- **Solid Waste Management Rules, 2026** (in force from 1 April 2026, replacing the 2016 rules): four-way segregation at source into **wet, dry, sanitary and special care waste**; **extended producer responsibility (EPR)**. **Plastic Waste Management Rules** (2016; amended 2021–24): **ban on identified single-use plastics from 1 July 2022**; carry bags thicker than **120 microns**; EPR for plastic packaging.
 - **E-Waste (Management) Rules, 2022** (EPR certificates); **Battery Waste Management Rules, 2022**; **Bio-Medical Waste Rules, 2016** (colour-coded bins); Construction and Demolition Waste Rules.
 - **Swachh Bharat Mission (Urban) 2.0** aims at "garbage-free cities"; **GOBARdhan** (biogas from cattle dung and organic waste); **waste-to-energy**; **circular economy** and the **3Rs** (reduce, reuse, recycle).
 - **Microplastics** (under 5 mm) and **bioplastics**; **landfill methane**; **bioremediation** (microbes clean pollutants, e.g. oil-eating bacteria; **phytoremediation** with plants).
