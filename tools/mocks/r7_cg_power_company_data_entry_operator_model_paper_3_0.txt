@@ -1,532 +1,172 @@
 # CG Power Company Data Entry Operator Model Paper 3: Computer knowledge (80)
 
-Q: Which keyboard shortcut inserts a new slide in Microsoft PowerPoint?
-A) Ctrl + D
-B) Ctrl + S
-C) Ctrl + N
-D) Ctrl + M
-ANS: D
-EXP: Ctrl + M adds a new slide after the current one. Ctrl + N opens a new presentation, Ctrl + S saves and Ctrl + D duplicates the selected object or slide.
-
-Q: In Microsoft Windows, which keyboard shortcut opens the Task Manager directly?
-A) Ctrl + Alt + Tab
-B) Ctrl + Shift + Esc
-C) Windows key + D
-D) Alt + F4
-ANS: B
-EXP: Ctrl + Shift + Esc opens Task Manager directly. Alt + F4 closes the active window, Windows key + D shows the desktop, and Ctrl + Alt + Tab shows a persistent app-switcher.
-
-Q: An attack that floods a website with traffic from many computers to make it unavailable is a:
-A) phishing attack
-B) man-in-the-middle attack
-C) SQL injection
-D) DDoS attack
-ANS: D
-EXP: A distributed denial-of-service attack overwhelms a server with traffic.
-
-Q: Which memory loses its contents when the power is switched off?
-A) RAM
-B) ROM
-C) Hard disk
-D) Pen drive
-ANS: A
-EXP: RAM is volatile: data in it is lost when the power goes off. ROM, hard disks and pen drives are non-volatile.
-
-Q: In MS Excel, which function looks up a value in the first column of a table and returns a value from a specified column in the same row?
-A) COUNTIF
-B) HLOOKUP
-C) INDEX
-D) VLOOKUP
-ANS: D
-EXP: VLOOKUP (vertical lookup) searches the first column of a range and returns a value from a given column of the same row. HLOOKUP does the same along the first row.
-
-Q: Which protocol is used to send e-mail from a client to a mail server and between mail servers?
-A) POP3
-B) FTP
-C) SMTP
-D) HTTP
+Q: Which MS Word feature sends the same letter to many people with their own names and addresses?
+A) Macro
+B) Track changes
+C) Mail merge
+D) Thesaurus
 ANS: C
-EXP: SMTP (Simple Mail Transfer Protocol) sends mail. POP3 and IMAP are used to receive or read mail; FTP transfers files; HTTP transfers web pages.
+EXP: Mail merge combines a main document with a data list.
 
-Q: The shortcut key to undo the last action is:
-A) Ctrl + U
-B) Ctrl + Y
-C) Ctrl + Z
-D) Ctrl + A
+Q: Fake messages that try to get your password are called
+A) backup
+B) hashing
+C) phishing
+D) zipping
 ANS: C
-EXP: Ctrl + Z undoes; Ctrl + Y redoes.
+EXP: Banks never ask for an OTP or a password.
 
-Q: In MS Excel, the formula =ROUND(1265.4, -2) returns:
-A) 1200
-B) 1265
-C) 1270
-D) 1300
-ANS: D
-EXP: A negative digit count rounds to the left of the decimal point; −2 rounds to the nearest hundred, and 1265.4 is closer to 1300.
-
-Q: Investigators trace the origin of an e-mail mainly by examining its:
-A) attachments
-B) header
-C) signature block
-D) subject line
-ANS: B
-EXP: The header records the servers and IP addresses the message passed through.
-
-Q: Which shortcut finds text in MS Word?
-A) Ctrl + H
-B) Ctrl + N
-C) Ctrl + G
-D) Ctrl + F
-ANS: D
-EXP: Ctrl + H finds and replaces.
-
-Q: The first page of a website is its
-A) cookie
-B) home page
-C) web link
-D) domain
-ANS: B
-EXP: It opens when you type the site name.
-
-Q: The octal value of decimal 20 is
-A) 20
-B) 22
-C) 24
-D) 28
+Q: What is the decimal equivalent of the binary number 101101?
+A) 29
+B) 43
+C) 45
+D) 53
 ANS: C
-EXP: 2 × 8 + 4 = 20.
+EXP: 101101 = 32 + 0 + 8 + 4 + 0 + 1 = 45.
 
-Q: 1 kilobyte equals:
-A) 8 bytes
-B) 1,000 bits
-C) 1,024 bits
-D) 1,024 bytes
+Q: Which of these is an input device?
+A) projector
+B) plotter
+C) speaker
+D) scanner
 ANS: D
-EXP: In binary terms, 1 KB = 1,024 bytes and 1 byte = 8 bits.
-
-Q: An attempt to make a website unavailable by flooding it with traffic is a:
-A) phishing attack
-B) denial-of-service attack
-C) spoofing
-D) firewall
-ANS: B
-EXP: A denial-of-service (DoS) attack overloads a server so genuine users cannot reach it.
-
-Q: Which chart is best to show parts of a whole?
-A) pie chart
-B) bubble chart
-C) line chart
-D) scatter chart
-ANS: A
-EXP: A line chart shows change over time.
-
-Q: When a formula with A1 is copied one row down, A1 becomes
-A) B1
-B) $A$1
-C) A1
-D) A2
-ANS: D
-EXP: It is a relative reference.
-
-Q: In Excel, =LEN("DATA") gives
-A) 0
-B) 3
-C) 4
-D) 5
-ANS: C
-EXP: It counts the characters.
-
-Q: Standard ASCII uses how many bits for a character?
-A) 4
-B) 7
-C) 16
-D) 32
-ANS: B
-EXP: It has 128 characters; extended ASCII uses 8 bits.
-
-Q: In MS Excel, a cell address such as $A$1 is an example of:
-A) circular reference
-B) relative reference
-C) absolute reference
-D) mixed reference
-ANS: C
-EXP: The dollar signs fix both the column and the row.
-
-Q: In Excel, $A$1 is an example of
-A) absolute reference
-B) relative reference
-C) circular reference
-D) mixed reference
-ANS: A
-EXP: It does not change when the formula is copied.
-
-Q: The program that starts first when a computer is switched on is in the
-A) recycle bin
-B) MS Office
-C) browser
-D) BIOS or UEFI
-ANS: D
-EXP: It tests the hardware and then loads the operating system.
-
-Q: Files deleted from the hard disk in Windows go first to the
-A) Control Panel
-B) clipboard
-C) Recycle Bin
-D) taskbar
-ANS: C
-EXP: Shift + Delete skips the Recycle Bin.
-
-Q: Which language does a computer understand directly?
-A) Java
-B) Python
-C) COBOL
-D) machine language
-ANS: D
-EXP: It is made of 0s and 1s.
-
-Q: Alt + F4 is used to
-A) print
-B) open help
-C) close the window
-D) save the file
-ANS: C
-EXP: On the desktop it opens the shut-down box.
-
-Q: Which memory loses its contents when the power goes off?
-A) pen drive
-B) ROM
-C) hard disk
-D) RAM
-ANS: D
-EXP: It is called volatile memory.
-
-Q: In Excel, ##### in a cell usually means
-A) the column is too narrow
-B) a deleted cell
-C) division by zero
-D) a wrong formula name
-ANS: A
-EXP: Widen the column to see the number.
-
-Q: A barrier that checks the traffic between a network and the internet is a
-A) firewall
-B) compiler
-C) gateway pass
-D) modem
-ANS: A
-EXP: It can be hardware or software.
-
-Q: Which protocol is used to send e-mail?
-A) HTTP
-B) FTP
-C) DNS
-D) SMTP
-ANS: D
-EXP: SMTP sends mail; POP3 and IMAP receive it.
-
-Q: Which storage device uses flash memory and has no moving parts?
-A) Magnetic tape
-B) Floppy disk
-C) Solid-state drive
-D) Hard disk drive
-ANS: C
-EXP: SSDs use flash memory, so they are faster and more shock-resistant than HDDs.
-
-Q: In MS Excel, the formula =SUM(A1:A5) gives:
-A) the average of A1 to A5
-B) the count of cells A1 to A5
-C) the largest value in A1 to A5
-D) the total of the values in A1 to A5
-ANS: D
-EXP: SUM adds the values in the range.
-
-Q: The program used in Windows to see and manage files is
-A) File Explorer
-B) Task Manager
-C) Notepad
-D) Paint
-ANS: A
-EXP: Windows + E opens it.
-
-Q: 1 kilobyte (KB) is equal to:
-A) 100 bytes
-B) 1000 bits
-C) 1024 bits
-D) 1024 bytes
-ANS: D
-EXP: In binary measure, 1 KB = 1024 bytes.
-
-Q: The device that joins two different networks and chooses the path of data is a
-A) monitor
-B) hub
-C) repeater
-D) router
-ANS: D
-EXP: A switch joins devices inside one network.
-
-Q: In Excel, =AVERAGE(4,6,11) gives
-A) 6
-B) 7
-C) 11
-D) 21
-ANS: B
-EXP: 21 ÷ 3 = 7.
-
-Q: A network inside one office building is a
-A) MAN
-B) PAN
-C) WAN
-D) LAN
-ANS: D
-EXP: A WAN covers a very large area.
-
-Q: An IPv4 address has how many bits?
-A) 32
-B) 48
-C) 64
-D) 128
-ANS: A
-EXP: IPv6 has 128 bits.
-
-Q: Which memory is volatile?
-A) Pen drive
-B) RAM
-C) ROM
-D) Hard disk
-ANS: B
-EXP: RAM loses its contents when power is off.
-
-Q: A fraudulent email that tricks people into giving their bank password is called:
-A) hacking a firewall
-B) cookies
-C) spamming
-D) phishing
-ANS: D
-EXP: Phishing uses fake messages or websites to steal credentials.
-
-Q: In MS PowerPoint, which key starts the slide show from the first slide?
-A) F5
-B) F1
-C) F7
-D) F12
-ANS: A
-EXP: Shift + F5 starts from the current slide.
-
-Q: Reading printed text from an image into editable text is done by
-A) OCR
-B) MICR
-C) OMR
-D) barcode
-ANS: A
-EXP: OCR means Optical Character Recognition.
-
-Q: Page orientation can be portrait or
-A) justified
-B) gutter
-C) draft
-D) landscape
-ANS: D
-EXP: In landscape the page is wider than it is tall.
+EXP: It turns a paper page into an image file.
 
 Q: Cell C2 of an Excel sheet contains the formula =$A1+B$1. If this formula is copied to cell D3, what will the formula in D3 be?
 A) =$A2+C$1
-B) =$A1+C$1
+B) =$B2+C$1
 C) =$A2+B$1
-D) =$B2+C$1
+D) =$A1+C$1
 ANS: A
 EXP: Copying from C2 to D3 moves one column right and one row down. In $A1 the column is fixed and the row changes: $A2. In B$1 the row is fixed and the column changes: C$1. Result: =$A2+C$1.
 
-Q: Which is the strongest password?
-A) T7#mango!Lake29
-B) password123
-C) raipur
-D) 12345678
-ANS: A
-EXP: Long, mixed and unusual is best.
+Q: On an English keyboard, the home row for the left hand is
+A) J K L ;
+B) Q W E R
+C) Z X C V
+D) A S D F
+ANS: D
+EXP: The right hand rests on J K L ;.
 
-Q: Fake messages that try to get your password are called
-A) phishing
-B) zipping
-C) backup
-D) hashing
-ANS: A
-EXP: Banks never ask for an OTP or a password.
+Q: In Excel, the reference $A$1 is an example of:
+A) a relative reference
+B) a mixed reference
+C) a circular reference
+D) an absolute reference
+ANS: D
+EXP: Dollar signs fix both the column and the row, so the reference does not change when copied.
 
-Q: While sending an email, which field should be used so that a recipient's address is NOT visible to the other recipients?
-A) Bcc
-B) Cc
-C) Subject
-D) To
+Q: What is the full form of "HTTP"?
+A) High Transfer Text Process
+B) HyperText Transmission Program
+C) Hyper Terminal Transfer Protocol
+D) HyperText Transfer Protocol
+ANS: D
+EXP: HTTP is the protocol used to transfer web pages.
+
+Q: Which code can show the letters of almost all languages, including Hindi?
+A) Unicode
+B) ASCII
+C) EBCDIC
+D) BCD
 ANS: A
-EXP: Bcc (blind carbon copy) sends a copy without showing that address to anyone else who receives the email. Addresses in 'To' and 'Cc' are visible to all recipients.
+EXP: Mangal is a Unicode font for Devanagari.
+
+Q: What does HTTP stand for?
+A) HyperText Transfer Protocol
+B) HyperText Transmission Program
+C) Home Tool Transfer Protocol
+D) High Transfer Text Protocol
+ANS: A
+EXP: HTTP is HyperText Transfer Protocol, used to transfer web pages. HTTPS is its secure, encrypted version.
+
+Q: Which memory keeps its data when the power is switched off?
+A) Registers
+B) ROM
+C) Cache
+D) RAM
+ANS: B
+EXP: ROM is non-volatile.
 
 Q: The hexadecimal digit for decimal 14 is
-A) D
-B) F
+A) F
+B) D
 C) E
 D) C
 ANS: C
 EXP: A to F stand for 10 to 15.
 
-Q: In MS Word, text is lined up with both margins by
-A) Center
-B) Align Left
-C) Justify
-D) Indent
+Q: What does "RAM" stand for?
+A) Read Access Memory
+B) Rapid Action Memory
+C) Random Access Memory
+D) Run Access Module
 ANS: C
-EXP: The shortcut is Ctrl + J.
+EXP: RAM is Random Access Memory, the main working memory.
 
-Q: The sharpness of a printer is given in
-A) bps
-B) MHz
-C) rpm
-D) dpi
+Q: Which of these is a web browser?
+A) Google Search
+B) Windows
+C) Gmail
+D) Mozilla Firefox
 ANS: D
-EXP: dpi means dots per inch.
+EXP: Chrome and Edge are others.
 
-Q: The effect when one slide changes to the next is a
-A) theme
-B) template
-C) animation
-D) transition
+Q: In MS Word, a red wavy line under a word shows a
+A) hyperlink
+B) deleted word
+C) grammar rule
+D) possible spelling mistake
 ANS: D
-EXP: Animation is for items on a slide.
+EXP: The word may be a proper name that is not in the dictionary.
 
-Q: What is the binary equivalent of decimal 10?
-A) 1001
-B) 1010
-C) 1100
-D) 1110
-ANS: B
-EXP: 10 = 8 + 2 = 1×8 + 0×4 + 1×2 + 0×1 = 1010.
+Q: Malicious software that pretends to be a useful program but secretly harms the computer or steals data is called a:
+A) Firewall
+B) Cookie
+C) Trojan horse
+D) Compiler
+ANS: C
+EXP: A Trojan horse hides harmful code inside a program that looks genuine. A firewall protects a network, a cookie stores website data and a compiler translates code.
 
-Q: Where a row and a column meet in Excel is a
-A) range
-B) cell
-C) field
-D) chart
-ANS: B
-EXP: C5 is column C, row 5.
+Q: In binary, 101 + 11 is
+A) 110
+B) 111
+C) 1000
+D) 1010
+ANS: C
+EXP: 5 + 3 = 8.
 
 Q: Which shortcut makes text bold in MS Word?
-A) Ctrl + U
-B) Ctrl + B
+A) Ctrl + B
+B) Ctrl + U
 C) Ctrl + K
 D) Ctrl + I
-ANS: B
+ANS: A
 EXP: Ctrl + I makes it italic.
 
-Q: Which is a utility program?
-A) MySQL
-B) antivirus
-C) MS Excel
-D) Tally
-ANS: B
-EXP: A utility looks after the computer.
-
-Q: What does URL stand for?
-A) Unique Reference Locator
-B) Uniform Routing Link
-C) Universal Remote Link
-D) Uniform Resource Locator
-ANS: D
-EXP: A URL (Uniform Resource Locator) is the address of a resource on the internet, such as https://www.example.com.
-
-Q: UPS is used with a computer to
-A) speed up the CPU
-B) give power for a short time when supply fails
-C) join a network
-D) print faster
-ANS: B
-EXP: UPS means Uninterruptible Power Supply.
-
-Q: A copy of data kept for safety is a
-A) patch
-B) backup
-C) shortcut
-D) cache
-ANS: B
-EXP: Keep one copy away from the computer.
-
-Q: The decimal value of hexadecimal 2F is
-A) 32
-B) 45
-C) 47
-D) 62
-ANS: C
-EXP: 2 × 16 + 15 = 47.
-
-Q: In a flowchart, a decision is shown by a
-A) circle
-B) rectangle
-C) diamond
-D) parallelogram
-ANS: C
-EXP: Input and output use a parallelogram.
-
-Q: Which tool shows the programs that are running and lets you stop one?
-A) Calculator
-B) Disk Cleanup
-C) WordPad
+Q: The program used in Windows to see and manage files is
+A) File Explorer
+B) Paint
+C) Notepad
 D) Task Manager
-ANS: D
-EXP: Ctrl + Shift + Esc opens it.
-
-Q: Which of these is an input device?
-A) speaker
-B) scanner
-C) plotter
-D) projector
-ANS: B
-EXP: It turns a paper page into an image file.
-
-Q: In Excel, =SUM(A1:A3) with 5, 10 and 15 in the cells gives
-A) 3
-B) 10
-C) 15
-D) 30
-ANS: D
-EXP: SUM adds all the cells of the range.
-
-Q: Which Excel tool keeps the top row in view while you scroll?
-A) Goal Seek
-B) Split Cells
-C) Freeze Panes
-D) Wrap Text
-ANS: C
-EXP: It is on the View tab.
-
-Q: The system that changes a website name into an IP address is
-A) DHCP
-B) FTP
-C) DNS
-D) SMTP
-ANS: C
-EXP: DNS means Domain Name System.
-
-Q: Which key combination is commonly used to copy selected text in Windows?
-A) Ctrl + V
-B) Ctrl + Z
-C) Ctrl + C
-D) Ctrl + X
-ANS: C
-EXP: Ctrl + C copies; Ctrl + V pastes.
-
-Q: A program that translates a whole high-level program into machine code at once is a:
-A) compiler
-B) assembler
-C) loader
-D) interpreter
 ANS: A
-EXP: A compiler translates the whole program; an interpreter translates line by line.
+EXP: Windows + E opens it.
 
-Q: A program that locks your files and asks for money is
-A) shareware
-B) ransomware
-C) firmware
-D) freeware
-ANS: B
-EXP: A backup kept offline helps you recover.
+Q: Which memory loses its contents when the power goes off?
+A) pen drive
+B) ROM
+C) RAM
+D) hard disk
+ANS: C
+EXP: It is called volatile memory.
+
+Q: In MS Excel, which function returns the average of a range?
+A) MAX
+B) SUM
+C) AVERAGE
+D) COUNT
+ANS: C
+EXP: AVERAGE gives the arithmetic mean of the values.
 
 Q: In Excel, =ROUND(12.678,1) gives
 A) 12.6
@@ -536,93 +176,341 @@ D) 13
 ANS: C
 EXP: It keeps one decimal place.
 
-Q: In an e-mail, people in the Bcc line are
-A) hidden from other receivers
-B) blocked
-C) shown to everyone
-D) sent only the subject
+Q: Which of these is the fastest to access?
+A) RAM
+B) Hard disk
+C) DVD
+D) Cache memory
+ANS: D
+EXP: Cache sits between the CPU and RAM and stores frequently used data, so it is faster than RAM. Hard disks and DVDs are much slower.
+
+Q: When a formula with A1 is copied one row down, A1 becomes
+A) B1
+B) A2
+C) $A$1
+D) A1
+ANS: B
+EXP: It is a relative reference.
+
+Q: The octal value of decimal 20 is
+A) 20
+B) 22
+C) 24
+D) 28
+ANS: C
+EXP: 2 × 8 + 4 = 20.
+
+Q: Which SQL command removes chosen rows from a table?
+A) DROP
+B) DELETE
+C) REVOKE
+D) JOIN
+ANS: B
+EXP: DROP removes the whole table.
+
+Q: Which Excel tool keeps the top row in view while you scroll?
+A) Split Cells
+B) Freeze Panes
+C) Wrap Text
+D) Goal Seek
+ANS: B
+EXP: It is on the View tab.
+
+Q: Which of these is volatile memory (loses data when power is off)?
+A) RAM
+B) Pen drive
+C) ROM
+D) Hard disk
 ANS: A
+EXP: RAM is volatile.
+
+Q: Which SQL command changes data that is already in a table?
+A) UPDATE
+B) CREATE
+C) SELECT
+D) ALTER
+ANS: A
+EXP: ALTER changes the design of the table.
+
+Q: In an e-mail, people in the Bcc line are
+A) shown to everyone
+B) sent only the subject
+C) blocked
+D) hidden from other receivers
+ANS: D
 EXP: Bcc means blind carbon copy.
 
-Q: In MS Excel, a formula in cell B2 refers to $A$1. When this formula is copied to cell D5, the reference will:
-A) Change to $C$4
-B) Change to $A$4
-C) Change to $C$1
-D) Remain $A$1
-ANS: D
-EXP: The dollar signs make $A$1 an absolute reference: both the column (A) and the row (1) are locked, so the reference stays $A$1 wherever the formula is copied. A relative reference like A1 would change.
+Q: Which shortcut finds text in MS Word?
+A) Ctrl + F
+B) Ctrl + N
+C) Ctrl + H
+D) Ctrl + G
+ANS: A
+EXP: Ctrl + H finds and replaces.
 
-Q: In Microsoft Word, which keyboard shortcut turns the selected text into superscript (as in x²)?
-A) Ctrl + =
-B) Ctrl + Shift + S
-C) Ctrl + Shift + =
-D) Ctrl + U
+Q: A virtual model of a physical asset that is updated with real-time data from sensors is called a:
+A) firewall
+B) compiler
+C) blockchain
+D) digital twin
+ANS: D
+EXP: A digital twin mirrors a real machine or structure using sensor (IoT) data, for monitoring and prediction.
+
+Q: The common keyboard layout for English is called
+A) AZERTY
+B) INSCRIPT
+C) QWERTY
+D) DVORAK
 ANS: C
-EXP: Ctrl + Shift + = (that is, Ctrl + Shift + plus) makes selected text superscript. Ctrl + = makes it subscript, as in H₂O, and Ctrl + U underlines it.
+EXP: The name comes from the first six letters.
 
-Q: In MS Excel, a cell reference like $A$1 is called:
-A) an absolute reference
-B) a relative reference
-C) a mixed reference
-D) a circular reference
-ANS: A
-EXP: $ before both column and row fixes the reference.
-
-Q: The standard keyboard layout of the Government of India for Hindi is
-A) InScript
-B) QWERTY
-C) Dvorak
-D) Remington only
-ANS: A
-EXP: The same layout works for many Indian scripts.
-
-Q: Which memory keeps its data when the power is switched off?
-A) Registers
-B) Cache
-C) RAM
-D) ROM
-ANS: D
-EXP: ROM is non-volatile.
-
-Q: On an English keyboard, the home row for the left hand is
-A) Z X C V
-B) Q W E R
-C) J K L ;
-D) A S D F
-ANS: D
-EXP: The right hand rests on J K L ;.
-
-Q: Which shortcut copies the selected text?
-A) Ctrl + P
-B) Ctrl + X
-C) Ctrl + C
-D) Ctrl + V
+Q: Criminals fix a hidden device on an ATM card slot to copy the data on the magnetic stripe of customers' cards. This fraud is called:
+A) Vishing
+B) Cryptojacking
+C) Skimming
+D) Spoofing
 ANS: C
-EXP: Ctrl + X cuts and Ctrl + V pastes.
+EXP: Card skimming uses a hidden reader on an ATM or POS slot to copy card data, often with a hidden camera to record the PIN. Vishing is fraud by voice call; cryptojacking is secretly using a device to mine cryptocurrency.
 
-Q: In cyber crime investigation, police obtain IPDR from telecom and internet service providers. IPDR stands for:
-A) Internet Protocol Detail Record
-B) Intercepted Phone Data Report
-C) IP Device Registration
-D) Internet Packet Data Register
+Q: Which Excel tool looks up a value in the first column of a table and gives a value from the same row?
+A) ROUND
+B) TODAY
+C) CONCAT
+D) VLOOKUP
+ANS: D
+EXP: HLOOKUP searches the first row.
+
+Q: A barrier that checks the traffic between a network and the internet is a
+A) compiler
+B) gateway pass
+C) firewall
+D) modem
+ANS: C
+EXP: It can be hardware or software.
+
+Q: The device that joins two different networks and chooses the path of data is a
+A) router
+B) hub
+C) monitor
+D) repeater
 ANS: A
-EXP: An Internet Protocol Detail Record shows the IP addresses allotted to a subscriber's connection with session times and ports, so investigators can link an online act to a device and subscriber. A CDR (Call Detail Record) does the same for calls and SMS.
+EXP: A switch joins devices inside one network.
 
-Q: Which code can show the letters of almost all languages, including Hindi?
-A) ASCII
-B) Unicode
-C) EBCDIC
-D) BCD
+Q: In MS Word, text is lined up with both margins by
+A) Center
+B) Justify
+C) Indent
+D) Align Left
 ANS: B
-EXP: Mangal is a Unicode font for Devanagari.
+EXP: The shortcut is Ctrl + J.
 
-Q: What does "RAM" stand for?
-A) Random Access Memory
-B) Rapid Action Memory
-C) Run Access Module
-D) Read Access Memory
+Q: The effect when one slide changes to the next is a
+A) animation
+B) theme
+C) transition
+D) template
+ANS: C
+EXP: Animation is for items on a slide.
+
+Q: A principal emails a circular to all parents and does not want any parent to see the other parents' email addresses. In which field should the parents' addresses be entered?
+A) To
+B) CC
+C) BCC
+D) Subject
+ANS: C
+EXP: Addresses in BCC (blind carbon copy) are hidden from all other recipients. Addresses in To and CC are visible to everyone who gets the mail.
+
+Q: Which protocol is used to send e-mail from a client to a mail server and between mail servers?
+A) HTTP
+B) SMTP
+C) FTP
+D) POP3
+ANS: B
+EXP: SMTP (Simple Mail Transfer Protocol) sends mail. POP3 and IMAP are used to receive or read mail; FTP transfers files; HTTP transfers web pages.
+
+Q: A cloud service that provides virtual machines, storage and networking on demand, on which the user installs its own operating system and software, is:
+A) Platform as a Service (PaaS)
+B) Function as a Service (FaaS)
+C) Software as a Service (SaaS)
+D) Infrastructure as a Service (IaaS)
+ANS: D
+EXP: IaaS supplies raw computing infrastructure; the customer manages the operating system and applications. PaaS adds a managed runtime, and SaaS delivers a finished application such as web e-mail.
+
+Q: Which of these is an operating system?
+A) Oracle
+B) Chrome
+C) MS Word
+D) Linux
+ANS: D
+EXP: Others are Windows, macOS and Android.
+
+Q: Page orientation can be portrait or
+A) landscape
+B) justified
+C) gutter
+D) draft
 ANS: A
-EXP: RAM is Random Access Memory, the main working memory.
+EXP: In landscape the page is wider than it is tall.
+
+Q: UPS is used with a computer to
+A) give power for a short time when supply fails
+B) speed up the CPU
+C) print faster
+D) join a network
+ANS: A
+EXP: UPS means Uninterruptible Power Supply.
+
+Q: A speed of 5,000 key depressions an hour is about how many a minute?
+A) 50
+B) 83
+C) 100
+D) 139
+ANS: B
+EXP: 5,000 ÷ 60 is about 83.
+
+Q: Which tool shows the programs that are running and lets you stop one?
+A) Task Manager
+B) Calculator
+C) WordPad
+D) Disk Cleanup
+ANS: A
+EXP: Ctrl + Shift + Esc opens it.
+
+Q: Which shortcut puts a page break in MS Word?
+A) Tab
+B) Ctrl + Enter
+C) Shift + Enter
+D) Alt + Enter
+ANS: B
+EXP: Shift + Enter only starts a new line.
+
+Q: The speed of a processor is given in
+A) GHz
+B) rpm
+C) dpi
+D) GB
+ANS: A
+EXP: It is the number of clock cycles in a second.
+
+Q: Which is a utility program?
+A) MySQL
+B) Tally
+C) MS Excel
+D) antivirus
+ANS: D
+EXP: A utility looks after the computer.
+
+Q: Everyday objects such as smart meters and sensors connected to the internet form the:
+A) Internet of Things
+B) intranet
+C) cloud printer
+D) mainframe
+ANS: A
+EXP: The Internet of Things connects physical devices that collect and share data.
+
+Q: Loading the operating system into memory is called
+A) booting
+B) compiling
+C) spooling
+D) formatting
+ANS: A
+EXP: A restart without cutting the power is a warm boot.
+
+Q: An attack that floods a website with traffic from many computers to make it unavailable is a:
+A) DDoS attack
+B) SQL injection
+C) phishing attack
+D) man-in-the-middle attack
+ANS: A
+EXP: A distributed denial-of-service attack overwhelms a server with traffic.
+
+Q: In MS Excel, cells A1 to A10 contain six numbers, two text entries and two blank cells. What will =COUNTA(A1:A10) return?
+A) 2
+B) 6
+C) 8
+D) 10
+ANS: C
+EXP: COUNTA counts all non-empty cells, whether they hold numbers or text. Six numbers + two text entries = 8 non-empty cells. (COUNT would return 6, and COUNTBLANK would return 2.)
+
+Q: Which memory is volatile?
+A) Pen drive
+B) RAM
+C) Hard disk
+D) ROM
+ANS: B
+EXP: RAM loses its contents when power is off.
+
+Q: Typing the same data twice and comparing the two to find mistakes is
+A) batch printing
+B) double entry verification
+C) mail merge
+D) data mining
+ANS: B
+EXP: It is used where mistakes would cost a lot.
+
+Q: Which protocol is used to send email?
+A) FTP
+B) DNS
+C) HTTP
+D) SMTP
+ANS: D
+EXP: SMTP sends email; POP3 and IMAP receive it.
+
+Q: An IPv4 address has how many bits?
+A) 32
+B) 48
+C) 64
+D) 128
+ANS: A
+EXP: IPv6 has 128 bits.
+
+Q: In Excel, =LEN("DATA") gives
+A) 0
+B) 3
+C) 4
+D) 5
+ANS: C
+EXP: It counts the characters.
+
+Q: The field that tells each record apart is the
+A) null key
+B) primary key
+C) index page
+D) foreign key
+ANS: B
+EXP: It cannot be empty or repeated.
+
+Q: What value does the Excel formula =ROUND(15.678, 1) return?
+A) 15.6
+B) 15.68
+C) 15.7
+D) 16
+ANS: C
+EXP: ROUND(number, 1) rounds to one decimal place. The second decimal digit is 7, so 15.678 rounds up to 15.7.
+
+Q: Which key makes one letter capital while it is held?
+A) Tab
+B) Alt
+C) Ctrl
+D) Shift
+ANS: D
+EXP: Caps Lock keeps capitals on.
+
+Q: The Government of India's national platform that offers free online courses (MOOCs) from school to post-graduate level, with NPTEL as one of its national coordinators, is:
+A) DigiLocker
+B) DIKSHA
+C) UMANG
+D) SWAYAM
+ANS: D
+EXP: SWAYAM is the national MOOC platform of the Ministry of Education; NPTEL coordinates its engineering courses. DIKSHA is for school teachers and pupils, DigiLocker stores documents and UMANG is a single app for government services.
+
+Q: The system that changes a website name into an IP address is
+A) SMTP
+B) DHCP
+C) DNS
+D) FTP
+ANS: C
+EXP: DNS means Domain Name System.
 
 Q: The binary number 110101 is equal to which decimal number?
 A) 45
@@ -632,10 +520,122 @@ D) 54
 ANS: C
 EXP: 110101 = 32 + 16 + 0 + 4 + 0 + 1 = 53.
 
-Q: A principal emails a circular to all parents and does not want any parent to see the other parents' email addresses. In which field should the parents' addresses be entered?
-A) BCC
-B) CC
-C) To
-D) Subject
+Q: Which of these is an output device?
+A) joystick
+B) plotter
+C) microphone
+D) light pen
+ANS: B
+EXP: It draws large maps and designs.
+
+Q: Which shortcut undoes the last action?
+A) Ctrl + Y
+B) Ctrl + U
+C) Ctrl + Z
+D) Ctrl + D
+ANS: C
+EXP: Ctrl + Y does it again.
+
+Q: The first page of a website is its
+A) home page
+B) cookie
+C) domain
+D) web link
 ANS: A
-EXP: Addresses in BCC (blind carbon copy) are hidden from all other recipients. Addresses in To and CC are visible to everyone who gets the mail.
+EXP: It opens when you type the site name.
+
+Q: Which shortcut copies the selected text?
+A) Ctrl + V
+B) Ctrl + X
+C) Ctrl + C
+D) Ctrl + P
+ANS: C
+EXP: Ctrl + X cuts and Ctrl + V pastes.
+
+Q: A teacher gets an email that looks like it is from her bank and asks her to click a link and enter her account password. This is an example of:
+A) Phishing
+B) Spamming
+C) Hacking a firewall
+D) Encryption
+ANS: A
+EXP: Phishing is a fraud in which a message pretends to be from a trusted source to trick people into giving passwords or other personal details.
+
+Q: In a flowchart, a decision is shown by a
+A) diamond
+B) circle
+C) rectangle
+D) parallelogram
+ANS: A
+EXP: Input and output use a parallelogram.
+
+Q: Which storage device uses flash memory and has no moving parts?
+A) Hard disk drive
+B) Solid-state drive
+C) Floppy disk
+D) Magnetic tape
+ANS: B
+EXP: SSDs use flash memory, so they are faster and more shock-resistant than HDDs.
+
+Q: A program that locks your files and asks for money is
+A) shareware
+B) freeware
+C) firmware
+D) ransomware
+ANS: D
+EXP: A backup kept offline helps you recover.
+
+Q: In MS Excel, a formula in cell B2 refers to $A$1. When this formula is copied to cell D5, the reference will:
+A) Change to $A$4
+B) Remain $A$1
+C) Change to $C$1
+D) Change to $C$4
+ANS: B
+EXP: The dollar signs make $A$1 an absolute reference: both the column (A) and the row (1) are locked, so the reference stays $A$1 wherever the formula is copied. A relative reference like A1 would change.
+
+Q: A fraudulent email that tricks people into giving their bank password is called:
+A) phishing
+B) cookies
+C) hacking a firewall
+D) spamming
+ANS: A
+EXP: Phishing uses fake messages or websites to steal credentials.
+
+Q: The program that starts first when a computer is switched on is in the
+A) BIOS or UEFI
+B) recycle bin
+C) browser
+D) MS Office
+ANS: A
+EXP: It tests the hardware and then loads the operating system.
+
+Q: In Excel, =AVERAGE(4,6,11) gives
+A) 6
+B) 7
+C) 11
+D) 21
+ANS: B
+EXP: 21 ÷ 3 = 7.
+
+Q: A copy of data kept for safety is a
+A) patch
+B) shortcut
+C) cache
+D) backup
+ANS: D
+EXP: Keep one copy away from the computer.
+
+Q: Standard ASCII uses how many bits for a character?
+A) 4
+B) 7
+C) 16
+D) 32
+ANS: B
+EXP: It has 128 characters; extended ASCII uses 8 bits.
+
+Q: In MS Word, Ctrl + B is used to:
+A) bold the text
+B) go to the bottom
+C) open a new document
+D) insert a break
+ANS: A
+EXP: Ctrl + B applies bold formatting.
