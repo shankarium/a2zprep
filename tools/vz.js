@@ -4,7 +4,7 @@
   function get(k, d) { try { return localStorage.getItem(k) || d } catch (e) { return d } }
   function set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
-  function voice() { if (!synth) return null; var v = synth.getVoices(); return v.filter(function (x) { return /en[-_]IN/i.test(x.lang) })[0] || v.filter(function (x) { return /^en/i.test(x.lang) })[0] || null }
+  function voice(t) { if (!synth) return null; var v = synth.getVoices(); if (/[\u0900-\u097F]/.test(t)) return v.filter(function (x) { return /^hi/i.test(x.lang) })[0] || null; return v.filter(function (x) { return /en[-_]IN/i.test(x.lang) })[0] || v.filter(function (x) { return /^en/i.test(x.lang) })[0] || null }
   if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () {});
   function spoken(s) {
     return s.replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/(\d)\s*%/g, '$1 percent').replace(/₹\s?([\d,.]+)( crore| lakh)?/g, '$1$2 rupees').replace(/−/g, ' minus ').replace(/→/g, ', ').replace(/=/g, ' equals ')
@@ -44,7 +44,7 @@
       clearTimeout(tm);
       if (!mute && synth) {
         try {
-          synth.cancel(); var u = new SpeechSynthesisUtterance(spoken(t)), v = voice(); if (v) u.voice = v; u.lang = v ? v.lang : 'en-IN'; u.rate = rate; u.onend = fin;
+          synth.cancel(); var u = new SpeechSynthesisUtterance(spoken(t)), v = voice(t); if (v) u.voice = v; u.lang = v ? v.lang : /[\u0900-\u097F]/.test(t) ? 'hi-IN' : 'en-IN'; u.rate = rate; u.onend = fin;
           u.onerror = function (e) { if (id === sayId && e.error !== 'canceled' && e.error !== 'interrupted') tm = setTimeout(fin, ms) };
           synth.speak(u); tm = setTimeout(fin, ms * 1.9 + 3000); return;
         } catch (e) {}

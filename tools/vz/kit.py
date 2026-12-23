@@ -1,18 +1,9 @@
 """Drawing kit for the visual lessons ("See it in pictures"). Every scene is an SVG 360 wide; parts carry data-k and
 appear when sentence k is spoken. Text is measured, so nothing can spill out of its box: a build error is raised instead."""
 import math, json, os, html
-from PIL import ImageFont
-_F = {}
-def _find(b):
-    for p in (['/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'] if b else
-              ['/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']):
-        if os.path.exists(p): return p
+_WT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'widths.json'), encoding='utf-8'))   # letter widths, so a build needs no fonts
 def width(s, size, bold=True):
-    k = bool(bold)
-    if k not in _F:
-        p = _find(k); _F[k] = ImageFont.truetype(p, 100) if p else None
-    if not _F[k]: return len(s) * size * .58
-    return _F[k].getlength(s) * size / 100 + sum(size * .3 for c in s if ord(c) > 0x2FFF)
+    t = _WT['1' if bold else '0']; return sum(t.get(c, 0 if c in '\u200d\ufe0f' else 118 if ord(c) > 0x2FFF else 62) for c in s) * size / 100
 W = 360
 INK, MU, WH, LINE = '#16213e', '#5a6484', '#ffffff', '#d5dbea'
 BL, OR, GR, PK, PU, TE, RD, YE, BR = '#3b6fe0', '#e8780c', '#2b9348', '#d6336c', '#7048e8', '#0c8599', '#d92d20', '#f5b301', '#8d5524'
@@ -153,11 +144,11 @@ def pie(t, parts, intro=None, centre=''):
     return scene(t, ([intro] if intro else []) + [p[3] for p in parts], s + tx(98, 128, centre, 14, INK, True, 'middle', 66, 3), 256)
 def hub(t, centre, items, intro=None):
     """Mind map: (emoji, label, say) around a centre."""
-    o = 1 if intro else 0; N = len(items); cx, cy = 180, 148; s = ''; m = ''
+    o = 1 if intro else 0; N = len(items); big = N > 6; cx, cy = 180, 160 if big else 148; rx, ry, bw = (130, 124, 88) if big else (124, 106, 104); s = ''
     for i, (e, a, _) in enumerate(items):
-        q = math.radians(-90 + 360 * i / N); x, y = cx + 124 * math.cos(q), cy + 106 * math.sin(q); c = CYC[i % 8]
-        s += g(i + o, L(cx, cy, x, y, mix(c, .4), 3, draw=True) + R(x - 52, y - 25, 104, 50, WH, 14, c, 2) + em(x, y - 10, e, 18) + tx(x, y + 12, a, 11.5, INK, True, 'middle', 96, 1 if width(a, 10.5) < 96 else 2, 1.02), 'pop')
-    return scene(t, ([intro] if intro else []) + [i[2] for i in items], s + C(cx, cy, 36, INK) + tx(cx, cy, centre, 13.5, WH, True, 'middle', 62, 3, 1.1), 296)
+        q = math.radians(-90 + 360 * i / N); x, y = cx + rx * math.cos(q), cy + ry * math.sin(q); c = CYC[i % 8]
+        s += g(i + o, L(cx, cy, x, y, mix(c, .4), 3, draw=True) + R(x - bw / 2, y - 25, bw, 50, WH, 14, c, 2) + em(x, y - 10, e, 18) + tx(x, y + 12, a, 11.5, INK, True, 'middle', bw - 8, 1 if width(a, 10.5) < bw - 8 else 2, 1.02), 'pop')
+    return scene(t, ([intro] if intro else []) + [i[2] for i in items], s + C(cx, cy, 36, INK) + tx(cx, cy, centre, 13.5, WH, True, 'middle', 62, 3, 1.1), 322 if big else 296)
 def formula(t, big, parts, intro=None, note=None):
     """One big formula, then what each symbol means: (symbol, meaning, say)."""
     s = g(0, R(16, 10, 328, 62, INK, 16) + tx(180, 41, big, 25, WH, True, 'middle', 304), 'pop'); y = 84
@@ -191,7 +182,7 @@ class G:
         s.s += arr(l, ay, 350, ay, INK, 2, 7, False) + arr(ax, h - b, ax, 6, INK, 2, 7, False) + tx(340, h - 10, xl, 12, MU, True, 'end', 230) + tx(l + 2 if ax == l else ax + 8, 14, yl, 12, MU, True, 'start', 160, mid=False).replace('y="14"', 'y="24"')
     def X(s, x): return s.l + (346 - s.l) * (x - s.a) / (s.b - s.a)
     def Y(s, y): return s.h - s.bm - (s.h - s.bm - 12) * (y - s.c_) / (s.d - s.c_)
-    def path(s, f, x0=None, x1=None, N=60):
+    def path(s, f, x0=None, x1=None, N=110):
         x0 = s.a if x0 is None else x0; x1 = s.b if x1 is None else x1; d = ''
         for i in range(N + 1):
             x = x0 + (x1 - x0) * i / N
