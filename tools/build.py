@@ -868,7 +868,17 @@ def faq_block(faqs):
     return f'<div class="panel faq"><h2>Frequently asked questions</h2>{items}</div>', ld
 
 
+_POW = re.compile(r'(?:(?<=\S)|^(?=\^[({]))(?<!\^)\^(?:\(((?:[^()]|\([^()]*\))*)\)|\{([^{}]*)\}|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))')
+
+
+def pow_html(h):
+    """x^2, e^(−2t), ∫₀^{π/2} in page text -> raised powers. Code, scripts and tag attributes are left alone."""
+    f = lambda m: m[1] if m[1] else _POW.sub(lambda q: f'<sup>{q[1] or q[2] or q[3]}</sup>', m[3])
+    return re.sub(r'(<(script|style|pre|code|title|textarea|svg)\b.*?</\2>|<!--.*?-->|<[^>]+>)|([^<]+)', f, h, flags=re.S | re.I)
+
+
 def write(path, content):
+    if re.search(r'\S\^', content): content = pow_html(content)
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if not path.endswith('.html') else os.path.join(ROOT, path.strip('/'))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(content)
@@ -1004,21 +1014,22 @@ def mixable(opts, expl):
 
 def one_q(q, n, strip_passage=False, meta=None):
     text = q['q'].split('\n\n')[-1] if strip_passage else q['q']
-    text = e(text).replace('&lt;u&gt;', '<u>').replace('&lt;/u&gt;', '</u>')
+    text = _mhtml(text)
+    qp = 'div' if '<table' in text or 'mk-bars' in text else 'p'
     letters = 'ABCDE'
-    opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{e(o)}</button></li>'
+    opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{_mhtml(o)}</button></li>'
                    for i, o in enumerate(q['o']))
     lv = {'E': 'Easy', 'M': 'Moderate', 'H': 'Hard'}[q['l']]
-    sc = f'<div class="blk"><h4>Shortcut / remember</h4><p>{e(q["sc"])}</p></div>' if q.get('sc') else ''
-    tr = f'<div class="blk t"><h4>Common trap</h4><p>{e(q["tr"])}</p></div>' if q.get('tr') else ''
+    sc = f'<div class="blk"><h4>Shortcut / remember</h4><p>{_mhtml(q["sc"])}</p></div>' if q.get('sc') else ''
+    tr = f'<div class="blk t"><h4>Common trap</h4><p>{_mhtml(q["tr"])}</p></div>' if q.get('tr') else ''
     mx = ' data-mix="1"' if mixable(q['o'], q['m']) else ''
     return f'''<article class="q" id="{e(q['id'].lower())}" data-a="{q['a']}"{mx}>
 <div class="qmeta"><span class="tag">{e(meta or q['t'])}</span><span class="lv">{lv}</span></div>
-<p class="qtext"><span class="qno">Q{n}.</span>{text}</p>
+<{qp} class="qtext"><span class="qno">Q{n}.</span>{text}</{qp}>
 <ol class="opts">{opts}</ol>
 <details class="sol"><summary>Show answer and solution</summary>
-<p class="ans">Answer: {letters[q['a']]}. {e(q['o'][q['a']])}</p>
-<div class="blk s"><h4>Solution</h4><p>{e(q['m'])}</p></div>{sc}{tr}</details>
+<p class="ans">Answer: {letters[q['a']]}. {_mhtml(q['o'][q['a']])}</p>
+<div class="blk s"><h4>Solution</h4><p>{_mhtml(q['m'])}</p></div>{sc}{tr}</details>
 </article>'''
 
 
@@ -4661,8 +4672,8 @@ def build_daily():
     want = {'General Awareness': 'ga', 'Quantitative Aptitude': 'qa', 'Reasoning': 'rs', 'English': 'en'}
     pool = sorted((q for q in Q if q.get('x') in ORDER and q['s'] in want and not q.get('set') and '\n\n' not in q['q']), key=lambda q: q['id'])
     seen = set()  # one copy of a question that several exam sets share
-    pool = [q for q in pool if not ((q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o'])) in seen
-                                    or seen.add((q['q'].strip().lower(), tuple(str(o).strip().lower() for o in q['o']))))]
+    dk = lambda q: (same_key(q['q']), tuple(sorted(same_key(o) for o in q['o'])))
+    pool = [q for q in pool if '[[bars' not in q['q'] and not (dk(q) in seen or seen.add(dk(q)))]
     rows = [[want[q['s']], q['q'], q['o'], q['a'], q['m'], SHORT[q['x']], prac_url(q['x']) + '#' + q['id'].lower()] for q in pool]
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     with open(os.path.join(ROOT, 'assets', 'daily.json'), 'w', encoding='utf-8') as f:
@@ -4692,14 +4703,15 @@ def build_challenges():
 (function(){var el=document.getElementById('qd');var IST=new Date(Date.now()+330*60000);var day=Math.floor(IST.getTime()/864e5);
 var K='a2z-qd';function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g,function(m,p,a,b){return p+'<sup>'+(a||b)+'</sup>'})}
 fetch('/assets/daily.json').then(function(r){return r.json()}).then(function(P){var i=(day*7919+13)%P.length,q=P[i],st=ld();
-var L='ABCD',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+esc(q[1])+'</b></p><div class="qd-o">';
-q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+esc(o)+'</button>'});
+var L='ABCDE',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+fm(q[1])+'</b></p><div class="qd-o">';
+q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+fm(o)+'</button>'});
 h+='</div><div class="qd-x" hidden></div>';el.innerHTML=h;
 function show(j){var bs=el.querySelectorAll('.qd-b');bs.forEach(function(b,k){b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('no')});
 var x=el.querySelector('.qd-x');x.hidden=false;var right=j==q[3];
 var streak=st.s||0;if(st.d!==day){streak=(st.d===day-1&&st.r)?streak+(right?1:0):(right?1:0);st={d:day,j:j,r:right,s:streak};sv(st)}
-var msg=(right?'<b>Correct!</b>':'<b>Not quite.</b> The answer is '+L[q[3]]+'.')+' '+esc(q[4]||'');
+var msg=(right?'<b>Correct!</b>':'<b>Not quite.</b> The answer is '+L[q[3]]+'.')+' '+fm(q[4]||'');
 var share='Can you answer today’s exam question? '+location.origin+'/question-of-the-day/';
 x.innerHTML='<p>'+msg+'</p><p class="small">Your streak: <b>'+st.s+'</b> day'+(st.s==1?'':'s')+' in a row</p><div class="btns"><a class="btn" href="'+q[6]+'">More '+esc(q[5])+' practice</a><a class="btn ghost" href="https://wa.me/?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Share on WhatsApp</a></div>'}
 if(st.d===day&&st.j!=null)show(st.j);
@@ -4729,9 +4741,12 @@ var end=new Date((w*7+4)*864e5);document.getElementById('wk').innerHTML='<h2>Thi
           wk, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), ('/weekly-challenge/', 'Weekly challenge')], nav='/mock-tests/'))
 
 
+
+
 def _mhtml(x):
     """Escape mock text but keep a few layout tags written in the pool files (line breaks, simple tables, emphasis)."""
     x = re.sub(r'&lt;(/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;', r'<\1>', e(x))
+    x = _POW.sub(lambda m: f'<sup>{m.group(1) or m.group(2) or m.group(3)}</sup>', x)  # x^2, e^(−2t) -> raised powers
     return re.sub(r'\[\[bars\|([^|\]]*)\|([^\]]*)\]\]', _mbars, x)
 
 
@@ -5009,7 +5024,7 @@ def build_mocks():
                 if q['r']:
                     assert q['r'] in STUDY['by_head'], ('mock REF not found', pool, q['r'])
                     r = STUDY['by_head'][q['r']]
-                d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['e'])}
+                d = {'q': _mhtml(q['q']), 'o': [_mhtml(x) for x in q['o']], 'a': q['a'], 'e': _mhtml(q['e'])}
                 if 'n' in q:
                     d['n'] = q['n']
                     if m.get('tita_free'): d['z'] = 1  # typed-answer question with no negative marking (CAT TITA)
@@ -5148,7 +5163,7 @@ def build_short_tests():
         qs = [_QBY[i] for i in t['ids']]
         out = []
         for q in qs:
-            d = {'q': _mhtml(q['q']), 'o': [e(x) for x in q['o']], 'a': q['a'], 'e': e(q['m'])}
+            d = {'q': _mhtml(q['q']), 'o': [_mhtml(x) for x in q['o']], 'a': q['a'], 'e': _mhtml(q['m'])}
             if mixable(q['o'], q['m']): d['m'] = 1
             out.append(d)
         data = {'id': t['slug'], 'title': t['title'], 'mins': t['mins'], 'sectional': False,
@@ -5276,13 +5291,13 @@ def build_model_papers():
             for qi, q in enumerate(qs):
                 n += 1
                 qid = f'mp-{slug}-{n}'
-                opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{e(o)}</button></li>' for i, o in enumerate(q['o']))
+                opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{_mhtml(o)}</button></li>' for i, o in enumerate(q['o']))
                 rev = ''
                 if q['r'] and q['r'] in STUDY['by_head']:
                     rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a></p>'
                 art = (f'<article class="q" id="{qid}" data-a="{q["a"]}"><p class="qtext"><span class="qno">Q{n}.</span>{_mhtml(q["q"])}</p>'
                        f'<ol class="opts">{opts}</ol><details class="sol"><summary>Show answer and explanation</summary>'
-                       f'<p class="ans">Answer: {"%.8g" % q["n"] if "n" in q else letters[q["a"]] + ". " + e(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{e(q["e"])}</p></div>{rev}</details></article>')
+                       f'<p class="ans">Answer: {"%.8g" % q["n"] if "n" in q else letters[q["a"]] + ". " + _mhtml(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{_mhtml(q["e"])}</p></div>{rev}</details></article>')
                 p = q.get('p')
                 if p is not None and p not in shown:
                     if cur is not None: arts += '</div>'
@@ -5435,8 +5450,8 @@ def build_pyq_exams():
             if len(pick) == 5: break
         if pick:
             smp = (f'<div class="panel"><h2>Sample {e(sh)} questions with answers</h2><p class="mpnote small"><b>Original practice questions written by A2Z Prep on the {e(sh)} pattern. They are not previous-year questions.</b></p>'
-                   + ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(SUBJ_NAME.get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {e(q["q"])}</summary><ol type="A">'
-                             + ''.join(f'<li>{"<b>" + e(o) + " ✓</b>" if j == q["a"] else e(o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{e(q["m"])}</p></details>'
+                   + ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(SUBJ_NAME.get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {_mhtml(q["q"])}</summary><ol type="A">'
+                             + ''.join(f'<li>{"<b>" + _mhtml(o) + " ✓</b>" if j == q["a"] else _mhtml(o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{_mhtml(q["m"])}</p></details>'
                              for i, q in enumerate(pick))
                    + (f'<p class="small" style="margin-top:8px"><a href="{prac_url(k)}">Practise all {qcount(k):,} {e(sh)} questions →</a></p>' if qcount(k) else '') + '</div>')
         plan = (f'<div class="panel"><h2>How to use {e(sh)} papers: a 4-week plan</h2><ol class="pyqplan">'

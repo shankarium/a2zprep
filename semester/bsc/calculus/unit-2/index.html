@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=76e6ee39">
+<link rel="stylesheet" href="/assets/site.css?v=3394a42e">
 <script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "Semester notes", "item": "https://www.a2zprep.in/semester/"}, {"@type": "ListItem", "position": 4, "name": "B.Sc first year (PCM)", "item": "https://www.a2zprep.in/semester/bsc/"}, {"@type": "ListItem", "position": 5, "name": "Calculus", "item": "https://www.a2zprep.in/semester/bsc/calculus/"}, {"@type": "ListItem", "position": 6, "name": "Unit 2", "item": "https://www.a2zprep.in/semester/bsc/calculus/unit-2/"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script><script type="application/ld+json" id="a2z-dates">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.a2zprep.in/semester/bsc/calculus/unit-2/", "dateModified": "2026-12-24"}</script></head>
@@ -50,20 +50,20 @@
 </thead>
 <tbody>
 <tr>
-<td>e^(ax)</td>
-<td>aⁿ e^(ax)</td>
+<td>e<sup>ax</sup></td>
+<td>aⁿ e<sup>ax</sup></td>
 </tr>
 <tr>
 <td>(ax + b)ᵐ</td>
-<td>m(m − 1)…(m − n + 1) aⁿ (ax + b)^(m − n)</td>
+<td>m(m − 1)…(m − n + 1) aⁿ (ax + b)<sup>m − n</sup></td>
 </tr>
 <tr>
 <td>1/(ax + b)</td>
-<td>(−1)ⁿ n! aⁿ / (ax + b)^(n + 1)</td>
+<td>(−1)ⁿ n! aⁿ / (ax + b)<sup>n + 1</sup></td>
 </tr>
 <tr>
 <td>log(ax + b)</td>
-<td>(−1)^(n − 1) (n − 1)! aⁿ / (ax + b)ⁿ</td>
+<td>(−1)<sup>n − 1</sup> (n − 1)! aⁿ / (ax + b)ⁿ</td>
 </tr>
 <tr>
 <td>sin(ax + b)</td>
@@ -74,15 +74,15 @@
 <td>aⁿ cos(ax + b + nπ/2)</td>
 </tr>
 <tr>
-<td>e^(ax) sin(bx + c)</td>
-<td>rⁿ e^(ax) sin(bx + c + nθ), where r = √(a² + b²), θ = tan⁻¹(b/a)</td>
+<td>e<sup>ax</sup> sin(bx + c)</td>
+<td>rⁿ e<sup>ax</sup> sin(bx + c + nθ), where r = √(a² + b²), θ = tan⁻¹(b/a)</td>
 </tr>
 </tbody>
 </table></div>
 <p>For a rational function, first split it into <strong>partial fractions</strong> and then apply the 1/(ax + b) formula to each part.</p>
 <p><strong>Example:</strong> Find yₙ for y = 1/(x² − 3x + 2).</p>
 <p><strong>Solution:</strong> x² − 3x + 2 = (x − 1)(x − 2), and 1/[(x − 1)(x − 2)] = 1/(x − 2) − 1/(x − 1). Using the table with a = 1:
-yₙ = (−1)ⁿ n! [1/(x − 2)^(n + 1) − 1/(x − 1)^(n + 1)].</p>
+yₙ = (−1)ⁿ n! [1/(x − 2)<sup>n + 1</sup> − 1/(x − 1)<sup>n + 1</sup>].</p>
 <h3>Leibniz's theorem</h3>
 <p><strong>Leibniz's theorem</strong> gives the nth derivative of a product. If u and v have derivatives up to order n, then</p>
 <p>(uv)ₙ = ⁿC₀ uₙ v + ⁿC₁ uₙ₋₁ v₁ + ⁿC₂ uₙ₋₂ v₂ + … + ⁿCₙ u vₙ.</p>
@@ -152,16 +152,16 @@ Check at x = 3: the left side is 27 − 18 + 9 + 5 = 23 and the right side is 11
 <li>To find yₙ(0), form a differential equation, differentiate it n times by Leibniz, then put x = 0.</li>
 <li>Maclaurin's series is Taylor's series about a = 0.</li>
 <li>Always state the range of x where a series is valid.</li>
-</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Find the nth derivative of e^(3x + 2).</b></p><details><summary>Show model answer</summary><div class="sa"><p>Differentiating once gives 3e^(3x + 2), twice gives 3²e^(3x + 2), and each further differentiation brings down another factor 3. Hence yₙ = 3ⁿ e^(3x + 2).</p></div></details></li><li><p class="qm">2 marks</p><p><b>State Leibniz&#x27;s theorem for the nth derivative of a product.</b></p><details><summary>Show model answer</summary><div class="sa"><p>If u and v are functions of x having derivatives up to order n, then (uv)ₙ = ⁿC₀ uₙ v + ⁿC₁ uₙ₋₁ v₁ + ⁿC₂ uₙ₋₂ v₂ + … + ⁿCᵣ uₙ₋ᵣ vᵣ + … + ⁿCₙ u vₙ, where suffixes denote orders of derivatives. The expansion has n + 1 terms.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Find the nth derivative of y = x / [(x − 1)(x + 2)].</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Step 1: Partial fractions.</strong> Write x/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2), so x = A(x + 2) + B(x − 1).</p>
+</ul></article><div id="exam-questions"><h2>Exam questions with model answers</h2><p class="small muted">Try each question yourself first, then open the model answer.</p><ol class="snq"><li><p class="qm">2 marks</p><p><b>Find the nth derivative of e<sup>3x + 2</sup>.</b></p><details><summary>Show model answer</summary><div class="sa"><p>Differentiating once gives 3e<sup>3x + 2</sup>, twice gives 3²e<sup>3x + 2</sup>, and each further differentiation brings down another factor 3. Hence yₙ = 3ⁿ e<sup>3x + 2</sup>.</p></div></details></li><li><p class="qm">2 marks</p><p><b>State Leibniz&#x27;s theorem for the nth derivative of a product.</b></p><details><summary>Show model answer</summary><div class="sa"><p>If u and v are functions of x having derivatives up to order n, then (uv)ₙ = ⁿC₀ uₙ v + ⁿC₁ uₙ₋₁ v₁ + ⁿC₂ uₙ₋₂ v₂ + … + ⁿCᵣ uₙ₋ᵣ vᵣ + … + ⁿCₙ u vₙ, where suffixes denote orders of derivatives. The expansion has n + 1 terms.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Find the nth derivative of y = x / [(x − 1)(x + 2)].</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Step 1: Partial fractions.</strong> Write x/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2), so x = A(x + 2) + B(x − 1).</p>
 <ul>
 <li>Put x = 1: 1 = 3A, so A = 1/3.</li>
 <li>Put x = −2: −2 = −3B, so B = 2/3.
 Hence y = (1/3)·1/(x − 1) + (2/3)·1/(x + 2).</li>
 </ul>
-<p><strong>Step 2: Standard result.</strong> For 1/(ax + b), the nth derivative is (−1)ⁿ n! aⁿ/(ax + b)^(n + 1). Here a = 1 in both terms.</p>
+<p><strong>Step 2: Standard result.</strong> For 1/(ax + b), the nth derivative is (−1)ⁿ n! aⁿ/(ax + b)<sup>n + 1</sup>. Here a = 1 in both terms.</p>
 <p><strong>Step 3: Apply.</strong>
-yₙ = (1/3)(−1)ⁿ n!/(x − 1)^(n + 1) + (2/3)(−1)ⁿ n!/(x + 2)^(n + 1)
-= [(−1)ⁿ n!/3] [1/(x − 1)^(n + 1) + 2/(x + 2)^(n + 1)].</p>
+yₙ = (1/3)(−1)ⁿ n!/(x − 1)<sup>n + 1</sup> + (2/3)(−1)ⁿ n!/(x + 2)<sup>n + 1</sup>
+= [(−1)ⁿ n!/3] [1/(x − 1)<sup>n + 1</sup> + 2/(x + 2)<sup>n + 1</sup>].</p>
 <p><strong>Check with n = 1:</strong> the formula gives −(1/3)[1/(x − 1)² + 2/(x + 2)²]. At x = 0 this is −(1/3)(1 + 1/2) = −1/2. Directly, y = x/(x² + x − 2), so y′ = [(x² + x − 2) − x(2x + 1)]/(x² + x − 2)² = (−x² − 2)/(x² + x − 2)², which at x = 0 is −2/4 = −1/2. The answers agree.</p></div></details></li><li><p class="qm">5 marks</p><p><b>Using Maclaurin&#x27;s series, expand eˣ cos x up to the term in x⁴.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Method:</strong> Multiply the known series of eˣ and cos x and collect powers of x.</p>
 <p>eˣ = 1 + x + x²/2 + x³/6 + x⁴/24 + …
 cos x = 1 − x²/2 + x⁴/24 − …</p>
@@ -174,9 +174,9 @@ cos x = 1 − x²/2 + x⁴/24 − …</p>
 <li>x⁴: (x⁴/24)(1) + (x²/2)(−x²/2) + (1)(x⁴/24) = x⁴/24 − x⁴/4 + x⁴/24 = (1 − 6 + 1)x⁴/24 = −x⁴/6.</li>
 </ul>
 <p><strong>Result:</strong> eˣ cos x = 1 + x − x³/3 − x⁴/6 + …</p>
-<p><strong>Check by derivatives:</strong> if f = eˣ cos x, then f′ = eˣ(cos x − sin x), f″ = −2eˣ sin x, f‴ = −2eˣ(sin x + cos x) and f⁗ = −4eˣ cos x. At x = 0 these are 1, 1, 0, −2, −4, giving 1 + x + 0 − 2x³/6 − 4x⁴/24, the same series.</p></div></details></li><li><p class="qm">10 marks</p><p><b>If y = e^(a sin⁻¹x), prove that (1 − x²)yₙ₊₂ − (2n + 1)x yₙ₊₁ − (n² + a²)yₙ = 0. Hence find yₙ(0) and the Maclaurin series of y up to x⁴.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> We first find a second-order relation satisfied by y, then differentiate it n times with Leibniz's theorem, and finally put x = 0.</p>
+<p><strong>Check by derivatives:</strong> if f = eˣ cos x, then f′ = eˣ(cos x − sin x), f″ = −2eˣ sin x, f‴ = −2eˣ(sin x + cos x) and f⁗ = −4eˣ cos x. At x = 0 these are 1, 1, 0, −2, −4, giving 1 + x + 0 − 2x³/6 − 4x⁴/24, the same series.</p></div></details></li><li><p class="qm">10 marks</p><p><b>If y = e<sup>a sin⁻¹x</sup>, prove that (1 − x²)yₙ₊₂ − (2n + 1)x yₙ₊₁ − (n² + a²)yₙ = 0. Hence find yₙ(0) and the Maclaurin series of y up to x⁴.</b></p><details><summary>Show model answer</summary><div class="sa"><p><strong>Introduction:</strong> We first find a second-order relation satisfied by y, then differentiate it n times with Leibniz's theorem, and finally put x = 0.</p>
 <p><strong>Step 1: First derivative.</strong>
-y₁ = e^(a sin⁻¹x) × a/√(1 − x²) = ay/√(1 − x²).
+y₁ = e<sup>a sin⁻¹x</sup> × a/√(1 − x²) = ay/√(1 − x²).
 So √(1 − x²) y₁ = ay. Squaring: (1 − x²) y₁² = a² y².</p>
 <p><strong>Step 2: Second-order relation.</strong> Differentiate with respect to x:
 (1 − x²)·2y₁y₂ − 2x y₁² = 2a² y y₁.
@@ -228,8 +228,8 @@ Divide by 2y₁ (y₁ ≠ 0):
 <p>In general, for even n: yₙ(0) = a²(a² + 2²)(a² + 4²)…(a² + (n − 2)²); for odd n: yₙ(0) = a(a² + 1²)(a² + 3²)…(a² + (n − 2)²).</p>
 <p><strong>Step 5: Maclaurin series.</strong>
 y = y(0) + x y₁(0) + x²/2! y₂(0) + x³/3! y₃(0) + x⁴/4! y₄(0) + …
-e^(a sin⁻¹x) = 1 + ax + a²x²/2! + a(1 + a²)x³/3! + a²(a² + 4)x⁴/4! + …</p>
-<p><strong>Conclusion:</strong> The recurrence is proved, yₙ(0) follows from yₙ₊₂(0) = (n² + a²)yₙ(0), and the series above gives y near x = 0. As a check, with a = 1 and x = 0.02 the series gives 1.0202 to four decimal places, matching e^(sin⁻¹0.02).</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="calculus-u2-q1" data-a="2">
+e<sup>a sin⁻¹x</sup> = 1 + ax + a²x²/2! + a(1 + a²)x³/3! + a²(a² + 4)x⁴/4! + …</p>
+<p><strong>Conclusion:</strong> The recurrence is proved, yₙ(0) follows from yₙ₊₂(0) = (n² + a²)yₙ(0), and the series above gives y near x = 0. As a check, with a = 1 and x = 0.02 the series gives 1.0202 to four decimal places, matching e<sup>sin⁻¹0.02</sup>.</p></div></details></li></ol></div><div id="quiz"><h2>Unit 2 quiz</h2><p class="small muted">Tap an option to check your answer.</p><article class="q" id="calculus-u2-q1" data-a="2">
 <p class="qtext"><span class="qno">Q1.</span>The nth derivative of sin 2x is</p>
 <ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>2ⁿ cos(2x + nπ/2)</button></li><li><button class="opt" type="button"><span class="k">B</span>2ⁿ sin 2x</button></li><li><button class="opt" type="button"><span class="k">C</span>2ⁿ sin(2x + nπ/2)</button></li><li><button class="opt" type="button"><span class="k">D</span>n! sin(2x + nπ)</button></li></ol>
 <details class="sol"><summary>Show answer and explanation</summary>
@@ -250,10 +250,10 @@ e^(a sin⁻¹x) = 1 + ax + a²x²/2! + a(1 + a²)x³/3! + a²(a² + 4)x⁴/4! + 
 <details class="sol"><summary>Show answer and explanation</summary>
 <p class="ans">Answer: B. (−1)ⁿ⁻¹ (n − 1)!/xⁿ</p><div class="blk s"><h4>Explanation</h4><p>Using log(ax + b) with a = 1, b = 0 gives (−1)ⁿ⁻¹ (n − 1)!/xⁿ; for n = 1 this is 1/x.</p></div></details>
 </article><article class="q" id="calculus-u2-q5" data-a="0">
-<p class="qtext"><span class="qno">Q5.</span>The coefficient of x² in the Maclaurin series of e^(2x) is</p>
+<p class="qtext"><span class="qno">Q5.</span>The coefficient of x² in the Maclaurin series of e<sup>2x</sup> is</p>
 <ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>2</button></li><li><button class="opt" type="button"><span class="k">B</span>4</button></li><li><button class="opt" type="button"><span class="k">C</span>1</button></li><li><button class="opt" type="button"><span class="k">D</span>1/2</button></li></ol>
 <details class="sol"><summary>Show answer and explanation</summary>
-<p class="ans">Answer: A. 2</p><div class="blk s"><h4>Explanation</h4><p>e^(2x) = 1 + 2x + (2x)²/2! + …, and (4x²)/2 = 2x².</p></div></details>
+<p class="ans">Answer: A. 2</p><div class="blk s"><h4>Explanation</h4><p>e<sup>2x</sup> = 1 + 2x + (2x)²/2! + …, and (4x²)/2 = 2x².</p></div></details>
 </article><article class="q" id="calculus-u2-q6" data-a="2">
 <p class="qtext"><span class="qno">Q6.</span>Taylor&#x27;s series of f(x) about x = a becomes Maclaurin&#x27;s series when</p>
 <ol class="opts"><li><button class="opt" type="button"><span class="k">A</span>a = 1</button></li><li><button class="opt" type="button"><span class="k">B</span>a = ∞</button></li><li><button class="opt" type="button"><span class="k">C</span>a = 0</button></li><li><button class="opt" type="button"><span class="k">D</span>f(a) = 0</button></li></ol>
@@ -273,7 +273,7 @@ e^(a sin⁻¹x) = 1 + ax + a²x²/2! + a(1 + a²)x³/3! + a²(a² + 4)x⁴/4! + 
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
-<script src="/assets/site.js?v=76e6ee39" defer></script>
+<script src="/assets/site.js?v=3394a42e" defer></script>
 <script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
 <script src="/assets/auth.js" defer></script>
 </body>

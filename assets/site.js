@@ -260,6 +260,7 @@
   if(!box)return;
   function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML.replace(/&lt;(\/?)u&gt;/g,'<$1u>')}
   function nice(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g, function (m, p, a, b) { return p + '<sup>' + (a || b) + '</sup>'; })}
   fetch(box.getAttribute('data-src')).then(function(r){return r.json()}).then(function(rows){
     var seed=+today.replace(/-/g,'');
     function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
@@ -270,9 +271,9 @@
     box.innerHTML='<div class="dq-top"><span>'+nice(today)+'</span><span>Answered <b id="dq-n">0</b> / '+N+'</span><span>Streak <b id="dq-s">'+streak()+'</b></span></div><div class="stack" id="dq-list"></div><div id="dq-res"></div>';
     var list=document.getElementById('dq-list');
     pick.forEach(function(ix,n){var r=rows[ix];
-      var art=document.createElement('article');art.className='q';art.innerHTML='<p class="qtext"><span class="qno">Q'+(n+1)+'.</span>'+esc(r[1])+'</p><ol class="opts">'
-        +r[2].map(function(o,i){return '<li><button class="opt" type="button"><span class="k">'+L[i]+'</span>'+esc(o)+'</button></li>'}).join('')+'</ol>'
-        +'<details class="sol"><summary>Show answer and solution</summary><p class="ans">Answer: '+L[r[3]]+'. '+esc(r[2][r[3]])+'</p><div class="blk s"><h4>Solution</h4><p>'+esc(r[4])+'</p></div><p class="dq-src muted">From the <a href="'+r[6]+'">'+esc(r[5])+' practice questions</a></p></details>';
+      var art=document.createElement('article');art.className='q';art.innerHTML='<p class="qtext"><span class="qno">Q'+(n+1)+'.</span>'+fm(r[1])+'</p><ol class="opts">'
+        +r[2].map(function(o,i){return '<li><button class="opt" type="button"><span class="k">'+L[i]+'</span>'+fm(o)+'</button></li>'}).join('')+'</ol>'
+        +'<details class="sol"><summary>Show answer and solution</summary><p class="ans">Answer: '+L[r[3]]+'. '+fm(r[2][r[3]])+'</p><div class="blk s"><h4>Solution</h4><p>'+fm(r[4])+'</p></div><p class="dq-src muted">From the <a href="'+r[6]+'">'+esc(r[5])+' practice questions</a></p></details>';
       list.appendChild(art);
       var bs=[].slice.call(art.querySelectorAll('.opt'));
       function show(p){bs.forEach(function(b,i){b.disabled=true;if(i===r[3])b.classList.add('right');else if(i===p)b.classList.add('wrong')});art.querySelector('details').open=true}

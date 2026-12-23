@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=76e6ee39">
+<link rel="stylesheet" href="/assets/site.css?v=3394a42e">
 <script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://www.a2zprep.in/practice/"}, {"@type": "ListItem", "position": 3, "name": "Question of the day", "item": "https://www.a2zprep.in/question-of-the-day/"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script><script type="application/ld+json" id="a2z-dates">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.a2zprep.in/question-of-the-day/", "dateModified": "2026-12-21"}</script></head>
@@ -49,14 +49,15 @@
 (function(){var el=document.getElementById('qd');var IST=new Date(Date.now()+330*60000);var day=Math.floor(IST.getTime()/864e5);
 var K='a2z-qd';function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g,function(m,p,a,b){return p+'<sup>'+(a||b)+'</sup>'})}
 fetch('/assets/daily.json').then(function(r){return r.json()}).then(function(P){var i=(day*7919+13)%P.length,q=P[i],st=ld();
-var L='ABCD',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+esc(q[1])+'</b></p><div class="qd-o">';
-q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+esc(o)+'</button>'});
+var L='ABCDE',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+fm(q[1])+'</b></p><div class="qd-o">';
+q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+fm(o)+'</button>'});
 h+='</div><div class="qd-x" hidden></div>';el.innerHTML=h;
 function show(j){var bs=el.querySelectorAll('.qd-b');bs.forEach(function(b,k){b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('no')});
 var x=el.querySelector('.qd-x');x.hidden=false;var right=j==q[3];
 var streak=st.s||0;if(st.d!==day){streak=(st.d===day-1&&st.r)?streak+(right?1:0):(right?1:0);st={d:day,j:j,r:right,s:streak};sv(st)}
-var msg=(right?'<b>Correct!</b>':'<b>Not quite.</b> The answer is '+L[q[3]]+'.')+' '+esc(q[4]||'');
+var msg=(right?'<b>Correct!</b>':'<b>Not quite.</b> The answer is '+L[q[3]]+'.')+' '+fm(q[4]||'');
 var share='Can you answer today’s exam question? '+location.origin+'/question-of-the-day/';
 x.innerHTML='<p>'+msg+'</p><p class="small">Your streak: <b>'+st.s+'</b> day'+(st.s==1?'':'s')+' in a row</p><div class="btns"><a class="btn" href="'+q[6]+'">More '+esc(q[5])+' practice</a><a class="btn ghost" href="https://wa.me/?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Share on WhatsApp</a></div>'}
 if(st.d===day&&st.j!=null)show(st.j);
@@ -76,7 +77,7 @@ el.addEventListener('click',function(ev){var b=ev.target.closest('.qd-b');if(b&&
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
-<script src="/assets/site.js?v=76e6ee39" defer></script>
+<script src="/assets/site.js?v=3394a42e" defer></script>
 <script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
 <script src="/assets/auth.js" defer></script>
 </body>

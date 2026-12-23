@@ -1228,5 +1228,6 @@ html.hd-tuck .side,html.hd-tuck .rtoc,html.hd-tuck .psecs{top:12px}
 /* long web addresses, code and data tables stay inside a phone screen */
 pre{overflow-x:auto;max-width:100%}
 .prose li,.prose p,main li a,main p a{overflow-wrap:anywhere}
-.q>table,.passage>table,.setwrap>table{display:block;overflow-x:auto;max-width:100%}
+.pyqq table,.q>table,.q .qtext>table,.passage>table,.setwrap>table{display:block;overflow-x:auto;max-width:100%}
 main ol.clean>li,main ul.clean>li{overflow-wrap:anywhere}
+.qtext,.opts,.sol p{overflow-wrap:anywhere}

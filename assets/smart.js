@@ -5,7 +5,8 @@
   var DAY = 864e5, R = null;
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function txt(s) { return esc(s).replace(/\n/g, '<br>'); }
+  // question text: escape everything, then allow a few layout tags and turn a [[bars|title|a=1;b=2]] chart into words
+  function txt(s) { return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g, '<$1>').replace(/\[\[bars\|([^|\]]*)\|([^\]]*)\]\]/g, function (m, a, b) { return a + ': ' + b.split(';').map(function (x) { return x.replace('=', ' '); }).join(', ') + '. '; }).replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g, function (m, p, a, b) { return p + '<sup>' + (a || b) + '</sup>'; }).replace(/\n/g, '<br>'); }
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function ans() { return get('a2z-ans', {}) || {}; }
@@ -32,13 +33,13 @@
     function show(q) {
       var n = typeof items === 'function' ? '' : ' of ' + items.length;
       box.innerHTML = '<div class="panel sq"><p class="small muted">Question ' + (i + 1) + n + (q.tag ? ' · ' + esc(q.tag) : '') + '</p><div class="sq-q">' + (q.html ? q.q : txt(q.q)) + '</div>' +
-        '<div class="sq-o">' + q.o.map(function (o, j) { return '<button type="button" class="btn ghost" data-j="' + j + '">' + (q.html ? o : esc(o)) + '</button>'; }).join('') + '</div><div class="sq-f" aria-live="polite"></div></div>';
+        '<div class="sq-o">' + q.o.map(function (o, j) { return '<button type="button" class="btn ghost" data-j="' + j + '">' + (q.html ? o : txt(o)) + '</button>'; }).join('') + '</div><div class="sq-f" aria-live="polite"></div></div>';
       box.querySelectorAll('.sq-o button').forEach(function (b) {
         b.onclick = function () {
           var j = +b.getAttribute('data-j'), ok = j === q.a; if (ok) score++;
           box.querySelectorAll('.sq-o button').forEach(function (x, k) { x.disabled = true; if (k === q.a) x.classList.add('sq-ok'); else if (k === j) x.classList.add('sq-no'); });
           if (opt.onAnswer) opt.onAnswer(q, ok, j);
-          $('.sq-f', box).innerHTML = '<p><b>' + (ok ? '✅ Correct.' : '❌ Not quite. The answer is: ' + (q.html ? q.o[q.a] : esc(q.o[q.a]))) + '</b></p>' + (q.e ? '<p class="small">' + (q.html ? q.e : txt(q.e)) + '</p>' : '') +
+          $('.sq-f', box).innerHTML = '<p><b>' + (ok ? '✅ Correct.' : '❌ Not quite. The answer is: ' + (q.html ? q.o[q.a] : txt(q.o[q.a]))) + '</b></p>' + (q.e ? '<p class="small">' + (q.html ? q.e : txt(q.e)) + '</p>' : '') +
             (!ok && opt.help ? opt.help(q) : '') + '<p class="rq-wrap"><button type="button" class="rq" onclick="a2zRQ(this)">⚑ Report an issue with this question</button></p>' +
             '<div class="btns"><button type="button" class="btn" id="sq-next">' + (opt.nextLabel || 'Next question') + '</button>' + (typeof items === 'function' ? '<button type="button" class="btn ghost" id="sq-stop">Finish</button>' : '') + '</div>';
           i++; var sim = $('#sq-sim', box); if (sim) sim.onclick = function () { show(opt.similar(q)); }; $('#sq-next', box).onclick = next; var st = $('#sq-stop', box); if (st) st.onclick = done; $('#sq-next', box).focus();
@@ -233,8 +234,8 @@
     $('#ws-f').onsubmit = function (ev) {
       ev.preventDefault(); var n = +$('#ws-n').value, g = $('#ws-g').value, t = +$('#pk-t').value, title = $('#ws-title').value.trim();
       (g ? Promise.resolve({ name: G[g][0], L: Array.from({ length: n }, function () { return genItem(g); }) }) : topicQs(t).then(function (L) { return { name: tname(t), L: shuffle(L).slice(0, n) }; })).then(function (W) {
-        var abc = 'abcd', qs = W.L.map(function (q, i) { return '<li><div>' + (q.html ? q.q : txt(q.q)) + '</div><ol class="ws-o" type="a">' + q.o.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol></li>'; }).join('');
-        var key = $('#ws-k').checked ? '<div class="ws-key"><h2>Answer key</h2><ol>' + W.L.map(function (q) { return '<li><b>(' + abc[q.a] + ') ' + esc(q.o[q.a]) + '</b>' + (q.e ? '<br><span class="small">' + txt(q.e) + '</span>' : '') + '</li>'; }).join('') + '</ol></div>' : '';
+        var abc = 'abcd', qs = W.L.map(function (q, i) { return '<li><div>' + (q.html ? q.q : txt(q.q)) + '</div><ol class="ws-o" type="a">' + q.o.map(function (o) { return '<li>' + (q.html ? o : txt(o)) + '</li>'; }).join('') + '</ol></li>'; }).join('');
+        var key = $('#ws-k').checked ? '<div class="ws-key"><h2>Answer key</h2><ol>' + W.L.map(function (q) { return '<li><b>(' + abc[q.a] + ') ' + (q.html ? q.o[q.a] : txt(q.o[q.a])) + '</b>' + (q.e ? '<br><span class="small">' + txt(q.e) + '</span>' : '') + '</li>'; }).join('') + '</ol></div>' : '';
         $('#ws-out').innerHTML = '<div class="ws-sheet"><h1>' + esc(title || W.name + ' worksheet') + '</h1><p class="ws-meta">Topic: ' + esc(W.name) + ' · ' + W.L.length + ' questions · Name: ____________ Class: ______ Date: ________</p><ol class="ws-q">' + qs + '</ol>' + key + '<p class="small muted">Made with A2Z Prep (www.a2zprep.in) · original practice questions</p></div>';
         $('#ws-p').disabled = false; $('#ws-out').scrollIntoView({ behavior: 'smooth' });
       });

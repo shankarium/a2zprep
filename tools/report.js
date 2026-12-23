@@ -4,7 +4,8 @@
   var root = document.getElementById('rep'); if (!root) return;
   var R = null, MIN = 5, LAST = 10, GOAL = 20;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function txt(s) { return esc(s).replace(/\n/g, '<br>'); }
+  // question text: escape everything, then allow a few layout tags and turn a [[bars|title|a=1;b=2]] chart into words
+  function txt(s) { return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g, '<$1>').replace(/\[\[bars\|([^|\]]*)\|([^\]]*)\]\]/g, function (m, a, b) { return a + ': ' + b.split(';').map(function (x) { return x.replace('=', ' '); }).join(', ') + '. '; }).replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g, function (m, p, a, b) { return p + '<sup>' + (a || b) + '</sup>'; }).replace(/\n/g, '<br>'); }
   function ans() { try { return JSON.parse(localStorage.getItem('a2z-ans') || '{}') || {}; } catch (e) { return {}; } }
   function saveAns(a) { try { localStorage.setItem('a2z-ans', JSON.stringify(a)); } catch (e) { } }
   function pc(c, n) { return n ? Math.round(c / n * 100) : 0; }

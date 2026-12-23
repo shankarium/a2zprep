@@ -561,8 +561,8 @@ def samples(k, B):
     n = MORE.get(k) or (3 if len(subs) > 1 else 6)
     pick = [q for x in subs for q in by[x][-n:]]
     if len(pick) < 3: return ''
-    h = ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(B["SUBJ_NAME"].get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {e(q["q"])}</summary><ol type="A">'
-                + ''.join(f'<li>{"<b>" + e(o) + " ✓</b>" if j == q["a"] else e(o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{e(q["m"])}</p></details>' for i, q in enumerate(pick))
+    h = ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(B["SUBJ_NAME"].get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {B["_mhtml"](q["q"])}</summary><ol type="A">'
+                + ''.join(f'<li>{"<b>" + B["_mhtml"](o) + " ✓</b>" if j == q["a"] else B["_mhtml"](o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{B["_mhtml"](q["m"])}</p></details>' for i, q in enumerate(pick))
     return (f'<div class="panel" id="samples"><h2>Try {len(pick)} {e(sh)} level questions</h2><p class="muted" style="margin-top:4px">Written by A2Z Prep on the exam pattern. They are not previous-year questions. Tap a question to see the answer and the method.</p>{h}'
             f'<p class="small" style="margin-top:8px"><a href="{B["prac_url"](k)}">All {B["qcount"](k):,} {e(sh)} practice questions →</a></p></div>')
 
