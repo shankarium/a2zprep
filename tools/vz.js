@@ -24,7 +24,7 @@
     var hi = root.getAttribute('data-hi'), lang = hi && get('a2z-vz-lang', 'en') === 'hi' ? 'hi' : 'en', T = TX[lang], memo = {};
     var goT = root.querySelector('.vz-go span'), nv = root.querySelector('.vz-nv');
     function setLang(x, keep) {
-      lang = x; T = TX[x]; if (keep) set('a2z-vz-lang', x); goT.textContent = T.play;
+      lang = x; T = TX[x]; if (keep) { set('a2z-vz-lang', x); document.dispatchEvent(new CustomEvent('a2z-vz-lang', { detail: x })) } goT.textContent = T.play;
       root.querySelectorAll('[data-lg]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lg') === x ? 'true' : 'false') });
       if (nv) { var v = synth ? synth.getVoices() : []; nv.hidden = !(x === 'hi' && v.length && !v.some(function (y) { return /^hi/i.test(y.lang) })) }
     }
@@ -50,6 +50,7 @@
       });
     });
     setLang(lang);
+    if (hi) document.addEventListener('a2z-vz-lang', function (e) { if (!D && lang !== e.detail) setLang(e.detail) });   // one choice for every lesson on the page
     if (hi && synth && synth.addEventListener) synth.addEventListener('voiceschanged', function () { setLang(lang) });
     function show(n) {
       clearTimeout(tm); if (synth) synth.cancel(); sayId++; i = n; k = 0; var s = D[i];
@@ -72,7 +73,7 @@
       clearTimeout(tm);
       if (!mute && synth) {
         try {
-          synth.cancel(); var u = new SpeechSynthesisUtterance(lang === 'hi' ? spokenHi(t) : spoken(t)), v = voice(t); if (v) u.voice = v; if (lang === 'hi' && !v) v = synth.getVoices().filter(function (x) { return /^hi/i.test(x.lang) })[0] || null, v && (u.voice = v); u.lang = v ? v.lang : lang === 'hi' ? 'hi-IN' : /[\u0900-\u097F]/.test(t) ? 'hi-IN' : 'en-IN'; u.rate = rate; u.onend = fin;
+          synth.cancel(); var x = lang === 'hi' ? spokenHi(t) : spoken(t), u = new SpeechSynthesisUtterance(x), v = voice(x); if (v) u.voice = v; if (lang === 'hi' && !v) v = synth.getVoices().filter(function (x) { return /^hi/i.test(x.lang) })[0] || null, v && (u.voice = v); u.lang = v ? v.lang : lang === 'hi' ? 'hi-IN' : /[\u0900-\u097F]/.test(x) ? 'hi-IN' : 'en-IN'; u.rate = rate; u.onend = fin;
           u.onerror = function (e) { if (id === sayId && e.error !== 'canceled' && e.error !== 'interrupted') tm = setTimeout(fin, ms) };
           synth.speak(u); tm = setTimeout(fin, ms * 1.9 + 3000); return;
         } catch (e) {}

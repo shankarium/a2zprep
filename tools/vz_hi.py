@@ -46,6 +46,22 @@ def english(want):
     return out
 
 
+def memory(skip=()):
+    """Lines of two or more words already translated in another lesson: they need not be typed again."""
+    M = {}
+    for f in sorted(glob.glob(os.path.join(DIR, '*.json'))):
+        if os.path.basename(f)[:-5] not in skip: M.update({a: b for a, b in json.load(open(f, encoding='utf-8')).items() if len(a.split()) > 1})
+    return M
+
+
+def todo(E, order):
+    """Per lesson, the lines that must be typed: not in memory and not in an earlier lesson of the same batch."""
+    M = set(memory(E)); out = {}
+    for i in order:
+        out[i] = [x for x in E[i] if x not in M]; M |= {x for x in E[i] if len(x.split()) > 1}
+    return out
+
+
 def load(LS):
     """{id: Hindi lesson} for every lesson whose translation is complete."""
     H = {os.path.basename(f)[:-5]: json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(DIR, '*.json'))}; out = {}; late = []
@@ -70,13 +86,19 @@ def load(LS):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'list':
-        for i, v in english(sys.argv[2:]).items(): print('##', i, len(v)); print('\n'.join(v))
+        E = english(sys.argv[2:])
+        for i, v in todo(E, sys.argv[2:]).items(): print('##', i); print('\n'.join(v))
     else:
         T = {b.split('\n', 1)[0].strip(): [x.strip() for x in b.split('\n')[1:] if x.strip()] for b in open(sys.argv[2], encoding='utf-8').read().split('## ')[1:]}
-        E = english(T); os.makedirs(DIR, exist_ok=True)
+        E = english(T); os.makedirs(DIR, exist_ok=True); M = memory(T); N = todo(E, list(T)); bad = 0
         for i, h in T.items():
-            v = E[i]; assert len(v) == len(h), (i, 'English', len(v), 'Hindi', len(h), [f'{a} = {b}' for a, b in zip(v, h)][-12:])
+            v = N[i]
+            if len(v) != len(h):
+                bad += 1; print('OUT OF STEP', i, 'English', len(v), 'Hindi', len(h))
+                num = lambda x: sorted(re.findall(r'\d+', x)); k = next((k for k, (a, b) in enumerate(zip(v, h)) if num(a) != num(b)), min(len(v), len(h)) - 1)
+                print('\n'.join(f'   {a} = {b}' for a, b in list(zip(v, h))[max(0, k - 5):k + 2])); continue
             for a, b in zip(v, h):   # numbers must be the same in both
                 if b != '=' and sorted(re.findall(r'\d+', a)) != sorted(re.findall(r'\d+', b)): print('numbers differ:', i, '|', a, '|', b)
-            json.dump({a: a if b == '=' else b for a, b in zip(v, h)}, open(os.path.join(DIR, i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        print('saved', len(T))
+            D = {a: a if b == '=' else b for a, b in zip(v, h)}; M.update({a: b for a, b in D.items() if len(a.split()) > 1})
+            json.dump({x: D.get(x) or M[x] for x in E[i]}, open(os.path.join(DIR, i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print('saved', len(T) - bad, 'out of step', bad)
