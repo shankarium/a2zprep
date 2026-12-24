@@ -2,6 +2,8 @@
 import kit
 A6, A9, S9, SS, I6 = 'sainik-school-class-6-mathematics/aissee-class-6-maths-', 'sainik-school-class-9-mathematics/aissee-class-9-maths-', 'sainik-school-class-9-science/aissee-class-9-science-', 'sainik-school-class-9-social-science-english-intelligence/aissee-class-9-', 'sainik-school-class-6-intelligence-english-gk/aissee-class-6-'
 CP, CM, GA, CT = 'cuet-pg-general-paper-coqp11/cuet-pg-general-', 'cuet-pg-management-coqp12/cuet-pg-management-', 'gate-general-aptitude/gate-ga-', 'cat-quant-dilr-varc-topic-notes/cat-'
+CD, FP, JX = 'ca-foundation-business-economics-detailed-notes/', 'ca-foundation-past-papers-2027/ca-foundation-', 'jee-main-past-papers-2027/jee-main-'
+AT, A12, B12 = 'accounting-auditing-taxation/', 'accountancy-class-12/', 'business-studies-class-12/'
 MORE = {
  'reasoning--reasoning-summary-of-rules': ['ese-general-studies-engineering-aptitude/engineering-aptitude-and-analytical-ability'],
  'general-hindi--sandhi': ['sanskrit-ctet-uptet-reet/sanskrit-sandhi-and-samasa'],
@@ -66,8 +68,43 @@ MORE = {
  'physics-optics-modern-electronics--semiconductor-electronics': ['gate-electronics-communication/gate-ec-electronic-devices'],
  'maths-algebra--sequences-and-series-ap-gp-means-and-special-sums': ['iit-jam-mathematics/sequences-and-series-of-real-numbers', 'cuet-pg-mathematics-scqp19/cuet-pg-maths-sequences-series-and-topology-of-r'],
  'gate-computer-science-it--gate-cs-digital-logic': [],
+ 'ca-foundation-business-economics--theory-of-demand-and-supply': [CD + 'theory-of-demand-and-supply', FP + 'business-economics-micro-core-demand-cost-and-markets'],
+ 'ca-foundation-business-economics--theory-of-production-and-cost': [CD + 'theory-of-production-and-cost'],
+ 'ca-foundation-business-economics--price-determination-in-different-markets': [CD + 'price-determination-in-different-markets'],
+ 'ca-foundation-business-economics--business-cycles': [CD + 'business-cycles'],
+ 'ca-foundation-business-economics--international-trade': [CD + 'international-trade'],
+ 'mathematics--simple-and-compound-interest': [FP + 'mathematics-of-finance-the-14-mark-block'],
+ 'maths-algebra--permutations-and-combinations-counting-methods': [FP + 'algebra-counting-sets-and-calculus-for-4-mark-blocks', JX + 'algebra-that-repeats'],
+ 'reasoning--direction-sense': [FP + 'logical-reasoning-twenty-marks-to-bank'],
+ 'maths-trigonometry-statistics-probability--probability-conditional-bayes-and-binomial': [FP + 'probability-distributions-correlation-and-index-numbers'],
+ 'physics-optics-modern-electronics--wave-optics': [JX + 'ray-and-wave-optics-problems-that-repeat'],
+ 'physics-optics-modern-electronics--experimental-skills': [JX + 'units-errors-experiments-and-modern-physics'],
+ 'physics-mechanics--centre-of-mass-and-rotational-motion': [JX + 'rotation-fluids-capacitors-and-circuits'],
+ 'chemistry-physical-2--solutions-and-colligative-properties': [JX + 'physical-chemistry-numericals'],
+ 'chemistry-inorganic--coordination-compounds': [JX + 'coordination-compounds-periodicity-and-organic-reasoning'],
+ 'maths-calculus--definite-integration-and-area': [JX + 'calculus-vectors-and-3d-geometry'],
+ 'ca-foundation-accounting--accounting-process': [AT + 'journal-ledger-and-trial-balance'],
+ 'ca-foundation-accounting--depreciation-and-amortisation': [AT + 'depreciation-provisions-and-reserves'],
+ 'ca-foundation-accounting--bank-reconciliation-statement': [AT + 'bank-reconciliation-statement'],
+ 'ca-foundation-accounting--partnership-and-llp-accounts': [A12 + 'partnership-fundamentals-deed-capital-accounts-and-profit-distribution'],
+ 'ca-intermediate-p4--cost-concepts-classification-and-the-cost-sheet': [AT + 'basics-of-cost-accounting'],
+ 'ca-intermediate-p5--nature-objective-and-scope-of-audit': [AT + 'auditing-principles-and-procedures'],
+ 'ca-intermediate-p6a--financial-analysis-and-ratio-analysis': [A12 + 'analysis-of-financial-statements-and-accounting-ratios'],
+ 'cs-executive-p4--debentures-issue-interest-and-redemption': [A12 + 'issue-and-redemption-of-debentures'],
+ 'ca-intermediate-p6a--scope-and-objectives-of-financial-management': [B12 + 'financial-management-decisions-planning-and-capital-structure'],
+ 'cs-executive-p6--consumer-protection-legal-metrology-and-real-estate-regulation': [B12 + 'consumer-protection'],
+}
+MORE2 = {   # one lesson, several broad topics
+ 'economics-macroeconomics-indian-economic-development--national-income-accounting-circular-flow-gdp-and-methods': [CD + 'determination-of-national-income', FP + 'business-economics-macro-income-money-budget-trade-and-india'],
+ 'economy--government-finance-and-taxes': [CD + 'public-finance'],
+ 'economy--money-and-banking': [CD + 'money-market', AT + 'banking-and-digital-payments'],
+ 'ca-intermediate-p3b--gst-structure-in-india-cgst-sgst-igst-utgst-and-the-gst-council': [AT + 'gst-and-income-tax-basics'],
+ 'cs-executive-p5--structure-of-the-indian-capital-market-and-its-instruments': [B12 + 'financial-markets-money-market-capital-market-and-sebi'],
+ 'mathematics--elementary-statistics': [FP + 'statistics-scoring-core-data-sampling-averages-and-dispersion'],
+ 'mathematics--geometry': ['advanced-mathematics/circles-chords-tangents-and-angles'],
+ 'ca-intermediate-p6b--analysing-the-external-environment-with-pestle-and-porter-s-five-forces': [B12 + 'business-environment'],
 }
 _by = {l['id']: l for l in kit.LESSONS}
-for k, v in MORE.items():
+for k, v in [*MORE.items(), *MORE2.items()]:
     if k not in _by: continue   # when one file is drawn alone; the full list is checked in vz_build.load()
     _by[k]['also'] += [f'/study/{u}/' for u in v]
