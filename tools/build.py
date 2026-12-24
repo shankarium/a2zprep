@@ -635,6 +635,9 @@ def place_stbar(body):
     return body[:j] + bar + body[j:]
 
 
+_TITLE_TAILS = (' (Free, Timed)', ' (मुफ़्त, टाइम्ड)', ' with Answers')
+
+
 def fit_title(t, n=70):
     """Search results cut titles at about 60 characters: drop the middle parts, then the brand, then end at a natural break."""
     if len(t) <= n:
@@ -648,6 +651,16 @@ def fit_title(t, n=70):
         return core + brand
     if len(core) <= n:
         return core
+    for tail in _TITLE_TAILS:  # keep what tells a timed mock test from the same paper with answers
+        if core.endswith(tail) and len(core) > len(tail) + 20:
+            head = core[:-len(tail)]
+            while len(head + tail) > n and re.search(r' \([^()]*\)', head):  # drop '(2026 Pattern)', then the longest bracketed part
+                m = max(re.finditer(r' \([^()]*\)', head), key=lambda x: (bool(re.search(r'\d{4}|Pattern', x.group(0))), len(x.group(0))))
+                head = head[:m.start()] + head[m.end():]
+            if len(head + tail) <= n:
+                return head + tail
+            if len(head) <= n:  # better no tail than half of one, e.g. '... (Free'
+                return head
     cuts = [m.start() for m in re.finditer(r': |, | \(| – | and ', core) if 35 <= m.start() <= n]
     cut = core[:max(cuts)] if cuts else core[:n + 1].rsplit(' ', 1)[0]
     cut = re.sub(r'\s+(and|or|the|of|in|to|for|with|a|an|&)$', '', cut.rstrip(',;:–-( '), flags=re.I).rstrip(',;:–-( ')
