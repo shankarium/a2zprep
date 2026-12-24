@@ -3,7 +3,7 @@ Each lesson sits at the top of its study topic. Exam study pages and /visual-les
 page cannot be found stops the build, so lessons can never vanish quietly again."""
 import os, json, re, hashlib, importlib.util, sys, glob, html
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'vz'))
-import kit
+import kit, vz_hi
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -29,16 +29,23 @@ def _stage(s): return f'<p class="vz-t">{e(s["t"])}</p><svg viewBox="0 0 360 {s[
 
 
 def panel(l, nxt=None, prac=''):
+    hd = hs = ''
+    if l.get('hi'):   # Hindi pictures, captions and voice for the same lesson
+        d = json.dumps(l['hi']['scenes'], ensure_ascii=False, separators=(',', ':')); l['hijson'] = d
+        hd = f' data-hi="/assets/vz/{l["id"]}.hi.json?v={hashlib.md5(d.encode()).hexdigest()[:8]}"'
+        hs = '<div class="vz-lg" role="group" aria-label="Language"><button type="button" data-lg="en" aria-pressed="true">English</button><button type="button" data-lg="hi" lang="hi" aria-pressed="false">हिंदी</button></div>'
     pics = [s for s in l['scenes'] if 'svg' in s]; words = sum(len(x.split()) for s in l['scenes'] for x in (s.get('say') or [s['q'], s['why']]))
     mins = max(1, round(words / 135)); d = json.dumps(l['scenes'], ensure_ascii=False, separators=(',', ':')); l['json'] = d
     v = hashlib.md5(d.encode()).hexdigest()[:8]; poster = l.get('poster') or max(pics[:3], key=lambda s: len(s['svg']))
     txt = ''.join(f'<h4>{e(s["t"])}</h4><p>{e(" ".join(s["say"]))}</p>' for s in pics)
     nx = f' data-next="{e(nxt["url"])}#see" data-nextt="{e(nxt["title"])}"' if nxt else ''
-    return (f'<div class="vz" id="see" data-vz="{l["id"]}" data-src="/assets/vz/{l["id"]}.json?v={v}"{nx}{f" data-prac={chr(34)}{e(prac)}{chr(34)}" if prac else ""}>'
-            f'<div class="vz-h"><b>🎬 See it in pictures</b><span>{len(pics)} pictures · {mins} min · with voice</span></div><div class="vz-seg" hidden></div>'
+    return (f'<div class="vz" id="see" data-vz="{l["id"]}" data-src="/assets/vz/{l["id"]}.json?v={v}"{hd}{nx}{f" data-prac={chr(34)}{e(prac)}{chr(34)}" if prac else ""}>'
+            f'<div class="vz-h"><b>🎬 See it in pictures</b><span>{len(pics)} pictures · {mins} min · with voice</span>{hs}</div><div class="vz-seg" hidden></div>'
             f'<div class="vz-st">{_stage(poster)}<button type="button" class="vz-go"><i aria-hidden="true">▶</i><span>Play this lesson</span></button></div>'
             f'<p class="vz-cap" aria-live="polite" hidden></p><div class="vz-ctl" hidden><button type="button" data-v="mute"></button><button type="button" data-v="prev">◂<span class="vh">Back</span></button>'
             f'<button type="button" data-v="play">▶<span class="vh">Play</span></button><button type="button" data-v="next">▸<span class="vh">Next</span></button><button type="button" data-v="rate"></button></div>'
+            + ('<p class="vz-nv" lang="hi" hidden>इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन की सेटिंग में “Text-to-speech” खोलकर हिंदी जोड़ लीजिए। तब तक पंक्तियाँ पढ़ते रहिए।</p>' if hs else '') +
+            f''
             f'<details class="vz-txt"><summary>Read this lesson as text</summary>{txt}</details></div>'), len(pics), mins
 
 
@@ -52,8 +59,9 @@ def target(G, l):
 
 
 def build(G):
-    root = G['ROOT']; LS = load(); out = os.path.join(root, 'assets', 'vz'); os.makedirs(out, exist_ok=True)
+    root = G['ROOT']; LS = load(); HI = vz_hi.load(LS); out = os.path.join(root, 'assets', 'vz'); os.makedirs(out, exist_ok=True)
     js = open(os.path.join(HERE, 'vz.js'), encoding='utf-8').read(); open(os.path.join(root, 'assets', 'vz.js'), 'w', encoding='utf-8').write(js); V = hashlib.md5(js.encode()).hexdigest()[:8]
+    for l in LS: l['hi'] = HI.get(l['id'])
     # where each lesson goes: its own topic first, then the other topics that share it
     P = [dict(l=l, url=u, first=n == 0) for l in LS for n, u in enumerate([l['url']] + l['also'])]
     seen = {}
@@ -75,15 +83,16 @@ def build(G):
             j = h.index('</h1>', h.index('<article')) + 5; m = re.match(r'\s*<p class="updated">.*?</p>', h[j:], re.S); j += m.end() if m else 0; h = h[:j] + box + h[j:]
         if '/assets/vz.js' not in h: h = h.replace('</body>', f'<script src="/assets/vz.js?v={V}" defer></script></body>', 1)
         open(p['f'], 'w', encoding='utf-8').write(h); open(os.path.join(out, l['id'] + '.json'), 'w', encoding='utf-8').write(l['json']); keep.add(l['id'] + '.json')
+        if l['hi']: open(os.path.join(out, l['id'] + '.hi.json'), 'w', encoding='utf-8').write(l['hijson']); keep.add(l['id'] + '.hi.json')
     for f in os.listdir(out):
         if f not in keep: os.remove(os.path.join(out, f))
     chk = sum(open(f, encoding='utf-8').read().count('class="vz" id=') for f in {p['f'] for p in P})
     assert chk == len(P), ('visual lessons missing from pages', chk, len(P))
     count = exam_panels(G, byurl); hub(G, LS, byurl); links(G, LS, count)
-    print('visual lessons:', len(LS), 'on', chk, 'topics; pictures:', sum(l['n'] for l in LS), '; per study book:', count)
+    print('visual lessons:', len(LS), 'of them in Hindi too:', len(HI), '|', 'on', chk, 'topics; pictures:', sum(l['n'] for l in LS), '; per study book:', count)
 
 
-def card(p): l = p['l']; return f'<li><a href="{e(p["at"])}"><i aria-hidden="true">▶</i><span><b>{e(l["title"])}</b><small>{l["n"]} pictures · {l["min"]} min</small></span></a></li>'
+def card(p): l = p['l']; return f'<li><a href="{e(p["at"])}"><i aria-hidden="true">▶</i><span><b>{e(l["title"])}</b><small>{l["n"]} pictures · {l["min"]} min{" · English, हिंदी" if l.get("hi") else ""}</small></span></a></li>'
 
 
 def exam_panels(G, byurl):

@@ -33,9 +33,13 @@ def fit(s, size, mw, lines=1, bold=True, mn=10):
         z -= .5
     ERRS.append(f'text does not fit: "{s}" in {mw:.0f}px x {lines} line(s)')   # stops the build (vz_build.load)
     return wrap(s, mn, mw, bold), mn
+TR = None   # set by vz_hi.py while a lesson is drawn in Hindi: English label -> Hindi label
+class Done(str): pass   # already translated and wrapped
+def tr(s): return TR(str(s)) if TR and s not in ('', None) and not isinstance(s, Done) else s
 def tx(x, y, s, size=14, c=INK, b=True, a='middle', mw=None, lines=1, lh=1.2, mid=True, op=None):
     """Text block; y is the centre of the block (mid) or the first baseline."""
     if s == '' or s is None: return ''
+    s = tr(s)
     L, z = fit(s, size, mw, lines, b) if mw else ([str(s)], size)
     y0 = y - (len(L) - 1) * z * lh / 2 + z * .35 if mid else y
     return ''.join(f'<text x="{n(x)}" y="{n(y0 + i * z * lh)}" font-size="{n(z)}" font-weight="{700 if b else 500}" text-anchor="{a}" fill="{c}"{f" opacity=\"{op}\"" if op else ""}>{esc(l)}</text>' for i, l in enumerate(L))
@@ -146,7 +150,7 @@ def hub(t, centre, items, intro=None):
     """Mind map: (emoji, label, say) around a centre."""
     o = 1 if intro else 0; N = len(items); big = N > 6; cx, cy = 180, 160 if big else 148; rx, ry, bw = (130, 124, 88) if big else (124, 106, 104); s = ''
     for i, (e, a, _) in enumerate(items):
-        q = math.radians(-90 + 360 * i / N); x, y = cx + rx * math.cos(q), cy + ry * math.sin(q); c = CYC[i % 8]
+        a = tr(a); q = math.radians(-90 + 360 * i / N); x, y = cx + rx * math.cos(q), cy + ry * math.sin(q); c = CYC[i % 8]
         s += g(i + o, L(cx, cy, x, y, mix(c, .4), 3, draw=True) + R(x - bw / 2, y - 25, bw, 50, WH, 14, c, 2) + em(x, y - 10, e, 18) + tx(x, y + 12, a, 11.5, INK, True, 'middle', bw - 8, 1 if width(a, 10.5) < bw - 8 else 2, 1.02), 'pop')
     return scene(t, ([intro] if intro else []) + [i[2] for i in items], s + C(cx, cy, 36, INK) + tx(cx, cy, centre, 13.5, WH, True, 'middle', 62, 3, 1.1), 322 if big else 296)
 def formula(t, big, parts, intro=None, note=None):
@@ -158,7 +162,7 @@ def formula(t, big, parts, intro=None, note=None):
     return scene(t, [intro or big] + [p[2] for p in parts], s, y + 6)
 def board(t, problem, lines, ans=None):
     """Worked example on a chalk board: problem = (shown, say), lines = (shown, say). The last line is the answer."""
-    P_ = wrap(problem[0], 14.5, 306); top = 26 + 18 * len(P_); st = 36; h = top + st * len(lines) + 20
+    P_ = [Done(x) for x in wrap(tr(problem[0]), 14.5, 306)]; top = 26 + 18 * len(P_); st = 36; h = top + st * len(lines) + 20
     s = R(8, 8, 344, h - 16, '#173f35', 14, '#8d5524', 5) + ''.join(tx(26, 32 + 18 * i, l, 14.5, '#ffe08a', True, 'start') for i, l in enumerate(P_))
     for i, (a, _) in enumerate(lines):
         y = top + 24 + st * i; last = i == len(lines) - 1
@@ -253,9 +257,10 @@ def india(t, say, states=(), pts=(), lines=(), h=330, extra='', box=None):
         if nm not in _GEO: raise Err('no state ' + nm)
         s += g(k, f'<path d="{shape(_GEO[nm])}" fill="{c}" stroke="#fff" stroke-width="1"/>', 'fade')
     for pl, c, k, lab, at in lines:
+        lab = tr(lab)
         s += g(k, P('M' + 'L'.join(f'{n(X(a))} {n(Y(b))}' for a, b in pl), c, 3) + (R(X(at[0]) - width(lab, 11.5) / 2 - 4, Y(at[1]) - 8, width(lab, 11.5) + 8, 16, WH, 5, op=.88) + tx(X(at[0]), Y(at[1]), lab, 11.5, c, True) if lab else ''), 'fade')
     for p in pts:
-        a, b, lab, k = p[:4]; sd = p[4] if len(p) > 4 else 'r'; w = width(lab, 11.5); x, y = X(a), Y(b)
+        a, b, lab, k = p[:4]; lab = tr(lab); sd = p[4] if len(p) > 4 else 'r'; w = width(lab, 11.5); x, y = X(a), Y(b)
         lx = x + 9 if sd == 'r' else x - 9 - w if sd == 'l' else x - w / 2; ly = y if sd in 'rl' else y - 15 if sd == 't' else y + 15
         lx = max(5, min(355 - w, lx))
         s += g(k, C(x, y, 5, RD, WH, 2) + R(lx - 3, ly - 8, w + 6, 16, WH, 5, op=.88) + tx(lx, ly, lab, 11.5, INK, True, 'start'))
