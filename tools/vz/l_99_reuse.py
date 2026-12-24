@@ -177,7 +177,260 @@ MORE3 = {   # CMA Inter, JAIIB/CAIIB, UGC NET Paper 1, NORCET: topics already ex
  'upsc-environment-climate-pollution-conventions--environmental-laws-bodies-and-assessment': [U2 + 'environmental-laws-and-international-agreements'],
  'reasoning--coding-and-decoding': ['aiims-norcet-nursing/norcet-general-knowledge-and-aptitude'],
 }
+# 24 Dec 2026, second batch: lessons that also explain the main idea of topics in other study books.  topic -> lesson
+def _m(pre, txt):
+    for ln in txt.strip().splitlines():
+        t, i = ln.split(' < ')
+        MORE4.setdefault(i.strip(), []).append(pre + t.strip())
+MORE4 = {}
+_m('nda-algebra/', """
+sets-relations-and-functions < maths-algebra--sets-relations-and-functions-types-and-counting
+complex-numbers < maths-algebra--complex-numbers-polar-form-roots-of-unity-and-loci
+quadratic-equations < maths-algebra--quadratic-equations-roots-signs-and-location
+sequences-and-series < maths-algebra--sequences-and-series-ap-gp-means-and-special-sums
+permutations-and-combinations < maths-algebra--permutations-and-combinations-counting-methods
+binomial-theorem < maths-algebra--binomial-theorem-general-term-coefficients-and-remainders
+logarithms < maths-algebra--logarithms-and-mathematical-induction-basics""")
+_m('nda-matrices-trigonometry/', """
+matrices < maths-algebra--matrices-and-determinants
+determinants < maths-algebra--matrices-and-determinants
+trigonometric-ratios-identities-and-equations < maths-trigonometry-statistics-probability--trigonometric-equations-and-inverse-trigonometric-functions
+inverse-trigonometric-functions < maths-trigonometry-statistics-probability--trigonometric-equations-and-inverse-trigonometric-functions""")
+_m('nda-coordinate-geometry-vectors/', """
+coordinate-geometry-points-and-straight-lines < maths-coordinate-geometry-vectors-3d--points-and-straight-lines
+circles-and-conic-sections < maths-coordinate-geometry-vectors-3d--conic-sections-parabola-ellipse-and-hyperbola
+vector-algebra < maths-coordinate-geometry-vectors-3d--vector-algebra-products-and-applications""")
+_m('nda-calculus/', """
+limits-and-continuity < maths-calculus--limits
+differentiation < maths-calculus--differentiation-rules-and-methods
+applications-of-derivatives < maths-calculus--applications-of-derivatives-tangents-monotonicity-and-extrema
+definite-integrals-and-area < maths-calculus--definite-integration-and-area
+differential-equations < maths-calculus--differential-equations-forming-and-solving""")
+_m('nda-statistics-probability/', """
+statistics-measures-of-central-tendency < mathematics--elementary-statistics
+probability < maths-trigonometry-statistics-probability--probability-conditional-bayes-and-binomial
+random-variables-and-the-binomial-distribution < maths-trigonometry-statistics-probability--probability-conditional-bayes-and-binomial""")
+_m('ssc-cgl-statistics-paper-2/', """
+measures-of-central-tendency < mathematics--elementary-statistics
+probability-theory < maths-trigonometry-statistics-probability--probability-conditional-bayes-and-binomial
+random-variables-and-probability-distributions < maths-trigonometry-statistics-probability--probability-conditional-bayes-and-binomial""")
+_m('ssc-cgl-finance-economics-paper-3/', """
+fundamentals-of-accounting-and-double-entry-bookkeeping < ca-foundation-accounting--theoretical-framework
+journal-ledger-trial-balance-and-errors < ca-foundation-accounting--accounting-process
+final-accounts-depreciation-and-inventory < ca-foundation-accounting--preparation-of-final-accounts-of-sole-proprietors
+accounts-of-non-profit-organisations-and-partnership-basics < ca-foundation-accounting--financial-statements-of-not-for-profit-organisations
+microeconomics-demand-supply-production-and-markets < ca-foundation-business-economics--theory-of-demand-and-supply
+indian-economy-structure-national-income-and-development < economics-macroeconomics-indian-economic-development--national-income-accounting-circular-flow-gdp-and-methods
+money-banking-budget-and-fiscal-responsibility < economy--money-and-banking""")
+_m('commerce-accountancy-costing-company-law/', """
+accounting-principles-standards-and-final-accounts < ca-foundation-accounting--preparation-of-final-accounts-of-sole-proprietors
+ratio-analysis-and-cash-flow-statements < ca-intermediate-p6a--financial-analysis-and-ratio-analysis
+cost-accounting-elements-methods-and-marginal-costing < ca-intermediate-p4--marginal-costing-and-cost-volume-profit-analysis
+companies-act-2013-incorporation-directors-and-meetings < ca-foundation-business-laws--the-companies-act-2013
+securities-market-law-and-sebi-s-powers < cs-executive-p5--sebi-securities-appellate-tribunal-and-investor-grievance-redressal
+microeconomics-demand-supply-and-market-structures < ca-foundation-business-economics--price-determination-in-different-markets""")
+_m('finance-and-management/', """
+financial-system-markets-instruments-and-regulators < jaiib-paper-1-indian-economy-financial-system--jaiib-paper-1-module-c-indian-financial-architecture
+corporate-finance-time-value-capital-budgeting-and-cost-of-capital < ca-intermediate-p6a--capital-budgeting-and-investment-appraisal-techniques
+risk-management-derivatives-and-basel-norms < caiib-paper-2-bank-financial-management--caiib-paper-2-module-b-risk-management
+financial-inclusion-fintech-and-digital-payments < banking-awareness-system-rbi--payment-systems-and-digital-banking
+management-functions-planning-and-organisation < business-studies-class-12--nature-and-significance-of-management
+leadership-motivation-and-communication < business-studies-class-12--directing-supervision-motivation-leadership-and-communication
+human-resource-management-and-corporate-governance < caiib-paper-1-advanced-bank-management--caiib-paper-1-module-b-human-resource-management""")
+_m('insurance-and-financial-market-awareness/', """
+insurance-basics-principles-risk-and-types-of-insurance < banking-awareness-inclusion-markets--insurance-and-pensions
+financial-markets-stock-exchanges-sebi-and-mutual-funds < cs-executive-p5--structure-of-the-indian-capital-market-and-its-instruments""")
+_m('economic-and-social-issues/', """
+growth-development-and-measuring-the-economy < economics-macroeconomics-indian-economic-development--national-income-accounting-circular-flow-gdp-and-methods
+indian-economy-planning-reforms-and-niti-aayog < economy--planning-and-reforms
+inflation-monetary-policy-and-fiscal-policy < upsc-economy-macro-money-public-finance--monetary-policy-and-inflation
+globalisation-trade-and-the-balance-of-payments < upsc-economy-macro-money-public-finance--external-sector
+poverty-unemployment-and-inclusive-growth < upsc-economy-economic-social-development--poverty-inequality-and-inclusion
+social-structure-demographics-and-social-justice < upsc-geography-world-economic-social--indian-society-diversity-and-social-issues
+social-sectors-education-health-and-welfare-schemes < upsc-economy-economic-social-development--social-sector-initiatives""")
+_m('agriculture-and-rural-development/', """
+rural-development-institutions-panchayati-raj-and-schemes < polity--local-government
+climate-environment-and-sustainable-agriculture < upsc-environment-ecology-biodiversity--agriculture-forests-and-environment""")
+_m('cuet-pg-commerce-coqp08/', """
+cuet-pg-commerce-management-and-business-organisation < business-studies-class-12--principles-of-management-fayol-and-taylor
+cuet-pg-commerce-marketing-selling-and-advertising < business-studies-class-12--marketing-management-and-the-marketing-mix""")
+_m('accountancy-class-12/', """
+dissolution-of-a-partnership-firm < cma-intermediate-p6--dissolution-amalgamation-and-conversion-of-partnership-firms""")
+_m('hindi-literature-teaching/', """
+s5 < hindi-ras-chhand-alankar-sahitya--ras-nau-ras-aur-sthayi-bhav""")
+_m('rrb-je-electrical-engineering/', """
+rrb-je-electrical-circuit-laws-and-network-theorems < gate-electrical-engineering--gate-ee-electric-circuits
+rrb-je-electrical-ac-fundamentals-resonance-and-three-phase-circuits < physics-electricity-magnetism--alternating-current-and-transformers
+rrb-je-electrical-magnetic-circuits-and-electromagnetic-induction < physics-electricity-magnetism--electromagnetic-induction
+rrb-je-electrical-transformer-principles-tests-and-efficiency < gate-electrical-engineering--gate-ee-electrical-machines
+rrb-je-electrical-power-generation-and-transmission-lines < electrical-basics-power-company-exams--power-company-basics-generation
+rrb-je-electrical-distribution-systems-switchgear-and-protection < gate-electrical-engineering--gate-ee-power-systems""")
+_m('rrb-je-electronics-engineering/', """
+rrb-je-electronics-semiconductor-diodes-bjts-and-fets < physics-optics-modern-electronics--semiconductor-electronics
+rrb-je-electronics-number-systems-codes-and-boolean-algebra < gate-computer-science-it--gate-cs-digital-logic
+rrb-je-electronics-network-theory-and-signals-and-systems-basics < gate-electrical-engineering--gate-ee-signals-and-systems""")
+_m('rrb-je-mechanical-engineering/', """
+rrb-je-mechanical-strength-of-materials-formulas < gate-mechanical-engineering--gate-me-mechanics-of-materials
+rrb-je-mechanical-thermodynamics-laws-and-gas-power-cycles < physics-matter-heat-waves--thermodynamics
+rrb-je-mechanical-fluid-mechanics-pumps-and-hydraulic-turbines < gate-mechanical-engineering--gate-me-fluid-mechanics
+rrb-je-mechanical-theory-of-machines-gears-belts-governors-flywheels-and-cams < gate-mechanical-engineering--gate-me-theory-of-machines
+rrb-je-mechanical-machine-design-engineering-materials-and-heat-treatment < ese-general-studies-engineering-aptitude--basics-of-material-science-and-engineering""")
+_m('rrb-je-civil-engineering/', """
+rrb-je-civil-surveying-chain-compass-levelling-theodolite-and-contours < gate-civil-engineering--gate-ce-surveying-and-geomatics
+rrb-je-civil-soil-mechanics-index-properties-compaction-consolidation-shear-and-bearing-capacity < gate-civil-engineering--gate-ce-soil-mechanics
+rrb-je-civil-fluid-mechanics-and-hydraulics < gate-mechanical-engineering--gate-me-fluid-mechanics
+rrb-je-civil-strength-of-materials-and-structural-analysis < gate-mechanical-engineering--gate-me-mechanics-of-materials
+rrb-je-civil-rcc-limit-state-design-is-456-and-steel-structures-is-800 < gate-civil-engineering--gate-ce-concrete-structures
+rrb-je-civil-railway-track-and-highway-engineering < gate-civil-engineering--gate-ce-transportation-engineering
+rrb-je-civil-water-supply-sanitation-and-estimating-basics < gate-civil-engineering--gate-ce-environmental-engineering""")
+_m('rrb-je-computer-science-it/', """
+rrb-je-computer-science-computer-fundamentals-pc-hardware-and-peripherals < computer-knowledge--computer-organisation
+rrb-je-computer-science-operating-system-processes-scheduling-and-deadlocks < gate-computer-science-it--gate-cs-operating-system
+rrb-je-computer-science-dbms-concepts-er-model-and-normalisation < gate-computer-science-it--gate-cs-databases
+rrb-je-computer-science-data-structures < gate-computer-science-it--gate-cs-programming-and-data-structures
+rrb-je-computer-science-algorithms-sorting-and-complexity < gate-computer-science-it--gate-cs-algorithms
+rrb-je-computer-science-computer-networks-and-ip-addressing < gate-computer-science-it--gate-cs-computer-networks
+rrb-je-computer-science-information-security-basics < computer-knowledge--networking-and-cyber-security""")
+_m('rrb-je-chemical-metallurgical/', """
+rrb-je-chemical-and-metallurgical-atomic-structure-periodic-table-and-chemical-bonding < chemistry-physical-1--chemical-bonding-and-molecular-structure
+rrb-je-chemical-and-metallurgical-mole-concept-gas-laws-and-solutions < chemistry-physical-1--some-basic-concepts-mole-concept-and-stoichiometry
+rrb-je-chemical-and-metallurgical-acids-bases-ph-and-volumetric-analysis < general-science--acids-bases-and-salts
+rrb-je-chemical-and-metallurgical-thermodynamics-equilibrium-and-kinetics < chemistry-physical-2--chemical-equilibrium
+rrb-je-chemical-and-metallurgical-organic-chemistry-polymers-and-fuels < chemistry-organic-2--polymers-and-chemistry-in-everyday-life-board-and-agniveer-level
+rrb-je-chemical-and-metallurgical-fluid-flow-and-mechanical-operations < gate-mechanical-engineering--gate-me-fluid-mechanics
+rrb-je-chemical-and-metallurgical-heat-transfer-mass-transfer-and-distillation < gate-mechanical-engineering--gate-me-heat-transfer""")
+_m('rrb-je-environment-pollution-control/', """
+rrb-je-environment-ecosystems-food-chains-and-biogeochemical-cycles < general-science--ecology-and-environment-life-science
+rrb-je-environment-air-pollutants-control-devices-and-aqi < upsc-environment-climate-pollution-conventions--pollution-air-water-soil-and-noise
+rrb-je-environment-water-quality-parameters-and-wastewater-treatment < gate-civil-engineering--gate-ce-environmental-engineering
+rrb-je-environment-solid-hazardous-e-waste-and-noise-pollution < upsc-environment-climate-pollution-conventions--waste-management
+rrb-je-environment-global-issues-environmental-laws-and-conventions < upsc-environment-climate-pollution-conventions--international-conventions-and-organisations""")
+_m('railway-basic-science-engineering/', """
+work-power-energy-speed-velocity-heat-and-temperature < general-science--work-energy-and-power
+basic-electricity < general-science--electricity
+it-literacy-for-railway-exams < computer-knowledge--computer-organisation""")
+_m('', """
+gate-electrical-engineering/gate-ee-engineering-mathematics < ese-general-studies-engineering-aptitude--engineering-mathematics-for-ese-linear-algebra-and-calculus
+gate-civil-engineering/gate-ce-engineering-mathematics < ese-general-studies-engineering-aptitude--engineering-mathematics-for-ese-linear-algebra-and-calculus
+gate-mechanical-engineering/gate-me-engineering-mathematics < ese-general-studies-engineering-aptitude--engineering-mathematics-for-ese-linear-algebra-and-calculus
+gate-electronics-communication/gate-ec-engineering-mathematics < ese-general-studies-engineering-aptitude--engineering-mathematics-for-ese-linear-algebra-and-calculus
+gate-engineering-mathematics/gate-maths-numerical-methods < ese-general-studies-engineering-aptitude--engineering-mathematics-for-ese-differential-equations-probability-and-numerical-methods
+gate-mechanical-engineering/gate-me-engineering-materials < ese-general-studies-engineering-aptitude--basics-of-material-science-and-engineering
+gate-mechanical-engineering/gate-me-production-planning-and-control < cma-intermediate-p9--production-planning-and-control-with-work-study
+iit-jam-physics/mathematical-methods < iit-jam-mathematics--vector-calculus
+iit-jam-physics/mechanics-and-general-properties-of-matter < physics-mechanics--centre-of-mass-and-rotational-motion
+cuet-pg-general-paper-coqp11/cuet-pg-general-general-aptitude-and-logical-reasoning < reasoning--reasoning-summary-of-rules
+going-deeper/reasoning-patterns-in-depth < reasoning--reasoning-summary-of-rules
+kerala-psc-si-special-topics/information-technology-act-2000 < cs-executive-p1--right-to-information-and-information-technology-law
+kerala-gk/right-to-information-act-2005-key-sections < upsc-governance-rights-issues--transparency-and-accountability
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-bns-offences-exceptions-and-section-numbers-that-repeat < criminal-law-bns-bnss-bsa--bharatiya-nyaya-sanhita-2023-key-offences
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-bnss-arrest-fir-and-investigation-rules < criminal-law-bns-bnss-bsa--bharatiya-nagarik-suraksha-sanhita-2023-criminal-procedure
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-bsa-confessions-relevancy-and-expert-opinion < criminal-law-bns-bnss-bsa--bharatiya-sakshya-adhiniyam-2023-the-law-of-evidence
+xat-past-papers-2027/xat-decision-making-caselets-the-section-only-xat-has < mba-entrance-verbal-reasoning-decision-making--xat-decision-making
+xat-past-papers-2027/xat-calculation-based-decision-making < mba-entrance-verbal-reasoning-decision-making--xat-decision-making
+upsssc-pet-data-interpretation-hindi-passage/graph-interpretation-for-upsssc-pet < mathematics--data-interpretation
+upsssc-pet-data-interpretation-hindi-passage/table-interpretation-for-upsssc-pet < mathematics--data-interpretation
+bank-quant-data-interpretation/arithmetic-data-interpretation-and-bank-level-word-problems < mathematics--data-interpretation
+banking-awareness-inclusion-markets/financial-inclusion-and-government-schemes < economy--government-schemes-economic-and-social
+sainik-school-class-9-science/aissee-class-9-science-microorganisms-useful-and-harmful < upsc-science-basics--plants-and-microorganisms
+sainik-school-class-9-science/aissee-class-9-science-reproduction-in-animals-and-reaching-adolescence < general-science--control-coordination-and-reproduction
+sainik-school-class-6-intelligence-english-gk/aissee-class-6-gk-national-symbols-india-at-a-glance-culture-defence-sports-and-organisations < static-gk--static-gk
+olympiad-reasoning-achievers-section/olympiad-reasoning-patterns-odd-one-out-and-analogy < reasoning--analogy
+olympiad-reasoning-achievers-section/olympiad-reasoning-mirror-and-water-images-embedded-figures-and-paper-folding < reasoning--mirror-images-water-images-paper-folding-and-embedded-figures
+olympiad-reasoning-achievers-section/olympiad-reasoning-direction-sense-ranking-and-alphabet-test < reasoning--direction-sense
+olympiad-reasoning-achievers-section/olympiad-reasoning-coding-decoding-clock-and-calendar-puzzles < reasoning--coding-and-decoding
+olympiad-reasoning-achievers-section/olympiad-reasoning-counting-figures-series-and-logical-order-of-words < reasoning--counting-figures
+upsc-capf-internal-security-human-rights/disaster-management-in-india-dm-act-2005-ndma-and-ndrf < ugc-net-paper-1-logic-data-ict-environment-higher-education--natural-hazards-and-disaster-management
+cuet-general-aptitude-test/general-knowledge-for-cuet-what-to-prepare < static-gk--static-gk
+bank-static-gk-computer-descriptive/static-gk-and-bank-taglines < static-gk--static-gk
+geography-human-economic/india-population-migration-and-human-settlements < upsc-geography-world-economic-social--population-migration-and-settlements
+geography-human-economic/india-land-use-agriculture-water-minerals-and-energy < upsc-geography-of-india--agriculture-and-irrigation
+geography-human-economic/india-planning-transport-trade-and-geographical-issues < upsc-geography-of-india--industries-transport-and-urbanisation
+history-themes-indian-history-1-2/bricks-beads-and-bones-the-harappan-civilisation < history--prehistoric-india-and-the-indus-valley-civilisation
+history-themes-indian-history-1-2/thinkers-beliefs-and-buildings-buddhism-jainism-and-sanchi < history--buddhism-jainism-and-the-mahajanapadas
+history-themes-indian-history-1-2/bhakti-sufi-traditions-changes-in-religious-beliefs < upsc-history-medieval-india--bhakti-and-sufi-movements
+history-themes-indian-history-1-2/an-imperial-capital-vijayanagara < upsc-history-medieval-india--vijayanagara-bahmani-and-regional-kingdoms
+history-themes-indian-history-1-2/kings-and-chronicles-the-mughal-courts < history--the-mughal-empire
+history-themes-indian-history-3/rebels-and-the-raj-the-revolt-of-1857-and-its-representations < history--the-revolt-of-1857
+history-themes-indian-history-3/mahatma-gandhi-and-the-nationalist-movement-sources-and-stages < history--the-gandhian-era-1915-1947
+history-themes-indian-history-3/framing-the-constitution-debates-in-the-constituent-assembly < polity--making-of-the-constitution
+political-science-politics-in-india/challenges-of-nation-building < upsc-history-modern-india-national-movement--integration-of-states-and-post-independence-consolidation
+political-science-politics-in-india/politics-of-planned-development < economy--planning-and-reforms
+political-science-contemporary-world-politics/international-organisations-and-the-united-nations < static-gk--un-and-world-organisations
+neighbours/regional-groupings < static-gk--international-groupings-and-indices
+defence/weapons-platforms-and-exercises < upsc-science-technology-in-news--defence-technology
+agniveer-special-topics/operations-exercises-and-defence-in-the-news < upsc-current-events-international-relations--military-exercises-and-security-arrangements
+defence/gallantry-awards-wars-and-operations < static-gk--awards-and-honours
+uttar-pradesh-in-depth/ancient-and-early-medieval-uttar-pradesh-prehistory-to-the-struggle-for-kannauj < uttar-pradesh-gk--history-of-uttar-pradesh
+uttar-pradesh-in-depth/art-architecture-music-dance-and-crafts-of-uttar-pradesh < uttar-pradesh-gk--culture-and-tourism-of-uttar-pradesh
+uttar-pradesh-in-depth/fairs-festivals-and-literary-heritage-of-uttar-pradesh < uttar-pradesh-gk--culture-and-tourism-of-uttar-pradesh
+tamil-nadu-history-culture/pallavas-cholas-and-pandyas < history--early-medieval-south-india-the-cholas
+ssc-gd-special-topics/visual-memory-discrimination-and-observation < reasoning--mirror-images-water-images-paper-folding-and-embedded-figures
+ctet-language-pedagogy/hindi-language-pedagogy < hindi-literature-teaching--s6""")
+_m('', """
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-puzzles-and-seating-the-25-to-30-question-block < reasoning--puzzles
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-coding-syllogism-inequality-direction-and-data-sufficiency < bank-reasoning-other-types--inequality-direct-and-coded
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-data-interpretation-and-caselets < mathematics--data-interpretation
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-arithmetic-approximation-series-and-quadratics < mathematics--simplification-and-approximation
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-rural-banking-and-the-general-awareness-section < agriculture-and-rural-development--nabard-role-functions-and-funds
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-computer-knowledge-in-15-minutes < computer-knowledge--common-keyboard-shortcuts
+ibps-rrb-clerk-mains-past-papers-2027/ibps-rrb-office-assistant-mains-english-language-error-detection-and-word-usage < english-language--spotting-errors-a-method
+bpsc-prelims-past-papers-2027/bpsc-cce-prelims-bihar-geography-rivers-minerals-wetlands-and-census-data < bihar-gk--geography-of-bihar
+bpsc-prelims-past-papers-2027/bpsc-cce-prelims-bihar-in-history-from-magadha-to-quit-india < bihar-gk--ancient-bihar-magadha-mauryas-and-guptas
+bpsc-prelims-past-papers-2027/bpsc-cce-prelims-indian-history-questions-that-keep-returning < history--dynasties-founders-and-capitals
+bpsc-prelims-past-papers-2027/bpsc-cce-prelims-polity-and-economy-articles-amendments-and-bihar-data < polity--schedules-and-important-amendments
+bpsc-prelims-past-papers-2027/bpsc-cce-prelims-current-affairs-and-mental-ability-the-35-40-marks-to-bank < upsc-csat-paper-2--general-mental-ability
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-it-act-rti-and-constitution-clauses-asked-by-number < cs-executive-p1--right-to-information-and-information-technology-law
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-cyber-forensics-network-identifiers-and-cyber-crimes < computer-knowledge--networking-and-cyber-security
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-psychology-theories-experiments-and-stages < psychology-class-12--social-influence-and-group-processes
+kerala-psc-si-past-papers-2027/kerala-psc-si-main-gk-blocks-that-repeat-kerala-governance-and-life-science < kerala-gk--kerala-governance-and-system-of-administration
+xat-past-papers-2027/xat-reading-comprehension-and-poems < english-language--reading-comprehension
+xat-past-papers-2027/xat-verbal-reasoning-grammar-and-para-jumbles < english-language--sentence-rearrangement
+xat-past-papers-2027/xat-quantitative-ability-data-interpretation-and-data-sufficiency < reasoning--data-sufficiency
+xat-past-papers-2027/xat-general-knowledge-in-ten-minutes < static-gk--international-groupings-and-indices
+cmat-past-papers-2027/cmat-quantitative-techniques-arithmetic-first < mathematics--ratio-and-proportion
+cmat-past-papers-2027/cmat-logical-reasoning-puzzles-and-verbal-reasoning < reasoning--seating-arrangement
+cmat-past-papers-2027/cmat-language-comprehension-vocabulary-and-grammar < english-language--vocabulary-synonyms-and-antonyms
+cmat-past-papers-2027/cmat-general-awareness-the-static-gk-core < static-gk--firsts-in-india
+mpsc-group-c-past-papers-2027/mpsc-group-c-prelims-maharashtra-geography-that-repeats < maharashtra-gk--maharashtra-at-a-glance
+mpsc-group-c-past-papers-2027/mpsc-group-c-prelims-modern-maharashtra-history-reformers-papers-and-organisations < maharashtra-gk--history-of-maharashtra
+mpsc-group-c-past-papers-2027/mpsc-group-c-prelims-civics-constitution-state-administration-and-village-administration < polity--local-government
+mpsc-group-c-past-papers-2027/mpsc-group-c-prelims-economics-budget-deficits-banking-and-poverty < economy--government-finance-and-taxes
+mpsc-group-c-past-papers-2027/mpsc-group-c-prelims-general-science-the-fixed-five-way-split < general-science--scientists-and-discoveries
+rajasthan-cet-past-papers-2027/rajasthan-cet-graduation-level-freedom-movement-praja-mandals-and-integration-of-rajasthan < rajasthan-gk--history-of-rajasthan
+rajasthan-cet-past-papers-2027/rajasthan-cet-graduation-level-folk-deities-saints-fairs-dances-painting-and-literature < rajasthan-gk--art-culture-and-heritage-of-rajasthan
+rajasthan-cet-past-papers-2027/rajasthan-cet-graduation-level-rajasthan-geography-in-numbers-census-soils-climate-rivers-minerals < rajasthan-gk--rajasthan-at-a-glance
+rajasthan-cet-past-papers-2027/rajasthan-cet-graduation-level-irrigation-energy-economy-and-administration-of-rajasthan < rajasthan-gk--economy-and-schemes-of-rajasthan
+rajasthan-cet-past-papers-2027/rajasthan-cet-graduation-level-reasoning-maths-and-computer-question-types < reasoning--series-numbers-letters-and-mixed
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-percentage-profit-and-interest-the-arithmetic-core < mathematics--percentage
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-number-system-hcf-lcm-and-simplification-drills < mathematics--hcf-and-lcm
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-time-and-work-speed-and-distance-mensuration-and-trigonometry-formula-sheet < mathematics--mathematics-summary-of-rules
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-coding-series-analogy-and-classification-patterns < reasoning--coding-and-decoding
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-puzzles-seating-blood-relations-syllogism-and-direction < reasoning--blood-relations
+rrb-ntpc-past-papers-2027/rrb-ntpc-cbt-1-general-science-and-computers-what-is-asked-again-and-again < general-science--common-chemical-names-and-units-at-a-glance
+ssc-gd-past-papers-2027/ssc-gd-constable-arithmetic-core-percentage-profit-interest-ratio-and-average < mathematics--percentage
+ssc-gd-past-papers-2027/ssc-gd-constable-number-system-simplification-time-work-speed-distance-and-mensuration-formula-sheet < mathematics--mathematics-summary-of-rules
+ssc-gd-past-papers-2027/ssc-gd-constable-reasoning-patterns-odd-one-out-series-coding-analogy-and-bodmas < reasoning--analogy
+ssc-gd-past-papers-2027/ssc-gd-constable-seating-blood-relations-syllogism-ranking-and-figure-questions < reasoning--seating-arrangement
+ssc-gd-past-papers-2027/ssc-gd-constable-general-awareness-facts-that-repeat < static-gk--art-and-culture-in-more-depth
+tnpsc-group-4-past-papers-2027/tnpsc-group-4-tamil-nadu-history-and-reform-movements-in-depth < tamil-nadu-history-culture--social-reform-justice-party-self-respect-and-dravidian-movements
+tnpsc-group-4-past-papers-2027/tnpsc-group-4-thirukkural-across-the-paper < tamil-nadu-history-culture--thirukkural-and-tiruvalluvar
+tnpsc-group-4-past-papers-2027/tnpsc-group-4-polity-articles-amendments-and-bodies-that-repeat < polity--schedules-and-important-amendments
+tnpsc-group-4-past-papers-2027/tnpsc-group-4-economy-and-development-administration-essentials < tamil-nadu-geography-economy-administration--welfare-schemes-of-tamil-nadu
+tnpsc-group-4-past-papers-2027/tnpsc-group-4-aptitude-and-reasoning-toolkit < mathematics--simple-and-compound-interest
+gate-general-aptitude/gate-ga-vocabulary-idioms-and-word-relations < english-language--vocabulary-synonyms-and-antonyms
+cuet-english-language-test/factual-literary-and-narrative-passages < english-language--reading-comprehension
+cuet-english-language-test/verbal-ability-for-cuet-rearranging-parts-and-choosing-the-right-word < english-language--sentence-rearrangement
+upsc-capf-paper-2-essay-comprehension/capf-comprehension-techniques-for-part-b < english-language--reading-comprehension
+upsc-capf-paper-2-essay-comprehension/capf-grammar-and-language-skills-rules-for-part-b < english-language--subject-verb-agreement
+cuet-general-aptitude-test/quantitative-reasoning-for-cuet-algebra-geometry-mensuration-and-statistics < mathematics--geometry
+ssc-cgl-advanced-maths-tier-2/reasoning-extras-for-cgl-tier-1-and-tier-2 < reasoning--venn-diagrams-relationships-between-classes
+going-deeper/last-week-summary-of-key-facts < static-gk--important-days-through-the-year
+cuet-pg-general-paper-coqp11/cuet-pg-general-general-knowledge-and-awareness < static-gk--awards-and-honours
+bank-reasoning-puzzles/mixed-variable-and-uncertain-number-puzzles < reasoning--puzzles
+sanskrit-ctet-uptet-reet/sanskrit-teaching-the-language < ctet-language-pedagogy--language-acquisition-and-language-learning
+banking-awareness-inclusion-markets/current-affairs-and-rbi-circulars-how-to-prepare < upsc-current-events-international-relations--how-to-study-current-affairs""")
 _by = {l['id']: l for l in kit.LESSONS}
-for k, v in [*MORE.items(), *MORE2.items(), *MORE3.items()]:
+for k, v in [*MORE.items(), *MORE2.items(), *MORE3.items(), *MORE4.items()]:
     if k not in _by: continue   # when one file is drawn alone; the full list is checked in vz_build.load()
     _by[k]['also'] += [f'/study/{u}/' for u in v]
