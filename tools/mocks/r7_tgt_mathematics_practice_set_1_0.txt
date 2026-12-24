@@ -6,7 +6,7 @@ B) 1
 C) 2
 D) 0
 ANS: B
-EXP: 1. Definition.
+EXP: For any point on a parabola, the distance from the focus is equal to the distance from the directrix. Their ratio, the eccentricity, is 1. It is less than 1 for an ellipse and more than 1 for a hyperbola.
 
 Q: Lines that are neither parallel nor intersecting are ________.
 A) perpendicular
@@ -22,7 +22,7 @@ B) 45°
 C) 60°
 D) 90°
 ANS: D
-EXP: 90°. Product −1.
+EXP: Two lines are perpendicular when the product of their slopes is −1. Here 1 × (−1) = −1, so the angle is 90°.
 
 Q: A cylindrical tin has a radius of 3.5 cm and a height of 12 cm. What is its volume? (Take π = 22/7)
 A) 132 cm³
@@ -86,7 +86,7 @@ B) 1
 C) 0
 D) doubled
 ANS: C
-EXP: 0. Standard property.
+EXP: Interchanging two rows changes the sign of a determinant. If the two rows are the same nothing changes, so D = −D, which gives D = 0.
 
 Q: What is the total surface area of a cuboid measuring 6 cm × 4 cm × 3 cm?
 A) 54 cm²
@@ -150,7 +150,7 @@ B) (−1 ± i√3)/2
 C) −1 ± i
 D) ±i
 ANS: B
-EXP: (−1 ± i√3)/2. D = −3.
+EXP: D = b² − 4ac = 1 − 4 = −3, so √D = i√3. The roots are (−b ± √D)/2a = (−1 ± i√3)/2.
 
 Q: Distance between (1, −3, 4) and (−4, 1, 2) is ________.
 A) 9
@@ -158,7 +158,7 @@ B) 5
 C) 3√5
 D) √45 + 1
 ANS: C
-EXP: 3√5. √(25 + 16 + 4).
+EXP: Differences: −4 − 1 = −5, 1 − (−3) = 4 and 2 − 4 = −2. Distance = √(25 + 16 + 4) = √45 = 3√5.
 
 Q: In how many ways can 5 people be seated around a round table?
 A) 24
@@ -190,7 +190,7 @@ B) −cos x
 C) cos x
 D) −sin x
 ANS: B
-EXP: −cos x. Quadrant III.
+EXP: The angle π + x lies in the third quadrant for a small x, where cosine is negative. So cos(π + x) = −cos x.
 
 Q: Mean of 2, 4, 6, 8, 10 is ________.
 A) 5
@@ -198,7 +198,7 @@ B) 6
 C) 8
 D) 30
 ANS: B
-EXP: 6. 30/5.
+EXP: Mean = sum ÷ number of values = (2 + 4 + 6 + 8 + 10) ÷ 5 = 30 ÷ 5 = 6.
 
 Q: A right circular cone has base radius 5 cm and slant height 13 cm. A hemisphere is placed inside it with its flat face on the base of the cone and its centre at the centre of the base. What is the largest possible radius of the hemisphere?
 A) 30/13 cm
@@ -358,7 +358,7 @@ B) 765
 C) 768
 D) 1530
 ANS: B
-EXP: 765. 3(2⁸ − 1).
+EXP: It is a GP with a = 3, r = 2 and n = 8. Sum = a(rⁿ − 1)/(r − 1) = 3(2⁸ − 1) = 3 × 255 = 765.
 
 Q: Using a suitable identity, find the value of 103 × 97.
 A) 9,909
@@ -382,7 +382,7 @@ B) 5
 C) 6
 D) 7
 ANS: C
-EXP: 3x = 18, x = 6.
+EXP: Add 7 to both sides: 3x = 11 + 7 = 18. Divide by 3: x = 6. Check: 3 × 6 − 7 = 11.
 
 Q: Diagonal entries of a skew-symmetric matrix are ________.
 A) 1
@@ -390,7 +390,7 @@ B) any
 C) 0
 D) −1
 ANS: C
-EXP: 0. aᵢᵢ = −aᵢᵢ.
+EXP: In a skew-symmetric matrix aᵢⱼ = −aⱼᵢ. On the diagonal i = j, so aᵢᵢ = −aᵢᵢ, which is true only for 0.
 
 Q: Distance of (0, 0) from 3x + 4y − 10 = 0 is ________.
 A) 1
@@ -398,7 +398,7 @@ B) 2
 C) 5
 D) 10
 ANS: B
-EXP: 2. |−10|/5.
+EXP: Distance = |ax₁ + by₁ + c|/√(a² + b²) = |−10|/√(9 + 16) = 10/5 = 2.
 
 Q: What is the derivative of 4x² + 3x + 4 at x = 1?
 A) 7
@@ -446,7 +446,7 @@ B) AB
 C) BA
 D) AᵀBᵀ
 ANS: A
-EXP: BᵀAᵀ. Order reverses.
+EXP: The transpose of a product is the product of the transposes in reverse order: (AB)ᵀ = BᵀAᵀ. The inverse follows the same rule.
 
 Q: From a point P outside a circle of radius 9 cm, tangents PA and PB are drawn, touching the circle at A and B. If PA = 12 cm, what is the length of the chord AB?
 A) 12 cm
@@ -502,7 +502,7 @@ B) 5
 C) 7
 D) 25
 ANS: B
-EXP: |3 + 4i| = √(9 + 16) = 5.
+EXP: The modulus of a + bi is √(a² + b²). Here √(3² + 4²) = √(9 + 16) = √25 = 5.
 
 Q: The third term of a geometric progression is 12 and its sixth term is 96. The first term is:
 A) 2
@@ -526,7 +526,7 @@ B) 30
 C) 60
 D) 120
 ANS: B
-EXP: 30. 5!/(2! 2!).
+EXP: LEVEL has 5 letters, with L twice and E twice: 5!/(2! × 2!) = 120/4 = 30.
 
 Q: A number leaves the remainder 21 when divided by 44. What remainder will it leave when divided by 11?
 A) 2
@@ -542,7 +542,7 @@ B) 2
 C) 1/2
 D) 1
 ANS: C
-EXP: 1/2. [x²/2]₀¹.
+EXP: ∫₀¹ x dx = [x²/2] from 0 to 1 = 1/2 − 0 = 1/2.
 
 Q: What is the unit digit of 5^58?
 A) 1
@@ -558,7 +558,7 @@ B) 15
 C) 30
 D) 36
 ANS: B
-EXP: 15. 6 × 5/2.
+EXP: ⁶C₂ = (6 × 5)/(2 × 1) = 15. It is the number of pairs that can be made from 6 things.
 
 Q: sin⁻¹x + cos⁻¹x equals ________.
 A) π/4
@@ -574,7 +574,7 @@ B) 4
 C) 2
 D) 1/3
 ANS: A
-EXP: 3. 6/2.
+EXP: Common ratio = any term ÷ the one before it = 6/2 = 3. Check: 18/6 = 3.
 
 Q: Corners of x + y ≤ 4, x, y ≥ 0 are ________.
 A) (0, 0), (4, 0), (0, 4)
@@ -590,7 +590,7 @@ B) 1
 C) 2
 D) undefined
 ANS: C
-EXP: 2. x + 1 at x = 1.
+EXP: Factorise: (x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1. As x → 1 this goes to 2.
 
 Q: (î + 2ĵ) · (3î − ĵ) equals ________.
 A) −1
@@ -598,7 +598,7 @@ B) 1
 C) 3
 D) 5
 ANS: B
-EXP: 1. 3 − 2.
+EXP: Multiply matching parts and add: 1 × 3 + 2 × (−1) = 3 − 2 = 1.
 
 Q: Three fair dice are thrown together. What is the probability that the sum of the numbers shown is 10?
 A) 1/8
@@ -622,7 +622,7 @@ B) 4
 C) 5
 D) 41
 ANS: A
-EXP: 3. c² = 25 − 16.
+EXP: For an ellipse c² = a² − b² = 25 − 16 = 9, so c = 3. The foci are (±3, 0).
 
 Q: A system flags 5% of applications as high-risk. Of flagged applications, 40% are confirmed risky. Of unflagged applications, 2% are later found risky. What proportion of all applications are confirmed risky?
 A) 2.0%
@@ -646,7 +646,7 @@ B) 11
 C) 7
 D) 49
 ANS: C
-EXP: 7. √49.
+EXP: Distance from the origin = √(x² + y² + z²) = √(4 + 9 + 36) = √49 = 7.
 
 Q: Which quadratic equation has roots 5 and -3?
 A) x² + 2x + 15 = 0
@@ -710,7 +710,7 @@ B) sin x
 C) cos x
 D) −cos x
 ANS: C
-EXP: cos x. Standard.
+EXP: From first principles the limit of [sin(x + h) − sin x]/h as h → 0 is cos x. (The derivative of cos x is −sin x.)
 
 Q: In how many ways can a committee of 4 be chosen from 10 people?
 A) 210
@@ -718,7 +718,7 @@ B) 252
 C) 420
 D) 5040
 ANS: A
-EXP: ⁿCᵣ = 10C4 = 210.
+EXP: The order does not matter, so use combinations: 10C4 = (10 × 9 × 8 × 7) ÷ (4 × 3 × 2 × 1) = 5,040 ÷ 24 = 210.
 
 Q: (A ∪ B)′ equals ________.
 A) A − B
@@ -726,7 +726,7 @@ B) A ∩ B
 C) A′ ∪ B′
 D) A′ ∩ B′
 ANS: D
-EXP: A′ ∩ B′. De Morgan.
+EXP: De Morgan's law: what is outside the union is outside A and also outside B, so (A ∪ B)′ = A′ ∩ B′. In the same way (A ∩ B)′ = A′ ∪ B′.
 
 Q: Mutually exclusive events have P(A ∩ B) =
 A) 1
@@ -750,7 +750,7 @@ B) 924
 C) 1584
 D) 95040
 ANS: A
-EXP: ⁿCᵣ = 12C5 = 792.
+EXP: The order does not matter, so use combinations: 12C5 = (12 × 11 × 10 × 9 × 8) ÷ (5 × 4 × 3 × 2 × 1) = 95,040 ÷ 120 = 792.
 
 Q: Inverse of [[2, 1], [5, 3]] is ________.
 A) [[2, −1], [−5, 3]]
@@ -774,7 +774,7 @@ B) 2 ± i
 C) ±2i
 D) ±4i
 ANS: C
-EXP: ±2i. x² = −4.
+EXP: x² = −4, so x = ±√(−4) = ±2i, since √(−1) = i.
 
 Q: If A = [[2, 1], [0, 2]], what is the entry in the first row and second column of A¹⁰?
 A) 1024

@@ -102,17 +102,17 @@ REF: GATE EC: Digital Circuits
 
 Q: The number of select lines in a 32-to-1 multiplexer is ____.
 ANS: 5
-EXP: log₂32. Answer: 5.
+EXP: A multiplexer with n select lines can choose among 2ⁿ inputs. 2⁵ = 32, so 5 lines are needed.
 REF: GATE EC: Digital Circuits
 
 Q: The sum of the sequence x[n] = (0.8)ⁿ u[n] over all n is ____.
 ANS: 5
-EXP: 1/(1 − a). Answer: 5.
+EXP: It is the geometric series 1 + 0.8 + 0.64 + … Its sum is 1/(1 − 0.8) = 1/0.2 = 5.
 REF: GATE EC: Signals and Systems
 
 Q: The energy of the signal x(t) = 4e^(−5t)u(t) is ____.
 ANS: 1.6
-EXP: A²/(2a). Answer: 1.6.
+EXP: Energy = ∫₀^∞ (4e^(−5t))² dt = 16∫₀^∞ e^(−10t) dt = 16/10 = 1.6.
 REF: GATE EC: Signals and Systems
 
 Q: The linear convolution of two sequences of lengths 16 and 9 has a length of ____.
@@ -152,7 +152,7 @@ REF: GATE EC: Communications
 
 Q: A signal is sampled at 10 kHz and coded with 7 bits a sample in PCM. The bit rate, in kbps, is ____.
 ANS: 70
-EXP: 10 × 7. Answer: 70.
+EXP: Bit rate = samples per second × bits per sample = 10 × 10³ × 7 = 70 × 10³ bits a second = 70 kbps.
 REF: GATE EC: Communications
 
 Q: A line with a characteristic impedance of 75 Ω ends in a resistive load of 50 Ω. The voltage standing wave ratio is ____.
@@ -162,5 +162,5 @@ REF: GATE EC: Electromagnetics
 
 Q: The wave speed in a lossless non-magnetic medium with a relative permittivity of 9 is ____ × 10⁸ m/s. (c = 3 × 10⁸ m/s)
 ANS: 1
-EXP: v = c/√εᵣ. Answer: 1.
+EXP: v = c/√εᵣ = 3 × 10⁸/√9 = 3 × 10⁸/3 = 1 × 10⁸ m/s.
 REF: GATE EC: Electromagnetics

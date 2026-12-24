@@ -22,7 +22,7 @@ B) 5
 C) 6
 D) 7
 ANS: B
-EXP: 5. At (0, 5).
+EXP: Put each corner in Z = x + y: (0, 5) gives 5, (4, 3) gives 7 and (0, 6) gives 6. The smallest is 5.
 
 Q: For a homogeneous equation substitute ________.
 A) y = v/x
@@ -46,7 +46,7 @@ B) 5x⁵ + C
 C) 4x³ + C
 D) x⁵/5 + C
 ANS: D
-EXP: x⁵/5 + C. Power rule.
+EXP: Use ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C with n = 4: x⁵/5 + C. Check by differentiating: 5x⁴/5 = x⁴.
 
 Q: A(adj A) equals ________.
 A) A
@@ -86,7 +86,7 @@ B) 6
 C) 9
 D) 27
 ANS: C
-EXP: 9. x³/3 from 0 to 3.
+EXP: Area = ∫₀³ x² dx = [x³/3] from 0 to 3 = 27/3 = 9.
 
 Q: Mutually exclusive events with non-zero probabilities are ________.
 A) always independent
@@ -126,7 +126,7 @@ B) 45°
 C) 60°
 D) 90°
 ANS: D
-EXP: 90°. Dot is 0.
+EXP: cos θ is proportional to 1 × 0 + 0 × 1 + 0 × 0 = 0, so θ = 90°. The lines are along the x-axis and the y-axis.
 
 Q: f is continuous at a if ________.
 A) left limit = right limit = f(a)
@@ -142,7 +142,7 @@ B) 0.12
 C) 0.58
 D) 0.7
 ANS: B
-EXP: 0.12. 0.3 × 0.4.
+EXP: For independent events P(A ∩ B) = P(A) × P(B) = 0.3 × 0.4 = 0.12.
 
 Q: Lines that are neither parallel nor intersecting are ________.
 A) coplanar
@@ -182,7 +182,7 @@ B) √13
 C) 5
 D) 2
 ANS: D
-EXP: 2. a · î.
+EXP: The projection of a on b is (a · b)/|b|. Here (2î + 3ĵ) · î = 2 and |î| = 1, so it is 2.
 
 Q: Two coins tossed, at least one head. Probability both heads is ________.
 A) 1/2
@@ -190,7 +190,7 @@ B) 1/4
 C) 1/3
 D) 3/4
 ANS: C
-EXP: 1/3. {HH, HT, TH}.
+EXP: "At least one head" leaves only HH, HT and TH, which are equally likely. One of the three is HH, so the probability is 1/3.
 
 Q: Number of elements in a 4 × 3 matrix is ________.
 A) 3
@@ -198,7 +198,7 @@ B) 4
 C) 7
 D) 12
 ANS: D
-EXP: 12. 4 × 3.
+EXP: A matrix of order m × n has mn elements: 4 × 3 = 12, in 4 rows and 3 columns.
 
 Q: |kA| for a 3 × 3 matrix equals ________.
 A) 3k|A|
@@ -222,7 +222,7 @@ B) y = Ceˣ
 C) y = Cx
 D) y = x + C
 ANS: B
-EXP: y = Ceˣ. dy/y = dx.
+EXP: Separate the variables: dy/y = dx. Integrate: log y = x + c, so y = e^(x + c) = Ceˣ.
 
 Q: tan⁻¹(√3) − sec⁻¹(−2) equals ________.
 A) −π/3
@@ -230,7 +230,7 @@ B) π
 C) 0
 D) π/3
 ANS: A
-EXP: −π/3. π/3 − 2π/3.
+EXP: tan⁻¹ √3 = π/3. sec⁻¹(−2) = cos⁻¹(−1/2) = 2π/3. So the value is π/3 − 2π/3 = −π/3.
 
 Q: Solution of dy/dx = x is ________.
 A) y = x + C
@@ -246,7 +246,7 @@ B) 9π
 C) 13π
 D) 6π
 ANS: D
-EXP: 6π. πab = π × 3 × 2.
+EXP: Area of an ellipse = πab. Here a² = 9 and b² = 4, so a = 3, b = 2 and the area is π × 3 × 2 = 6π.
 
 Q: Principal value of sin⁻¹(1/2) is ________.
 A) π/6
@@ -254,7 +254,7 @@ B) π/3
 C) 5π/6
 D) −π/6
 ANS: A
-EXP: π/6. In [−π/2, π/2].
+EXP: sin(π/6) = 1/2, and π/6 lies in the principal range [−π/2, π/2]. So sin⁻¹(1/2) = π/6.
 
 Q: tan⁻¹x + cot⁻¹x equals ________.
 A) π
@@ -286,7 +286,7 @@ B) 45°
 C) 60°
 D) 90°
 ANS: B
-EXP: 45°. cos θ = 1/√2.
+EXP: cos θ = (a · b)/(|a||b|) = 1/(√2 × 1) = 1/√2, so θ = 45°.
 
 Q: If |A| = 4 for a 3 × 3 matrix, |adj A| is ________.
 A) 4
@@ -294,7 +294,7 @@ B) 12
 C) 16
 D) 64
 ANS: C
-EXP: 16. |A|ⁿ⁻¹ = 4².
+EXP: |adj A| = |A|ⁿ⁻¹ for a matrix of order n. With n = 3 and |A| = 4 it is 4² = 16.
 
 Q: A square matrix with 1s on the diagonal and 0s elsewhere is the ________.
 A) scalar matrix with 0
@@ -302,7 +302,7 @@ B) zero matrix
 C) row matrix
 D) identity matrix
 ANS: D
-EXP: identity matrix. I.
+EXP: This matrix I leaves any matrix unchanged when multiplied: AI = IA = A. It does the work of the number 1.
 
 Q: Area of the circle x² + y² = 16 is ________.
 A) 4π
@@ -310,7 +310,7 @@ B) 32π
 C) 8π
 D) 16π
 ANS: D
-EXP: 16π. πr².
+EXP: Compare with x² + y² = r²: r² = 16. Area = πr² = 16π.
 
 Q: Number of one-one functions from {1, 2, 3} to itself is ________.
 A) 3
@@ -318,7 +318,7 @@ B) 6
 C) 9
 D) 27
 ANS: B
-EXP: 6. 3! = 6.
+EXP: The first element has 3 possible images, the second has 2 left and the third 1. The number is 3 × 2 × 1 = 3! = 6.
 
 Q: Order of d²y/dx² + 3 dy/dx + y = 0 is ________.
 A) 0
@@ -342,7 +342,7 @@ B) 1/√2
 C) √2
 D) 2
 ANS: C
-EXP: √2. √2 sin(x + π/4).
+EXP: sin x + cos x = √2 sin(x + π/4). The greatest value of a sine is 1, so the maximum is √2, reached at x = π/4.
 
 Q: ∫₀¹ x dx equals ________.
 A) 1
@@ -350,7 +350,7 @@ B) 2
 C) 1/2
 D) 0
 ANS: C
-EXP: 1/2. [x²/2]₀¹.
+EXP: ∫₀¹ x dx = [x²/2] from 0 to 1 = 1/2 − 0 = 1/2.
 
 Q: A matrix of order 1 × n is a ________.
 A) diagonal matrix
@@ -358,7 +358,7 @@ B) column matrix
 C) square matrix
 D) row matrix
 ANS: D
-EXP: row matrix. One row.
+EXP: Order 1 × n means 1 row and n columns, so it is a row matrix. A matrix of order n × 1 is a column matrix.
 
 Q: ∫dx/(1 + x²) is ________.
 A) sin⁻¹x + C
@@ -366,7 +366,7 @@ B) 1/(1 + x²) + C
 C) log(1 + x²) + C
 D) tan⁻¹x + C
 ANS: D
-EXP: tan⁻¹x + C. Standard.
+EXP: Since d/dx (tan⁻¹ x) = 1/(1 + x²), the integral is tan⁻¹ x + C.
 
 Q: x + y ≤ 4 and 3x + y ≤ 6 meet at ________.
 A) (1, 3)
@@ -390,7 +390,7 @@ B) 1
 C) 1/2
 D) 1/4
 ANS: C
-EXP: 1/2. 1 − 1/4 − 1/4.
+EXP: l² + m² + n² = 1. So n² = 1 − 1/4 − 1/4 = 1/2.
 
 Q: Direction ratios are ________.
 A) proportional to direction cosines

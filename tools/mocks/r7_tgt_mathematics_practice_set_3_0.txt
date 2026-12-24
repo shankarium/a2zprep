@@ -54,7 +54,7 @@ B) 1/12
 C) 1/36
 D) 7/36
 ANS: A
-EXP: 1/6. 6 of 36.
+EXP: Two dice give 36 results. A sum of 7 comes from (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1): 6 ways. Probability = 6/36 = 1/6.
 
 Q: If A is a square matrix of order 3 and |A| = 5, what is the value of |adj(adj A)|?
 A) 25
@@ -78,7 +78,7 @@ B) 16
 C) 32
 D) 80
 ANS: D
-EXP: 80. naⁿ⁻¹ = 5 × 16.
+EXP: Use lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 5 and a = 2: 5 × 2⁴ = 5 × 16 = 80.
 
 Q: Distance of (3, 4, 0) from the origin is ________.
 A) 5
@@ -86,7 +86,7 @@ B) 7
 C) 12
 D) 25
 ANS: A
-EXP: 5. √(9 + 16).
+EXP: Distance = √(3² + 4² + 0²) = √(9 + 16) = √25 = 5.
 
 Q: Domain of sin⁻¹x is ________.
 A) [0, π]
@@ -102,7 +102,7 @@ B) (12, 0)
 C) (−3, 0)
 D) (0, 3)
 ANS: A
-EXP: (3, 0). 4a = 12.
+EXP: Compare y² = 12x with y² = 4ax: 4a = 12 and a = 3. The focus is (a, 0) = (3, 0).
 
 Q: What is the derivative of 4x² + x + 8 at x = 1?
 A) 5
@@ -150,7 +150,7 @@ B) −1 − i
 C) (1 − i)/2
 D) 1 − i
 ANS: C
-EXP: (1 − i)/2. z̄/|z|².
+EXP: z⁻¹ = z̄/|z|² = (1 − i)/(1² + 1²) = (1 − i)/2. Check: (1 + i)(1 − i)/2 = 2/2 = 1.
 
 Q: n(A ∪ B) = 50, n(A) = 30, n(B) = 28. n(A ∩ B) is ________.
 A) 2
@@ -158,7 +158,7 @@ B) 8
 C) 22
 D) 58
 ANS: B
-EXP: 8. 30 + 28 − 50.
+EXP: n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 30 + 28 − 50 = 8.
 
 Q: In (a − b)ⁿ the signs ________.
 A) are all +
@@ -174,7 +174,7 @@ B) 2 × 4
 C) 3 × 3
 D) not defined
 ANS: B
-EXP: 2 × 4. Outer numbers.
+EXP: The columns of A (3) match the rows of B (3), so AB is defined. Its order is the outer numbers: 2 × 4.
 
 Q: I. x² + x − 12 = 0   II. y² + y − 2 = 0   What is the relation between x and y?
 A) x < y
@@ -222,7 +222,7 @@ B) 7/20
 C) 1/2
 D) 17/20
 ANS: A
-EXP: 17/40. 3/10 + 1/8.
+EXP: Total probability: P(red) = ½ × 3/5 + ½ × 1/4 = 3/10 + 1/8 = 12/40 + 5/40 = 17/40.
 
 Q: ⁿC₈ = ⁿC₂ means n is ________.
 A) 6
@@ -230,7 +230,7 @@ B) 8
 C) 10
 D) 16
 ANS: C
-EXP: 10. ⁿCᵣ = ⁿCₙ₋ᵣ.
+EXP: ⁿCᵣ = ⁿCₙ₋ᵣ. If ⁿC₈ = ⁿC₂ then 8 + 2 = n, so n = 10.
 
 Q: Area under y = x from x = 0 to 2 is ________.
 A) 1
@@ -238,7 +238,7 @@ B) 2
 C) 4
 D) 8
 ANS: B
-EXP: 2. ∫₀² x dx.
+EXP: Area = ∫₀² x dx = [x²/2] from 0 to 2 = 4/2 = 2. It is a triangle with base 2 and height 2: ½ × 2 × 2 = 2.
 
 Q: P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) is ________.
 A) 0.2
@@ -246,7 +246,7 @@ B) 0.7
 C) 0.9
 D) 1.1
 ANS: B
-EXP: 0.7. 0.5 + 0.4 − 0.2.
+EXP: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.5 + 0.4 − 0.2 = 0.7.
 
 Q: Determinant of the 3 × 3 identity matrix is ________.
 A) 0
@@ -270,7 +270,7 @@ B) 4/3
 C) 8
 D) 9/2
 ANS: A
-EXP: 8/3. 2b²/a = 8/3.
+EXP: Here a² = 9 (a = 3) and b² = 4. Latus rectum of an ellipse = 2b²/a = 2 × 4/3 = 8/3.
 
 Q: A lower CV means the data are ________.
 A) less consistent
@@ -286,7 +286,7 @@ B) 1
 C) √3
 D) −1
 ANS: B
-EXP: 1. tan 45°.
+EXP: Slope = tan θ, where θ is the angle with the positive x-axis: tan 45° = 1.
 
 Q: f(x) = e^x is ________.
 A) decreasing on ℝ
@@ -302,7 +302,7 @@ B) 25
 C) 60
 D) 120
 ANS: D
-EXP: 120. 5!.
+EXP: The first seat can take any of 5 people, the next 4, then 3, 2 and 1: 5! = 5 × 4 × 3 × 2 × 1 = 120.
 
 Q: The real part of an analytic function f(z) is u = x² − y² + 2x, and f(0) = 0. What is f(z)?
 A) z² + 2z
@@ -326,7 +326,7 @@ B) −1
 C) i
 D) 1
 ANS: A
-EXP: −i. i² × i.
+EXP: i³ = i² × i = −1 × i = −i. The powers of i go i, −1, −i, 1 and repeat.
 
 Q: lim_(x→0) (1 − cos x)/x is ________.
 A) ∞
@@ -334,7 +334,7 @@ B) 1
 C) 0
 D) 1/2
 ANS: C
-EXP: 0. Standard.
+EXP: 1 − cos x = 2 sin²(x/2), so the expression is sin(x/2) × [sin(x/2)/(x/2)]. The first part goes to 0 and the second to 1, so the limit is 0.
 
 Q: What is the term independent of x in (x + 2/x)^8?
 A) 70
@@ -366,7 +366,7 @@ B) defined
 C) commutative
 D) associative
 ANS: C
-EXP: commutative. AB ≠ BA.
+EXP: AB and BA usually give different matrices, and sometimes only one of them is defined. So the order matters. Multiplication is associative and distributive.
 
 Q: Distance between (0, 0, 0) and (2, 2, 1) is ________.
 A) √5
@@ -374,7 +374,7 @@ B) 5
 C) 3
 D) 9
 ANS: C
-EXP: 3. √9.
+EXP: Distance = √(2² + 2² + 1²) = √(4 + 4 + 1) = √9 = 3.
 
 Q: The sides of two similar triangles are in the ratio 3 : 5. If the area of the smaller one is 81 cm², what is the area of the larger one?
 A) 45 cm²
@@ -398,7 +398,7 @@ B) 12
 C) 13
 D) 72
 ANS: B
-EXP: 12 × 12 = 144.
+EXP: Look for the number that gives 144 when multiplied by itself: 12 × 12 = 144. So the square root is 12.
 
 Q: d/dx (e^(3x)) is ________.
 A) 3xe^(3x − 1)
@@ -406,7 +406,7 @@ B) e^(3x)/3
 C) 3e^(3x)
 D) e^(3x)
 ANS: C
-EXP: 3e^(3x). Chain rule.
+EXP: By the chain rule, d/dx (e^u) = e^u × du/dx. With u = 3x, du/dx = 3, so the answer is 3e^(3x).
 
 Q: What is the perimeter of a rectangle 12 cm long and 7 cm wide?
 A) 19 cm
@@ -454,7 +454,7 @@ B) x⁵/5 + C
 C) 5x⁵ + C
 D) x⁵ + C
 ANS: B
-EXP: x⁵/5 + C. Power rule.
+EXP: Use ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C with n = 4: x⁵/5 + C. Check by differentiating: 5x⁴/5 = x⁴.
 
 Q: If A × B = {(1, x), (1, y), (2, x), (2, y)}, B is ________.
 A) {x}
@@ -534,7 +534,7 @@ B) 1/x² + C
 C) log|x| + C
 D) x⁰/0
 ANS: C
-EXP: log|x| + C. Standard.
+EXP: The power rule fails for x⁻¹ because it would divide by zero. Since d/dx (log|x|) = 1/x, the integral is log|x| + C.
 
 Q: The value of 1·2 + 2·2² + 3·2³ + … + 10·2¹⁰ is:
 A) 16 386
@@ -550,7 +550,7 @@ B) 2/52
 C) 1/221
 D) 1/169
 ANS: C
-EXP: 1/221. ⁴C₂/⁵²C₂.
+EXP: Ways to pick 2 aces: ⁴C₂ = 6. Ways to pick any 2 cards: ⁵²C₂ = 1,326. The probability is 6/1,326 = 1/221.
 
 Q: General term of (a + b)ⁿ is Tᵣ₊₁ =
 A) ⁿCᵣ aⁿ⁻ʳ bʳ
@@ -574,7 +574,7 @@ B) 1
 C) 3/4
 D) 1/2
 ANS: B
-EXP: 1. 0 + 1/2 + 1/2.
+EXP: E(X) = Σ x·P(x) = 0 × 1/4 + 1 × 1/2 + 2 × 1/4 = 0 + 1/2 + 1/2 = 1.
 
 Q: Points (1, 2), (2, 4), (3, 6) are ________.
 A) collinear
@@ -622,7 +622,7 @@ B) y = 6x
 C) y = x/3
 D) y = 3x
 ANS: D
-EXP: y = 3x. Slope 3.
+EXP: Slope = (6 − 0)/(2 − 0) = 3. The line passes through the origin, so its equation is y = 3x.
 
 Q: Shortest distance formula uses ________.
 A) |a₁ − a₂|
@@ -638,7 +638,7 @@ B) 8
 C) 15
 D) 16
 ANS: C
-EXP: 15. 2⁴ − 1.
+EXP: A set of 4 elements has 2⁴ = 16 subsets. Leaving out the set itself gives 15 proper subsets.
 
 Q: Solution of dy/dx = x/y is ________.
 A) x² + y² = C
@@ -702,7 +702,7 @@ B) −i
 C) −1
 D) i
 ANS: B
-EXP: −i. Multiply by i/i.
+EXP: Multiply top and bottom by i: 1/i = i/i² = i/(−1) = −i.
 
 Q: What is the distance between the points (3, -1) and (-3, 7)?
 A) 10
@@ -734,7 +734,7 @@ B) 50
 C) 55
 D) 100
 ANS: C
-EXP: 55. n(n + 1)/2.
+EXP: Sum = n(n + 1)/2 = 10 × 11/2 = 55.
 
 Q: In how many ways can 10 identical chocolates be distributed among 4 children so that each child gets at least 1 and no child gets more than 4?
 A) 40
@@ -774,7 +774,7 @@ B) 6 + 4i
 C) 8 − 3i
 D) 6 + 2i
 ANS: D
-EXP: 6 + 2i. Add parts.
+EXP: Add the real parts and the imaginary parts separately: (2 + 4) + (3 − 1)i = 6 + 2i.
 
 Q: If tan θ = 8/8, what is sin θ (θ acute)?
 A) 8/8

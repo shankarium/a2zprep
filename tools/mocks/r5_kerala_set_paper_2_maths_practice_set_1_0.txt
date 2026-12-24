@@ -22,7 +22,7 @@ B) 8
 C) 15
 D) 16
 ANS: C
-EXP: 15. 2⁴ − 1.
+EXP: A set of 4 elements has 2⁴ = 16 subsets. Leaving out the set itself gives 15 proper subsets.
 
 Q: Standard deviation is the square root of ________.
 A) variance
@@ -30,7 +30,7 @@ B) median
 C) mean
 D) range
 ANS: A
-EXP: variance. σ = √σ².
+EXP: Variance is the mean of the squared deviations from the mean. Its square root, the standard deviation σ, is in the same unit as the data.
 
 Q: Number of terms in (x + y)¹⁰ + (x − y)¹⁰ after simplifying is ________.
 A) 5
@@ -38,7 +38,7 @@ B) 6
 C) 11
 D) 22
 ANS: B
-EXP: 6. Odd terms cancel.
+EXP: (x + y)¹⁰ has 11 terms. In the sum the terms with odd powers of y cancel, leaving the powers 0, 2, 4, 6, 8 and 10: 6 terms.
 
 Q: Solution of dy/dx = x/y is ________.
 A) y² − x² = C
@@ -78,7 +78,7 @@ B) only if x = y
 C) yes
 D) always
 ANS: A
-EXP: no. 0 ≥ 4 is false.
+EXP: Put x = 0 and y = 0: 0 + 0 = 0, and 0 ≥ 4 is false. So the origin is not in the solution region, which lies on the other side of the line.
 
 Q: lim_(x→0) sin x/x is ________.
 A) 0
@@ -86,7 +86,7 @@ B) 1
 C) ∞
 D) π
 ANS: B
-EXP: 1. x in radians.
+EXP: When x (in radians) is very small, sin x is almost equal to x, so the ratio goes to 1. This is a standard limit.
 
 Q: If A is 2 × 3 and B is 3 × 4, then AB has order ________.
 A) not defined
@@ -94,7 +94,7 @@ B) 3 × 3
 C) 2 × 4
 D) 4 × 2
 ANS: C
-EXP: 2 × 4. Outer numbers.
+EXP: The columns of A (3) match the rows of B (3), so AB is defined. Its order is the outer numbers: 2 × 4.
 
 Q: Principal value of cos⁻¹(1/2) is ________.
 A) −π/3
@@ -102,7 +102,7 @@ B) π/3
 C) π/6
 D) 5π/3
 ANS: B
-EXP: π/3. In [0, π].
+EXP: cos(π/3) = 1/2, and π/3 lies in the principal range [0, π]. So cos⁻¹(1/2) = π/3.
 
 Q: Period of tan x is ________.
 A) 4π
@@ -110,7 +110,7 @@ B) π/2
 C) 2π
 D) π
 ANS: D
-EXP: π. Repeats every π.
+EXP: tan(x + π) = tan x for every x, and no smaller positive number does this. So the period is π. For sin x and cos x it is 2π.
 
 Q: If f′(x) > 0 on an interval, f is ________.
 A) zero
@@ -134,7 +134,7 @@ B) √45 + 1
 C) 9
 D) 3√5
 ANS: D
-EXP: 3√5. √(25 + 16 + 4).
+EXP: Differences: −4 − 1 = −5, 1 − (−3) = 4 and 2 − 4 = −2. Distance = √(25 + 16 + 4) = √45 = 3√5.
 
 Q: ∫₀² (3x² + 1) dx equals ________.
 A) 6
@@ -158,7 +158,7 @@ B) 2
 C) 5
 D) 10
 ANS: B
-EXP: 2. |−10|/5.
+EXP: Distance = |ax₁ + by₁ + c|/√(a² + b²) = |−10|/√(9 + 16) = 10/5 = 2.
 
 Q: (î + 2ĵ) · (3î − ĵ) equals ________.
 A) −1
@@ -166,7 +166,7 @@ B) 1
 C) 3
 D) 5
 ANS: B
-EXP: 1. 3 − 2.
+EXP: Multiply matching parts and add: 1 × 3 + 2 × (−1) = 3 − 2 = 1.
 
 Q: cos(−60°) equals ________.
 A) 1/2
@@ -174,7 +174,7 @@ B) √3/2
 C) −√3/2
 D) −1/2
 ANS: A
-EXP: 1/2. cos is even.
+EXP: Cosine is an even function: cos(−x) = cos x. So cos(−60°) = cos 60° = 1/2.
 
 Q: A rectangle of perimeter 40 cm has maximum area ________.
 A) 80 cm²
@@ -198,7 +198,7 @@ B) 2
 C) 1
 D) 0
 ANS: A
-EXP: 4/3. (2 + 0 + 2)/3.
+EXP: Mean = (2 + 4 + 6)/3 = 4. The distances from it are 2, 0 and 2. Mean deviation = (2 + 0 + 2)/3 = 4/3.
 
 Q: In how many ways can 5 people sit in a row?
 A) 24
@@ -206,7 +206,7 @@ B) 25
 C) 60
 D) 120
 ANS: D
-EXP: 120. 5!.
+EXP: The first seat can take any of 5 people, the next 4, then 3, 2 and 1: 5! = 5 × 4 × 3 × 2 × 1 = 120.
 
 Q: Distance between parallel lines r = a₁ + λb and r = a₂ + μb is ________.
 A) |b × (a₂ − a₁)|/|b|
@@ -230,7 +230,7 @@ B) 3, 4, 5
 C) 4, 6, 8
 D) 5, 8, 11
 ANS: B
-EXP: 3, 4, 5. Differences.
+EXP: Direction ratios are the differences of the coordinates: 4 − 1 = 3, 6 − 2 = 4 and 8 − 3 = 5. So they are 3, 4, 5.
 
 Q: sin⁻¹x + cos⁻¹x equals ________.
 A) π
@@ -246,7 +246,7 @@ B) 64
 C) 128
 D) 256
 ANS: C
-EXP: 128. 2⁷.
+EXP: It is a GP with a = 1 and r = 2. The nth term is arⁿ⁻¹, so the 8th is 2⁷ = 128.
 
 Q: (A ∪ B)′ equals ________.
 A) A − B
@@ -254,7 +254,7 @@ B) A′ ∪ B′
 C) A′ ∩ B′
 D) A ∩ B
 ANS: C
-EXP: A′ ∩ B′. De Morgan.
+EXP: De Morgan's law: what is outside the union is outside A and also outside B, so (A ∪ B)′ = A′ ∩ B′. In the same way (A ∩ B)′ = A′ ∪ B′.
 
 Q: How many 2-digit numbers can be formed from 1–5 with repetition?
 A) 10
@@ -262,7 +262,7 @@ B) 20
 C) 25
 D) 32
 ANS: C
-EXP: 25. 5 × 5.
+EXP: The tens place can take any of 5 digits and so can the units place, as repetition is allowed: 5 × 5 = 25.
 
 Q: P(A|A) equals ________.
 A) 0
@@ -270,7 +270,7 @@ B) 1
 C) P(A)
 D) P(A)²
 ANS: B
-EXP: 1. Certain within A.
+EXP: P(A|A) = P(A ∩ A)/P(A) = P(A)/P(A) = 1. If A has already happened, it is certain.
 
 Q: Slope of 3x + 4y − 7 = 0 is ________.
 A) −3/4
@@ -278,7 +278,7 @@ B) 4/3
 C) −4/3
 D) 3/4
 ANS: A
-EXP: −3/4. −A/B.
+EXP: For Ax + By + C = 0 the slope is −A/B = −3/4. Or write y = −(3/4)x + 7/4 and read off the slope.
 
 Q: Solve −2x ≥ 8.
 A) x ≤ 4
@@ -294,7 +294,7 @@ B) 0
 C) 1
 D) ∞
 ANS: C
-EXP: 1. sin x/x × 1/cos x.
+EXP: tan x/x = (sin x/x) × (1/cos x). As x → 0 the first part goes to 1 and cos x goes to 1, so the limit is 1.
 
 Q: ∫cos x dx is ________.
 A) −cos x + C
@@ -310,7 +310,7 @@ B) (1 ± i√3)/2
 C) ±i
 D) (−1 ± i√3)/2
 ANS: D
-EXP: (−1 ± i√3)/2. D = −3.
+EXP: D = b² − 4ac = 1 − 4 = −3, so √D = i√3. The roots are (−b ± √D)/2a = (−1 ± i√3)/2.
 
 Q: |3 2; 1 4| equals ________.
 A) −10
@@ -318,7 +318,7 @@ B) 10
 C) 11
 D) 14
 ANS: B
-EXP: 10. 3×4 − 2×1.
+EXP: The determinant |a b; c d| = ad − bc = 3 × 4 − 2 × 1 = 12 − 2 = 10.
 
 Q: lim_(x→1) (x² − 1)/(x − 1) is ________.
 A) undefined
@@ -326,7 +326,7 @@ B) 2
 C) 1
 D) 0
 ANS: B
-EXP: 2. x + 1 at x = 1.
+EXP: Factorise: (x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1. As x → 1 this goes to 2.
 
 Q: dy/dx = (x + y)/x is ________.
 A) homogeneous
@@ -358,7 +358,7 @@ B) (0, 3)
 C) (3, 0)
 D) (−3, 0)
 ANS: C
-EXP: (3, 0). 4a = 12.
+EXP: Compare y² = 12x with y² = 4ax: 4a = 12 and a = 3. The focus is (a, 0) = (3, 0).
 
 Q: Points (1, 1), (2, 3), (3, 5) are ________.
 A) an equilateral triangle
@@ -382,7 +382,7 @@ B) 8
 C) 16
 D) 32
 ANS: C
-EXP: 16. 4a.
+EXP: For y² = 4ax the latus rectum has length 4a. Here 4a = 16, so it is 16.
 
 Q: (2 + 3i) + (4 − i) is ________.
 A) 8 − 3i
@@ -390,15 +390,15 @@ B) 2 + 2i
 C) 6 + 2i
 D) 6 + 4i
 ANS: C
-EXP: 6 + 2i. Add parts.
+EXP: Add the real parts and the imaginary parts separately: (2 + 4) + (3 − 1)i = 6 + 2i.
 
-Q: For the same sets, A − B is ________.
+Q: If A = {1, 2, 3} and B = {2, 3, 4}, then A − B is ________.
 A) {4}
 B) {1}
 C) {1, 4}
 D) {2, 3}
 ANS: B
-EXP: {1}. In A, not in B.
+EXP: A − B holds the elements that are in A but not in B. Here only 1 is in A and not in B, so A − B = {1}.
 
 Q: The region satisfying all constraints is the ________.
 A) infeasible region
@@ -422,7 +422,7 @@ B) −3
 C) 3
 D) 4
 ANS: A
-EXP: −4. 3 − 7.
+EXP: Common difference = any term − the one before it = 3 − 7 = −4. Check: −1 − 3 = −4.
 
 Q: If σ = 4 and x̄ = 20, CV is ________.
 A) 5%
@@ -430,7 +430,7 @@ B) 20%
 C) 25%
 D) 80%
 ANS: B
-EXP: 20%. 4/20 × 100.
+EXP: CV = σ/x̄ × 100 = 4/20 × 100 = 20%. A smaller CV means more consistent data.
 
 Q: f(x) = 2x + 1 on ℝ → ℝ is ________.
 A) only one-one
@@ -454,7 +454,7 @@ B) (3, 0, 5)
 C) (0, 4, 5)
 D) (3, 4, 0)
 ANS: D
-EXP: (3, 4, 0). Set z = 0.
+EXP: Every point of the xy-plane has z = 0. Dropping a perpendicular keeps x and y the same, so the foot is (3, 4, 0).
 
 Q: Solve 3(x − 1) ≤ 2(x − 3).
 A) x ≥ −3
@@ -470,7 +470,7 @@ B) (1 − i)/2
 C) (1 + i)/2
 D) 1 − i
 ANS: B
-EXP: (1 − i)/2. z̄/|z|².
+EXP: z⁻¹ = z̄/|z|² = (1 − i)/(1² + 1²) = (1 − i)/2. Check: (1 + i)(1 − i)/2 = 2/2 = 1.
 
 Q: i⁹⁹ equals ________.
 A) −i
@@ -478,7 +478,7 @@ B) 1
 C) i
 D) −1
 ANS: A
-EXP: −i. 99 = 4 × 24 + 3.
+EXP: Powers of i repeat after every 4. 99 = 4 × 24 + 3, so i⁹⁹ = i³ = −i.
 
 Q: Limits of integration for the area between two curves come from ________.
 A) x = 0 and 1 always
@@ -510,7 +510,7 @@ B) 21
 C) 35
 D) 210
 ANS: C
-EXP: 35. ⁷C₃.
+EXP: The order does not matter, so use combinations: ⁷C₃ = (7 × 6 × 5)/(3 × 2 × 1) = 35.
 
 Q: R = {(1, 2), (2, 4), (3, 6)}. Range is ________.
 A) {2, 4, 6}
@@ -534,7 +534,7 @@ B) A
 C) both
 D) neither
 ANS: B
-EXP: A. CV 20% vs 25%.
+EXP: Compare the CV = σ/mean × 100. A: 10/50 × 100 = 20%. B: 10/40 × 100 = 25%. The smaller CV belongs to A, who is more consistent.
 
 Q: Latus rectum of x²/9 + y²/4 = 1 is ________.
 A) 8
@@ -542,7 +542,7 @@ B) 8/3
 C) 4/3
 D) 9/2
 ANS: B
-EXP: 8/3. 2b²/a = 8/3.
+EXP: Here a² = 9 (a = 3) and b² = 4. Latus rectum of an ellipse = 2b²/a = 2 × 4/3 = 8/3.
 
 Q: d/dx (tan⁻¹x) is ________.
 A) sec²x
@@ -550,7 +550,7 @@ B) 1/(1 + x²)
 C) 1/√(1 − x²)
 D) −1/(1 + x²)
 ANS: B
-EXP: 1/(1 + x²). Standard.
+EXP: If y = tan⁻¹ x, then x = tan y and dx/dy = sec² y = 1 + tan² y = 1 + x². So dy/dx = 1/(1 + x²).
 
 Q: |5 −1; 2 3| equals ________.
 A) −17
@@ -558,7 +558,7 @@ B) 13
 C) 15
 D) 17
 ANS: D
-EXP: 17. 15 − (−2).
+EXP: The determinant |a b; c d| = ad − bc = 5 × 3 − (−1) × 2 = 15 + 2 = 17. Watch the double minus.
 
 Q: Two positive numbers add to 16. Their product is largest when they are ________.
 A) 8 and 8
@@ -598,7 +598,7 @@ B) diagonal matrix
 C) square matrix
 D) column matrix
 ANS: A
-EXP: row matrix. One row.
+EXP: Order 1 × n means 1 row and n columns, so it is a row matrix. A matrix of order n × 1 is a column matrix.
 
 Q: AM of 8 and 14 is ________.
 A) 6
@@ -606,7 +606,7 @@ B) 11
 C) 22
 D) 112
 ANS: B
-EXP: 11. (8 + 14)/2.
+EXP: Arithmetic mean = (8 + 14)/2 = 22/2 = 11.
 
 Q: ∫dx/(1 + x²) is ________.
 A) tan⁻¹x + C
@@ -614,7 +614,7 @@ B) sin⁻¹x + C
 C) log(1 + x²) + C
 D) 1/(1 + x²) + C
 ANS: A
-EXP: tan⁻¹x + C. Standard.
+EXP: Since d/dx (tan⁻¹ x) = 1/(1 + x²), the integral is tan⁻¹ x + C.
 
 Q: tan⁻¹x + cot⁻¹x equals ________.
 A) π/2
@@ -638,4 +638,4 @@ B) 5
 C) 7
 D) 25
 ANS: B
-EXP: 5. √(9 + 16).
+EXP: |3î + 4ĵ| = √(3² + 4²) = √(9 + 16) = √25 = 5.

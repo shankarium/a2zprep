@@ -2,11 +2,11 @@
 
 Q: The number of ways of choosing 2 items from 7 distinct items is ____.
 ANS: 21
-EXP: 7C2 = 21.
+EXP: The order does not matter, so use combinations: 7C2 = (7 × 6) ÷ (2 × 1) = 42 ÷ 2 = 21.
 
 Q: The determinant of [[6, 2], [2, 1]] is ____.
 ANS: 2
-EXP: ad − bc = 6 − 4 = 2.
+EXP: For [[a, b], [c, d]] the determinant is ad − bc = 6 × 1 − 2 × 2 = 6 − 4 = 2.
 
 Q: If z = 5 + 12i, then |z|² is ____.
 ANS: 169
@@ -18,4 +18,4 @@ EXP: 4d = 16, so d = 4 and a = 17 − 16 = 1.
 
 Q: The area (in square units) of the triangle with vertices (0, 0), (6, 0) and (4, 5) is ____.
 ANS: 15
-EXP: ½ × 6 × 5 = 15.
+EXP: Take the side from (0, 0) to (6, 0) as the base, 6. The height is the y-value of the third point, 5. Area = ½ × 6 × 5 = 15.

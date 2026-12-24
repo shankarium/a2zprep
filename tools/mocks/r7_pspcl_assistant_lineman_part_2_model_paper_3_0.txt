@@ -14,7 +14,7 @@ B) 5 Ω
 C) 1.714 Ω
 D) 7 Ω
 ANS: B
-EXP: Z = √(3² + 4²) = 5 Ω.
+EXP: Z = √(R² + X_L²) = √(3² + 4²) = √25 = 5 Ω. The two are added like the sides of a right-angled triangle, not directly.
 
 Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
 A) 240 rpm
@@ -166,7 +166,7 @@ B) 46 V
 C) 23 V
 D) 2,300 V
 ANS: C
-EXP: 230 × 50 ÷ 500.
+EXP: Vs/Vp = Ns/Np. So Vs = 230 × 50/500 = 23 V. There are fewer turns on the secondary, so it is a step-down transformer.
 
 Q: A meter of 100 Ω resistance gives full-scale deflection at 10 mA. What series resistance turns it into a voltmeter reading up to 10 V?
 A) 1,000 Ω
@@ -254,7 +254,7 @@ B) 2 Ω
 C) 6 Ω
 D) 18 Ω
 ANS: B
-EXP: 6 ÷ 3.
+EXP: For n equal resistors in parallel the total is R/n = 6/3 = 2 Ω. (In series it would be 18 Ω.)
 
 Q: Pentavalent impurities added to silicon give:
 A) a P-type semiconductor

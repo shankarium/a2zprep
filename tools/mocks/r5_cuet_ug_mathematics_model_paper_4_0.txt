@@ -6,7 +6,7 @@ B) 1
 C) 0
 D) doubled
 ANS: C
-EXP: 0. Standard property.
+EXP: Interchanging two rows changes the sign of a determinant. If the two rows are the same nothing changes, so D = −D, which gives D = 0.
 
 Q: y = Ce^x satisfies ________.
 A) dy/dx = y
@@ -38,7 +38,7 @@ B) π/2
 C) π/4
 D) 5π/4
 ANS: C
-EXP: π/4. In (−π/2, π/2).
+EXP: tan(π/4) = 1, and π/4 lies in the principal range (−π/2, π/2). So tan⁻¹(1) = π/4.
 
 Q: a · b = 0 for non-zero vectors means they are ________.
 A) parallel
@@ -78,7 +78,7 @@ B) commutative
 C) defined
 D) associative
 ANS: B
-EXP: commutative. AB ≠ BA.
+EXP: AB and BA usually give different matrices, and sometimes only one of them is defined. So the order matters. Multiplication is associative and distributive.
 
 Q: The function to be maximised or minimised is the ________.
 A) feasible region
@@ -118,7 +118,7 @@ B) |A| + |B|
 C) |A|/|B|
 D) |A||B|
 ANS: D
-EXP: |A||B|. Product rule.
+EXP: For two square matrices of the same order, the determinant of the product is the product of the determinants: |AB| = |A||B|.
 
 Q: Distance between parallel lines r = a₁ + λb and r = a₂ + μb is ________.
 A) |b × (a₂ − a₁)|/|b|
@@ -142,7 +142,7 @@ B) e
 C) e + 1
 D) 1
 ANS: A
-EXP: e − 1. [eˣ]₀¹.
+EXP: Area = ∫₀¹ eˣ dx = [eˣ] from 0 to 1 = e − 1, about 1.72.
 
 Q: Area of the parallelogram on a and b is ________.
 A) a · b
@@ -158,7 +158,7 @@ B) 8
 C) 9
 D) 12
 ANS: C
-EXP: 9. At (1, 3).
+EXP: Put each corner in Z = 3x + 2y: (0, 0) gives 0, (0, 4) gives 8, (1, 3) gives 3 + 6 = 9 and (2, 0) gives 6. The largest is 9.
 
 Q: a × a equals ________.
 A) 1
@@ -182,7 +182,7 @@ B) −π/3
 C) π/3
 D) 2π/3
 ANS: D
-EXP: 2π/3. π − π/3.
+EXP: cos⁻¹(−x) = π − cos⁻¹ x. So cos⁻¹(−1/2) = π − π/3 = 2π/3, which lies in the principal range [0, π].
 
 Q: f(x) = x² on ℝ → ℝ is ________.
 A) bijective
@@ -206,7 +206,7 @@ B) 5
 C) 7
 D) 25
 ANS: B
-EXP: 5. √(9 + 16).
+EXP: |3î + 4ĵ| = √(3² + 4²) = √(9 + 16) = √25 = 5.
 
 Q: A line making equal angles with the axes has l = m = n = ________.
 A) ±1/√3
@@ -214,7 +214,7 @@ B) 1/√2
 C) 1/3
 D) 1
 ANS: A
-EXP: ±1/√3. 3l² = 1.
+EXP: Direction cosines satisfy l² + m² + n² = 1. If l = m = n, then 3l² = 1 and l = ±1/√3.
 
 Q: Slope of the tangent to y = x³ at x = 2 is ________.
 A) 4
@@ -222,7 +222,7 @@ B) 6
 C) 8
 D) 12
 ANS: D
-EXP: 12. 3x².
+EXP: The slope of the tangent is dy/dx = 3x². At x = 2 it is 3 × 4 = 12.
 
 Q: A bounded feasible region always has ________.
 A) only a maximum
@@ -246,7 +246,7 @@ B) −
 C) +
 D) none
 ANS: B
-EXP: −. (−1)^(1+2).
+EXP: The sign of a cofactor is (−1)^(i+j). For a₁₂ it is (−1)³ = −1, so the minor is taken with a minus sign.
 
 Q: X takes 0, 1, 2 with probabilities 1/4, 1/2, 1/4. E(X) is ________.
 A) 1/2
@@ -254,7 +254,7 @@ B) 2
 C) 3/4
 D) 1
 ANS: D
-EXP: 1. 0 + 1/2 + 1/2.
+EXP: E(X) = Σ x·P(x) = 0 × 1/4 + 1 × 1/2 + 2 × 1/4 = 0 + 1/2 + 1/2 = 1.
 
 Q: Slope of the normal to y = x² at x = 1 is ________.
 A) 1/2
@@ -270,7 +270,7 @@ B) 0.25
 C) 0.4
 D) 0.7
 ANS: C
-EXP: 0.4. 0.2/0.5.
+EXP: P(A|B) = P(A ∩ B)/P(B) = 0.2/0.5 = 0.4.
 
 Q: A function has an inverse only if it is ________.
 A) continuous
@@ -286,7 +286,7 @@ B) (−∞, 0) only
 C) ℝ
 D) nowhere
 ANS: C
-EXP: ℝ. f′ = 3x² ≥ 0.
+EXP: f′(x) = 3x² is never negative, and it is zero only at the single point x = 0. So x³ increases on the whole of ℝ.
 
 Q: P(A|B) equals ________.
 A) P(A ∩ B)/P(A)
@@ -318,7 +318,7 @@ B) y = Cx
 C) y = x + C
 D) x² + y² = C
 ANS: A
-EXP: xy = C. dy/y = −dx/x.
+EXP: Separate the variables: dy/y = −dx/x. Integrate: log y = −log x + constant, so log(xy) = constant and xy = C.
 
 Q: ∫eˣ(sin x + cos x) dx is ________.
 A) eˣ(sin x − cos x) + C
@@ -350,7 +350,7 @@ B) −1/(1 + x²)
 C) 1/√(1 − x²)
 D) 1/(1 + x²)
 ANS: D
-EXP: 1/(1 + x²). Standard.
+EXP: If y = tan⁻¹ x, then x = tan y and dx/dy = sec² y = 1 + tan² y = 1 + x². So dy/dx = 1/(1 + x²).
 
 Q: If the curve is below the x-axis, the definite integral is ________.
 A) undefined

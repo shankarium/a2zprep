@@ -42,7 +42,7 @@ REF: GATE EC: Engineering Mathematics
 
 Q: Three resistors of 3 Ω, 6 Ω and 2 Ω: the first two are in parallel, and the third is in series with them. The total resistance, in ohm, is ____.
 ANS: 4
-EXP: 3 ∥ 6 + 2. Answer: 4.
+EXP: 3 Ω and 6 Ω in parallel: (3 × 6)/(3 + 6) = 18/9 = 2 Ω. Add the 2 Ω in series: 2 + 2 = 4 Ω.
 REF: GATE EC: Networks
 
 Q: An LC circuit has L = 1 mH and C = 1 μF. Its resonant frequency, in kHz, is ____. (Round off to 2 decimal places.)
@@ -92,7 +92,7 @@ REF: GATE EC: Analog Circuits
 
 Q: An 8-bit ADC has an input range of 0 to 5 V. Its step size (range ÷ 2ⁿ), in mV, is ____. (Round off to 2 decimal places.)
 ANS: 19.53
-EXP: 5/2^8. Answer: 19.53.
+EXP: Step size = range ÷ 2ⁿ = 5 V ÷ 2⁸ = 5/256 = 0.01953 V = 19.53 mV.
 REF: GATE EC: Digital Circuits
 
 Q: A 4-bit ripple counter uses flip-flops with a propagation delay of 10 ns each. The highest clock frequency for a correct count, in MHz, is ____.
@@ -102,12 +102,12 @@ REF: GATE EC: Digital Circuits
 
 Q: The number of select lines in a 16-to-1 multiplexer is ____.
 ANS: 4
-EXP: log₂16. Answer: 4.
+EXP: A multiplexer with n select lines can choose among 2ⁿ inputs. 2⁴ = 16, so 4 lines are needed.
 REF: GATE EC: Digital Circuits
 
 Q: The sum of the sequence x[n] = (0.5)ⁿ u[n] over all n is ____.
 ANS: 2
-EXP: 1/(1 − a). Answer: 2.
+EXP: It is the geometric series 1 + 0.5 + 0.25 + … Its sum is 1/(1 − 0.5) = 2.
 REF: GATE EC: Signals and Systems
 
 Q: The energy of the signal x(t) = 3e^(−2t)u(t) is ____.
@@ -152,7 +152,7 @@ REF: GATE EC: Communications
 
 Q: A signal is sampled at 8 kHz and coded with 8 bits a sample in PCM. The bit rate, in kbps, is ____.
 ANS: 64
-EXP: 8 × 8. Answer: 64.
+EXP: Bit rate = samples per second × bits per sample = 8 × 10³ × 8 = 64 × 10³ bits a second = 64 kbps.
 REF: GATE EC: Communications
 
 Q: A line with a characteristic impedance of 50 Ω ends in a resistive load of 100 Ω. The voltage standing wave ratio is ____.

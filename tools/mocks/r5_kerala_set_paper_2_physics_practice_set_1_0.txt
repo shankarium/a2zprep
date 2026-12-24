@@ -6,7 +6,7 @@ B) weber
 C) henry
 D) farad
 ANS: D
-EXP: farad. 1 F = 1 C/V.
+EXP: C = Q/V, so 1 farad = 1 coulomb per volt. It is a very large unit, so µF and pF are used in practice.
 
 Q: Speed of sound in air increases with ________.
 A) loudness
@@ -14,7 +14,7 @@ B) pressure at fixed T
 C) temperature
 D) frequency
 ANS: C
-EXP: temperature. v ∝ √T.
+EXP: v is proportional to √T, where T is the absolute temperature. In air it rises by about 0.6 m/s for each 1 °C. Pressure alone does not change it.
 
 Q: Angle between true north and magnetic north is ________.
 A) declination
@@ -30,7 +30,7 @@ B) 7.9 km/s
 C) 11.2 km/s
 D) 30 km/s
 ANS: C
-EXP: 11.2 km/s. √(2gR).
+EXP: v = √(2gR) = √(2 × 9.8 × 6.4 × 10⁶) ≈ 11.2 × 10³ m/s = 11.2 km/s. The mass of the body does not matter.
 
 Q: A 5 kg body accelerates at 2 m/s². Net force is ________.
 A) 0.4 N
@@ -38,7 +38,7 @@ B) 10 N
 C) 7 N
 D) 2.5 N
 ANS: B
-EXP: 10 N. F = ma.
+EXP: F = ma = 5 × 2 = 10 N.
 
 Q: Where speed increases, pressure ________.
 A) doubles
@@ -46,7 +46,7 @@ B) increases
 C) stays same
 D) decreases
 ANS: D
-EXP: decreases. Bernoulli.
+EXP: Bernoulli's principle: along a level flow P + ½ρv² stays constant. When the speed v rises, the pressure P must fall. This lifts aircraft wings and works sprayers.
 
 Q: 1 kWh equals ________.
 A) 1000 J
@@ -86,7 +86,7 @@ B) ½k_BT
 C) 2k_BT
 D) k_BT
 ANS: B
-EXP: ½k_BT. Equipartition.
+EXP: By the law of equipartition each degree of freedom has an average energy of ½k_BT. A monatomic molecule has three of them, so its energy is (3/2)k_BT.
 
 Q: Focal length of a mirror with R = 40 cm is ________.
 A) 10 cm
@@ -94,7 +94,7 @@ B) 20 cm
 C) 40 cm
 D) 80 cm
 ANS: B
-EXP: 20 cm. f = R/2.
+EXP: f = R/2 = 40/2 = 20 cm. The focus is halfway between the pole and the centre of curvature.
 
 Q: Capacitance of a parallel plate capacitor is ________.
 A) A/ε₀d
@@ -102,7 +102,7 @@ B) ε₀Ad
 C) ε₀A/d
 D) ε₀d/A
 ANS: C
-EXP: ε₀A/d. C = ε₀A/d.
+EXP: C = ε₀A/d: it grows with the plate area A and falls with the gap d. Filling the gap with a dielectric multiplies it by K.
 
 Q: Every point on a wavefront acts as a new source. This is ________.
 A) Malus’s law
@@ -118,7 +118,7 @@ B) double
 C) half
 D) four times
 ANS: D
-EXP: four times. KE ∝ v².
+EXP: KE = ½mv². If v becomes 2v, then (2v)² = 4v², so the KE becomes four times. That is why the braking distance also becomes four times.
 
 Q: In a pure resistor, current and voltage are ________.
 A) 90° apart
@@ -134,7 +134,7 @@ B) 2S/r
 C) 4S/r
 D) S/r
 ANS: C
-EXP: 4S/r. Two surfaces.
+EXP: A soap bubble has two surfaces, inner and outer, and each gives 2S/r. The total is 4S/r. A liquid drop has one surface: 2S/r.
 
 Q: Heat from the Sun reaches us by ________.
 A) conduction
@@ -254,7 +254,7 @@ B) mB sin θ
 C) mB cos θ
 D) m/B
 ANS: B
-EXP: mB sin θ. τ = m × B.
+EXP: τ = m × B, with size mB sin θ, where θ is the angle between the magnet's axis and the field. It is greatest at 90° and zero when the magnet lies along the field.
 
 Q: The idea of displacement current was given by ________.
 A) Hertz
@@ -270,7 +270,7 @@ B) 33%
 C) 50%
 D) 75%
 ANS: A
-EXP: 25%. 1 − 300/400.
+EXP: η = 1 − T₂/T₁ = 1 − 300/400 = 1/4 = 25%. The temperatures must be in kelvin.
 
 Q: Capacitive reactance is ________.
 A) ωL
@@ -310,7 +310,7 @@ B) 1/T
 C) T⁴
 D) T
 ANS: C
-EXP: T⁴. Stefan–Boltzmann.
+EXP: Stefan–Boltzmann law: the power radiated is σAT⁴. Doubling the absolute temperature makes it 2⁴ = 16 times.
 
 Q: Two charges 1 μC each are 1 m apart in air. The force is ________.
 A) 9 × 10⁻⁶ N
@@ -334,7 +334,7 @@ B) vr
 C) v/r
 D) r/v²
 ANS: A
-EXP: v²/r. Also ω²r.
+EXP: The direction of the velocity keeps changing, which needs an acceleration v²/r towards the centre. With v = ωr it is also ω²r.
 
 Q: Work done by a force perpendicular to motion is ________.
 A) negative
@@ -342,7 +342,7 @@ B) Fd
 C) maximum
 D) zero
 ANS: D
-EXP: zero. cos 90° = 0.
+EXP: W = Fd cos θ, and cos 90° = 0. So a coolie walking on level ground with a load on the head does no work against gravity.
 
 Q: Telescope with f_o = 100 cm, f_e = 5 cm. Length in normal adjustment is ________.
 A) 20 cm
@@ -382,7 +382,7 @@ B) ⅖MR²
 C) MR²
 D) 2MR²
 ANS: A
-EXP: ½MR². Standard.
+EXP: For a uniform disc about the axis through its centre at right angles to it, I = ½MR². For a ring, with all its mass at the rim, it is MR².
 
 Q: Output ripple frequency of a full-wave rectifier on 50 Hz is ________.
 A) 50 Hz
@@ -406,7 +406,7 @@ B) newton
 C) farad
 D) tesla
 ANS: A
-EXP: volt. 1 V = 1 J/C.
+EXP: Potential is work done per unit charge, so 1 volt = 1 joule per coulomb.
 
 Q: Hooke’s law holds up to the ________.
 A) proportional limit
@@ -454,7 +454,7 @@ B) half
 C) double
 D) the same
 ANS: A
-EXP: four times. E ∝ A².
+EXP: E = ½kA². If A becomes 2A, then (2A)² = 4A², so the energy becomes four times.
 
 Q: Torque on a current loop is maximum when its plane is ________.
 A) perpendicular to B
@@ -550,7 +550,7 @@ B) 1 s
 C) 2 s
 D) 4 s
 ANS: C
-EXP: 2 s. About 1 m long.
+EXP: A seconds pendulum takes 1 s for each swing from side to side, so a full to-and-fro swing takes 2 s. From T = 2π√(L/g) its length is about 1 m.
 
 Q: 4.2 × 1.25 = 5.25 should be written as ________.
 A) 5.2
@@ -566,7 +566,7 @@ B) 35 km/h
 C) 60 km/h
 D) 120 km/h
 ANS: A
-EXP: 20 km/h. Subtract.
+EXP: For the same direction the relative speed is the difference: 70 − 50 = 20 km/h. For opposite directions it would be 120 km/h.
 
 Q: Forward bias means ________.
 A) p-side to positive terminal
@@ -590,7 +590,7 @@ B) 2 J
 C) 500 J
 D) 15 J
 ANS: A
-EXP: 50 J. W = Fd.
+EXP: W = Fd cos θ. The force is along the motion, so θ = 0 and W = 10 × 5 = 50 J.
 
 Q: Eddy currents are reduced in transformer cores by ________.
 A) using copper
@@ -646,7 +646,7 @@ B) 1 kg m s⁻²
 C) 1 kg m s⁻¹
 D) 1 g cm s⁻²
 ANS: B
-EXP: 1 kg m s⁻². F = ma.
+EXP: From F = ma, one newton is the force that gives a mass of 1 kg an acceleration of 1 m/s². So 1 N = 1 kg m s⁻².
 
 Q: Horizontal component of a 10 N force at 60° to the horizontal is ________.
 A) 8.66 N
@@ -654,7 +654,7 @@ B) 0
 C) 5 N
 D) 10 N
 ANS: C
-EXP: 5 N. 10 cos 60°.
+EXP: Horizontal component = F cos θ = 10 × cos 60° = 10 × 1/2 = 5 N. The vertical one is 10 sin 60° = 8.66 N.
 
 Q: The unit of stress is ________.
 A) m
@@ -662,7 +662,7 @@ B) J
 C) N
 D) N/m²
 ANS: D
-EXP: N/m². Pascal.
+EXP: Stress = force ÷ area, so its unit is N/m², also called the pascal. Strain is a ratio and has no unit.
 
 Q: A wire is stretched to twice its length. Its resistance becomes ________.
 A) 2 times
@@ -678,7 +678,7 @@ B) ½kA²
 C) ½mv
 D) kA²
 ANS: B
-EXP: ½kA². Constant.
+EXP: Total energy = ½mv² + ½kx² = ½kA² at every point. Kinetic and potential energy change into each other, but the sum stays the same.
 
 Q: Total magnetic flux through any closed surface is ________.
 A) μ₀m
@@ -702,7 +702,7 @@ B) 3 eV
 C) 0.5 eV
 D) 2 eV
 ANS: D
-EXP: 2 eV. 1240/620.
+EXP: E = hc/λ = 1240 eV nm ÷ 620 nm = 2 eV.
 
 Q: AC ammeters and voltmeters read ________.
 A) peak values
@@ -726,7 +726,7 @@ B) 13.6 eV
 C) 12.1 eV
 D) 3.4 eV
 ANS: A
-EXP: 10.2 eV. 13.6 − 3.4.
+EXP: Eₙ = −13.6/n² eV: E₂ = −3.4 eV and E₁ = −13.6 eV. The photon carries the difference: 13.6 − 3.4 = 10.2 eV.
 
 Q: Mass defect is ________.
 A) mass of nucleons − mass of nucleus
@@ -750,7 +750,7 @@ B) 45°
 C) 60°
 D) 90°
 ANS: B
-EXP: 45°. sin 2θ = 1.
+EXP: R = u² sin 2θ/g. It is greatest when sin 2θ = 1, that is 2θ = 90° and θ = 45°.
 
 Q: A geostationary satellite has a period of ________.
 A) 1 hour
@@ -798,7 +798,7 @@ B) zero
 C) nRT
 D) maximum
 ANS: B
-EXP: zero. Volume fixed.
+EXP: W = PΔV. In an isochoric process the volume does not change, so ΔV = 0 and the work is zero. All the heat goes into internal energy.
 
 Q: Isotopes have the same ________.
 A) neutron number
@@ -814,7 +814,7 @@ B) 4/3
 C) 5/3
 D) 9/7
 ANS: A
-EXP: 7/5. (7/2)/(5/2).
+EXP: A rigid diatomic molecule has 5 degrees of freedom, so Cv = (5/2)R and Cp = (7/2)R. γ = Cp/Cv = 7/5 = 1.4.
 
 Q: Field at the centre of a circular loop of radius R is ________.
 A) μ₀IR
@@ -862,7 +862,7 @@ B) 1.6 × 10⁻¹⁹ J s
 C) 9.1 × 10⁻³¹ J s
 D) 3 × 10⁸ J s
 ANS: A
-EXP: 6.63 × 10⁻³⁴ J s. h.
+EXP: h = 6.63 × 10⁻³⁴ J s. It links the energy of a photon with its frequency: E = hν.
 
 Q: In uniform circular motion speed is ________.
 A) changing direction only in magnitude
@@ -910,7 +910,7 @@ B) 2 Ω
 C) 6 Ω
 D) 3 Ω
 ANS: B
-EXP: 2 Ω. 1/R = 3/6.
+EXP: 1/R = 1/6 + 1/6 + 1/6 = 3/6, so R = 2 Ω. For n equal resistors in parallel, R/n = 6/3 = 2 Ω.
 
 Q: Number of spectral lines when electrons fall from n = 4 to n = 1 (all routes) is ________.
 A) 3
@@ -918,7 +918,7 @@ B) 4
 C) 6
 D) 10
 ANS: C
-EXP: 6. n(n − 1)/2 = 6.
+EXP: Lines possible from level n = n(n − 1)/2 = 4 × 3/2 = 6. They are 4→3, 4→2, 4→1, 3→2, 3→1 and 2→1.
 
 Q: Inductive reactance is ________.
 A) ωL

@@ -42,12 +42,12 @@ REF: GATE CE: Engineering Mathematics
 
 Q: A simply supported beam of span 6 m carries a uniform load of 10 kN/m. The largest bending moment, in kN·m, is ____.
 ANS: 45
-EXP: wL²/8. Answer: 45.
+EXP: For a uniform load on a simply supported beam the largest bending moment is wL²/8, at mid-span: 10 × 6²/8 = 45 kN·m.
 REF: GATE CE: Structural Analysis
 
 Q: A beam fixed at both ends has a span of 5 m and a uniform load of 12 kN/m. The size of the fixed-end moment, in kN·m, is ____.
 ANS: 25
-EXP: wL²/12. Answer: 25.
+EXP: For a uniform load on a beam fixed at both ends the end moment is wL²/12 = 12 × 5²/12 = 25 kN·m. The mid-span moment is half of it.
 REF: GATE CE: Structural Analysis
 
 Q: A plane truss has 9 members, 6 joints and 3 support reactions. Its degree of static indeterminacy is ____.
@@ -147,7 +147,7 @@ REF: GATE CE: Steel Structures
 
 Q: By IS 456, the modulus of rupture of M25 concrete, in MPa, is ____.
 ANS: 3.5
-EXP: 0.7√fck. Answer: 3.5.
+EXP: IS 456 gives f_cr = 0.7√fck. For M25 it is 0.7 × √25 = 0.7 × 5 = 3.5 MPa.
 REF: GATE CE: Concrete Structures
 
 Q: A vertical photograph is taken from 1200 m above the ground with a camera of focal length 200 mm. If the scale is 1 in S, the value of S is ____.

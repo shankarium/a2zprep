@@ -112,7 +112,7 @@ REF: GATE CS: Computer Organization and Architecture
 
 Q: A full binary tree of height 6 (a tree with only a root has height 0) with all levels filled has how many nodes? ____
 ANS: 127
-EXP: 2^7 − 1. Answer: 127.
+EXP: A full binary tree of height h has 2^(h + 1) − 1 nodes: 1 + 2 + 4 + … + 2⁶ = 2⁷ − 1 = 127.
 REF: GATE CS: Programming and Data Structures
 
 Q: The number of distinct binary search trees that can be made with 4 different keys is ____.
@@ -122,7 +122,7 @@ REF: GATE CS: Programming and Data Structures
 
 Q: The number of edges in a complete undirected graph with 8 vertices is ____.
 ANS: 28
-EXP: 8 × 7/2. Answer: 28.
+EXP: Every pair of vertices is joined by one edge, so the number is n(n − 1)/2 = 8 × 7/2 = 28.
 REF: GATE CS: Programming and Data Structures
 
 Q: A Huffman code is made for symbols with frequencies 5, 9, 12, 13, 16, 45. The total number of bits needed for the whole message is ____.
@@ -132,7 +132,7 @@ REF: GATE CS: Programming and Data Structures
 
 Q: The number of different Boolean functions of 2 variables is ____.
 ANS: 16
-EXP: 2^(2ⁿ). Answer: 16.
+EXP: With 2 variables the truth table has 2² = 4 rows. The output of each row can be 0 or 1, so there are 2⁴ = 16 functions.
 REF: GATE CS: Digital Logic
 
 Q: The least number of flip-flops needed for a mod-12 counter is ____.

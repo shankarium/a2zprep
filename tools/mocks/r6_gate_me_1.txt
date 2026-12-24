@@ -57,12 +57,12 @@ REF: GATE ME: Mechanics of Materials
 
 Q: A simply supported beam of span 4 m carries a point load of 10 kN at mid-span. The largest bending moment, in kN·m, is ____.
 ANS: 10
-EXP: PL/4. Answer: 10.
+EXP: For a point load at mid-span the largest bending moment is PL/4, at the centre: 10 × 4/4 = 10 kN·m.
 REF: GATE ME: Mechanics of Materials
 
 Q: A thin cylinder with an inside diameter of 1200 mm and a wall of 10 mm holds gas at 1.5 MPa. The hoop stress, in MPa, is ____.
 ANS: 90
-EXP: pd/(2t). Answer: 90.
+EXP: Hoop stress in a thin cylinder = pd/(2t) = 1.5 × 1200/(2 × 10) = 1,800/20 = 90 MPa. The longitudinal stress is half of this.
 REF: GATE ME: Mechanics of Materials
 
 Q: A Carnot engine works between 600 K and 300 K. For 500 kJ of heat taken in, the work done in kJ is ____.
@@ -127,7 +127,7 @@ REF: GATE ME: Theory of Machines
 
 Q: A mass of 2 kg hangs on a spring of stiffness 800 N/m. The natural frequency, in rad/s, is ____.
 ANS: 20
-EXP: √(k/m). Answer: 20.
+EXP: ω = √(k/m) = √(800/2) = √400 = 20 rad/s.
 REF: GATE ME: Vibrations and Control
 
 Q: A part has a mean stress of 50 MPa and an alternating stress of 100 MPa. The endurance limit is 250 MPa and the ultimate strength is 400 MPa. The factor of safety by the Goodman criterion is ____. (Round off to 2 decimal places.)
@@ -142,7 +142,7 @@ REF: GATE ME: Operations Research
 
 Q: Customers arrive at 8 an hour (Poisson) at a single server who serves 12 an hour (exponential). The average number of customers in the system is ____.
 ANS: 2
-EXP: λ/(μ − λ). Answer: 2.
+EXP: For a single server (M/M/1) the average number in the system is λ/(μ − λ) = 8/(12 − 8) = 2.
 REF: GATE ME: Operations Research
 
 Q: A bar of 60 mm diameter is turned at 300 rpm. The cutting speed, in m/min, is ____. (Round off to 2 decimal places.)

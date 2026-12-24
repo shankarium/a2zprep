@@ -22,7 +22,7 @@ B) R ∝ I
 C) V ∝ I²
 D) V ∝ I
 ANS: D
-EXP: V ∝ I. V = IR.
+EXP: At constant temperature the current through a metal conductor is proportional to the voltage across it. The constant V/I is the resistance R.
 
 Q: Raising the intensity of light (above threshold) increases ________.
 A) threshold frequency
@@ -38,7 +38,7 @@ B) weber
 C) henry
 D) ohm
 ANS: A
-EXP: farad. 1 F = 1 C/V.
+EXP: C = Q/V, so 1 farad = 1 coulomb per volt. It is a very large unit, so µF and pF are used in practice.
 
 Q: Which colour deviates least in a prism?
 A) Blue
@@ -70,7 +70,7 @@ B) mB cos θ
 C) mB tan θ
 D) m/B
 ANS: A
-EXP: mB sin θ. τ = m × B.
+EXP: τ = m × B, with size mB sin θ, where θ is the angle between the magnet's axis and the field. It is greatest at 90° and zero when the magnet lies along the field.
 
 Q: Energy stored in an inductor is ________.
 A) ½LI
@@ -78,7 +78,7 @@ B) L²I/2
 C) ½LI²
 D) LI²
 ANS: C
-EXP: ½LI². Like ½mv².
+EXP: Work has to be done against the back EMF to build up the current, and it is stored in the magnetic field as ½LI². It is like ½mv², with L in place of mass.
 
 Q: Average power consumed by a pure inductor is ________.
 A) I²R
@@ -86,7 +86,7 @@ B) maximum
 C) V_rms I_rms
 D) zero
 ANS: D
-EXP: zero. cos 90° = 0.
+EXP: P = VI cos φ. In a pure inductor the current lags the voltage by 90° and cos 90° = 0, so the average power is zero.
 
 Q: EM waves need ________.
 A) no medium
@@ -110,7 +110,7 @@ B) ε₀d/A
 C) A/ε₀d
 D) ε₀A/d
 ANS: D
-EXP: ε₀A/d. C = ε₀A/d.
+EXP: C = ε₀A/d: it grows with the plate area A and falls with the gap d. Filling the gap with a dielectric multiplies it by K.
 
 Q: Fusion needs very high temperature to ________.
 A) melt the fuel
@@ -134,7 +134,7 @@ B) +0.5 D
 C) +2 D
 D) −2 D
 ANS: C
-EXP: +2 D. P = 1/0.5 m.
+EXP: Power in dioptres = 1/focal length in metres = 1/0.5 = +2 D. A convex lens has positive power.
 
 Q: The smallest charge that can exist freely is ________.
 A) 9 × 10⁹ C
@@ -150,7 +150,7 @@ B) 42°
 C) 45°
 D) 56°
 ANS: D
-EXP: 56°. tan i_B = 1.5.
+EXP: At Brewster's angle tan i_B = n = 1.5, so i_B = tan⁻¹ 1.5 ≈ 56.3°. The reflected light is then fully polarised.
 
 Q: Flux through area A at angle θ between B and the normal is ________.
 A) BA tan θ
@@ -158,7 +158,7 @@ B) B/A
 C) BA sin θ
 D) BA cos θ
 ANS: D
-EXP: BA cos θ. Φ = B·A.
+EXP: Φ = B · A = BA cos θ, where θ is measured from the normal to the surface. The flux is greatest when the field is along the normal.
 
 Q: A galvanometer is made an ammeter by adding ________.
 A) a large resistance in series
@@ -182,7 +182,7 @@ B) brighter and narrower
 C) narrower
 D) the same
 ANS: A
-EXP: wider. Width ∝ 1/a.
+EXP: The half-angle of the central maximum is λ/a. A smaller slit width a gives a larger angle, so the central band spreads out.
 
 Q: A galvanometer is made a voltmeter by adding ________.
 A) a large resistance in series
@@ -230,7 +230,7 @@ B) 931.5 MeV
 C) 0.511 MeV
 D) 1 MeV
 ANS: B
-EXP: 931.5 MeV. E = mc².
+EXP: E = mc² with m = 1 u = 1.66 × 10⁻²⁷ kg gives 1.49 × 10⁻¹⁰ J, which is about 931.5 MeV.
 
 Q: Below the threshold frequency ________.
 A) no electrons are emitted
@@ -254,7 +254,7 @@ B) zero
 C) infinity
 D) X_L + X_C
 ANS: A
-EXP: R. X_L = X_C cancel.
+EXP: Z = √[R² + (X_L − X_C)²]. At resonance X_L = X_C, so Z = R, its least value, and the current is greatest.
 
 Q: Radar uses ________.
 A) gamma rays
@@ -374,7 +374,7 @@ B) 0.123 nm
 C) 1.23 nm
 D) 12.3 nm
 ANS: B
-EXP: 0.123 nm. 1.227/√100.
+EXP: For an electron λ = 1.227/√V nm. With V = 100 V, λ = 1.227/10 = 0.123 nm.
 
 Q: Eddy currents are reduced in transformer cores by ________.
 A) using solid iron
