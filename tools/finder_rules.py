@@ -176,10 +176,10 @@ STUDY = [
     dict(code='CUETPG', q='grad', tags=['univ'], note='A degree, or in the final year; each university sets its own rules.'),
     dict(code='GATE', q='grad', tags=['engg', 'research'], note='In the third year or higher of a degree, or already graduated.'),
     dict(code='JAM', q='grad', req=['bsc'], tags=['research'], note='A B.Sc or equivalent, or in the final year.'),
-    dict(code='CLATPG', q='grad', req=['llb'], tags=['law'], note='An LLB, or in the final year.'),
+    dict(code='CLATPG', q='grad', req=['llb'], tags=['law'], note='An LLB with 50% (45% for SC, ST and PwD), or in the final year.'),
     dict(code='NEETPG', q='grad', req=['mbbs'], tags=['medical'], note='An MBBS with internship completed by the cut-off date.'),
     dict(code='UGCNET', q='pg', tags=['teach', 'research'], note='A master\'s degree with 55% (50% for reserved categories). JRF has an upper age limit.'),
-    dict(code='CSIRNET', q='pg', tags=['research'], note='An M.Sc or equivalent. JRF has an upper age limit.'),
+    dict(code='CSIRNET', q='pg', tags=['research'], note='An M.Sc or equivalent with 55% (50% for reserved categories); a four-year bachelor\'s with 75% qualifies for JRF and PhD only. JRF age limit is 30 (with relaxation).'),
 ]
 
 INTERESTS = [('bank', 'Banking'), ('ssc', 'Central govt offices (SSC)'), ('rail', 'Railways'), ('police', 'Police and armed police'),
