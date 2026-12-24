@@ -88,13 +88,13 @@ D) flux density
 ANS: C
 EXP: The induced current opposes the change that causes it.
 
-Q: A meter of 200 Ω resistance gives full-scale deflection at 5 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 2,200 Ω
-B) 2,000 Ω
-C) 1 Ω
-D) 1,800 Ω
-ANS: D
-EXP: R = V/I − Rm = 10 ÷ 0.005 − 200 = 1,800 Ω.
+Q: Resistivity of a pure metal, when its temperature rises:
+A) becomes zero
+B) increases
+C) decreases
+D) stays the same
+ANS: B
+EXP: Metals have a positive temperature coefficient; carbon and semiconductors have a negative one.
 
 Q: A 1500 W appliance runs 9 hours a day. How many units does it use in 30 days?
 A) 13.5 units
@@ -104,13 +104,13 @@ D) 4,050 units
 ANS: C
 EXP: Energy = 1500 × 9 × 30 ÷ 1,000 = 405 kWh.
 
-Q: A 8 kVA transformer has an iron loss of 891 W and a full-load copper loss of 448 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 81.7%
-C) 85.66%
-D) 86.61%
+Q: Two wattmeters on a balanced three-phase load read 4 kW and 2 kW. What is the total power?
+A) 2 kW
+B) 3 kW
+C) 6 kW
+D) 8 kW
 ANS: C
-EXP: η = output ÷ (output + losses) = 8,000 ÷ 9,339 = 85.66%.
+EXP: In the two-wattmeter method the total power is the sum of both readings.
 
 Q: A DC shunt motor on a 250 V supply takes an armature current of 57 A. The armature resistance is 0.25 Ω. What is the back EMF?
 A) 250 V
@@ -128,13 +128,13 @@ D) 9.422 kW
 ANS: D
 EXP: P = √3 V I cos φ = 1.732 × 400 × 16 × 0.85 = 9.422 kW.
 
-Q: A 1500 W appliance runs 3 hours a day. How many units does it use in 30 days?
-A) 4.5 units
-B) 45 units
-C) 135 units
-D) 1,350 units
+Q: A lead–acid cell when fully charged has an electrolyte of specific gravity about:
+A) 1.00
+B) 1.12
+C) 1.28
+D) 1.84
 ANS: C
-EXP: Energy = 1500 × 3 × 30 ÷ 1,000 = 135 kWh.
+EXP: It falls to about 1.15 as the cell discharges, because sulphuric acid is used up.
 
 Q: The Buchholz relay protects a:
 A) battery
@@ -144,13 +144,13 @@ D) transformer with oil
 ANS: D
 EXP: It senses gas from faults inside the tank.
 
-Q: A meter of 100 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 666.7 Ω
-B) 1.5 Ω
-C) 766.7 Ω
-D) 566.7 Ω
+Q: The all-day efficiency of a distribution transformer is based on:
+A) the highest load in the day
+B) copper loss alone
+C) the efficiency at full load
+D) energy output and input over 24 hours
 ANS: D
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 100 = 566.7 Ω.
+EXP: It is the energy delivered in 24 hours divided by the energy taken in, because the iron loss runs all day.
 
 Q: Below magnetic saturation, the torque of a DC series motor is proportional to:
 A) Ia²
@@ -168,13 +168,13 @@ D) 0.048 H and 120 Ω
 ANS: C
 EXP: At balance Z_AB × Z_CD = Z_BC × Z_DA, so Z_AB = 400 × 600 × (1/2000 + jωC). Hence Rx = 240000/2000 = 120 Ω and Lx = 240000 × 0.5 × 10⁻⁶ = 0.12 H, independent of frequency.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 43 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 215.7 V
-B) 220 V
-C) 224.3 V
-D) 4.3 V
-ANS: A
-EXP: Eb = V − IaRa = 220 − 43 × 0.1 = 215.7 V.
+Q: Load flow studies treat a bus where active power and voltage magnitude are given as:
+A) the slack bus
+B) an infinite bus
+C) a generator (PV) bus
+D) a load (PQ) bus
+ANS: C
+EXP: At a PV bus the reactive power and the voltage angle are found from the solution.
 
 Q: A parallel-plate capacitor has plates of area 0.02 m² separated by 1 mm, and the gap is completely filled with a dielectric of relative permittivity 5. Taking ε₀ = 8.854 × 10⁻¹² F/m and neglecting fringing, its capacitance is about:
 A) 885 pF
@@ -200,13 +200,13 @@ D) 100
 ANS: C
 EXP: ω₀ = 1/√(LC) = 1/√(10⁻⁶) = 1000 rad/s. Q = ω₀L/R = 1000 × 0.1/10 = 10.
 
-Q: A balanced three-phase load takes 45 A at 440 V (line values) and a power factor of 0.9. What is the power used?
-A) 34.29 kW
-B) 17.82 kW
-C) 53.46 kW
-D) 30.87 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 440 × 45 × 0.9 = 30.87 kW.
+Q: A diversity factor greater than 1 means that:
+A) the consumers' peak loads do not come at the same time
+B) the station is always overloaded
+C) the load factor is above 1
+D) all loads run for 24 hours
+ANS: A
+EXP: It is the sum of individual maximum demands divided by the maximum demand on the station.
 
 Q: A DC series motor should never be started on no load because:
 A) its field winding will burn out
@@ -224,13 +224,13 @@ D) 200 Hz only
 ANS: A
 EXP: The components are at 200 Hz and 350 Hz. 200 Hz is below fs/2 = 250 Hz and passes, while 350 Hz aliases to 500 − 350 = 150 Hz.
 
-Q: A meter of 50 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 0.05 Ω
-B) 9,950 Ω
-C) 10,050 Ω
-D) 10,000 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 50 = 9,950 Ω.
+Q: Which heating method is used to surface-harden steel gears?
+A) Resistance oven heating
+B) Infrared heating
+C) High-frequency induction heating
+D) Dielectric heating
+ANS: C
+EXP: At high frequency the current and heat stay near the surface because of skin effect.
 
 Q: A sine wave voltage has a peak value of 141.4 V. What is its RMS value?
 A) 199.9 V
@@ -240,21 +240,21 @@ D) 90.07 V
 ANS: B
 EXP: RMS = peak ÷ √2 = 141.4 × 0.707 = 99.98 V.
 
-Q: A 1000 W appliance runs 8 hours a day. How many units does it use in 30 days?
-A) 8 units
-B) 30 units
-C) 240 units
-D) 2,400 units
-ANS: C
-EXP: Energy = 1000 × 8 × 30 ÷ 1,000 = 240 kWh.
+Q: In an indicating instrument, the control torque is most often given by:
+A) springs
+B) air friction
+C) the pointer weight alone
+D) the permanent magnet
+ANS: A
+EXP: Hair springs oppose the deflecting torque; damping is a separate torque.
 
-Q: A 23 kVA transformer has an iron loss of 602 W and a full-load copper loss of 1154 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 82.44%
-C) 83.29%
-D) 92.91%
-ANS: D
-EXP: η = output ÷ (output + losses) = 23,000 ÷ 24,756 = 92.91%.
+Q: Which single-phase motor can run on both AC and DC?
+A) Universal motor
+B) Hysteresis motor
+C) Capacitor-run motor
+D) Shaded-pole motor
+ANS: A
+EXP: It is a series motor whose field and armature currents reverse together, so the torque keeps one direction.
 
 Q: Power is sent at high voltage mainly to:
 A) lower frequency
@@ -264,21 +264,21 @@ D) reduce line losses
 ANS: D
 EXP: For the same power, higher voltage means lower current.
 
-Q: A meter of 50 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 666.7 Ω
-B) 0.75 Ω
-C) 616.7 Ω
-D) 716.7 Ω
-ANS: C
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 50 = 616.7 Ω.
+Q: If the maximum demand is 40 MW and the connected load is 50 MW, what is the demand factor?
+A) 0.4
+B) 0.8
+C) 0.9
+D) 1.25
+ANS: B
+EXP: Demand factor = maximum demand ÷ connected load = 40 ÷ 50 = 0.8.
 
-Q: A meter of 200 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 10,000 Ω
-B) 0.2 Ω
-C) 10,200 Ω
-D) 9,800 Ω
-ANS: D
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 200 = 9,800 Ω.
+Q: The motor used in food mixers and hand drills is usually:
+A) a shaded-pole motor
+B) a universal motor
+C) a repulsion motor
+D) a synchronous motor
+ANS: B
+EXP: It gives high speed and high starting torque from a small size.
 
 Q: Moving-coil instruments can measure:
 A) frequency
@@ -288,13 +288,13 @@ D) both without change
 ANS: C
 EXP: The torque reverses with the current, so AC gives no steady reading.
 
-Q: A balanced three-phase load takes 12 A at 440 V (line values) and a power factor of 0.85. What is the power used?
-A) 9.145 kW
-B) 4.488 kW
-C) 13.46 kW
-D) 7.773 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 440 × 12 × 0.85 = 7.773 kW.
+Q: A cell of EMF 1.5 V gives a terminal voltage of 1.25 V when it supplies 0.5 A. What is its internal resistance?
+A) 0.25 Ω
+B) 0.5 Ω
+C) 2.5 Ω
+D) 3 Ω
+ANS: B
+EXP: r = (E − V) ÷ I = (1.5 − 1.25) ÷ 0.5 = 0.5 Ω.
 
 Q: A 400 kV transmission line has a surge impedance of 400 Ω. Its surge impedance loading is:
 A) 692 MW
@@ -312,37 +312,37 @@ D) 3,600 rpm
 ANS: D
 EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
 
-Q: A balanced three-phase load takes 34 A at 440 V (line values) and a power factor of 0.8. What is the power used?
-A) 20.73 kW
-B) 25.91 kW
-C) 35.9 kW
-D) 11.97 kW
-ANS: A
-EXP: P = √3 V I cos φ = 1.732 × 440 × 34 × 0.8 = 20.73 kW.
-
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
-A) 550 V
-B) 220,000 V
-C) 11 V
-D) 1,100 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
-
-Q: A DC shunt motor on a 230 V supply takes an armature current of 31 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 7.75 V
-B) 230 V
-C) 237.8 V
-D) 222.2 V
+Q: In a thermal power plant, the largest loss of heat takes place in the:
+A) turbine bearings
+B) boiler chimney
+C) generator windings
+D) condenser
 ANS: D
-EXP: Eb = V − IaRa = 230 − 31 × 0.25 = 222.2 V.
+EXP: About half the heat of the fuel leaves with the cooling water of the condenser.
 
-Q: What is the synchronous speed of a 6-pole machine on a 60 Hz supply?
-A) 600 rpm
-B) 720 rpm
-C) 1,080 rpm
-D) 1,200 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 6 = 1,200 rpm.
+Q: A line with a span of 200 m has a conductor weight of 5 N/m and a tension of 10,000 N. What is the sag?
+A) 1.25 m
+B) 2.5 m
+C) 5 m
+D) 10 m
+ANS: B
+EXP: Sag = wl² ÷ 8T = 5 × 200² ÷ (8 × 10,000) = 2.5 m.
+
+Q: Power factor correction capacitors in an industry are normally connected:
+A) between neutral and earth only
+B) in series with the load
+C) in parallel with the load
+D) across the meter coil
+ANS: C
+EXP: A shunt capacitor supplies leading reactive power without changing the load voltage.
+
+Q: In electric traction, the coefficient of adhesion is lowest when the rails are:
+A) sprinkled with sand
+B) wet or greasy
+C) newly laid and dry
+D) dry and clean
+ANS: B
+EXP: Water and oil cut the grip between wheel and rail; sand improves it.
 
 Q: The system x + y + z = 6, x + 2y + 3z = 14, x + 4y + kz = μ has infinitely many solutions when:
 A) k = 5 and μ = 30
@@ -360,13 +360,13 @@ D) momentum
 ANS: B
 EXP: The voltage law is based on conservation of energy.
 
-Q: A 28 kVA transformer has an iron loss of 131 W and a full-load copper loss of 752 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 90.3%
-C) 91.17%
-D) 96.94%
+Q: Adding integral action to a controller mainly:
+A) cuts the gain to zero
+B) speeds up the first response only
+C) stops all oscillation
+D) removes the steady-state error
 ANS: D
-EXP: η = output ÷ (output + losses) = 28,000 ÷ 28,883 = 96.94%.
+EXP: The integral term keeps building until the error is zero.
 
 Q: A three-phase induction motor has a rotor resistance of 0.2 Ω and a standstill rotor leakage reactance of 1.0 Ω per phase, both referred to the stator. Neglecting stator impedance and the magnetising branch, the ratio of starting torque to maximum torque is about:
 A) 0.200
@@ -376,21 +376,21 @@ D) 0.769
 ANS: B
 EXP: Slip at maximum torque sₘ = R₂/X₂ = 0.2. With s = 1, T_st/T_max = 2sₘ/(1 + sₘ²) = 0.4/1.04 ≈ 0.385.
 
-Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.35%
-C) 91.95%
-D) 94.05%
-ANS: D
-EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+Q: Pentavalent impurities added to silicon give:
+A) an intrinsic semiconductor
+B) an insulator
+C) an N-type semiconductor
+D) a P-type semiconductor
+ANS: C
+EXP: Atoms such as phosphorus and arsenic give one extra electron each.
 
-Q: A balanced three-phase load takes 29 A at 415 V (line values) and a power factor of 0.85. What is the power used?
-A) 20.85 kW
-B) 17.72 kW
-C) 30.69 kW
-D) 10.23 kW
+Q: A 60 Ah battery supplies 5 A. For about how long can it run, ideally?
+A) 6 hours
+B) 12 hours
+C) 65 hours
+D) 300 hours
 ANS: B
-EXP: P = √3 V I cos φ = 1.732 × 415 × 29 × 0.85 = 17.72 kW.
+EXP: Time = 60 ÷ 5 = 12 hours.
 
 Q: The Buchholz relay is used for the protection of:
 A) alternators against loss of excitation

@@ -48,21 +48,21 @@ D) 27
 ANS: C
 EXP: α² + β² = (α + β)² − 2αβ = (-1)² − 2(-12) = 25.
 
-Q: What are the roots of 3x² − 10x + 3 = 0?
-A) 3 and 1/3
-B) -3 and -1/3
-C) 3 and -5/3
-D) 4 and 1/3
-ANS: A
-EXP: Discriminant = 64; x = (10 ± 8)/6 gives 3 and 1/3.
+Q: The value of ∫ from 0 to π/2 of sin x/(sin x + cos x) dx is:
+A) 1
+B) 0
+C) π/2
+D) π/4
+ANS: D
+EXP: Replacing x by π/2 − x and adding the two forms gives 2I = π/2.
 
-Q: For 3x² − 10x + 3 = 0, what is the sum of the squares of the roots?
-A) 82/9
-B) 101/9
-C) 100/9
-D) 1
+Q: The number of diagonals of a polygon with 12 sides is:
+A) 54
+B) 60
+C) 66
+D) 132
 ANS: A
-EXP: α² + β² = (α + β)² − 2αβ = (10/3)² − 2(1) = 82/9.
+EXP: 12 × 9 ÷ 2 = 54.
 
 Q: What are the roots of x² − 2x − 15 = 0?
 A) 6 and -3
@@ -88,13 +88,13 @@ D) 820
 ANS: D
 EXP: S = n/2 [2a + (n − 1)d] = 20/2 [6 + 19×4] = 820.
 
-Q: What is the sum of the first 15 terms of the AP 5, 8, 11, …?
-A) 380
-B) 435
-C) 47
-D) 390
-ANS: D
-EXP: S = n/2 [2a + (n − 1)d] = 15/2 [10 + 14×3] = 390.
+Q: In how many ways can 7 people sit round a table if two of them must sit together?
+A) 120
+B) 240
+C) 720
+D) 1,440
+ANS: B
+EXP: Treat the two as one: 5! × 2! = 240.
 
 Q: What is the sum of the first 12 terms of the AP -2, 3, 8, …?
 A) 366
@@ -104,13 +104,13 @@ D) 306
 ANS: D
 EXP: S = n/2 [2a + (n − 1)d] = 12/2 [-4 + 11×5] = 306.
 
-Q: What is the sum of the first 10 terms of the AP 10, 8, 6, …?
-A) 0
-B) -8
-C) -10
-D) 10
+Q: The focus of the parabola y² = 12x is at:
+A) (0, 3)
+B) (6, 0)
+C) (12, 0)
+D) (3, 0)
 ANS: D
-EXP: S = n/2 [2a + (n − 1)d] = 10/2 [20 + 9×-2] = 10.
+EXP: 4a = 12, so a = 3.
 
 Q: In how many ways can a committee of 3 be chosen from 8 people?
 A) 70
@@ -128,34 +128,34 @@ D) 336
 ANS: D
 EXP: Order matters: ⁿPᵣ = 8P3 = 336.
 
-Q: In how many ways can a committee of 4 be chosen from 10 people?
-A) 5040
-B) 252
-C) 420
-D) 210
-ANS: D
-EXP: ⁿCᵣ = 10C4 = 210.
-
-Q: In how many ways can 4 prizes (first, second, …) be given to 10 students, one prize each?
-A) 210
-B) 10000
-C) 2520
-D) 5040
-ANS: D
-EXP: Order matters: ⁿPᵣ = 10P4 = 5040.
-
-Q: In how many ways can a committee of 2 be chosen from 7 people?
-A) 35
-B) 42
-C) 21
-D) 43
-ANS: C
-EXP: ⁿCᵣ = 7C2 = 21.
-
-Q: In how many ways can 2 prizes (first, second, …) be given to 7 students, one prize each?
-A) 22
-B) 42
-C) 21
-D) 49
+Q: The number of terms free from radicals in the expansion of (√3 + ⁴√2)⁸ is:
+A) 2
+B) 3
+C) 4
+D) 5
 ANS: B
-EXP: Order matters: ⁿPᵣ = 7P2 = 42.
+EXP: The terms have √3 to the power 8 − r and ⁴√2 to the power r; r must be a multiple of 4: 0, 4, 8.
+
+Q: The solution of dy/dx = e^(x − y) with y(0) = 0 is:
+A) y = −x
+B) y = x
+C) y = log(x + 1)
+D) y = eˣ
+ANS: B
+EXP: eʸ dy = eˣ dx gives eʸ = eˣ + C, and C = 0.
+
+Q: The number of solutions of sin x = 1/2 in the interval [0, 2π] is:
+A) 1
+B) 2
+C) 3
+D) 4
+ANS: B
+EXP: They are π/6 and 5π/6.
+
+Q: The variance of the first 5 natural numbers is:
+A) 2
+B) 2.5
+C) 3
+D) 10
+ANS: A
+EXP: (n² − 1)/12 = 24/12 = 2.

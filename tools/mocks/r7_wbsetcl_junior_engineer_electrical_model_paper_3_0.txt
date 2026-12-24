@@ -152,13 +152,13 @@ D) 4 V
 ANS: B
 EXP: KCL at node 1: (Vx − 10)/2 + Vx/4 − 0.5Vx = 0, which gives 0.25Vx = 5 and Vx = 20 V. The dependent source pushes the node above the source voltage.
 
-Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
-A) 240 rpm
-B) 1,500 rpm
-C) 2,700 rpm
-D) 3,000 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 2 = 3,000 rpm.
+Q: Pentavalent impurities added to silicon give:
+A) a P-type semiconductor
+B) an intrinsic semiconductor
+C) an N-type semiconductor
+D) an insulator
+ANS: C
+EXP: Atoms such as phosphorus and arsenic give one extra electron each.
 
 Q: The motor traditionally preferred for electric traction with DC supply is the:
 A) DC series motor
@@ -168,13 +168,13 @@ D) DC differential compound motor
 ANS: A
 EXP: The DC series motor gives very high starting torque, a speed that falls as load rises, and automatic load sharing, which suit traction duty.
 
-Q: A 4-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 75 rpm
-B) 1,425 rpm
-C) 1,500 rpm
-D) 1,575 rpm
+Q: Which type of DC generator is most suitable for arc welding?
+A) Over-compounded
+B) Differentially compounded
+C) Separately excited shunt
+D) Flat compounded
 ANS: B
-EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,425 rpm.
+EXP: Its voltage falls sharply as the current rises, which limits the arc current.
 
 Q: Maximum power goes to a load when its resistance equals:
 A) the internal resistance of the source
@@ -184,29 +184,29 @@ D) infinity
 ANS: A
 EXP: Efficiency is then 50%.
 
-Q: A series circuit has a resistance of 7 Ω and an inductive reactance of 24 Ω. What is the impedance?
-A) 25 Ω
-B) 5.419 Ω
-C) 31 Ω
-D) 17 Ω
-ANS: A
-EXP: Z = √(7² + 24²) = 25 Ω.
+Q: A lead–acid cell when fully charged has an electrolyte of specific gravity about:
+A) 1.00
+B) 1.12
+C) 1.28
+D) 1.84
+ANS: C
+EXP: It falls to about 1.15 as the cell discharges, because sulphuric acid is used up.
 
-Q: What is the synchronous speed of a 2-pole machine on a 60 Hz supply?
-A) 240 rpm
-B) 1,800 rpm
-C) 3,240 rpm
-D) 3,600 rpm
+Q: An inverter changes:
+A) low voltage AC to high voltage AC
+B) AC to DC
+C) the frequency of DC
+D) DC to AC
 ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
+EXP: A rectifier does the opposite, AC to DC.
 
-Q: A 4-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 45 rpm
-B) 1,455 rpm
-C) 1,500 rpm
-D) 1,545 rpm
-ANS: B
-EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,455 rpm.
+Q: Fleming's left-hand rule gives the direction of:
+A) induced EMF in a moving conductor
+B) current in a transformer winding
+C) flux around a straight wire
+D) force on a current-carrying conductor in a field
+ANS: D
+EXP: The left-hand rule is for motors and the right-hand rule is for generators.
 
 Q: The minimal sum-of-products form of F(A, B, C) = Σm(1, 3, 5, 6, 7), with A as the most significant bit, is:
 A) AC + B
@@ -224,13 +224,13 @@ D) 1.333
 ANS: A
 EXP: cos φ = R ÷ Z = 12 ÷ 20 = 0.6 lagging.
 
-Q: A DC shunt motor on a 440 V supply takes an armature current of 60 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 440 V
-B) 425 V
-C) 15 V
-D) 455 V
-ANS: B
-EXP: Eb = V − IaRa = 440 − 60 × 0.25 = 425 V.
+Q: Transposition of line conductors is done to:
+A) reduce the number of insulators
+B) cut the length of the line
+C) balance the inductance and capacitance of the three phases
+D) raise the line voltage
+ANS: C
+EXP: Each conductor takes each position for one-third of the line, so the phases become equal.
 
 Q: A current of 10 A is passed through a copper sulphate solution for 1 hour. If the electrochemical equivalent of copper is 0.329 mg/C, the mass of copper deposited is approximately:
 A) 1.18 g
@@ -288,13 +288,13 @@ D) 40 V
 ANS: C
 EXP: For a boost converter V_o = V_in/(1 − D) = 24/0.4 = 60 V.
 
-Q: A 25 kVA transformer has an iron loss of 851 W and a full-load copper loss of 998 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 81.51%
-C) 86.23%
-D) 93.11%
+Q: Which bridge is used to measure an unknown inductance in terms of a known capacitance?
+A) Wien bridge
+B) Wheatstone bridge
+C) Kelvin double bridge
+D) Maxwell's inductance–capacitance bridge
 ANS: D
-EXP: η = output ÷ (output + losses) = 25,000 ÷ 26,849 = 93.11%.
+EXP: It balances the inductance against a standard capacitor. Wien's bridge is used for frequency.
 
 Q: Two parallel horizontal rails 0.5 m apart are joined at one end by a 2 Ω resistor and lie in a uniform vertical magnetic field of 0.8 T. A conducting bar lies across the rails and is pulled along them at a constant 4 m/s. The resistances of the bar and rails and all friction are negligible. The force needed to keep the bar moving is:
 A) 0.32 N
@@ -320,21 +320,21 @@ D) 16 times
 ANS: C
 EXP: R = ρL/A. Halving the diameter makes the area one-fourth, and doubling the length doubles R, so R becomes 2 × 4 = 8 times. (If the same volume of wire were stretched to double length, R would be 4 times; here the diameter is given directly.)
 
-Q: A 6-pole, 50 Hz induction motor runs with a slip of 2%. What is its speed?
-A) 20 rpm
-B) 980 rpm
-C) 1,000 rpm
-D) 1,020 rpm
+Q: A cell of EMF 1.5 V gives a terminal voltage of 1.25 V when it supplies 0.5 A. What is its internal resistance?
+A) 0.25 Ω
+B) 0.5 Ω
+C) 2.5 Ω
+D) 3 Ω
 ANS: B
-EXP: Ns = 1,000 rpm. N = Ns(1 − s) = 980 rpm.
+EXP: r = (E − V) ÷ I = (1.5 − 1.25) ÷ 0.5 = 0.5 Ω.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 38 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 210.5 V
-B) 229.5 V
-C) 220 V
-D) 9.5 V
+Q: The conservator tank of a transformer is provided to:
+A) allow the oil to expand and contract
+B) raise the voltage
+C) detect winding faults
+D) filter harmonics from the supply
 ANS: A
-EXP: Eb = V − IaRa = 220 − 38 × 0.25 = 210.5 V.
+EXP: As oil warms and cools its volume changes; the conservator takes up the change.
 
 Q: A transformer has an iron loss of 400 W and a full-load copper loss of 900 W. Maximum efficiency occurs at:
 A) 150% of full load
@@ -352,29 +352,29 @@ D) isolator
 ANS: C
 EXP: It leads the surge to earth.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 43 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 215.7 V
-B) 224.3 V
-C) 220 V
-D) 4.3 V
-ANS: A
-EXP: Eb = V − IaRa = 220 − 43 × 0.1 = 215.7 V.
-
-Q: A DC shunt motor on a 250 V supply takes an armature current of 57 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 250 V
-B) 235.8 V
-C) 264.2 V
-D) 14.25 V
+Q: A conductor 0.5 m long moves at 10 m/s at right angles to a field of 1.2 T. What EMF is induced in it?
+A) 0.6 V
+B) 6 V
+C) 12 V
+D) 24 V
 ANS: B
-EXP: Eb = V − IaRa = 250 − 57 × 0.25 = 235.8 V.
+EXP: e = Blv = 1.2 × 0.5 × 10 = 6 V.
 
-Q: A 28 kVA transformer has an iron loss of 131 W and a full-load copper loss of 752 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 90.3%
-C) 91.17%
-D) 96.94%
-ANS: D
-EXP: η = output ÷ (output + losses) = 28,000 ÷ 28,883 = 96.94%.
+Q: How is the direction of rotation of a three-phase induction motor reversed?
+A) By interchanging any two supply lines
+B) By reversing all three lines in order
+C) By opening the neutral
+D) By lowering the voltage
+ANS: A
+EXP: Swapping two lines reverses the phase sequence and so the rotating field.
+
+Q: Which relay works on the ratio of voltage to current?
+A) Buchholz relay
+B) Distance (impedance) relay
+C) Overcurrent relay
+D) Thermal relay
+ANS: B
+EXP: The ratio V/I seen by the relay falls when a fault is near, so it is used to protect lines.
 
 Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
 A) the conductor weight is minimum
@@ -400,13 +400,13 @@ D) 0.866
 ANS: C
 EXP: tan φ = √3(W₁ − W₂)/(W₁ + W₂) = √3 × 2/4 = 0.866, so φ ≈ 40.9° and cos φ ≈ 0.756.
 
-Q: A 6-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 30 rpm
-B) 970 rpm
-C) 1,000 rpm
-D) 1,030 rpm
-ANS: B
-EXP: Ns = 1,000 rpm. N = Ns(1 − s) = 970 rpm.
+Q: In electric traction, the coefficient of adhesion is lowest when the rails are:
+A) dry and clean
+B) newly laid and dry
+C) wet or greasy
+D) sprinkled with sand
+ANS: C
+EXP: Water and oil cut the grip between wheel and rail; sand improves it.
 
 Q: A balanced three-phase load takes 13 A at 400 V (line values) and a power factor of 0.85. What is the power used?
 A) 4.42 kW
@@ -432,21 +432,21 @@ D) 60 Hz AC
 ANS: A
 EXP: A steady flux induces no EMF in the secondary.
 
-Q: What is the synchronous speed of a 4-pole machine on a 60 Hz supply?
-A) 480 rpm
-B) 900 rpm
-C) 1,620 rpm
-D) 1,800 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 4 = 1,800 rpm.
+Q: In a nuclear reactor, control rods are usually made of:
+A) cadmium or boron
+B) uranium oxide
+C) heavy water
+D) graphite
+ANS: A
+EXP: They absorb neutrons and so control the chain reaction. Graphite and heavy water are moderators.
 
-Q: A sine wave voltage has a peak value of 200 V. What is its RMS value?
-A) 100 V
-B) 127.4 V
-C) 141.4 V
-D) 282.8 V
-ANS: C
-EXP: RMS = peak ÷ √2 = 200 × 0.707 = 141.4 V.
+Q: A lamp of 400 candela hangs 4 m above a floor. What is the illumination directly below it?
+A) 6.25 lux
+B) 25 lux
+C) 50 lux
+D) 100 lux
+ANS: B
+EXP: E = I ÷ d² = 400 ÷ 16 = 25 lux.
 
 Q: An NPN transistor amplifier uses voltage-divider bias: a 12 V supply, 40 kΩ from the supply to the base, 10 kΩ from the base to ground, 2 kΩ from the supply to the collector and 1 kΩ from the emitter to ground. Take V_BE = 0.7 V, neglect base current and take I_C = I_E. The collector-emitter voltage is:
 A) 9.6 V

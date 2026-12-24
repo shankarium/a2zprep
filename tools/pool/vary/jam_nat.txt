@@ -1,0 +1,16 @@
+The value of the double integral of xy over the square 0 ≤ x ≤ 2, 0 ≤ y ≤ 2 is ____. | 4 | (∫₀² x dx)² = 2² = 4. | 4
+The number of subgroups of the cyclic group Z₁₂ is ____. | 6 | There is one subgroup for each divisor of 12: 1, 2, 3, 4, 6, 12. | sum(12%d==0 for d in range(1,13))
+The sum of the infinite series 1 + 1/3 + 1/9 + 1/27 + … is ____. | 1.5 | a/(1 − r) = 1 ÷ (2/3) = 1.5. | 1.5
+If y″ − 3y′ + 2y = 0 has solutions e^(ax) and e^(bx), then a + b is ____. | 3 | The roots of m² − 3m + 2 = 0 are 1 and 2. | 3
+The limit of (n² + 3n)/(2n² + 1) as n → ∞ is ____. | 0.5 | Divide by n²: 1/2. | .5
+The rank of the matrix [[1, 2, 3], [2, 4, 6], [1, 0, 1]] is ____. | 2 | The second row is twice the first; the first and third are independent. | 2
+The number of elements in the symmetric group S₅ that are 5-cycles is ____. | 24 | 5!/5 = 24. | 120/5
+If f(x, y) = x²y + y³, the value of ∂f/∂y at (2, 1) is ____. | 7 | ∂f/∂y = x² + 3y² = 4 + 3 = 7. | 7
+The maximum value of f(x) = 6x − x² for real x is ____. | 9 | f(x) = 9 − (x − 3)². | 9
+The order of the element 8 in the group Z₂₀ under addition is ____. | 5 | 20 ÷ gcd(8, 20) = 20 ÷ 4 = 5. | 20/math.gcd(8,20)
+The volume of the solid made by turning y = x, 0 ≤ x ≤ 3, about the x-axis is kπ. The value of k is ____. | 9 | π∫₀³ x² dx = 9π. | 9
+If det A = 3 for a 2 × 2 matrix A, then det(5A) is ____. | 75 | 5² × 3 = 75. | 75
+The dimension of the space of real polynomials of degree at most 4 is ____. | 5 | A basis is 1, x, x², x³, x⁴. | 5
+The coefficient of x³ in the Taylor series of e^(2x) about 0, to two decimal places, is ____. | 1.33 | 2³/3! = 8/6 = 1.33. | 8/6
+The line integral of F = 2x i + 2y j from (0, 0) to (3, 4) along any path is ____. | 25 | F is the gradient of x² + y², so the value is 9 + 16 = 25. | 25
+If a₁ = 1 and aₙ₊₁ = √(2 + aₙ), the limit of the sequence is ____. | 2 | L² = 2 + L gives L = 2, as the terms are positive. | 2

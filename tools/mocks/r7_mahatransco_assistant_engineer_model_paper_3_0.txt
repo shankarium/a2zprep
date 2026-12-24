@@ -104,13 +104,13 @@ D) on the HV side with the LV side short-circuited, to find copper loss
 ANS: C
 EXP: The OC test is done at rated voltage on the LV side (convenient voltage) with HV open; the wattmeter reads core (iron) loss. The SC test is done on the HV side at reduced voltage with LV shorted to find full-load copper loss.
 
-Q: A transformer has 800 turns on the primary and 200 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 1,650 V
-B) 825 V
-C) 13,200 V
-D) 4.125 V
-ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 200 ÷ 800 = 825 V.
+Q: The function of the choke in a tube light is to:
+A) change AC to DC
+B) improve the power factor
+C) give a high starting voltage and limit the running current
+D) cut the noise of the lamp
+ANS: C
+EXP: When the starter opens, the choke gives a voltage kick; later it limits the current.
 
 Q: A 25 kVA transformer has an iron loss of 851 W and a full-load copper loss of 998 W. What is its full-load efficiency at unity power factor?
 A) 50%
@@ -248,13 +248,13 @@ D) NAND
 ANS: D
 EXP: NAND (and NOR) gates are universal: NOT, AND and OR can each be built from NAND gates alone. AND, OR and XOR are not universal on their own.
 
-Q: A 21 kVA transformer has an iron loss of 417 W and a full-load copper loss of 727 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.84%
-C) 88.56%
-D) 94.83%
-ANS: D
-EXP: η = output ÷ (output + losses) = 21,000 ÷ 22,144 = 94.83%.
+Q: The speed of a DC shunt motor above its rated speed is normally controlled by:
+A) adding resistance in the armature circuit
+B) weakening the field
+C) reducing the supply frequency
+D) raising the field current
+ANS: B
+EXP: Speed varies inversely with flux, so a smaller field current gives a higher speed.
 
 Q: A milliammeter of internal resistance 5 Ω gives full-scale deflection at 10 mA. The shunt needed to extend its range to 1 A is approximately:
 A) 0.005 Ω
@@ -272,13 +272,13 @@ D) 3 Ω
 ANS: D
 EXP: For a balanced network, R(star) = R(delta)/3 = 9/3 = 3 Ω. Going the other way, R(delta) = 3 × R(star).
 
-Q: A transformer has 800 turns on the primary and 80 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 33,000 V
-B) 660 V
-C) 4.125 V
-D) 330 V
-ANS: D
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 80 ÷ 800 = 330 V.
+Q: Fleming's left-hand rule gives the direction of:
+A) force on a current-carrying conductor in a field
+B) induced EMF in a moving conductor
+C) flux around a straight wire
+D) current in a transformer winding
+ANS: A
+EXP: The left-hand rule is for motors and the right-hand rule is for generators.
 
 Q: A coil of 500 turns carries 2 A and is wound on a magnetic circuit of reluctance 2 × 10⁵ AT/Wb. The flux produced is:
 A) 0.5 mWb
@@ -288,13 +288,13 @@ D) 5 mWb
 ANS: D
 EXP: MMF = NI = 500 × 2 = 1000 AT. Flux = MMF/reluctance = 1000/(2 × 10⁵) = 5 × 10⁻³ Wb = 5 mWb.
 
-Q: A transformer has 800 turns on the primary and 200 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 1,760 V
-B) 110 V
-C) 0.55 V
-D) 220 V
-ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 200 ÷ 800 = 110 V.
+Q: Which type of DC generator is most suitable for arc welding?
+A) Differentially compounded
+B) Flat compounded
+C) Over-compounded
+D) Separately excited shunt
+ANS: A
+EXP: Its voltage falls sharply as the current rises, which limits the arc current.
 
 Q: An overhead line conductor weighs 10 N per metre and is strung with a horizontal tension of 10,000 N between supports at the same level, 200 m apart. The sag is:
 A) 2.5 m

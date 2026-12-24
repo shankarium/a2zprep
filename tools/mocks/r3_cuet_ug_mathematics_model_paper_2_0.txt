@@ -32,21 +32,21 @@ D) 7/25
 ANS: C
 EXP: P(A | B) = P(A and B) ÷ P(B) = 0.4 ÷ 0.7 = 4/7.
 
-Q: A and B are independent events with P(A) = 0.6 and P(B) = 0.4. What is P(A or B)?
-A) 0.24
-B) 0.76
-C) 0.81
-D) 1
-ANS: B
-EXP: P(A or B) = 0.6 + 0.4 − 0.24 = 0.76.
+Q: ∫ eˣ (sin x + cos x) dx is equal to:
+A) −eˣ sin x + C
+B) eˣ tan x + C
+C) eˣ cos x + C
+D) eˣ sin x + C
+ANS: D
+EXP: It has the form ∫ eˣ[f(x) + f′(x)] dx with f(x) = sin x.
 
-Q: A and B are independent events with P(A) = 0.2 and P(B) = 0.6. What is P(A or B)?
-A) 0.12
-B) 0.68
-C) 0.8
-D) 0.88
-ANS: B
-EXP: P(A or B) = 0.2 + 0.6 − 0.12 = 0.68.
+Q: The function f: R → R given by f(x) = x² is:
+A) neither one-one nor onto
+B) onto but not one-one
+C) one-one but not onto
+D) both one-one and onto
+ANS: A
+EXP: f(2) = f(−2), and negative numbers have no pre-image.
 
 Q: If f(x) = x³ − 5x² − 5x, what is f′(1)?
 A) −12
@@ -128,13 +128,13 @@ D) 3
 ANS: C
 EXP: The highest derivative is the second derivative.
 
-Q: At which value of x does f(x) = x² − 10x + 30 have its minimum?
-A) −5
-B) 5
-C) 6
-D) 10
-ANS: B
-EXP: f′(x) = 2x − 10 = 0 gives x = 5, and f″(x) = 2 > 0, so it is a minimum.
+Q: For what value of k is f(x) = kx + 1 for x ≤ 2 and 3x − 1 for x > 2 continuous at x = 2?
+A) 2
+B) 3
+C) 1
+D) 5/2
+ANS: A
+EXP: 2k + 1 must equal 3 × 2 − 1 = 5, so k = 2.
 
 Q: If f(x) = 2x³ − 5x² + 2x, what is f′(2)?
 A) 0
@@ -160,13 +160,13 @@ D) 1,156
 ANS: D
 EXP: |adj A| = |A|² for a 3 × 3 matrix = 1,156.
 
-Q: At which value of x does f(x) = x² − 4x + 5 have its minimum?
-A) −2
-B) 2
-C) 3
-D) 4
-ANS: B
-EXP: f′(x) = 2x − 4 = 0 gives x = 2, and f″(x) = 2 > 0, so it is a minimum.
+Q: The greatest product of two positive numbers whose sum is 20 is:
+A) 75
+B) 96
+C) 100
+D) 400
+ANS: C
+EXP: x(20 − x) is greatest at x = 10.
 
 Q: What is the value of the integral of (12x² + 6) from 0 to 4?
 A) 276
@@ -176,21 +176,21 @@ D) 792
 ANS: B
 EXP: The antiderivative is 4x³ + 6x. At 4 it is 280 and at 0 it is 0.
 
-Q: For what value of k are the vectors (4, 1, 5) and (k, −17, 1) at right angles to each other?
-A) 2
-B) 3
-C) 4
-D) 5
+Q: The points (1, 2), (3, 6) and (k, 10) lie on one line. What is k?
+A) 4
+B) 5
+C) 6
+D) 7
 ANS: B
-EXP: The dot product must be 0: 4k − 17 + 5 = 0, so k = 3.
+EXP: The slope is (6 − 2)/(3 − 1) = 2, so 10 − 6 = 2(k − 3) and k = 5.
 
-Q: The corner points of a feasible region are (0, 0), (0, 4), (5, 4), (7, 0), (7, 2). What is the maximum value of Z = 4x + 4y?
-A) 16
-B) 28
-C) 36
-D) 40
+Q: A random variable takes the values 0, 1, 2 with probabilities 1/4, 1/2, 1/4. What is its mean?
+A) 2
+B) 3/4
+C) 1
+D) 1/2
 ANS: C
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 4) gives 16, (5, 4) gives 36, (7, 0) gives 28, (7, 2) gives 36. The largest is 36.
+EXP: 0 × 1/4 + 1 × 1/2 + 2 × 1/4 = 1.
 
 Q: The equation (2xy + 3) dx + (x² + 4y) dy = 0 is exact. Its solution curve through the point (1, 1) is:
 A) x²y + 3x + 2y² = 4
@@ -216,45 +216,45 @@ D) π/3
 ANS: B
 EXP: The range of cos⁻¹ is 0 to π, and cos 2π/3 = −1/2.
 
-Q: The corner points of a feasible region are (0, 0), (0, 6), (2, 6), (7, 0), (7, 1). What is the maximum value of Z = 2x + 6y?
-A) 14
-B) 20
-C) 36
-D) 40
+Q: In a linear programming problem, if two corner points give the same best value of Z, then:
+A) the region is empty
+B) every point on the line joining them also gives it
+C) Z is unbounded
+D) there is no solution
+ANS: B
+EXP: Z is constant along that edge of the feasible region.
+
+Q: What is the derivative of sin(x²)?
+A) 2x cos(x²)
+B) 2x sin x
+C) −2x cos(x²)
+D) cos(x²)
+ANS: A
+EXP: By the chain rule, multiply cos(x²) by the derivative of x².
+
+Q: Which matrix has no inverse?
+A) One with determinant −1
+B) The identity matrix
+C) A rotation matrix
+D) One whose rows are proportional
 ANS: D
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 6) gives 36, (2, 6) gives 40, (7, 0) gives 14, (7, 1) gives 20. The largest is 40.
+EXP: Proportional rows make the determinant zero.
 
-Q: What is the value of the integral of (9x² + 6) from 0 to 3?
-A) 96
-B) 99
-C) 105
-D) 261
-ANS: B
-EXP: The antiderivative is 3x³ + 6x. At 3 it is 99 and at 0 it is 0.
+Q: tan⁻¹ 1 + cos⁻¹(−1/2) is equal to:
+A) 5π/12
+B) π
+C) 11π/12
+D) 7π/12
+ANS: C
+EXP: π/4 + 2π/3 = 11π/12.
 
-Q: What is the value of the integral of (9x² + 3) from 0 to 4?
-A) 200
-B) 204
-C) 207
-D) 588
-ANS: B
-EXP: The antiderivative is 3x³ + 3x. At 4 it is 204 and at 0 it is 0.
-
-Q: For what value of k are the vectors (2, 1, 5) and (k, −23, 1) at right angles to each other?
-A) 8
-B) 9
-C) 10
-D) 11
-ANS: B
-EXP: The dot product must be 0: 2k − 23 + 5 = 0, so k = 9.
-
-Q: The corner points of a feasible region are (0, 0), (0, 7), (4, 7), (8, 0), (8, 3). What is the maximum value of Z = 6x + 4y?
-A) 28
-B) 48
-C) 52
-D) 60
+Q: How many arbitrary constants are in the general solution of a differential equation of order 3?
+A) 0
+B) 1
+C) 2
+D) 3
 ANS: D
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 7) gives 28, (4, 7) gives 52, (8, 0) gives 48, (8, 3) gives 60. The largest is 60.
+EXP: The number of constants is equal to the order.
 
 Q: What is the area in square units between the curve y = x², the x-axis and the line x = 3?
 A) 4.5
@@ -288,13 +288,13 @@ D) unit vectors
 ANS: C
 EXP: |a × b| = |a||b| sin θ, which is zero when θ is 0° or 180°.
 
-Q: At which value of x does f(x) = x² − 8x + 21 have its minimum?
-A) −4
-B) 4
-C) 5
-D) 8
-ANS: B
-EXP: f′(x) = 2x − 8 = 0 gives x = 4, and f″(x) = 2 > 0, so it is a minimum.
+Q: The feasible region of a linear programming problem is always:
+A) a circle
+B) a single point
+C) an unbounded set
+D) a convex set
+ANS: D
+EXP: It is the common part of half-planes, and each half-plane is convex.
 
 Q: How many subsets does a set with 3 elements have?
 A) 3
@@ -312,29 +312,29 @@ D) 3/5
 ANS: B
 EXP: C(5, 3) ÷ 2^5 = 10/32 = 5/16.
 
-Q: What is the value of the integral of (6x² + 3) from 0 to 3?
-A) 60
-B) 63
-C) 66
-D) 171
-ANS: B
-EXP: The antiderivative is 2x³ + 3x. At 3 it is 63 and at 0 it is 0.
+Q: Bag I has 3 red and 2 black balls; bag II has 1 red and 4 black. A bag is chosen at random and a ball drawn. What is the probability that it is red?
+A) 3/5
+B) 1/5
+C) 2/5
+D) 3/10
+ANS: C
+EXP: ½ × 3/5 + ½ × 1/5 = 2/5.
 
-Q: If P(B) = 0.4 and P(A and B) = 0.4, what is P(A | B)?
-A) 15/14
-B) 1
-C) 1/5
-D) 4/25
+Q: ∫ dx/(x² + 9) is equal to:
+A) (1/3) sin⁻¹(x/3) + C
+B) (1/3) tan⁻¹(x/3) + C
+C) tan⁻¹(x/3) + C
+D) (1/9) tan⁻¹(x/3) + C
 ANS: B
-EXP: P(A | B) = P(A and B) ÷ P(B) = 0.4 ÷ 0.4 = 1.
+EXP: Use ∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a).
 
-Q: For what value of k are the vectors (5, 1, 2) and (k, −42, 1) at right angles to each other?
-A) 7
-B) 8
-C) 9
-D) 10
-ANS: B
-EXP: The dot product must be 0: 5k − 42 + 2 = 0, so k = 8.
+Q: The integrating factor of dy/dx + y/x = x² (x > 0) is:
+A) 1/x
+B) eˣ
+C) log x
+D) x
+ANS: D
+EXP: It is e raised to ∫(1/x) dx = log x, which is x.
 
 Q: What is the dot product of the vectors (1, −1, 5) and (1, 1, −3)?
 A) −20
@@ -360,13 +360,13 @@ D) 0
 ANS: C
 EXP: This is a standard identity.
 
-Q: At which value of x does f(x) = x² − 4x + 8 have its minimum?
-A) −2
-B) 2
-C) 3
-D) 4
-ANS: B
-EXP: f′(x) = 2x − 4 = 0 gives x = 2, and f″(x) = 2 > 0, so it is a minimum.
+Q: If P(A) = 0.6, P(B) = 0.5 and P(A ∩ B) = 0.3, then A and B are:
+A) such that A is part of B
+B) mutually exclusive
+C) independent
+D) exhaustive
+ANS: C
+EXP: P(A) × P(B) = 0.3 = P(A ∩ B).
 
 Q: What is the magnitude of the vector (−1, 2, −2)?
 A) 3
@@ -376,21 +376,21 @@ D) 9
 ANS: A
 EXP: √(1 + 4 + 4) = √9 = 3.
 
-Q: For what value of k are the vectors (1, 1, 3) and (k, −5, 1) at right angles to each other?
-A) 1
-B) 2
-C) 3
-D) 4
-ANS: B
-EXP: The dot product must be 0: 1k − 5 + 3 = 0, so k = 2.
+Q: What is the area of a parallelogram whose adjacent sides are the vectors 2i and 3j?
+A) 0
+B) 3
+C) 5
+D) 6
+ANS: D
+EXP: The size of the cross product 2i × 3j = 6k is 6.
 
-Q: A is a 3 × 3 matrix and |A| = −15. What is |3A|?
-A) −405
-B) −402
-C) −135
-D) −45
-ANS: A
-EXP: For a 3 × 3 matrix, |kA| = k³|A| = 27 × (−15) = −405.
+Q: If x = at² and y = 2at, then dy/dx is:
+A) t
+B) a/t
+C) 2t
+D) 1/t
+ANS: D
+EXP: dy/dx = 2a ÷ 2at = 1/t.
 
 Q: A is of order 5 × 6 and B is of order 6 × 3. What is the order of AB?
 A) 5 × 3

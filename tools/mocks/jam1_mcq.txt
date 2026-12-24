@@ -8,29 +8,29 @@ D) 12x^4
 ANS: B
 EXP: d/dx (axⁿ) = naxⁿ⁻¹ = 12x^3.
 
-Q: What is the derivative of 5x^3 with respect to x?
-A) 15x^2
-B) 15x^3
-C) 20x^2
-D) 5x^2
-ANS: A
-EXP: d/dx (axⁿ) = naxⁿ⁻¹ = 15x^2.
+Q: The function f(x) = x sin(1/x) for x ≠ 0 and f(0) = 0 is at x = 0:
+A) not defined
+B) continuous but not differentiable
+C) not continuous
+D) differentiable
+ANS: B
+EXP: |f(x)| ≤ |x| gives continuity, but f(x)/x = sin(1/x) has no limit.
 
-Q: What is the derivative of 2x^5 with respect to x?
-A) 2x^4
-B) 10x^5
-C) 10x^4
-D) 12x^4
-ANS: C
-EXP: d/dx (axⁿ) = naxⁿ⁻¹ = 10x^4.
+Q: If T: R⁵ → R³ is a linear map onto R³, what is the dimension of its null space?
+A) 0
+B) 2
+C) 3
+D) 5
+ANS: B
+EXP: Rank + nullity = 5, and the rank is 3.
 
-Q: What is the derivative of 7x^2 with respect to x?
-A) 7x^1
-B) 14x^2
-C) 14x
-D) 21x
+Q: The directional derivative of f(x, y) = x² + y² at (1, 1) in the direction of the x-axis is:
+A) 2√2
+B) 4
+C) 2
+D) 1
 ANS: C
-EXP: d/dx (axⁿ) = naxⁿ⁻¹ = 14x^1.
+EXP: The gradient is (2, 2), and its component along (1, 0) is 2.
 
 Q: Evaluate the definite integral of x² from 0 to 2.
 A) 2
@@ -40,29 +40,29 @@ D) 11/3
 ANS: B
 EXP: ∫x² dx = x³/3; [2³ − 0³]/3 = 8/3.
 
-Q: Evaluate the definite integral of x² from 1 to 3.
-A) 26
-B) 29/3
-C) 26/3
-D) 4
-ANS: C
-EXP: ∫x² dx = x³/3; [3³ − 1³]/3 = 26/3.
-
-Q: Evaluate the definite integral of x² from 0 to 1.
-A) 1/3
-B) 1
-C) 4/3
-D) 1/2
+Q: The sequence aₙ = (1 + 1/n)ⁿ converges to:
+A) e
+B) 0
+C) 1
+D) ∞
 ANS: A
-EXP: ∫x² dx = x³/3; [1³ − 0³]/3 = 1/3.
+EXP: This limit is the usual definition of e, about 2.718.
 
-Q: Evaluate the definite integral of x² from 2 to 4.
-A) 56
-B) 56/3
+Q: Every bounded sequence of real numbers has:
+A) only finitely many different terms
+B) a limit
+C) a largest term
+D) a convergent subsequence
+ANS: D
+EXP: This is the Bolzano–Weierstrass theorem.
+
+Q: The dimension of the space of all 3 × 3 real symmetric matrices is:
+A) 3
+B) 5
 C) 6
-D) 59/3
-ANS: B
-EXP: ∫x² dx = x³/3; [4³ − 2³]/3 = 56/3.
+D) 9
+ANS: C
+EXP: There are 3 diagonal entries and 3 above the diagonal to choose.
 
 Q: What is the determinant of the matrix [[2, 3], [1, 4]]?
 A) 7
@@ -80,21 +80,21 @@ D) 11
 ANS: D
 EXP: det = ad − bc = 5×1 − -2×3 = 11.
 
-Q: What is the determinant of the matrix [[1, 2], [3, 4]]?
-A) 10
-B) -10
-C) 0
-D) -2
-ANS: D
-EXP: det = ad − bc = 1×4 − 2×3 = -2.
-
-Q: What is the determinant of the matrix [[4, 6], [2, 3]]?
-A) 2
-B) 18
-C) 0
-D) 24
+Q: The vectors (1, 2), (2, 4) and (0, 1) in R² span:
+A) only the origin
+B) a line
+C) R²
+D) R³
 ANS: C
-EXP: det = ad − bc = 4×3 − 6×2 = 0.
+EXP: (1, 2) and (0, 1) are independent, so they already span R².
+
+Q: The kernel of a group homomorphism is always:
+A) the whole domain
+B) a normal subgroup of the domain
+C) a subgroup of the codomain
+D) empty
+ANS: B
+EXP: If k is in the kernel, so is gkg⁻¹.
 
 Q: What are the eigenvalues of the matrix [[2, 0], [0, 3]]?
 A) -3 and -2
@@ -104,29 +104,29 @@ D) 3 and 2
 ANS: D
 EXP: λ² − (trace)λ + det = 0 → λ² − 5λ + 6 = 0, so λ = 3, 2.
 
-Q: What are the eigenvalues of the matrix [[4, 1], [2, 3]]?
-A) 6 and 3
-B) -5 and -2
-C) 4 and 3
-D) 5 and 2
+Q: The order of the permutation (1 2 3)(4 5) in S₅ is:
+A) 2
+B) 3
+C) 5
+D) 6
 ANS: D
-EXP: λ² − (trace)λ + det = 0 → λ² − 7λ + 10 = 0, so λ = 5, 2.
+EXP: It is the LCM of the lengths 3 and 2.
 
-Q: What are the eigenvalues of the matrix [[3, 1], [0, 5]]?
-A) 5 and 3
-B) -5 and -3
-C) 6 and 3
-D) 6 and 4
+Q: If f is continuous on [a, b] and differentiable on (a, b) with f(a) = f(b), then for some c in (a, b):
+A) f′(c) = 0
+B) f′(c) = f(a)
+C) f″(c) = 0
+D) f(c) = 0
 ANS: A
-EXP: λ² − (trace)λ + det = 0 → λ² − 8λ + 15 = 0, so λ = 5, 3.
+EXP: This is Rolle's theorem.
 
-Q: What are the eigenvalues of the matrix [[2, 1], [1, 2]]?
-A) 4 and 2
-B) -3 and -1
-C) 3 and 1
-D) 2 and 2
-ANS: C
-EXP: λ² − (trace)λ + det = 0 → λ² − 4λ + 3 = 0, so λ = 3, 1.
+Q: How many generators does a cyclic group of order 12 have?
+A) 2
+B) 4
+C) 6
+D) 12
+ANS: B
+EXP: The number is φ(12) = 4: the elements 1, 5, 7 and 11 in Z₁₂.
 
 Q: The series Σ 1/n^2 (n = 1 to ∞) is:
 A) divergent
@@ -136,21 +136,21 @@ D) oscillatory
 ANS: B
 EXP: The p-series converges iff p > 1; here p = 2.
 
-Q: The series Σ 1/n^3 (n = 1 to ∞) is:
-A) divergent
-B) oscillatory
-C) convergent
-D) convergent only for even n
-ANS: C
-EXP: The p-series converges iff p > 1; here p = 3.
-
-Q: The series Σ 1/n^0.5 (n = 1 to ∞) is:
-A) divergent
-B) convergent only for even n
-C) oscillatory
-D) convergent
+Q: The radius of convergence of the power series Σ xⁿ/n! is:
+A) ∞
+B) e
+C) 0
+D) 1
 ANS: A
-EXP: The p-series converges iff p > 1; here p = 0.5.
+EXP: The ratio of successive terms tends to 0 for every x.
+
+Q: A group of prime order is always:
+A) infinite
+B) non-abelian
+C) the trivial group
+D) cyclic
+ANS: D
+EXP: By Lagrange's theorem any element other than the identity generates the group.
 
 Q: For f(x) = x³ − 3x, the point x = 1 is a:
 A) point of inflection only
@@ -184,21 +184,21 @@ D) y = 1x + C
 ANS: C
 EXP: Separate variables: dy/y = 1 dx, so ln y = 1x + c, y = Ce^(1x).
 
-Q: What is the general solution of dy/dx = 2y?
-A) y = Ce^(2x)
-B) y = 2x + C
-C) y = Ce^(−2x)
-D) y = Cx^2
-ANS: A
-EXP: Separate variables: dy/y = 2 dx, so ln y = 2x + c, y = Ce^(2x).
+Q: The differential equation (2xy + 3) dx + (x² − 1) dy = 0 is:
+A) of second order
+B) linear with constant coefficients
+C) not exact
+D) exact
+ANS: D
+EXP: ∂(2xy + 3)/∂y = 2x = ∂(x² − 1)/∂x.
 
-Q: What is the general solution of dy/dx = 3y?
-A) y = Cx^3
-B) y = 3x + C
-C) y = Ce^(3x)
-D) y = Ce^(−3x)
-ANS: C
-EXP: Separate variables: dy/y = 3 dx, so ln y = 3x + c, y = Ce^(3x).
+Q: The divergence of the vector field F = x i + y j + z k is:
+A) 0
+B) x + y + z
+C) 1
+D) 3
+ANS: D
+EXP: Each component gives 1.
 
 Q: What is the order of the group Z₆ (integers mod 6 under addition)?
 A) 12

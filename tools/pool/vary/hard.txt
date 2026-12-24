@@ -1,0 +1,26 @@
+If log₁₀ 2 = 0.3010, how many digits does 2⁵⁰ have? | 16 | 15 | 17 | 50 | 50 × 0.3010 = 15.05, so 2⁵⁰ has 15 + 1 = 16 digits. | len(str(2**50))
+How many positive integers less than 1,000 are divisible by 5 or 7 but not by both? | 285 | 313 | 341 | 257 | Multiples of 5: 199; of 7: 142; of 35: 28. 199 + 142 − 2 × 28 = 285. | sum((n%5==0)!=(n%7==0) for n in range(1,1000))
+The roots of x² − 9x + k = 0 differ by 5. What is k? | 14 | 20 | 18 | 8 | (Sum)² − 4k = 25, so 81 − 4k = 25 and k = 14. | (81-25)/4
+In how many ways can the letters of the word LEVEL be arranged? | 30 | 120 | 60 | 20 | 5! ÷ (2! × 2!) = 30, as L and E both appear twice. | 120/4
+Two dice are rolled. What is the probability that the product of the numbers is even? | 3/4 | 1/2 | 1/4 | 2/3 | The product is odd only if both are odd, which has probability 1/4.
+What is the remainder when 7¹⁰⁰ is divided by 5? | 1 | 2 | 4 | 3 | 7 leaves 2, and 2⁴ leaves 1. Since 100 is a multiple of 4, the remainder is 1. | pow(7,100,5)
+A shopkeeper mixes tea at ₹300 a kg with tea at ₹420 a kg and sells the mixture at ₹420 a kg for a 20% profit. In what ratio did he mix them (cheaper : dearer)? | 7 : 5 | 5 : 7 | 3 : 2 | 2 : 1 | Cost of the mixture = 420 ÷ 1.2 = ₹350. Ratio = (420 − 350) : (350 − 300) = 7 : 5.
+A sum of money at compound interest amounts to three times itself in 4 years. In how many years will it become 27 times itself? | 12 years | 36 years | 16 years | 9 years | 27 = 3³, so it takes 3 × 4 = 12 years. | 12
+If f(x) = 2x + 3 and g(x) = x² − 1, what is g(f(1))? | 24 | 3 | 15 | 8 | f(1) = 5 and g(5) = 24. | 24
+A and B start from the same point on a circular track of 600 m in opposite directions at 7 m/s and 5 m/s. After how long do they first meet at the starting point? | 600 seconds | 50 seconds | 300 seconds | 120 seconds | A takes 600/7 s and B 120 s for a round; LCM of 600/7 and 120 is 600 s. | 600
+The third term of a geometric progression is 18 and the sixth term is 486. What is the first term? | 2 | 3 | 6 | 9 | r³ = 486 ÷ 18 = 27, so r = 3 and a = 18 ÷ 9 = 2. | 18/9
+What is the sum of all two-digit numbers that leave a remainder of 3 when divided by 7? | 676 | 663 | 728 | 650 | The numbers are 10, 17, …, 94: 13 terms with an average of 52. | sum(n for n in range(10,100) if n%7==3)
+The minimum value of x² − 6x + 14 for real x is: | 5 | 3 | 14 | 8 | x² − 6x + 14 = (x − 3)² + 5. | 5
+In a group of 80 people, 50 read a daily paper, 35 read a magazine and 12 read neither. How many read both? | 17 | 5 | 23 | 15 | 80 − 12 = 68 read at least one; 50 + 35 − 68 = 17. | 50+35-68
+A right-angled triangle has a perimeter of 30 cm and a hypotenuse of 13 cm. What is its area? | 30 cm² | 60 cm² | 32.5 cm² | 65 cm² | The other sides add to 17, and their product is (17² − 13²) ÷ 2 = 60, so the area is 30 cm². | (17**2-13**2)/4
+Three partners invest in the ratio 3 : 4 : 5. The first withdraws half of his capital after 6 months. How is a year's profit of ₹1,350 shared for the first partner? | ₹270 | ₹337.50 | ₹225 | ₹300 | Capital × months: 3 × 6 + 1.5 × 6 = 27, 48 and 60, a total of 135. Share = 27/135 × 1,350 = ₹270. | 27/135*1350
+If x + 1/x = 5, what is x³ + 1/x³? | 110 | 125 | 140 | 115 | (x + 1/x)³ − 3(x + 1/x) = 125 − 15 = 110. | 125-15
+A vessel is full of 80 litres of milk. 8 litres are taken out and replaced with water, and this is done once more. How much milk is left? | 64.8 litres | 64 litres | 72 litres | 65.6 litres | 80 × (0.9)² = 64.8 litres. | 80*.81
+How many three-digit numbers with different digits can be formed from 0, 1, 2, 3 and 4? | 48 | 60 | 100 | 36 | The first digit has 4 choices (not 0), then 4 and then 3: 48. | 4*4*3
+The price of petrol rises by 25%. By how much per cent must a driver cut her use so that her spending stays the same? | 20% | 25% | 15% | 22.5% | Use must become 1/1.25 = 0.8 of the old use. | 20
+The average of 20 numbers is 45. Two numbers, 38 and 62, are thrown out. What is the average of the rest? | 44.44 | 45 | 43.75 | 44.75 | (900 − 100) ÷ 18 = 44.44. | 800/18
+A cone and a cylinder have equal bases and equal volumes. What is the ratio of the height of the cone to that of the cylinder? | 3 : 1 | 1 : 3 | 1 : 1 | 9 : 1 | A cone's volume is one-third of base × height, so it must be three times as tall.
+A's income is 20% less than B's, and B's income is 25% more than C's. How do the incomes of A and C compare? | They are equal | A earns 5% more | A earns 5% less | C earns 10% more | A = 0.8 × 1.25 × C = C.
+Two cars start 300 km apart and drive towards each other at 40 km/h and 60 km/h. A bird flies back and forth between them at 90 km/h until they meet. How far does it fly? | 270 km | 300 km | 180 km | 450 km | The cars meet after 300 ÷ 100 = 3 hours, and the bird covers 90 × 3 = 270 km. | 270
+If the 5 consecutive odd integers p, q, r, s and t add up to 175, what is t − p + r? | 43 | 35 | 39 | 45 | The middle number r is 35 and t − p = 8, so the answer is 43. | 43
+A loan of ₹21,000 at 10% a year compound interest is paid back in two equal yearly instalments. What is each instalment? | ₹12,100 | ₹11,550 | ₹12,600 | ₹12,705 | 21,000 = x/1.1 + x/1.21 = 2.1x/1.21, so x = ₹12,100. | 21000*1.21/2.1

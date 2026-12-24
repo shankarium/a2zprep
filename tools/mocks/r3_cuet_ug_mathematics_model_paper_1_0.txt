@@ -120,13 +120,13 @@ D) 6 × 4
 ANS: D
 EXP: The inner numbers (5) match, so AB has the order 6 × 4.
 
-Q: What is the magnitude of the vector (3, 4, 12)?
-A) 13
-B) 14
-C) 19
-D) 169
-ANS: A
-EXP: √(9 + 16 + 144) = √169 = 13.
+Q: The second derivative of log x is:
+A) 1/x
+B) 1/x²
+C) −1/x²
+D) −1/x
+ANS: C
+EXP: The first derivative is 1/x.
 
 Q: Evaluate: lim (x → 0) [sin 3x / tan 5x]
 A) 1
@@ -144,13 +144,13 @@ D) 5
 ANS: B
 EXP: Multiply the matching parts and add: −5.
 
-Q: What is the value of the integral of (12x² + 6) from 0 to 2?
-A) 42
-B) 44
-C) 50
-D) 108
-ANS: B
-EXP: The antiderivative is 4x³ + 6x. At 2 it is 44 and at 0 it is 0.
+Q: What is the slope of the normal to the curve y = x² at the point (1, 1)?
+A) 2
+B) 1/2
+C) −2
+D) −1/2
+ANS: D
+EXP: The tangent has slope 2, so the normal has slope −1/2.
 
 Q: If f(x) = 2x + 3 and g(x) = x², what is (f∘g)(2)?
 A) 7
@@ -160,13 +160,13 @@ D) 49
 ANS: B
 EXP: g(2) = 4, so f(4) = 2 × 4 + 3 = 11.
 
-Q: For what value of k are the vectors (1, 1, 2) and (k, −7, 1) at right angles to each other?
-A) 4
-B) 5
-C) 6
-D) 7
+Q: A pair of dice is thrown 4 times and a doublet is a success. What is the probability of success in one throw?
+A) 1/3
+B) 1/6
+C) 5/6
+D) 1/36
 ANS: B
-EXP: The dot product must be 0: 1k − 7 + 2 = 0, so k = 5.
+EXP: There are 6 doublets among 36 outcomes.
 
 Q: The radius of a circle is 7 cm and is growing at 1 cm/s. At what rate is its area growing?
 A) 49π cm²/s
@@ -176,13 +176,13 @@ D) 14π cm²/s
 ANS: D
 EXP: dA/dt = 2πr × dr/dt = 2π × 7 × 1 = 14π cm²/s.
 
-Q: The radius of a circle is 3 cm and is growing at 4 cm/s. At what rate is its area growing?
-A) 9π cm²/s
-B) 12π cm²/s
-C) 24π cm²/s
-D) 6π cm²/s
-ANS: C
-EXP: dA/dt = 2πr × dr/dt = 2π × 3 × 4 = 24π cm²/s.
+Q: The function f(x) = |x − 3| is:
+A) continuous everywhere but not differentiable at x = 3
+B) not defined at x = 3
+C) not continuous at x = 3
+D) differentiable everywhere
+ANS: A
+EXP: The graph has a corner at x = 3.
 
 Q: If A is a 3 × 3 matrix with |A| = 12, what is |adj A|?
 A) 12
@@ -192,13 +192,13 @@ D) 1,728
 ANS: C
 EXP: |adj A| = |A|² for a 3 × 3 matrix = 144.
 
-Q: The radius of a circle is 8 cm and is growing at 4 cm/s. At what rate is its area growing?
-A) 32π cm²/s
-B) 64π cm²/s
-C) 16π cm²/s
-D) 66π cm²/s
-ANS: B
-EXP: dA/dt = 2πr × dr/dt = 2π × 8 × 4 = 64π cm²/s.
+Q: The angle between two lines with direction ratios 1, 2, 2 and 2, −2, 1 is:
+A) 0°
+B) 45°
+C) 60°
+D) 90°
+ANS: D
+EXP: 1 × 2 + 2 × (−2) + 2 × 1 = 0, so they are perpendicular.
 
 Q: A and B are independent events with P(A) = 0.2 and P(B) = 0.5. What is P(A or B)?
 A) 0.1
@@ -208,21 +208,21 @@ D) 0.9
 ANS: B
 EXP: P(A or B) = 0.2 + 0.5 − 0.1 = 0.6.
 
-Q: A fair coin is tossed 4 times. What is the probability of getting exactly 2 heads?
-A) 1/2
-B) 5/8
-C) 3/8
-D) 7/16
-ANS: C
-EXP: C(4, 2) ÷ 2^4 = 6/16 = 3/8.
+Q: What is the principal value of sin⁻¹(−1/2)?
+A) −π/3
+B) −π/6
+C) 7π/6
+D) π/6
+ANS: B
+EXP: The principal value of sin⁻¹ lies in [−π/2, π/2].
 
-Q: The corner points of a feasible region are (0, 0), (0, 9), (3, 9), (6, 0), (6, 6). What is the maximum value of Z = 6x + 3y?
-A) 27
-B) 36
-C) 45
-D) 54
-ANS: D
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 9) gives 27, (3, 9) gives 45, (6, 0) gives 36, (6, 6) gives 54. The largest is 54.
+Q: What is the area bounded by y = x², the x-axis and the lines x = 0 and x = 3?
+A) 3 square units
+B) 6 square units
+C) 9 square units
+D) 27 square units
+ANS: C
+EXP: ∫₀³ x² dx = 27/3 = 9.
 
 Q: What is a particular integral of y″ − 3y′ + 2y = e^(3x)?
 A) e^(3x)/2
@@ -232,13 +232,13 @@ D) e^(3x)/9
 ANS: A
 EXP: With f(D) = D² − 3D + 2, the particular integral is e^(3x)/f(3) = e^(3x)/(9 − 9 + 2) = e^(3x)/2.
 
-Q: The radius of a circle is 8 cm and is growing at 1 cm/s. At what rate is its area growing?
-A) 16π cm²/s
-B) 8π cm²/s
-C) 64π cm²/s
-D) 32π cm²/s
-ANS: A
-EXP: dA/dt = 2πr × dr/dt = 2π × 8 × 1 = 16π cm²/s.
+Q: The projection of the vector 2i + 3j + 2k on i + 2j + k is:
+A) 10/6
+B) 10/√17
+C) 10/√6
+D) √6/10
+ANS: C
+EXP: a · b = 2 + 6 + 2 = 10, and the length of the second vector is √6.
 
 Q: The derivative of log x with respect to x is:
 A) 1/x
@@ -256,21 +256,21 @@ D) −eˣ sin x + C
 ANS: A
 EXP: Use ∫eˣ(f + f′) dx = eˣ f + C with f = sin x.
 
-Q: The corner points of a feasible region are (0, 0), (0, 10), (5, 10), (8, 0), (8, 7). What is the maximum value of Z = 2x + 2y?
-A) 16
-B) 20
-C) 30
-D) 32
-ANS: C
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 10) gives 20, (5, 10) gives 30, (8, 0) gives 16, (8, 7) gives 30. The largest is 30.
+Q: What is the area enclosed by the ellipse x²/16 + y²/9 = 1?
+A) 7π
+B) 12π
+C) 25π
+D) 144π
+ANS: B
+EXP: Area = πab = π × 4 × 3.
 
-Q: The corner points of a feasible region are (0, 0), (0, 8), (2, 8), (4, 0), (4, 6). What is the maximum value of Z = 2x + 6y?
-A) 8
-B) 44
-C) 48
-D) 52
-ANS: D
-EXP: Check Z at each corner: (0, 0) gives 0, (0, 8) gives 48, (2, 8) gives 52, (4, 0) gives 8, (4, 6) gives 44. The largest is 52.
+Q: Which point lies on the line (x − 1)/2 = (y + 2)/3 = z/4?
+A) (3, 1, 4)
+B) (1, 2, 0)
+C) (2, 3, 4)
+D) (3, 5, 4)
+ANS: A
+EXP: Putting each ratio equal to 1 gives x = 3, y = 1, z = 4.
 
 Q: The degree of the differential equation (d²y/dx²)³ + dy/dx = 0 is:
 A) 1
@@ -288,37 +288,37 @@ D) 18
 ANS: C
 EXP: Multiply the matching parts and add: 16.
 
-Q: If A is a 3 × 3 matrix with |A| = 21, what is |adj A|?
-A) 21
-B) 63
-C) 441
-D) 9,261
-ANS: C
-EXP: |adj A| = |A|² for a 3 × 3 matrix = 441.
-
-Q: A is of order 6 × 4 and B is of order 4 × 3. What is the order of AB?
-A) 4 × 4
-B) 6 × 4
-C) 3 × 6
-D) 6 × 3
-ANS: D
-EXP: The inner numbers (4) match, so AB has the order 6 × 3.
-
-Q: A and B are independent events with P(A) = 0.5 and P(B) = 0.3. What is P(A or B)?
-A) 0.15
-B) 0.65
-C) 0.8
-D) 0.85
-ANS: B
-EXP: P(A or B) = 0.5 + 0.3 − 0.15 = 0.65.
-
-Q: A is a 3 × 3 matrix and |A| = −18. What is |3A|?
-A) −486
-B) −483
-C) −162
-D) −54
+Q: The direction cosines of the z-axis are:
+A) 0, 0, 1
+B) 0, 1, 1
+C) 1, 0, 0
+D) 1, 1, 0
 ANS: A
-EXP: For a 3 × 3 matrix, |kA| = k³|A| = 27 × (−18) = −486.
+EXP: The z-axis makes 90°, 90° and 0° with the three axes.
+
+Q: The unit vector in the direction of 3i − 4j is:
+A) (3i − 4j)/7
+B) (3i − 4j)/5
+C) 3i − 4j
+D) (4i + 3j)/5
+ANS: B
+EXP: The length is √(9 + 16) = 5.
+
+Q: On which interval is f(x) = x² − 4x + 6 strictly decreasing?
+A) (2, ∞)
+B) (0, ∞)
+C) (−∞, 2)
+D) (−2, 2)
+ANS: C
+EXP: f′(x) = 2x − 4 is negative when x < 2.
+
+Q: A matrix that is both symmetric and skew-symmetric is:
+A) an identity matrix
+B) a diagonal matrix with equal entries
+C) a zero matrix
+D) a triangular matrix
+ANS: C
+EXP: A = Aᵀ and A = −Aᵀ give A = −A, so A = 0.
 
 Q: What is the area in square units between the curve y = x², the x-axis and the line x = 4?
 A) 8
@@ -328,13 +328,13 @@ D) 64
 ANS: C
 EXP: Area = ∫x² dx from 0 to 4 = 4³/3 = 21 1/3 square units.
 
-Q: If P(B) = 0.5 and P(A and B) = 0.3, what is P(A | B)?
-A) 3/20
-B) 2/5
-C) 3/5
-D) 47/70
-ANS: C
-EXP: P(A | B) = P(A and B) ÷ P(B) = 0.3 ÷ 0.5 = 3/5.
+Q: If A is a square matrix of order 3 and det A = 4, what is det(2A)?
+A) 8
+B) 12
+C) 24
+D) 32
+ANS: D
+EXP: det(kA) = kⁿ det A = 2³ × 4 = 32.
 
 Q: If A is a 3 × 3 matrix with |A| = −1, what is |adj A|?
 A) −3
@@ -352,45 +352,45 @@ D) 6
 ANS: C
 EXP: ad − bc = (3)(−5) − (3)(−6) = 3.
 
-Q: For what value of k are the vectors (4, 1, 2) and (k, −26, 1) at right angles to each other?
-A) 5
-B) 6
-C) 7
-D) 8
-ANS: B
-EXP: The dot product must be 0: 4k − 26 + 2 = 0, so k = 6.
+Q: If A = {1, 2, 3}, how many reflexive relations are there on A?
+A) 8
+B) 9
+C) 64
+D) 512
+ANS: C
+EXP: The 3 diagonal pairs must be present; the other 6 pairs are free, giving 2⁶ = 64.
 
-Q: What is the value of the integral of (3x² + 1) from 0 to 3?
-A) 27
-B) 30
-C) 31
-D) 84
-ANS: B
-EXP: The antiderivative is x³ + x. At 3 it is 30 and at 0 it is 0.
+Q: If |a| = 3, |b| = 4 and a · b = 6, what is the angle between the vectors a and b?
+A) 30°
+B) 45°
+C) 60°
+D) 90°
+ANS: C
+EXP: cos θ = 6 ÷ (3 × 4) = 1/2.
 
-Q: The radius of a circle is 5 cm and is growing at 3 cm/s. At what rate is its area growing?
-A) 30π cm²/s
-B) 10π cm²/s
-C) 25π cm²/s
-D) 15π cm²/s
+Q: If y = xˣ (x > 0), then dy/dx is:
+A) xˣ(1 + log x)
+B) x·xˣ⁻¹
+C) 1 + log x
+D) xˣ log x
 ANS: A
-EXP: dA/dt = 2πr × dr/dt = 2π × 5 × 3 = 30π cm²/s.
+EXP: log y = x log x, so y′/y = 1 + log x.
 
-Q: A is of order 4 × 2 and B is of order 2 × 5. What is the order of AB?
-A) 4 × 2
-B) 4 × 5
-C) 2 × 2
-D) 5 × 4
-ANS: B
-EXP: The inner numbers (2) match, so AB has the order 4 × 5.
+Q: A card is drawn from a pack of 52. Given that it is a red card, what is the probability that it is a king?
+A) 2/13
+B) 1/26
+C) 1/2
+D) 1/13
+ANS: D
+EXP: There are 26 red cards and 2 of them are kings.
 
-Q: What is the magnitude of the vector (2, 6, 9)?
-A) 11
-B) 12
-C) 17
-D) 121
+Q: The value of ∫ from −1 to 1 of x³ cos x dx is:
+A) 0
+B) 2 sin 1
+C) 1
+D) 2
 ANS: A
-EXP: √(4 + 36 + 81) = √121 = 11.
+EXP: The integrand is an odd function, so the two halves cancel.
 
 Q: What is the dot product of the vectors (−4, 4, 0) and (−3, 1, −4)?
 A) −16

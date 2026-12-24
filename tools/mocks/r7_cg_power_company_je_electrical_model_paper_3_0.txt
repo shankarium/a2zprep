@@ -16,13 +16,13 @@ D) 1.5
 ANS: C
 EXP: Line-to-ground fault current = 3E/(X₁ + X₂ + X₀) = 3/0.5 = 6 pu, and three-phase fault current = E/X₁ = 5 pu. The ratio is 6/5 = 1.2.
 
-Q: A 4-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 45 rpm
-B) 1,455 rpm
-C) 1,500 rpm
-D) 1,545 rpm
+Q: At series resonance, the impedance of an RLC circuit is:
+A) zero
+B) minimum and equal to R
+C) equal to the sum of XL and XC
+D) maximum and equal to R
 ANS: B
-EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,455 rpm.
+EXP: XL and XC cancel, so only R is left and the current is highest.
 
 Q: Transformer cores are laminated to cut:
 A) copper loss
@@ -80,13 +80,13 @@ D) 2.5 mWb
 ANS: C
 EXP: MMF = NI = 500 × 2 = 1000 AT. Flux = MMF/reluctance = 1000/(2 × 10⁵) = 5 × 10⁻³ Wb = 5 mWb.
 
-Q: A 8-pole, 50 Hz induction motor runs with a slip of 2%. What is its speed?
-A) 15 rpm
-B) 735 rpm
-C) 750 rpm
-D) 765 rpm
+Q: Corona loss on an overhead line can be reduced by:
+A) raising the supply frequency
+B) using bundled or larger-diameter conductors
+C) reducing the distance between conductors
+D) using solid thin conductors
 ANS: B
-EXP: Ns = 750 rpm. N = Ns(1 − s) = 735 rpm.
+EXP: A larger effective diameter lowers the electric stress at the conductor surface.
 
 Q: A capacitor-start motor is a type of:
 A) single-phase induction motor
@@ -256,13 +256,13 @@ D) universal motor
 ANS: A
 EXP: Ceiling fans use a permanent split capacitor motor, where the capacitor stays in circuit all the time, giving quiet running and a better power factor. Speed is controlled with a regulator.
 
-Q: What is the synchronous speed of a 10-pole machine on a 50 Hz supply?
-A) 300 rpm
-B) 540 rpm
-C) 600 rpm
-D) 1,200 rpm
+Q: Two wattmeters on a balanced three-phase load read 4 kW and 2 kW. What is the total power?
+A) 2 kW
+B) 3 kW
+C) 6 kW
+D) 8 kW
 ANS: C
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 10 = 600 rpm.
+EXP: In the two-wattmeter method the total power is the sum of both readings.
 
 Q: A 2 kW electric load is used for 5 hours a day for 30 days. If energy costs ₹6 per unit, the monthly bill for this load is:
 A) ₹600
@@ -304,13 +304,13 @@ D) √3 times the DOL values
 ANS: C
 EXP: In star each phase gets VL/√3, so phase current falls by √3; line current in delta is √3 times phase current, giving an overall 1/3 reduction in line current. Torque ∝ V², so it also falls to 1/3.
 
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 22 V
-B) 0.44 V
-C) 8,800 V
-D) 44 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
+Q: Which power station is best suited to supply peak loads?
+A) Nuclear station
+B) Run-of-river station without storage
+C) Large coal-fired station
+D) Pumped-storage hydro station
+ANS: D
+EXP: It can start in minutes and stores energy by pumping water at off-peak hours.
 
 Q: In a miniature circuit breaker (MCB), protection against a short circuit is provided by:
 A) the bimetallic strip
@@ -352,13 +352,13 @@ D) 60%
 ANS: C
 EXP: Average load = 219,000/8760 = 25 MW. Load factor = average load/maximum demand = 25/50 = 50%.
 
-Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.35%
-C) 91.95%
-D) 94.05%
-ANS: D
-EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+Q: How is the direction of rotation of a three-phase induction motor reversed?
+A) By interchanging any two supply lines
+B) By lowering the voltage
+C) By opening the neutral
+D) By reversing all three lines in order
+ANS: A
+EXP: Swapping two lines reverses the phase sequence and so the rotating field.
 
 Q: A transformer has an iron loss of 400 W and a full-load copper loss of 900 W. Maximum efficiency occurs at:
 A) 150% of full load
@@ -376,29 +376,29 @@ D) 100 V and 50 Hz
 ANS: C
 EXP: RMS = Vm/√2 = 100/1.414 = 70.7 V. ω = 314 rad/s, so f = 314/(2π) = 50 Hz. 63.7 V is the average value over a half cycle.
 
-Q: What is the synchronous speed of a 10-pole machine on a 60 Hz supply?
-A) 360 rpm
-B) 648 rpm
-C) 720 rpm
-D) 1,200 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 10 = 720 rpm.
-
-Q: A transformer has 800 turns on the primary and 80 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 33,000 V
-B) 330 V
-C) 4.125 V
-D) 660 V
+Q: A silicon diode begins to conduct well at a forward voltage of about:
+A) 0.3 V
+B) 0.7 V
+C) 1.7 V
+D) 3 V
 ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 80 ÷ 800 = 330 V.
+EXP: The cut-in voltage is about 0.7 V for silicon and 0.3 V for germanium.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 24 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 6 V
-B) 220 V
-C) 226 V
-D) 214 V
+Q: The sag of an overhead line increases when:
+A) the tension is made higher
+B) the conductor is made lighter
+C) the temperature falls
+D) the span is made longer
 ANS: D
-EXP: Eb = V − IaRa = 220 − 24 × 0.25 = 214 V.
+EXP: Sag = wl² ÷ 8T, so it rises with the square of the span and falls with tension.
+
+Q: Swinburne's test on a DC machine is:
+A) a no-load test
+B) a retardation test
+C) a short-circuit test
+D) a full-load test
+ANS: A
+EXP: The machine runs without load and the efficiency at other loads is calculated from its losses.
 
 Q: A balanced delta-connected load carries a phase current of 10 A. The line current is:
 A) 5.77 A
@@ -408,13 +408,13 @@ D) 17.32 A
 ANS: D
 EXP: In delta, IL = √3 Iph = 1.732 × 10 = 17.32 A, while line voltage equals phase voltage.
 
-Q: What is the synchronous speed of a 6-pole machine on a 60 Hz supply?
-A) 600 rpm
-B) 720 rpm
-C) 1,080 rpm
-D) 1,200 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 6 = 1,200 rpm.
+Q: Silica gel in a transformer breather is blue when dry. What colour does it turn when it is full of moisture?
+A) Pink
+B) Green
+C) Black
+D) White
+ANS: A
+EXP: The indicator in the gel changes from blue to pink when it has absorbed moisture.
 
 Q: In the two-wattmeter method of measuring power in a balanced three-phase load, one wattmeter reads zero. The power factor of the load is:
 A) 0.5
@@ -424,13 +424,13 @@ D) 0.866
 ANS: A
 EXP: The readings are VLIL cos(30° − φ) and VLIL cos(30° + φ). One reads zero when 30° + φ = 90°, i.e. φ = 60°, so pf = cos 60° = 0.5. Equal readings mean unity pf.
 
-Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
-A) 240 rpm
-B) 1,500 rpm
-C) 2,700 rpm
-D) 3,000 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 2 = 3,000 rpm.
+Q: The arc in an air-blast circuit breaker is put out by:
+A) high-pressure compressed air
+B) sulphur hexafluoride gas
+C) mineral oil
+D) a vacuum
+ANS: A
+EXP: The air blast cools the arc and sweeps away the ionised gas.
 
 Q: Three equal resistors of 9 Ω each are connected in delta. The resistance of each arm of the equivalent star is:
 A) 3 Ω
@@ -440,29 +440,29 @@ D) 27 Ω
 ANS: A
 EXP: For a balanced network, R(star) = R(delta)/3 = 9/3 = 3 Ω. Going the other way, R(delta) = 3 × R(star).
 
-Q: A 8 kVA transformer has an iron loss of 891 W and a full-load copper loss of 448 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 81.7%
-C) 85.66%
-D) 86.61%
-ANS: C
-EXP: η = output ÷ (output + losses) = 8,000 ÷ 9,339 = 85.66%.
-
-Q: A transformer has 800 turns on the primary and 200 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 1,650 V
-B) 825 V
-C) 4.125 V
-D) 13,200 V
+Q: An alternator with 8 poles runs at 750 rpm. What is the frequency of the generated EMF?
+A) 25 Hz
+B) 50 Hz
+C) 60 Hz
+D) 100 Hz
 ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 200 ÷ 800 = 825 V.
+EXP: f = PN ÷ 120 = 8 × 750 ÷ 120 = 50 Hz.
 
-Q: A DC shunt motor on a 250 V supply takes an armature current of 33 A. The armature resistance is 0.2 Ω. What is the back EMF?
-A) 243.4 V
-B) 6.6 V
-C) 256.6 V
-D) 250 V
-ANS: A
-EXP: Eb = V − IaRa = 250 − 33 × 0.2 = 243.4 V.
+Q: Regenerative braking of a motor means that:
+A) the motor is braked by friction pads
+B) the motor returns energy to the supply
+C) the supply phases are swapped
+D) the motor energy is wasted in a resistor
+ANS: B
+EXP: The motor acts as a generator while slowing the load. Energy lost in a resistor is dynamic braking.
+
+Q: An SCR is turned on by:
+A) cooling the junction
+B) a positive pulse to its gate while it is forward biased
+C) a negative pulse to its anode
+D) removing its load
+ANS: B
+EXP: Once on, the SCR latches and the gate loses control.
 
 Q: Among the following types of internal wiring, the cheapest one, mainly used for temporary installations, is:
 A) cleat wiring
@@ -512,13 +512,13 @@ D) 8 kVAR
 ANS: A
 EXP: P = S cos φ = 8 kW. Q = S sin φ = 10 × 0.6 = 6 kVAR (since sin φ = √(1 − 0.8²) = 0.6). 8 kW is the active power, not reactive.
 
-Q: A 24 kVA transformer has an iron loss of 358 W and a full-load copper loss of 1024 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 85.42%
-C) 86.18%
-D) 94.56%
-ANS: D
-EXP: η = output ÷ (output + losses) = 24,000 ÷ 25,382 = 94.56%.
+Q: A freewheeling diode is connected across an inductive load to:
+A) start the load faster
+B) give a path for the load current when the switch is off
+C) block the supply harmonics
+D) raise the output voltage
+ANS: B
+EXP: The stored energy of the inductor keeps the current flowing through the diode and avoids a voltage spike.
 
 Q: A copper coil has a resistance of 10 Ω at 0 °C. If its temperature coefficient of resistance at 0 °C is 0.004 per °C, its resistance at 50 °C is:
 A) 14 Ω
@@ -528,13 +528,13 @@ D) 20 Ω
 ANS: B
 EXP: R50 = R0(1 + α0 t) = 10 × (1 + 0.004 × 50) = 10 × 1.2 = 12 Ω.
 
-Q: A DC shunt motor on a 250 V supply takes an armature current of 57 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 250 V
-B) 235.8 V
-C) 14.25 V
-D) 264.2 V
+Q: In a pure inductor fed from an AC supply, the current:
+A) leads the voltage by 90°
+B) lags the voltage by 90°
+C) is in phase with the voltage
+D) lags the voltage by 45°
 ANS: B
-EXP: Eb = V − IaRa = 250 − 57 × 0.25 = 235.8 V.
+EXP: The induced EMF opposes the change of current, so the current reaches its peak a quarter cycle later.
 
 Q: The superposition theorem cannot be used directly to find:
 A) the power dissipated in a resistor
@@ -568,21 +568,21 @@ D) the rotor has no conductors
 ANS: B
 EXP: By double revolving field theory, the pulsating field splits into two equal and opposite rotating fields whose torques cancel at standstill, so net starting torque is zero. An auxiliary winding or capacitor is added to start it.
 
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
-A) 550 V
-B) 1,100 V
-C) 220,000 V
-D) 11 V
+Q: An inverter changes:
+A) DC to AC
+B) the frequency of DC
+C) low voltage AC to high voltage AC
+D) AC to DC
 ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
+EXP: A rectifier does the opposite, AC to DC.
 
-Q: What is the synchronous speed of a 4-pole machine on a 50 Hz supply?
-A) 480 rpm
-B) 750 rpm
-C) 1,350 rpm
-D) 1,500 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 4 = 1,500 rpm.
+Q: In a nuclear reactor, control rods are usually made of:
+A) uranium oxide
+B) graphite
+C) cadmium or boron
+D) heavy water
+ANS: C
+EXP: They absorb neutrons and so control the chain reaction. Graphite and heavy water are moderators.
 
 Q: Two magnetically coupled coils have self-inductances of 4 H and 9 H and a mutual inductance of 3 H. The coefficient of coupling is:
 A) 0.25
@@ -600,13 +600,13 @@ D) 9.6%
 ANS: B
 EXP: Ns = 120f/P = 120 × 50/6 = 1000 rpm. Slip = (1000 − 960)/1000 = 0.04 = 4%.
 
-Q: A 21 kVA transformer has an iron loss of 417 W and a full-load copper loss of 727 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.84%
-C) 88.56%
-D) 94.83%
-ANS: D
-EXP: η = output ÷ (output + losses) = 21,000 ÷ 22,144 = 94.83%.
+Q: What is the main purpose of interpoles in a DC machine?
+A) To cool the armature
+B) To improve commutation
+C) To raise the no-load speed
+D) To reduce iron loss
+ANS: B
+EXP: Interpoles induce an EMF that cancels the reactance voltage in the coils being commutated, so sparking falls.
 
 Q: Once an SCR has been triggered into conduction, it can be turned off by:
 A) applying a positive gate pulse again

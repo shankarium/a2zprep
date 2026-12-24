@@ -72,21 +72,21 @@ D) 10 A
 ANS: A
 EXP: In delta, IL = √3 Iph = 1.732 × 10 = 17.32 A, while line voltage equals phase voltage.
 
-Q: A transformer has 1000 turns on the primary and 100 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 44 V
-B) 88 V
-C) 4,400 V
-D) 0.44 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 100 ÷ 1000 = 44 V.
+Q: At series resonance, the impedance of an RLC circuit is:
+A) zero
+B) maximum and equal to R
+C) minimum and equal to R
+D) equal to the sum of XL and XC
+ANS: C
+EXP: XL and XC cancel, so only R is left and the current is highest.
 
-Q: A transformer has 1000 turns on the primary and 100 on the secondary. If 6,600 V is applied to the primary, what is the secondary voltage on no load?
-A) 1,320 V
-B) 660 V
-C) 6.6 V
-D) 66,000 V
-ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 6,600 × 100 ÷ 1000 = 660 V.
+Q: What does a synchronous condenser mean?
+A) A capacitor bank switched by thyristors
+B) An induction motor run above synchronous speed
+C) An alternator with a short-circuited rotor
+D) An over-excited synchronous motor running without load
+ANS: D
+EXP: An over-excited synchronous motor takes a leading current, so it corrects the power factor.
 
 Q: SF6 gas is widely used in circuit breakers mainly because:
 A) it is a good conductor of electricity
@@ -152,13 +152,13 @@ D) 222 V
 ANS: A
 EXP: E = 4.44 f N Φm = 4.44 × 50 × 200 × 0.01 = 444 V.
 
-Q: A balanced three-phase load takes 5 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 2.696 kW
-B) 4.669 kW
-C) 3.594 kW
-D) 1.556 kW
-ANS: A
-EXP: P = √3 V I cos φ = 1.732 × 415 × 5 × 0.75 = 2.696 kW.
+Q: The ripple frequency of a full-wave rectifier on a 50 Hz supply is:
+A) 25 Hz
+B) 50 Hz
+C) 100 Hz
+D) 200 Hz
+ANS: C
+EXP: Both half cycles appear at the output, so the ripple repeats twice in each cycle.
 
 Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
 A) 240 rpm
@@ -176,13 +176,13 @@ D) copper loss
 ANS: C
 EXP: The short-circuit test gives the copper loss.
 
-Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 10.27 kW
-B) 7.907 kW
-C) 3.424 kW
-D) 5.93 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
+Q: The voltage regulation of a line is zero or negative usually when the load power factor is:
+A) leading
+B) lagging
+C) zero lagging
+D) unity
+ANS: A
+EXP: A leading current raises the receiving-end voltage.
 
 Q: Kirchhoff's current law at a node is a direct consequence of the law of conservation of:
 A) charge
@@ -200,13 +200,13 @@ D) 1,545 rpm
 ANS: B
 EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,455 rpm.
 
-Q: A 2-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 150 rpm
-B) 2,850 rpm
-C) 3,000 rpm
-D) 3,150 rpm
+Q: Very low resistances, below 1 Ω, are measured accurately with:
+A) the Schering bridge
+B) the Kelvin double bridge
+C) the Anderson bridge
+D) a megger
 ANS: B
-EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,850 rpm.
+EXP: The double bridge removes the effect of lead and contact resistance.
 
 Q: A capacitor-start motor is a type of:
 A) stepper motor
@@ -248,13 +248,13 @@ D) kVA rating gives a higher number
 ANS: A
 EXP: Copper loss depends on current and iron loss on voltage. Neither depends on the load power factor, which the manufacturer does not know, so the rating is given in volt-amperes.
 
-Q: A balanced three-phase load takes 12 A at 415 V (line values) and a power factor of 0.85. What is the power used?
-A) 4.233 kW
-B) 8.626 kW
-C) 12.7 kW
-D) 7.332 kW
-ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 415 × 12 × 0.85 = 7.332 kW.
+Q: Vacuum circuit breakers are most commonly used at:
+A) battery circuits
+B) medium voltages, up to about 33 kV
+C) low-voltage DC only
+D) 765 kV transmission
+ANS: B
+EXP: They are compact and need little maintenance, and suit 11 kV to 33 kV switchgear.
 
 Q: A closed-loop system has transfer function 64/(s² + 8s + 64). The percentage peak overshoot of its unit-step response is about:
 A) 4.3%
@@ -280,13 +280,13 @@ D) equal percentage impedances
 ANS: B
 EXP: Wrong polarity places the secondaries in series around a short loop, causing a dead short circuit. Equal voltage ratios and matched impedances are desirable for good load sharing, but equal kVA ratings are not required.
 
-Q: A 2-pole, 50 Hz induction motor runs with a slip of 2%. What is its speed?
-A) 60 rpm
-B) 2,940 rpm
-C) 3,000 rpm
-D) 3,060 rpm
-ANS: B
-EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,940 rpm.
+Q: The conservator tank of a transformer is provided to:
+A) filter harmonics from the supply
+B) raise the voltage
+C) allow the oil to expand and contract
+D) detect winding faults
+ANS: C
+EXP: As oil warms and cools its volume changes; the conservator takes up the change.
 
 Q: As per standard wiring practice in India (IS 732), a lighting sub-circuit in domestic wiring should not have more than:
 A) 5 points
@@ -296,21 +296,21 @@ D) 20 points
 ANS: B
 EXP: A lighting sub-circuit is limited to 10 points (light, fan and socket outlets of the lighting type) and a total load of 800 W. Power sub-circuits are limited to two outlets.
 
-Q: A DC shunt motor on a 220 V supply takes an armature current of 38 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 210.5 V
-B) 229.5 V
-C) 9.5 V
-D) 220 V
-ANS: A
-EXP: Eb = V − IaRa = 220 − 38 × 0.25 = 210.5 V.
-
-Q: A 4-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 75 rpm
-B) 1,425 rpm
-C) 1,500 rpm
-D) 1,575 rpm
+Q: The illumination on a surface falls with distance from a point source as:
+A) the cube of the distance
+B) the inverse square of the distance
+C) the inverse of the distance
+D) the square root of the distance
 ANS: B
-EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,425 rpm.
+EXP: This is the inverse square law of illumination.
+
+Q: Which power station is best suited to supply peak loads?
+A) Large coal-fired station
+B) Nuclear station
+C) Run-of-river station without storage
+D) Pumped-storage hydro station
+ANS: D
+EXP: It can start in minutes and stores energy by pumping water at off-peak hours.
 
 Q: A series RLC circuit has L = 10 mH and C = 10 µF. Its resonant frequency is approximately:
 A) 503 Hz
@@ -320,21 +320,21 @@ D) 5.03 kHz
 ANS: A
 EXP: f0 = 1/(2π√(LC)) = 1/(2π√(10⁻² × 10⁻⁵)) = 1/(2π × 3.162 × 10⁻⁴) ≈ 503 Hz.
 
-Q: What is the synchronous speed of a 6-pole machine on a 50 Hz supply?
-A) 500 rpm
-B) 720 rpm
-C) 900 rpm
-D) 1,000 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 6 = 1,000 rpm.
+Q: What is the capacitive reactance of a 100 µF capacitor on a 50 Hz supply?
+A) 3.18 Ω
+B) 31.8 Ω
+C) 100 Ω
+D) 314 Ω
+ANS: B
+EXP: Xc = 1 ÷ (2πfC) = 1 ÷ (314 × 100 × 10⁻⁶) = 31.8 Ω.
 
-Q: What is the synchronous speed of a 4-pole machine on a 50 Hz supply?
-A) 480 rpm
-B) 750 rpm
-C) 1,350 rpm
-D) 1,500 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 4 = 1,500 rpm.
+Q: A three-phase induction motor develops its maximum torque when the rotor resistance per phase equals:
+A) the supply voltage divided by slip
+B) the stator resistance
+C) the standstill rotor reactance multiplied by the slip
+D) twice the rotor reactance
+ANS: C
+EXP: The condition for maximum torque while running is R₂ = sX₂.
 
 Q: In the two-wattmeter method of measuring power in a balanced three-phase load, one wattmeter reads zero. The power factor of the load is:
 A) 0.866
@@ -352,13 +352,13 @@ D) 00 → 10 → 11 → 01 → 00
 ANS: B
 EXP: The next state is Q₁⁺ = Q₀ and Q₀⁺ = Q₁′. From 00 this gives 01, then 11, then 10, then back to 00: a 2-bit Johnson counter.
 
-Q: A DC shunt motor on a 250 V supply takes an armature current of 13 A. The armature resistance is 0.5 Ω. What is the back EMF?
-A) 256.5 V
-B) 250 V
-C) 6.5 V
-D) 243.5 V
-ANS: D
-EXP: Eb = V − IaRa = 250 − 13 × 0.5 = 243.5 V.
+Q: A saving in copper with an autotransformer is greatest when the transformation ratio is:
+A) above 10
+B) exactly 0.5
+C) close to 1
+D) close to 0.1
+ANS: C
+EXP: Copper used is (1 − K) times that of a two-winding transformer, so K near 1 saves the most.
 
 Q: An autotransformer is used to step down 400 V to 320 V. Compared with a two-winding transformer of the same output, the saving in copper is:
 A) 20%
@@ -384,13 +384,13 @@ D) 4/9
 ANS: A
 EXP: Maximum efficiency occurs when copper loss equals core loss, at load fraction x = √(400/900) = 2/3.
 
-Q: A balanced three-phase load takes 32 A at 415 V (line values) and a power factor of 0.9. What is the power used?
-A) 23 kW
-B) 20.7 kW
-C) 35.86 kW
-D) 11.95 kW
-ANS: B
-EXP: P = √3 V I cos φ = 1.732 × 415 × 32 × 0.9 = 20.7 kW.
+Q: An SCR is turned on by:
+A) cooling the junction
+B) removing its load
+C) a positive pulse to its gate while it is forward biased
+D) a negative pulse to its anode
+ANS: C
+EXP: Once on, the SCR latches and the gate loses control.
 
 Q: The solution of y″ + 4y′ + 4y = 0 with y(0) = 1 and y′(0) = 0 is:
 A) (1 + t)e^(−2t)

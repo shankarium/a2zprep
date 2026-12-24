@@ -88,13 +88,13 @@ D) 6.6 V
 ANS: A
 EXP: V₂ = V₁ × N₂/N₁ = 6,600 × 100 ÷ 1000 = 660 V.
 
-Q: A resistor of 46 Ω is joined to a 220 V supply. What power does it use?
-A) 10,120 W
-B) 4.783 W
-C) 607.5 W
-D) 1,052.2 W
+Q: An earth electrode should have a resistance that is:
+A) equal to the line resistance
+B) above 100 Ω
+C) infinite
+D) as low as possible
 ANS: D
-EXP: P = V²/R = 220² ÷ 46 = 1,052.2 W.
+EXP: A low resistance lets enough fault current flow to operate the protection quickly.
 
 Q: A DC shunt motor on a 440 V supply takes an armature current of 60 A. The armature resistance is 0.25 Ω. What is the back EMF?
 A) 455 V
@@ -112,13 +112,13 @@ D) 16 times
 ANS: C
 EXP: R = ρL/A. Halving the diameter makes the area one-fourth, and doubling the length doubles R, so R becomes 2 × 4 = 8 times. (If the same volume of wire were stretched to double length, R would be 4 times; here the diameter is given directly.)
 
-Q: A transformer has 1000 turns on the primary and 200 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
-A) 55,000 V
-B) 11 V
-C) 2,200 V
-D) 4,400 V
-ANS: C
-EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 200 ÷ 1000 = 2,200 V.
+Q: The device that heats the feedwater with waste flue gas in a thermal plant is the:
+A) air preheater
+B) economiser
+C) superheater
+D) condenser
+ANS: B
+EXP: The air preheater warms combustion air, and the superheater raises the steam temperature.
 
 Q: A hall of 20 m × 10 m is to be lit to 200 lux using lamps of 4000 lumens each. The utilisation factor is 0.5 and the maintenance factor is 0.8. The number of lamps required is:
 A) 10
@@ -128,13 +128,13 @@ D) 50
 ANS: C
 EXP: Lumens required = E × A/(UF × MF) = 200 × 200/(0.5 × 0.8) = 40,000/0.4 = 100,000 lm. Number of lamps = 100,000/4000 = 25.
 
-Q: A transformer has 1000 turns on the primary and 100 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 4,400 V
-B) 0.44 V
-C) 88 V
-D) 44 V
-ANS: D
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 100 ÷ 1000 = 44 V.
+Q: A negative feedback amplifier compared with one without feedback has:
+A) lower gain and a wider bandwidth
+B) higher gain and a narrower bandwidth
+C) higher gain and more distortion
+D) the same gain and no noise
+ANS: A
+EXP: Feedback trades gain for bandwidth, stability and lower distortion.
 
 Q: The slip of an induction motor at standstill is:
 A) 1
@@ -160,13 +160,13 @@ D) it will not start
 ANS: B
 EXP: Weak flux at light load raises the speed.
 
-Q: A sine wave voltage has a peak value of 100 V. What is its RMS value?
-A) 70.71 V
-B) 50 V
-C) 141.4 V
-D) 63.7 V
+Q: Two lamps rated 100 W, 230 V and 40 W, 230 V are joined in series across 230 V. Which one glows brighter?
+A) The 40 W lamp
+B) Both glow equally
+C) The 100 W lamp
+D) Neither lamp glows
 ANS: A
-EXP: RMS = peak ÷ √2 = 100 × 0.707 = 70.71 V.
+EXP: In series the current is the same, so the lamp with the higher resistance (the 40 W lamp) gets more power, I²R.
 
 Q: What is the synchronous speed of a 6-pole machine on a 50 Hz supply?
 A) 500 rpm
@@ -176,13 +176,13 @@ D) 1,000 rpm
 ANS: D
 EXP: Ns = 120f ÷ P = 120 × 50 ÷ 6 = 1,000 rpm.
 
-Q: A sine wave voltage has a peak value of 400 V. What is its RMS value?
-A) 282.8 V
-B) 254.8 V
-C) 200 V
-D) 565.6 V
-ANS: A
-EXP: RMS = peak ÷ √2 = 400 × 0.707 = 282.8 V.
+Q: A residual current device (RCCB) trips when:
+A) the power factor is low
+B) the voltage falls below 200 V
+C) the load exceeds its rated current
+D) the currents in phase and neutral are not equal
+ANS: D
+EXP: The difference is current leaking to earth, perhaps through a person.
 
 Q: A series RLC circuit has R = 10 Ω, L = 0.1 H and C = 10 μF. The quality factor of the circuit at resonance is:
 A) 0.1
@@ -192,13 +192,13 @@ D) 100
 ANS: C
 EXP: ω₀ = 1/√(LC) = 1/√(10⁻⁶) = 1000 rad/s. Q = ω₀L/R = 1000 × 0.1/10 = 10.
 
-Q: A sine wave voltage has a peak value of 170 V. What is its RMS value?
-A) 120.2 V
-B) 108.3 V
-C) 85 V
-D) 240.4 V
-ANS: A
-EXP: RMS = peak ÷ √2 = 170 × 0.707 = 120.2 V.
+Q: Norton's equivalent circuit consists of:
+A) two current sources in series
+B) a voltage source in parallel with a capacitor
+C) a current source in parallel with a resistance
+D) a voltage source in series with a resistance
+ANS: C
+EXP: Thevenin's circuit is the voltage source with a series resistance.
 
 Q: The motor with the highest starting torque is the:
 A) split-phase motor
@@ -216,13 +216,13 @@ D) 1.875
 ANS: A
 EXP: cos φ = R ÷ Z = 8 ÷ 17 = 0.471 lagging.
 
-Q: What is the combined resistance of 22 Ω and 48 Ω in parallel?
-A) 35 Ω
-B) 30.17 Ω
-C) 70 Ω
-D) 15.09 Ω
-ANS: D
-EXP: R = 22 × 48 ÷ (22 + 48) = 15.09 Ω.
+Q: A three-phase, 11 kV line supplies 1,905 kVA. What is the line current?
+A) 58 A
+B) 100 A
+C) 173 A
+D) 200 A
+ANS: B
+EXP: I = S ÷ (√3 V) = 1,905 ÷ (1.732 × 11) = 100 A.
 
 Q: A two-port T network has a 2 Ω resistor in series between input terminal 1 and a central node, a 3 Ω resistor in series between the central node and output terminal 2, and a 5 Ω resistor from the central node to the common return line. The short-circuit admittance parameter Y₁₁ of this network is:
 A) 5/31 S
@@ -232,13 +232,13 @@ D) 1/7 S
 ANS: C
 EXP: The Z-parameters are Z₁₁ = 2 + 5 = 7, Z₂₂ = 3 + 5 = 8 and Z₁₂ = Z₂₁ = 5 Ω. Y = Z⁻¹, so Y₁₁ = Z₂₂/(Z₁₁Z₂₂ − Z₁₂²) = 8/(56 − 25) = 8/31 S.
 
-Q: What is the combined resistance of 30 Ω and 47 Ω in parallel?
-A) 77 Ω
-B) 18.31 Ω
-C) 38.5 Ω
-D) 36.62 Ω
-ANS: B
-EXP: R = 30 × 47 ÷ (30 + 47) = 18.31 Ω.
+Q: The most common fault on overhead lines is the:
+A) three-phase fault
+B) double line-to-ground fault
+C) line-to-line fault
+D) single line-to-ground fault
+ANS: D
+EXP: About 70 to 80 per cent of line faults are between one conductor and earth.
 
 Q: A three-phase induction motor has a rotor resistance of 0.2 Ω and a standstill rotor reactance of 1 Ω per phase. The slip at which maximum torque occurs is:
 A) 0.02
@@ -256,13 +256,13 @@ D) 1.2 A
 ANS: D
 EXP: V_o = 0.4 × 100 = 40 V. ΔI = (V_in − V_o)D/(Lf) = 60 × 0.4/(10⁻³ × 2 × 10⁴) = 1.2 A.
 
-Q: What is the synchronous speed of a 4-pole machine on a 60 Hz supply?
-A) 480 rpm
-B) 900 rpm
-C) 1,620 rpm
-D) 1,800 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 4 = 1,800 rpm.
+Q: Which gates are called universal gates?
+A) XOR and XNOR
+B) NAND and NOR
+C) NOT and OR
+D) AND and OR
+ANS: B
+EXP: Any logic circuit can be made with NAND gates alone or with NOR gates alone.
 
 Q: The system x + y + z = 6, x + 2y + 3z = 14, x + 4y + kz = μ has infinitely many solutions when:
 A) k = 7 and μ = 30
@@ -312,13 +312,13 @@ D) keep the surrounding soil moist and reduce the earth resistance
 ANS: D
 EXP: Charcoal holds moisture and salt increases the conductivity of the soil, so together they lower the earth resistance. Water is also poured periodically through a funnel for the same reason.
 
-Q: A balanced three-phase load takes 11 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 3.424 kW
-B) 10.27 kW
-C) 5.93 kW
-D) 7.907 kW
+Q: In a thermal power plant, the largest loss of heat takes place in the:
+A) turbine bearings
+B) boiler chimney
+C) condenser
+D) generator windings
 ANS: C
-EXP: P = √3 V I cos φ = 1.732 × 415 × 11 × 0.75 = 5.93 kW.
+EXP: About half the heat of the fuel leaves with the cooling water of the condenser.
 
 Q: A single-phase full-wave bridge rectifier is fed from a 50 Hz supply. The fundamental frequency of the ripple in its output is:
 A) 25 Hz
@@ -360,13 +360,13 @@ D) 20 μT
 ANS: A
 EXP: For an infinite straight wire B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0.05) = 4 × 10⁻⁵ T = 40 μT.
 
-Q: What is the combined resistance of 30 Ω and 23 Ω in parallel?
-A) 26.5 Ω
-B) 53 Ω
-C) 26.04 Ω
-D) 13.02 Ω
-ANS: D
-EXP: R = 30 × 23 ÷ (30 + 23) = 13.02 Ω.
+Q: A conductor 0.5 m long moves at 10 m/s at right angles to a field of 1.2 T. What EMF is induced in it?
+A) 0.6 V
+B) 6 V
+C) 12 V
+D) 24 V
+ANS: B
+EXP: e = Blv = 1.2 × 0.5 × 10 = 6 V.
 
 Q: A series circuit has a resistance of 5 Ω and an inductive reactance of 12 Ω. What is the impedance?
 A) 13 Ω
@@ -400,13 +400,13 @@ D) iron loss
 ANS: D
 EXP: This holds at any power factor.
 
-Q: What is the combined resistance of 19 Ω and 50 Ω in parallel?
-A) 34.5 Ω
-B) 69 Ω
-C) 27.54 Ω
-D) 13.77 Ω
-ANS: D
-EXP: R = 19 × 50 ÷ (19 + 50) = 13.77 Ω.
+Q: Which gate gives a high output only when both of its inputs are high?
+A) AND
+B) OR
+C) NOR
+D) XOR
+ANS: A
+EXP: The AND gate multiplies its inputs; any low input makes the output low.
 
 Q: A current of 10 A is passed through a copper sulphate solution for 1 hour. If the electrochemical equivalent of copper is 0.329 mg/C, the mass of copper deposited is approximately:
 A) 1.18 g
@@ -424,13 +424,13 @@ D) water in a geyser
 ANS: C
 EXP: Dielectric heating uses high-frequency electric fields to produce dielectric loss inside insulating materials such as wood, plastics and rubber. Conducting metals are heated by induction heating.
 
-Q: What is the synchronous speed of a 12-pole machine on a 60 Hz supply?
-A) 300 rpm
-B) 540 rpm
-C) 600 rpm
-D) 1,440 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 12 = 600 rpm.
+Q: Which relay works on the ratio of voltage to current?
+A) Distance (impedance) relay
+B) Overcurrent relay
+C) Thermal relay
+D) Buchholz relay
+ANS: A
+EXP: The ratio V/I seen by the relay falls when a fault is near, so it is used to protect lines.
 
 Q: According to Kelvin's law, the most economical cross-section of a conductor is the one for which:
 A) the conductor weight is minimum
@@ -440,13 +440,13 @@ D) the voltage drop is minimum
 ANS: B
 EXP: A thicker conductor reduces energy loss but raises capital cost. Total annual cost is minimum when the variable annual charge on capital equals the annual cost of energy lost (I²R).
 
-Q: What is the power factor of a circuit with a resistance of 4 Ω in series with an inductive reactance of 3 Ω?
-A) 0.6
-B) 0.75
-C) 0.8
-D) 1.333
+Q: The conservator tank of a transformer is provided to:
+A) raise the voltage
+B) filter harmonics from the supply
+C) allow the oil to expand and contract
+D) detect winding faults
 ANS: C
-EXP: cos φ = R ÷ Z = 4 ÷ 5 = 0.8 lagging.
+EXP: As oil warms and cools its volume changes; the conservator takes up the change.
 
 Q: The part of a DC machine that turns AC in the armature into DC at the terminals is the:
 A) field coil
@@ -472,21 +472,21 @@ D) 500 A
 ANS: A
 EXP: V1I1 = V2I2, so I1 = I2 × V2/V1 = 50 × 220/2200 = 5 A. The HV side always carries the smaller current.
 
-Q: What is the synchronous speed of a 12-pole machine on a 50 Hz supply?
-A) 250 rpm
-B) 450 rpm
-C) 500 rpm
-D) 1,440 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 12 = 500 rpm.
+Q: The motor used in food mixers and hand drills is usually:
+A) a universal motor
+B) a repulsion motor
+C) a synchronous motor
+D) a shaded-pole motor
+ANS: A
+EXP: It gives high speed and high starting torque from a small size.
 
-Q: A balanced three-phase load takes 5 A at 415 V (line values) and a power factor of 0.75. What is the power used?
-A) 3.594 kW
-B) 1.556 kW
-C) 4.669 kW
-D) 2.696 kW
+Q: Aluminium conductors with steel at the centre (ACSR) are used on overhead lines because the steel:
+A) lowers the voltage drop
+B) carries most of the current
+C) stops corrosion of the tower
+D) gives mechanical strength
 ANS: D
-EXP: P = √3 V I cos φ = 1.732 × 415 × 5 × 0.75 = 2.696 kW.
+EXP: The aluminium strands carry the current and the steel core carries the pull.
 
 Q: The Buchholz relay protects a:
 A) battery
@@ -496,13 +496,13 @@ D) DC motor
 ANS: B
 EXP: It senses gas from faults inside the tank.
 
-Q: What is the power factor of a circuit with a resistance of 3 Ω in series with an inductive reactance of 4 Ω?
-A) 0.6
-B) 0.75
-C) 0.8
-D) 1.333
-ANS: A
-EXP: cos φ = R ÷ Z = 3 ÷ 5 = 0.6 lagging.
+Q: Adding integral action to a controller mainly:
+A) stops all oscillation
+B) cuts the gain to zero
+C) removes the steady-state error
+D) speeds up the first response only
+ANS: C
+EXP: The integral term keeps building until the error is zero.
 
 Q: Lenz's law gives the:
 A) flux density
@@ -512,29 +512,29 @@ D) size of the current
 ANS: C
 EXP: The induced current opposes the change that causes it.
 
-Q: A series circuit has a resistance of 8 Ω and an inductive reactance of 15 Ω. What is the impedance?
-A) 17 Ω
-B) 7 Ω
-C) 23 Ω
-D) 5.217 Ω
-ANS: A
-EXP: Z = √(8² + 15²) = 17 Ω.
+Q: In a balanced delta-connected system, the line current is:
+A) 3 times the phase current
+B) one-third of the phase current
+C) √3 times the phase current
+D) equal to the phase current
+ANS: C
+EXP: In delta the line voltage equals the phase voltage and the line current is √3 times the phase current.
 
-Q: A 2-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 150 rpm
-B) 2,850 rpm
-C) 3,000 rpm
-D) 3,150 rpm
+Q: A 50 µF capacitor is charged to 200 V. How much energy does it store?
+A) 0.01 J
+B) 1 J
+C) 2 J
+D) 10 J
 ANS: B
-EXP: Ns = 3,000 rpm. N = Ns(1 − s) = 2,850 rpm.
+EXP: W = ½CV² = ½ × 50 × 10⁻⁶ × 200² = 1 J.
 
-Q: A DC shunt motor on a 440 V supply takes an armature current of 17 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 440 V
-B) 1.7 V
-C) 441.7 V
-D) 438.3 V
-ANS: D
-EXP: Eb = V − IaRa = 440 − 17 × 0.1 = 438.3 V.
+Q: The skin effect in a conductor increases with:
+A) the air pressure
+B) frequency
+C) the length of the line
+D) insulation thickness
+ANS: B
+EXP: At higher frequency the current crowds closer to the surface and the effective resistance rises.
 
 Q: In a balanced three-phase star-connected system, the line voltage is 400 V. The phase voltage is approximately:
 A) 693 V
@@ -544,13 +544,13 @@ D) 133 V
 ANS: B
 EXP: In star, VL = √3 Vph, so Vph = 400/1.732 ≈ 231 V. Line and phase currents are equal in star.
 
-Q: A series circuit has a resistance of 9 Ω and an inductive reactance of 12 Ω. What is the impedance?
-A) 21 Ω
-B) 3 Ω
-C) 5.143 Ω
-D) 15 Ω
-ANS: D
-EXP: Z = √(9² + 12²) = 15 Ω.
+Q: A wire of resistance 10 Ω is bent into a circle. What is the resistance between two ends of a diameter?
+A) 2.5 Ω
+B) 5 Ω
+C) 10 Ω
+D) 20 Ω
+ANS: A
+EXP: Each half of the circle is 5 Ω, and the two halves are in parallel: 5 ÷ 2 = 2.5 Ω.
 
 Q: The secondary of a current transformer should never be left open-circuited while the primary is carrying current, because:
 A) the ratio error would become zero
@@ -560,13 +560,13 @@ D) a very high voltage would appear across the secondary and the core would over
 ANS: D
 EXP: With the secondary open, there is no opposing secondary ampere-turns, so the whole primary MMF magnetises the core. Flux rises sharply, inducing a dangerously high secondary voltage and causing heavy core loss and possible damage to insulation.
 
-Q: A DC shunt motor on a 230 V supply takes an armature current of 31 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 222.2 V
-B) 230 V
-C) 237.8 V
-D) 7.75 V
-ANS: A
-EXP: Eb = V − IaRa = 230 − 31 × 0.25 = 222.2 V.
+Q: Three resistors of 6 Ω each are connected in star. What is the resistance of each arm of the equivalent delta?
+A) 2 Ω
+B) 6 Ω
+C) 12 Ω
+D) 18 Ω
+ANS: D
+EXP: For equal resistors, delta value = 3 × star value = 18 Ω.
 
 Q: In large DC machines, compensating windings are:
 A) placed in slots in the pole faces and connected in series with the armature
@@ -576,21 +576,21 @@ D) placed on the interpoles and connected in parallel with the armature
 ANS: A
 EXP: Compensating windings sit in pole-face slots and carry armature current in the opposite direction to the armature conductors under the poles, neutralising cross-magnetising armature reaction under the pole faces.
 
-Q: A DC shunt motor on a 250 V supply takes an armature current of 13 A. The armature resistance is 0.5 Ω. What is the back EMF?
-A) 256.5 V
-B) 6.5 V
-C) 250 V
-D) 243.5 V
-ANS: D
-EXP: Eb = V − IaRa = 250 − 13 × 0.5 = 243.5 V.
+Q: The all-day efficiency of a distribution transformer is based on:
+A) energy output and input over 24 hours
+B) copper loss alone
+C) the efficiency at full load
+D) the highest load in the day
+ANS: A
+EXP: It is the energy delivered in 24 hours divided by the energy taken in, because the iron loss runs all day.
 
-Q: A 6-pole, 50 Hz induction motor runs with a slip of 5%. What is its speed?
-A) 50 rpm
-B) 950 rpm
-C) 1,000 rpm
-D) 1,050 rpm
-ANS: B
-EXP: Ns = 1,000 rpm. N = Ns(1 − s) = 950 rpm.
+Q: The illumination on a surface falls with distance from a point source as:
+A) the inverse of the distance
+B) the cube of the distance
+C) the square root of the distance
+D) the inverse square of the distance
+ANS: D
+EXP: This is the inverse square law of illumination.
 
 Q: A synchronous motor running with over-excitation operates at:
 A) lagging power factor and absorbs reactive power
@@ -608,21 +608,21 @@ D) no coil
 ANS: C
 EXP: It is joined in series.
 
-Q: A transformer has 400 turns on the primary and 100 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 825 V
-B) 13,200 V
-C) 8.25 V
-D) 1,650 V
-ANS: A
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 100 ÷ 400 = 825 V.
+Q: Power factor correction capacitors in an industry are normally connected:
+A) in series with the load
+B) between neutral and earth only
+C) in parallel with the load
+D) across the meter coil
+ANS: C
+EXP: A shunt capacitor supplies leading reactive power without changing the load voltage.
 
-Q: A 6-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 30 rpm
-B) 970 rpm
-C) 1,000 rpm
-D) 1,030 rpm
+Q: A cell of EMF 1.5 V gives a terminal voltage of 1.25 V when it supplies 0.5 A. What is its internal resistance?
+A) 0.25 Ω
+B) 0.5 Ω
+C) 2.5 Ω
+D) 3 Ω
 ANS: B
-EXP: Ns = 1,000 rpm. N = Ns(1 − s) = 970 rpm.
+EXP: r = (E − V) ÷ I = (1.5 − 1.25) ÷ 0.5 = 0.5 Ω.
 
 Q: Kirchhoff's current law is based on the conservation of:
 A) mass
@@ -632,10 +632,10 @@ D) energy
 ANS: B
 EXP: The voltage law is based on conservation of energy.
 
-Q: A series circuit has a resistance of 6 Ω and an inductive reactance of 8 Ω. What is the impedance?
-A) 10 Ω
-B) 14 Ω
-C) 3.429 Ω
-D) 2 Ω
-ANS: A
-EXP: Z = √(6² + 8²) = 10 Ω.
+Q: In a closed-loop control system, the output is:
+A) always zero at steady state
+B) measured and compared with the reference
+C) never measured
+D) independent of the input
+ANS: B
+EXP: The error between output and reference drives the controller.

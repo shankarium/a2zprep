@@ -96,13 +96,13 @@ D) 1.875
 ANS: A
 EXP: cos φ = R ÷ Z = 8 ÷ 17 = 0.471 lagging.
 
-Q: What is the synchronous speed of a 10-pole machine on a 50 Hz supply?
-A) 300 rpm
-B) 540 rpm
-C) 600 rpm
-D) 1,200 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 10 = 600 rpm.
+Q: The illumination on a surface falls with distance from a point source as:
+A) the square root of the distance
+B) the inverse square of the distance
+C) the inverse of the distance
+D) the cube of the distance
+ANS: B
+EXP: This is the inverse square law of illumination.
 
 Q: A 6-pole, 50 Hz three-phase induction motor runs at 960 rpm. Its slip is:
 A) 2%
@@ -120,13 +120,13 @@ D) commutator
 ANS: D
 EXP: It works as a mechanical rectifier.
 
-Q: What is the synchronous speed of a 4-pole machine on a 50 Hz supply?
-A) 480 rpm
-B) 750 rpm
-C) 1,350 rpm
-D) 1,500 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 4 = 1,500 rpm.
+Q: Which power station is best suited to supply peak loads?
+A) Nuclear station
+B) Pumped-storage hydro station
+C) Run-of-river station without storage
+D) Large coal-fired station
+ANS: B
+EXP: It can start in minutes and stores energy by pumping water at off-peak hours.
 
 Q: An alternator armature has coils with a span of 150° electrical. The pitch factor of the winding is approximately:
 A) 0.5
@@ -200,21 +200,21 @@ D) 1.0
 ANS: B
 EXP: Maximum torque occurs when R2 = sX2, so s(max torque) = R2/X2 = 0.2/1 = 0.2. The value of maximum torque itself does not depend on R2.
 
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 11,000 V is applied to the primary, what is the secondary voltage on no load?
-A) 220,000 V
-B) 550 V
-C) 11 V
-D) 1,100 V
-ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
+Q: In an indicating instrument, the control torque is most often given by:
+A) the pointer weight alone
+B) air friction
+C) the permanent magnet
+D) springs
+ANS: D
+EXP: Hair springs oppose the deflecting torque; damping is a separate torque.
 
-Q: A DC shunt motor on a 250 V supply takes an armature current of 13 A. The armature resistance is 0.5 Ω. What is the back EMF?
-A) 250 V
-B) 243.5 V
-C) 6.5 V
-D) 256.5 V
+Q: What is the time constant of a coil with an inductance of 2 H and a resistance of 10 Ω?
+A) 0.05 s
+B) 0.2 s
+C) 5 s
+D) 20 s
 ANS: B
-EXP: Eb = V − IaRa = 250 − 13 × 0.5 = 243.5 V.
+EXP: τ = L ÷ R = 2 ÷ 10 = 0.2 s.
 
 Q: A 12 V ideal source with a 4 Ω series resistor feeds a 12 Ω resistor connected across output terminals a-b. The maximum power that can be delivered to a variable load connected across a-b is:
 A) 27 W
@@ -264,13 +264,13 @@ D) 0.5
 ANS: D
 EXP: The readings are VLIL cos(30° − φ) and VLIL cos(30° + φ). One reads zero when 30° + φ = 90°, i.e. φ = 60°, so pf = cos 60° = 0.5. Equal readings mean unity pf.
 
-Q: What is the synchronous speed of a 2-pole machine on a 50 Hz supply?
-A) 240 rpm
-B) 1,500 rpm
-C) 2,700 rpm
-D) 3,000 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 50 ÷ 2 = 3,000 rpm.
+Q: Norton's equivalent circuit consists of:
+A) a voltage source in parallel with a capacitor
+B) a current source in parallel with a resistance
+C) a voltage source in series with a resistance
+D) two current sources in series
+ANS: B
+EXP: Thevenin's circuit is the voltage source with a series resistance.
 
 Q: The air-gap (rotor input) power of a three-phase induction motor is 20 kW and the slip is 5%. The gross mechanical power developed is:
 A) 19 kW
@@ -304,29 +304,29 @@ D) synchronous motor
 ANS: A
 EXP: The DC series motor gives very high starting torque, a speed that falls as load rises, and automatic load sharing, which suit traction duty.
 
-Q: A 4-pole, 50 Hz induction motor runs with a slip of 3%. What is its speed?
-A) 45 rpm
-B) 1,455 rpm
-C) 1,500 rpm
-D) 1,545 rpm
+Q: What is the colour of the earth wire in Indian house wiring?
+A) Black
+B) Blue
+C) Red
+D) Green or green–yellow
+ANS: D
+EXP: Red, yellow and blue are for phases, and black is for neutral in the older code.
+
+Q: A silicon diode begins to conduct well at a forward voltage of about:
+A) 0.3 V
+B) 0.7 V
+C) 1.7 V
+D) 3 V
 ANS: B
-EXP: Ns = 1,500 rpm. N = Ns(1 − s) = 1,455 rpm.
+EXP: The cut-in voltage is about 0.7 V for silicon and 0.3 V for germanium.
 
-Q: A transformer has 400 turns on the primary and 100 on the secondary. If 3,300 V is applied to the primary, what is the secondary voltage on no load?
-A) 13,200 V
-B) 1,650 V
-C) 825 V
-D) 8.25 V
+Q: In a transformer, which quantity stays the same on the primary and secondary sides?
+A) Voltage
+B) Current
+C) Frequency
+D) Impedance
 ANS: C
-EXP: V₂ = V₁ × N₂/N₁ = 3,300 × 100 ÷ 400 = 825 V.
-
-Q: What is the synchronous speed of a 8-pole machine on a 60 Hz supply?
-A) 450 rpm
-B) 810 rpm
-C) 900 rpm
-D) 960 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 8 = 900 rpm.
+EXP: Both windings are linked by the same alternating flux, so the frequency does not change.
 
 Q: A single-phase full-wave bridge rectifier is fed from a 50 Hz supply. The fundamental frequency of the ripple in its output is:
 A) 25 Hz
@@ -360,21 +360,21 @@ D) a very high voltage would appear across the secondary and the core would over
 ANS: D
 EXP: With the secondary open, there is no opposing secondary ampere-turns, so the whole primary MMF magnetises the core. Flux rises sharply, inducing a dangerously high secondary voltage and causing heavy core loss and possible damage to insulation.
 
-Q: What is the synchronous speed of a 2-pole machine on a 60 Hz supply?
-A) 240 rpm
-B) 1,800 rpm
-C) 3,240 rpm
-D) 3,600 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 2 = 3,600 rpm.
-
-Q: A DC shunt motor on a 440 V supply takes an armature current of 17 A. The armature resistance is 0.1 Ω. What is the back EMF?
-A) 1.7 V
-B) 438.3 V
-C) 440 V
-D) 441.7 V
+Q: An earth electrode should have a resistance that is:
+A) infinite
+B) as low as possible
+C) above 100 Ω
+D) equal to the line resistance
 ANS: B
-EXP: Eb = V − IaRa = 440 − 17 × 0.1 = 438.3 V.
+EXP: A low resistance lets enough fault current flow to operate the protection quickly.
+
+Q: The speed of a DC shunt motor above its rated speed is normally controlled by:
+A) raising the field current
+B) weakening the field
+C) adding resistance in the armature circuit
+D) reducing the supply frequency
+ANS: B
+EXP: Speed varies inversely with flux, so a smaller field current gives a higher speed.
 
 Q: Capacitors of 4 µF and 12 µF are connected in series across a 200 V DC supply. The total energy stored is:
 A) 0.12 J
@@ -448,13 +448,13 @@ D) Ia²
 ANS: D
 EXP: T ∝ ΦIa and, in a series motor, Φ ∝ Ia before saturation, so T ∝ Ia². After saturation flux is nearly constant and T ∝ Ia.
 
-Q: A 10 kVA transformer has an iron loss of 512 W and a full-load copper loss of 909 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 73.34%
-C) 85.79%
-D) 87.56%
-ANS: D
-EXP: η = output ÷ (output + losses) = 10,000 ÷ 11,421 = 87.56%.
+Q: The motor used in food mixers and hand drills is usually:
+A) a universal motor
+B) a shaded-pole motor
+C) a synchronous motor
+D) a repulsion motor
+ANS: A
+EXP: It gives high speed and high starting torque from a small size.
 
 Q: For the voltage v = 100 sin(314t + 30°) V, the RMS value and frequency are:
 A) 100 V and 50 Hz
@@ -464,13 +464,13 @@ D) 70.7 V and 314 Hz
 ANS: C
 EXP: RMS = Vm/√2 = 100/1.414 = 70.7 V. ω = 314 rad/s, so f = 314/(2π) = 50 Hz. 63.7 V is the average value over a half cycle.
 
-Q: What is the synchronous speed of a 4-pole machine on a 60 Hz supply?
-A) 480 rpm
-B) 900 rpm
-C) 1,620 rpm
-D) 1,800 rpm
-ANS: D
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 4 = 1,800 rpm.
+Q: In a closed-loop control system, the output is:
+A) never measured
+B) independent of the input
+C) measured and compared with the reference
+D) always zero at steady state
+ANS: C
+EXP: The error between output and reference drives the controller.
 
 Q: The open-circuit test on a transformer is normally performed:
 A) on the LV side with the HV side short-circuited, to find core loss
@@ -496,21 +496,21 @@ D) melting time to arcing time
 ANS: C
 EXP: Fusing factor = minimum fusing current/current rating. It is always more than 1, so the fuse carries rated current without blowing.
 
-Q: A transformer has 1000 turns on the primary and 50 on the secondary. If 440 V is applied to the primary, what is the secondary voltage on no load?
-A) 44 V
-B) 22 V
-C) 0.44 V
-D) 8,800 V
-ANS: B
-EXP: V₂ = V₁ × N₂/N₁ = 440 × 50 ÷ 1000 = 22 V.
-
-Q: A DC shunt motor on a 220 V supply takes an armature current of 24 A. The armature resistance is 0.25 Ω. What is the back EMF?
-A) 220 V
-B) 6 V
-C) 226 V
-D) 214 V
+Q: Two lamps rated 100 W, 230 V and 40 W, 230 V are joined in series across 230 V. Which one glows brighter?
+A) Both glow equally
+B) Neither lamp glows
+C) The 100 W lamp
+D) The 40 W lamp
 ANS: D
-EXP: Eb = V − IaRa = 220 − 24 × 0.25 = 214 V.
+EXP: In series the current is the same, so the lamp with the higher resistance (the 40 W lamp) gets more power, I²R.
+
+Q: The insulation class that allows the highest working temperature among these is:
+A) Class A
+B) Class H
+C) Class B
+D) Class E
+ANS: B
+EXP: The limits are A 105 °C, E 120 °C, B 130 °C and H 180 °C.
 
 Q: A series RLC circuit has L = 10 mH and C = 10 µF. Its resonant frequency is approximately:
 A) 5.03 kHz
@@ -528,13 +528,13 @@ D) 2.5 mWb
 ANS: B
 EXP: MMF = NI = 500 × 2 = 1000 AT. Flux = MMF/reluctance = 1000/(2 × 10⁵) = 5 × 10⁻³ Wb = 5 mWb.
 
-Q: A 20 kVA transformer has an iron loss of 827 W and a full-load copper loss of 438 W. What is its full-load efficiency at unity power factor?
-A) 50%
-B) 87.35%
-C) 91.95%
-D) 94.05%
-ANS: D
-EXP: η = output ÷ (output + losses) = 20,000 ÷ 21,265 = 94.05%.
+Q: A series circuit takes 5 A from a 200 V AC supply and uses 800 W. What is its power factor?
+A) 0.5
+B) 0.6
+C) 0.8
+D) 1.0
+ANS: C
+EXP: cos φ = P ÷ VI = 800 ÷ (200 × 5) = 0.8.
 
 Q: Two magnetically coupled coils have self-inductances of 4 H and 9 H and a mutual inductance of 3 H. The coefficient of coupling is:
 A) 0.25
@@ -544,13 +544,13 @@ D) 0.75
 ANS: C
 EXP: k = M/√(L1L2) = 3/√(4 × 9) = 3/6 = 0.5.
 
-Q: What is the synchronous speed of a 12-pole machine on a 60 Hz supply?
-A) 300 rpm
-B) 540 rpm
-C) 600 rpm
-D) 1,440 rpm
-ANS: C
-EXP: Ns = 120f ÷ P = 120 × 60 ÷ 12 = 600 rpm.
+Q: An SCR is turned on by:
+A) a negative pulse to its anode
+B) removing its load
+C) cooling the junction
+D) a positive pulse to its gate while it is forward biased
+ANS: D
+EXP: Once on, the SCR latches and the gate loses control.
 
 Q: The form factor of a pure sinusoidal alternating quantity is:
 A) 0.637

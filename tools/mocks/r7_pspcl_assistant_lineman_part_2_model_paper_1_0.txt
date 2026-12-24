@@ -88,13 +88,13 @@ D) green
 ANS: C
 EXP: The colour change shows that it must be dried or replaced.
 
-Q: A balanced three-phase load takes 13 A at 400 V (line values) and a power factor of 0.85. What is the power used?
-A) 7.656 kW
-B) 13.26 kW
-C) 4.42 kW
-D) 9.007 kW
-ANS: A
-EXP: P = √3 V I cos φ = 1.732 × 400 × 13 × 0.85 = 7.656 kW.
+Q: Two wattmeters on a balanced three-phase load read 4 kW and 2 kW. What is the total power?
+A) 2 kW
+B) 3 kW
+C) 6 kW
+D) 8 kW
+ANS: C
+EXP: In the two-wattmeter method the total power is the sum of both readings.
 
 Q: A 1500 W appliance runs 3 hours a day. How many units does it use in 30 days?
 A) 4.5 units
@@ -112,13 +112,13 @@ D) synchronous motor
 ANS: C
 EXP: It is used in traction and cranes.
 
-Q: A 1500 W appliance runs 9 hours a day. How many units does it use in 30 days?
-A) 13.5 units
-B) 45 units
-C) 405 units
-D) 4,050 units
-ANS: C
-EXP: Energy = 1500 × 9 × 30 ÷ 1,000 = 405 kWh.
+Q: A freewheeling diode is connected across an inductive load to:
+A) give a path for the load current when the switch is off
+B) raise the output voltage
+C) block the supply harmonics
+D) start the load faster
+ANS: A
+EXP: The stored energy of the inductor keeps the current flowing through the diode and avoids a voltage spike.
 
 Q: Insulation resistance is measured with a
 A) tong tester
@@ -136,13 +136,13 @@ D) relay
 ANS: B
 EXP: It leads the surge to earth.
 
-Q: A meter of 100 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 666.7 Ω
-B) 766.7 Ω
-C) 1.5 Ω
-D) 566.7 Ω
-ANS: D
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 100 = 566.7 Ω.
+Q: A 50 µF capacitor is charged to 200 V. How much energy does it store?
+A) 0.01 J
+B) 1 J
+C) 2 J
+D) 10 J
+ANS: B
+EXP: W = ½CV² = ½ × 50 × 10⁻⁶ × 200² = 1 J.
 
 Q: In a thermal power station, steam turns the
 A) turbine
@@ -184,13 +184,13 @@ D) 11 V
 ANS: B
 EXP: V₂ = V₁ × N₂/N₁ = 11,000 × 50 ÷ 1000 = 550 V.
 
-Q: A meter of 200 Ω resistance gives full-scale deflection at 15 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 666.7 Ω
-B) 466.7 Ω
-C) 866.7 Ω
-D) 3 Ω
-ANS: B
-EXP: R = V/I − Rm = 10 ÷ 0.015 − 200 = 466.7 Ω.
+Q: Very low resistances, below 1 Ω, are measured accurately with:
+A) the Schering bridge
+B) a megger
+C) the Kelvin double bridge
+D) the Anderson bridge
+ANS: C
+EXP: The double bridge removes the effect of lead and contact resistance.
 
 Q: Earth resistance is measured with an
 A) ammeter only
@@ -256,13 +256,13 @@ D) 9.81 MW
 ANS: C
 EXP: P = ρgQHη = 1000 × 9.81 × 10 × 100 × 0.8 W = 7.848 × 10⁶ W ≈ 7.85 MW. 9.81 MW is the hydraulic input before efficiency.
 
-Q: What is the combined resistance of 23 Ω and 20 Ω in parallel?
-A) 43 Ω
-B) 10.7 Ω
-C) 21.4 Ω
-D) 21.5 Ω
+Q: The sag of an overhead line increases when:
+A) the temperature falls
+B) the span is made longer
+C) the conductor is made lighter
+D) the tension is made higher
 ANS: B
-EXP: R = 23 × 20 ÷ (23 + 20) = 10.7 Ω.
+EXP: Sag = wl² ÷ 8T, so it rises with the square of the span and falls with tension.
 
 Q: Maximum power goes to a load when its resistance equals:
 A) infinity
@@ -272,13 +272,13 @@ D) zero
 ANS: B
 EXP: Efficiency is then 50%.
 
-Q: A resistor of 20 Ω is joined to a 230 V supply. What power does it use?
-A) 4,600 W
-B) 2,645 W
-C) 11.5 W
-D) 1,527.1 W
-ANS: B
-EXP: P = V²/R = 230² ÷ 20 = 2,645 W.
+Q: Aluminium conductors with steel at the centre (ACSR) are used on overhead lines because the steel:
+A) lowers the voltage drop
+B) stops corrosion of the tower
+C) carries most of the current
+D) gives mechanical strength
+ANS: D
+EXP: The aluminium strands carry the current and the steel core carries the pull.
 
 Q: The downward dip of an overhead conductor between two supports is the
 A) stringing
@@ -288,13 +288,13 @@ D) sag
 ANS: D
 EXP: Sag rises with span length and with temperature.
 
-Q: A 100 W appliance runs 8 hours a day. How many units does it use in 30 days?
-A) 0.8 units
-B) 3 units
-C) 24 units
-D) 240 units
-ANS: C
-EXP: Energy = 100 × 8 × 30 ÷ 1,000 = 24 kWh.
+Q: The current transformer steps down the current mainly so that:
+A) normal low-range meters can measure large currents safely
+B) the supply frequency can be measured
+C) the voltage of the line rises
+D) the line losses fall
+ANS: A
+EXP: It gives a standard small current (5 A or 1 A) and isolates the meter from the high-voltage line.
 
 Q: An energy meter used in homes is an:
 A) recording instrument
@@ -328,13 +328,13 @@ D) 2.4
 ANS: A
 EXP: cos φ = R ÷ Z = 5 ÷ 13 = 0.385 lagging.
 
-Q: A 60 W appliance runs 6 hours a day. How many units does it use in 30 days?
-A) 0.36 units
-B) 1.8 units
-C) 10.8 units
-D) 108 units
-ANS: C
-EXP: Energy = 60 × 6 × 30 ÷ 1,000 = 10.8 kWh.
+Q: Which instrument measures both AC and DC with the same scale?
+A) Dynamometer type
+B) Induction type
+C) Moving-coil type
+D) Rectifier type
+ANS: A
+EXP: In a dynamometer instrument both coils reverse together on AC, so the torque keeps one direction.
 
 Q: The machine that generates power in a power station is a
 A) synchronous generator
@@ -344,21 +344,21 @@ D) DC series motor
 ANS: A
 EXP: It is also called an alternator.
 
-Q: A meter of 50 Ω resistance gives full-scale deflection at 1 mA. What series resistance turns it into a voltmeter reading up to 10 V?
-A) 9,950 Ω
-B) 0.05 Ω
-C) 10,050 Ω
-D) 10,000 Ω
-ANS: A
-EXP: R = V/I − Rm = 10 ÷ 0.001 − 50 = 9,950 Ω.
-
-Q: A resistor of 40 Ω is joined to a 12 V supply. What power does it use?
-A) 2.079 W
-B) 480 W
-C) 0.3 W
-D) 3.6 W
+Q: Regenerative braking of a motor means that:
+A) the motor is braked by friction pads
+B) the supply phases are swapped
+C) the motor energy is wasted in a resistor
+D) the motor returns energy to the supply
 ANS: D
-EXP: P = V²/R = 12² ÷ 40 = 3.6 W.
+EXP: The motor acts as a generator while slowing the load. Energy lost in a resistor is dynamic braking.
+
+Q: A three-phase, 11 kV line supplies 1,905 kVA. What is the line current?
+A) 58 A
+B) 100 A
+C) 173 A
+D) 200 A
+ANS: B
+EXP: I = S ÷ (√3 V) = 1,905 ÷ (1.732 × 11) = 100 A.
 
 Q: Improving the power factor of a factory reduces:
 A) the voltage
@@ -384,18 +384,18 @@ D) unity power factor only
 ANS: C
 EXP: Over-excitation makes the motor draw leading current, so it behaves like a capacitor and can improve system power factor. An over-excited synchronous motor running at no load is called a synchronous condenser.
 
-Q: What is the power factor of a circuit with a resistance of 8 Ω in series with an inductive reactance of 15 Ω?
-A) 0.471
-B) 0.533
-C) 0.882
-D) 1.875
-ANS: A
-EXP: cos φ = R ÷ Z = 8 ÷ 17 = 0.471 lagging.
+Q: The insulation class that allows the highest working temperature among these is:
+A) Class A
+B) Class E
+C) Class H
+D) Class B
+ANS: C
+EXP: The limits are A 105 °C, E 120 °C, B 130 °C and H 180 °C.
 
-Q: A resistor of 46 Ω is joined to a 220 V supply. What power does it use?
-A) 10,120 W
-B) 4.783 W
-C) 607.5 W
-D) 1,052.2 W
+Q: In a transformer, which quantity stays the same on the primary and secondary sides?
+A) Impedance
+B) Voltage
+C) Current
+D) Frequency
 ANS: D
-EXP: P = V²/R = 220² ÷ 46 = 1,052.2 W.
+EXP: Both windings are linked by the same alternating flux, so the frequency does not change.
