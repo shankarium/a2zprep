@@ -261,11 +261,15 @@
   function esc(s){var t=document.createElement('span');t.textContent=s;return t.innerHTML.replace(/&lt;(\/?)u&gt;/g,'<$1u>')}
   function nice(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
   function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g, function (m, p, a, b) { return p + '<sup>' + (a || b) + '</sup>'; })}
-  fetch(box.getAttribute('data-src')).then(function(r){return r.json()}).then(function(rows){
+  var src=box.getAttribute('data-src');
+  /* the pool is split into small files (/assets/daily/): fetch the index, pick today's 10, fetch only their files */
+  fetch(src+'index.json').then(function(r){return r.json()}).then(function(I){
     var seed=+today.replace(/-/g,'');
     function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
-    var B={ga:[],qa:[],rs:[],en:[]};rows.forEach(function(r,i){if(B[r[0]])B[r[0]].push(i)});
-    var pick=[];[['ga',3],['qa',3],['rs',2],['en',2]].forEach(function(p){var b=B[p[0]].slice();for(var j=0;j<p[1]&&b.length;j++)pick.push(b.splice(Math.floor(rnd()*b.length),1)[0])});
+    var pk=[];[['ga',3],['qa',3],['rs',2],['en',2]].forEach(function(p){var b=[];for(var x=0;x<(I.n[p[0]]||0);x++)b.push(x);for(var j=0;j<p[1]&&b.length;j++)pk.push([p[0],b.splice(Math.floor(rnd()*b.length),1)[0]])});
+    var F={};pk.forEach(function(p){F[p[0]+'-'+Math.floor(p[1]/I.c)]=1});
+    return Promise.all(Object.keys(F).map(function(f){return fetch(src+f+'.json').then(function(r){return r.json()}).then(function(L){F[f]=L})})).then(function(){
+    var rows=pk.map(function(p){return F[p[0]+'-'+Math.floor(p[1]/I.c)][p[1]%I.c]}),pick=rows.map(function(r,i){return i});
     var cur=st.day&&st.day.d===today?st.day:{d:today,p:{}};st.day=cur;
     var L='ABCDE',N=pick.length;
     box.innerHTML='<div class="dq-top"><span>'+nice(today)+'</span><span>Answered <b id="dq-n">0</b> / '+N+'</span><span>Streak <b id="dq-s">'+streak()+'</b></span></div><div class="stack" id="dq-list"></div><div id="dq-res"></div>';
@@ -293,7 +297,7 @@
         +(window.a2zShare?window.a2zShare(txt,'Challenge your friends with today\'s quiz.','daily-quiz'):'')+'</div>';
     }
     count();
-  }).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
+  })}).catch(function(){box.innerHTML='<p>Could not load today\'s quiz. Check your connection and refresh the page.</p>'});
 })();
 
 /* Request page: builds a message and opens an Instagram DM (Instagram cannot pre-fill text, so we copy it first) */
