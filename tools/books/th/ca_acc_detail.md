@@ -53,7 +53,7 @@ The ICAI study material for Paper 1 has 11 chapters in two modules. The chapter 
 
 **Capital and revenue.** Expenditure that brings an asset into existence, adds to its capacity or life, or puts it into working condition is capital expenditure; expenditure to maintain the asset or run the business is revenue expenditure. Deferred revenue expenditure is revenue in nature but its benefit lasts more than one year (for example, a heavy advertising campaign); under the current AS it is generally written off in the year incurred unless an AS allows otherwise. Capital receipts come from the sale of fixed assets, loans or owner's capital; revenue receipts come from the normal course of business.
 
-**Contingent liabilities and contingent assets (AS 29).** A provision is a present obligation that can be measured only by a substantial degree of estimation; it is recognised. A contingent liability is a possible obligation, or a present obligation where an outflow is not probable or cannot be measured reliably; it is disclosed in the notes, not recognised. A contingent asset is not recognised; it is recognised only when the inflow becomes virtually certain.
+**Contingent liabilities and contingent assets (AS 29).** A provision is a present obligation that can be measured only by a substantial degree of estimation; it is recognised. A contingent liability is a possible obligation, or a present obligation where an outflow is not probable or cannot be measured reliably; it is disclosed in the notes, not recognised. A contingent asset is not recognised. When the inflow becomes virtually certain, the asset is no longer contingent and is then recognised.
 
 **Accounting policies and estimates.** Policies are the specific principles and methods adopted (inventory cost formula, depreciation method). Estimates are judgements used to apply a policy (useful life, residual value, provision for doubtful debts). A change in estimate is applied prospectively (AS 5).
 
@@ -382,7 +382,7 @@ The acceptor's books show the mirror entries with Bills Payable. Noting charges 
 
 **Worked example.** On 1 January 2026 Ajay sold goods to Bimal for ₹40,000 and drew a three-month bill, which Bimal accepted. Ajay discounted it on 4 January 2026 and the bank charged ₹1,200 as discount. On the due date the bill was dishonoured; noting charges ₹100. Bimal paid ₹10,100 in cash and accepted a new two-month bill for the balance plus interest at 15% a year. The new bill was met.
 
-Due date of the first bill: 1 April + 3 days = **4 April 2026**. Balance after cash = 40,100 − 10,100 = 30,000. Interest = 30,000 × 15% × 2/12 = ₹750; new bill ₹30,750, due 4 June + 3 days = **7 June 2026**.
+Due date of the first bill: 1 April + 3 days = **4 April 2026**. Balance after cash = 40,100 − 10,100 = 30,000. Interest = 30,000 × 15% × 2/12 = ₹750; new bill ₹30,750, due 4 June + 3 days = 7 June 2026, which is a Sunday (a public holiday), so the bill is due on the preceding business day, **6 June 2026**.
 
 **Journal of Ajay**
 
@@ -403,7 +403,7 @@ Due date of the first bill: 1 April + 3 days = **4 April 2026**. Balance after c
 | | To Interest A/c | | 750 |
 | Apr 4 | Bills Receivable A/c Dr | 30,750 | |
 | | To Bimal | | 30,750 |
-| Jun 7 | Bank A/c Dr | 30,750 | |
+| Jun 6 | Bank A/c Dr | 30,750 | |
 | | To Bills Receivable A/c | | 30,750 |
 
 Check: Bimal's account closes, 40,100 + 750 = 10,100 + 30,750.

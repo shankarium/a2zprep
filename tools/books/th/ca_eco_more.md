@@ -852,7 +852,7 @@ Facts below follow the ICAI study material (Chapter 10, edition for May 2026 onw
 | 1980 | Six more banks nationalised |
 | 1980s | Delicensing of 25 industry groups (1985), broad-banding of licences, MRTP asset limit raised from ₹20 crore to ₹100 crore, MODVAT, SEBI set up on 12 April 1988 (statutory in 1992); growth about 5.7% (Sixth Plan) and 5.8% (Seventh Plan) |
 | 1991 crisis | Gulf war oil shock, foreign exchange reserves of about US$1.2 billion (about two weeks of imports), IMF loan with conditions |
-| 1991 reforms | Rupee devalued by about 18–19% (July 1991); New Industrial Policy (24 July 1991): licensing ended for most industries (18 kept, later 5), public-sector reservation cut from 8 sectors to 2 (atomic energy and railway transport); dual exchange rate (March 1992), unified and floating (March 1993); peak tariff cut from 355% (1990–91) towards 10% (2007–08); Narasimham Committee (1991) led to lower CRR and SLR |
+| 1991 reforms | Rupee devalued by about 18–19% (July 1991); New Industrial Policy (24 July 1991): licensing ended for most industries (18 kept, later 5), industries reserved for the public sector cut from 17 to 8 (1991), and later to 2 (atomic energy and railway operations); dual exchange rate (March 1992), unified and floating (March 1993); peak tariff cut from 355% (1990–91) towards 10% (2007–08); Narasimham Committee (1991) led to lower CRR and SLR |
 | Later | NITI Aayog replaced the Planning Commission (1 January 2015); Make in India (2014) and Make in India 2.0 (27 sectors: 15 manufacturing, 12 services); FIPB abolished (May 2017); GST (1 July 2017); PLI scheme (March 2020, 14 sectors); PM Gati Shakti National Master Plan launched on 13 October 2021 (PIB); RoDTEP (2021) replaced MEIS; National Logistics Policy (September 2022) |
 
 ### Current structure (ICAI figures)
@@ -863,7 +863,7 @@ Facts below follow the ICAI study material (Chapter 10, edition for May 2026 onw
 - Schemes named by ICAI: Per Drop More Crop (water-use efficiency on farms), Kisan Rail (farm logistics), PM MITRA (textile parks with world-class infrastructure), E-Amrit (information portal on electric vehicles), PM Gati Shakti (data-based integrated planning of multimodal infrastructure).
 - Annual GDP growth in ICAI's table: 1.06% in 1991, −6.60% in 2020 (the only contraction after 1991) and 8.68% in 2021.
 
-**Worked example 1 (MCQ style).** After the 1991 New Industrial Policy, the sectors still reserved for the public sector are: (a) defence and banking (b) atomic energy and railway transport (c) coal and steel (d) telecom and airlines. **Answer: (b).**
+**Worked example 1 (MCQ style).** At present, the only sectors reserved for the public sector are: (a) defence and banking (b) atomic energy and railway transport (c) coal and steel (d) telecom and airlines. **Answer: (b).**
 
 **Worked example 2 (MCQ style).** Which was not a reform of the 1980s? (a) Broad-banding of licences (b) Raising the MRTP asset limit (c) MODVAT (d) GST. **Answer: (d).** GST began in 2017.
 

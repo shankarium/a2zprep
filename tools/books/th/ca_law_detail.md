@@ -539,7 +539,7 @@ Risk prima facie passes with property (s. 26).
 
 ## CA Foundation Business Laws: The Limited Liability Partnership Act, 2008
 
-**Nature.** An LLP is a body corporate formed and incorporated under this Act, a legal entity separate from its partners, with perpetual succession; a change in partners does not affect its existence (s. 3). It must have at least two partners (s. 6). If the number falls below two and the LLP carries on business for more than six months, the remaining partner who knows of it is personally liable for obligations incurred in that period (s. 6(2)). There is no maximum number.
+**Nature.** An LLP is a body corporate formed and incorporated under this Act, a legal entity separate from its partners, with perpetual succession; a change in partners does not affect its existence (s. 3). It must have at least two partners (s. 6). If the number falls below two and the LLP carries on business for more than six months, the only remaining partner who knows of it is personally liable for the obligations of the LLP incurred after those six months, while it so carries on business (s. 6(2)). There is no maximum number.
 
 **Partners and designated partners.** Any individual or body corporate may be a partner, but not an individual who is of unsound mind, an undischarged insolvent, or one who has applied to be adjudged insolvent (s. 5). Every LLP must have at least two designated partners who are individuals, at least one of them resident in India, that is, a person who has stayed in India for at least 120 days during the financial year (s. 7, as amended in 2021).
 

@@ -339,7 +339,7 @@ These three chapters carry about 35 marks and most of Paper 4's numericals.
 - Determinants of price elasticity: availability of substitutes, share of income spent, number of uses, time period, whether a necessity or luxury.
 - **Supply elasticity** for a straight-line supply curve: through the origin e = 1; meeting the price axis e > 1; meeting the quantity axis e < 1.
 - **Consumer equilibrium (cardinal):** MUx/Px = MUy/Py = MU of money. **Ordinal:** MRS of x for y = Px/Py at the tangency of the budget line and the highest indifference curve.
-- **Price effect = substitution effect + income effect.** For a Giffen good the positive income effect outweighs the substitution effect, so demand rises with price. All Giffen goods are inferior, but not all inferior goods are Giffen.
+- **Price effect = substitution effect + income effect.** For a Giffen good the negative income effect outweighs the substitution effect, so demand rises with price. All Giffen goods are inferior, but not all inferior goods are Giffen.
 - **Consumer surplus** with a linear demand curve = ½ × quantity bought × (maximum price − market price).
 
 **Production and cost**

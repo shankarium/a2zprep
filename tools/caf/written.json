@@ -614,7 +614,7 @@
 "ch": 2,
 "id": "CAF-QB1-C03-Q003",
 "q": "A bank wrongly debits the account by ₹650. How is this treated in a BRS prepared from the cash-book balance?",
-"a": "Add ₹650 to the cash-book balance when reconciling to the bank statement, because the erroneous debit has reduced the bank statement balance but not the cash book. Investigate and notify the bank.",
+"a": "Deduct ₹650 from the cash-book balance when reconciling to the bank statement, because the bank's wrong debit has reduced the bank statement balance but not the cash book. Ask the bank to reverse it. Investigate and notify the bank.",
 "w": "",
 "marks": 2,
 "src": "Accounting_QB_Expansion_01_Full.json"
@@ -1564,7 +1564,7 @@
 "ch": 2,
 "id": "CAF-P1-CHTEST-C03-Q08",
 "q": "Cash book shows favourable bank balance ₹24,500. Cheques issued but not presented ₹5,600; deposits not yet credited ₹3,200; bank charges not recorded ₹250. Find bank statement balance.",
-"a": "Adjusted cash book = ₹24,500 − ₹250 = ₹24,250. Bank statement = ₹24,250 − ₹5,600 + ₹3,200 = ₹21,850 favourable.",
+"a": "Adjusted cash book = ₹24,500 − ₹250 = ₹24,250. Bank statement = ₹24,250 + ₹5,600 − ₹3,200 = ₹26,650 favourable.",
 "w": "",
 "marks": 5,
 "src": "Chapterwise_Tests_Expansion_03_Full.json"
@@ -1574,7 +1574,7 @@
 "ch": 2,
 "id": "CAF-P1-CHTEST-C03-Q09",
 "q": "Bank statement shows favourable balance ₹41,000. Cheques deposited but not credited ₹7,500; cheques issued but not presented ₹4,000; bank interest credited ₹600 not in cash book. Find adjusted cash book balance.",
-"a": "Cash book balance = ₹41,000 + ₹7,500 − ₹4,000 − ₹600 = ₹43,900 favourable. Starting from bank statement: subtract uncredited deposits, add unpresented cheques, subtract bank interest credited by bank.",
+"a": "Adjusted cash-book balance (the figure asked) = ₹41,000 + ₹7,500 − ₹4,000 = ₹44,500 favourable. (The cash book before recording the interest of ₹600 shows ₹43,900.) Starting from the bank statement: add deposits not yet credited and deduct cheques not yet presented.",
 "w": "",
 "marks": 5,
 "src": "Chapterwise_Tests_Expansion_03_Full.json"
@@ -1584,7 +1584,7 @@
 "ch": 2,
 "id": "CAF-P1-CHTEST-C03-Q10",
 "q": "Cash book overdraft is ₹12,000. Cheques issued but not presented ₹3,000 and a customer deposit ₹2,500 is not yet credited by bank. Find bank statement overdraft, assuming no other items.",
-"a": "Starting from cash book overdraft: bank statement overdraft = ₹12,000 + ₹3,000 − ₹2,500 = ₹12,500 overdraft. State the sign convention clearly; overdraft presentation can vary with the starting balance format.",
+"a": "Starting from cash book overdraft: bank statement overdraft = ₹12,000 − ₹3,000 + ₹2,500 = ₹11,500 overdraft. State the sign convention clearly; overdraft presentation can vary with the starting balance format.",
 "w": "",
 "marks": 5,
 "src": "Chapterwise_Tests_Expansion_03_Full.json"
@@ -1863,8 +1863,8 @@
 "paper": "P1",
 "ch": 7,
 "id": "CAF-P1-CHTEST-C08-Q09",
-"q": "Sports material purchased ₹40,000; opening stock ₹6,000; closing stock ₹9,000; creditors for sports material increased from ₹4,000 to ₹7,000. Calculate sports material consumed.",
-"a": "Purchases adjusted for creditors: purchases expense = 40,000 − increase in creditors 3,000 = ₹37,000. Consumption = opening stock 6,000 + 37,000 − closing stock 9,000 = ₹34,000.",
+"q": "Paid for sports material ₹40,000; opening stock ₹6,000; closing stock ₹9,000; creditors for sports material increased from ₹4,000 to ₹7,000. Calculate sports material consumed.",
+"a": "Purchases = paid 40,000 + increase in creditors 3,000 = ₹43,000. Consumption = 6,000 + 43,000 − 9,000 = ₹40,000.",
 "w": "",
 "marks": 5,
 "src": "Chapterwise_Tests_Expansion_03_Full.json"
@@ -2644,7 +2644,7 @@
 "ch": 10,
 "id": "CAF-P1-CH11-Q010",
 "q": "100 forfeited shares of ₹10 each, ₹8 called up, are reissued at ₹7 fully paid. Amount forfeited per share was ₹5. Calculate capital reserve transfer.",
-"a": "Reissue discount = ₹1 per share. Remaining forfeiture = ₹5 − ₹1 = ₹4 per share; 100 × ₹4 = ₹400.",
+"a": "Reissued as fully paid (₹10) for ₹7: discount = ₹3 per share = ₹300. Capital reserve = 100 × (₹5 − ₹3) = ₹200.",
 "w": "",
 "marks": 2,
 "src": "A2ZPrep_CA_Foundation_Accounting_Master_v0.1.json"
@@ -2671,17 +2671,17 @@
 },
 {
 "paper": "P1",
-"ch": 0,
+"ch": 2,
 "id": "CAF-P1-Q003",
 "q": "Cash-book bank balance is ₹25,000. Cheques issued but not presented are ₹6,000 and cheques deposited but not collected are ₹4,000. Calculate the pass-book balance, ignoring other items.",
-"a": "₹25,000 − ₹6,000 + ₹4,000 = ₹23,000.",
+"a": "₹25,000 + ₹6,000 − ₹4,000 = ₹27,000.",
 "w": "Unpresented cheques make the bank statement balance higher than cash book; deposits not yet collected make it lower.",
 "marks": 3,
 "src": "CA_Foundation_Master.json"
 },
 {
 "paper": "P1",
-"ch": 0,
+"ch": 3,
 "id": "CAF-P1-Q004",
 "q": "Inventory cost is ₹72,000 and estimated net realisable value is ₹68,500. At what amount should it be measured under the lower-of-cost-and-NRV rule?",
 "a": "₹68,500.",
@@ -2691,7 +2691,7 @@
 },
 {
 "paper": "P1",
-"ch": 0,
+"ch": 4,
 "id": "CAF-P1-Q005",
 "q": "Equipment costs ₹3,60,000, residual value is ₹30,000 and useful life is 5 years. Calculate annual straight-line depreciation.",
 "a": "(₹3,60,000 − ₹30,000) ÷ 5 = ₹66,000 per year.",

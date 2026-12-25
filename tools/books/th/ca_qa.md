@@ -49,7 +49,7 @@ Paper 3 is an objective paper of 100 marks in 2 hours, with a quarter mark deduc
 - **Mode:** the most frequent value; Mode = L + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h. **Empirical relation:** Mode = 3 Median − 2 Mean (for moderately skewed data).
 - **Geometric mean** = (x₁ × x₂ × … × xₙ)^(1/n); **harmonic mean** = n / Σ(1/x), used for average speeds. For two positive numbers, AM ≥ GM ≥ HM and GM² = AM × HM.
 - **Dispersion:** **range** = largest − smallest; **coefficient of range** = (L − S)/(L + S); **quartile deviation** = (Q₃ − Q₁)/2; **mean deviation** (least when taken about the median); **standard deviation** σ = √[Σ(x − x̄)²/N]; **variance** = σ²; **coefficient of variation** = (σ/x̄) × 100, used to compare consistency (lower CV = more consistent).
-- **Effect of change:** adding a constant to every value changes the mean but not the SD; multiplying by k multiplies both the mean and the SD by |k|.
+- **Effect of change:** adding a constant to every value changes the mean but not the SD; multiplying every value by k multiplies the mean by k and the SD by |k|.
 
 ## Statistics: Probability, Distributions, Correlation and Index Numbers
 
