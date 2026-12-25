@@ -1232,3 +1232,7 @@ pre{overflow-x:auto;max-width:100%}
 main ol.clean>li,main ul.clean>li{overflow-wrap:anywhere}
 .qtext,.opts,.sol p{overflow-wrap:anywhere}
 .vz-lg{display:inline-flex;margin-top:10px;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;gap:3px}.vz-lg button{border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:.98rem;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer}.vz-lg button[aria-pressed=true]{background:#ffc53d;color:#1d2a6b}.vz .vz-nv{margin:8px 2px 0;font-size:.95rem;color:#fff}.vz .vz-nv[hidden]{display:none}
+/* practice sets: one page per 50 questions */
+.psets{margin-top:16px}.psets-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pset{display:flex;flex-direction:column;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem;line-height:1.25;min-width:84px;max-width:220px}
+.pset small{color:var(--muted);font-size:.75rem}.pset.on{border-color:var(--navy);background:var(--navy-soft)}
