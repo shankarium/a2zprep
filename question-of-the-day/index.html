@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://www.a2zprep.in/assets/og/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=c4913a59">
+<link rel="stylesheet" href="/assets/site.css?v=8939ae84">
 <script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Practice", "item": "https://www.a2zprep.in/practice/"}, {"@type": "ListItem", "position": 3, "name": "Question of the day", "item": "https://www.a2zprep.in/question-of-the-day/"}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script><script type="application/ld+json" id="a2z-dates">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.a2zprep.in/question-of-the-day/", "dateModified": "2026-12-21"}</script></head>
@@ -40,17 +40,18 @@
 <main id="main">
 <section><div class="wrap" style="max-width:760px">
 <p class="eyebrow">Daily practice</p><h1>Question of the Day</h1>
-<p class="lead">One new question every day for government job exams, with a full explanation. Everyone gets the same question today; a new one comes at midnight (India time).</p><p class="updated">Last updated: <time datetime="2026-12-21">21 December 2026</time></p>
+<p class="lead">One new question every day for government job exams, with a full explanation. Everyone gets the same question today; a new one comes at midnight (India time).</p><p class="updated">Last updated: <time datetime="2026-12-21">21 December 2026</time></p><p class="updated">Last updated: <time datetime="2026-12-21">21 December 2026</time></p>
 <div class="qd panel" id="qd"><p class="muted">Loading today's question…</p></div>
 <noscript><p>This needs JavaScript. You can still use the <a href="/practice/">practice questions</a>.</p></noscript>
 <div class="panel"><h2>Want more?</h2><div class="btns" style="margin-top:8px"><a class="btn" href="/daily-quiz/">Take today's 10-question quiz</a><a class="btn ghost" href="/weekly-challenge/">This week's mock challenge</a><a class="btn ghost" href="/current-affairs/">Today's current affairs</a></div></div>
 </div></section>
 <script>
+function dqRows(want){return fetch('/assets/daily/index.json').then(function(r){return r.json()}).then(function(I){if(typeof want==='function')want=want(I);var pos={},c={g:0,q:0,r:0,e:0},o=I.o,need={},i,s,k;for(i=0;i<o.length;i++){s=o[i];if(want.indexOf(i)>=0)pos[i]=[s,c[s]];c[s]++}var F={g:'ga',q:'qa',r:'rs',e:'en'};want.forEach(function(i){var p=pos[i];if(p)need[F[p[0]]+'-'+Math.floor(p[1]/I.c)]=1});return Promise.all(Object.keys(need).map(function(f){return fetch('/assets/daily/'+f+'.json').then(function(r){return r.json()}).then(function(L){need[f]=L})})).then(function(){return want.map(function(i){var p=pos[i];return p?need[F[p[0]]+'-'+Math.floor(p[1]/I.c)][p[1]%I.c]:null})})})}
 (function(){var el=document.getElementById('qd');var IST=new Date(Date.now()+330*60000);var day=Math.floor(IST.getTime()/864e5);
 var K='a2z-qd';function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g,function(m,p,a,b){return p+'<sup>'+(a||b)+'</sup>'})}
-fetch('/assets/daily.json').then(function(r){return r.json()}).then(function(P){var i=(day*7919+13)%P.length,q=P[i],st=ld();
+dqRows(function(I){return [(day*7919+13)%I.o.length]}).then(function(R){var q=R[0],st=ld();
 var L='ABCDE',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+fm(q[1])+'</b></p><div class="qd-o">';
 q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+fm(o)+'</button>'});
 h+='</div><div class="qd-x" hidden></div>';el.innerHTML=h;
@@ -77,7 +78,7 @@ el.addEventListener('click',function(ev){var b=ev.target.closest('.qd-b');if(b&&
 </div>
 <div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
 </footer>
-<script src="/assets/site.js?v=c4913a59" defer></script>
+<script src="/assets/site.js?v=8939ae84" defer></script>
 <script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
 <script src="/assets/auth.js" defer></script>
 </body>
