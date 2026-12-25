@@ -529,5 +529,406 @@
   ],
   "a": 3,
   "m": "FTP 2023 fixes the EPCG specific export obligation at six times the duty saved, to be fulfilled within six years from the date of issue of the authorisation: 6 × ₹60,00,000 = ₹3,60,00,000, in addition to the average export obligation. ₹2,70,00,000 is the 75% obligation for green-technology products."
+ },
+ {
+  "t": "Returns",
+  "l": "E",
+  "q": "Ravi Traders, a regular taxpayer, files GSTR-1 every month. Its GSTR-1 for October 2026 is due by:",
+  "o": [
+   "11 November 2026",
+   "13 November 2026",
+   "20 November 2026",
+   "10 November 2026"
+  ],
+  "a": 0,
+  "m": "Section 37 read with the notified due date: a monthly filer furnishes GSTR-1 by the 11th of the following month. The 13th is the date for quarterly (QRMP) filers and for the optional IFF, the 20th is the due date of GSTR-3B, and the 10th is for GSTR-7 (TDS) and GSTR-8 (TCS).",
+  "tr": "Confusing the GSTR-1 date with the GSTR-3B date."
+ },
+ {
+  "t": "Returns",
+  "l": "M",
+  "q": "Asha Enterprises did not file its GSTR-3B for June 2024, which was due on 20 July 2024. Under section 39(11), the last date on which this return can still be filed is:",
+  "o": [
+   "30 November 2025",
+   "There is no last date; only the late fee keeps increasing",
+   "20 July 2027",
+   "31 March 2027"
+  ],
+  "a": 2,
+  "m": "Section 39(11), inserted by the Finance Act, 2023, bars filing a return after three years from its due date: 20 July 2024 + 3 years = 20 July 2027. After that the tax can only be recovered through demand proceedings. 30 November 2025 is the section 16(4) and rectification deadline for 2024-25, not a bar on filing the return.",
+  "tr": "Thinking a return can always be filed late on payment of late fee."
+ },
+ {
+  "t": "Import and export under GST",
+  "l": "M",
+  "q": "Neel Exim imports goods with an assessable value of ₹8,40,000. Basic customs duty is 7.5%, Social Welfare Surcharge is 10% of BCD and IGST is 18%; no compensation cess applies. The IGST payable on import is:",
+  "o": [
+   "₹1,51,200",
+   "₹1,63,674",
+   "₹1,62,540",
+   "₹1,77,660"
+  ],
+  "a": 1,
+  "m": "IGST under section 3(7) of the Customs Tariff Act is charged on assessable value + BCD + SWS: ₹8,40,000 + ₹63,000 + ₹6,300 = ₹9,09,300; 18% = ₹1,63,674. ₹1,51,200 taxes only the assessable value, ₹1,62,540 leaves out SWS, and ₹1,77,660 computes SWS at 10% of the assessable value instead of 10% of BCD.",
+  "sc": "IGST base = AV × (1 + BCD rate × 1.1) when SWS is 10% of BCD."
+ },
+ {
+  "t": "Import and export under GST",
+  "l": "M",
+  "q": "Prithvi Polymers, registered in Gujarat, supplies goods to an SEZ unit located in Gujarat for its authorised operations. This supply is:",
+  "o": [
+   "An intra-State supply on which CGST and SGST must be charged",
+   "A deemed export under section 147, on which only the SEZ unit can claim a refund",
+   "An exempt supply, so Prithvi must reverse common ITC under rule 42",
+   "An inter-State, zero-rated supply that may be made under bond or LUT without IGST, or on payment of IGST with a refund where section 16 of the IGST Act permits"
+  ],
+  "a": 3,
+  "m": "Section 7(5)(b) of the IGST Act treats a supply to an SEZ developer or unit as inter-State even when both are in the same State, and section 16(1)(b) makes it zero-rated. ITC is not reversed: section 16(2) allows it even if the supply is exempt. Deemed exports under section 147 are supplies to EOUs, against Advance Authorisation and similar, not to SEZ units.",
+  "tr": "Charging CGST + SGST because the SEZ is in the supplier's own State."
+ },
+ {
+  "t": "Assessment and audit",
+  "l": "M",
+  "q": "Under section 60 of the CGST Act, the proper officer must pass the final assessment order after a provisional assessment:",
+  "o": [
+   "Within 90 days of the provisional order, with no extension",
+   "Within six months of communication of the provisional order, extendable by the Joint or Additional Commissioner by up to six months and by the Commissioner for up to four years",
+   "Within one year from the end of the financial year",
+   "Within five years from the due date of the annual return"
+  ],
+  "a": 1,
+  "m": "Section 60(3) read with its proviso: six months from the date of communication of the provisional order; the Joint or Additional Commissioner may extend it by up to six months, and the Commissioner by a further period of up to four years. The 90-day limit is for passing the provisional order itself, and five years is the limit for best judgment assessments under sections 62 and 63."
+ },
+ {
+  "t": "Assessment and audit",
+  "l": "H",
+  "q": "A best judgment assessment order under section 62 was served on Hari on 15 March 2027. He furnishes a valid return on 20 May 2027. Which statement is correct?",
+  "o": [
+   "The order is deemed withdrawn, but Hari must pay an additional late fee of ₹100 for each day of delay beyond 60 days of service, along with interest and the normal late fee",
+   "The order stands, because the return was filed more than 60 days after service",
+   "The order is deemed withdrawn and no interest or late fee is payable",
+   "The order is converted into a scrutiny of returns under section 61"
+  ],
+  "a": 0,
+  "m": "Section 62(2) as amended by the Finance Act, 2023: a valid return within 60 days of service (here up to 14 May 2027) withdraws the order; the proviso allows a further 60 days on payment of an additional late fee of ₹100 per day of delay beyond the 60 days (6 days here). Interest under section 50 and late fee under section 47 remain payable in every case.",
+  "tr": "Ignoring the extra 60-day window added in 2023."
+ },
+ {
+  "t": "Inspection, search and seizure",
+  "l": "E",
+  "q": "Under section 67 of the CGST Act, an inspection or search of a taxable person's business premises may be authorised in writing only by an officer not below the rank of:",
+  "o": [
+   "Superintendent",
+   "Assistant Commissioner",
+   "Joint Commissioner",
+   "Principal Chief Commissioner"
+  ],
+  "a": 2,
+  "m": "Section 67(1) and (2): the proper officer not below the rank of Joint Commissioner, having reasons to believe, authorises another officer in writing (INS-01). A Superintendent may carry out the search once authorised but cannot authorise it."
+ },
+ {
+  "t": "Inspection, search and seizure",
+  "l": "M",
+  "q": "During a search, officers seized the ledgers of Dev Traders. A show cause notice was issued on 10 March 2027 relying on some of them. The ledgers that are not relied upon in the notice must be returned:",
+  "o": [
+   "within 30 days of the issue of the notice",
+   "within six months of the seizure",
+   "only after the proceedings are finally concluded",
+   "within 60 days of the seizure"
+  ],
+  "a": 0,
+  "m": "Section 67(3): documents, books or things seized and not relied upon for the issue of the notice must be returned within 30 days of the issue of the notice. Six months under section 67(7) is the time limit for issuing a notice for seized goods.",
+  "tr": "Mixing up the 30-day rule for documents with the six-month rule for goods."
+ },
+ {
+  "t": "Liability to pay in certain cases",
+  "l": "M",
+  "q": "Tax of ₹14,00,000 payable by Silverline Pvt Ltd, a private company, for 2024-25 cannot be recovered from the company. Kavita was a director throughout 2024-25 and resigned in July 2026. Under section 89, Kavita:",
+  "o": [
+   "is not liable, because she resigned before recovery began",
+   "is jointly and severally liable for the tax, unless she proves that the non-recovery cannot be attributed to any gross neglect, misfeasance or breach of duty on her part",
+   "is liable only in proportion to her shareholding",
+   "is liable only if the company is later converted into a public company"
+  ],
+  "a": 1,
+  "m": "Section 89(1) makes every person who was a director of a private company during the period for which the tax was due jointly and severally liable where the tax cannot be recovered from the company, unless the director proves the non-recovery is not due to gross neglect, misfeasance or breach of duty. Resignation later does not end liability for that period; on conversion into a public company, directors are not liable for earlier periods under 89(2) (except for personal penalties)."
+ },
+ {
+  "t": "Offences and penalties",
+  "l": "M",
+  "q": "Owing to a calculation error, with no fraud or suppression, Pragati Ltd short paid tax of ₹80,000. The penalty under section 122(2)(a) is:",
+  "o": [
+   "₹8,000",
+   "₹80,000",
+   "₹25,000",
+   "₹10,000"
+  ],
+  "a": 3,
+  "m": "Section 122(2)(a): for reasons other than fraud, wilful misstatement or suppression, the penalty is ₹10,000 or 10% of the tax due, whichever is higher. 10% of ₹80,000 is ₹8,000, so ₹10,000 applies. ₹80,000 is the fraud-case penalty under 122(2)(b); ₹25,000 is the general penalty under section 125."
+ },
+ {
+  "t": "Offences and penalties",
+  "l": "H",
+  "q": "Ansh Ltd took ITC of ₹3 crore without any invoice, an offence under section 132(1)(c). Which statement is correct?",
+  "o": [
+   "The offence is cognizable and non-bailable, so the managing director, if arrested, must be produced before a magistrate within 24 hours",
+   "No arrest is possible at all, because the amount is below ₹5 crore",
+   "The offence is punishable only with a fine",
+   "It is punishable with imprisonment up to three years and fine; it is non-cognizable and bailable, and a person arrested on the Commissioner's authorisation is released on bail by the Deputy or Assistant Commissioner"
+  ],
+  "a": 3,
+  "m": "Section 132(1)(ii): ₹2 crore to ₹5 crore, imprisonment up to three years and fine. Only offences under clauses (a) to (d) above ₹5 crore are cognizable and non-bailable (132(5)); others are non-cognizable and bailable (132(4)). Section 69(1) still allows the Commissioner to authorise arrest for offences punishable under 132(1)(i) or (ii), and section 69(3)(b) gives the Deputy or Assistant Commissioner the power to release on bail by the Deputy or Assistant Commissioner for a non-cognizable, bailable offence.",
+  "tr": "Assuming no arrest is possible below ₹5 crore."
+ },
+ {
+  "t": "Offences and penalties",
+  "l": "M",
+  "q": "The tax involved in an offence that Raghu applies to compound is ₹48,00,000; it is his first application and none of the bars in section 138(1) applies. The compounding amount must be:",
+  "o": [
+   "not less than ₹12,00,000 and not more than ₹48,00,000",
+   "not less than ₹24,00,000 and not more than ₹72,00,000",
+   "between ₹10,000 and ₹30,000",
+   "exactly ₹48,00,000"
+  ],
+  "a": 0,
+  "m": "Section 138(2) as amended by the Finance Act, 2023: not less than 25% and not more than 100% of the tax involved, so ₹12,00,000 to ₹48,00,000. The 50%–150% range is the pre-2023 position.",
+  "tr": "Using the old 50% to 150% limits."
+ },
+ {
+  "t": "Miscellaneous provisions",
+  "l": "M",
+  "q": "An order dated 1 February 2027 contains an error apparent on the face of the record. Under section 161, the taxpayer may apply for its rectification:",
+  "o": [
+   "within 30 days of the date of the order",
+   "within three months of the date of issue of the order; no rectification can ordinarily be made after six months from that date",
+   "within one year of the order",
+   "at any time, since rectification has no time limit"
+  ],
+  "a": 1,
+  "m": "Section 161: the authority may rectify on its own motion or on an application made within three months of the date of issue of the order, but not after six months from that date, except for a clerical or arithmetical error arising from an accidental slip or omission. A rectification that adversely affects a person needs a hearing first."
+ },
+ {
+  "t": "Input tax credit",
+  "l": "H",
+  "q": "The Mumbai office of Kshitij Ltd is registered as an Input Service Distributor. It receives an invoice for consultancy common to two units with IGST of ₹1,00,000. The units' turnover in the previous year was Nagpur (Maharashtra) 40% and Indore (Madhya Pradesh) 60%; both are operational. The distribution is:",
+  "o": [
+   "Nagpur: CGST ₹20,000 and SGST ₹20,000; Indore: IGST ₹60,000",
+   "The whole ₹1,00,000 to Nagpur as CGST and SGST, since it is in the ISD's State",
+   "Nagpur: IGST ₹40,000; Indore: IGST ₹60,000",
+   "Nagpur: IGST ₹50,000; Indore: IGST ₹50,000"
+  ],
+  "a": 2,
+  "m": "Rule 39(1): common credit is distributed in proportion to the previous year's turnover of the recipients operational in the current year, and credit of integrated tax is distributed as integrated tax to every recipient, including one in the ISD's own State (rule 39(1)(i)). Only CGST and SGST credit is split as CGST + SGST for a same-State recipient and as IGST for others.",
+  "tr": "Converting IGST credit into CGST + SGST for the same-State unit."
+ },
+ {
+  "t": "TDS and TCS",
+  "l": "M",
+  "q": "A Tamil Nadu State Government department buys goods worth ₹3,00,000 (excluding GST) from a supplier in Karnataka, delivered in Chennai, under one contract. TDS under section 51 is:",
+  "o": [
+   "Nil, as TDS applies only to intra-State supplies",
+   "₹3,000 CGST and ₹3,000 SGST",
+   "₹7,080 IGST, on the tax-inclusive value",
+   "₹6,000 IGST"
+  ],
+  "a": 3,
+  "m": "The contract value exceeds ₹2,50,000, so TDS at 2% applies on the value excluding tax: ₹6,000. The supply is inter-State (supplier in Karnataka, place of supply Tamil Nadu), so it is deducted as IGST. TDS is excluded only where the location of the supplier and the place of supply are both in a State other than the deductor's State of registration, which is not the case here."
+ },
+ {
+  "t": "Tax invoice, credit and debit notes",
+  "l": "M",
+  "q": "On 10 May 2027, Sapna Ltd issues a debit note to Mehul Ltd for an upward price revision of goods invoiced in February 2026. Under section 16(4), Mehul may take ITC on the debit note up to:",
+  "o": [
+   "30 November 2026",
+   "30 November 2028 or the date of furnishing the annual return for 2027-28, whichever is earlier",
+   "30 November 2027",
+   "any time, as there is no time limit for ITC on a debit note"
+  ],
+  "a": 1,
+  "m": "Since the Finance Act, 2022, section 16(4) links the time limit for a debit note to the financial year of the debit note itself, not of the original invoice. The debit note is of 2027-28, so the limit is 30 November 2028 or the annual return for 2027-28, whichever is earlier.",
+  "tr": "Using the financial year of the original invoice."
+ },
+ {
+  "t": "Registration",
+  "l": "E",
+  "q": "A casual taxable person who intends to supply goods at a 10-day exhibition in Goa must apply for registration:",
+  "o": [
+   "at least five days before commencing business",
+   "within 30 days of the first supply",
+   "only if turnover in Goa exceeds ₹20 lakh",
+   "on the first day of the exhibition"
+  ],
+  "a": 0,
+  "m": "Section 25(1) proviso: a casual taxable person or non-resident taxable person applies at least five days before commencing business. Registration is compulsory under section 24 regardless of turnover, and an advance deposit of the estimated tax is required (section 27)."
+ },
+ {
+  "t": "Exemptions from GST",
+  "l": "M",
+  "q": "Which of the following supplies is exempt from GST?",
+  "o": [
+   "Renting of a room for ₹900 per day in the precincts of a temple by a trust registered under section 12AB of the Income-tax Act",
+   "Coaching for the CA examinations by a private coaching centre",
+   "Brand promotion services by a classical dancer for ₹1,00,000",
+   "Transport of packaged biscuits by a GTA (not opted for forward charge) for a registered company, freight ₹4,000 for the consignment"
+  ],
+  "a": 0,
+  "m": "Renting of rooms in the precincts of a religious place by a 12AB entity is exempt where the charge is below ₹1,000 per day. Private coaching is not education under a recognised curriculum; the artist's exemption covers performances in folk or classical art forms up to ₹1,50,000, not brand promotion; and GTA freight above ₹1,500 per consignment for biscuits is taxable (under reverse charge here)."
+ },
+ {
+  "t": "Time of supply",
+  "l": "H",
+  "q": "Kaveri Silks, registered, buys silk yarn from a manufacturer of silk yarn, a supply taxable under reverse charge. The supplier's invoice is dated 5 January 2027, the goods are received on 10 January 2027 and payment is made on 20 February 2027. The time of supply is:",
+  "o": [
+   "5 February 2027",
+   "20 February 2027",
+   "5 January 2027",
+   "10 January 2027"
+  ],
+  "a": 3,
+  "m": "Section 12(3): for goods under reverse charge, the earliest of the date of receipt of goods (10 January), the date of payment (20 February), and the date immediately after 30 days from the invoice (30 days run from 6 January to 4 February, so 5 February). The earliest is 10 January 2027. The invoice date itself is not a trigger for the recipient.",
+  "tr": "Taking the invoice date or the payment date by habit."
+ },
+ {
+  "t": "Customs levy",
+  "l": "M",
+  "q": "A shipping bill for export goods is presented on 8 March 2027, the rate of export duty changes on 10 March 2027, and the let export order is given on 12 March 2027. The rate of duty and the rate of exchange are those in force on:",
+  "o": [
+   "8 March 2027 for both",
+   "12 March 2027 for the rate of duty and 8 March 2027 for the rate of exchange",
+   "10 March 2027 for both",
+   "12 March 2027 for both"
+  ],
+  "a": 1,
+  "m": "Section 16(1)(a): the rate of export duty is that in force on the date of the let export order under section 51. Section 14: the rate of exchange is the one in force on the date of presentation of the shipping bill under section 50."
+ },
+ {
+  "t": "Customs levy",
+  "l": "H",
+  "q": "Imported goods are lying at a customs station awaiting clearance. Before any order for clearance for home consumption is made, the importer relinquishes his title to the goods. The goods are not involved in any offence. Under section 23(2), the importer:",
+  "o": [
+   "must still pay duty, as import is complete when the goods arrive",
+   "must pay 50% of the duty",
+   "is not liable to pay duty on the goods",
+   "is entitled to a refund only after the goods are re-exported"
+  ],
+  "a": 2,
+  "m": "Section 23(2): the owner may relinquish title to imported goods at any time before an order for clearance for home consumption (or before an order permitting deposit in a warehouse) and is then not liable to pay duty. This option is not available for goods in respect of which an offence under the Act appears to have been committed."
+ },
+ {
+  "t": "Classification",
+  "l": "E",
+  "q": "A motor car is imported without its wheels and seats, but with its engine, body and transmission fitted. It is classified:",
+  "o": [
+   "as parts of motor cars, because the article is incomplete",
+   "as a motor car, because the incomplete article has the essential character of the complete article (Rule 2(a))",
+   "under the heading that occurs last in numerical order (Rule 3(c))",
+   "under the heading for goods to which it is most akin (Rule 4)"
+  ],
+  "a": 1,
+  "m": "Rule 2(a) of the General Rules for Interpretation: an incomplete or unfinished article is classified as the complete article if, as presented, it has the essential character of the complete article. Rules 3(c) and 4 are used only when the earlier rules fail."
+ },
+ {
+  "t": "Customs levy",
+  "l": "M",
+  "q": "Safeguard duty is imposed on a product. Imports from Country X, a developing country, are 2.5% of total imports of the product, and imports from all developing countries with an individual share below 3% together make up 7% of total imports. Safeguard duty on imports from Country X:",
+  "o": [
+   "is not imposed",
+   "is imposed at half the rate",
+   "is imposed in full, as the exemption applies only to least developed countries",
+   "is imposed only after the provisional period of 200 days"
+  ],
+  "a": 0,
+  "m": "Section 8B of the Customs Tariff Act: safeguard duty is not imposed on imports from a developing country so long as its share does not exceed 3% and the share of all such developing countries taken together does not exceed 9% of total imports. Both conditions are met."
+ },
+ {
+  "t": "Importation and exportation",
+  "l": "E",
+  "q": "Goods meant for Colombo arrive at Mumbai port on a vessel and remain on board the same vessel, which then sails on to Colombo. These goods:",
+  "o": [
+   "are liable to import duty at Mumbai",
+   "are liable to duty only if they stay at Mumbai for more than 30 days",
+   "must be transhipped under section 54 on payment of duty",
+   "are goods in transit under section 53, and no duty is payable"
+  ],
+  "a": 3,
+  "m": "Section 53: goods mentioned in the import manifest as for transit in the same conveyance to a place outside India may be allowed to remain on board without payment of duty. Transhipment under section 54 involves a change of conveyance, and it too is without duty."
+ },
+ {
+  "t": "Importation and exportation",
+  "l": "M",
+  "q": "Imported goods were unloaded at a customs port on 1 March 2027 and have been neither cleared for home consumption, warehoused nor transhipped. Under section 48, the custodian may sell them, after notice to the importer and with the officer's permission, once they remain uncleared beyond:",
+  "o": [
+   "7 days after unloading",
+   "90 days after unloading",
+   "30 days after unloading, or a shorter period for perishable or hazardous goods",
+   "one year after unloading"
+  ],
+  "a": 2,
+  "m": "Section 48: goods not cleared, warehoused or transhipped within 30 days after unloading (or within such shorter time as the officer allows for perishable or hazardous goods) may be sold by the custodian after notice to the importer. Arms and ammunition are not sold but handed over to the specified authority."
+ },
+ {
+  "t": "Warehousing",
+  "l": "E",
+  "q": "Before imported goods are deposited in a warehouse, the importer executes a bond under section 59 for a sum equal to:",
+  "o": [
+   "the duty assessed on the goods",
+   "twice the duty assessed",
+   "three times the duty assessed",
+   "the assessable value of the goods"
+  ],
+  "a": 2,
+  "m": "Section 59(1): the importer binds himself in a sum equal to thrice the amount of duty assessed on the goods, undertaking to comply with the Act and to pay duty, interest and other charges."
+ },
+ {
+  "t": "Customs refunds",
+  "l": "M",
+  "q": "Customs duty of ₹2,50,000 was paid on machinery cleared for home consumption on 4 January 2027. The machinery was found not to conform to the contract, was not used, and was re-exported on 25 January 2027 after examination. Refund under section 26A is:",
+  "o": [
+   "₹2,50,000",
+   "₹2,37,500",
+   "Nil, as only export duty is refundable",
+   "₹2,45,000"
+  ],
+  "a": 3,
+  "m": "Section 26A: where imported goods are found defective or not in accordance with the specifications and are re-exported (or destroyed or relinquished) within 30 days of clearance without being used or repaired, 98% of the duty is refunded: 98% × ₹2,50,000 = ₹2,45,000. Re-export after 21 days is within the time; the claim is filed within six months of re-export."
+ },
+ {
+  "t": "Customs refunds",
+  "l": "H",
+  "q": "In which case is a customs refund paid to the applicant without applying the unjust enrichment test of section 27(2)?",
+  "o": [
+   "Duty paid by an individual on goods imported for personal use",
+   "Duty paid by a trader on goods sold in India at a price that included the duty",
+   "Duty paid by a manufacturer who recovered it from its customers",
+   "Duty paid by an importer on goods later sold to a related company"
+  ],
+  "a": 0,
+  "m": "Section 27(2) credits the refund to the Consumer Welfare Fund unless the incidence has not been passed on, but its provisos pay the refund to the applicant directly in listed cases, including duty paid by an individual on goods imported for personal use, export duty under section 26 and drawback under sections 74 and 75. In the other options the duty has been or may have been passed on, so the test applies."
+ },
+ {
+  "t": "Duty drawback",
+  "l": "M",
+  "q": "An exporter finds that the All Industry Rate of drawback fixed for its export product is less than 80% of the duties actually paid on the imported materials used. It may:",
+  "o": [
+   "claim 98% of the duties under section 74",
+   "claim a refund under section 26A",
+   "apply within three months for determination of a brand rate under rule 7 of the Drawback Rules, 2017",
+   "claim nothing, since the All Industry Rate is final"
+  ],
+  "a": 2,
+  "m": "Rule 7 of the Customs and Central Excise Duties Drawback Rules, 2017: where the All Industry Rate is less than 80% (four-fifths) of the duties paid on the materials, the exporter may apply within three months for a specific (brand) rate. Section 74 is for re-export of imported goods as such, and section 26A for defective imports."
+ },
+ {
+  "t": "Foreign Trade Policy",
+  "l": "M",
+  "q": "Which statement correctly describes a Duty Free Import Authorisation (DFIA) under FTP 2023?",
+  "o": [
+   "It is issued before export, carries an actual-user condition and exempts IGST on imports",
+   "It allows import of capital goods with an export obligation of six times the duty saved",
+   "It is an electronic scrip that refunds State and local levies embedded in exports",
+   "It is issued after export, needs a minimum value addition of 20%, becomes transferable once the export obligation is met, and exempts only basic customs duty"
+  ],
+  "a": 3,
+  "m": "DFIA is issued on the same input-output norms as Advance Authorisation but is transferable after completion of the export obligation; minimum value addition is 20% and it exempts only basic customs duty. The first option describes Advance Authorisation, the second EPCG and the third RoDTEP."
  }
 ]

@@ -529,5 +529,410 @@
   ],
   "a": 1,
   "m": "PV of exit value = 200 ÷ 1.35⁴ = 200 ÷ 3.3215 = ₹60.21 crore (post-money). Ownership = 12 ÷ 60.21 = 19.93%. 6% divides by the undiscounted exit value."
+ },
+ {
+  "t": "Financial Policy and Corporate Strategy",
+  "l": "M",
+  "q": "Godavari Home Products Ltd. has a net profit margin of 5%, an asset turnover of 2.4 times and total assets equal to 1.25 times its equity. It pays out 40% of its profit as dividend and will not issue new shares or change these ratios. Its sustainable growth rate (ICAI form, ROE × retention) is:",
+  "o": [
+   "15.00%",
+   "6.00%",
+   "9.00%",
+   "9.89%"
+  ],
+  "a": 2,
+  "m": "ROE = 5% × 2.4 × 1.25 = 15%. Retention ratio = 1 − 0.40 = 0.60. SGR = 15% × 0.60 = 9%. 15% is the ROE itself (as if nothing were paid out); 6% multiplies ROE by the payout ratio; 9.89% is the closing-equity form 0.09 ÷ 0.91, which applies only when the question measures ROE on closing equity.",
+  "sc": "SGR = margin × turnover × equity multiplier × b."
+ },
+ {
+  "t": "Financial Policy and Corporate Strategy",
+  "l": "H",
+  "q": "Saryu Stores Ltd. wants its sales to grow at 15% a year without issuing shares. It pays out 25% of its profit, its net profit margin is 5% and its equity multiplier (assets ÷ equity) is 2. Using SGR = ROE × retention, the asset turnover it needs is:",
+  "o": [
+   "2.00 times",
+   "1.50 times",
+   "6.00 times",
+   "1.74 times"
+  ],
+  "a": 0,
+  "m": "Required ROE = 15% ÷ 0.75 = 20%. ROE = margin × turnover × multiplier, so turnover = 20% ÷ (5% × 2) = 2.00 times. 1.50 times ignores the payout (15% ÷ 10%); 6.00 times divides by the payout of 0.25 instead of the retention of 0.75; 1.74 times uses the closing-equity form (0.15 ÷ 1.15 = 13.04% ÷ 0.75 ÷ 10%), which the question does not ask for.",
+  "tr": "Dividing the target growth by the payout ratio instead of the retention ratio."
+ },
+ {
+  "t": "Financial Policy and Corporate Strategy",
+  "l": "E",
+  "q": "A company's planned sales growth is well above its sustainable growth rate. Management will not issue new shares and will not raise its debt-equity ratio. Which step would help close the gap?",
+  "o": [
+   "Raise the dividend payout ratio",
+   "Cut the dividend payout ratio",
+   "Buy back shares from surplus cash",
+   "Cut prices to win market share at a lower margin"
+  ],
+  "a": 1,
+  "m": "SGR = margin × asset turnover × equity multiplier × retention. With equity issues and leverage ruled out, the firm must raise retention (cut the payout), raise the margin or raise asset turnover. A higher payout and a buy-back both reduce retained equity, and a lower margin cuts ROE, so each widens the gap."
+ },
+ {
+  "t": "Risk Management",
+  "l": "E",
+  "q": "Employees at a bank's branch collude to pass fictitious loans, and the bank suffers a loss. In ICAI's classification this loss arises from:",
+  "o": [
+   "Strategic risk",
+   "Compliance risk",
+   "Operational risk",
+   "Financial risk"
+  ],
+  "a": 2,
+  "m": "Operational risk is the risk of loss from failed internal processes, people or systems, or from external events; fraud by employees is the standard example. Strategic risk comes from wrong business choices; compliance risk from breach of laws or regulations; financial risk from movements in financial variables and counterparty default."
+ },
+ {
+  "t": "Risk Management",
+  "l": "M",
+  "q": "An equity portfolio of ₹40 crore has an annual standard deviation of returns of 24%. Assuming 256 trading days in a year and z = 1.65 for 95% (one-tailed), its 1-day Value at Risk at 95% is:",
+  "o": [
+   "₹1.3980 crore",
+   "₹1.1760 crore",
+   "₹15.8400 crore",
+   "₹0.9900 crore"
+  ],
+  "a": 3,
+  "m": "Daily σ = 24% ÷ √256 = 24% ÷ 16 = 1.5%. 1-day VaR = 1.65 × 1.5% × ₹40 crore = ₹0.9900 crore. ₹1.3980 crore uses z = 2.33 (99%); ₹1.1760 crore uses the two-tailed 1.96; ₹15.8400 crore applies the annual σ, giving a one-year VaR.",
+  "tr": "Using the annual standard deviation for a one-day VaR."
+ },
+ {
+  "t": "Risk Management",
+  "l": "H",
+  "q": "A treasury's 1-day 99% VaR is ₹3 crore on its bond book and ₹4 crore on its equity book. The correlation between the two books' returns is −0.2. The diversification benefit for the combined position is closest to:",
+  "o": [
+   "₹2.51 crore",
+   "₹2.00 crore",
+   "₹4.49 crore",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "Combined VaR = √(3² + 4² + 2 × (−0.2) × 3 × 4) = √(25 − 4.8) = √20.2 = ₹4.4944 crore. Benefit = (3 + 4) − 4.4944 = ₹2.51 crore. ₹2.00 crore assumes zero correlation (√25 = 5); ₹4.49 crore is the combined VaR, not the benefit; the benefit is nil only when the correlation is +1.",
+  "tr": "Ignoring the negative sign of the correlation, which cuts the combined VaR further."
+ },
+ {
+  "t": "Security Analysis",
+  "l": "E",
+  "q": "According to the Elliott wave theory, a complete market cycle consists of:",
+  "o": [
+   "Three impulse waves followed by five corrective waves",
+   "Five waves in the direction of the main trend followed by three corrective waves",
+   "A primary trend, a secondary reaction and minor daily moves",
+   "Two waves up and two waves down of equal length"
+  ],
+  "a": 1,
+  "m": "Elliott held that prices move in five waves in the direction of the main trend (the impulse) and then three corrective waves. The primary, secondary and minor movements are Dow theory, not Elliott; the other two patterns are not part of either theory."
+ },
+ {
+  "t": "Security Analysis",
+  "l": "M",
+  "q": "An analyst uses a 10-day exponential moving average (α = 2 ÷ (n + 1)). Yesterday's EMA of a share was ₹1,250 and today it closed at ₹1,316. Today's EMA is:",
+  "o": [
+   "₹1,256.60",
+   "₹1,283.00",
+   "₹1,316.00",
+   "₹1,262.00"
+  ],
+  "a": 3,
+  "m": "α = 2 ÷ 11 = 0.1818. EMA = (1,316 − 1,250) × 2/11 + 1,250 = 66 × 0.1818 + 1,250 = 12 + 1,250 = ₹1,262. ₹1,256.60 uses α = 1/10; ₹1,283 uses α = 0.5; ₹1,316 is today's price itself.",
+  "sc": "EMA moves from yesterday's EMA towards today's price by the fraction α."
+ },
+ {
+  "t": "Security Analysis",
+  "l": "M",
+  "q": "The average yield on high-grade corporate bonds is 7.2% and on lower-grade bonds 8.0%. A month later the yields are 7.5% and 8.1%. Which reading of the confidence index is correct?",
+  "o": [
+   "The index rises from 0.900 to 0.926, a bullish sign",
+   "The index falls from 1.111 to 1.080, a bearish sign",
+   "The index rises from 0.900 to 0.926, a bearish sign",
+   "The yield spread narrows from 0.8% to 0.6%, a bearish sign"
+  ],
+  "a": 0,
+  "m": "Confidence index = yield on high-grade bonds ÷ yield on lower-grade bonds: 7.2 ÷ 8.0 = 0.900, then 7.5 ÷ 8.1 = 0.926. A rise means investors accept a smaller extra yield for lower-grade bonds, that is, they are more confident, which technical analysts read as bullish for shares. 1.111 inverts the ratio; a narrowing spread is a sign of confidence, not of weakness."
+ },
+ {
+  "t": "Securitization",
+  "l": "E",
+  "q": "In a securitisation, the special purpose vehicle restructures the pool's collections into a fixed schedule of payments to investors, like a bond, and may reinvest surplus cash between payment dates. The instrument issued is a:",
+  "o": [
+   "Pass-through certificate",
+   "Principal-only strip",
+   "Pay-through security",
+   "Planned amortisation class certificate backed by a single loan"
+  ],
+  "a": 2,
+  "m": "A pay-through security reshapes the pool's cash flows into a set schedule and lets the SPV reinvest timing surpluses. A pass-through certificate passes collections (including prepayments) to investors as and when received; a principal-only strip receives only principal; a PAC tranche has a planned schedule but is part of a multi-tranche pool, not backed by a single loan."
+ },
+ {
+  "t": "Securitization",
+  "l": "M",
+  "q": "A pool of loans of ₹150 crore backs a senior tranche of ₹120 crore, a mezzanine tranche of ₹20 crore and an equity (first-loss) tranche of ₹10 crore. If losses on the pool are ₹18 crore, the mezzanine tranche loses:",
+  "o": [
+   "90% of its value",
+   "40% of its value",
+   "Nil",
+   "12% of its value"
+  ],
+  "a": 1,
+  "m": "Losses are absorbed from the bottom up. The equity tranche absorbs the first ₹10 crore and is wiped out; the remaining ₹8 crore falls on the mezzanine tranche: 8 ÷ 20 = 40%. 90% charges the whole ₹18 crore to the mezzanine tranche; 12% spreads the loss over the whole pool, as if there were no tranching."
+ },
+ {
+  "t": "Securitization",
+  "l": "M",
+  "q": "A pool of loans of ₹200 crore earns 11% a year. The SPV has issued PTCs of ₹190 crore paying 8.5% a year (the rest is over-collateralisation), and the servicer charges 0.5% a year on the pool. The annual excess spread available to absorb losses is:",
+  "o": [
+   "₹5.85 crore",
+   "₹4.00 crore",
+   "₹3.75 crore",
+   "₹4.85 crore"
+  ],
+  "a": 3,
+  "m": "Interest on the pool = 11% × 200 = ₹22.00 crore. Less PTC coupon 8.5% × 190 = ₹16.15 crore and servicing fee 0.5% × 200 = ₹1.00 crore. Excess spread = ₹4.85 crore. ₹5.85 crore omits the servicing fee; ₹4.00 crore pays the coupon on ₹200 crore, ignoring the over-collateralisation; ₹3.75 crore earns interest on only ₹190 crore of loans."
+ },
+ {
+  "t": "Startup Finance",
+  "l": "E",
+  "q": "Under DPIIT's notification of February 2026, which replaced the 2019 definition, an entity (other than a deep tech startup) is recognised as a startup only if its turnover has not exceeded, in any financial year since incorporation:",
+  "o": [
+   "₹100 crore",
+   "₹200 crore",
+   "₹300 crore",
+   "₹25 crore"
+  ],
+  "a": 1,
+  "m": "The February 2026 notification raised the turnover limit from ₹100 crore (the 2019 notification) to ₹200 crore, keeping the 10-year age limit; deep tech startups get ₹300 crore and 20 years. ₹25 crore was the limit in force before 2019. In the exam, apply any limit the question gives.",
+  "tr": "Quoting the 2019 limit of ₹100 crore as current."
+ },
+ {
+  "t": "Startup Finance",
+  "l": "M",
+  "q": "The founders of Ankur Edtech hold 8,00,000 shares. An angel investor puts in ₹1.5 crore at a pre-money valuation of ₹6 crore. The price per share paid by the angel is:",
+  "o": [
+   "₹75.00",
+   "₹93.75",
+   "₹60.00",
+   "₹18.75"
+  ],
+  "a": 0,
+  "m": "Price per share = pre-money value ÷ shares before the round = ₹6,00,00,000 ÷ 8,00,000 = ₹75. The angel gets ₹1,50,00,000 ÷ 75 = 2,00,000 shares, that is 20% of 10,00,000 shares, equal to 1.5 ÷ 7.5. ₹93.75 divides the post-money value by the old share count; ₹60 divides the pre-money value by the new count; ₹18.75 divides the investment by the founders' shares.",
+  "tr": "Dividing the post-money value by the shares in issue before the round."
+ },
+ {
+  "t": "Startup Finance",
+  "l": "H",
+  "q": "A VC fund expects a startup to be worth ₹400 crore at exit in 5 years. It targets 45% a year (1.45⁵ = 6.4097) and expects later rounds to leave it with 70% of the stake it buys now. For an investment of ₹10 crore today, the stake it should ask for is closest to:",
+  "o": [
+   "16.02%",
+   "11.22%",
+   "22.89%",
+   "2.50%"
+  ],
+  "a": 2,
+  "m": "Post-money value today = 400 ÷ 6.4097 = ₹62.41 crore. Stake needed at exit = 10 ÷ 62.41 = 16.02%. Since later rounds leave it with 70% of what it buys, it must buy 16.02% ÷ 0.70 = 22.89%. 16.02% ignores dilution; 11.22% multiplies by 0.70 instead of dividing; 2.50% compares the investment with the undiscounted exit value.",
+  "tr": "Multiplying by the retention ratio instead of dividing by it."
+ },
+ {
+  "t": "Advanced Capital Budgeting Decisions",
+  "l": "M",
+  "q": "A project costs ₹120 lakh. The present value of its after-tax contribution is ₹210 lakh and the present value of its after-tax fixed costs is ₹72 lakh. By how much can the sales volume fall before the NPV becomes nil?",
+  "o": [
+   "15.00%",
+   "25.00%",
+   "13.04%",
+   "8.57%"
+  ],
+  "a": 3,
+  "m": "NPV = 210 − 72 − 120 = ₹18 lakh. Contribution varies in proportion to volume, so the break-even fall in volume = NPV ÷ PV of contribution = 18 ÷ 210 = 8.57%. 15% divides by the outlay; 25% divides by the PV of fixed costs (the sensitivity to fixed costs, which is a rise, not a fall); 13.04% divides by the PV of net inflows.",
+  "sc": "Sensitivity = NPV ÷ PV of the cash flows that the variable drives."
+ },
+ {
+  "t": "Advanced Capital Budgeting Decisions",
+  "l": "H",
+  "q": "A machine costs ₹10 lakh. Its running cost is ₹2 lakh in year 1 and ₹3 lakh in year 2, and its resale value is ₹7 lakh at the end of year 1 and ₹5 lakh at the end of year 2. Ignore tax; cost of capital 10% (factors 0.909 and 0.826; 2-year annuity 1.735). The optimum replacement cycle and its equivalent annual cost are:",
+  "o": [
+   "Every year, EAC ₹6.00 lakh",
+   "Every 2 years, EAC ₹5.86 lakh",
+   "Every 2 years, EAC ₹10.17 lakh",
+   "Every year, EAC ₹5.45 lakh"
+  ],
+  "a": 1,
+  "m": "1-year cycle: PV = 10 + (2 − 7) × 0.909 = 5.455; EAC = 5.455 ÷ 0.909 = ₹6.00 lakh. 2-year cycle: PV = 10 + 2 × 0.909 + (3 − 5) × 0.826 = 10 + 1.818 − 1.652 = 10.166; EAC = 10.166 ÷ 1.735 = ₹5.86 lakh. The 2-year cycle has the lower EAC. ₹10.17 lakh is the PV, not the annual equivalent; ₹5.45 lakh is the 1-year PV, not divided by the annuity factor.",
+  "tr": "Comparing present values of cycles of different lengths instead of equivalent annual costs."
+ },
+ {
+  "t": "Mutual Funds",
+  "l": "M",
+  "q": "An investor puts ₹6,000 a month into a scheme through a SIP. The NAVs on the three purchase dates are ₹20, ₹24 and ₹15. Her average cost per unit is closest to:",
+  "o": [
+   "₹18.95",
+   "₹19.67",
+   "₹20.00",
+   "₹18.00"
+  ],
+  "a": 0,
+  "m": "Units = 6,000/20 + 6,000/24 + 6,000/15 = 300 + 250 + 400 = 950. Average cost = ₹18,000 ÷ 950 = ₹18.95. ₹19.67 is the simple average NAV; a fixed rupee amount buys more units when NAV is low, so the average cost (a harmonic mean) is below the average NAV. That is rupee cost averaging."
+ },
+ {
+  "t": "Mutual Funds",
+  "l": "M",
+  "q": "A scheme's NAV rose from ₹50.00 to ₹54.60 during the year and it paid an income distribution of ₹2.00 a unit. The standard deviation of its returns was 16%, the risk-free rate 7% and its benchmark returned 12%. The scheme's Sharpe ratio is:",
+  "o": [
+   "0.1375",
+   "0.0750",
+   "0.3875",
+   "0.8250"
+  ],
+  "a": 2,
+  "m": "Return = (2.00 + 54.60 − 50.00) ÷ 50.00 = 13.2%. Sharpe = (13.2 − 7) ÷ 16 = 0.3875. 0.1375 leaves out the distribution (9.2% return); 0.0750 deducts the benchmark return instead of the risk-free rate; 0.8250 deducts nothing."
+ },
+ {
+  "t": "International Financial Management",
+  "l": "E",
+  "q": "An Indian company's share trades at ₹600 on the NSE. Each GDR represents 4 shares and USD/INR is ₹88. Ignoring costs, the GDR should trade at about:",
+  "o": [
+   "USD 6.82",
+   "USD 1.70",
+   "USD 2,11,200",
+   "USD 27.27"
+  ],
+  "a": 3,
+  "m": "Value of the underlying = 4 × ₹600 = ₹2,400; in dollars 2,400 ÷ 88 = USD 27.27. USD 6.82 is the value of one share; USD 1.70 treats one share as backing four GDRs; USD 2,11,200 multiplies the rupee value by the exchange rate instead of dividing. Arbitrage keeps the GDR close to this parity."
+ },
+ {
+  "t": "International Financial Management",
+  "l": "H",
+  "q": "An Indian company can borrow USD for one year at 5.5% under the ECB route. Spot USD/INR is ₹88.00 and the one-year forward is ₹91.52. If it covers the repayment forward, its effective rupee cost of borrowing is:",
+  "o": [
+   "9.50%",
+   "9.72%",
+   "5.50%",
+   "4.00%"
+  ],
+  "a": 1,
+  "m": "Forward premium = 91.52 ÷ 88.00 − 1 = 4%. Covered rupee cost = 1.055 × 1.04 − 1 = 9.72%. 9.50% adds the two rates and drops the cross product; 5.50% ignores the cost of buying dollars forward; 4.00% is the forward premium alone.",
+  "sc": "(1 + foreign rate) × (F ÷ S) − 1."
+ },
+ {
+  "t": "Interest Rate Risk Management",
+  "l": "M",
+  "q": "A company has borrowed ₹50 crore at MIBOR + 1% with quarterly resets and has bought an interest rate cap on MIBOR at 8%. For a quarter in which MIBOR is 8.8%, the cap pays (use a quarter of 0.25 year):",
+  "o": [
+   "₹10,00,000",
+   "₹40,00,000",
+   "₹22,50,000",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "Cap pay-off = (MIBOR − cap rate) × notional × period = (8.8% − 8.0%) × ₹50 crore × 0.25 = ₹10,00,000. ₹40,00,000 is the annual figure; ₹22,50,000 compares the all-in rate of 9.8% with the cap, but the cap is written on MIBOR, not on the loan rate."
+ },
+ {
+  "t": "Interest Rate Risk Management",
+  "l": "H",
+  "q": "A borrower pays MIBOR + 0.5% and has bought a collar: a cap at 8% and a floor at 6% on MIBOR, with a net premium of 0.25% a year. If MIBOR is 5.2%, its effective borrowing cost (including the premium) is:",
+  "o": [
+   "5.95%",
+   "8.75%",
+   "6.75%",
+   "6.25%"
+  ],
+  "a": 2,
+  "m": "Below the floor, the borrower, as seller of the floor, pays (6.0% − 5.2%) = 0.8%. Cost = 5.2% + 0.5% + 0.8% + 0.25% = 6.75%, the lower end of its band (6% + 0.5% + 0.25%). 5.95% ignores the floor it sold; 8.75% is the top of the band (cap level); 6.25% leaves out the 0.5% spread.",
+  "tr": "Forgetting that the borrower is the seller of the floor in a collar."
+ },
+ {
+  "t": "Business Valuation",
+  "l": "M",
+  "q": "Kalyan Industries has two divisions. Division A has EBITDA of ₹50 crore and peers trade at 8 times EV/EBITDA; Division B has sales of ₹300 crore and peers trade at 1.5 times EV/sales. Kalyan's enterprise value in the market is ₹750 crore. The conglomerate discount, measured on the sum of the parts, is:",
+  "o": [
+   "13.33%",
+   "₹850 crore",
+   "Nil",
+   "11.76%"
+  ],
+  "a": 3,
+  "m": "Sum of the parts (chop-shop value) = 50 × 8 + 300 × 1.5 = 400 + 450 = ₹850 crore. Discount = (850 − 750) ÷ 850 = 11.76%. 13.33% divides by the market value instead of the sum of the parts; ₹850 crore is the sum of the parts, not the discount."
+ },
+ {
+  "t": "Business Valuation",
+  "l": "H",
+  "q": "Sindhu Pipes Ltd. reports profit before tax of ₹80 crore after interest of ₹20 crore. The tax rate is 25%, capital employed (equity plus debt) is ₹500 crore and the WACC is 12%. Its economic value added is:",
+  "o": [
+   "Nil",
+   "₹15 crore",
+   "₹40 crore",
+   "₹20 crore"
+  ],
+  "a": 1,
+  "m": "EBIT = 80 + 20 = ₹100 crore; NOPAT = 100 × (1 − 0.25) = ₹75 crore. Capital charge = 12% × 500 = ₹60 crore. EVA = 75 − 60 = ₹15 crore. Nil uses PAT (₹60 crore), which already deducts interest that the WACC charge counts again; ₹40 crore uses pre-tax EBIT; ₹20 crore adds back the pre-tax interest to PAT instead of the after-tax interest.",
+  "tr": "Starting EVA from PAT, so that the cost of debt is deducted twice."
+ },
+ {
+  "t": "Mergers, Acquisitions and Corporate Restructuring",
+  "l": "E",
+  "q": "Under a restructuring, some of a parent company's shareholders give up their parent shares in exchange for shares of a newly separated subsidiary. This is a:",
+  "o": [
+   "Split-off",
+   "Spin-off",
+   "Equity carve-out",
+   "Split-up"
+  ],
+  "a": 0,
+  "m": "In a split-off, only the shareholders who choose to do so exchange parent shares for the subsidiary's shares. In a spin-off the subsidiary's shares go to all parent shareholders pro rata without any exchange; a carve-out sells a minority stake to the public for cash; a split-up breaks the whole company into new companies and the parent ceases to exist."
+ },
+ {
+  "t": "Mergers, Acquisitions and Corporate Restructuring",
+  "l": "H",
+  "q": "Ajanta Ltd. (market value ₹1,500 crore, 10 crore shares) will acquire Bela Ltd. (stand-alone value ₹500 crore) by issuing 4 crore new shares. The PV of synergy is ₹120 crore. The NPV of the acquisition to Ajanta's existing shareholders is closest to:",
+  "o": [
+   "₹120.00 crore",
+   "₹20.00 crore",
+   "−₹85.71 crore",
+   "₹14.29 crore"
+  ],
+  "a": 3,
+  "m": "Combined value = 1,500 + 500 + 120 = ₹2,120 crore over 14 crore shares, so the post-merger price = ₹151.43. True cost of the shares = 4 × 151.43 = ₹605.71 crore. NPV = (500 + 120) − 605.71 = ₹14.29 crore. ₹20 crore values the new shares at the pre-merger price of ₹150, ignoring that Bela's holders share in the synergy; ₹120 crore is the synergy alone.",
+  "tr": "Valuing the shares issued at the pre-merger price."
+ },
+ {
+  "t": "Portfolio Management",
+  "l": "E",
+  "q": "Under a two-factor arbitrage pricing model, the risk-free rate is 6%, a share's sensitivity to the inflation factor is 0.8 (factor risk premium 3%) and to the GDP growth factor is 1.2 (factor risk premium 4%). Its required return is:",
+  "o": [
+   "7.20%",
+   "13.00%",
+   "13.20%",
+   "10.80%"
+  ],
+  "a": 2,
+  "m": "E(R) = Rf + β₁λ₁ + β₂λ₂ = 6% + 0.8 × 3% + 1.2 × 4% = 6% + 2.4% + 4.8% = 13.2%. 7.20% leaves out the risk-free rate; 13.00% adds the factor premiums without weighting them by the sensitivities (6 + 3 + 4); 10.80% leaves out the inflation factor."
+ },
+ {
+  "t": "Derivatives Analysis and Valuation",
+  "l": "M",
+  "q": "An investor buys a call and a put on the same share, both with a strike of ₹500 and the same expiry, paying ₹22 for the call and ₹18 for the put. Ignoring interest, the long straddle makes a profit at expiry only if the share price is:",
+  "o": [
+   "Below ₹460 or above ₹540",
+   "Below ₹478 or above ₹522",
+   "Below ₹482 or above ₹518",
+   "Exactly ₹500"
+  ],
+  "a": 0,
+  "m": "Total premium = 22 + 18 = ₹40, so the break-even points are 500 − 40 = ₹460 and 500 + 40 = ₹540; the straddle profits outside them. ₹478 and ₹522 use only one premium on each side; at exactly ₹500 both options expire worthless and the loss is the full ₹40."
+ },
+ {
+  "t": "Foreign Exchange Exposure and Risk Management",
+  "l": "M",
+  "q": "An exporter booked a forward contract to sell USD 50,000 to its bank at ₹88.40. On the due date the export is cancelled and it asks the bank to cancel the contract. The bank's spot rates that day are ₹88.95/89.05. Ignoring charges, the exporter:",
+  "o": [
+   "Receives ₹32,500",
+   "Pays ₹32,500",
+   "Pays ₹27,500",
+   "Neither pays nor receives anything"
+  ],
+  "a": 1,
+  "m": "The bank had agreed to buy dollars, so it cancels by selling them back to the exporter at its spot TT selling rate of ₹89.05 (FEDAI practice). The exporter pays (89.05 − 88.40) × 50,000 = ₹32,500, plus charges. ₹27,500 wrongly uses the buying rate of ₹88.95; a rupee that weakened after booking means a loss, not a gain, to an exporter who cancels.",
+  "tr": "Cancelling a purchase contract at the bank's buying rate."
  }
 ]

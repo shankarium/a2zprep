@@ -275,5 +275,274 @@
   "a": 0,
   "m": "The company must spend at least 2% of its average net profits of the three immediately preceding financial years: average = (12 + 15 + 18) ÷ 3 = ₹15 crore; 2% = ₹30 lakh. ₹36 lakh uses only the latest year's profit.",
   "tr": "Using the last year's profit instead of the three-year average."
+ },
+ {
+  "t": "Ind AS 115: principal or agent",
+  "l": "E",
+  "q": "BazaarHub Ltd runs an online marketplace. Independent sellers set their own prices, hold the goods and ship them; BazaarHub never controls the goods. On an order, BazaarHub collects ₹1,000 from the customer and passes ₹880 to the seller, keeping a 12% commission. BazaarHub's revenue from the order is:",
+  "o": [
+   "₹1,000",
+   "₹120",
+   "₹880",
+   "₹1,120"
+  ],
+  "a": 1,
+  "m": "BazaarHub does not control the goods before they pass to the customer, so it is an agent and recognises only its fee or commission as revenue (Ind AS 115, paras B34 to B38): ₹1,000 − ₹880 = ₹120. ₹1,000 would be right only for a principal that controls the goods.",
+  "sc": "No control of the goods before transfer = agent = net commission."
+ },
+ {
+  "t": "Ind AS 115: variable consideration",
+  "l": "H",
+  "q": "Kiran Polymers Ltd sells 50,000 kg of resin to a distributor at ₹40 per kg under a contract with a year-end volume rebate. From experience with many similar contracts, it expects no rebate (probability 50%), a rebate of ₹2 per kg (30%) or a rebate of ₹5 per kg (20%). It is highly probable that a significant reversal will not occur. The transaction price for the 50,000 kg is:",
+  "o": [
+   "₹20,00,000",
+   "₹17,50,000",
+   "₹19,00,000",
+   "₹19,20,000"
+  ],
+  "a": 3,
+  "m": "With many similar contracts, the expected value method best predicts the consideration (Ind AS 115, para 53(a)). Expected rebate = 0.30 × 2 + 0.20 × 5 = ₹1.60 per kg, so the price is ₹38.40 per kg × 50,000 = ₹19,20,000. ₹20,00,000 is the most likely amount (no rebate), which suits a contract with only two possible outcomes; ₹17,50,000 assumes the largest rebate.",
+  "tr": "Using the most likely amount where a portfolio of outcomes makes the expected value the better estimate."
+ },
+ {
+  "t": "Ind AS 109: stages of expected credit loss",
+  "l": "M",
+  "q": "Varsha Finance Ltd gave a term loan to a manufacturer. At 31 March 2027 an instalment is 45 days past due; Varsha has no other reasonable and supportable information about the borrower. Under Ind AS 109, the loss allowance for this loan should be measured at:",
+  "o": [
+   "Lifetime expected credit losses, because credit risk is presumed to have increased significantly when payments are more than 30 days past due",
+   "12-month expected credit losses, because the loan is not yet 90 days past due",
+   "Nil, because the loan is not credit-impaired",
+   "The amount of the overdue instalment only"
+  ],
+  "a": 0,
+  "m": "Ind AS 109 has a rebuttable presumption that credit risk has increased significantly since initial recognition when contractual payments are more than 30 days past due (para 5.5.11). With no information to rebut it, the allowance moves from 12-month to lifetime expected credit losses (para 5.5.3). 90 days is the rebuttable presumption for default, not for a significant increase in credit risk.",
+  "tr": "Confusing the 30-day presumption (significant increase in credit risk) with the 90-day presumption (default)."
+ },
+ {
+  "t": "Ind AS 24: related parties",
+  "l": "E",
+  "q": "Mr Kunal Shah is the managing director of Orion Holdings Ltd, which holds 70% of Orion Foods Ltd. He has no position or shares in Orion Foods Ltd. In Orion Foods Ltd's own financial statements, Mr Shah is:",
+  "o": [
+   "Not a related party, because he holds no position in Orion Foods Ltd",
+   "A related party only if he holds shares in Orion Foods Ltd",
+   "A related party, because he is a member of the key management personnel of its parent",
+   "A related party only if he receives remuneration from Orion Foods Ltd"
+  ],
+  "a": 2,
+  "m": "Under Ind AS 24, a person is related to a reporting entity if that person is a member of the key management personnel of the reporting entity or of a parent of the reporting entity (para 9(a)(iii)). Mr Shah is the managing director of the parent, so he is a related party of the subsidiary even without a role or shares in it."
+ },
+ {
+  "t": "Ind AS 12: deferred tax on impairment",
+  "l": "H",
+  "q": "After an impairment loss, the carrying amount of a plant of Rhea Chemicals Ltd at 31 March 2027 is ₹80,00,000. Its tax base (written down value for tax) is ₹1,00,00,000. The applicable tax rate is 25.168%, and future taxable profits are probable. The deferred tax at 31 March 2027 for this plant is:",
+  "o": [
+   "A deferred tax asset of ₹5,03,360",
+   "A deferred tax liability of ₹5,03,360",
+   "A deferred tax asset of ₹20,00,000",
+   "Nil, because an impairment loss is never deductible for tax"
+  ],
+  "a": 0,
+  "m": "Carrying amount (₹80 lakh) is below the tax base (₹100 lakh), giving a deductible temporary difference of ₹20,00,000; deferred tax asset = 25.168% × 20,00,000 = ₹5,03,360, recognised because taxable profits are probable (Ind AS 12, paras 24 and 47). The impairment is not deducted when booked, but the higher tax depreciation deducts it over time, so the difference reverses.",
+  "sc": "Asset: carrying amount < tax base = deductible difference = DTA."
+ },
+ {
+  "t": "Interest rate swap: gain from comparative advantage",
+  "l": "M",
+  "q": "Alpha Ltd can borrow at a fixed rate of 8% or at MIBOR + 0.5%. Beta Ltd can borrow at a fixed rate of 9.5% or at MIBOR + 1%. Alpha wants a floating rate loan and Beta a fixed rate loan. The total interest saving available to the two companies together from an interest rate swap (before any bank fee) is:",
+  "o": [
+   "0.5% a year",
+   "1.0% a year",
+   "1.5% a year",
+   "2.0% a year"
+  ],
+  "a": 1,
+  "m": "Difference in fixed rates = 9.5% − 8% = 1.5%; difference in floating rates = 1% − 0.5% = 0.5%. The quality spread differential, 1.5% − 0.5% = 1.0%, is the total gain: Alpha borrows fixed at 8%, Beta borrows floating at MIBOR + 1%, and they swap. Without the swap they pay MIBOR + 0.5% + 9.5% = MIBOR + 10%; with it, 8% + MIBOR + 1% = MIBOR + 9%.",
+  "sc": "Total swap gain = difference in fixed spreads − difference in floating spreads."
+ },
+ {
+  "t": "Put-call parity",
+  "l": "M",
+  "q": "A share trades at ₹500. A three-month European call with a strike of ₹520 costs ₹25. The risk-free rate is 6% a year (use simple discounting of 1.5% for the quarter). By put-call parity, the price of a three-month European put with a strike of ₹520 is closest to:",
+  "o": [
+   "₹37.32",
+   "₹12.68",
+   "₹45.00",
+   "₹5.00"
+  ],
+  "a": 0,
+  "m": "Put-call parity: C + PV(X) = P + S. PV(X) = 520 ÷ 1.015 = ₹512.32. P = 25 + 512.32 − 500 = ₹37.32. ₹45.00 ignores discounting of the strike; ₹12.68 subtracts the discounted difference instead of adding it; ₹5.00 uses only the call price less the gap between strike and spot.",
+  "sc": "P = C + X ÷ (1 + r) − S."
+ },
+ {
+  "t": "Forward rate agreement: settlement",
+  "l": "H",
+  "q": "On 1 April 2027 Sagar Infra Ltd buys a 3 × 6 forward rate agreement on a notional ₹10 crore at 8% a year, to protect a three-month borrowing that starts on 1 July 2027. On 1 July 2027 the reference rate is 9% a year, and the FRA is settled at the start of the borrowing period. The settlement is:",
+  "o": [
+   "₹2,50,000 received by Sagar",
+   "₹2,44,499 received by Sagar",
+   "₹2,44,499 paid by Sagar",
+   "₹10,00,000 received by Sagar"
+  ],
+  "a": 1,
+  "m": "The buyer of an FRA gains when the reference rate exceeds the contract rate. Interest difference = 10,00,00,000 × (9% − 8%) × 3/12 = ₹2,50,000, payable at the end of the period, so a settlement at the start is discounted at the reference rate: 2,50,000 ÷ (1 + 0.09 × 3/12) = ₹2,44,499, received by Sagar. ₹2,50,000 forgets the discounting; ₹10,00,000 uses a full year.",
+  "tr": "Forgetting to discount an FRA settled at the start of the contract period."
+ },
+ {
+  "t": "SA 705: type of modified opinion",
+  "l": "M",
+  "q": "The auditor of Meru Traders Ltd could not obtain sufficient appropriate audit evidence for inventories and receivables because the records at several branches were destroyed. The auditor concludes that the possible effects of undetected misstatements could be both material and pervasive. The auditor should express:",
+  "o": [
+   "A qualified opinion",
+   "An adverse opinion",
+   "An unmodified opinion with an Emphasis of Matter paragraph",
+   "A disclaimer of opinion"
+  ],
+  "a": 3,
+  "m": "Under SA 705, when the auditor cannot obtain sufficient appropriate evidence and the possible effects could be both material and pervasive, the auditor disclaims an opinion. A qualified opinion fits effects that are material but not pervasive; an adverse opinion is for misstatements that are found and are material and pervasive, not for an inability to obtain evidence."
+ },
+ {
+  "t": "SA 580: date of written representations",
+  "l": "E",
+  "q": "Under SA 580, the date of the written representations from management should be:",
+  "o": [
+   "The date of the financial statements",
+   "The date the audit fieldwork started",
+   "As near as practicable to, but not after, the date of the auditor's report",
+   "Any date within 30 days after the auditor's report"
+  ],
+  "a": 2,
+  "m": "SA 580 requires written representations to be dated as near as practicable to, but not after, the date of the auditor's report, and to cover all the financial statements and periods referred to in the report. They are evidence of management's position up to the report date."
+ },
+ {
+  "t": "Ceiling on company audits",
+  "l": "H",
+  "q": "CA Ritu Jain, a practising chartered accountant, is the auditor of 18 companies: 12 public companies, 4 private companies each with paid-up share capital below ₹100 crore, and 2 one person companies. Under section 141(3)(g) of the Companies Act, 2013 as it now applies, how many more public company audits can she accept?",
+  "o": [
+   "2",
+   "8",
+   "10",
+   "6"
+  ],
+  "a": 1,
+  "m": "Section 141(3)(g) limits a person to the audits of 20 companies, but by the MCA exemption notification of June 2017 one person companies, dormant companies, small companies and private companies with paid-up share capital below ₹100 crore are not counted. Only her 12 public companies count, so she can accept 20 − 12 = 8 more. 2 counts all 18; 6 counts the one person companies.",
+  "tr": "Counting one person companies and small private companies towards the limit of 20."
+ },
+ {
+  "t": "Losses of an eligible start-up on change in shareholding",
+  "l": "M",
+  "q": "Nimbus Robotics Pvt Ltd, incorporated in 2021, is an eligible start-up under section 140 of the Income-tax Act, 2025. It made losses in its first three years. In tax year 2026-27 a venture fund subscribed to new shares and now holds 62% of the voting power; all the founders who held shares at the end of each loss year still hold those shares. Its losses:",
+  "o": [
+   "Lapse, because shares carrying 51% of the voting power have changed hands",
+   "Can be carried forward only to the extent of 38%, the founders' share of voting power",
+   "Can be carried forward only if the Assessing Officer approves the change",
+   "Can still be carried forward and set off, because the losses arose within ten years of incorporation and all shareholders of the loss years continue to hold their shares"
+  ],
+  "a": 3,
+  "m": "Section 119(3)(a) would deny the set-off, since the persons holding 51% of the voting power have changed. But section 119(3)(b) relaxes this for an eligible start-up referred to in section 140: losses incurred within ten years from incorporation remain available if all the shareholders holding voting shares on the last day of the loss years continue to hold those shares on the last day of the tax year of set-off. Both conditions are met."
+ },
+ {
+  "t": "Tax year of a new business",
+  "l": "E",
+  "q": "Tanvi Analytics LLP set up a new business on 15 August 2026. Under section 3 of the Income-tax Act, 2025, its first tax year for this business is:",
+  "o": [
+   "15 August 2026 to 31 March 2027",
+   "1 April 2026 to 31 March 2027",
+   "15 August 2026 to 14 August 2027",
+   "1 April 2027 to 31 March 2028"
+  ],
+  "a": 0,
+  "m": "The tax year is the financial year, but for a business newly set up in a financial year it begins on the date of setting up and ends with that financial year. So the first tax year runs from 15 August 2026 to 31 March 2027."
+ },
+ {
+  "t": "Zero-rated supply under LUT",
+  "l": "M",
+  "q": "Prisma Tools Ltd exports machine tools under a letter of undertaking, without paying IGST. Its electronic credit ledger has a large unutilised balance of input tax credit because its domestic sales are small. Prisma:",
+  "o": [
+   "Must reverse the credit relating to exports, because exports are not taxed",
+   "Can use the credit only against domestic output tax",
+   "Can claim a refund of the unutilised input tax credit",
+   "Can claim a refund of IGST, although it has paid none"
+  ],
+  "a": 2,
+  "m": "Exports are zero-rated supplies (section 16 of the IGST Act). A person making zero-rated supplies under a bond or letter of undertaking without paying IGST may claim a refund of unutilised input tax credit, as section 54 of the CGST Act provides. Credit is not reversed for zero-rated supplies, even though they carry no tax, and there is no IGST refund because none was paid."
+ },
+ {
+  "t": "Reverse charge: legal services",
+  "l": "E",
+  "q": "Aarav Steel Ltd (aggregate turnover ₹480 crore in the preceding year) engaged a firm of advocates for a contract dispute. GST on the legal fees is payable by:",
+  "o": [
+   "The firm of advocates, under forward charge",
+   "Nobody, because legal services are always exempt",
+   "The firm of advocates, only if its turnover exceeds ₹20 lakh",
+   "Aarav Steel Ltd, under reverse charge"
+  ],
+  "a": 3,
+  "m": "Legal services by an individual advocate or a firm of advocates to a business entity are taxed under reverse charge, payable by the business entity (Notification No. 13/2017-Central Tax (Rate)). The exemption for legal services to small business entities applies only where the recipient's turnover in the preceding year is within the threshold, which Aarav's is not."
+ },
+ {
+  "t": "Overseas investment: financial commitment limit",
+  "l": "M",
+  "q": "Nova Pharma Ltd, an Indian company, wants to set up a wholly owned subsidiary in Kenya under the automatic route. Its net worth as per its last audited balance sheet is ₹50 crore. Under the Foreign Exchange Management (Overseas Investment) Rules and Regulations, 2022, the total financial commitment it can make without RBI approval is up to:",
+  "o": [
+   "₹50 crore",
+   "₹100 crore",
+   "₹200 crore",
+   "₹250 crore"
+  ],
+  "a": 2,
+  "m": "An Indian entity may make a financial commitment in foreign entities under the automatic route of up to 400% of its net worth as on the date of its last audited balance sheet: 400% × ₹50 crore = ₹200 crore. A commitment above this needs prior approval of the Reserve Bank."
+ },
+ {
+  "t": "IBC: time limit for insolvency resolution",
+  "l": "M",
+  "q": "The corporate insolvency resolution process of Zenith Castings Ltd started on 1 June 2026. Ignoring any special provisions, the process must ordinarily be completed within:",
+  "o": [
+   "180 days, with no extension",
+   "180 days, extendable once by up to 90 days, and in any case within 330 days including time taken in legal proceedings",
+   "270 days, extendable by any period the Adjudicating Authority allows",
+   "365 days from the insolvency commencement date"
+  ],
+  "a": 1,
+  "m": "Under section 12 of the Insolvency and Bankruptcy Code, 2016, the process is completed within 180 days from the insolvency commencement date, extendable once by up to 90 days on an application approved by a 66% vote of the committee of creditors; it must be completed within 330 days, including the time taken in legal proceedings."
+ },
+ {
+  "t": "Cost of quality",
+  "l": "M",
+  "q": "Lotus Fabrics Ltd classifies its quality costs. The cost of inspecting and testing incoming yarn before it is used in production is:",
+  "o": [
+   "An appraisal cost",
+   "A prevention cost",
+   "An internal failure cost",
+   "An external failure cost"
+  ],
+  "a": 0,
+  "m": "Appraisal costs are incurred to measure and check that materials and products meet requirements: inspection and testing. Prevention costs (training, supplier development, quality planning) stop defects occurring; internal failure costs (scrap, rework) arise before delivery; external failure costs (warranty, returns) arise after delivery."
+ },
+ {
+  "t": "Value Proposition Canvas",
+  "l": "M",
+  "q": "Dhara Water Ltd finds that office customers dislike the effort of lifting 20-litre water cans and running out of water on Fridays. It introduces automatic refill sensors and a delivery staff member who installs the cans. In the Value Proposition Canvas, the sensors and the installation service are:",
+  "o": [
+   "Customer jobs",
+   "Customer gains",
+   "Customer pains",
+   "Pain relievers in the value map"
+  ],
+  "a": 3,
+  "m": "The canvas matches a customer profile (jobs, pains, gains) with a value map (products and services, pain relievers, gain creators). Lifting cans and running out of water are pains in the customer profile; the features that remove them are pain relievers in the value map."
+ },
+ {
+  "t": "Throughput accounting ratio",
+  "l": "H",
+  "q": "Ojas Valves Ltd makes valve V: price ₹500, direct material ₹200, and 0.5 hours on the bottleneck machine. Total factory costs other than material are ₹4,80,000 a month, and the bottleneck machine is available for 1,600 hours a month. The throughput accounting ratio of valve V is:",
+  "o": [
+   "1.00",
+   "0.50",
+   "2.00",
+   "1.67"
+  ],
+  "a": 2,
+  "m": "Return per bottleneck hour = (500 − 200) ÷ 0.5 = ₹600. Cost per bottleneck hour = 4,80,000 ÷ 1,600 = ₹300. Throughput accounting ratio = 600 ÷ 300 = 2.00; a ratio above 1 means the product earns more than the factory costs per bottleneck hour. 1.67 uses price instead of throughput (500 ÷ 300); 1.00 uses throughput per unit instead of per hour.",
+  "sc": "TA ratio = (throughput per bottleneck hour) ÷ (factory cost per bottleneck hour)."
  }
 ]

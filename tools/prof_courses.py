@@ -268,6 +268,11 @@ _CAI_MODELS = ['cai_p1_model', 'cai_p2_model', 'cai_p3_model', 'cai_p4_model', '
 READER += [(f'ca-intermediate-{f.split("_")[1]}-detailed-notes', _title(f), SHORTS['CAINT'], [f]) for f, _ in _CAI_EXTRA]
 READER += [(f'ca-intermediate-{f.split("_")[1]}-model-paper-1', _title(f), SHORTS['CAINT'], [f]) for f in _CAI_MODELS]
 _CF_MODELS = ['cafin_p1_model', 'cafin_p2_model', 'cafin_p3_model', 'cafin_p4_model', 'cafin_p5_model']
+_CAI_MODELS2 = [f'cai_p{n}_model2' for n in range(1, 7)]
+_CF_MODELS2 = [f'cafin_p{n}_model2' for n in range(1, 6)]
+READER += [(f'ca-intermediate-{f.split("_")[1]}-model-paper-2', _title(f), SHORTS['CAINT'], [f]) for f in _CAI_MODELS2]
+READER += [(f'ca-final-{f.split("_")[1]}-model-paper-2', _title(f), SHORTS['CAFIN'], [f]) for f in _CF_MODELS2]
+READER += [('ca-final-p6-practice-cases-4-5', _title('cafin_p6_cases2'), SHORTS['CAFIN'], ['cafin_p6_cases2'])]
 READER += [(f'ca-final-{f.split("_")[1]}-model-paper-1', _title(f), SHORTS['CAFIN'], [f]) for f in _CF_MODELS]
 WEBBOOKS = [('ca-intermediate', 'CA Intermediate (All Six Papers)', ['CAINT'], None),
             ('cs-executive', 'CS Executive (All Seven Papers)', ['CSEXE'], None),
@@ -277,6 +282,8 @@ WEB_PARTS = {BOOK[k]: [(f'Part {i}: {sec.replace(": ", ", ", 1)}', [f]) for i, (
 WEB_PARTS['ca-intermediate'] += [(f'Part {i}: {t}', [f]) for i, (f, t) in enumerate(_CAI_EXTRA, len(PAPERS['CAINT']) + 1)]
 WEB_PARTS['ca-intermediate'].append((f'Part {len(WEB_PARTS["ca-intermediate"]) + 1}: Model Papers with Suggested Answers (written part, all six papers)', _CAI_MODELS))
 WEB_PARTS['ca-final'].append((f'Part {len(WEB_PARTS["ca-final"]) + 1}: Model Papers with Suggested Answers (written part, Papers 1 to 5)', _CF_MODELS))
+WEB_PARTS['ca-intermediate'].append((f'Part {len(WEB_PARTS["ca-intermediate"]) + 1}: Model Paper 2 for all six papers (written part, with suggested answers)', _CAI_MODELS2))
+WEB_PARTS['ca-final'].append((f'Part {len(WEB_PARTS["ca-final"]) + 1}: Model Paper 2 for Papers 1 to 5 and IBS Practice Cases 4 and 5', _CF_MODELS2 + ['cafin_p6_cases2']))
 WEB_SCOPE = {'ca-final': 'CA Final (New Scheme), all six papers', 'ca-intermediate': 'CA Intermediate (New Scheme), all six papers', 'cs-executive': 'CS Executive (Syllabus 2022), all seven papers',
              'cma-intermediate': 'CMA Intermediate (Syllabus 2022), all eight papers'}
 _GROUPS = {'CAFIN': _CF._GROUPS['CAFIN'], 'CAINT': [('Group I', ('cai_p1', 'cai_p2', 'cai_p3a', 'cai_p3b')), ('Group II', ('cai_p4', 'cai_p5', 'cai_p6a', 'cai_p6b'))],
@@ -385,6 +392,9 @@ MOCKS += [dict(slug=f'ca-final-paper-{n}-mcq-test-1', code='CAFIN', title=f'CA F
                marking='+2 for a correct answer, 0 for a wrong or skipped answer: ICAI has no negative marking in Final MCQs.', setting=(_CF6_SET if n == '6' else _CF_SET), qual=None)
           for n, t in [('1', 'Financial Reporting'), ('2', 'Advanced Financial Management'), ('3', 'Advanced Auditing'), ('4', 'Direct Tax Laws and International Taxation'),
                        ('5', 'Indirect Tax Laws'), ('6', 'Integrated Business Solutions')]]
+MOCKS += [dict(m, slug=m['slug'].replace('-test-1', '-test-2'), title=m['title'].replace('Test 1', 'Test 2'),
+               sections=[(m['sections'][0][0], m['sections'][0][1] + '_2') + tuple(m['sections'][0][2:])])
+          for m in list(MOCKS) if m['code'] == 'CAFIN' and m['slug'].endswith('-test-1')]
 
 
 def hook(g):

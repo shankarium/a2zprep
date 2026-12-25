@@ -342,5 +342,338 @@
   ],
   "a": 3,
   "m": "The Finance Act, 2025 extended the time for an updated return under section 139(8A) from 24 to 48 months from the end of the relevant assessment year, with additional tax of 60% (25 to 36 months) and 70% (37 to 48 months)."
+ },
+ {
+  "t": "Surcharge: marginal relief",
+  "l": "H",
+  "q": "Kiran, a resident individual who has not opted out of the default regime, has total income of ₹50,40,000 for AY 2026-27, all taxable at slab rates. Her tax before cess, after any marginal relief, is:",
+  "o": [
+   "₹12,01,200",
+   "₹11,20,000",
+   "₹10,92,000",
+   "₹11,88,000"
+  ],
+  "a": 1,
+  "m": "Tax at slab rates on ₹50,40,000 = ₹3,00,000 + 30% of ₹26,40,000 = ₹10,92,000; with 10% surcharge it is ₹12,01,200. Tax on exactly ₹50 lakh is ₹10,80,000 (no surcharge). Marginal relief caps tax plus surcharge at ₹10,80,000 + the excess income ₹40,000 = ₹11,20,000. ₹12,01,200 ignores marginal relief; ₹10,92,000 ignores the surcharge altogether.",
+  "sc": "Above a surcharge threshold, tax + surcharge cannot exceed tax at the threshold + income above it.",
+  "tr": "Forgetting marginal relief just above ₹50 lakh."
+ },
+ {
+  "t": "Agricultural income: coffee",
+  "l": "M",
+  "q": "Kavin grows coffee in Karnataka, cures it (without roasting or grinding) and sells it. The income from this activity is ₹10,00,000. How much of it is agricultural income?",
+  "o": [
+   "₹6,00,000",
+   "₹6,50,000",
+   "₹10,00,000",
+   "₹7,50,000"
+  ],
+  "a": 3,
+  "m": "Under rule 7B, for coffee grown and cured by the seller, 25% of the income is business income and 75% (₹7,50,000) is agricultural income. ₹6,00,000 applies the 60% share used for tea under rule 8, and ₹6,50,000 the 65% share for rubber under rule 7A.",
+  "sc": "Rubber 65%, coffee cured 75%, coffee cured and roasted 60%, tea 60% agricultural."
+ },
+ {
+  "t": "Residential status: HUF",
+  "l": "M",
+  "q": "The affairs of Mehta HUF are managed wholly from Jaipur. Its karta was non-resident in 9 of the 10 previous years preceding PY 2025-26. The status of the HUF for AY 2026-27 is:",
+  "o": [
+   "Resident but not ordinarily resident",
+   "Resident and ordinarily resident",
+   "Non-resident",
+   "Resident only if the karta is resident this year"
+  ],
+  "a": 0,
+  "m": "An HUF is resident if its control and management is wholly or partly in India. Whether it is ordinarily resident depends on the karta: as the karta was non-resident in 9 of 10 preceding years, the HUF is RNOR under section 6(6)(b). The karta's status in the current year is not the test.",
+  "tr": "Testing the karta's current-year status instead of his past years."
+ },
+ {
+  "t": "Salaries: commuted pension",
+  "l": "M",
+  "q": "Raju, a retired employee of a private company, did not receive any gratuity. He commuted 60% of his pension and received ₹6,00,000. The taxable part of the commuted pension is:",
+  "o": [
+   "₹2,66,667",
+   "Nil",
+   "₹1,00,000",
+   "₹3,00,000"
+  ],
+  "a": 2,
+  "m": "Full commuted value = ₹6,00,000 ÷ 60% = ₹10,00,000. With no gratuity, one-half of it (₹5,00,000) is exempt under section 10(10A)(ii), so ₹1,00,000 is taxable. ₹2,66,667 wrongly applies the one-third limit, which is for an employee who also receives gratuity.",
+  "sc": "Exempt = 1/3 of full value with gratuity, 1/2 without."
+ },
+ {
+  "t": "Salaries: rent-free accommodation",
+  "l": "E",
+  "q": "An employer provides an unfurnished house it owns, in a city with a 2011 census population of 25 lakh, to an employee whose salary for this purpose is ₹12,00,000. Nothing is recovered. The perquisite value is:",
+  "o": [
+   "₹1,20,000",
+   "₹60,000",
+   "₹90,000",
+   "₹1,80,000"
+  ],
+  "a": 2,
+  "m": "Under rule 3, the rate is 7.5% of salary where the population exceeds 15 lakh but does not exceed 40 lakh: ₹12,00,000 × 7.5% = ₹90,000. ₹1,20,000 is the 10% rate for cities above 40 lakh, and ₹1,80,000 the old 15% rate that no longer applies."
+ },
+ {
+  "t": "Salaries: standard deduction",
+  "l": "E",
+  "q": "Mr. Iqbal, a retired employee in the default regime, receives a pension of ₹60,000 from his former employer for PY 2025-26 and has no other salary. His standard deduction under section 16(ia) is:",
+  "o": [
+   "₹60,000",
+   "₹75,000",
+   "₹50,000",
+   "₹15,000"
+  ],
+  "a": 0,
+  "m": "The standard deduction is ₹75,000 or the amount of salary, whichever is less. Pension from the former employer is salary, so the deduction is ₹60,000. ₹15,000 is the old-regime limit for family pension, which is taxed under other sources, not salary."
+ },
+ {
+  "t": "House property: deemed owner",
+  "l": "E",
+  "q": "Sanjay transfers a house to his wife as a gift (not in connection with an agreement to live apart). She lets it out. Who is chargeable to tax on the income from this house?",
+  "o": [
+   "His wife, as the legal owner",
+   "Both equally",
+   "Nobody, as gifts between spouses are exempt",
+   "Sanjay, as deemed owner under section 27"
+  ],
+  "a": 3,
+  "m": "Under section 27(i), an individual who transfers a house to his or her spouse without adequate consideration (other than under an agreement to live apart) is deemed to be its owner, so Sanjay is taxed on the house property income. The gift itself is exempt for the wife, but that does not decide who is taxed on the rent."
+ },
+ {
+  "t": "House property: loan for repairs",
+  "l": "M",
+  "q": "Ritu, who has opted out of the default regime, took a loan in 2024 to repair her self-occupied house. Interest for PY 2025-26 is ₹45,000. The deduction under section 24(b) is:",
+  "o": [
+   "₹45,000",
+   "₹30,000",
+   "₹2,00,000",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "For a self-occupied house, interest on a loan for repairs (or a loan taken before 1 April 1999) is limited to ₹30,000. The ₹2,00,000 limit applies only to a loan taken on or after 1 April 1999 for purchase or construction.",
+  "tr": "Applying the ₹2,00,000 limit to a repair loan."
+ },
+ {
+  "t": "Business: employees' contribution",
+  "l": "M",
+  "q": "An employer deducts ₹40,000 from employees' salaries towards ESI and deposits it after the due date under the ESI Act but before the due date of filing the return. The tax treatment is:",
+  "o": [
+   "Deductible, because it was paid before the due date of the return",
+   "The ₹40,000 is income of the employer and not deductible",
+   "Deductible only to the extent of 30%",
+   "Deductible in the year of payment under section 43B"
+  ],
+  "a": 1,
+  "m": "Employees' contribution received is income under section 2(24)(x) and is deductible under section 36(1)(va) only if deposited by the due date under the relevant Act. Section 43B's grace up to the return due date applies to the employer's own contribution, not to employees' contributions (Supreme Court in Checkmate Services).",
+  "tr": "Applying section 43B to employees' contributions."
+ },
+ {
+  "t": "Business: cash payment to transporter",
+  "l": "E",
+  "q": "A trader pays ₹30,000 in cash in a single day to a transporter for plying a goods carriage. Under section 40A(3):",
+  "o": [
+   "The whole ₹30,000 is disallowed",
+   "₹20,000 is disallowed",
+   "30% is disallowed",
+   "The whole ₹30,000 is allowed"
+  ],
+  "a": 3,
+  "m": "The limit for cash payments to a person in a day is ₹10,000, but ₹35,000 for payments for plying, hiring or leasing goods carriages. ₹30,000 is within ₹35,000, so it is allowed."
+ },
+ {
+  "t": "Presumptive taxation: eligibility",
+  "l": "E",
+  "q": "Which of the following can opt for presumptive taxation under section 44AD for PY 2025-26?",
+  "o": [
+   "A resident partnership firm trading in garments with turnover of ₹1.5 crore",
+   "A limited liability partnership trading in garments",
+   "A commission agent",
+   "A resident chartered accountant"
+  ],
+  "a": 0,
+  "m": "Section 44AD is for a resident individual, HUF or partnership firm (not an LLP) in an eligible business. Agency and commission business and professions referred to in section 44AA(1) are excluded; a chartered accountant would look to section 44ADA instead."
+ },
+ {
+  "t": "Presumptive taxation: lower income",
+  "l": "M",
+  "q": "An architect with gross receipts of ₹40 lakh (all through banking channels) wants to declare income of 30% of receipts instead of 50% under section 44ADA. Which is correct?",
+  "o": [
+   "He may never declare less than 50%",
+   "He may, without books, if he files ITR-4",
+   "He may, if he maintains books of account and gets them audited",
+   "He must declare 8% under section 44AD instead"
+  ],
+  "a": 2,
+  "m": "Under section 44ADA(4), a person who claims profits lower than 50% and whose income exceeds the basic exemption limit must keep books under section 44AA and get them audited under section 44AB. Section 44AD does not apply to professions."
+ },
+ {
+  "t": "Capital gains: depreciable asset",
+  "l": "M",
+  "q": "A factory building held for 12 years, on which depreciation was allowed, is sold, and the sale proceeds exceed the WDV of the building block, which then ceases to exist. The gain is:",
+  "o": [
+   "Long-term capital gain taxed at 12.5%",
+   "Long-term capital gain with indexation",
+   "Short-term capital gain under section 50",
+   "Business income"
+  ],
+  "a": 2,
+  "m": "For a depreciable asset, section 50 deems the gain to be short-term, whatever the period of holding, when the block ceases or the sale proceeds exceed the block."
+ },
+ {
+  "t": "Capital gains: unlisted shares",
+  "l": "E",
+  "q": "Arun sells unlisted equity shares in December 2025 that he had held for 20 months. The gain is:",
+  "o": [
+   "Short-term, taxed at slab rates",
+   "Short-term, taxed at 20% under section 111A",
+   "Long-term, taxed at 12.5%",
+   "Long-term, taxed at 12.5% above ₹1,25,000"
+  ],
+  "a": 0,
+  "m": "Unlisted shares are long-term only if held for more than 24 months, so a 20-month holding gives a short-term gain. Section 111A applies only to STT-paid listed equity shares and equity fund units; other STCG is taxed at slab rates."
+ },
+ {
+  "t": "Capital gains: asset received under a will",
+  "l": "M",
+  "q": "Neel inherits a plot under his father's will. His father bought it in 2010 for ₹10,00,000. Neel sells it in August 2025. Which is correct?",
+  "o": [
+   "Cost is nil as Neel paid nothing",
+   "Cost is the market value on the date of inheritance and the gain is short-term",
+   "There is no capital gain because inheritance is not a transfer",
+   "Cost is ₹10,00,000 and the gain is long-term"
+  ],
+  "a": 3,
+  "m": "Under section 49(1), the cost to the previous owner is the cost to Neel, and under section 2(42A) the previous owner's period of holding is included, so the gain is long-term. Inheritance itself is not a transfer (section 47), but Neel's later sale is."
+ },
+ {
+  "t": "Other sources: gifts on marriage",
+  "l": "E",
+  "q": "On her marriage, Sneha received gifts of ₹3,00,000 in cash from friends and colleagues. The taxable amount under section 56(2)(x) is:",
+  "o": [
+   "₹2,50,000",
+   "Nil",
+   "₹3,00,000",
+   "₹50,000"
+  ],
+  "a": 1,
+  "m": "Gifts received on the occasion of the individual's marriage are excluded from section 56(2)(x), whoever gives them. ₹3,00,000 would be taxable only if received on another occasion from non-relatives."
+ },
+ {
+  "t": "Clubbing: transfer before marriage",
+  "l": "M",
+  "q": "Amit gifted ₹5,00,000 to Pooja in 2022; they married in 2024. Pooja earns ₹40,000 interest on it in PY 2025-26. In whose hands is the interest taxed?",
+  "o": [
+   "Amit's",
+   "Pooja's",
+   "Equally in both",
+   "Amit's, only for the period after marriage"
+  ],
+  "a": 1,
+  "m": "Section 64(1)(iv) applies only if the relationship of husband and wife existed both when the asset was transferred and when the income accrued. As they were not married at the time of the gift, the income is not clubbed."
+ },
+ {
+  "t": "Set-off: period of carry forward",
+  "l": "M",
+  "q": "Leela has a brought-forward business loss of AY 2018-19, determined in a return filed on time. Can she set it off against business profit in AY 2026-27?",
+  "o": [
+   "No, the eight years ended in AY 2025-26",
+   "No, business losses can be carried forward for four years only",
+   "Yes, but only against speculative income",
+   "Yes, AY 2026-27 is the eighth assessment year after the year of loss"
+  ],
+  "a": 3,
+  "m": "A business loss can be carried forward for 8 assessment years immediately succeeding the year of loss: for AY 2018-19 these are AY 2019-20 to AY 2026-27. So it can still be set off in AY 2026-27, the last year.",
+  "sc": "Count the years after the loss year: AY of loss + 8."
+ },
+ {
+  "t": "Deductions: education loan interest",
+  "l": "M",
+  "q": "Mr. Rao, who has opted out of the default regime, took a loan from a bank for his son's MBA abroad and paid interest of ₹1,20,000 in PY 2025-26. His deduction under section 80E is:",
+  "o": [
+   "₹1,20,000",
+   "₹50,000",
+   "Nil, because the course is the son's",
+   "₹1,50,000 under section 80C"
+  ],
+  "a": 0,
+  "m": "Section 80E allows the whole interest, without a monetary limit, to an individual who takes the loan for the higher education of himself or a relative (spouse, children, or a student for whom he is the legal guardian). Interest on an education loan is not covered by section 80C."
+ },
+ {
+  "t": "Deductions: senior citizen interest",
+  "l": "E",
+  "q": "Mrs. Pillai, 68, a resident who has opted out of the default regime, earns fixed deposit interest of ₹65,000 and savings bank interest of ₹10,000. Her deduction under section 80TTB is:",
+  "o": [
+   "₹75,000",
+   "₹10,000",
+   "₹50,000",
+   "₹60,000"
+  ],
+  "a": 2,
+  "m": "Section 80TTB allows a resident senior citizen a deduction of up to ₹50,000 on interest from deposits, including savings accounts. Section 80TTA's ₹10,000 limit does not apply to her."
+ },
+ {
+  "t": "TCS: education remittance",
+  "l": "E",
+  "q": "A student remits ₹15,00,000 abroad for education under the Liberalised Remittance Scheme, financed by a loan from a bank (a financial institution under section 80E). TCS under section 206C(1G) for PY 2025-26 is:",
+  "o": [
+   "₹25,000",
+   "₹1,00,000",
+   "Nil",
+   "₹75,000"
+  ],
+  "a": 2,
+  "m": "From 1 April 2025, no TCS is collected on an LRS remittance for education financed by a loan from a financial institution. ₹25,000 (5% above ₹10 lakh) applies to education not financed by such a loan, and ₹1,00,000 (20% above ₹10 lakh) to other purposes."
+ },
+ {
+  "t": "Advance tax: senior citizen",
+  "l": "E",
+  "q": "Mr. Gupta, 70, a resident, runs a shop and his tax liability for the year after TDS is ₹40,000. Is he liable to pay advance tax?",
+  "o": [
+   "Yes, because he has business income",
+   "No, resident senior citizens are always exempt",
+   "No, because the liability is below ₹50,000",
+   "Only by 15 March"
+  ],
+  "a": 0,
+  "m": "Section 207(2) exempts a resident senior citizen only if he has no income under the head business or profession. With business income and tax of ₹10,000 or more, he must pay advance tax in instalments."
+ },
+ {
+  "t": "Interest under section 234A",
+  "l": "M",
+  "q": "Farhan's return for AY 2026-27, due on 31 July 2026, is filed on 15 October 2026. Tax of ₹40,000 remains unpaid on the due date after advance tax and TDS. Interest under section 234A is:",
+  "o": [
+   "₹800",
+   "₹2,800",
+   "₹1,600",
+   "₹1,200"
+  ],
+  "a": 3,
+  "m": "Interest is 1% per month or part of a month from the day after the due date to the date of filing: August, September and October (part) = 3 months. ₹40,000 × 1% × 3 = ₹1,200. ₹2,800 wrongly counts 7 months from 1 April, which is the section 234B period."
+ },
+ {
+  "t": "Revised return",
+  "l": "E",
+  "q": "Under the Income-tax Act, 1961, the last date for filing a revised return for AY 2026-27 (assessment not completed) is:",
+  "o": [
+   "31 July 2026",
+   "31 December 2026",
+   "31 March 2027",
+   "31 March 2031"
+  ],
+  "a": 1,
+  "m": "Under section 139(5), a revised return can be filed three months before the end of the assessment year (31 December 2026) or before completion of assessment, whichever is earlier. 31 March 2031 is the end of the 48-month window for an updated return."
+ },
+ {
+  "t": "Fee for late return",
+  "l": "E",
+  "q": "Meera's total income for AY 2026-27 is ₹4,80,000. She files a belated return on 10 November 2026. The fee under section 234F is:",
+  "o": [
+   "₹5,000",
+   "₹1,000",
+   "₹10,000",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "The fee for filing after the due date is ₹5,000, but ₹1,000 where total income does not exceed ₹5 lakh."
  }
 ]

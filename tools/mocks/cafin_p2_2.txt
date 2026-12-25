@@ -1,0 +1,144 @@
+# CA Final Paper 2 MCQ test 2: Advanced Financial Management (30 marks)
+
+P: Kalindi Packaging Ltd. is considering a machine costing ₹60 lakh with a 4-year life and no salvage value; depreciation is straight-line at ₹15 lakh a year. In today's prices the machine will add revenue of ₹50 lakh and cash operating costs of ₹24 lakh a year. Revenue is expected to rise at 5% a year and costs at 8% a year. The tax rate is 25% and the company's nominal cost of capital is 12% (PV factors 0.893, 0.797, 0.712 and 0.636). The finance ministry of the state has offered Kalindi a loan of ₹30 lakh for 4 years at 6% a year, repayable at the end of year 4, when its normal cost of borrowing is 10% (4-year annuity factor at 10%: 3.170).
+
+Q: What is the cash flow after tax in year 2?
+A) ₹23.25 lakh
+B) ₹24.10 lakh
+C) ₹27.09 lakh
+D) ₹9.10 lakh
+ANS: B
+EXP: Revenue = 50 × 1.05² = ₹55.1250 lakh; costs = 24 × 1.08² = ₹27.9936 lakh; depreciation stays at ₹15 lakh (it is based on historical cost). Profit before tax = 12.1314; after tax at 25% = 9.0986; add back depreciation: ₹24.0986 lakh, about ₹24.10 lakh. ₹23.25 lakh ignores inflation; ₹27.09 lakh inflates revenue but not costs; ₹9.10 lakh is the profit after tax without adding back depreciation.
+REF: CA Final AFM: Advanced Capital Budgeting: Inflation, Risk Analysis and Capital Rationing
+
+Q: What is the NPV of the machine (before considering the loan offer)?
+A) ₹10.63 lakh
+B) ₹22.75 lakh
+C) ₹73.59 lakh
+D) ₹13.59 lakh
+ANS: D
+EXP: Cash flows after tax are ₹23.6850, 24.0986, 24.4861 and 24.8427 lakh. PV at the nominal 12% = 23.6850 × 0.893 + 24.0986 × 0.797 + 24.4861 × 0.712 + 24.8427 × 0.636 = ₹73.5913 lakh; NPV = 73.5913 − 60 = ₹13.59 lakh. ₹10.63 lakh ignores inflation altogether; ₹22.75 lakh discounts the nominal cash flows at the real rate of 6.67%, mixing nominal flows with a real rate; ₹73.59 lakh is the PV of inflows before deducting the cost.
+REF: CA Final AFM: Advanced Capital Budgeting: Inflation, Risk Analysis and Capital Rationing
+
+Q: If general inflation is expected to be 5% a year, the real cost of capital equivalent to the nominal 12% is closest to:
+A) 6.67%
+B) 7.00%
+C) 17.60%
+D) 5.00%
+ANS: A
+EXP: By the Fisher relation, (1 + real) = 1.12 ÷ 1.05 = 1.0667, so the real rate is 6.67%. 7.00% simply subtracts the rates, which is only an approximation; 17.60% multiplies instead of dividing (1.12 × 1.05 − 1); 5.00% is the inflation rate.
+REF: CA Final AFM: Advanced Capital Budgeting: Inflation, Risk Analysis and Capital Rationing
+
+Q: Using the adjusted present value approach, what is the present value of the benefit of the concessional loan (interest saved after tax, discounted at the normal cost of borrowing)?
+A) ₹3.80 lakh
+B) ₹3.60 lakh
+C) ₹2.85 lakh
+D) ₹4.28 lakh
+ANS: C
+EXP: Interest saved each year = 30 × (10% − 6%) = ₹1.20 lakh; after tax at 25% = ₹0.90 lakh. PV for 4 years at 10% = 0.90 × 3.170 = ₹2.853 lakh, about ₹2.85 lakh. ₹3.80 lakh ignores tax (1.20 × 3.170); ₹3.60 lakh does not discount (0.90 × 4); ₹4.28 lakh discounts the after-tax interest at 6% on the whole loan (1.80 × 0.75 × 3.170) instead of the interest saved.
+REF: CA Final AFM: Advanced Capital Budgeting: Replacement, APV and Real Options
+
+P: Megha Investments is studying European options on the shares of Sundaram Auto Ltd., which pays no dividend in the next six months. The share trades at ₹1,000. A 6-month call and a 6-month put, both with a strike of ₹1,050, are available. The risk-free rate is 8% a year with continuous compounding and the volatility of the share is 30% a year. Use: ln(1,000 ÷ 1,050) = −0.0488; √0.5 = 0.7071; e^−0.04 = 0.9608; N(0.06) = 0.5239; N(0.15) = 0.5596. Round d₁ and d₂ to two decimals.
+
+Q: The values of d₁ and d₂ are:
+A) d₁ = 0.25; d₂ = −0.05
+B) d₁ = −0.15; d₂ = 0.06
+C) d₁ = 0.06; d₂ = −0.15
+D) d₁ = 0.29; d₂ = 0.08
+ANS: C
+EXP: σ√t = 0.30 × 0.7071 = 0.2121. d₁ = [−0.0488 + (0.08 + 0.30² ÷ 2) × 0.5] ÷ 0.2121 = (−0.0488 + 0.0625) ÷ 0.2121 = 0.0137 ÷ 0.2121 = 0.0646, say 0.06. d₂ = 0.0646 − 0.2121 = −0.1475, say −0.15. Option A uses a full year instead of six months (σ√t = 0.30); option B swaps d₁ and d₂; option D ignores the ln(S ÷ K) term.
+REF: CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models
+
+Q: The value of the call by the Black–Scholes model is closest to:
+A) ₹79.61
+B) ₹523.90
+C) ₹88.45
+D) ₹61.48
+ANS: A
+EXP: N(d₁) = N(0.06) = 0.5239; N(d₂) = N(−0.15) = 1 − 0.5596 = 0.4404. PV of strike = 1,050 × 0.9608 = ₹1,008.84. Call = 1,000 × 0.5239 − 1,008.84 × 0.4404 = 523.90 − 444.29 = ₹79.61. ₹523.90 stops after the first term; ₹88.45 is the put value; ₹61.48 does not discount the strike (523.90 − 1,050 × 0.4404).
+REF: CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models
+
+Q: Using put–call parity, the value of the put is closest to:
+A) ₹79.61
+B) ₹129.61
+C) ₹38.45
+D) ₹88.45
+ANS: D
+EXP: Put = call − S + PV of strike = 79.61 − 1,000 + 1,008.84 = ₹88.45. ₹129.61 uses the undiscounted strike (79.61 − 1,000 + 1,050); ₹38.45 subtracts the strike difference instead of adding it; ₹79.61 is the call value. The put is worth more than the call here because it is in the money (strike above spot).
+REF: CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models
+
+Q: Megha buys one call and one put at these prices (a long straddle). Ignoring interest on the premiums, it makes a profit at expiry only if the share price is:
+A) Between ₹881.94 and ₹1,218.06
+B) Below ₹881.94 or above ₹1,218.06
+C) Below ₹961.55 or above ₹1,129.61
+D) Above ₹1,218.06 only
+ANS: B
+EXP: Total premium = 79.61 + 88.45 = ₹168.06. Break-even points = 1,050 − 168.06 = ₹881.94 and 1,050 + 168.06 = ₹1,218.06. A straddle gains from a large move either way, so it profits only outside this range; inside it (option A) it makes a loss. Option C deducts each premium on one side only; option D forgets the put leg.
+REF: CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models
+
+P: An investment adviser compares two equity schemes with the market for the last year. The risk-free rate was 6.8% and the market index returned 12.8% with a standard deviation of 14%. Ganga Opportunities Fund returned 15.2% with a standard deviation of 20% and a beta of 1.30. Yamuna Bluechip Fund returned 13.4% with a standard deviation of 15% and a beta of 0.95. One client bought Yamuna units a year ago at a NAV of ₹42.00, received an income distribution of ₹1.50 a unit during the year, and now wants to redeem at the closing NAV of ₹45.30; an exit load of 1% applies.
+
+Q: Which statement about the Sharpe ratios is correct?
+A) Yamuna (0.44) beat the market (0.43), but Ganga (0.42) did not
+B) Both funds beat the market on the Sharpe ratio
+C) Ganga beat both Yamuna and the market, because it earned the highest return
+D) Neither fund beat the market on the Sharpe ratio
+ANS: A
+EXP: Sharpe = (R − Rf) ÷ σ. Ganga = 8.4 ÷ 20 = 0.420; Yamuna = 6.6 ÷ 15 = 0.440; market = 6.0 ÷ 14 = 0.429. Only Yamuna earned more excess return per unit of total risk than the market. Option C judges by raw return and ignores risk, which is what the Sharpe ratio corrects for.
+REF: CA Final AFM: Portfolio Management: CAPM, APT, Sharpe Optimal Portfolio and Performance
+
+Q: The Treynor ratio of Yamuna Bluechip Fund is closest to:
+A) 6.46%
+B) 6.00%
+C) 14.11%
+D) 6.95%
+ANS: D
+EXP: Treynor = (R − Rf) ÷ β = (13.4 − 6.8) ÷ 0.95 = 6.95%. 6.46% is Ganga's Treynor ratio (8.4 ÷ 1.30); 6.00% is the market's (6.0 ÷ 1); 14.11% divides the total return by beta.
+REF: CA Final AFM: Portfolio Management: CAPM, APT, Sharpe Optimal Portfolio and Performance
+
+Q: Jensen's alpha of Ganga Opportunities Fund is:
+A) 2.40%
+B) 0.60%
+C) 0.90%
+D) −8.24%
+ANS: B
+EXP: CAPM return for Ganga = 6.8% + 1.30 × (12.8% − 6.8%) = 6.8% + 7.8% = 14.6%. Alpha = 15.2% − 14.6% = 0.60%. 2.40% compares the fund with the market return (15.2 − 12.8) without adjusting for beta; 0.90% is Yamuna's alpha (13.4 − 12.5); −8.24% multiplies beta by the market return (6.8 + 1.30 × 12.8 = 23.44%) instead of the market risk premium.
+REF: CA Final AFM: Portfolio Management: CAPM, APT, Sharpe Optimal Portfolio and Performance
+
+Q: The client's return for the year on redeeming the Yamuna units now is closest to:
+A) 11.43%
+B) 6.78%
+C) 10.35%
+D) 7.86%
+ANS: C
+EXP: Redemption price = 45.30 × (1 − 0.01) = ₹44.847. Return = (1.50 + 44.847 − 42.00) ÷ 42.00 = 4.347 ÷ 42.00 = 10.35%. 11.43% ignores the exit load; 6.78% leaves out the income distribution; 7.86% leaves out both the distribution and the exit load (3.30 ÷ 42).
+REF: CA Final AFM: Mutual Funds
+
+P: Tapti Textiles Ltd., an exporter, deals with Kaveri Bank. The bank quotes USD/INR spot 88.30/88.45 and GBP/USD 1.2700/1.2720. Separately, a trader observes USD/INR spot at ₹88.00 and a 3-month forward at ₹88.40, with interest rates of 7.2% a year in India and 4.8% a year in the US (the same for borrowing and lending). Tapti had also booked a forward contract to sell USD 1,00,000 to the bank at ₹88.75; on the due date its buyer defaults and it asks the bank to cancel the contract, when the bank's spot USD/INR rates are ₹88.10/88.20.
+
+Q: At what rate will the bank buy pounds from Tapti (the GBP/INR bid)?
+A) ₹112.51
+B) ₹112.32
+C) ₹112.33
+D) ₹112.14
+ANS: D
+EXP: The bank buys GBP from Tapti, so both legs use bid rates: GBP/INR bid = GBP/USD bid × USD/INR bid = 1.2700 × 88.30 = ₹112.141. ₹112.51 is the ask (1.2720 × 88.45), at which the bank sells pounds; ₹112.32 and ₹112.33 mix a bid with an ask.
+REF: CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions
+
+Q: What covered interest arbitrage profit can the trader make by borrowing USD 1,00,000 for 3 months?
+A) ₹52,800, by borrowing dollars and investing in rupees, repaying at today's spot rate
+B) ₹12,320, by borrowing dollars, investing in rupees and buying dollars forward
+C) ₹12,320, by borrowing rupees, investing in dollars and selling dollars forward
+D) No arbitrage is possible because the dollar is at a forward premium
+ANS: B
+EXP: IRP forward = 88.00 × 1.018 ÷ 1.012 = ₹88.52. The actual forward (₹88.40) shows a premium smaller than the interest differential, so borrow dollars and invest in rupees. Convert USD 1,00,000 at 88.00 = ₹88,00,000; invest at 7.2% for 3 months = ₹89,58,400. Repay USD 1,00,000 × 1.012 = USD 1,01,200, bought forward at 88.40 = ₹89,46,080. Profit = ₹12,320. Option A converts the dollar repayment at today's spot rate (1,01,200 × 88.00), which is not covered and so not arbitrage; option C states the right figure with the wrong direction, which would lose ₹12,320; a forward premium does not by itself rule out arbitrage.
+REF: CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions
+
+Q: On cancellation of Tapti's forward contract on the due date, ignoring charges:
+A) Tapti receives ₹55,000
+B) Tapti pays ₹55,000
+C) Tapti receives ₹65,000
+D) Tapti pays ₹65,000
+ANS: A
+EXP: The bank had contracted to buy dollars from Tapti at ₹88.75. To cancel on the due date it sells the dollars back at its spot TT selling rate of ₹88.20 (FEDAI practice). The difference, (88.75 − 88.20) × 1,00,000 = ₹55,000, is paid to Tapti, because the rupee has strengthened since booking. ₹65,000 wrongly uses the buying rate of ₹88.10; a payment by Tapti would arise only if the spot selling rate were above ₹88.75.
+REF: CA Final AFM: Foreign Exchange: Exposure, Hedging and Forward Contracts
