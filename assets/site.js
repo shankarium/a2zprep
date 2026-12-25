@@ -160,11 +160,11 @@
   if(!forms.length)return;
   var idx=null,loading=null;
   function load(){if(idx)return Promise.resolve(idx);if(loading)return loading;
-    loading=fetch('/assets/search.json').then(function(r){return r.json()}).then(function(d){idx=d.map(function(x){x._t=x.t.toLowerCase();x._k=x.k.toLowerCase();x._s=(x.t+' '+x.a+' '+x.d+' '+x.k).toLowerCase();return x});return idx}).catch(function(){idx=[];return idx});return loading}
+    loading=fetch('/assets/search.json').then(function(r){return r.json()}).then(function(d){idx=d.map(function(x){x._t=x.t.toLowerCase();x._k=x.k.toLowerCase();x._n=x.n?'|'+x.n.toLowerCase()+'|':'';x._s=(x.t+' '+x.a+' '+x.d+' '+x.k+' '+(x.n||'')).toLowerCase();return x});return idx}).catch(function(){idx=[];return idx});return loading}
   var RANK={'Exam guide':0,'Syllabus & pattern':1,'Admit card & result':2,'Practice':3,'Study material':2,'Page':4};
   function find(q){q=q.toLowerCase().replace(/[^a-z0-9 +]/g,' ').trim();if(!q)return[];var ws=q.split(/\s+/);
     var out=[];idx.forEach(function(x){var sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(x._s.indexOf(w)<0)return;if(x._t.indexOf(w)>=0)sc+=3;if((' '+x._t).indexOf(' '+w)>=0)sc+=2;if(w.length>2&&x._k.indexOf(w)>=0)sc+=4}
-      out.push([sc-(RANK[x.k]||0)*0.5,x])});
+      if(x._n&&x._n.indexOf('|'+q+'|')>=0)sc+=30;out.push([sc-(RANK[x.k]||0)*0.5,x])});
     out.sort(function(a,b){return b[0]-a[0]});return out.map(function(o){return o[1]})}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   forms.forEach(function(f){
