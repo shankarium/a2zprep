@@ -795,8 +795,13 @@ def EXAM_OF_PATH(path):
     return next((k for k, v in SLUG.items() if v == s_), None)
 
 
+ADS_JS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script>'
+NO_ADS = ('/login/', '/my-prep/')   # plus every timed test under /mock-tests/ (not the list page): an ad there can cover an option mid-test
+
+
 def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body=True, lang=None):
     url = SITE + path
+    ads = not (path in NO_ADS or (path.startswith('/mock-tests/') and path != '/mock-tests/'))
     _pk = EXAM_OF_PATH(path)
     if _pk and '<nav class="prep' not in body:
         _pm = re.search(r'<p class="lead"[^>]*>.*?</p>(?:\s*<p class="updated">.*?</p>)?', body, re.S) or re.search(r'</h1>', body)
@@ -843,7 +848,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">{AUTHHEAD}
-{ld_html}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script></head>
+{ld_html}{ADS_JS if ads else ''}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
@@ -2887,6 +2892,174 @@ def _psc_shared(q):
 
 
 PRAC_CAP = 10
+PRAC_SET = 50          # questions per practice page (one page per set keeps phones fast)
+PRAC_FIRST_USED = set()  # question texts already on an indexed first set (exam or topic page)
+PRAC_PAGE_OF = {}        # question id -> the practice page (set) that shows it
+_MP_KEYS = []
+
+
+def _qkey(q):
+    return same_key(q['q'])
+
+
+def _mp_keys():
+    """Question texts printed on the model-paper pages (they already have a page of their own)."""
+    if not _MP_KEYS:
+        ks = set()
+        for m in {x['slug']: x for v in MODEL_OF.values() for x in v}.values():
+            for sec in m['sections']:
+                try:
+                    ks.update(same_key(q['q']) for q in _parse_pool(sec[1])[0])
+                except Exception:
+                    pass
+        _MP_KEYS.append(ks)
+    return _MP_KEYS[0]
+
+
+def _units(qs):
+    """Questions in order; a passage set stays together as one unit."""
+    out, i = [], 0
+    while i < len(qs):
+        if qs[i].get('set'):
+            j = i
+            while j < len(qs) and qs[j].get('set') == qs[i]['set']:
+                j += 1
+            out.append(qs[i:j]); i = j
+        else:
+            out.append([qs[i]]); i += 1
+    return out
+
+
+def _prac_sets(qs, group_of):
+    """Split a page's questions (already in display order) into sets of about PRAC_SET.
+    Set 1, the page search engines index, mixes every group and takes questions that are on no other indexed
+    first set (and on no model paper) first, so each question has one main page. The rest follow in order."""
+    units = _units(qs)
+    if sum(len(u) for u in units) <= PRAC_SET:
+        sets = [qs]
+    else:
+        mp = _mp_keys()
+        def tier(u):
+            ks = [_qkey(q) for q in u]
+            return 2 if any(k in PRAC_FIRST_USED for k in ks) else 1 if any(k in mp for k in ks) else 0
+        chosen, n = set(), 0
+        for t in (0, 1, 2):
+            pools = OrderedDict()
+            for i, u in enumerate(units):
+                if i not in chosen and tier(u) == t:
+                    pools.setdefault(group_of(u[0]), []).append(i)
+            while n < PRAC_SET and any(pools.values()):
+                for g in pools:
+                    if pools[g] and n < PRAC_SET:
+                        i = pools[g].pop(0); chosen.add(i); n += len(units[i])
+            if n >= PRAC_SET:
+                break
+        sets, cur = [[q for i, u in enumerate(units) if i in chosen for q in u]], []
+        for i, u in enumerate(units):
+            if i in chosen:
+                continue
+            if cur and len(cur) + len(u) > PRAC_SET:
+                sets.append(cur); cur = []
+            cur += u
+        if cur:
+            sets.append(cur)
+    PRAC_FIRST_USED.update(_qkey(q) for q in sets[0])
+    return sets
+
+
+def _set_url(base, i):
+    return base if i == 0 else f'{base}{i + 1}/'
+
+
+def _set_nav(base, labels, cur, where='top'):
+    if len(labels) < 2:
+        return ''
+    if where == 'bottom':
+        if cur + 1 >= len(labels):
+            return f'<div class="btns" style="margin-top:18px"><a class="btn ghost" href="{base}">Back to set 1</a></div>'
+        return f'<div class="btns" style="margin-top:18px"><a class="btn" href="{_set_url(base, cur + 1)}">Next: set {cur + 2} of {len(labels)} ({e(labels[cur + 1])}) →</a></div>'
+    items = ''.join((f'<span class="pset on" aria-current="page">' if i == cur else f'<a class="pset" href="{_set_url(base, i)}">')
+                    + f'<b>Set {i + 1}</b><small>{e(l)}</small>' + ('</span>' if i == cur else '</a>') for i, l in enumerate(labels))
+    return (f'<nav class="psets" aria-label="Question sets"><p class="small muted">{len(labels)} sets of up to {PRAC_SET} questions, one page each, so every page opens fast. '
+            f'You are on set {cur + 1}.</p><div class="psets-l">{items}</div></nav>')
+
+
+def _set_labels(sets, group_of, first='Mixed, every section'):
+    out = []
+    for i, v in enumerate(sets):
+        if i == 0:
+            out.append(first if len(sets) > 1 else '')
+            continue
+        gs = list(OrderedDict.fromkeys(group_of(q) for q in v))
+        out.append((gs[0] if len(gs) == 1 else f'{gs[0]} and more') + f' · {len(v)}')
+    return out
+
+
+def _noindex(h):
+    return h.replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1)
+
+
+def _prac_page(k, qs, full, si, sq, labels, st):
+    """One practice page: set si (0 = the indexed first set) of exam k's questions."""
+    ids = {q['id'] for q in sq}
+    secs = OrderedDict()
+    for sn, tp in full.items():
+        for t, v in tp.items():
+            vv = [q for q in v if q['id'] in ids]
+            if vv:
+                secs.setdefault(sn, OrderedDict())[t] = vv
+    base = prac_url(k)
+    path = _set_url(base, si)
+    chips = ('<button type="button" class="pick" data-sec="all" aria-pressed="true">All ({})</button>'.format(len(sq)) + ''.join(
+        f'<button type="button" class="pick" data-sec="{slugify(sn)}" aria-pressed="false">{e(sn)} ({sum(len(v) for v in tp.values())})</button>' for sn, tp in secs.items())) if len(secs) > 1 else ''
+    html, n = '', 1
+    for sn, tp in secs.items():
+        inner = ''
+        for t, v in tp.items():
+            tsl = {TOPIC_OF_Q.get(x['id']) for x in v}
+            tl = f' <a class="tlink" href="{TOPIC[next(iter(tsl))]["url"]}">All {e(TOPIC[next(iter(tsl))]["name"])} questions →</a>' if len(tsl) == 1 and None not in tsl else ''
+            cap = len(v) > PRAC_CAP  # long topic: show 10 at first (they change daily), the rest one tap away; keeps phones fast
+            more = f' <button type="button" class="btn ghost morebtn" data-st="st{n}">Show all {len(v)}</button>' if cap else ''
+            inner += f'<h3 class="ptopic">{e(t)}{tl}{more}</h3><div class="stack{" cap" if cap else ""}" id="st{n}">{render_questions(v, n)}</div>'
+            n += len(v)
+        note = (f'<p class="muted small" style="margin-top:4px">These general studies questions also appear on our other state civil services pages '
+                f'(UPPSC, RPSC, MPSC, TNPSC, Kerala PSC, KPSC, WBPSC, APPSC and BPSC). If you have already done them for another state, skip ahead.</p>'
+                if sn == PSC_SHARED_SEC else '')
+        html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{note}{inner}</section>'
+    levels = {l: sum(q['l'] == l for q in qs) for l in 'EMH'}
+    yr = SYEAR.get(k, '2026')
+    if st:
+        n_st = len(full.get(f'{st} questions', {})) and sum(len(v) for v in full[f'{st} questions'].values())
+        n_sh = sum(len(v) for v in full.get(PSC_SHARED_SEC, {}).values())
+        lead = (f'{len(qs)} questions for {e(SHORT[k])}: {n_st} on {e(st)} (history, geography, polity, economy and culture) and {len(qs) - n_st - n_sh} more written for this exam'
+                + (f', plus {n_sh} general studies questions that are shared with the other state civil services pages and marked as shared below.' if n_sh else '.')
+                + ' Each has a solution.')
+    else:
+        lead = f'{len(qs)} original questions for {e(SHORT[k])}, chosen to follow its official syllabus. Each has a worked solution. Questions on common topics also appear on our pages for other exams with the same syllabus.'
+    h1 = f'{e(SHORT[k])} Practice Questions with Solutions' + (f': Set {si + 1}' if si else '')
+    body = f'''<section><div class="wrap">
+<p class="eyebrow">{e(SHORT[k])} practice</p>
+<h1>{h1}</h1>
+<p class="lead">{lead} {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
+<p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
+<div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
+{_set_nav(base, labels, si)}
+{f'<div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>' if chips else ''}
+{TIMED}
+{html}
+{SCORE}
+{_set_nav(base, labels, si, 'bottom')}
+{short_tests_panel(k) + exam_topic_panel(k) if si == 0 else ''}
+</div></section>'''
+    crumbs = [('/', 'Home'), ('/practice/', 'Practice'), (base, SHORT[k])] + ([(path, f'Set {si + 1}')] if si else [])
+    if si == 0:
+        write(path, page(path, f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
+                         f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
+                         body, crumbs=crumbs, nav='/practice/'))
+    else:  # later sets: for students, not for search results (set 1 is the page Google shows)
+        write(path, _noindex(page(path, f'{SHORT[k]} Practice Questions: Set {si + 1} of {len(labels)} | A2Z Prep',
+                                  f'{SHORT[k]} practice questions, set {si + 1} of {len(labels)}, with solutions.', body, crumbs=crumbs, nav='/practice/')))
+        SEARCH_IDX.pop(path, None)
 
 
 def build_practice():
@@ -2918,53 +3091,21 @@ def build_practice():
                 secs.move_to_end(PSC_SHARED_SEC)
             if not secs[f'{st} questions']:
                 del secs[f'{st} questions']
-        chips = '<button type="button" class="pick" data-sec="all" aria-pressed="true">All ({})</button>'.format(len(qs)) + ''.join(
-            f'<button type="button" class="pick" data-sec="{slugify(sn)}" aria-pressed="false">{e(sn)} ({sum(len(v) for v in tp.values())})</button>' for sn, tp in secs.items())
-        html, n = '', 1
-        for sn, tp in secs.items():
-            inner = ''
-            for t, v in tp.items():
-                tsl = {TOPIC_OF_Q.get(x['id']) for x in v}
-                tl = f' <a class="tlink" href="{TOPIC[next(iter(tsl))]["url"]}">All {e(TOPIC[next(iter(tsl))]["name"])} questions →</a>' if len(tsl) == 1 and None not in tsl else ''
-                cap = len(v) > PRAC_CAP  # long topic: show 10 at first (they change daily), the rest one tap away; keeps phones fast
-                more = f' <button type="button" class="btn ghost morebtn" data-st="st{n}">Show all {len(v)}</button>' if cap else ''
-                inner += f'<h3 class="ptopic">{e(t)}{tl}{more}</h3><div class="stack{" cap" if cap else ""}" id="st{n}">{render_questions(v, n)}</div>'
-                n += len(v)
-            note = (f'<p class="muted small" style="margin-top:4px">These general studies questions also appear on our other state civil services pages '
-                    f'(UPPSC, RPSC, MPSC, TNPSC, Kerala PSC, KPSC, WBPSC, APPSC and BPSC). If you have already done them for another state, skip ahead.</p>'
-                    if sn == PSC_SHARED_SEC else '')
-            html += f'<section class="psec" data-sec="{slugify(sn)}"><h2 id="{slugify(sn)}">{e(sn)}</h2>{note}{inner}</section>'
-        levels = {l: sum(q['l'] == l for q in qs) for l in 'EMH'}
-        yr = SYEAR.get(k, '2026')
-        if st:
-            n_st = len(secs.get(f'{st} questions', {})) and sum(len(v) for v in secs[f'{st} questions'].values())
-            n_sh = sum(len(v) for v in secs.get(PSC_SHARED_SEC, {}).values())
-            lead = (f'{len(qs)} questions for {e(SHORT[k])}: {n_st} on {e(st)} (history, geography, polity, economy and culture) and {len(qs) - n_st - n_sh} more written for this exam'
-                    + (f', plus {n_sh} general studies questions that are shared with the other state civil services pages and marked as shared below.' if n_sh else '.')
-                    + ' Each has a solution.')
-        else:
-            lead = f'{len(qs)} original questions for {e(SHORT[k])}, chosen to follow its official syllabus. Each has a worked solution. Questions on common topics also appear on our pages for other exams with the same syllabus.'
-        body = f'''<section><div class="wrap">
-<p class="eyebrow">{e(SHORT[k])} practice</p>
-<h1>{e(SHORT[k])} Practice Questions with Solutions</h1>
-<p class="lead">{lead} {", ".join(f"{c} {w}" for c, w in ((levels["E"], "easy"), (levels["M"], "moderate"), (levels["H"], "hard")) if c)}.</p>
-<p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
-<div class="btns" style="margin-top:10px"><a class="btn ghost" href="/{SLUG[k]}/syllabus/">{e(SHORT[k])} syllabus &amp; past papers</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>
-<div class="picks psecs" role="group" aria-label="Filter by section" style="margin-top:18px">{chips}</div>
-{TIMED}
-{html}
-{SCORE}
-{short_tests_panel(k)}{exam_topic_panel(k)}
-</div></section>'''
-        write(prac_url(k), page(prac_url(k), f'{SHORT[k]} Practice Questions {yr} with Solutions | A2Z Prep',
-                                f'Free {SHORT[k]} practice questions: {len(qs)} original questions on the {SHORT[k]} syllabus, in the style of previous papers, with step-by-step solutions.',
-                                body, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (prac_url(k), SHORT[k])], nav='/practice/'))
+        sec_of = {q['id']: sn for sn, tp in secs.items() for v in tp.values() for q in v}
+        ordered = [q for tp in secs.values() for v in tp.values() for q in v]
+        psets = _prac_sets(ordered, lambda q: sec_of[q['id']])
+        labels = _set_labels(psets, lambda q: sec_of[q['id']])
+        base = prac_url(k)
+        for si, sq in enumerate(psets):
+            for q in sq:
+                PRAC_PAGE_OF[q['id']] = _set_url(base, si)
+            _prac_page(k, qs, secs, si, sq, labels, st)
     blocks = ''
     for name, ks in groups:
         items = ''.join(f'<a href="{prac_url(k)}">{SHORT[k]}<span>{qcount(k)}</span></a>' for k in ks if qcount(k))
         blocks += f'<h2 style="margin-top:26px">{e(name)}</h2><div class="toc" style="margin-top:12px">{items}</div>'
     body = f'''<section><div class="wrap"><h1>Free Practice Questions for Every Exam</h1>
-<p class="lead">{indian(distinct_q())} original questions, written separately for each exam to match its syllabus and the question types of its previous papers. Questions shared across the state civil services pages are marked there. Every answer has a worked solution.</p>
+<p class="lead">{indian(distinct_q())} original questions, sorted by exam to match each syllabus and the question types of its previous papers. Exams with a common syllabus share questions. Each exam comes in sets of up to {PRAC_SET} questions, one page per set, and every answer has a worked solution.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <a class="panel hdaily wide" href="/daily-quiz/" style="margin-top:18px"><div><p class="eyebrow">Daily quiz</p><h2>10 mixed questions, new every day</h2><p class="muted small" style="margin-top:4px">The same quiz for everyone today, with a streak you can share.</p></div><span class="btn">Take today's quiz</span></a>
 <div class="chips" style="margin-top:16px"><a class="chip" href="#by-exam">By exam</a><a class="chip" href="#by-topic">By topic</a></div>
@@ -3076,31 +3217,45 @@ def build_topics():
             for q in qs:
                 lv = lvl.setdefault(q['set'], q['l']) if q.get('set') else q['l']
                 groups[lv].append(q)
-            html, n0 = '', 1
-            for lv, v in groups.items():
+            lvl_txt = ', '.join(f'{len(v)} {LVNAME[l].lower()}' for l, v in groups.items() if v)
+            rel = ''.join(f'<a class="chip" href="{x["url"]}">{e(x["name"])}</a>' for x in ts if x is not t)
+            lv_of = {q['id']: lv for lv, v in groups.items() for q in v}
+            psets = _prac_sets([q for v in groups.values() for q in v], lambda q: LVNAME[lv_of[q['id']]])
+            labels = _set_labels(psets, lambda q: LVNAME[lv_of[q['id']]], 'Mixed levels')
+            for si, sq in enumerate(psets):
+              path = _set_url(t['url'], si)
+              ids = {q['id'] for q in sq}
+              html, n0 = '', 1
+              for lv, v in groups.items():
+                v = [q for q in v if q['id'] in ids]
                 if not v:
                     continue
                 html += f'<h2 class="plevel" id="{LVNAME[lv].lower()}">{LVNAME[lv]} ({len(v)})</h2><div class="stack">{render_questions(v, n0, meta=lambda q: SHORT[q["x"]])}</div>'
                 n0 += len(v)
-            lvl_txt = ', '.join(f'{len(v)} {LVNAME[l].lower()}' for l, v in groups.items() if v)
-            rel = ''.join(f'<a class="chip" href="{x["url"]}">{e(x["name"])}</a>' for x in ts if x is not t)
-            body = f'''<section><div class="wrap">
+              body = f'''<section><div class="wrap">
 <p class="eyebrow"><a href="{subj_url(s)}">{e(SUBJ_NAME.get(s, s))}</a> · topic practice</p>
-<h1>{e(t['name'])} Questions with Solutions</h1>
+<h1>{e(t['name'])} Questions with Solutions{f": Set {si + 1}" if si else ""}</h1>
 <p class="lead">{len(qs)} free {e(t['name'])} questions ({lvl_txt}), each with a step-by-step solution and, where useful, a shortcut and the common trap. {e(t['about'])}</p>
 <p class="updated">Last updated {UPDATED} · Tap an option to check your answer · Question order changes every day</p>
-{f'<div class="panel" style="margin-top:14px"><h2 style="font-size:1.05rem">Read the topic first</h2><ul class="clean" style="margin-top:6px">{notes}</ul></div>' if notes else ''}
+{f'<div class="panel" style="margin-top:14px"><h2 style="font-size:1.05rem">Read the topic first</h2><ul class="clean" style="margin-top:6px">{notes}</ul></div>' if notes and not si else ''}
 <p class="muted small" style="margin-top:14px">These questions were written for these exams' practice sets. Tap an exam to practise its full set:</p>
 <div class="chips" style="margin-top:6px">{ex_html}</div>
+{_set_nav(t['url'], labels, si)}
 {TIMED}
 {html}
 {SCORE}
+{_set_nav(t['url'], labels, si, 'bottom')}
 <div class="stack" style="margin-top:24px">{mk_html}
 <div class="panel"><h2>More {e(SUBJ_NAME.get(s, s))} topics</h2><div class="chips" style="margin-top:8px">{rel}</div></div></div>
 </div></section>'''
-            desc = f'{len(qs)} free {t["name"]} questions with step-by-step solutions, shortcuts and common traps, for {", ".join(top_ex)} and other exams. {t["about"]}'
-            write(t['url'], page(t['url'], f'{t["name"]} Questions with Solutions | A2Z Prep', desc, body,
-                                 crumbs=[('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s)), (t['url'], t['name'])], nav='/practice/'))
+              crumbs = [('/', 'Home'), ('/practice/', 'Practice'), (subj_url(s), SUBJ_NAME.get(s, s)), (t['url'], t['name'])] + ([(path, f'Set {si + 1}')] if si else [])
+              if si == 0:
+                desc = f'{len(qs)} free {t["name"]} questions with step-by-step solutions, shortcuts and common traps, for {", ".join(top_ex)} and other exams. {t["about"]}'
+                write(path, page(path, f'{t["name"]} Questions with Solutions | A2Z Prep', desc, body, crumbs=crumbs, nav='/practice/'))
+              else:  # later sets: for students, not for search results
+                write(path, _noindex(page(path, f'{t["name"]} Questions: Set {si + 1} of {len(labels)} | A2Z Prep', f'{t["name"]} questions, set {si + 1} of {len(labels)}, with solutions.',
+                                          body, crumbs=crumbs, nav='/practice/')))
+                SEARCH_IDX.pop(path, None)
         # subject hub
         cards = ''.join(f'<a class="card" href="{t["url"]}"><h3>{e(t["name"])}</h3><p class="muted small">{len(t["qs"])} questions · {e(t["about"])}</p></a>' for t in ts)
         nq = sum(len(t['qs']) for t in ts)
@@ -4680,6 +4835,18 @@ def _parse_pool(name):
     return qs, passages
 
 
+DAILY_CHUNK = 25
+
+
+def daily_js_fetch():
+    """Browser helper: fetch daily-pool rows by their index in the old single list (one small file per 100 rows of a subject)."""
+    return ("function dqRows(want){return fetch('/assets/daily/index.json').then(function(r){return r.json()}).then(function(I){"
+            "if(typeof want==='function')want=want(I);var pos={},c={g:0,q:0,r:0,e:0},o=I.o,need={},i,s,k;for(i=0;i<o.length;i++){s=o[i];if(want.indexOf(i)>=0)pos[i]=[s,c[s]];c[s]++}"
+            "var F={g:'ga',q:'qa',r:'rs',e:'en'};want.forEach(function(i){var p=pos[i];if(p)need[F[p[0]]+'-'+Math.floor(p[1]/I.c)]=1});"
+            "return Promise.all(Object.keys(need).map(function(f){return fetch('/assets/daily/'+f+'.json').then(function(r){return r.json()}).then(function(L){need[f]=L})})).then(function(){"
+            "return want.map(function(i){var p=pos[i];return p?need[F[p[0]]+'-'+Math.floor(p[1]/I.c)][p[1]%I.c]:null})})})}")
+
+
 def build_daily():
     """Daily quiz: the page picks 10 questions per day (same for everyone) from a fixed pool of job-exam questions."""
     want = {'General Awareness': 'ga', 'Quantitative Aptitude': 'qa', 'Reasoning': 'rs', 'English': 'en'}
@@ -4688,13 +4855,25 @@ def build_daily():
     dk = lambda q: (same_key(q['q']), tuple(sorted(same_key(o) for o in q['o'])))
     pool = [q for q in pool if '[[bars' not in q['q'] and not (dk(q) in seen or seen.add(dk(q)))]
     rows = [[want[q['s']], q['q'], q['o'], q['a'], q['m'], SHORT[q['x']], prac_url(q['x']) + '#' + q['id'].lower()] for q in pool]
-    os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    with open(os.path.join(ROOT, 'assets', 'daily.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
+    rows = [r[:6] + [PRAC_PAGE_OF.get(q['id'], prac_url(q['x'])) + '#' + q['id'].lower()] for r, q in zip(rows, pool)]  # the set page that shows it
+    # small files, so today's quiz downloads only the few questions it shows (one big file was over 4 MB)
+    D = os.path.join(ROOT, 'assets', 'daily')
+    shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
+    old_big = os.path.join(ROOT, 'assets', 'daily.json')
+    if os.path.exists(old_big): os.remove(old_big)
+    by = OrderedDict((x, []) for x in ('ga', 'qa', 'rs', 'en'))
+    for r in rows:
+        by[r[0]].append(r)
+    for sub, L in by.items():
+        for c in range(0, len(L), DAILY_CHUNK):
+            with open(os.path.join(D, f'{sub}-{c // DAILY_CHUNK}.json'), 'w', encoding='utf-8') as f:
+                f.write(json.dumps(L[c:c + DAILY_CHUNK], ensure_ascii=False, separators=(',', ':')))
+    with open(os.path.join(D, 'index.json'), 'w', encoding='utf-8') as f:  # o: subject of every row in the old order (g, q, r, e), for the question of the day
+        f.write(json.dumps({'c': DAILY_CHUNK, 'n': {x: len(L) for x, L in by.items()}, 'o': ''.join(r[0][0] for r in rows)}, separators=(',', ':')))
     body = f'''<section><div class="wrap" style="max-width:820px">
 <p class="eyebrow">Daily quiz</p><h1>Daily Quiz for Government Exams</h1>
 <p class="lead">10 questions every day: 3 general awareness, 3 quantitative aptitude, 2 reasoning and 2 English, from our {len(pool)} original job-exam questions. Everyone gets the same quiz today, and a new one starts at midnight (India time).</p>
-<div class="dq" id="dq" data-src="/assets/daily.json"><p class="muted">Loading today\'s quiz…</p></div>
+<div class="dq" id="dq" data-src="/assets/daily/"><p class="muted">Loading today\'s quiz…</p></div>
 <noscript><p>The daily quiz needs JavaScript. You can still use the <a href="/practice/">practice questions</a>.</p></noscript>
 <p class="muted small" style="margin-top:16px">Your streak and scores are saved only in this browser. Want more? <a href="/practice/">Practice by exam</a> or take a <a href="/mock-tests/">full timed mock test</a>.</p>
 </div></section>'''
@@ -4717,7 +4896,7 @@ def build_challenges():
 var K='a2z-qd';function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fm(s){return esc(s).replace(/&lt;(\/?(?:br|table|tr|td|th|b|i|u|sup|sub))&gt;/g,'<$1>').replace(/([^\s^])\^(?:\(((?:[^()]|\([^()]*\))*)\)|([−-]?(?:\d+|Δ?[A-Za-zα-ω∞])))/g,function(m,p,a,b){return p+'<sup>'+(a||b)+'</sup>'})}
-fetch('/assets/daily.json').then(function(r){return r.json()}).then(function(P){var i=(day*7919+13)%P.length,q=P[i],st=ld();
+dqRows(function(I){return [(day*7919+13)%I.o.length]}).then(function(R){var q=R[0],st=ld();
 var L='ABCDE',h='<p class="small muted">'+esc(q[5])+' · '+({ga:'General awareness',qa:'Quantitative aptitude',rs:'Reasoning',en:'English'}[q[0]]||'')+'</p><p class="qd-q"><b>'+fm(q[1])+'</b></p><div class="qd-o">';
 q[2].forEach(function(o,j){h+='<button type="button" class="qd-b" data-j="'+j+'">'+L[j]+'. '+fm(o)+'</button>'});
 h+='</div><div class="qd-x" hidden></div>';el.innerHTML=h;
@@ -4731,6 +4910,7 @@ if(st.d===day&&st.j!=null)show(st.j);
 el.addEventListener('click',function(ev){var b=ev.target.closest('.qd-b');if(b&&!b.disabled)show(+b.dataset.j)})
 }).catch(function(){el.innerHTML='<p>Could not load today’s question. <a href="/daily-quiz/">Try the daily quiz</a>.</p>'})})();
 </script>'''
+    qotd = qotd.replace('<script>\n(function(){var el=document.getElementById', '<script>\n' + daily_js_fetch() + '\n(function(){var el=document.getElementById', 1)
     write('/question-of-the-day/', page('/question-of-the-day/', 'Question of the Day for Govt Exams (Free, with Explanation) | A2Z Prep',
           'One free exam question every day for SSC, railway, bank and state exams, with a full explanation, daily streak and links to more practice.',
           qotd, crumbs=[('/', 'Home'), ('/practice/', 'Practice'), ('/question-of-the-day/', 'Question of the day')], nav='/practice/'))
@@ -5107,7 +5287,7 @@ def build_mocks():
                          t(f'Free {m["title"]}: {nq} original questions, {m["mins"]} minutes, real exam marking, instant score, section-wise analysis and full solutions.',
                            f'मुफ़्त {m["title"]}: {nq} मौलिक प्रश्न, {m["mins"]} मिनट, असली परीक्षा जैसी अंक योजना, तुरंत स्कोर, खंडवार विश्लेषण और हर प्रश्न का पूरा हल।'),
                          body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/', lang=m.get('lang')).replace(
-                  lang_switch(path), (f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="en" title="English">EN</a>' if hi else f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="hi" title="हिंदी में">हि</a>') if twin else ('<a class="lswitch" href="/mock-tests/" lang="en" title="English">EN</a>' if hi else lang_switch(path)), 1))
+                  lang_switch(path), (f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="en" title="English">EN</a>' if hi else f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="hi" title="हिंदी में">हि</a>') if twin else ('<a class="lswitch" href="/mock-tests/" lang="en" title="English">EN</a>' if hi else lang_switch(path)), 1).replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1 if m.get('model') else 0))
         cards.setdefault(k, []).append((path, m, nq, maxm))
     order = sorted(cards, key=lambda k: upc_by[k]['d'] if k in upc_by else '9999')
     def fold(c, what, n=4): return ''.join(c) + '</div>' if len(c) <= n + 1 else ''.join(c[:n]) + f'</div><details class="mk-more"><summary>Show {len(c) - n} more {what}</summary><div class="mk-list">{"".join(c[n:])}</div></details>'
@@ -5290,9 +5470,29 @@ def model_links(k, sep=' · '):
     return sep.join(f'<a href="/model-papers/{m["slug"]}/">{e(m["title"])}</a>' for m in MODEL_OF.get(k, []))
 
 
+MP_REPEAT = 0.7   # a model paper whose questions are mostly printed on another model paper already stays out of search
+
+
+def _mp_repeats():
+    """Slugs of model papers that mostly repeat questions printed on an earlier paper (full papers before question banks
+    and practice sets, paper 1 before paper 2). Students still find them on the site; Google is shown the first copy."""
+    ms = list({x['slug']: x for v in MODEL_OF.values() for x in v}.values())
+    def order(m):
+        n = re.search(r'-(\d+)$', m['slug'])
+        return ('question-bank' in m['slug'] or 'practice-set' in m['slug'], int(n.group(1)) if n else 0, m['slug'])
+    seen, out = set(), set()
+    for m in sorted(ms, key=order):
+        ks = [same_key(q['q']) for sec in m['sections'] for q in _parse_pool(sec[1])[0]]
+        if ks and sum(k in seen for k in ks) / len(ks) >= MP_REPEAT:
+            out.add(m['slug'])
+        seen.update(ks)
+    return out
+
+
 def build_model_papers():
     """Model papers: A2Z Prep's own full papers on the official pattern, printed with answers (the timed version is in build_mocks)."""
     hub = {}
+    rpt = _mp_repeats()
     for m in {x['slug']: x for v in MODEL_OF.values() for x in v}.values():
         k, slug = m['code'], m['slug']
         path = f'/model-papers/{slug}/'
@@ -5340,8 +5540,9 @@ def build_model_papers():
                 + (f'<div class="panel"><h2>More {e(SHORT[k])} practice</h2><div class="chips" style="margin-top:8px">{more}' + (f'<a class="chip" href="{prac_url(k)}">Practice questions</a>' if qcount(k) else '') + (f'<a class="chip" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div></div>')
                 + SCORE + '</div></section>')
         desc = f'Free {m["title"]} with answers and explanations: {n} original questions{"" if "practice-set" in slug else f" set to the official {SHORT[k]} pattern"}, {m["mins"]} minutes. Read it or take it as a timed test.'
-        write(path, page(path, f'{m["title"]} with Answers | A2Z Prep', desc, body,
-                         crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), ('/model-papers/', 'Model papers'), (path, m['title'])], nav='/previous-year-papers/'))
+        h_ = page(path, f'{m["title"]} with Answers | A2Z Prep', desc, body,
+                  crumbs=[('/', 'Home'), ('/previous-year-papers/', 'Previous papers'), ('/model-papers/', 'Model papers'), (path, m['title'])], nav='/previous-year-papers/')
+        write(path, _noindex(h_) if slug in rpt else h_)
         hub.setdefault(up_sec(k), []).append((m, n, maxm))
     cards = ''
     for key_, name in UPSEC:
