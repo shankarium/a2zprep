@@ -47,9 +47,16 @@ PAPERS = {
 ORDER = ['CAINT', 'CSEXE', 'CMAINT']
 SHORTS = {'CAINT': 'CA Intermediate', 'CSEXE': 'CS Executive', 'CMAINT': 'CMA Intermediate'}
 BOOK = {'CAINT': 'ca-intermediate', 'CSEXE': 'cs-executive', 'CMAINT': 'cma-intermediate'}
+import prof_cafin as _CF   # CA Final (added 25 December 2026): data in tools/prof_cafin.py
+PAPERS.update(_CF.PAPERS)
+ORDER.append('CAFIN')
+SHORTS['CAFIN'] = 'CA Final'
+BOOK['CAFIN'] = 'ca-final'
 
 # section headings on the syllabus page, by subject
 LABELS = {
+    'CAFIN': {CM: 'Papers 1, 2, 4 and 5: Financial Reporting, AFM, Direct Tax and Indirect Tax', LR: 'Paper 3: Advanced Auditing, Assurance and Professional Ethics',
+              GA: 'Paper 6: Integrated Business Solutions'},
     'CAINT': {CM: 'Papers 1, 3, 4 and 6A: Accounting, Taxation, Costing and Financial Management', LR: 'Papers 2 and 5: Corporate and Other Laws, Auditing and Ethics',
               GA: 'Paper 6B: Strategic Management'},
     'CSEXE': {LR: 'Papers 1, 2, 3, 5 and 6: Law papers', CM: 'Papers 4 and 7: Accounting, Financial Management and Tax'},
@@ -226,6 +233,8 @@ ENT = {
        ('ICMAI: question papers, June 2026 term', ICMAI_QP)]),
 }
 
+ENT.update(_CF.GUIDE)
+
 UPC = [
     dict(d='2026-12-21', end='2026-12-28', when='21–28 Dec 2026 (not 25 Dec), 2:00–5:15 pm', code='CSEXE', event='CS Executive December 2026 (ICSI)', st='official',
          src=['ICSI: CS main examinations time table, December 2026', ICSI_DEC26]),
@@ -233,11 +242,16 @@ UPC = [
          src=['ICAI: Important Announcement, 23 September 2026', ICAI_JAN27]),
 ]
 
+UPC.extend(_CF.UPC)
+
 COURSE_MAP = [('Chartered Accountancy (CA), second level', 'CA Intermediate', '/ca-intermediate/'),
               ('Company Secretary (CS), second level', 'CS Executive', '/cs-executive/'),
-              ('Cost and Management Accountancy (CMA), second level', 'CMA Intermediate', '/cma-intermediate/')]
+              ('Cost and Management Accountancy (CMA), second level', 'CMA Intermediate', '/cma-intermediate/'),
+              ('Chartered Accountancy (CA), final level', 'CA Final', '/ca-final/')]
 
 PAPER_LINKS = {
+    'CAFIN': ([('ICAI (official): Final question papers, New Scheme', 'https://boslive.icai.org/education_content.php?p=Question+Papers+New+Scheme&c=final')],
+              'ICAI\'s Board of Studies posts the question papers of each Final attempt, with suggested answers.'),
     'CAINT': ([('ICAI (official): Intermediate question papers, New Scheme', 'https://boslive.icai.org/education_content.php?p=Question+Papers+New+Scheme&c=intermediate')],
               'ICAI\'s Board of Studies posts the question papers of each Intermediate attempt, with suggested answers.'),
     'CMAINT': ([('ICMAI (official): question papers by term, Syllabus 2022', ICMAI_QP)],
@@ -253,19 +267,23 @@ _CAI_EXTRA = [('cai_p1_detail', 'Paper 1, Detailed Chapter Notes'), ('cai_p2_det
 _CAI_MODELS = ['cai_p1_model', 'cai_p2_model', 'cai_p3_model', 'cai_p4_model', 'cai_p5_model', 'cai_p6_model']
 READER += [(f'ca-intermediate-{f.split("_")[1]}-detailed-notes', _title(f), SHORTS['CAINT'], [f]) for f, _ in _CAI_EXTRA]
 READER += [(f'ca-intermediate-{f.split("_")[1]}-model-paper-1', _title(f), SHORTS['CAINT'], [f]) for f in _CAI_MODELS]
+_CF_MODELS = ['cafin_p1_model', 'cafin_p2_model', 'cafin_p3_model', 'cafin_p4_model', 'cafin_p5_model']
+READER += [(f'ca-final-{f.split("_")[1]}-model-paper-1', _title(f), SHORTS['CAFIN'], [f]) for f in _CF_MODELS]
 WEBBOOKS = [('ca-intermediate', 'CA Intermediate (All Six Papers)', ['CAINT'], None),
             ('cs-executive', 'CS Executive (All Seven Papers)', ['CSEXE'], None),
-            ('cma-intermediate', 'CMA Intermediate (All Eight Papers)', ['CMAINT'], None)]
+            ('cma-intermediate', 'CMA Intermediate (All Eight Papers)', ['CMAINT'], None),
+            ('ca-final', 'CA Final (All Six Papers)', ['CAFIN'], None)]
 WEB_PARTS = {BOOK[k]: [(f'Part {i}: {sec.replace(": ", ", ", 1)}', [f]) for i, (f, sec, _) in enumerate(PAPERS[k], 1)] for k in ORDER}
 WEB_PARTS['ca-intermediate'] += [(f'Part {i}: {t}', [f]) for i, (f, t) in enumerate(_CAI_EXTRA, len(PAPERS['CAINT']) + 1)]
 WEB_PARTS['ca-intermediate'].append((f'Part {len(WEB_PARTS["ca-intermediate"]) + 1}: Model Papers with Suggested Answers (written part, all six papers)', _CAI_MODELS))
-WEB_SCOPE = {'ca-intermediate': 'CA Intermediate (New Scheme), all six papers', 'cs-executive': 'CS Executive (Syllabus 2022), all seven papers',
+WEB_PARTS['ca-final'].append((f'Part {len(WEB_PARTS["ca-final"]) + 1}: Model Papers with Suggested Answers (written part, Papers 1 to 5)', _CF_MODELS))
+WEB_SCOPE = {'ca-final': 'CA Final (New Scheme), all six papers', 'ca-intermediate': 'CA Intermediate (New Scheme), all six papers', 'cs-executive': 'CS Executive (Syllabus 2022), all seven papers',
              'cma-intermediate': 'CMA Intermediate (Syllabus 2022), all eight papers'}
-_GROUPS = {'CAINT': [('Group I', ('cai_p1', 'cai_p2', 'cai_p3a', 'cai_p3b')), ('Group II', ('cai_p4', 'cai_p5', 'cai_p6a', 'cai_p6b'))],
+_GROUPS = {'CAFIN': _CF._GROUPS['CAFIN'], 'CAINT': [('Group I', ('cai_p1', 'cai_p2', 'cai_p3a', 'cai_p3b')), ('Group II', ('cai_p4', 'cai_p5', 'cai_p6a', 'cai_p6b'))],
            'CSEXE': [('Group 1', ('csx_p1', 'csx_p2', 'csx_p3', 'csx_p4')), ('Group 2', ('csx_p5', 'csx_p6', 'csx_p7'))],
            'CMAINT': [('Group I', ('cmai_p5', 'cmai_p6', 'cmai_p7', 'cmai_p8')), ('Group II', ('cmai_p9', 'cmai_p10', 'cmai_p11', 'cmai_p12'))]}
 OFFICIAL = {k: {g: [sec for f, sec, _ in PAPERS[k] if f in fs] for g, fs in _GROUPS[k]} for k in ORDER}
-OFFICIAL_SRC = {'CAINT': ['ICAI: Intermediate syllabus (New Scheme)', ICAI_SYL], 'CSEXE': ['ICSI: Syllabus 2022 document', ICSI_SYL],
+OFFICIAL_SRC = {'CAFIN': _CF.SYL['officialSrc']['CAFIN'], 'CAINT': ['ICAI: Intermediate syllabus (New Scheme)', ICAI_SYL], 'CSEXE': ['ICSI: Syllabus 2022 document', ICSI_SYL],
                 'CMAINT': ['ICMAI: Intermediate course curriculum (Syllabus 2022)', ICMAI_CURR]}
 WEB_COVER = {k: {sec: _heads(f) for f, sec, _ in PAPERS[k]} for k in ORDER}
 
@@ -347,7 +365,26 @@ AWAIT = [dict(code='CMAINT', note='CMA Intermediate June 2027: ICMAI has not ann
               src=['ICMAI: Intermediate and Final time table, December 2026', ICMAI_DEC26])]
 
 
-CHECKED = {'CAINT': '2026-12-20', 'CSEXE': '2026-12-20', 'CMAINT': '2026-12-20'}
+CHECKED = {'CAINT': '2026-12-20', 'CSEXE': '2026-12-20', 'CMAINT': '2026-12-20', 'CAFIN': '2026-12-25'}
+WEIGHT.update(_CF.WEIGHT)
+WSRC.update(_CF.WSRC)
+UPD['CAFIN'] = dict(updated='25 December 2026', yr='2027', official=['ICAI official website', 'https://www.icai.org'],
+                    intro='CA Final is now held twice a year, in May and November. The next attempt is May 2027: Group I papers on 3, 5 and 7 May and Group II papers on 9, 11 and 13 May 2027, as reported from ICAI\'s schedule of 21 December 2026. Exam forms are reported to open on 3 March 2027.',
+                    stages=[['Exam form', 'Reported to open on 3 March 2027', 'next'],
+                            ['Group I papers', '3, 5 and 7 May 2027 (reported)', 'next'],
+                            ['Group II papers', '9, 11 and 13 May 2027 (reported)', 'next'],
+                            ['Result', 'ICAI announces the result date later', 'wait']],
+                    src=[['Careers360 (report): CA May 2027 exam dates and timings', _CF.C360_MAY27], ['ICAI: examination announcements', _CF.ICAI_EXAMS]])
+_CF_SET = ('ICAI gives 30 marks in Final Papers 1 to 5 to case-scenario and case-study based MCQs, with no negative marking; the other 70 marks are written answers. '
+           'This test is that MCQ part only: 15 original questions of 2 marks each, built around case scenarios. Reports of the November 2026 papers mention a different split (23 MCQs of 1 or 2 marks); follow ICAI\'s announcement for your attempt. '
+           'The 45 minutes here are a suggested pace, not ICAI\'s timing.')
+_CF6_SET = ('Paper 6 (Integrated Business Solutions) is a 4-hour open-book paper of five case studies of 25 marks, of which you answer four; 40% of each case is MCQs (ICAI BoS, 14 January 2024). '
+            'This test practises the MCQ part only: 15 original questions of 2 marks each on three short cases.')
+MOCKS += [dict(slug=f'ca-final-paper-{n}-mcq-test-1', code='CAFIN', title=f'CA Final Paper {n} ({t}): MCQ Section Test 1', mins=45, sectional=False,
+               sections=[('Case-scenario MCQs', f'cafin_p{n}', 2, 0, None)],
+               marking='+2 for a correct answer, 0 for a wrong or skipped answer: ICAI has no negative marking in Final MCQs.', setting=(_CF6_SET if n == '6' else _CF_SET), qual=None)
+          for n, t in [('1', 'Financial Reporting'), ('2', 'Advanced Financial Management'), ('3', 'Advanced Auditing'), ('4', 'Direct Tax Laws and International Taxation'),
+                       ('5', 'Indirect Tax Laws'), ('6', 'Integrated Business Solutions')]]
 
 
 def hook(g):

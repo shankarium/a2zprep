@@ -1,0 +1,548 @@
+[
+ {
+  "t": "Residence",
+  "l": "M",
+  "q": "Kavin, an Indian citizen, works abroad in a country that levies no personal income-tax, and he is not liable to tax there by residence or domicile. In tax year 2026-27 he is in India for 50 days; his income from Indian sources is ₹16,00,000. His residential status for tax year 2026-27 is:",
+  "o": [
+   "Resident but not ordinarily resident",
+   "Non-resident",
+   "Resident and ordinarily resident",
+   "Resident and ordinarily resident, because he is a deemed resident"
+  ],
+  "a": 0,
+  "m": "He fails the day tests (50 days), but section 6(7) deems an Indian citizen resident if his income other than foreign-source income exceeds ₹15 lakh and he is not liable to tax in any other country. Section 6(13)(c) makes every such deemed resident not ordinarily resident. 'Non-resident' ignores the deeming rule; a deemed resident is never ordinarily resident.",
+  "sc": "Deemed resident under 6(7) = always RNOR."
+ },
+ {
+  "t": "Company rates",
+  "l": "E",
+  "q": "For tax year 2026-27, a domestic company not opting for section 200 or 201 pays tax at 25% if its turnover or gross receipts did not exceed ₹400 crore in:",
+  "o": [
+   "Tax year 2026-27",
+   "Tax year 2024-25",
+   "Tax year 2025-26",
+   "Any one of the three preceding tax years"
+  ],
+  "a": 1,
+  "m": "The Finance Act, 2026 applies the 25% rate by reference to turnover of tax year 2024-25 (two years earlier), as the Memorandum explains. The current year's turnover is the common wrong guess.",
+  "tr": "Using the current year's turnover for the ₹400 crore test."
+ },
+ {
+  "t": "Rebate and special rates",
+  "l": "M",
+  "q": "Nandini, a resident aged 40 in the default regime, has normal income of ₹9,00,000 and long-term gains of ₹2,25,000 on listed equity shares (STT paid, section 198) for tax year 2026-27. Her tax liability is:",
+  "o": [
+   "Nil",
+   "₹12,500",
+   "₹13,000",
+   "₹44,200"
+  ],
+  "a": 2,
+  "m": "Slab tax on ₹9,00,000 = ₹20,000 + ₹10,000 = ₹30,000; total income ₹11,25,000 does not exceed ₹12 lakh, so the section 156 rebate removes it. The rebate is not available against tax on section 198 gains: 12.5% × (₹2,25,000 − ₹1,25,000) = ₹12,500; cess ₹500; total ₹13,000. 'Nil' wrongly applies the rebate to the special-rate tax; ₹12,500 forgets cess; ₹44,200 gives no rebate at all.",
+  "tr": "Applying the rebate against tax on section 196 to 198 gains."
+ },
+ {
+  "t": "Disallowance for TDS default",
+  "l": "E",
+  "q": "A company pays royalty of ₹6,00,000 to a foreign company without deducting tax at source and does not deduct it till the end of the tax year. The amount disallowed under section 35 is:",
+  "o": [
+   "₹1,80,000",
+   "Nil",
+   "₹1,20,000",
+   "₹6,00,000"
+  ],
+  "a": 3,
+  "m": "For payments to a non-resident, the whole amount is disallowed when tax is not deducted or not paid (old section 40(a)(i)); it is allowed in the year the tax is deducted and paid. ₹1,80,000 applies the 30% rule meant for resident payees.",
+  "sc": "Non-resident payee 100%; resident payee 30%."
+ },
+ {
+  "t": "BEPS",
+  "l": "E",
+  "q": "Which of the following BEPS actions are the four minimum standards?",
+  "o": [
+   "Actions 5, 6, 13 and 14",
+   "Actions 1, 4, 7 and 15",
+   "Actions 2, 3, 8 and 12",
+   "Actions 6, 7, 13 and 15"
+  ],
+  "a": 0,
+  "m": "The minimum standards are harmful tax practices (Action 5), treaty abuse (Action 6), country-by-country reporting (Action 13) and dispute resolution (Action 14). Action 15 (the MLI) is the vehicle that implements treaty-related measures, not a minimum standard."
+ },
+ {
+  "t": "Depreciation",
+  "l": "M",
+  "q": "Pench Pipes Ltd, a manufacturer under the normal provisions, buys new plant for ₹30,00,000 and puts it to use 200 days before the end of tax year 2026-27. The plant is the only asset in a new 15% block. Total depreciation for the year is:",
+  "o": [
+   "₹7,50,000",
+   "₹10,50,000",
+   "₹5,25,000",
+   "₹4,50,000"
+  ],
+  "a": 1,
+  "m": "Used for 180 days or more, so full rates apply: normal 15% = ₹4,50,000 and additional 20% = ₹6,00,000, total ₹10,50,000. ₹5,25,000 halves both rates (wrong, as the plant was used for more than 180 days); ₹4,50,000 omits additional depreciation.",
+  "tr": "Halving rates when the asset was used for 180 days or more."
+ },
+ {
+  "t": "Presumptive taxation",
+  "l": "M",
+  "q": "Tulsi Stores, a resident proprietorship, has turnover of ₹2,40,00,000 for tax year 2026-27, of which ₹18,00,000 is received in cash. Which statement is correct?",
+  "o": [
+   "Section 58 applies with income of ₹14,40,000 at 6% on the whole turnover",
+   "Section 58 applies because turnover is below ₹3 crore",
+   "Section 58 does not apply, because cash receipts exceed 5% and the limit falls to ₹2 crore",
+   "Section 58 applies, but only to the cash part of the turnover"
+  ],
+  "a": 2,
+  "m": "Cash receipts are 7.5% of turnover, so the higher ₹3 crore limit is not available; turnover of ₹2.4 crore exceeds ₹2 crore, so the scheme cannot be used and normal computation (with audit) applies.",
+  "sc": "₹3 crore limit only when cash receipts are 5% or less."
+ },
+ {
+  "t": "Amalgamation losses",
+  "l": "H",
+  "q": "Pragati Ltd has a business loss that was first carried forward from the year 2021-22. It amalgamates into Unnati Ltd in tax year 2026-27, and all conditions of section 116 are met. Unnati Ltd can set off this loss up to tax year:",
+  "o": [
+   "2034-35",
+   "2033-34",
+   "2028-29",
+   "2029-30"
+  ],
+  "a": 3,
+  "m": "For amalgamations on or after 1 April 2025, the amalgamated company can carry forward the loss only for the remainder of the original eight years: 2022-23 to 2029-30. 2034-35 gives a fresh eight-year period, which the Finance Act 2025 amendment (carried into section 116) withdrew.",
+  "tr": "Giving a fresh eight years after an amalgamation made on or after 1 April 2025."
+ },
+ {
+  "t": "Slump sale",
+  "l": "H",
+  "q": "Sindh Agro Ltd sells an undertaking held for 10 years for ₹18 crore; its fair market value under the rules is ₹19 crore. Assets: building (tax WDV ₹3 crore, book value ₹5 crore), land (cost ₹2 crore, revalued in the books to ₹6 crore), current assets ₹8 crore; liabilities ₹6 crore. The capital gain is:",
+  "o": [
+   "₹12 crore",
+   "₹11 crore",
+   "₹6 crore",
+   "₹10 crore"
+  ],
+  "a": 0,
+  "m": "Full value of consideration = higher of ₹18 crore and ₹19 crore = ₹19 crore. Net worth = building at tax WDV 3 + land at cost 2 + current assets 8 − liabilities 6 = ₹7 crore. Gain = ₹12 crore. ₹11 crore uses ₹18 crore; ₹6 crore uses book and revalued figures; ₹10 crore uses the book value of the building.",
+  "sc": "Net worth: depreciable assets at tax WDV, others at book value without revaluation."
+ },
+ {
+  "t": "Stamp duty value",
+  "l": "E",
+  "q": "A building is sold for ₹80,00,000; its stamp duty value is ₹87,00,000. The full value of consideration under section 78 is:",
+  "o": [
+   "₹87,00,000",
+   "₹80,00,000",
+   "₹83,50,000",
+   "₹88,00,000"
+  ],
+  "a": 1,
+  "m": "The stamp duty value replaces the consideration only if it exceeds 110% of the consideration (₹88,00,000). ₹87,00,000 is within the tolerance, so ₹80,00,000 stands."
+ },
+ {
+  "t": "Buy-back",
+  "l": "M",
+  "q": "A resident non-promoter tenders shares in a buy-back on 1 June 2026. Under the Finance Act, 2026, the consideration received is:",
+  "o": [
+   "Taxed in full as dividend at slab rates, with the cost becoming a capital loss",
+   "Exempt, because the company pays additional tax on distributed income",
+   "Taxed as capital gains in the shareholder's hands",
+   "Taxed as income from other sources at 30%"
+  ],
+  "a": 2,
+  "m": "From 1 April 2026 the Finance Act, 2026 treats buy-back consideration as capital gains for the shareholder (promoters pay an additional tax). The dividend treatment applied only from 1 October 2024 to 31 March 2026; the company-level buy-back tax applied before that.",
+  "tr": "Using the 2024 dividend rule for a buy-back in tax year 2026-27."
+ },
+ {
+  "t": "Section 82 exemption",
+  "l": "H",
+  "q": "Imran, a resident, makes a long-term gain of ₹14 crore on the sale of a residential house and buys a new house in India for ₹12 crore within the time allowed. His taxable long-term capital gain is:",
+  "o": [
+   "₹2 crore",
+   "Nil",
+   "₹14 crore",
+   "₹4 crore"
+  ],
+  "a": 3,
+  "m": "Section 82 exempts the lower of the gain and the cost of the new house, but the exemption is capped at ₹10 crore. Exemption ₹10 crore; taxable ₹4 crore. ₹2 crore ignores the cap.",
+  "tr": "Ignoring the ₹10 crore cap."
+ },
+ {
+  "t": "Interest limitation",
+  "l": "M",
+  "q": "Damodar Steel Ltd has EBITDA of ₹15 crore and total interest of ₹6 crore, of which ₹2 crore is paid to its foreign parent. The interest disallowed under section 177 is:",
+  "o": [
+   "₹1.5 crore",
+   "₹2 crore",
+   "₹4.5 crore",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "30% of EBITDA = ₹4.5 crore. Excess interest = lower of (₹6 crore − ₹4.5 crore = ₹1.5 crore) and interest to AEs ₹2 crore = ₹1.5 crore, carried forward for 8 tax years. ₹2 crore takes the AE interest without comparing.",
+  "sc": "Disallowance = lower of (total interest − 30% EBITDA) and AE interest."
+ },
+ {
+  "t": "Virtual digital assets",
+  "l": "E",
+  "q": "In tax year 2026-27 Neel gains ₹3,00,000 on one virtual digital asset and loses ₹1,00,000 on another. The loss:",
+  "o": [
+   "Is set off against the gain, leaving ₹2,00,000 taxable",
+   "Can be neither set off nor carried forward",
+   "Is carried forward for 8 years against VDA gains",
+   "Is set off against business income"
+  ],
+  "a": 1,
+  "m": "Under section 194 no loss from the transfer of a VDA can be set off against any income, including another VDA's gain, and it cannot be carried forward. Tax is on ₹3,00,000 at 30%."
+ },
+ {
+  "t": "Change in shareholding",
+  "l": "M",
+  "q": "A closely held company had a business loss and unabsorbed depreciation in 2024-25, when its promoters held 70% of the voting power. On 31 March 2027 the same persons hold 49%. In tax year 2026-27:",
+  "o": [
+   "Both can be set off",
+   "Neither can be set off",
+   "The business loss cannot be set off, but the unabsorbed depreciation can",
+   "The business loss can be set off up to 49% of its amount"
+  ],
+  "a": 2,
+  "m": "Section 119 requires at least 51% of the voting power to be held by the same persons on the last day of both years; it does not apply to unabsorbed depreciation. There is no proportionate set off.",
+  "tr": "Applying section 119 to unabsorbed depreciation."
+ },
+ {
+  "t": "Additional employee cost",
+  "l": "M",
+  "q": "Hemal Chemicals Ltd (audited; not in apparel, footwear or leather) hires 20 employees on 1 May 2026 at ₹24,000 a month and 5 more on 1 October 2026 at ₹24,000 a month, all paid through bank. The deduction under section 146 for tax year 2026-27 is:",
+  "o": [
+   "₹18,00,000",
+   "₹52,80,000",
+   "₹10,56,000",
+   "₹15,84,000"
+  ],
+  "a": 3,
+  "m": "The 20 employees work 335 days (at least 240): cost = 20 × ₹24,000 × 11 = ₹52,80,000; deduction 30% = ₹15,84,000. The 5 who joined in October work 182 days, below 240, so they are not counted this year (they may qualify next year). ₹18,00,000 includes them.",
+  "tr": "Counting employees who work fewer than 240 days (150 only for apparel, footwear and leather)."
+ },
+ {
+  "t": "Inter-corporate dividends",
+  "l": "E",
+  "q": "A domestic company receives dividends of ₹20,00,000 from another domestic company and distributes ₹25,00,000 one month before its return due date. Its deduction under section 148 is:",
+  "o": [
+   "₹20,00,000",
+   "₹25,00,000",
+   "₹5,00,000",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "The deduction is the dividend received, limited to the dividend distributed by the specified date: lower of ₹20,00,000 and ₹25,00,000."
+ },
+ {
+  "t": "Partners' remuneration",
+  "l": "M",
+  "q": "A firm's book profit for tax year 2026-27 is ₹4,00,000 and its deed authorises remuneration of ₹4,50,000 to working partners. The remuneration allowable is:",
+  "o": [
+   "₹3,00,000",
+   "₹3,60,000",
+   "₹2,40,000",
+   "₹4,00,000"
+  ],
+  "a": 1,
+  "m": "On the first ₹6,00,000 of book profit the limit is the higher of ₹3,00,000 and 90% of book profit: 90% × ₹4,00,000 = ₹3,60,000. ₹3,00,000 forgets to take the higher; ₹2,40,000 uses 60%."
+ },
+ {
+  "t": "MAT after Finance Act 2026",
+  "l": "M",
+  "q": "Which statement about MAT for tax year 2026-27 is correct?",
+  "o": [
+   "MAT is 15% of book profit and the excess over normal tax is carried forward as credit for 15 years",
+   "MAT applies to companies that opt for section 200 at 14%",
+   "MAT is 14% of book profit and is a final tax for a company in the old regime, with no new MAT credit",
+   "MAT is 14% of book profit and the excess is credited for 10 years"
+  ],
+  "a": 2,
+  "m": "Finance Act 2026 reduced the MAT rate under section 206 from 15% to 14%, made MAT a final tax in the old regime and stopped new credit; old credit can be set off only after moving to section 200, up to 25% of the tax liability. Section 200 companies are outside MAT.",
+  "tr": "Writing MAT credit for an old-regime company from tax year 2026-27."
+ },
+ {
+  "t": "MAT computation",
+  "l": "H",
+  "q": "Kalinga Cement Ltd (old regime) has book profit of ₹12 crore and normal tax far below MAT for tax year 2026-27. Its MAT liability including surcharge and cess is:",
+  "o": [
+   "₹2,09,66,400",
+   "₹1,86,95,040",
+   "₹1,74,72,000",
+   "₹1,95,68,640"
+  ],
+  "a": 3,
+  "m": "MAT = 14% × ₹12 crore = ₹1,68,00,000; surcharge 12% (book profit, deemed total income, above ₹10 crore) = ₹20,16,000; cess 4% on ₹1,88,16,000 = ₹7,52,640; total ₹1,95,68,640. ₹2,09,66,400 uses 15%; ₹1,86,95,040 uses 7% surcharge; ₹1,74,72,000 omits surcharge.",
+  "tr": "Old MAT rate of 15% or wrong surcharge slab."
+ },
+ {
+  "t": "AMT",
+  "l": "E",
+  "q": "AMT under section 206(2) does not apply to an individual whose adjusted total income does not exceed:",
+  "o": [
+   "₹20 lakh",
+   "₹50 lakh",
+   "₹10 lakh",
+   "₹1 crore"
+  ],
+  "a": 0,
+  "m": "Section 206(2) excludes an individual, HUF, AOP, BOI or artificial juridical person whose adjusted total income does not exceed ₹20 lakh, as well as persons in section 202."
+ },
+ {
+  "t": "Trusts: 85% rule",
+  "l": "M",
+  "q": "A registered NPO has regular income of ₹80,00,000. It applies ₹60,00,000 to its objects and validly accumulates ₹5,00,000 under section 342. Its taxable regular income is:",
+  "o": [
+   "₹15,00,000",
+   "₹3,00,000",
+   "₹20,00,000",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "Section 336(b): taxable regular income = 85% of regular income (₹68,00,000) minus amount applied or accumulated (₹65,00,000) = ₹3,00,000. ₹15,00,000 is income minus application and accumulation; 'Nil' would need application plus accumulation of at least ₹68,00,000.",
+  "sc": "Shortfall = 85% of regular income − (applied + accumulated)."
+ },
+ {
+  "t": "Anonymous donations",
+  "l": "H",
+  "q": "A registered educational NPO (not religious) receives total donations of ₹15,00,000, of which ₹2,50,000 are anonymous. Its tax on anonymous donations (at 30% plus cess) is:",
+  "o": [
+   "₹78,000",
+   "₹45,000",
+   "₹46,800",
+   "₹31,200"
+  ],
+  "a": 2,
+  "m": "Threshold = higher of ₹1,00,000 and 5% × ₹15,00,000 (₹75,000) = ₹1,00,000. Specified income under section 337 = ₹1,50,000; tax 30% = ₹45,000; cess ₹1,800; total ₹46,800. ₹78,000 taxes the whole ₹2,50,000; ₹45,000 omits cess.",
+  "tr": "Taking 5% of donations when ₹1,00,000 is higher."
+ },
+ {
+  "t": "GAAR threshold",
+  "l": "E",
+  "q": "GAAR cannot be invoked if the tax benefit in the relevant tax year does not exceed ₹3 crore. The ₹3 crore is measured as:",
+  "o": [
+   "The tax benefit to the assessee alone",
+   "The tax benefit to the non-resident party alone",
+   "The tax benefit over the life of the arrangement",
+   "The aggregate tax benefit to all the parties to the arrangement"
+  ],
+  "a": 3,
+  "m": "The threshold in the rules (rule 128, formerly rule 10U) refers to the aggregate tax benefit arising to all parties to the arrangement in the relevant tax year."
+ },
+ {
+  "t": "Associated enterprise",
+  "l": "M",
+  "q": "Foreign company F has lent ₹55 crore to Indian company I, whose total assets have a book value of ₹100 crore. F holds no shares in I. Are they associated enterprises?",
+  "o": [
+   "Yes, because the loan is at least 51% of the book value of I's total assets",
+   "No, because F holds no voting power in I",
+   "No, because the loan must be at least 75% of total assets",
+   "Yes, but only if F also guarantees 10% of I's borrowings"
+  ],
+  "a": 0,
+  "m": "Under section 162 (old 92A) an enterprise that advances a loan of 51% or more of the book value of the borrower's total assets is a deemed associated enterprise; no shareholding is needed."
+ },
+ {
+  "t": "TDS: contractors",
+  "l": "M",
+  "q": "A company pays an individual contractor three bills of ₹20,000, ₹25,000 and ₹70,000 in tax year 2026-27. The total tax to be deducted is:",
+  "o": [
+   "₹700",
+   "₹1,150",
+   "₹2,300",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "The ₹70,000 bill crosses ₹30,000 and the aggregate ₹1,15,000 crosses ₹1,00,000, so tax is deducted on the whole aggregate at 1% (individual payee): ₹1,150. ₹700 deducts only on the large bill; ₹2,300 uses the 2% rate for non-individual payees.",
+  "tr": "Deducting only on the bill that crosses the limit."
+ },
+ {
+  "t": "TDS: non-residents",
+  "l": "M",
+  "q": "An Indian company pays royalty of ₹80,00,000 to a foreign company (no PE in India) resident in a treaty country whose treaty rate is 15%. The payee furnishes its TRC and the prescribed details. Tax to be deducted is:",
+  "o": [
+   "₹16,64,000",
+   "₹12,48,000",
+   "₹12,00,000",
+   "₹16,00,000"
+  ],
+  "a": 2,
+  "m": "The treaty rate (15%) is lower than the Act's rate (20% plus cess = 20.8%, ₹16,64,000), so tax is deducted at 15% = ₹12,00,000, with no surcharge or cess added to a treaty rate. ₹12,48,000 wrongly adds cess.",
+  "sc": "No surcharge or cess on a treaty rate."
+ },
+ {
+  "t": "TCS",
+  "l": "E",
+  "q": "From 1 April 2026, TCS on the sale of an overseas tour programme package of ₹3,00,000 to an individual is:",
+  "o": [
+   "₹15,000",
+   "₹60,000",
+   "Nil",
+   "₹6,000"
+  ],
+  "a": 3,
+  "m": "Finance Act 2026 reduced TCS on overseas tour packages to 2% and removed the threshold: 2% × ₹3,00,000 = ₹6,000. ₹15,000 uses the earlier 5% rate."
+ },
+ {
+  "t": "Reassessment time limit",
+  "l": "H",
+  "q": "For tax year 2026-27, where the escaped income is ₹40 lakh, the last date for issuing a notice under section 280 is:",
+  "o": [
+   "30 June 2031",
+   "31 March 2030",
+   "30 June 2033",
+   "31 March 2031"
+  ],
+  "a": 0,
+  "m": "Section 282(1): no notice after 4 years and 3 months from the end of the tax year (31 March 2027) unless the escaped income is ₹50 lakh or more. ₹40 lakh is below ₹50 lakh, so the limit is 30 June 2031. 30 June 2033 applies only at ₹50 lakh or more; 31 March 2031 is the limit for the show-cause notice under section 281.",
+  "tr": "Counting from the old assessment year or confusing the section 281 limit."
+ },
+ {
+  "t": "Return due date",
+  "l": "E",
+  "q": "A trader whose accounts are not required to be audited must file the return for tax year 2026-27 by:",
+  "o": [
+   "31 July 2027",
+   "31 August 2027",
+   "31 October 2027",
+   "30 November 2027"
+  ],
+  "a": 1,
+  "m": "Finance Act 2026 moved the due date under section 263(1) for business or professional income not requiring audit (and partners of such firms) from 31 July to 31 August."
+ },
+ {
+  "t": "Dispute Resolution Panel",
+  "l": "H",
+  "q": "A draft order is forwarded to a foreign company on 5 August 2030 and it files objections in time. The DRP must issue its directions by:",
+  "o": [
+   "5 May 2031",
+   "30 April 2031",
+   "31 May 2031",
+   "31 August 2031"
+  ],
+  "a": 2,
+  "m": "Section 275: no direction can be issued after nine months from the end of the month in which the draft order was forwarded. End of August 2030 plus nine months = 31 May 2031. 5 May 2031 counts nine months from the date itself."
+ },
+ {
+  "t": "Penalty for misreporting",
+  "l": "M",
+  "q": "An individual (30% slab, no surcharge) failed to record receipts of ₹10,00,000 in his books, and the addition is made in assessment. Taking tax with cess, the penalty under section 439 is:",
+  "o": [
+   "₹1,56,000",
+   "₹3,12,000",
+   "₹20,00,000",
+   "₹6,24,000"
+  ],
+  "a": 3,
+  "m": "Failure to record receipts is misreporting: penalty 200% of tax on the misreported income. Tax = 31.2% × ₹10,00,000 = ₹3,12,000; penalty ₹6,24,000. ₹1,56,000 applies the 50% under-reporting rate; ₹20,00,000 applies 200% to income instead of tax.",
+  "tr": "Computing penalty on income rather than on tax."
+ },
+ {
+  "t": "Unexplained income",
+  "l": "M",
+  "q": "From tax year 2026-27, unexplained cash credits taxable under sections 102 and 195 are taxed at:",
+  "o": [
+   "30% (plus surcharge and cess as provided)",
+   "60% (plus surcharge and cess)",
+   "Slab rates",
+   "30%, after allowing set off of current-year losses"
+  ],
+  "a": 0,
+  "m": "Finance Act 2026 cut the rate under section 195 from 60% to 30% and folded the separate penalty into section 439(11); no deduction or set off is allowed against such income.",
+  "tr": "Using the old 60% rate."
+ },
+ {
+  "t": "Tax audit",
+  "l": "M",
+  "q": "A trader has turnover of ₹6 crore; cash receipts are 2% and cash payments 7% of the totals. For tax year 2026-27:",
+  "o": [
+   "No audit is needed, because cash receipts are within 5% and turnover is below ₹10 crore",
+   "A tax audit is required, because the cash payments test fails and the limit is ₹1 crore",
+   "No audit is needed, because turnover is below ₹10 crore",
+   "An audit is required only if profit is below 8%"
+  ],
+  "a": 1,
+  "m": "The ₹10 crore limit in section 63 applies only if both cash receipts and cash payments are within 5%. Cash payments are 7%, so the limit is ₹1 crore, which is exceeded.",
+  "tr": "Checking only the cash receipts test."
+ },
+ {
+  "t": "Non-resident presumptive income",
+  "l": "M",
+  "q": "A non-resident operating cruise ships (meeting the prescribed conditions) has passenger receipts of ₹50 crore covered by section 61. Its deemed profit is:",
+  "o": [
+   "₹3.75 crore",
+   "₹2.5 crore",
+   "₹10 crore",
+   "₹5 crore"
+  ],
+  "a": 2,
+  "m": "Section 61 deems 20% of the passenger carriage receipts of cruise ships to be profit: ₹10 crore. 7.5% is for other ships, 5% for aircraft and 10% for oil services and turnkey projects."
+ },
+ {
+  "t": "Section 207",
+  "l": "H",
+  "q": "Rhein AG, a foreign company with no PE in India, receives royalty of ₹2 crore from an Indian company under an agreement in line with industrial policy and spends ₹30 lakh to earn it. No treaty applies. Its tax on the royalty, including surcharge and cess, is:",
+  "o": [
+   "₹36,06,720",
+   "₹41,60,000",
+   "₹74,25,600",
+   "₹42,43,200"
+  ],
+  "a": 3,
+  "m": "Section 207 taxes royalty at 20% on the gross amount, with no deduction for expenses: ₹40,00,000; surcharge 2% (income above ₹1 crore) = ₹80,000; cess 4% = ₹1,63,200; total ₹42,43,200. ₹36,06,720 deducts expenses; ₹41,60,000 omits surcharge; ₹74,25,600 uses the 35% company rate.",
+  "sc": "Section 207 income is taxed gross."
+ },
+ {
+  "t": "Unilateral relief",
+  "l": "H",
+  "q": "A resident earns ₹6,00,000 in a country with which India has no treaty. His Indian rate of tax is 20% and the foreign rate is 25%. Relief under section 160 is:",
+  "o": [
+   "₹1,20,000",
+   "₹1,50,000",
+   "₹30,000",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "Relief = doubly taxed income × lower of the Indian rate and the foreign rate = ₹6,00,000 × 20% = ₹1,20,000. ₹1,50,000 uses the higher foreign rate; ₹30,000 uses the difference in rates."
+ },
+ {
+  "t": "Advance rulings",
+  "l": "M",
+  "q": "Which of these applications will the Board for Advance Rulings not admit?",
+  "o": [
+   "A resident's question on TDS on a payment to a non-resident",
+   "A non-resident's question on the fair market value of land it proposes to sell in India",
+   "A non-resident's question on its tax liability on a proposed transaction with a resident",
+   "A question whether a proposed arrangement is an impermissible avoidance arrangement"
+  ],
+  "a": 1,
+  "m": "An application is barred where it involves determining the fair market value of any property, among other bars (pending question; prima facie tax avoidance). The other three are typical admissible questions, the last under the GAAR category."
+ },
+ {
+  "t": "Arm's length range",
+  "l": "H",
+  "q": "Ten comparable margins, in ascending order, are 4%, 5%, 6%, 7%, 8%, 9%, 10%, 11%, 12% and 18%. The assessee's margin is 6% and TNMM is the most appropriate method. The arm's length margin is:",
+  "o": [
+   "9%",
+   "7%",
+   "8.5%",
+   "6%"
+  ],
+  "a": 2,
+  "m": "Six or more entries, so the 35th to 65th percentile range applies: 10 × 0.35 = 3.5 → 4th value 7%; 10 × 0.65 = 6.5 → 7th value 10%. 6% is outside 7% to 10%, so the median is used: 10 × 0.5 = 5 (whole) → average of 5th and 6th = 8.5%. 9% is the arithmetic mean, used only for fewer than six entries; 7% is the lower end of the range.",
+  "sc": "Outside the range: go to the median, not the nearer end.",
+  "tr": "Using the arithmetic mean when there are six or more comparables."
+ },
+ {
+  "t": "Secondary adjustment",
+  "l": "M",
+  "q": "An assessee makes a primary transfer pricing adjustment of ₹80 lakh in its own return for tax year 2026-27. Under section 170:",
+  "o": [
+   "The ₹80 lakh must be repatriated within the prescribed time or treated as an advance",
+   "Additional tax of 18% on ₹80 lakh is compulsory",
+   "The assessee must pay interest at 18% on ₹80 lakh",
+   "No secondary adjustment is required, because the primary adjustment is below ₹1 crore"
+  ],
+  "a": 3,
+  "m": "Section 170 applies only where the primary adjustment is ₹1 crore or more. Repatriation, the deemed advance and the optional 18% additional tax arise only above that threshold."
+ }
+]

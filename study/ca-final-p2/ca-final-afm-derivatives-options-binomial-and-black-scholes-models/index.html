@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*a2z-play*/(function(){try{var d=document.documentElement,q=/[?&]source=play/.test(location.search),s=sessionStorage,l=localStorage;if(q){s.setItem('a2zdev-play','1');l.setItem('a2zdev-play','1')}if(q||s.getItem('a2zdev-play')==='1'||document.referrer.indexOf('android-app://in.a2zprep.app')===0||(l.getItem('a2zdev-play')==='1'&&matchMedia('(display-mode: standalone)').matches)){d.classList.add('a2z-play');s.setItem('a2zdev-play','1');if(/^\/kids(\/|$)/.test(location.pathname))location.replace('/')}}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDD5PKQQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models</title>
+<meta name="description" content="CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models: free notes in CA Final Paper 2: Advanced Financial Management, Chapter Notes.">
+<link rel="canonical" href="https://www.a2zprep.in/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="A2Z Prep">
+<meta property="og:title" content="CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models">
+<meta property="og:description" content="CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models: free notes in CA Final Paper 2: Advanced Financial Management, Chapter Notes.">
+<meta property="og:url" content="https://www.a2zprep.in/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.a2zprep.in/assets/og/study.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=c4913a59">
+<script>try{if(localStorage.getItem('sb-wleshafrcrzdnwddxihe-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.a2zprep.in/"}, {"@type": "ListItem", "position": 2, "name": "Free study material", "item": "https://www.a2zprep.in/study-material/"}, {"@type": "ListItem", "position": 3, "name": "CA Final Paper 2: Advanced Financial Management, Chapter Notes", "item": "https://www.a2zprep.in/study/ca-final-p2/"}, {"@type": "ListItem", "position": 4, "name": "CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models", "item": "https://www.a2zprep.in/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5738682782440843" crossorigin="anonymous"></script><script type="application/ld+json" id="a2z-dates">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.a2zprep.in/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/", "dateModified": "2026-12-25"}</script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<nav class="main" aria-label="Main"><a href="/exams/" class="ng1"><span class="ni" aria-hidden="true">💼</span>Govt exams</a><a href="/admission-exams/" class="ng1"><span class="ni" aria-hidden="true">🎓</span><span class="nlg">Entrance</span><span class="nsm">Entrance</span></a><a href="/latest-jobs/" class="ng1"><span class="ni" aria-hidden="true">🔔</span>Latest jobs</a><a href="/exam-news/" class="ng1"><span class="ni" aria-hidden="true">📅</span>Latest exams</a><a href="/current-affairs/" class="ng1"><span class="ni" aria-hidden="true">📰</span>Current affairs</a><a href="/school/" class="ng2 ngs"><span class="ni" aria-hidden="true">📘</span>Class 6–12</a><a href="/kids/" class="ng2"><span class="ni" aria-hidden="true">🎈</span>Class 1–5</a><a href="/study-material/" class="ng3 ngs" aria-current=page><span class="ni" aria-hidden="true">📖</span>Free study material</a><a href="/practice/" class="ng3"><span class="ni" aria-hidden="true">✏️</span>Practice</a><a href="/mock-tests/" class="ng3"><span class="ni" aria-hidden="true">⏱️</span><span class="nlg">Mock tests</span><span class="nsm">Mock tests</span></a><a href="/previous-year-papers/" class="ng3"><span class="ni" aria-hidden="true">📄</span>Previous papers</a><a href="/tools/" class="ng3"><span class="ni" aria-hidden="true">🧰</span>Free tools</a></nav>
+<form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
+<a class="lswitch" href="/hi/" lang="hi" title="हिंदी में">हि</a><a class="acct" href="/login/" data-acct>Sign in</a></div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/study/ca-final-p2/">CA Final Paper 2: Advanced Financial Management, Chapter Notes</a></li><li aria-current="page">CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models</li></ol></nav>
+<main id="main">
+<section><div class="wrap reader" data-books='{&quot;ca-final&quot;: [&quot;CA Final (All Six Papers)&quot;, &quot;/study/ca-final-p2/ca-final-afm-derivatives-forwards-futures-and-hedging-with-index-futures/&quot;, &quot;CA Final AFM: Derivatives: Forwards, Futures and Hedging with Index Futures&quot;, &quot;/study/ca-final-p2/ca-final-afm-foreign-exchange-quotes-cross-rates-and-parity-conditions/&quot;, &quot;CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions&quot;, 36, 163]}'><aside class="rtoc"><details open><summary>CA Final Paper 2: Advanced Financial Management, Chapter Notes</summary><ol><li><a href="/study/ca-final-p2/ca-final-afm-pattern-weightage-and-what-past-papers-ask-may-2027/">CA Final AFM: Pattern, Weightage and What Past Papers Ask (May 2027)</a></li><li><a href="/study/ca-final-p2/ca-final-afm-financial-policy-and-corporate-strategy/">CA Final AFM: Financial Policy and Corporate Strategy</a></li><li><a href="/study/ca-final-p2/ca-final-afm-risk-management-and-value-at-risk/">CA Final AFM: Risk Management and Value at Risk</a></li><li><a href="/study/ca-final-p2/ca-final-afm-advanced-capital-budgeting-inflation-risk-analysis-and-capital-rationing/">CA Final AFM: Advanced Capital Budgeting: Inflation, Risk Analysis and Capital Rationing</a></li><li><a href="/study/ca-final-p2/ca-final-afm-advanced-capital-budgeting-replacement-apv-and-real-options/">CA Final AFM: Advanced Capital Budgeting: Replacement, APV and Real Options</a></li><li><a href="/study/ca-final-p2/ca-final-afm-security-analysis-fundamental-technical-and-market-efficiency/">CA Final AFM: Security Analysis: Fundamental, Technical and Market Efficiency</a></li><li><a href="/study/ca-final-p2/ca-final-afm-security-valuation-equity-preference-shares-and-money-market-instruments/">CA Final AFM: Security Valuation: Equity, Preference Shares and Money Market Instruments</a></li><li><a href="/study/ca-final-p2/ca-final-afm-security-valuation-bonds-yields-duration-and-convexity/">CA Final AFM: Security Valuation: Bonds, Yields, Duration and Convexity</a></li><li><a href="/study/ca-final-p2/ca-final-afm-portfolio-management-risk-return-markowitz-and-rebalancing/">CA Final AFM: Portfolio Management: Risk, Return, Markowitz and Rebalancing</a></li><li><a href="/study/ca-final-p2/ca-final-afm-portfolio-management-capm-apt-sharpe-optimal-portfolio-and-performance/">CA Final AFM: Portfolio Management: CAPM, APT, Sharpe Optimal Portfolio and Performance</a></li><li><a href="/study/ca-final-p2/ca-final-afm-securitisation/">CA Final AFM: Securitisation</a></li><li><a href="/study/ca-final-p2/ca-final-afm-mutual-funds/">CA Final AFM: Mutual Funds</a></li><li><a href="/study/ca-final-p2/ca-final-afm-derivatives-forwards-futures-and-hedging-with-index-futures/">CA Final AFM: Derivatives: Forwards, Futures and Hedging with Index Futures</a></li><li><a href="/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/" aria-current="page">CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models</a></li><li><a href="/study/ca-final-p2/ca-final-afm-foreign-exchange-quotes-cross-rates-and-parity-conditions/">CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions</a></li><li><a href="/study/ca-final-p2/ca-final-afm-foreign-exchange-exposure-hedging-and-forward-contracts/">CA Final AFM: Foreign Exchange: Exposure, Hedging and Forward Contracts</a></li><li><a href="/study/ca-final-p2/ca-final-afm-international-financial-management/">CA Final AFM: International Financial Management</a></li><li><a href="/study/ca-final-p2/ca-final-afm-interest-rate-risk-management/">CA Final AFM: Interest Rate Risk Management</a></li><li><a href="/study/ca-final-p2/ca-final-afm-business-valuation/">CA Final AFM: Business Valuation</a></li><li><a href="/study/ca-final-p2/ca-final-afm-mergers-acquisitions-and-corporate-restructuring/">CA Final AFM: Mergers, Acquisitions and Corporate Restructuring</a></li><li><a href="/study/ca-final-p2/ca-final-afm-startup-finance/">CA Final AFM: Startup Finance</a></li><li><a href="/study/ca-final-p2/#ca-final-afm-revision-plan-for-may-2027">CA Final AFM: Revision Plan for May 2027</a></li></ol><p class="small"><a href="/study/ca-final-p2/">Chapter overview</a> · <a href="/study-material/#by-subject">All study material</a></p></details></aside><article class="prose"><p class="eyebrow"><a href="/study/ca-final-p2/">CA Final Paper 2: Advanced Financial Management, Chapter Notes</a> · topic 14 of 22</p><div class="bookbar" hidden></div><h1>CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models</h1><p class="updated">Last updated: <time datetime="2026-12-25">25 December 2026</time></p>
+<h3>Option basics</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call / put</td>
+<td>Right to buy / sell the underlying at the strike price (K)</td>
+</tr>
+<tr>
+<td>European / American</td>
+<td>Exercise only at expiry / any time up to expiry</td>
+</tr>
+<tr>
+<td>Moneyness (call)</td>
+<td>In the money if S &gt; K, at the money if S = K, out of the money if S &lt; K (the reverse for a put)</td>
+</tr>
+<tr>
+<td>Intrinsic value</td>
+<td>Call: max(S − K, 0); put: max(K − S, 0)</td>
+</tr>
+<tr>
+<td>Time value</td>
+<td>Option premium − intrinsic value</td>
+</tr>
+<tr>
+<td>Put–call parity (European, no dividend)</td>
+<td>C + K × e⁻ʳᵗ = P + S</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Factor rises</th>
+<th>Call value</th>
+<th>Put value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spot price</td>
+<td>Up</td>
+<td>Down</td>
+</tr>
+<tr>
+<td>Strike price</td>
+<td>Down</td>
+<td>Up</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>Up</td>
+<td>Up</td>
+</tr>
+<tr>
+<td>Time to expiry</td>
+<td>Up (American)</td>
+<td>Up (American)</td>
+</tr>
+<tr>
+<td>Risk-free rate</td>
+<td>Up</td>
+<td>Down</td>
+</tr>
+<tr>
+<td>Dividends expected</td>
+<td>Down</td>
+<td>Up</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Binomial model</h3>
+<p>Risk-neutral probability p = (R − d) ÷ (u − d), where R = 1 + r for the period (or eʳᵗ under continuous compounding), u and d are the up and down multipliers. Value at each node = [p × value up + (1 − p) × value down] ÷ R. For an American put, compare at each node the rolled-back value with the value of exercising now and take the higher. The <strong>hedge ratio (delta)</strong> = (Cᵤ − C_d) ÷ (Sᵤ − S_d): the shares to hold per call written for a riskless hedge.</p>
+<h3>Black–Scholes model (European, no dividends)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d₁</td>
+<td>[ln(S ÷ K) + (r + σ² ÷ 2) × t] ÷ (σ√t)</td>
+</tr>
+<tr>
+<td>d₂</td>
+<td>d₁ − σ√t</td>
+</tr>
+<tr>
+<td>Call</td>
+<td>C = S × N(d₁) − K × e⁻ʳᵗ × N(d₂)</td>
+</tr>
+<tr>
+<td>Put</td>
+<td>P = K × e⁻ʳᵗ × N(−d₂) − S × N(−d₁), or from put–call parity</td>
+</tr>
+<tr>
+<td>Assumptions</td>
+<td>Lognormal prices, constant σ and r, no dividends, no transaction costs or taxes, European exercise, continuous trading</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The Greeks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Greek</th>
+<th>Measures the change in option value for a change in</th>
+<th>Call</th>
+<th>Put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta</td>
+<td>Spot price</td>
+<td>N(d₁), between 0 and 1</td>
+<td>N(d₁) − 1, between −1 and 0</td>
+</tr>
+<tr>
+<td>Gamma</td>
+<td>Delta, for a change in spot</td>
+<td>Positive</td>
+<td>Positive</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td>Passage of time</td>
+<td>Usually negative</td>
+<td>Usually negative</td>
+</tr>
+<tr>
+<td>Vega</td>
+<td>Volatility</td>
+<td>Positive</td>
+<td>Positive</td>
+</tr>
+<tr>
+<td>Rho</td>
+<td>Interest rate</td>
+<td>Positive</td>
+<td>Negative</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Option strategies</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Construction</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protective put</td>
+<td>Long share + long put</td>
+<td>Bullish but wants a floor; insurance</td>
+</tr>
+<tr>
+<td>Covered call</td>
+<td>Long share + short call</td>
+<td>Neutral to mildly bullish; earns premium, caps upside</td>
+</tr>
+<tr>
+<td>Long straddle</td>
+<td>Long call + long put, same K</td>
+<td>Expects a big move either way</td>
+</tr>
+<tr>
+<td>Long strangle</td>
+<td>Long out-of-the-money call + put</td>
+<td>Big move, cheaper than a straddle</td>
+</tr>
+<tr>
+<td>Bull spread</td>
+<td>Long low-K call + short high-K call</td>
+<td>Moderately bullish, limited risk and reward</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Worked example 1: two-step binomial, European and American</h3>
+<p>A share trades at ₹100. In each of the next two periods it will rise by 20% or fall by 10%. The risk-free rate is 5% per period (discrete). Value a European call and put with strike ₹105 expiring after two periods, and an American put.</p>
+<p>p = (1.05 − 0.90) ÷ (1.20 − 0.90) = 0.5. Prices at the end: Sᵤᵤ = 144, Sᵤ_d = 108, S_dd = 81.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Call</th>
+<th>Put (European)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uu (144)</td>
+<td>39</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ud (108)</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>dd (81)</td>
+<td>0</td>
+<td>24</td>
+</tr>
+<tr>
+<td>u (120)</td>
+<td>(0.5 × 39 + 0.5 × 3) ÷ 1.05 = 20.0000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>d (90)</td>
+<td>(0.5 × 3 + 0.5 × 0) ÷ 1.05 = 1.4286</td>
+<td>(0.5 × 0 + 0.5 × 24) ÷ 1.05 = 11.4286</td>
+</tr>
+<tr>
+<td>Today</td>
+<td>(0.5 × 20 + 0.5 × 1.4286) ÷ 1.05 = <strong>10.2041</strong></td>
+<td>(0.5 × 0 + 0.5 × 11.4286) ÷ 1.05 = <strong>5.4422</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Check by put–call parity (discrete): C − P = 10.2041 − 5.4422 = 4.7619 = S − K ÷ 1.05² = 100 − 95.2381 ✓.</p>
+<p><strong>American put.</strong> At node d (S = 90), exercising gives 105 − 90 = ₹15, more than the rolled-back value of ₹11.4286, so the holder exercises early. Value today = (0.5 × 0 + 0.5 × 15) ÷ 1.05 = <strong>₹7.1429</strong> (immediate exercise today gives only ₹5). The early-exercise right is worth 7.1429 − 5.4422 = ₹1.70.</p>
+<h3>Worked example 2: Black–Scholes call and put</h3>
+<p>S = ₹240, K = ₹220, t = 1 year, r = 6% (continuous), σ = 30%. Use ln(240 ÷ 220) = 0.0870, N(0.64) = 0.7389, N(0.34) = 0.6331, e⁻⁰·⁰⁶ = 0.9418.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d₁</td>
+<td>[0.0870 + (0.06 + 0.045) × 1] ÷ (0.30 × 1) = 0.1920 ÷ 0.30</td>
+<td>0.64</td>
+</tr>
+<tr>
+<td>d₂</td>
+<td>0.64 − 0.30</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>PV of strike</td>
+<td>220 × 0.9418</td>
+<td>207.196</td>
+</tr>
+<tr>
+<td>Call</td>
+<td>240 × 0.7389 − 207.196 × 0.6331 = 177.336 − 131.176</td>
+<td><strong>₹46.16</strong></td>
+</tr>
+<tr>
+<td>Put (parity)</td>
+<td>46.16 − 240 + 207.196</td>
+<td><strong>₹13.36</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The call's delta is 0.7389: to hedge one written call, hold 0.7389 shares.</p>
+<h3>Worked example 3: probability-weighted value of a call</h3>
+<p>A share's price in one year is expected to be ₹80, ₹100, ₹120 or ₹140 with probabilities 0.2, 0.3, 0.3 and 0.2. A one-year call has a strike of ₹105. Discount at 10% a year.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Price</th>
+<th>Pay-off max(S − 105, 0)</th>
+<th>Probability</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80</td>
+<td>0</td>
+<td>0.2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0</td>
+<td>0.3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>120</td>
+<td>15</td>
+<td>0.3</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>140</td>
+<td>35</td>
+<td>0.2</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td></td>
+<td>11.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Value = 11.5 ÷ 1.10 = <strong>₹10.45</strong>. A common slip is to use the expected share price (₹110) and value the call at (110 − 105) ÷ 1.10 = ₹4.55; that ignores the asymmetry of the pay-off.</p>
+<h3>Worked example 4: protective put</h3>
+<p>An investor holds a share bought at ₹500 and buys a put with strike ₹480 for ₹15.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Price at expiry (₹)</th>
+<th>Gain on share</th>
+<th>Put pay-off</th>
+<th>Premium</th>
+<th>Net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>−100</td>
+<td>80</td>
+<td>−15</td>
+<td>−35</td>
+</tr>
+<tr>
+<td>480</td>
+<td>−20</td>
+<td>0</td>
+<td>−15</td>
+<td>−35</td>
+</tr>
+<tr>
+<td>520</td>
+<td>20</td>
+<td>0</td>
+<td>−15</td>
+<td>5</td>
+</tr>
+<tr>
+<td>600</td>
+<td>100</td>
+<td>0</td>
+<td>−15</td>
+<td>85</td>
+</tr>
+</tbody>
+</table></div>
+<p>Maximum loss is ₹35 (500 − 480 + 15), whatever the fall; break-even is ₹515; the upside is unlimited, less the ₹15 cost of the insurance.</p>
+<div class="admonition note">
+<p class="admonition-title">Common traps</p>
+<p>Discounting the binomial tree at the expected market return instead of the risk-free rate; using e⁻ʳᵗ in parity when the question uses discrete rates (stay consistent); forgetting to check early exercise for an American put; using N(d₂) for delta; valuing a call on the expected price instead of the expected pay-off.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Asked in past papers</p>
+<p>November 2026, Q2(b) (4 marks): probability-weighted call option valuation; Q4(c): protective put hedging, as one choice (Zeroinfy). May 2026, MCQ case: growth option valuation, with an ambiguity in the treatment of the spot price that PW's analysis pointed out.</p>
+</div>
+<nav class="pn" aria-label="Previous and next topic"><a class="pv" href="/study/ca-final-p2/ca-final-afm-derivatives-forwards-futures-and-hedging-with-index-futures/"><span>Previous</span>CA Final AFM: Derivatives: Forwards, Futures and Hedging with Index Futures</a><a class="nx" href="/study/ca-final-p2/ca-final-afm-foreign-exchange-quotes-cross-rates-and-parity-conditions/"><span>Next</span>CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions</a></nav></article></div></section><section><div class="wrap"><div data-share="CA Final AFM: Derivatives: Options, Binomial and Black–Scholes Models | CA Final Paper 2: Advanced Financial Management, Chapter Notes Study Material (free on A2Z Prep): https://www.a2zprep.in/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/" data-lead="Found this useful? Share it with a friend who is preparing too."></div></div></section><section><div class="wrap"><div class="panel morebox"><h2>Need more on this?</h2><p>Want more study material, a topic explained in more detail, or a correction on this page? Send us a request on Instagram. We read every request and aim to add the new content within 24 hours.</p><div class="btns"><a class="btn" href="/request/#from=/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/&amp;need=More%20study%20material%3A%20CA%20Final%20AFM%3A%20Derivatives%3A%20Options%2C%20Binomial%20and%20Black%E2%80%93Scho">Request more study material →</a><a class="btn ghost" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener">Message @a2zprep.in</a></div></div></div></section>
+</main>
+<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/#from=/study/ca-final-p2/ca-final-afm-derivatives-options-binomial-and-black-scholes-models/">Request it</a></div></aside>
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
+<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
+<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for SSC, Railway, Bank, UPSC, Teaching, Defence and State exams.</p>
+<p style="margin-top:12px"><a class="igbtn" href="https://www.instagram.com/a2zprep.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow @a2zprep.in</span></a></p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
+<div><h2>Govt exams</h2><ul><li><a href="/ssc-exams/">SSC exams</a></li><li><a href="/railway-exams/">Railways exams</a></li><li><a href="/bank-exams/">Banking exams</a></li><li><a href="/civil-services-exams/">Civil services exams</a></li><li><a href="/teaching-exams/">Teaching exams</a></li><li><a href="/defence-exams/">Defence exams</a></li><li><a href="/state-government-exams/">State government exams</a></li><li><a href="/exams/">All govt exams</a></li></ul></div>
+<div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
+<div><h2>Prepare</h2><ul><li><a href="/latest-jobs/">Latest jobs and results</a></li><li><a href="/exam-news/">Latest exams: calendar, admit cards, answer keys, results</a></li><li><a href="/current-affairs/">Current affairs</a></li><li><a href="/cut-off/">Previous cut-offs</a></li><li><a href="/exam-analysis/">Exam analysis</a></li><li><a href="/hi/" lang="hi">हिंदी में परीक्षा गाइड</a></li><li><a href="/ml/" lang="ml">കേരള PSC മലയാളം</a></li><li><a href="/school/">Class 6–12: maths and science</a></li><li><a href="/kids/">Class 1–5: maths and science games</a></li><li><a href="/study-material/">Free study material</a></li><li><a href="/syllabus/">Syllabus and exam pattern</a></li><li><a href="/practice/">Practice questions</a></li><li><a href="/previous-year-papers/">Previous year papers</a></li><li><a href="/model-papers/">Model papers with answers</a></li><li><a href="/mock-tests/">Free mock tests</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/request/">Request an exam</a></li><li><a href="/tools/photo-signature-resizer/">Photo and signature resizer</a></li><li><a href="/about/">About A2Z Prep</a></li></ul></div>
+</div>
+<div class="wrap" style="padding-bottom:24px"><p class="small" style="margin-bottom:8px"><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms and disclaimer</a> · <a href="/contact/">Contact</a> · <a href="/delete-account/">Delete account</a> · <a href="/about/">About</a></p><p class="small" style="margin-bottom:8px"><button type="button" class="resetbtn" data-reset title="Clears your saved progress on this device and reloads the latest version of the site">↻ Reset saved data and refresh</button></p><p class="muted small" style="margin-bottom:8px">© 2026 A2Z Prep. All questions, notes and guides are original. Please do not copy or republish them; share a link instead.</p><p class="muted small">A2Z Prep is an independent free resource, not affiliated with SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, any PSC or any government body. Exam details are summarised from official notifications and, where a page says so, from news reports, and can change; always confirm on the official website before applying. Practice questions are original, written to match previous-year patterns.</p></div>
+</footer>
+<script src="/assets/site.js?v=c4913a59" defer></script>
+<script>window.A2Z_AUTH={"url": "https://wleshafrcrzdnwddxihe.supabase.co", "key": "sb_publishable_AL_S7Tz-J3iNrLJxo0A_JA_vETpXgf_"};</script>
+<script src="/assets/auth.js" defer></script>
+</body>
+</html>

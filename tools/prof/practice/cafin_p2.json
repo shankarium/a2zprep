@@ -1,0 +1,533 @@
+[
+ {
+  "t": "Financial Policy and Corporate Strategy",
+  "l": "E",
+  "q": "Kaveri Mills Ltd. earns a return on equity of 16% and pays out 25% of its profit as dividend. Its debt-equity ratio, profit margin and asset turnover are expected to stay unchanged and it will not issue new shares. Its sustainable growth rate is:",
+  "o": [
+   "4.00%",
+   "16.00%",
+   "13.64%",
+   "12.00%"
+  ],
+  "a": 3,
+  "m": "SGR = ROE × retention ratio = 16% × (1 − 0.25) = 12%. 4% multiplies ROE by the payout instead of the retention ratio; 13.64% is the closing-equity form 0.12 ÷ 0.88, which applies only if the question measures ROE on closing equity.",
+  "sc": "SGR = ROE × b."
+ },
+ {
+  "t": "Risk Management",
+  "l": "M",
+  "q": "A treasury holds bonds worth ₹20 crore whose daily return has a standard deviation of 1.5%. Using z = 2.33 for 99% confidence, its 5-day Value at Risk at 99% is closest to:",
+  "o": [
+   "₹0.6990 crore",
+   "₹1.5630 crore",
+   "₹3.4950 crore",
+   "₹1.1069 crore"
+  ],
+  "a": 1,
+  "m": "1-day VaR = 2.33 × 1.5% × ₹20 crore = ₹0.6990 crore; 5-day VaR = 0.6990 × √5 = 0.6990 × 2.2361 = ₹1.5630 crore. ₹3.4950 crore multiplies by 5 instead of √5; ₹1.1069 crore uses the 95% value of 1.65.",
+  "tr": "Scaling VaR by t instead of √t."
+ },
+ {
+  "t": "Advanced Capital Budgeting Decisions",
+  "l": "E",
+  "q": "A project's real required return is 8% and expected inflation is 6% a year. The nominal discount rate to apply to its money cash flows is:",
+  "o": [
+   "14.00%",
+   "2.00%",
+   "1.89%",
+   "14.48%"
+  ],
+  "a": 3,
+  "m": "(1 + nominal) = (1 + real)(1 + inflation) = 1.08 × 1.06 = 1.1448, so the nominal rate is 14.48%. 14% simply adds the two rates and ignores the cross term; 1.89% and 2% confuse the direction of the adjustment."
+ },
+ {
+  "t": "Advanced Capital Budgeting Decisions",
+  "l": "M",
+  "q": "A project costs ₹16 lakh and is expected to generate ₹10 lakh in year 1 and ₹12 lakh in year 2. The certainty-equivalent coefficients are 0.9 for year 1 and 0.8 for year 2, and the risk-free rate is 6%. The NPV under the certainty-equivalent approach is closest to:",
+  "o": [
+   "₹1.03 lakh",
+   "₹4.11 lakh",
+   "₹1.16 lakh",
+   "₹0.12 lakh"
+  ],
+  "a": 0,
+  "m": "Certain cash flows: ₹9 lakh and ₹9.6 lakh. PV at 6% = 9 ÷ 1.06 + 9.6 ÷ 1.1236 = 8.4906 + 8.5440 = ₹17.0346 lakh; NPV = ₹1.03 lakh. ₹4.11 lakh ignores the coefficients; ₹1.16 lakh swaps the two coefficients; ₹0.12 lakh discounts the certain cash flows at a risky rate of 10%, double-counting risk.",
+  "tr": "Discounting certainty equivalents at a risk-adjusted rate."
+ },
+ {
+  "t": "Advanced Capital Budgeting Decisions",
+  "l": "H",
+  "q": "A project has a base-case NPV (all-equity) of −₹3 crore. It can be financed with permanent debt of ₹40 crore, on which interest tax shields are worth debt × tax rate. The tax rate is 25% and issue costs on the debt are ₹1.2 crore. There are no other financing effects. The adjusted present value is:",
+  "o": [
+   "₹5.8 crore",
+   "₹7.0 crore",
+   "−₹4.2 crore",
+   "₹10.0 crore"
+  ],
+  "a": 0,
+  "m": "PV of the tax shield on permanent debt = D × t = 40 × 25% = ₹10 crore. APV = −3 + 10 − 1.2 = ₹5.8 crore, so accept. ₹7.0 crore ignores the issue costs; ₹10.0 crore is the tax shield alone; −₹4.2 crore ignores the tax shield.",
+  "sc": "Permanent debt: PV of tax shield = D × t."
+ },
+ {
+  "t": "Security Analysis",
+  "l": "E",
+  "q": "A researcher wants to test whether a stock market is efficient in the weak form. Which of the following tests is appropriate?",
+  "o": [
+   "An event study of share prices around bonus issue announcements",
+   "A study of the profits earned by company insiders",
+   "A runs test on the sequence of daily price changes",
+   "A comparison of dividend yields across sectors"
+  ],
+  "a": 2,
+  "m": "Weak-form efficiency concerns past prices, so serial correlation tests, runs tests and filter rules apply. Event studies test the semi-strong form; insider profits test the strong form; dividend yields are not a test of efficiency."
+ },
+ {
+  "t": "Security Valuation",
+  "l": "E",
+  "q": "A bond of face value ₹1,000 carries an 8% annual coupon and trades at ₹960. Its current yield is:",
+  "o": [
+   "7.68%",
+   "8.00%",
+   "8.33%",
+   "4.00%"
+  ],
+  "a": 2,
+  "m": "Current yield = annual coupon ÷ market price = ₹80 ÷ ₹960 = 8.33%. 8% is the coupon rate on face value; 7.68% multiplies instead of dividing by the price ratio."
+ },
+ {
+  "t": "Security Valuation",
+  "l": "M",
+  "q": "Leela Paints Ltd. expects EPS of ₹12 next year and will pay out 40%. It earns 15% on retained earnings and its shareholders require 13%. Using the constant-growth model, the value of the share is:",
+  "o": [
+   "₹48.00",
+   "₹130.80",
+   "₹60.00",
+   "₹120.00"
+  ],
+  "a": 3,
+  "m": "g = b × r = 0.60 × 15% = 9%. D₁ = 40% × ₹12 = ₹4.80. P₀ = 4.80 ÷ (0.13 − 0.09) = ₹120. ₹130.80 grows next year's dividend once more; ₹48 and ₹60 come from using a wrong growth rate (3% and 5%).",
+  "tr": "Applying (1 + g) to a dividend that is already next year's."
+ },
+ {
+  "t": "Security Valuation",
+  "l": "M",
+  "q": "A bond priced at ₹1,050 has a Macaulay duration of 5.616 years and a yield to maturity of 8%. Using modified duration, its price if the yield rises by 0.50% is approximately:",
+  "o": [
+   "₹1,020.52",
+   "₹995.40",
+   "₹1,077.30",
+   "₹1,022.70"
+  ],
+  "a": 3,
+  "m": "Modified duration = 5.616 ÷ 1.08 = 5.2. %ΔP = −5.2 × 0.5% = −2.6%, so the new price ≈ 1,050 × 0.974 = ₹1,022.70. ₹1,020.52 uses Macaulay duration directly; ₹995.40 uses a 1% change; ₹1,077.30 has the sign wrong."
+ },
+ {
+  "t": "Security Valuation",
+  "l": "H",
+  "q": "The one-year spot rate is 6.5% and the two-year spot rate is 7.2%. The one-year forward rate for the second year is closest to:",
+  "o": [
+   "7.90%",
+   "6.85%",
+   "7.20%",
+   "8.65%"
+  ],
+  "a": 0,
+  "m": "(1 + f) = 1.072² ÷ 1.065 = 1.149184 ÷ 1.065 = 1.07905, so f ≈ 7.90%. 6.85% averages the two spot rates; 7.20% is the two-year spot rate itself.",
+  "sc": "Quick check: f ≈ 2 × 7.2% − 6.5% = 7.9%."
+ },
+ {
+  "t": "Portfolio Management",
+  "l": "E",
+  "q": "A portfolio is invested 40% in a stock with beta 1.5, 35% in a stock with beta 0.8 and 25% in Treasury bills. The portfolio beta is:",
+  "o": [
+   "1.15",
+   "0.88",
+   "1.17",
+   "0.77"
+  ],
+  "a": 1,
+  "m": "βp = 0.40 × 1.5 + 0.35 × 0.8 + 0.25 × 0 = 0.60 + 0.28 = 0.88. 1.15 is the simple average of the two stock betas; 1.17 ignores the T-bill weight and rescales the stocks to 100%."
+ },
+ {
+  "t": "Portfolio Management",
+  "l": "M",
+  "q": "The risk-free rate is 7% and the market return is 12%. Share K has a beta of 1.2 and analysts expect it to return 14%. Which statement is correct?",
+  "o": [
+   "K's required return is 13% and it is undervalued, with an alpha of +1%",
+   "K's required return is 14.4% and it is overvalued",
+   "K's required return is 15.4% and it should be sold",
+   "K lies on the security market line and is fairly priced"
+  ],
+  "a": 0,
+  "m": "Required return = 7% + 1.2 × (12% − 7%) = 13%. Expected 14% exceeds it, so alpha = +1%: K plots above the SML and is undervalued. 14.4% is 1.2 × 12%; 15.4% adds 1.2 × 7% to the market return."
+ },
+ {
+  "t": "Portfolio Management",
+  "l": "H",
+  "q": "Two assets are combined in equal proportions. Asset A has a standard deviation of 16% and asset B of 10%; the correlation between them is −0.2. The standard deviation of the portfolio is closest to:",
+  "o": [
+   "13.00%",
+   "9.43%",
+   "7.55%",
+   "8.54%"
+  ],
+  "a": 3,
+  "m": "σp² = 0.25 × 256 + 0.25 × 100 + 2 × 0.5 × 0.5 × (−0.2) × 16 × 10 = 64 + 25 − 16 = 73, so σp = 8.54%. 13% is the weighted average (correlation +1); 9.43% assumes zero correlation.",
+  "tr": "Dropping the covariance term or its negative sign."
+ },
+ {
+  "t": "Portfolio Management",
+  "l": "H",
+  "q": "Rf = 7% and the market return is 13%. Fund X returned 16% with σ 20% and β 1.25; Fund Y returned 14% with σ 14% and β 1.0. Which statement is correct?",
+  "o": [
+   "X ranks higher on all three measures: Sharpe, Treynor and Jensen",
+   "Y ranks higher on all three measures",
+   "Y ranks higher on the Sharpe ratio, while X ranks higher on the Treynor ratio and Jensen's alpha",
+   "X ranks higher on the Sharpe ratio, while Y ranks higher on Treynor and Jensen"
+  ],
+  "a": 2,
+  "m": "Sharpe: X = 9 ÷ 20 = 0.45, Y = 7 ÷ 14 = 0.50. Treynor: X = 9 ÷ 1.25 = 7.2, Y = 7 ÷ 1.0 = 7.0. Jensen: X = 16 − (7 + 1.25 × 6) = 1.5%, Y = 14 − (7 + 6) = 1.0%. So Y leads on total risk (Sharpe) but X leads on systematic risk measures."
+ },
+ {
+  "t": "Securitization",
+  "l": "M",
+  "q": "A pool of loans of ₹100 crore backs a senior tranche of ₹85 crore, a mezzanine tranche of ₹10 crore and a first-loss equity tranche of ₹5 crore. If losses on the pool are ₹12 crore, the mezzanine tranche loses:",
+  "o": [
+   "70% of its value",
+   "12% of its value",
+   "Nothing, because losses are shared in proportion",
+   "100% of its value"
+  ],
+  "a": 0,
+  "m": "Losses go first to the equity tranche (₹5 crore, wiped out), then to the mezzanine: ₹7 crore of ₹10 crore = 70%. The senior tranche is untouched. 12% assumes losses are shared pro rata, which is not how subordination works."
+ },
+ {
+  "t": "Mutual Funds",
+  "l": "E",
+  "q": "A scheme holds investments worth ₹250 crore at market value and cash of ₹5 crore, and has liabilities of ₹3 crore. There are 12 crore units outstanding. Its NAV per unit is:",
+  "o": [
+   "₹21.25",
+   "₹21.00",
+   "₹20.58",
+   "₹20.83"
+  ],
+  "a": 1,
+  "m": "NAV = (250 + 5 − 3) ÷ 12 = 252 ÷ 12 = ₹21.00. ₹21.25 leaves out the liabilities; ₹20.83 leaves out the cash and the liabilities (250 ÷ 12)."
+ },
+ {
+  "t": "Mutual Funds",
+  "l": "M",
+  "q": "An investor bought units at a NAV of ₹40. During the year the scheme distributed ₹2.40 a unit and the NAV at the year end is ₹41.60. There are no loads. The investor's return for the year is:",
+  "o": [
+   "4.00%",
+   "6.00%",
+   "9.62%",
+   "10.00%"
+  ],
+  "a": 3,
+  "m": "Return = (distribution + closing NAV − opening NAV) ÷ opening NAV = (2.40 + 41.60 − 40) ÷ 40 = 4.00 ÷ 40 = 10%. 4% ignores the distribution; 6% counts only the distribution; 9.62% divides by the closing NAV."
+ },
+ {
+  "t": "Mutual Funds",
+  "l": "M",
+  "q": "Which of the following statements about exchange traded funds (ETFs) and index funds is correct?",
+  "o": [
+   "An ETF can be bought or sold only at the end-of-day NAV directly from the AMC by all investors",
+   "A lower tracking error indicates that an index fund replicates its benchmark more closely",
+   "Side pocketing is used to give new investors the benefit of recoveries on defaulted securities",
+   "A direct plan has a higher expense ratio than a regular plan because the investor deals directly with the AMC"
+  ],
+  "a": 1,
+  "m": "Tracking error is the standard deviation of the difference between fund and index returns, so lower is better for an index fund. ETFs trade on the exchange through the day; side pocketing protects existing investors' claim on recoveries; direct plans have lower expense ratios because no distributor commission is paid."
+ },
+ {
+  "t": "Derivatives Analysis and Valuation",
+  "l": "M",
+  "q": "A share trades at ₹500. A one-year European call with a strike of ₹520 costs ₹40. The one-year risk-free rate is 5% (annual compounding). By put–call parity, the price of the one-year European put with the same strike is closest to:",
+  "o": [
+   "₹60.00",
+   "₹35.24",
+   "₹20.00",
+   "₹44.76"
+  ],
+  "a": 1,
+  "m": "P = C − S + K ÷ (1 + r) = 40 − 500 + 520 ÷ 1.05 = 40 − 500 + 495.24 = ₹35.24. ₹60 ignores discounting the strike.",
+  "sc": "C + PV(K) = P + S."
+ },
+ {
+  "t": "Derivatives Analysis and Valuation",
+  "l": "M",
+  "q": "A non-dividend-paying share trades at ₹2,000 and the risk-free rate is 10% a year with continuous compounding. Using e^0.025 = 1.0253, the fair price of a 3-month futures contract is:",
+  "o": [
+   "₹2,200.00",
+   "₹2,050.00",
+   "₹2,050.60",
+   "₹2,000.00"
+  ],
+  "a": 2,
+  "m": "F = S × e^(rt) = 2,000 × e^(0.10 × 0.25) = 2,000 × 1.0253 = ₹2,050.60. ₹2,050 uses simple interest for the quarter; ₹2,200 applies a full year's interest."
+ },
+ {
+  "t": "Derivatives Analysis and Valuation",
+  "l": "M",
+  "q": "A fund holds equities worth ₹6 crore with a beta of 1.25. It wants to hedge the portfolio completely using index futures quoted at 25,000 with a contract multiplier of 50. It should:",
+  "o": [
+   "Sell 60 contracts",
+   "Buy 60 contracts",
+   "Sell 48 contracts",
+   "Sell 75 contracts"
+  ],
+  "a": 0,
+  "m": "Contracts = β × V ÷ (F × multiplier) = 1.25 × 6,00,00,000 ÷ (25,000 × 50) = 7,50,00,000 ÷ 12,50,000 = 60, sold to hedge a long portfolio. 48 contracts ignores beta."
+ },
+ {
+  "t": "Derivatives Analysis and Valuation",
+  "l": "H",
+  "q": "A share trades at ₹200. In one period it will rise to ₹250 or fall to ₹160. The risk-free rate is 6% for the period (discrete). Using the binomial model, the value of a one-period European call with a strike of ₹210 is closest to:",
+  "o": [
+   "₹18.87",
+   "₹23.11",
+   "₹40.00",
+   "₹21.80"
+  ],
+  "a": 3,
+  "m": "u = 1.25, d = 0.80. p = (1.06 − 0.80) ÷ (1.25 − 0.80) = 0.5778. Pay-offs: 40 up, 0 down. C = 0.5778 × 40 ÷ 1.06 = ₹21.80. ₹18.87 wrongly assumes p = 0.5; ₹23.11 forgets to discount."
+ },
+ {
+  "t": "Foreign Exchange Exposure and Risk Management",
+  "l": "E",
+  "q": "A bank quotes USD/INR 88.10/88.25. An importer who needs to buy US dollars from the bank will pay:",
+  "o": [
+   "₹88.25 per USD",
+   "₹88.10 per USD",
+   "₹88.175 per USD",
+   "₹88.40 per USD"
+  ],
+  "a": 0,
+  "m": "The bank sells dollars at its ask (offer) rate, ₹88.25. The bid of ₹88.10 is the rate at which the bank buys dollars, for example from an exporter; the mid-rate is not a dealing rate."
+ },
+ {
+  "t": "Foreign Exchange Exposure and Risk Management",
+  "l": "M",
+  "q": "Spot EUR/INR is ₹102.00. Interest rates are 8% a year in India and 3% a year in the euro area. By interest rate parity, the 3-month forward rate is closest to:",
+  "o": [
+   "₹106.95",
+   "₹104.04",
+   "₹100.75",
+   "₹103.27"
+  ],
+  "a": 3,
+  "m": "F = 102 × (1 + 0.08 × 3/12) ÷ (1 + 0.03 × 3/12) = 102 × 1.02 ÷ 1.0075 = ₹103.27 (103.2655). ₹106.95 uses annual rates for 3 months; ₹104.04 applies the Indian rate and ignores the euro rate (102 × 1.02).",
+  "tr": "Using annual interest rates for a 3-month forward."
+ },
+ {
+  "t": "Foreign Exchange Exposure and Risk Management",
+  "l": "M",
+  "q": "USD/INR spot is ₹88.00 and the 3-month forward is ₹88.66. The annualised forward premium on the dollar is:",
+  "o": [
+   "0.75%",
+   "3.00%",
+   "0.66%",
+   "2.25%"
+  ],
+  "a": 1,
+  "m": "Annualised premium = (88.66 − 88.00) ÷ 88.00 × 12 ÷ 3 × 100 = 0.75% × 4 = 3.00%. 0.75% is the premium for the quarter, not annualised."
+ },
+ {
+  "t": "Foreign Exchange Exposure and Risk Management",
+  "l": "H",
+  "q": "An exporter will receive USD 1,00,000 in 6 months. It can borrow dollars at 6% a year, convert at a spot bid of ₹88.00 and invest rupees at 8% a year. Using a money market hedge, the rupee amount it will have in 6 months is closest to:",
+  "o": [
+   "₹88,00,000",
+   "₹91,52,000",
+   "₹85,43,689",
+   "₹88,85,437"
+  ],
+  "a": 3,
+  "m": "Borrow USD 1,00,000 ÷ 1.03 = USD 97,087.38 now, so that the receivable repays the loan. Convert at ₹88: ₹85,43,689. Invest at 4% for 6 months: ₹88,85,437. ₹85,43,689 is the amount today, before interest; ₹91,52,000 invests ₹88 lakh at 4% without first borrowing the present value."
+ },
+ {
+  "t": "International Financial Management",
+  "l": "E",
+  "q": "An Indian NBFC issues bonds in London denominated in Indian rupees, so that the investors bear the exchange risk. These bonds are known as:",
+  "o": [
+   "Global Depository Receipts",
+   "Samurai bonds",
+   "Masala bonds",
+   "Yankee bonds"
+  ],
+  "a": 2,
+  "m": "Masala bonds are rupee-denominated bonds issued outside India. Samurai bonds are yen bonds issued in Japan by foreign issuers; Yankee bonds are dollar bonds issued in the US by foreign issuers; GDRs represent shares, not debt."
+ },
+ {
+  "t": "International Financial Management",
+  "l": "M",
+  "q": "An Indian company requires 13% in rupees. Expected inflation is 6% in India and 2% in the US, and parity conditions hold. The equivalent US dollar discount rate for the foreign currency approach to valuing a US project is closest to:",
+  "o": [
+   "9.00%",
+   "8.74%",
+   "17.43%",
+   "13.00%"
+  ],
+  "a": 1,
+  "m": "k(USD) = (1.13 × 1.02 ÷ 1.06) − 1 = 1.087358 − 1 = 8.74%. 9% simply deducts the 4% inflation gap; 17.43% adjusts in the wrong direction; 13% ignores the currency difference."
+ },
+ {
+  "t": "International Financial Management",
+  "l": "M",
+  "q": "Within a group, subsidiary A owes B USD 8 million, B owes C USD 6 million and C owes A USD 4 million. Under multilateral netting, the total amount that actually needs to be transferred is:",
+  "o": [
+   "USD 18 million",
+   "USD 2 million",
+   "USD 4 million",
+   "USD 6 million"
+  ],
+  "a": 2,
+  "m": "Net positions: A receives 4 and pays 8 (net pays 4); B receives 8 and pays 6 (net receives 2); C receives 6 and pays 4 (net receives 2). A pays USD 2 million each to B and C: USD 4 million in all, against gross flows of USD 18 million."
+ },
+ {
+  "t": "Interest Rate Risk Management",
+  "l": "H",
+  "q": "A company bought a 3 × 6 FRA at 7.5% on a notional of ₹20 crore. At settlement the 3-month reference rate is 7.0%. Using a period of 0.25 year, the settlement is:",
+  "o": [
+   "The company pays ₹2,45,700",
+   "The company pays ₹2,50,000",
+   "The company receives ₹2,45,700",
+   "The company receives ₹2,50,000"
+  ],
+  "a": 0,
+  "m": "Settlement = (7.0% − 7.5%) × ₹20 crore × 0.25 ÷ (1 + 0.07 × 0.25) = −₹2,50,000 ÷ 1.0175 = −₹2,45,700: the buyer pays because the reference rate is below the FRA rate. ₹2,50,000 is the undiscounted amount.",
+  "tr": "Forgetting to discount the FRA settlement to the start of the period."
+ },
+ {
+  "t": "Interest Rate Risk Management",
+  "l": "M",
+  "q": "Company P can borrow at a fixed 7.6% or at MIBOR + 0.3%; Company Q at a fixed 8.8% or at MIBOR + 0.8%. If they enter an interest rate swap directly and share the gain equally, each company saves:",
+  "o": [
+   "0.35% a year",
+   "0.70% a year",
+   "0.60% a year",
+   "0.25% a year"
+  ],
+  "a": 0,
+  "m": "Total gain = difference in fixed rates − difference in floating spreads = 1.2% − 0.5% = 0.7%; shared equally, 0.35% each. 0.70% is the total gain, not each party's share."
+ },
+ {
+  "t": "Interest Rate Risk Management",
+  "l": "H",
+  "q": "A fund must immunise a liability with a duration of 7 years using zero-coupon bonds with durations of 3 years and 12 years. The proportion of the fund's investment in the 3-year bond should be closest to:",
+  "o": [
+   "44.44%",
+   "58.33%",
+   "55.56%",
+   "50.00%"
+  ],
+  "a": 2,
+  "m": "w × 3 + (1 − w) × 12 = 7, so 9w = 5 and w = 55.56% in the 3-year bond (44.44% in the 12-year bond). 44.44% is the weight of the 12-year bond; 50% would give a duration of 7.5 years."
+ },
+ {
+  "t": "Business Valuation",
+  "l": "E",
+  "q": "A company has NOPAT of ₹45 crore, capital employed of ₹300 crore and a WACC of 12%. Its economic value added is:",
+  "o": [
+   "₹36 crore",
+   "₹9 crore",
+   "₹45 crore",
+   "₹15 crore"
+  ],
+  "a": 1,
+  "m": "EVA = NOPAT − WACC × capital employed = 45 − 12% × 300 = 45 − 36 = ₹9 crore. ₹36 crore is the capital charge alone."
+ },
+ {
+  "t": "Business Valuation",
+  "l": "M",
+  "q": "A firm expects free cash flow to the firm of ₹30 crore next year, growing at 4% a year for ever. Its WACC is 10%. It has debt of ₹140 crore, cash of ₹15 crore and 2.5 crore shares. The value per share is:",
+  "o": [
+   "₹144",
+   "₹200",
+   "₹150",
+   "₹156"
+  ],
+  "a": 2,
+  "m": "EV = 30 ÷ (0.10 − 0.04) = ₹500 crore. Equity = 500 − 140 + 15 = ₹375 crore; per share = 375 ÷ 2.5 = ₹150. ₹144 forgets to add the cash; ₹200 ignores debt and cash."
+ },
+ {
+  "t": "Business Valuation",
+  "l": "H",
+  "q": "A company expects net income of ₹80 crore, capital expenditure of ₹60 crore, depreciation of ₹35 crore and an increase in working capital of ₹10 crore. It finances 40% of net capital expenditure and working capital needs with debt. Its free cash flow to equity is:",
+  "o": [
+   "₹45 crore",
+   "₹66 crore",
+   "₹59 crore",
+   "₹49 crore"
+  ],
+  "a": 2,
+  "m": "FCFE = NI − (capex − depreciation)(1 − DR) − ΔWC(1 − DR) = 80 − 25 × 0.6 − 10 × 0.6 = 80 − 15 − 6 = ₹59 crore. ₹45 crore ignores debt financing; ₹66 crore applies the debt ratio the wrong way round (× 0.4)."
+ },
+ {
+  "t": "Mergers, Acquisitions and Corporate Restructuring",
+  "l": "M",
+  "q": "Amar Ltd. (PAT ₹50 crore, 10 crore shares) acquires Bharat Ltd. (PAT ₹12 crore, 4 crore shares) by issuing 0.5 Amar share for each Bharat share. There is no synergy. The post-merger EPS of Amar is closest to:",
+  "o": [
+   "₹5.00",
+   "₹4.43",
+   "₹5.54",
+   "₹5.17"
+  ],
+  "a": 3,
+  "m": "New shares = 4 × 0.5 = 2 crore. Post-merger EPS = (50 + 12) ÷ (10 + 2) = 62 ÷ 12 = ₹5.17, up from ₹5.00. ₹4.43 adds all 4 crore Bharat shares; ₹5.54 issues only 1.2 crore shares."
+ },
+ {
+  "t": "Mergers, Acquisitions and Corporate Restructuring",
+  "l": "H",
+  "q": "Continuing with Amar Ltd. (EPS ₹5, 10 crore shares, PAT ₹50 crore) and Bharat Ltd. (PAT ₹12 crore, 4 crore shares), the merger is now expected to add synergy earnings of ₹3 crore. The maximum exchange ratio Amar can offer without diluting its EPS is:",
+  "o": [
+   "0.75",
+   "0.60",
+   "0.65",
+   "1.00"
+  ],
+  "a": 0,
+  "m": "(50 + 12 + 3) ÷ (10 + 4 ER) = 5, so 10 + 4 ER = 13 and ER = 0.75. 0.60 ignores the synergy earnings."
+ },
+ {
+  "t": "Mergers, Acquisitions and Corporate Restructuring",
+  "l": "E",
+  "q": "A target company buys back the shares held by a hostile bidder at a premium over the market price in return for the bidder abandoning the takeover. This defence is called:",
+  "o": [
+   "Poison pill",
+   "Crown jewel",
+   "Greenmail",
+   "Pac-man"
+  ],
+  "a": 2,
+  "m": "Greenmail is the payment of a premium to repurchase the raider's stake. A poison pill gives other holders cheap shares; crown jewel sells the most valuable assets; pac-man is a counter-bid for the raider."
+ },
+ {
+  "t": "Startup Finance",
+  "l": "M",
+  "q": "A venture capital fund invests ₹5 crore in a startup in exchange for 20% of its equity after the investment. The pre-money valuation of the startup is:",
+  "o": [
+   "₹25 crore",
+   "₹20 crore",
+   "₹6.25 crore",
+   "₹4 crore"
+  ],
+  "a": 1,
+  "m": "Post-money value = ₹5 crore ÷ 20% = ₹25 crore; pre-money = 25 − 5 = ₹20 crore. ₹25 crore is the post-money value.",
+  "tr": "Confusing pre-money and post-money value."
+ },
+ {
+  "t": "Startup Finance",
+  "l": "M",
+  "q": "A VC fund expects a startup to be worth ₹200 crore at exit in 4 years and targets a return of 35% a year. If it invests ₹12 crore today, the ownership it needs (ignoring later dilution) is closest to:",
+  "o": [
+   "6.00%",
+   "19.93%",
+   "24.00%",
+   "16.62%"
+  ],
+  "a": 1,
+  "m": "PV of exit value = 200 ÷ 1.35⁴ = 200 ÷ 3.3215 = ₹60.21 crore (post-money). Ownership = 12 ÷ 60.21 = 19.93%. 6% divides by the undiscounted exit value."
+ }
+]

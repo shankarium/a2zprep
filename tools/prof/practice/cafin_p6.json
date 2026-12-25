@@ -1,0 +1,279 @@
+[
+ {
+  "t": "Ind AS 21: foreign currency payable",
+  "l": "E",
+  "q": "Saanvi Auto Parts Ltd (functional currency ₹) bought steel from a Korean supplier for US $50,000 on credit on 10 February 2027, when the rate was ₹85.00 per $. On 31 March 2027 the rate was ₹86.50 and the amount was still unpaid. In the 2026-27 financial statements the payable gives:",
+  "o": [
+   "An exchange loss of ₹75,000 in profit or loss",
+   "An exchange gain of ₹75,000 in profit or loss",
+   "An exchange loss of ₹75,000 in other comprehensive income",
+   "No exchange difference until the payable is settled"
+  ],
+  "a": 0,
+  "m": "A trade payable is a monetary item, translated at the closing rate (Ind AS 21, para 23). The liability rises from ₹42,50,000 to ₹43,25,000, a loss of 50,000 × 1.50 = ₹75,000, recognised in profit or loss (para 28). It is not OCI, and it is not deferred to settlement.",
+  "tr": "A rise in the rate is a loss on a payable but a gain on a receivable."
+ },
+ {
+  "t": "Forward premium",
+  "l": "M",
+  "q": "On 31 March 2027 a bank quotes Bhavya Exports Ltd a spot rate of ₹88.00 per US $ and a six-month forward rate of ₹89.76 per US $ (both mid rates). The annualised forward premium on the dollar is:",
+  "o": [
+   "2.00%",
+   "1.96%",
+   "4.00%",
+   "3.92%"
+  ],
+  "a": 2,
+  "m": "Premium = (forward − spot) ÷ spot × 12 ÷ months × 100 = 1.76 ÷ 88.00 × 12 ÷ 6 × 100 = 4.00% a year. 2.00% is the premium for six months, not annualised; 3.92% divides by the forward rate instead of the spot rate.",
+  "sc": "Annualise by multiplying by 12 ÷ months of the forward."
+ },
+ {
+  "t": "Money market hedge of a payable",
+  "l": "H",
+  "q": "Corvus Pharma Ltd must pay US $1,00,000 to a US supplier in three months. Quotes: spot ₹88.00/88.20 per $; US $ deposit rate 4% a year; rupee borrowing rate 9% a year. Under a money market hedge, the rupee cost of the payment at the end of three months is closest to:",
+  "o": [
+   "₹88,20,000",
+   "₹89,29,158",
+   "₹89,18,250",
+   "₹87,32,673"
+  ],
+  "a": 1,
+  "m": "Deposit today the PV of $1,00,000 at 4% for 3 months: 1,00,000 ÷ 1.01 = $99,009.90. Buy it at the spot ask ₹88.20: ₹87,32,673, borrowed in rupees at 9% for 3 months: 87,32,673 × 1.0225 = ₹89,29,158 repayable. ₹87,32,673 is the rupee amount borrowed today, not the cost at the end; ₹88,20,000 ignores interest altogether.",
+  "tr": "For a payable you buy dollars at the ask rate and deposit them; for a receivable you borrow dollars and sell at the bid."
+ },
+ {
+  "t": "Key audit matters",
+  "l": "E",
+  "q": "For which of these entities must the statutory auditor communicate key audit matters under SA 701 in the auditor's report on its 2026-27 general purpose financial statements?",
+  "o": [
+   "A private company with turnover of ₹800 crore",
+   "A company whose equity shares are listed on a recognised stock exchange",
+   "A partnership firm audited under the Income-tax law",
+   "Any company with borrowings above ₹50 crore"
+  ],
+  "a": 1,
+  "m": "SA 701 applies to audits of complete sets of general purpose financial statements of listed entities, and wherever the auditor otherwise decides or is required to communicate key audit matters. Size, turnover or borrowings alone do not trigger it."
+ },
+ {
+  "t": "Fraud reporting below ₹1 crore",
+  "l": "M",
+  "q": "During the audit of Kestrel Logistics Ltd, the statutory auditor finds that a branch accountant has misappropriated ₹60 lakh over the year. Under section 143(12) of the Companies Act, 2013 and Rule 13 of the Companies (Audit and Auditors) Rules, 2014, the auditor must:",
+  "o": [
+   "Report to the Central Government in Form ADT-4 within 15 days",
+   "Report to the Audit Committee or the Board within two days of knowing of it; the Board's report discloses it",
+   "Report only in the CARO report; no other reporting is needed",
+   "Report to the shareholders at the annual general meeting"
+  ],
+  "a": 1,
+  "m": "Rule 13(3): a fraud involving less than ₹1 crore is reported to the Audit Committee or Board within two days of the auditor's knowledge, with its nature, amount and the parties involved, and is disclosed in the Board's report (Rule 13(4)). Form ADT-4 to the Central Government is for frauds of ₹1 crore or more. CARO 2020 clause 3(xi) also requires reporting, but it does not replace Rule 13.",
+  "tr": "₹1 crore is the line between reporting to the Central Government and reporting to the Audit Committee or Board."
+ },
+ {
+  "t": "Transfer pricing tolerance",
+  "l": "M",
+  "q": "Halden Engineering Ltd sold machine parts to its UK subsidiary at ₹1,000 a unit. The arm's length price under the most appropriate method, a single price, is ₹1,025 a unit. Assume the tolerance notified for Halden under section 165 of the Income-tax Act, 2025 is 3%. The adjustment required is:",
+  "o": [
+   "₹25 a unit, because the price is below the arm's length price",
+   "₹30 a unit, being 3% of ₹1,000",
+   "₹55 a unit, adding the tolerance to the difference",
+   "Nil, because the variation of 2.5% of the actual price is within the tolerance"
+  ],
+  "a": 3,
+  "m": "Where the most appropriate method gives a single price, the actual price is accepted if the variation from the arm's length price does not exceed the notified percentage of the actual price (section 165(3)). Variation = 25 ÷ 1,000 = 2.5%, within 3%, so no adjustment is made.",
+  "tr": "The tolerance is measured on the actual transaction price."
+ },
+ {
+  "t": "Secondary adjustment threshold",
+  "l": "H",
+  "q": "In its return for tax year 2026-27, Arvind Chemicals Ltd makes a primary transfer pricing adjustment of ₹90 lakh on sales to its associated enterprise in Dubai. The money has not been received in India. Under section 170 of the Income-tax Act, 2025:",
+  "o": [
+   "A secondary adjustment is not required, because the primary adjustment is below ₹1 crore",
+   "The ₹90 lakh is treated as an advance to the Dubai company and interest is imputed",
+   "Additional income-tax at 18% on ₹90 lakh is compulsory",
+   "The primary adjustment itself is not permitted in the assessee's own return"
+  ],
+  "a": 0,
+  "m": "Section 170 applies where the primary adjustment is ₹1 crore or more. At ₹90 lakh no secondary adjustment arises, so there is no deemed advance, no imputed interest and no 18% option. A primary adjustment made by the assessee in its own return is one of the listed sources of adjustment, but the threshold still applies.",
+  "tr": "The ₹1 crore threshold applies to each primary adjustment."
+ },
+ {
+  "t": "Additional employee cost deduction",
+  "l": "M",
+  "q": "Vasundhara Garments Ltd, an apparel maker whose accounts are audited under section 63 of the Income-tax Act, 2025, hired 20 new workers on 1 October 2026 at ₹24,000 a month each, paid by bank transfer, all in its recognised provident fund. Its headcount on 31 March 2027 is 35 higher than on 31 March 2026. The section 146 deduction for tax year 2026-27 for these workers is:",
+  "o": [
+   "Nil, because they worked fewer than 240 days",
+   "₹28,80,000",
+   "₹8,64,000",
+   "₹17,28,000"
+  ],
+  "a": 2,
+  "m": "The workers were employed for 182 days (1 October 2026 to 31 March 2027). For apparel, footwear and leather makers the minimum is 150 days, not 240, so they qualify. Emoluments are within ₹25,000 a month. Additional employee cost = 20 × ₹24,000 × 6 = ₹28,80,000; deduction at 30% = ₹8,64,000. Option (a) applies the general 240-day rule; ₹28,80,000 is the cost, not the deduction.",
+  "tr": "The 150-day rule for apparel, footwear and leather."
+ },
+ {
+  "t": "MSME payments and section 37",
+  "l": "E",
+  "q": "On 31 March 2027 Orion Pumps Ltd owes ₹15 lakh to a supplier registered as a medium enterprise under the MSMED Act, payable under a 90-day agreement, and pays it on 10 June 2027. For tax year 2026-27, under section 37(2)(g) of the Income-tax Act, 2025, the amount is:",
+  "o": [
+   "Disallowed, because it was paid more than 45 days after acceptance",
+   "Allowed only if paid before the due date of the return",
+   "Allowed in tax year 2027-28 only",
+   "Not affected by section 37(2)(g), because the clause covers only micro and small enterprises"
+  ],
+  "a": 3,
+  "m": "Section 37(2)(g) applies to sums payable to micro and small enterprises beyond the time limit in section 15 of the MSMED Act. A medium enterprise is outside it, so the expense is allowed on the normal accrual basis in tax year 2026-27.",
+  "tr": "Check the category of the supplier before applying the 15 or 45-day rule."
+ },
+ {
+  "t": "Customs assessable value",
+  "l": "M",
+  "q": "Lumina Optics Ltd imports lens-grinding equipment: FOB price US $20,000, freight actually paid US $2,000, cost of insurance not ascertainable. The exchange rate notified by CBIC for imports is ₹85 per $. The assessable value for customs is:",
+  "o": [
+   "₹18,89,125",
+   "₹20,40,000",
+   "₹18,70,000",
+   "₹17,00,000"
+  ],
+  "a": 0,
+  "m": "Assessable value = FOB + actual freight + insurance at 1.125% of FOB (as insurance is not ascertainable) = 20,000 + 2,000 + 225 = $22,225 × ₹85 = ₹18,89,125. ₹20,40,000 wrongly adds freight at 20% of FOB although actual freight is known; ₹18,70,000 omits insurance.",
+  "sc": "Use 20% of FOB for freight and 1.125% for insurance only when the actual amounts are not ascertainable."
+ },
+ {
+  "t": "IGST on imports",
+  "l": "M",
+  "q": "The assessable value of an imported machine is ₹10,00,000. Basic customs duty is 10%, Social Welfare Surcharge is 10% of basic customs duty and IGST is 18%. The IGST payable is:",
+  "o": [
+   "₹1,80,000",
+   "₹1,98,000",
+   "₹2,01,600",
+   "₹1,99,800"
+  ],
+  "a": 3,
+  "m": "IGST under section 3(7) of the Customs Tariff Act is levied on the assessable value plus basic customs duty and other customs duties, including the Social Welfare Surcharge: (10,00,000 + 1,00,000 + 10,000) × 18% = ₹1,99,800. ₹1,80,000 ignores the duties; ₹1,98,000 ignores SWS.",
+  "tr": "Leaving SWS out of the IGST base."
+ },
+ {
+  "t": "Blocked credits",
+  "l": "E",
+  "q": "Which of these input tax credits is available to Pranav Foods Ltd, a manufacturer of packaged foods?",
+  "o": [
+   "GST on a motor car (5 seats) used by its directors",
+   "GST on a goods truck used to carry its finished goods to distributors",
+   "GST on membership of a club for its managers",
+   "GST on construction of its new office building, capitalised in the books"
+  ],
+  "a": 1,
+  "m": "A goods transport vehicle used for transporting goods is not blocked. Motor vehicles for carrying persons with up to 13 seats (used other than for the listed purposes), club membership and construction of immovable property on own account (capitalised) are blocked under section 17(5) of the CGST Act."
+ },
+ {
+  "t": "ITC and 180-day payment rule",
+  "l": "M",
+  "q": "Elan Textiles Ltd took input tax credit on a supplier's invoice dated 15 September 2026. To avoid reversing the credit under the second proviso to section 16(2) of the CGST Act, it must pay the supplier the value and tax by:",
+  "o": [
+   "14 March 2027",
+   "15 December 2026",
+   "30 November 2027",
+   "31 March 2027"
+  ],
+  "a": 0,
+  "m": "Credit must be reversed with interest if the recipient does not pay the supplier within 180 days from the date of the invoice. 180 days from 15 September 2026 end on 14 March 2027. 30 November 2027 is the outer time limit for taking credit for 2026-27 under section 16(4), a different rule.",
+  "tr": "Counting 180 days from the date of receipt of goods instead of the invoice date."
+ },
+ {
+  "t": "Ind AS 116: payments in advance",
+  "l": "H",
+  "q": "On 1 April 2026 Tarang Retail Ltd leased a store for three years at ₹10,00,000 a year payable at the start of each year. The implicit rate is not readily determinable and the incremental borrowing rate is 9%. There are no other costs. The right-of-use asset at commencement is closest to:",
+  "o": [
+   "₹25,31,295",
+   "₹17,59,111",
+   "₹30,00,000",
+   "₹27,59,111"
+  ],
+  "a": 3,
+  "m": "The first payment is made at commencement, so the lease liability is the PV of the two unpaid payments: 10,00,000 ÷ 1.09 + 10,00,000 ÷ 1.09² = ₹17,59,111 (Ind AS 116, para 26). The right-of-use asset = lease liability + payments made at or before commencement = 17,59,111 + 10,00,000 = ₹27,59,111 (para 24). ₹17,59,111 is the liability, not the asset; ₹25,31,295 discounts all three payments as if paid in arrears.",
+  "tr": "Payments made at commencement go into the right-of-use asset, not the liability."
+ },
+ {
+  "t": "Ind AS 36: impairment loss",
+  "l": "M",
+  "q": "A cash-generating unit of Ishan Cables Ltd has a carrying amount of ₹500 lakh (no goodwill). Its value in use is ₹430 lakh and its fair value less costs of disposal is ₹450 lakh. The impairment loss is:",
+  "o": [
+   "₹70 lakh",
+   "₹20 lakh",
+   "₹50 lakh",
+   "Nil, because fair value is close to carrying amount"
+  ],
+  "a": 2,
+  "m": "Recoverable amount is the higher of FVLCD and value in use (Ind AS 36, para 18) = ₹450 lakh. Impairment loss = 500 − 450 = ₹50 lakh (para 59). ₹70 lakh uses value in use although FVLCD is higher.",
+  "tr": "Using the lower of the two measures instead of the higher."
+ },
+ {
+  "t": "Ind AS 103: bargain purchase",
+  "l": "H",
+  "q": "Sahil Foods Ltd acquired 100% of a business for ₹40 crore. After reassessing the identification and measurement of all assets and liabilities, the fair value of identifiable net assets is ₹44 crore. There is no clear evidence of the reasons for the bargain purchase. The ₹4 crore is:",
+  "o": [
+   "Recognised in profit or loss as a gain",
+   "Recognised in other comprehensive income and accumulated in capital reserve",
+   "Recognised directly in equity as capital reserve",
+   "Deducted from the carrying amount of the acquired non-current assets"
+  ],
+  "a": 2,
+  "m": "Under Ind AS 103, after the reassessment in para 36, a remaining excess is recognised in OCI and accumulated in capital reserve only where there is clear evidence of the reasons for the bargain purchase (para 34); where there is no such evidence it is recognised directly in equity as capital reserve (para 36A). It never goes to profit or loss under Ind AS 103 as notified in India.",
+  "tr": "The Indian carve-out: bargain purchase gains never go to profit or loss."
+ },
+ {
+  "t": "Ansoff matrix",
+  "l": "M",
+  "q": "Revati Ayurveda Ltd has sold its herbal soaps only in South India for 20 years. It now plans to sell the same soaps, unchanged, through retail chains in Gujarat and Maharashtra. In the Ansoff matrix this is:",
+  "o": [
+   "Market penetration",
+   "Product development",
+   "Diversification",
+   "Market development"
+  ],
+  "a": 3,
+  "m": "An existing product taken to a new geographic market is market development. Market penetration would be more sales of the same product in South India; product development would be a new product for existing customers.",
+  "tr": "A new region is a new market, even for the same kind of customer."
+ },
+ {
+  "t": "BCG matrix",
+  "l": "E",
+  "q": "Arka Paints Ltd's decorative paints division is the market leader in a segment growing at 3% a year and generates far more cash than it needs. In the BCG matrix it is a:",
+  "o": [
+   "Star",
+   "Question mark",
+   "Cash cow",
+   "Dog"
+  ],
+  "a": 2,
+  "m": "High relative market share in a low-growth market makes it a cash cow; its surplus cash funds question marks and stars. A star has high share in a high-growth market."
+ },
+ {
+  "t": "Theory of constraints: throughput",
+  "l": "H",
+  "q": "Nexa Switchgear Ltd makes X (price ₹500, material ₹200, 2 bottleneck hours) and Y (price ₹400, material ₹220, 1 bottleneck hour). Monthly demand is 400 units of X and 600 units of Y, and 1,000 bottleneck hours are available. Ranking by throughput per bottleneck hour, the maximum monthly throughput is:",
+  "o": [
+   "₹2,28,000",
+   "₹1,68,000",
+   "₹1,56,000",
+   "₹1,20,000"
+  ],
+  "a": 1,
+  "m": "Throughput per unit: X ₹300, Y ₹180; per bottleneck hour: X ₹150, Y ₹180, so Y ranks first. Y: 600 units use 600 hours (throughput ₹1,08,000). Remaining 400 hours make 200 units of X (₹60,000). Total ₹1,68,000. ₹2,28,000 is full demand, which needs 1,400 hours. ₹1,56,000 ranks by throughput per unit (X first: 400 units use 800 hours, ₹1,20,000, then 200 units of Y, ₹36,000).",
+  "sc": "Rank by throughput per unit of the bottleneck, not per unit of product."
+ },
+ {
+  "t": "CSR spending",
+  "l": "M",
+  "q": "Dhruv Ceramics Ltd had net profits (computed as section 198 of the Companies Act, 2013 requires) of ₹12 crore, ₹15 crore and ₹18 crore in the three financial years before 2026-27. CSR applies to it. The minimum CSR spend for 2026-27 under section 135 is:",
+  "o": [
+   "₹30 lakh",
+   "₹24 lakh",
+   "₹90 lakh",
+   "₹36 lakh"
+  ],
+  "a": 0,
+  "m": "The company must spend at least 2% of its average net profits of the three immediately preceding financial years: average = (12 + 15 + 18) ÷ 3 = ₹15 crore; 2% = ₹30 lakh. ₹36 lakh uses only the latest year's profit.",
+  "tr": "Using the last year's profit instead of the three-year average."
+ }
+]

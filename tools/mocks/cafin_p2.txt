@@ -1,0 +1,144 @@
+# CA Final Paper 2 MCQ test 1: Advanced Financial Management (30 marks)
+
+P: Saurya Engineering Ltd., an Indian importer, must pay USD 2,00,000 to a US supplier in 3 months. Its bank quotes USD/INR spot 87.90/88.10 and 3-month forward 88.70/88.95. Interest rates a year are: rupee borrowing 10%, rupee deposit 7%, USD borrowing 5.6%, USD deposit 4.4%. A 3-month call option on USD with a strike of ₹88.60 is available at a premium of ₹0.50 per USD, payable now. The CFO wants to compare a forward cover, a money market hedge and the option before deciding. Ignore all other costs.
+
+Q: What is the rupee cost of the payable if Saurya books a forward contract?
+A) ₹1,77,40,000
+B) ₹1,76,20,000
+C) ₹1,77,90,000
+D) ₹1,78,64,000
+ANS: C
+EXP: An importer buys dollars forward at the bank's forward ask: 2,00,000 × ₹88.95 = ₹1,77,90,000. ₹1,77,40,000 uses the forward bid of ₹88.70; ₹1,76,20,000 uses the spot ask with no forward premium.
+REF: CA Final AFM: Foreign Exchange: Exposure, Hedging and Forward Contracts
+
+Q: What is the rupee cost of the payable under a money market hedge?
+A) ₹1,78,64,000
+B) ₹1,74,28,289
+C) ₹1,78,23,442
+D) ₹1,79,52,000
+ANS: A
+EXP: Dollars to invest now = 2,00,000 ÷ (1 + 4.4% × 3/12) = 2,00,000 ÷ 1.011 = USD 1,97,823.94. Rupees needed at the spot ask = 1,97,823.94 × 88.10 = ₹1,74,28,289. Repaying the rupee loan at 10% for 3 months: × 1.025 = ₹1,78,63,996, about ₹1,78,64,000. ₹1,74,28,289 is the amount borrowed today, before interest; ₹1,79,52,000 converts the full USD 2,00,000 at spot and adds rupee interest without investing the dollars; ₹1,78,23,442 wrongly buys the dollars at the spot bid.
+REF: CA Final AFM: Foreign Exchange: Exposure, Hedging and Forward Contracts
+
+Q: If the spot rate at maturity turns out to be ₹89.40, what is the total rupee cost under the option (including the premium and interest on it at the rupee borrowing rate)?
+A) ₹1,78,80,000
+B) ₹1,78,22,500
+C) ₹1,77,20,000
+D) ₹1,79,82,500
+ANS: B
+EXP: The spot (₹89.40) is above the strike, so Saurya exercises and buys at ₹88.60: 2,00,000 × 88.60 = ₹1,77,20,000. Premium with interest = 0.50 × 2,00,000 × 1.025 = ₹1,02,500. Total = ₹1,78,22,500. ₹1,77,20,000 ignores the premium; ₹1,78,80,000 is the unhedged cost at spot; ₹1,79,82,500 buys at spot and still pays the premium.
+REF: CA Final AFM: Foreign Exchange: Exposure, Hedging and Forward Contracts
+
+Q: Using mid-rates, what is the annualised forward premium on the US dollar?
+A) 0.94%
+B) 3.00%
+C) 3.86%
+D) 3.75%
+ANS: D
+EXP: Mid spot = (87.90 + 88.10) ÷ 2 = 88.00; mid forward = (88.70 + 88.95) ÷ 2 = 88.825. Premium = 0.825 ÷ 88.00 × 12 ÷ 3 × 100 = 3.75% a year. 0.94% is the premium for 3 months only; 3.86% wrongly uses the two ask rates instead of mid-rates.
+REF: CA Final AFM: Foreign Exchange: Quotes, Cross Rates and Parity Conditions
+
+P: Nivedita Asset Managers runs an equity portfolio of ₹25 crore with a beta of 1.4. The fund manager expects a weak market for the next two months and wants to reduce the portfolio beta to 0.9 for that period. Index futures trade at 25,000 with a contract multiplier of 50. The market's standard deviation is 16% and the portfolio's residual (unsystematic) variance under the single index model is 60 (in %²). Alternatively, the manager could sell part of the equities and hold Treasury bills (beta nil, no risk) for two months.
+
+Q: To bring the beta to 0.9 using index futures, the manager should:
+A) Sell 100 contracts
+B) Buy 100 contracts
+C) Sell 280 contracts
+D) Sell 180 contracts
+ANS: A
+EXP: Contracts = (β target − β current) × V ÷ (F × multiplier) = (0.9 − 1.4) × 25,00,00,000 ÷ (25,000 × 50) = −0.5 × 25,00,00,000 ÷ 12,50,000 = −100, so sell 100 contracts. 280 contracts would hedge the full beta of 1.4 (a full hedge to beta nil); 180 contracts uses the target beta of 0.9 instead of the change in beta.
+REF: CA Final AFM: Derivatives: Forwards, Futures and Hedging with Index Futures
+
+Q: If the manager uses Treasury bills instead of futures, how much of the equity portfolio must be sold and invested in T-bills?
+A) ₹16.07 crore
+B) ₹12.50 crore
+C) ₹8.93 crore
+D) ₹13.89 crore
+ANS: C
+EXP: Weight kept in equity = 0.9 ÷ 1.4 = 64.29%, so 35.71% is sold: 25 × 0.3571 = ₹8.93 crore. ₹16.07 crore is the amount kept in equities; ₹12.50 crore assumes a 50% switch; ₹13.89 crore divides the change in beta by the target beta (0.5 ÷ 0.9) instead of by the present beta.
+REF: CA Final AFM: Portfolio Management: Risk, Return, Markowitz and Rebalancing
+
+Q: What is the total risk (standard deviation) of the present portfolio under the single index model?
+A) 22.40%
+B) 23.70%
+C) 30.15%
+D) 20.45%
+ANS: B
+EXP: Total variance = β²σm² + residual variance = 1.4² × 256 + 60 = 501.76 + 60 = 561.76, so σ = 23.70%. 22.40% is the systematic part only (1.4 × 16%); 30.15% adds standard deviations (22.40 + √60) instead of variances; 20.45% multiplies the market variance by β instead of β².
+REF: CA Final AFM: Portfolio Management: Risk, Return, Markowitz and Rebalancing
+
+Q: What is the total risk of the portfolio after the switch into T-bills?
+A) 23.70%
+B) 14.40%
+C) 16.35%
+D) 15.24%
+ANS: D
+EXP: Every equity is scaled down by 0.9 ÷ 1.4 = 0.6429 and T-bills add no risk, so σ = 0.6429 × 23.70% = 15.24%. 14.40% is only the new systematic risk (0.9 × 16%), which ignores the remaining unsystematic risk; 16.35% wrongly keeps the full residual variance of 60, although the residual risk is also scaled down.
+REF: CA Final AFM: Portfolio Management: Risk, Return, Markowitz and Rebalancing
+
+P: Charu Insurance holds a 3-year bond of face value ₹1,000 with a 10% annual coupon, redeemable at par, currently yielding 9%. The investment committee wants to know how sensitive the bond is to rate changes. Separately, the company will borrow ₹10 crore in 6 months for 6 months and has bought a 6 × 12 FRA at 8.00% on that amount. At settlement, the 6-month reference rate turns out to be 8.80%. Use a period of 0.5 year for the FRA.
+
+Q: The price of the bond at a yield of 9% is closest to:
+A) ₹1,025.31
+B) ₹1,000.00
+C) ₹1,051.54
+D) ₹1,012.54
+ANS: A
+EXP: Price = 100 ÷ 1.09 + 100 ÷ 1.09² + 1,100 ÷ 1.09³ = 91.74 + 84.17 + 849.40 = ₹1,025.31. ₹1,000 would be the price only if the yield equalled the coupon rate; ₹1,051.54 discounts at 8%; ₹1,012.54 is the price at 9.5%.
+REF: CA Final AFM: Security Valuation: Bonds, Yields, Duration and Convexity
+
+Q: The Macaulay duration of the bond is closest to:
+A) 3.00 years
+B) 2.51 years
+C) 2.74 years
+D) 2.77 years
+ANS: C
+EXP: Σ t × PV = 91.74 × 1 + 84.17 × 2 + 849.40 × 3 = 2,808.29. Duration = 2,808.29 ÷ 1,025.31 = 2.74 years. 2.51 is the modified duration (2.74 ÷ 1.09); 3.00 years is the maturity, which equals duration only for a zero-coupon bond; 2.77 years weights the years by undiscounted cash flows.
+REF: CA Final AFM: Security Valuation: Bonds, Yields, Duration and Convexity
+
+Q: Using modified duration, the approximate price of the bond if its yield rises to 9.5% is:
+A) ₹1,038.19
+B) ₹1,011.27
+C) ₹999.55
+D) ₹1,012.43
+ANS: D
+EXP: Modified duration = 2.739 ÷ 1.09 = 2.513. %ΔP ≈ −2.513 × 0.5% = −1.2564%. New price ≈ 1,025.31 × (1 − 0.012564) = ₹1,012.43 (the exact price at 9.5% is ₹1,012.54; the small gap is convexity). ₹1,011.27 uses Macaulay duration; ₹999.55 assumes a 1% rise; ₹1,038.19 has the sign reversed.
+REF: CA Final AFM: Security Valuation: Bonds, Yields, Duration and Convexity
+
+Q: The FRA settlement is:
+A) Charu pays ₹4,00,000
+B) Charu receives ₹4,00,000
+C) Charu receives ₹3,83,142
+D) Charu pays ₹3,83,142
+ANS: C
+EXP: Settlement = (8.80% − 8.00%) × ₹10 crore × 0.5 ÷ (1 + 0.088 × 0.5) = ₹4,00,000 ÷ 1.044 = ₹3,83,142, received by Charu as the FRA buyer because the reference rate is above the FRA rate. ₹4,00,000 is the undiscounted amount, which is payable only at the end of the loan period.
+REF: CA Final AFM: Interest Rate Risk Management
+
+P: Pragati Polymers Ltd. (PAT ₹90 crore, 6 crore shares, P/E 16) proposes to acquire Sneha Plastics Ltd. (PAT ₹24 crore, 3 crore shares, P/E 12) by issuing its own shares. Pragati's advisers have also valued Sneha by DCF: Sneha's free cash flow to the firm next year is expected to be ₹30 crore, growing at 5% a year for ever; its WACC is 11%; it has debt of ₹80 crore and no surplus cash.
+
+Q: If the exchange ratio is based on market prices, what is Pragati's EPS immediately after the merger (ignoring synergy)?
+A) ₹15.00
+B) ₹15.83
+C) ₹12.67
+D) ₹16.67
+ANS: B
+EXP: Market prices: Pragati 16 × ₹15 = ₹240; Sneha 12 × ₹8 = ₹96. Ratio = 96 ÷ 240 = 0.4; new shares = 3 × 0.4 = 1.2 crore. EPS = (90 + 24) ÷ (6 + 1.2) = 114 ÷ 7.2 = ₹15.83. ₹12.67 adds all 3 crore Sneha shares; ₹15.00 is Pragati's EPS before the merger; ₹16.67 adds synergy earnings that the question says to ignore.
+REF: CA Final AFM: Mergers, Acquisitions and Corporate Restructuring
+
+Q: If the merger adds synergy earnings of ₹6 crore a year, what is the maximum exchange ratio Pragati can offer without diluting its EPS?
+A) 0.5333
+B) 0.4000
+C) 0.7500
+D) 0.6667
+ANS: D
+EXP: (90 + 24 + 6) ÷ (6 + 3 × ER) = 15, so 6 + 3 ER = 8 and ER = 0.6667. 0.5333 is the limit without the synergy earnings; 0.4000 is the market-price ratio; 0.7500 would dilute Pragati's EPS (120 ÷ 8.25 = ₹14.55).
+REF: CA Final AFM: Mergers, Acquisitions and Corporate Restructuring
+
+Q: What is the value per share of Sneha Plastics by the DCF method?
+A) ₹166.67
+B) ₹140.00
+C) ₹96.00
+D) ₹148.33
+ANS: B
+EXP: Enterprise value = 30 ÷ (0.11 − 0.05) = ₹500 crore. Equity = 500 − 80 = ₹420 crore; per share = 420 ÷ 3 = ₹140. ₹166.67 ignores the debt; ₹96 is the market price; ₹148.33 grows next year's cash flow once more (31.5 ÷ 0.06). At ₹140 against a market price of ₹96, the DCF suggests Sneha is undervalued, which supports the bid.
+REF: CA Final AFM: Business Valuation
