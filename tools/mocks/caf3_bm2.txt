@@ -1,0 +1,321 @@
+# CA Foundation Paper 3 mock 2: Business Mathematics (40)
+
+Q: The simple interest on ₹15,000 at 7.5% per annum for 3 years 4 months is:
+A) ₹3,375
+B) ₹4,125
+C) ₹3,750
+D) ₹3,500
+ANS: C
+EXP: Time = 3 years 4 months = 10/3 years. SI = 15,000 × 7.5/100 × 10/3 = ₹3,750. ₹3,375 uses 3 years only.
+
+Q: The compound interest on ₹40,000 for 1½ years at 10% per annum, compounded half-yearly, is:
+A) ₹6,000
+B) ₹6,400
+C) ₹6,615
+D) ₹6,305
+ANS: D
+EXP: Half-yearly: i = 5%, n = 3. Amount = 40,000 × (1.05)³ = 40,000 × 1.157625 = ₹46,305. CI = 46,305 − 40,000 = ₹6,305. ₹6,000 is the simple interest.
+
+Q: The effective annual rate of interest corresponding to a nominal rate of 8% per annum compounded quarterly is (approximately):
+A) 8.00%
+B) 8.16%
+C) 8.30%
+D) 8.24%
+ANS: D
+EXP: E = (1 + 0.08/4)⁴ − 1 = (1.02)⁴ − 1 = 1.082432 − 1 = 8.24%. 8.16% is half-yearly compounding and 8.30% is monthly compounding.
+
+Q: A sum of money doubles itself in 6 years at compound interest. In how many years will it become 8 times itself at the same rate?
+A) 18 years
+B) 24 years
+C) 48 years
+D) 12 years
+ANS: A
+EXP: (1 + i)⁶ = 2, so 8 = 2³ = (1 + i)¹⁸. It becomes 8 times in 18 years. 48 years wrongly treats the growth as simple (8 × 6).
+
+Q: The present value of ₹1,00,000 due at the end of 3 years, at 8% per annum compounded annually, is approximately: (Given (1.08)³ = 1.259712)
+A) ₹76,000
+B) ₹80,645
+C) ₹79,383
+D) ₹81,630
+ANS: C
+EXP: PV = 1,00,000 / (1.08)³ = 1,00,000 / 1.259712 = ₹79,383. ₹80,645 discounts at simple interest (1,00,000/1.24).
+
+Q: A person deposits ₹6,000 at the end of every year for 5 years in an account paying 10% per annum compounded annually. The amount at the end of 5 years is approximately: (Given (1.1)⁵ = 1.61051)
+A) ₹33,000
+B) ₹36,631
+C) ₹30,000
+D) ₹40,294
+ANS: B
+EXP: FV of an ordinary annuity = 6,000 × [(1.1)⁵ − 1]/0.1 = 6,000 × 6.1051 = ₹36,630.60 ≈ ₹36,631. ₹40,294 is the annuity-due value (× 1.1).
+
+Q: A firm can buy a machine for ₹1,00,000 or lease it for 4 years at ₹30,000 per year, payable at the end of each year. The cost of capital is 10% and the PV of ₹1 per year for 4 years at 10% is 3.1699. The firm should:
+A) Buy, as total lease rentals are ₹1,20,000
+B) Buy, as the PV of lease rentals is about ₹1,04,607
+C) Lease, as the PV of lease rentals is about ₹95,097
+D) Lease, as the PV of lease rentals is about ₹1,04,607
+ANS: C
+EXP: Rentals are paid at the end of each year, so PV = 30,000 × 3.1699 = ₹95,097, which is less than the price of ₹1,00,000: lease. ₹1,04,607 (× 1.1) would apply only if rentals were paid at the beginning of each year; ₹1,20,000 ignores discounting.
+
+Q: A company must replace a machine costing ₹5,00,000 after 4 years. It sets up a sinking fund with equal deposits at the end of each year, earning 8% per annum compounded annually. The annual deposit is approximately: (Given (1.08)⁴ = 1.36049)
+A) ₹1,25,000
+B) ₹1,02,741
+C) ₹1,10,961
+D) ₹91,875
+ANS: C
+EXP: FV factor = [(1.08)⁴ − 1]/0.08 = 0.36049/0.08 = 4.5061. Deposit = 5,00,000 / 4.5061 = ₹1,10,961. ₹1,25,000 ignores interest; ₹1,02,741 treats the deposits as made at the beginning of each year.
+
+Q: A loan of ₹2,00,000 at 12% per annum compound interest is to be repaid in 3 equal annual instalments, the first at the end of the first year. The PV of ₹1 per year for 3 years at 12% is 2.4018. Each instalment is approximately:
+A) ₹83,270
+B) ₹66,667
+C) ₹74,667
+D) ₹93,662
+ANS: A
+EXP: Loan = instalment × PV annuity factor, so instalment = 2,00,000 / 2.4018 = ₹83,270. ₹66,667 ignores interest; ₹93,662 divides the 3-year compound amount by 3, which ignores that instalments reduce the balance.
+
+Q: A share is expected to pay a dividend of ₹12 at the end of this year, and dividends are expected to grow at 4% per annum for ever. If the required rate of return is 10%, the present value of the share is:
+A) ₹120
+B) ₹208
+C) ₹200
+D) ₹300
+ANS: C
+EXP: Growing perpetuity: PV = D₁/(i − g) = 12/(0.10 − 0.04) = 12/0.06 = ₹200. ₹120 ignores growth (12/0.10); ₹208 grows the dividend once more; ₹300 divides by g.
+
+Q: A project costing ₹1,00,000 today gives cash inflows of ₹40,000, ₹50,000 and ₹30,000 at the end of years 1, 2 and 3. At 10%, the discount factors are 0.909, 0.826 and 0.751. The NPV of the project is:
+A) ₹20,000
+B) ₹190
+C) −₹190
+D) ₹1,00,190
+ANS: B
+EXP: PV of inflows = 40,000 × 0.909 + 50,000 × 0.826 + 30,000 × 0.751 = 36,360 + 41,300 + 22,530 = ₹1,00,190. NPV = 1,00,190 − 1,00,000 = ₹190 (accept, as NPV > 0). ₹20,000 ignores discounting.
+
+Q: The sales of a company grew from ₹64 lakh to ₹125 lakh in 3 years. The compound annual growth rate (CAGR) is:
+A) 31.77%
+B) 20%
+C) 95.31%
+D) 25%
+ANS: D
+EXP: CAGR = (125/64)^(1/3) − 1 = 5/4 − 1 = 25%. 95.31% is the total growth over 3 years and 31.77% is that figure divided by 3 (simple average), which is wrong for compound growth.
+
+Q: A bond of face value ₹1,000 pays an annual coupon of 10% and will be redeemed at par after 2 years. If the market yield is 8% per annum, the price of the bond is approximately:
+A) ₹1,000.00
+B) ₹1,035.67
+C) ₹966.20
+D) ₹1,040.00
+ANS: B
+EXP: Price = 100/1.08 + 1,100/(1.08)² = 92.59 + 943.07 = ₹1,035.67. The yield is below the coupon rate, so the bond sells at a premium. ₹966.20 is the price at a 12% yield.
+
+Q: An investment earns a nominal return of 10.25% per annum when inflation is 5% per annum. The exact real rate of return is:
+A) 5.00%
+B) 5.25%
+C) 4.75%
+D) 15.76%
+ANS: A
+EXP: Real rate = (1 + nominal)/(1 + inflation) − 1 = 1.1025/1.05 − 1 = 1.05 − 1 = 5.00%. 5.25% is only the approximation (10.25 − 5).
+
+Q: ₹7,800 is divided among A, B and C in the ratio 1/2 : 1/3 : 1/4. A's share is:
+A) ₹2,400
+B) ₹3,600
+C) ₹1,800
+D) ₹3,900
+ANS: B
+EXP: Multiply by the LCM 12: the ratio is 6 : 4 : 3 (total 13). A gets 7,800 × 6/13 = ₹3,600; B gets ₹2,400 and C ₹1,800.
+
+Q: If 2ˣ = 3ʸ = 6ᶻ, then z equals:
+A) xy/(x + y)
+B) (x + y)/xy
+C) x + y
+D) √(xy)
+ANS: A
+EXP: Let each equal k. Then 2 = k^(1/x), 3 = k^(1/y), 6 = k^(1/z). Since 6 = 2 × 3, 1/z = 1/x + 1/y = (x + y)/xy, so z = xy/(x + y).
+
+Q: If log₂(x + 1) + log₂(x − 1) = 3, then x equals:
+A) −3 or 3
+B) 9
+C) 2
+D) 3
+ANS: D
+EXP: log₂[(x + 1)(x − 1)] = 3 gives x² − 1 = 8, so x² = 9 and x = ±3. Logarithms of negative numbers are not defined, so x − 1 > 0 and x = 3 only.
+
+Q: Given log 2 = 0.3010 and log 3 = 0.4771, the number of digits in 6²⁰ is:
+A) 16
+B) 15
+C) 17
+D) 20
+ANS: A
+EXP: log 6²⁰ = 20(log 2 + log 3) = 20 × 0.7781 = 15.562. The characteristic is 15, so the number has 15 + 1 = 16 digits.
+
+Q: A father is now three times as old as his son. After 15 years he will be twice as old as his son. The father's present age is:
+A) 30 years
+B) 36 years
+C) 45 years
+D) 60 years
+ANS: C
+EXP: Let the son be s; father = 3s. 3s + 15 = 2(s + 15) gives s = 15, so the father is 45. Check: after 15 years, 60 = 2 × 30.
+
+Q: If α and β are the roots of x² − 5x + 3 = 0, then 1/α + 1/β equals:
+A) 3/5
+B) 5/3
+C) −5/3
+D) 19/3
+ANS: B
+EXP: α + β = 5 and αβ = 3. 1/α + 1/β = (α + β)/αβ = 5/3. 19/3 is (α² + β²)/αβ.
+
+Q: The quadratic equation whose roots are the squares of the roots of x² − 3x + 2 = 0 is:
+A) x² − 9x + 4 = 0
+B) x² + 5x + 4 = 0
+C) x² − 5x + 2 = 0
+D) x² − 5x + 4 = 0
+ANS: D
+EXP: The roots of x² − 3x + 2 = 0 are 1 and 2; their squares are 1 and 4. Sum 5, product 4, so the equation is x² − 5x + 4 = 0.
+
+Q: One root of x³ − 6x² + 11x − 6 = 0 is 1. The other two roots are:
+A) −2 and −3
+B) 2 and 3
+C) 2 and −3
+D) 1 and 6
+ANS: B
+EXP: Dividing by (x − 1) gives x² − 5x + 6 = (x − 2)(x − 3). Check: sum of roots 1 + 2 + 3 = 6 = −b/a and product 6 = −d/a.
+
+Q: Which of the following points lies in the region defined by x + y ≤ 6, 2x + y ≥ 4, x ≥ 0, y ≥ 0?
+A) (1, 1)
+B) (5, 2)
+C) (2, 3)
+D) (0, 7)
+ANS: C
+EXP: (2, 3): 2 + 3 = 5 ≤ 6 and 4 + 3 = 7 ≥ 4, so it satisfies all. (1, 1) gives 2x + y = 3 < 4; (5, 2) gives x + y = 7 > 6; (0, 7) gives x + y = 7 > 6.
+
+Q: The maximum value of Z = 3x + 2y subject to x + y ≤ 4, x + 3y ≤ 6, x ≥ 0, y ≥ 0 is:
+A) 12
+B) 11
+C) 4
+D) 18
+ANS: A
+EXP: Corner points: (0, 0), (4, 0), (3, 1) [solving x + y = 4 and x + 3y = 6] and (0, 2). Z = 0, 12, 11 and 4. Maximum Z = 12 at (4, 0).
+
+Q: How many 4-digit numbers with all digits different can be formed using the digits 1, 2, 3, 4, 5 and 6?
+A) 1,296
+B) 360
+C) 15
+D) 720
+ANS: B
+EXP: ⁶P₄ = 6 × 5 × 4 × 3 = 360. 1,296 = 6⁴ allows repetition; 15 = ⁶C₄ ignores order.
+
+Q: In how many ways can the letters of the word MOTHER be arranged so that the vowels always come together?
+A) 720
+B) 120
+C) 240
+D) 480
+ANS: C
+EXP: Treat O and E as one unit: 5 units can be arranged in 5! = 120 ways, and the two vowels among themselves in 2! = 2 ways. Total = 240.
+
+Q: The number of diagonals of a polygon with 10 sides is:
+A) 45
+B) 90
+C) 70
+D) 35
+ANS: D
+EXP: Diagonals = ¹⁰C₂ − 10 = 45 − 10 = 35. 45 counts all lines joining vertices, including the 10 sides.
+
+Q: A team of 11 players is to be chosen from 14 players. Two particular players must always be included and one particular player must always be excluded. The number of ways is:
+A) 165
+B) 55
+C) 364
+D) 78
+ANS: B
+EXP: Include 2 and exclude 1: choose the remaining 9 players from 14 − 3 = 11, i.e. ¹¹C₉ = ¹¹C₂ = 55.
+
+Q: Which term of the AP 7, 11, 15, … is 119?
+A) 28th
+B) 29th
+C) 30th
+D) 31st
+ANS: B
+EXP: a = 7, d = 4. 7 + (n − 1)4 = 119 gives n − 1 = 28, so n = 29.
+
+Q: The sum of the first 6 terms of the GP 2, 6, 18, … is:
+A) 1,458
+B) 486
+C) 364
+D) 728
+ANS: D
+EXP: S₆ = a(rⁿ − 1)/(r − 1) = 2(3⁶ − 1)/2 = 729 − 1 = 728. 486 is the 6th term.
+
+Q: The recurring decimal 0.454545… expressed as a fraction is:
+A) 5/11
+B) 9/20
+C) 4/9
+D) 45/100
+ANS: A
+EXP: 0.4545… = 0.45 + 0.0045 + … is a GP with a = 45/100 and r = 1/100. Sum = (45/100)/(99/100) = 45/99 = 5/11.
+
+Q: The sum of the first n terms of an AP is 3n² + 2n. Its 10th term is:
+A) 320
+B) 62
+C) 59
+D) 56
+ANS: C
+EXP: T₁₀ = S₁₀ − S₉ = (300 + 20) − (243 + 18) = 320 − 261 = 59. Check: a = S₁ = 5 and d = 6, so T₁₀ = 5 + 9 × 6 = 59. 320 is S₁₀.
+
+Q: In a group of 60 people, 35 like tea, 30 like coffee and 10 like neither. How many like both tea and coffee?
+A) 5
+B) 25
+C) 15
+D) 10
+ANS: C
+EXP: n(T ∪ C) = 60 − 10 = 50. n(T ∩ C) = 35 + 30 − 50 = 15.
+
+Q: On the set A = {1, 2, 3}, the relation R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} is:
+A) an equivalence relation
+B) symmetric and transitive, but not reflexive
+C) reflexive and transitive, but not symmetric
+D) reflexive, but neither symmetric nor transitive
+ANS: D
+EXP: All (a, a) are present, so R is reflexive. (1, 2) ∈ R but (2, 1) ∉ R, so it is not symmetric. (1, 2) and (2, 3) ∈ R but (1, 3) ∉ R, so it is not transitive.
+
+Q: The value of lim (x→2) (x³ − 8)/(x − 2) is:
+A) 12
+B) 8
+C) 4
+D) 0
+ANS: A
+EXP: Using lim (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹: 3 × 2² = 12. Or factorise: x³ − 8 = (x − 2)(x² + 2x + 4), and at x = 2 the second factor is 4 + 4 + 4 = 12.
+
+Q: If f(x) = (3x + 2)/(x − 1), x ≠ 1, then f⁻¹(x) is:
+A) (x + 2)/(x − 3)
+B) (x − 3)/(x + 2)
+C) (x − 2)/(x + 3)
+D) (3x − 2)/(x + 1)
+ANS: A
+EXP: Put y = (3x + 2)/(x − 1): xy − y = 3x + 2, so x(y − 3) = y + 2 and x = (y + 2)/(y − 3). Hence f⁻¹(x) = (x + 2)/(x − 3), x ≠ 3.
+
+Q: If y = x²eˣ, then dy/dx is:
+A) 2xeˣ
+B) x²eˣ
+C) eˣ(x² + 2)
+D) eˣ(x² + 2x)
+ANS: D
+EXP: Product rule: d/dx(x²) × eˣ + x² × d/dx(eˣ) = 2xeˣ + x²eˣ = eˣ(x² + 2x).
+
+Q: A firm's total revenue is R = 60x − 2x², where x is the number of units sold. The marginal revenue when x = 10 is:
+A) ₹400
+B) ₹20
+C) ₹40
+D) ₹60
+ANS: B
+EXP: MR = dR/dx = 60 − 4x. At x = 10, MR = 60 − 40 = ₹20. ₹400 is the total revenue at x = 10, and ₹40 is the average revenue (60 − 2x).
+
+Q: The value of ∫₀² (3x² + 2x) dx is:
+A) 16
+B) 8
+C) 14
+D) 12
+ANS: D
+EXP: ∫(3x² + 2x) dx = x³ + x². From 0 to 2: (8 + 4) − 0 = 12.
+
+Q: The marginal cost of producing x units is MC = 3x² − 8x + 10 and the fixed cost is ₹50. The total cost of producing 4 units is:
+A) ₹90
+B) ₹40
+C) ₹74
+D) ₹106
+ANS: A
+EXP: C(x) = ∫MC dx = x³ − 4x² + 10x + k, and k = fixed cost = 50. C(4) = 64 − 64 + 40 + 50 = ₹90. ₹40 leaves out the fixed cost.
