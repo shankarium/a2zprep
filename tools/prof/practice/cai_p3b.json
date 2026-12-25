@@ -138,5 +138,205 @@
   "a": 0,
   "m": "A credit note must be declared by 30 November following the end of the financial year of supply or the date of furnishing the annual return, whichever is earlier. The annual return was filed on 15 October 2026, which is earlier than 30 November 2026.",
   "tr": "Taking 30 November without checking the earlier date."
+ },
+ {
+  "t": "GST Council",
+  "l": "E",
+  "q": "In the GST Council, the vote of the Central Government carries a weight of:",
+  "o": [
+   "One-half of the votes cast",
+   "One-third of the votes cast",
+   "Two-thirds of the votes cast",
+   "One-fourth of the votes cast"
+  ],
+  "a": 1,
+  "m": "Article 279A(9): the Centre's vote has a weight of one-third of the total votes cast, and all States together two-thirds; a decision needs three-fourths of the weighted votes of members present and voting."
+ },
+ {
+  "t": "Supply without consideration",
+  "l": "M",
+  "q": "Diya Exports gives a gold coin worth ₹60,000 to an employee on her work anniversary, free of cost. Under GST this is:",
+  "o": [
+   "Not a supply, because there is no consideration",
+   "A supply only of the amount above ₹50,000",
+   "A supply, because gifts above ₹50,000 in a year to an employee are covered by Schedule I",
+   "Exempt as a service by an employer"
+  ],
+  "a": 2,
+  "m": "Schedule I para 2 treats supplies between related persons (employer and employee) as supplies even without consideration, but its proviso excludes gifts up to ₹50,000 a year. A gift of ₹60,000 exceeds the limit, so the whole gift is a supply.",
+  "tr": "Taxing only the excess over ₹50,000."
+ },
+ {
+  "t": "Mixed supply",
+  "l": "M",
+  "q": "A shop sells, for one price, a back-to-school pack of a school bag (assume 18%), notebooks (assume nil) and a water bottle (assume 5%). Each item is also sold separately. The pack is taxed at:",
+  "o": [
+   "18%",
+   "5%",
+   "The rate of the item with the highest value",
+   "Each item at its own rate on a proportionate price"
+  ],
+  "a": 0,
+  "m": "The items are not naturally bundled and are sold for a single price, so this is a mixed supply under section 8(b), taxed at the rate of the item with the highest rate, here 18%."
+ },
+ {
+  "t": "Reverse charge",
+  "l": "M",
+  "q": "Which of the following is taxed under reverse charge for a registered company (not under composition)?",
+  "o": [
+   "Security services supplied by a private limited company",
+   "Freight charged by a GTA that has opted to pay tax at 18% itself",
+   "Legal services by an advocate to an individual in a family dispute",
+   "Renting of a commercial shop to the company by an unregistered individual"
+  ],
+  "a": 3,
+  "m": "Renting of immovable property other than a residential dwelling by an unregistered person to a registered person (other than a composition taxpayer) is under reverse charge. Security services by a body corporate are under forward charge, a GTA that opts to pay tax is under forward charge, and legal services to an individual for non-business purposes are exempt."
+ },
+ {
+  "t": "Composition levy",
+  "l": "E",
+  "q": "A trader under the composition scheme (section 10(1)) pays tax at:",
+  "o": [
+   "1% of the turnover of taxable supplies of goods and services in the State",
+   "5% of turnover",
+   "6% of turnover",
+   "2% of turnover including exempt supplies"
+  ],
+  "a": 0,
+  "m": "Rule 7: traders (suppliers other than manufacturers and restaurants) pay 1% (0.5% CGST + 0.5% SGST) of the turnover of taxable supplies of goods and services in the State. Restaurants pay 5%; the section 10(2A) option is 6%."
+ },
+ {
+  "t": "Composition for services",
+  "l": "H",
+  "q": "Ravi, a consultant, had aggregate turnover of ₹45 lakh in FY 2024-25 from consultancy services only (all intra-State). Which statement is correct for FY 2025-26?",
+  "o": [
+   "He can opt for section 10(1) composition at 1%",
+   "He can opt for section 10(2A) at 6%",
+   "He cannot opt for any composition scheme as a service provider",
+   "He can opt for section 10(1) only if he also supplies goods"
+  ],
+  "a": 1,
+  "m": "Section 10(1) is not open to service providers other than restaurants (marginal services aside). Section 10(2A) allows a supplier of services with aggregate turnover up to ₹50 lakh in the preceding year, who is not eligible under 10(1), to pay tax at 6% (3% + 3%)."
+ },
+ {
+  "t": "Place of supply: training",
+  "l": "M",
+  "q": "TechSkill Pvt. Ltd, registered in Tamil Nadu, conducts a training programme in Kochi (Kerala) for individuals who are not registered under GST. The tax charged is:",
+  "o": [
+   "CGST + SGST of Tamil Nadu",
+   "IGST, as the place of supply is Kerala",
+   "CGST + SGST of Kerala",
+   "IGST, as the place of supply is outside India"
+  ],
+  "a": 1,
+  "m": "Under section 12(5) of the IGST Act, training services to an unregistered person have their place of supply where the services are performed, that is Kerala. The supplier is in Tamil Nadu, so the supply is inter-State and IGST applies."
+ },
+ {
+  "t": "Exemptions",
+  "l": "E",
+  "q": "Tickets for a recognised sporting event are sold at ₹600 each. The service of admission is:",
+  "o": [
+   "Exempt, as sporting events are always exempt",
+   "Exempt up to ₹500 and taxable on ₹100",
+   "Taxable, as the exemption covers only tickets up to ₹500",
+   "Outside GST under Schedule III"
+  ],
+  "a": 2,
+  "m": "The exemption for the right to admission to a recognised sporting event applies only where the consideration does not exceed ₹500 per person. A ₹600 ticket is fully taxable."
+ },
+ {
+  "t": "Time of supply: reverse charge services",
+  "l": "M",
+  "q": "A registered company receives a legal service from an advocate, who issues his invoice on 10 January. The company pays him on 5 March. The time of supply is:",
+  "o": [
+   "10 January",
+   "10 February",
+   "12 March",
+   "5 March"
+  ],
+  "a": 3,
+  "m": "Under section 13(3), for services under reverse charge the time of supply is the earlier of the date of payment and the date immediately after 60 days from the supplier's invoice. Payment on 5 March comes before the end of the 60-day period, so the time of supply is 5 March.",
+  "tr": "Using the 30-day rule meant for goods."
+ },
+ {
+  "t": "Value of supply",
+  "l": "H",
+  "q": "Mira Industries sells goods at ₹2,00,000 (excluding GST) after a Central Government subsidy of ₹20,000. It also receives ₹10,000 from a private foundation linked to the price, charges ₹3,000 for packing and gives a trade discount of ₹4,000 shown on the invoice. The buyer pays ₹5,000 directly to the transporter for freight that was Mira's liability. The value of supply is:",
+  "o": [
+   "₹2,14,000",
+   "₹2,34,000",
+   "₹2,09,000",
+   "₹2,18,000"
+  ],
+  "a": 0,
+  "m": "Value = ₹2,00,000 + private subsidy ₹10,000 (section 15(2)(e)) + packing ₹3,000 (15(2)(c)) + freight paid by the buyer on the supplier's behalf ₹5,000 (15(2)(b)) − invoice discount ₹4,000 (15(3)(a)) = ₹2,14,000. Government subsidies are excluded, so ₹2,34,000 is wrong.",
+  "tr": "Adding the Central Government subsidy to value."
+ },
+ {
+  "t": "Blocked credit: motor vehicles",
+  "l": "M",
+  "q": "A driving school buys a five-seater car to train its students. The ITC on the car is:",
+  "o": [
+   "Blocked, as it is a motor vehicle with seating capacity up to 13",
+   "Available, as the car is used for imparting training on driving",
+   "Available only up to 50%",
+   "Available only if the car is used for transport of employees"
+  ],
+  "a": 1,
+  "m": "Section 17(5)(a) blocks ITC on motor vehicles for transport of persons with seating up to 13 persons, except when used for further supply of such vehicles, transport of passengers, or imparting training on driving them."
+ },
+ {
+  "t": "Rule 42 reversal",
+  "l": "H",
+  "q": "For a month, common ITC (C2) is ₹60,000. Turnover in the State: exempt supplies ₹20 lakh, zero-rated exports ₹10 lakh and taxable domestic supplies ₹50 lakh. Common inputs are not used for non-business purposes. The ITC attributable to exempt supplies (D1) is:",
+  "o": [
+   "₹22,500",
+   "₹20,000",
+   "₹15,000",
+   "Nil"
+  ],
+  "a": 2,
+  "m": "D1 = (exempt turnover ÷ total turnover) × C2 = (20 ÷ 80) × ₹60,000 = ₹15,000. Zero-rated exports are not exempt supplies, so they are not in E (₹22,500 wrongly adds them); they are in the total turnover F.",
+  "tr": "Treating exports as exempt supplies in rule 42."
+ },
+ {
+  "t": "TCS by e-commerce operator",
+  "l": "M",
+  "q": "Sellers made intra-State taxable supplies of ₹20 lakh through an e-commerce operator in a month, and goods of ₹2 lakh were returned in the same month. The TCS to be collected by the operator is:",
+  "o": [
+   "₹18,000",
+   "₹10,000",
+   "₹4,500",
+   "₹9,000"
+  ],
+  "a": 3,
+  "m": "Section 52 TCS is on the net value of taxable supplies (₹20 lakh − ₹2 lakh = ₹18 lakh) at 0.5% from 10 July 2024 (0.25% CGST + 0.25% SGST): ₹9,000. ₹18,000 uses the old 1% rate; ₹10,000 ignores the returns."
+ },
+ {
+  "t": "E-way bill",
+  "l": "E",
+  "q": "An e-way bill is generally required for the movement of goods when the consignment value exceeds:",
+  "o": [
+   "₹50,000",
+   "₹1,00,000",
+   "₹25,000",
+   "₹2,50,000"
+  ],
+  "a": 0,
+  "m": "Rule 138 requires an e-way bill where the consignment value exceeds ₹50,000. Inter-State job-work and handicraft movements need one even below this value."
+ },
+ {
+  "t": "Utilisation of ITC",
+  "l": "H",
+  "q": "Output tax for a month: IGST ₹1,00,000, CGST ₹80,000, SGST ₹80,000. ITC: IGST ₹1,50,000, CGST ₹20,000, SGST ₹70,000. The minimum tax payable in cash is:",
+  "o": [
+   "₹60,000",
+   "₹35,000",
+   "₹20,000",
+   "₹10,000"
+  ],
+  "a": 2,
+  "m": "IGST credit must be used first: ₹1,00,000 against IGST, leaving ₹50,000. Use it against CGST, the head with less own credit: CGST ₹80,000 − ₹50,000 − ₹20,000 = ₹10,000 cash; SGST ₹80,000 − ₹70,000 = ₹10,000 cash. Total ₹20,000. Using the balance IGST against SGST leaves ₹40,000 of SGST credit idle and ₹60,000 of CGST to be paid in cash.",
+  "sc": "If all credits can be used, cash = total output − total ITC = ₹2,60,000 − ₹2,40,000 = ₹20,000."
  }
 ]

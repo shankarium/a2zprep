@@ -139,5 +139,208 @@
   "a": 1,
   "m": "Advance tax is computed on tax after TDS: ₹3,00,000 less ₹60,000 = ₹2,40,000. By 15 December, 75% must have been paid cumulatively: ₹1,80,000. ₹2,25,000 wrongly applies 75% to the tax before TDS.",
   "tr": "Ignoring TDS while computing advance tax."
+ },
+ {
+  "t": "Tax rates and rebate",
+  "l": "E",
+  "q": "Asha, a resident individual aged 30, has not opted out of the default regime. Her total income for AY 2026-27 is ₹10,00,000, all from salary. Her tax liability is:",
+  "o": [
+   "Nil",
+   "₹40,000",
+   "₹41,600",
+   "₹60,000"
+  ],
+  "a": 0,
+  "m": "Tax on slabs = 5% of ₹4,00,000 + 10% of ₹2,00,000 = ₹40,000. Total income does not exceed ₹12,00,000, so the rebate under section 87A (up to ₹60,000) wipes it out and no cess arises. ₹41,600 adds cess without allowing the rebate.",
+  "sc": "New regime: no tax for a resident individual whose total income (excluding special-rate income) is up to ₹12 lakh."
+ },
+ {
+  "t": "Marginal relief",
+  "l": "M",
+  "q": "Vikram, a resident individual in the default regime, has total income of ₹12,50,000 (no special-rate income) for AY 2026-27. His tax liability including cess is:",
+  "o": [
+   "₹70,200",
+   "₹67,500",
+   "₹52,000",
+   "₹50,000"
+  ],
+  "a": 2,
+  "m": "Slab tax = ₹20,000 + ₹40,000 + 15% of ₹50,000 = ₹67,500. Marginal relief under section 87A limits tax to the income above ₹12,00,000, that is ₹50,000. Add cess 4% = ₹2,000: ₹52,000. ₹70,200 ignores marginal relief; ₹50,000 forgets cess.",
+  "tr": "Forgetting that marginal relief applies just above ₹12 lakh in the new regime."
+ },
+ {
+  "t": "Residential status",
+  "l": "M",
+  "q": "Rahul, an Indian citizen employed in London and liable to tax in the UK, visited India for 150 days in PY 2025-26. He was in India for 420 days in the four preceding years. His income other than from foreign sources is ₹12 lakh. His status for AY 2026-27 is:",
+  "o": [
+   "Resident and ordinarily resident",
+   "Non-resident",
+   "Resident but not ordinarily resident",
+   "Deemed resident under section 6(1A)"
+  ],
+  "a": 1,
+  "m": "For a citizen on a visit to India, the 60-day condition becomes 182 days; the 120-day version applies only when income other than from foreign sources exceeds ₹15 lakh. With 150 days he meets neither basic condition, so he is non-resident. Section 6(1A) does not apply because he is liable to tax in the UK and his Indian income is not above ₹15 lakh.",
+  "tr": "Applying the 120-day rule without checking the ₹15 lakh test."
+ },
+ {
+  "t": "Deemed resident",
+  "l": "H",
+  "q": "Nisha, an Indian citizen, is not liable to tax in any country because of residence or domicile. She stayed in India for 50 days in PY 2025-26, and her income other than from foreign sources is ₹16 lakh. She also earns ₹5 lakh from a business in Dubai controlled from Dubai. Which statement is correct?",
+  "o": [
+   "She is non-resident and the Dubai income is not taxable",
+   "She is resident and ordinarily resident and the Dubai income is taxable",
+   "She is resident but not ordinarily resident, and the Dubai income is not taxable",
+   "She is resident but not ordinarily resident, and the Dubai income is taxable"
+  ],
+  "a": 2,
+  "m": "Under section 6(1A) an Indian citizen with income other than from foreign sources above ₹15 lakh who is not liable to tax elsewhere is deemed resident, and section 6(6)(d) makes such a person RNOR. An RNOR is not taxed on income accruing and received outside India unless it is from a business controlled in India; the Dubai business is controlled from Dubai.",
+  "tr": "Treating a deemed resident as ROR."
+ },
+ {
+  "t": "Salaries: gratuity",
+  "l": "M",
+  "q": "Mohan, a private employee covered by the Payment of Gratuity Act, retires after 20 years and 7 months of service. His last drawn basic plus DA was ₹52,000 a month and he received gratuity of ₹7,00,000. The taxable gratuity is:",
+  "o": [
+   "₹70,000",
+   "₹1,00,000",
+   "Nil",
+   "₹1,60,000"
+  ],
+  "a": 0,
+  "m": "For a covered employee, the exempt limit is 15/26 × last drawn salary × years of service, counting a part of a year above six months as a full year: 15/26 × ₹52,000 × 21 = ₹6,30,000. Exempt = least of ₹20,00,000, ₹7,00,000 and ₹6,30,000 = ₹6,30,000; taxable ₹70,000. ₹1,00,000 counts only 20 years.",
+  "tr": "Ignoring the six-month rounding that applies to covered employees."
+ },
+ {
+  "t": "Other sources: family pension",
+  "l": "E",
+  "q": "Lalitha, a widow in the default regime, receives family pension of ₹1,20,000 for the year. The amount taxable as income from other sources is:",
+  "o": [
+   "₹1,05,000",
+   "₹95,000",
+   "₹80,000",
+   "₹1,20,000"
+  ],
+  "a": 1,
+  "m": "Section 57(iia): deduction is one-third of the pension or ₹25,000 (new regime), whichever is less. One-third = ₹40,000, so the deduction is ₹25,000 and ₹95,000 is taxable. ₹1,05,000 uses the old-regime limit of ₹15,000."
+ },
+ {
+  "t": "House property: two self-occupied houses",
+  "l": "M",
+  "q": "Gopi has opted out of the default regime. He occupies two houses for his own residence. Interest on loans taken in 2020 to buy them is ₹1,40,000 and ₹1,10,000. His income from house property for AY 2026-27 is:",
+  "o": [
+   "Loss of ₹2,50,000",
+   "Loss of ₹1,40,000",
+   "Second house is deemed let out and taxed",
+   "Loss of ₹2,00,000"
+  ],
+  "a": 3,
+  "m": "Under section 23(2) the annual value of up to two self-occupied houses is nil, and the interest deduction under section 24(b) for them together is limited to ₹2,00,000. So the loss is ₹2,00,000. No house is deemed let out when only two are self-occupied."
+ },
+ {
+  "t": "Business: section 43B(h)",
+  "l": "M",
+  "q": "Sharp Traders bought goods for ₹3,00,000 on 1 March 2026 from a registered micro enterprise under a written agreement allowing 45 days' credit. It paid on 25 May 2026, before the due date of its return. The purchase is deductible in:",
+  "o": [
+   "PY 2025-26, because it was paid before the due date of return",
+   "PY 2026-27, the year of actual payment",
+   "PY 2025-26, because purchases are not covered by section 43B",
+   "Neither year"
+  ],
+  "a": 1,
+  "m": "Section 43B(h) allows a sum payable to a micro or small enterprise beyond the time limit in section 15 of the MSMED Act (here 45 days, ending 15 April 2026) only in the year of actual payment. The relief for payment before the due date of return does not apply to clause (h).",
+  "tr": "Applying the 'paid before due date of return' rule to MSE dues."
+ },
+ {
+  "t": "Presumptive taxation",
+  "l": "H",
+  "q": "Ramesh, a resident trader, has turnover of ₹2.8 crore for PY 2025-26, of which ₹20 lakh was received in cash. Which statement about section 44AD is correct?",
+  "o": [
+   "He can declare 6% of ₹2.6 crore plus 8% of ₹20 lakh",
+   "He can declare 8% of ₹2.8 crore",
+   "He is not eligible, because cash receipts exceed 5% and turnover exceeds ₹2 crore",
+   "He is eligible because turnover is below ₹3 crore"
+  ],
+  "a": 2,
+  "m": "The ₹3 crore limit applies only if cash receipts do not exceed 5% of turnover. Cash receipts are ₹20 lakh, about 7.1% of ₹2.8 crore, so the limit stays at ₹2 crore and his turnover exceeds it.",
+  "tr": "Using the ₹3 crore limit without testing the 5% cash condition."
+ },
+ {
+  "t": "Capital gains: bonus shares",
+  "l": "M",
+  "q": "Priya was allotted listed bonus shares in 2021 and sold them on a stock exchange in August 2025 (STT paid) for ₹3,00,000. She has no other capital gain. Tax on the gain, before cess, is:",
+  "o": [
+   "₹37,500",
+   "₹21,875",
+   "₹60,000",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "Cost of bonus shares is nil and they are long-term (held over 12 months from allotment). LTCG ₹3,00,000 is taxed under section 112A at 12.5% on the amount above ₹1,25,000: 12.5% of ₹1,75,000 = ₹21,875. ₹37,500 ignores the ₹1,25,000 exemption; ₹60,000 uses 20%."
+ },
+ {
+  "t": "Capital gains: section 54EC",
+  "l": "H",
+  "q": "Arjun's long-term capital gain on the sale of a commercial building in November 2025 is ₹80 lakh. Within six months he invests ₹60 lakh in bonds of the National Highways Authority of India. His taxable LTCG is:",
+  "o": [
+   "₹20 lakh",
+   "₹80 lakh",
+   "Nil",
+   "₹30 lakh"
+  ],
+  "a": 3,
+  "m": "Section 54EC exempts the amount invested in specified bonds within six months, but not more than ₹50 lakh in the year of transfer and the next year together. Exemption ₹50 lakh; taxable ₹30 lakh.",
+  "tr": "Ignoring the ₹50 lakh ceiling."
+ },
+ {
+  "t": "Other sources: winnings",
+  "l": "E",
+  "q": "Deepa, a resident, won ₹1,00,000 in a television game show and spent ₹10,000 on travel to take part. Ignoring rebate and cess, the tax attributable to the winnings is:",
+  "o": [
+   "₹30,000",
+   "₹27,000",
+   "Nil, as her other income is below the basic exemption limit",
+   "₹10,000"
+  ],
+  "a": 0,
+  "m": "Winnings are taxed at a flat 30% under section 115BB on the gross amount; no expense is deductible (section 58(4)) and the basic exemption limit cannot be set against them. 30% of ₹1,00,000 = ₹30,000."
+ },
+ {
+  "t": "Clubbing: business investment",
+  "l": "M",
+  "q": "On 1 April 2024 Anil gifted ₹6,00,000 to his wife, who started a business on 1 April 2025 with that money and ₹9,00,000 of her own. The business earned ₹5,00,000 in PY 2025-26. The amount clubbed with Anil is:",
+  "o": [
+   "₹5,00,000",
+   "₹3,33,333",
+   "₹2,00,000",
+   "Nil"
+  ],
+  "a": 2,
+  "m": "Under section 64(1)(iv) read with its Explanation, profit is clubbed in the ratio of the gifted amount to the total investment on the first day of the previous year: ₹5,00,000 × 6/15 = ₹2,00,000."
+ },
+ {
+  "t": "TDS on rent",
+  "l": "M",
+  "q": "Zen Ltd pays rent of ₹55,000 a month to a resident individual for an office building from April 2025. The tax to be deducted each month is:",
+  "o": [
+   "₹1,100",
+   "₹5,500",
+   "Nil",
+   "₹500"
+  ],
+  "a": 1,
+  "m": "From 1 April 2025, section 194-I applies when rent exceeds ₹50,000 for a month or part of a month. The rate for land or building is 10% on the whole rent: ₹5,500 a month. ₹1,100 uses the 2% rate for plant and machinery; ₹500 wrongly taxes only the excess over ₹50,000."
+ },
+ {
+  "t": "Updated return",
+  "l": "E",
+  "q": "Under the Income-tax Act, 1961 as amended by the Finance Act, 2025, an updated return for AY 2026-27 may be filed within:",
+  "o": [
+   "12 months from the end of the assessment year",
+   "24 months from the end of the assessment year",
+   "36 months from the end of the assessment year",
+   "48 months from the end of the assessment year"
+  ],
+  "a": 3,
+  "m": "The Finance Act, 2025 extended the time for an updated return under section 139(8A) from 24 to 48 months from the end of the relevant assessment year, with additional tax of 60% (25 to 36 months) and 70% (37 to 48 months)."
  }
 ]

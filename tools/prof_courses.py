@@ -247,10 +247,18 @@ PAPER_LINKS = {
 
 # ------------------------------------------------------------------ study notes (library chapters and books)
 READER = [(f'{BOOK[k]}-{f.split("_")[1]}', _title(f), SHORTS[k], [f]) for k in ORDER for f, _, _ in PAPERS[k]]
+_CAI_EXTRA = [('cai_p1_detail', 'Paper 1, Detailed Chapter Notes'), ('cai_p2_detail', 'Paper 2, Detailed Chapter Notes'), ('cai_p3a_detail', 'Paper 3A, Detailed Chapter Notes'),
+              ('cai_p3b_detail', 'Paper 3B, Detailed Chapter Notes'), ('cai_p4_detail', 'Paper 4, Detailed Chapter Notes'), ('cai_p5_detail', 'Paper 5, Detailed Chapter Notes'),
+              ('cai_p6a_detail', 'Paper 6A, Detailed Chapter Notes'), ('cai_p6b_detail', 'Paper 6B, Detailed Chapter Notes')]
+_CAI_MODELS = ['cai_p1_model', 'cai_p2_model', 'cai_p3_model', 'cai_p4_model', 'cai_p5_model', 'cai_p6_model']
+READER += [(f'ca-intermediate-{f.split("_")[1]}-detailed-notes', _title(f), SHORTS['CAINT'], [f]) for f, _ in _CAI_EXTRA]
+READER += [(f'ca-intermediate-{f.split("_")[1]}-model-paper-1', _title(f), SHORTS['CAINT'], [f]) for f in _CAI_MODELS]
 WEBBOOKS = [('ca-intermediate', 'CA Intermediate (All Six Papers)', ['CAINT'], None),
             ('cs-executive', 'CS Executive (All Seven Papers)', ['CSEXE'], None),
             ('cma-intermediate', 'CMA Intermediate (All Eight Papers)', ['CMAINT'], None)]
 WEB_PARTS = {BOOK[k]: [(f'Part {i}: {sec.replace(": ", ", ", 1)}', [f]) for i, (f, sec, _) in enumerate(PAPERS[k], 1)] for k in ORDER}
+WEB_PARTS['ca-intermediate'] += [(f'Part {i}: {t}', [f]) for i, (f, t) in enumerate(_CAI_EXTRA, len(PAPERS['CAINT']) + 1)]
+WEB_PARTS['ca-intermediate'].append((f'Part {len(WEB_PARTS["ca-intermediate"]) + 1}: Model Papers with Suggested Answers (written part, all six papers)', _CAI_MODELS))
 WEB_SCOPE = {'ca-intermediate': 'CA Intermediate (New Scheme), all six papers', 'cs-executive': 'CS Executive (Syllabus 2022), all seven papers',
              'cma-intermediate': 'CMA Intermediate (Syllabus 2022), all eight papers'}
 _GROUPS = {'CAINT': [('Group I', ('cai_p1', 'cai_p2', 'cai_p3a', 'cai_p3b')), ('Group II', ('cai_p4', 'cai_p5', 'cai_p6a', 'cai_p6b'))],
@@ -277,6 +285,10 @@ MOCKS = ([dict(slug=f'ca-intermediate-paper-{n}-mcq-test-1', code='CAINT', title
                sections=[('Case-scenario MCQs', f'cai_p{n}', 2, 0, None)],
                marking='+2 for a correct answer, 0 for a wrong or skipped answer: ICAI has no negative marking in Intermediate MCQs.', setting=_CA_SET, qual=None)
           for n, t in _CA_TESTS]
+         + [dict(slug=f'ca-intermediate-paper-{n}-mcq-test-2', code='CAINT', title=f'CA Intermediate Paper {n} ({t}): MCQ Section Test 2', mins=45, sectional=False,
+                 sections=[('Case-scenario MCQs', f'cai_p{n}_2', 2, 0, None)],
+                 marking='+2 for a correct answer, 0 for a wrong or skipped answer: ICAI has no negative marking in Intermediate MCQs.', setting=_CA_SET, qual=None)
+            for n, t in _CA_TESTS]
          + [dict(slug=f'cma-intermediate-paper-{n}-mcq-test-1', code='CMAINT', title=f'CMA Intermediate Paper {n} ({t}): Question 1 MCQ Test 1', mins=40, sectional=False,
                  sections=[('Question 1: multiple-choice questions', f'cmai_p{n}', 2, 0, None)],
                  marking='+2 for a correct answer, 0 for a wrong or skipped answer.', setting=_CMA_SET, qual=None)

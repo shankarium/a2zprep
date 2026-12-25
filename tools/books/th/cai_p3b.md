@@ -13,7 +13,7 @@ GST came into force on 1 July 2017 after the Constitution (One Hundred and First
 - Alcoholic liquor for human consumption is outside GST. On petroleum crude, diesel, petrol, natural gas and aviation turbine fuel, GST applies only from a date to be notified on the Council's recommendation.
 
 ### GST Council
-Article 279A sets up the Council: the Union Finance Minister (chair), the Union Minister of State for Finance and the State Finance Ministers. The Centre's vote carries one-third weight and the States together two-thirds; a decision needs three-fourths of the weighted votes of members present and voting.
+Article 279A sets up the Council: the Union Finance Minister (chair), the Union Minister of State in charge of Revenue or Finance, and the Minister in charge of Finance or Taxation (or another Minister nominated) of each State. The Centre's vote carries one-third weight and the States together two-thirds; a decision needs three-fourths of the weighted votes of members present and voting.
 
 **Worked illustration.** A trader in Pune sells goods to a buyer in Nagpur (both Maharashtra) and to a buyer in Indore (Madhya Pradesh). Assume a rate of 18%. The Nagpur sale attracts CGST 9% and SGST 9%; the Indore sale attracts IGST 18%.
 
@@ -36,7 +36,7 @@ Examples: services by an employee to the employer in the course of employment, s
 ### Composite and mixed supply
 A **composite supply** has naturally bundled items with one principal supply and is taxed at the rate of the principal supply. A **mixed supply** combines items that are not naturally bundled for one price and is taxed at the highest rate among them.
 
-**Worked illustration.** A hotel sells a "festival hamper" of sweets, dry fruits and a bottle of aerated drink for one price. Assume rates of 5%, 12% and 28%. The items are not naturally bundled, so it is a mixed supply taxed at 28%.
+**Worked illustration.** A hotel sells a "festival hamper" of sweets, dry fruits and a bottle of aerated drink for one price. Assume (for the illustration) that the items carry rates of 5%, 18% and 40%. The items are not naturally bundled, so it is a mixed supply taxed at the highest rate, 40%. Since 22 September 2025 the main GST slabs are 5% and 18%, with 40% for a small list of goods; questions in the exam state the rate to use.
 
 **Remember:**
 - Business test applies to most supplies; import of services is the exception.

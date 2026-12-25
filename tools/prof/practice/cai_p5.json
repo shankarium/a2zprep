@@ -288,5 +288,414 @@
   "a": 0,
   "m": "Clause 9 of Part I of the First Schedule makes it professional misconduct for a chartered accountant in practice to accept an appointment as auditor of a company without first ascertaining from it whether the requirements of the Companies Act on appointment of auditors have been complied with. A later resolution does not cure the failure to check before accepting. Clause 10 deals with fees based on profits or results, and Clause 1 of the Second Schedule with disclosing client information.",
   "sc": "Company audit: check that appointment provisions are complied with before accepting."
+ },
+ {
+  "t": "Engagement standards",
+  "l": "E",
+  "q": "Dhruv Infra Ltd asks its auditor to examine its projected profit and loss account for the next three years, to be submitted to a lender. Under which series of ICAI engagement standards does this engagement fall?",
+  "o": [
+   "Standards on Auditing (SAs)",
+   "Standards on Review Engagements (SREs)",
+   "Standards on Assurance Engagements (SAEs)",
+   "Standards on Related Services (SRSs)"
+  ],
+  "a": 2,
+  "m": "Projections are prospective financial information, not historical information. Assurance engagements other than audits and reviews of historical financial information, including examination of prospective financial information, fall under the SAEs (the 3000 series). SAs apply to audits of historical financial information, so they are the tempting but wrong choice.",
+  "sc": "Historical: SA (audit) or SRE (review). Future-oriented: SAE. No assurance: SRS."
+ },
+ {
+  "t": "Inherent limitations",
+  "l": "M",
+  "q": "The auditor of Ketan Exports Ltd decides not to seek confirmations or any other evidence for overseas receivables of ₹6 crore (material) because replies take long and courier costs are high. Which statement is correct?",
+  "o": [
+   "The decision is not acceptable: difficulty, time or cost alone is not a valid basis for omitting a procedure for which there is no alternative",
+   "The decision is acceptable because an audit is subject to inherent limitations of time and cost",
+   "The decision is acceptable if management gives a written representation on the balances",
+   "The decision is acceptable because reasonable assurance does not require evidence on every balance"
+  ],
+  "a": 0,
+  "m": "SA 200 recognises that the audit must be completed within reasonable time and cost, but states that the matter of difficulty, time or cost involved is not in itself a valid basis for omitting a procedure for which there is no alternative or for being satisfied with less than persuasive evidence. A written representation cannot replace evidence on a material balance.",
+  "tr": "Reading 'inherent limitations' as permission to skip material evidence."
+ },
+ {
+  "t": "Materiality",
+  "l": "M",
+  "q": "For Varun Agro Ltd the auditor uses 5% of profit before tax of ₹24,00,00,000 as overall materiality and sets performance materiality at 60% of overall materiality. Performance materiality is:",
+  "o": [
+   "₹1,20,00,000",
+   "₹14,40,000",
+   "₹96,00,000",
+   "₹72,00,000"
+  ],
+  "a": 3,
+  "m": "Overall materiality = 5% × ₹24,00,00,000 = ₹1,20,00,000. Performance materiality = 60% × ₹1,20,00,000 = ₹72,00,000. ₹1,20,00,000 is overall materiality itself; performance materiality is always set lower. The percentages are judgements, not rules of SA 320.",
+  "sc": "Overall materiality first, then the performance percentage on it."
+ },
+ {
+  "t": "Audit programme",
+  "l": "E",
+  "q": "Which of the following is a disadvantage of using an audit programme?",
+  "o": [
+   "It gives assistants clear instructions on the work to be done",
+   "The work may become mechanical, with assistants not looking beyond the listed steps",
+   "It provides evidence of the work done for the partner's review",
+   "It gives a basis for planning the next year's audit"
+  ],
+  "a": 1,
+  "m": "An audit programme helps allocate work, records what was done and supports review and future planning. Its main drawback is that the work may become mechanical and assistants may lose initiative, unless the programme is kept under review and revised when new risks appear."
+ },
+ {
+  "t": "Planning discussions with management",
+  "l": "H",
+  "q": "While planning the audit of Silverline Retail Ltd, which matter can the auditor discuss with management without reducing the effectiveness of the audit?",
+  "o": [
+   "The dates of the year-end inventory count and when schedules will be ready",
+   "The sample sizes for testing sales invoices",
+   "The branches that will receive surprise cash counts",
+   "The specific vendor balances selected for confirmation"
+  ],
+  "a": 0,
+  "m": "SA 300 allows the auditor to discuss elements of planning with management to coordinate the audit, such as timing of the inventory count and availability of schedules. Discussing detailed procedures such as sample sizes, items selected or surprise visits makes them predictable and can compromise the audit, particularly against fraud, where SA 240 calls for unpredictability.",
+  "tr": "Thinking every planning matter can be shared because management must cooperate."
+ },
+ {
+  "t": "Audit risk",
+  "l": "M",
+  "q": "For inventory of Nexa Chemicals Ltd the auditor wants audit risk of 3% and assesses inherent risk at 60% and control risk at 50%. Using the audit risk model, the acceptable detection risk is:",
+  "o": [
+   "0.9%",
+   "10%",
+   "30%",
+   "5%"
+  ],
+  "a": 1,
+  "m": "Detection risk = audit risk ÷ (inherent risk × control risk) = 0.03 ÷ (0.60 × 0.50) = 0.03 ÷ 0.30 = 10%. 0.9% multiplies the three figures instead of dividing. The lower the acceptable detection risk, the more persuasive the substantive work must be.",
+  "sc": "DR = AR ÷ (IR × CR)."
+ },
+ {
+  "t": "IT controls",
+  "l": "M",
+  "q": "Which of the following is a general IT control rather than an application control?",
+  "o": [
+   "A system check that rejects a sales invoice where the customer code does not exist",
+   "Automatic three-way matching of purchase order, goods received note and invoice before payment",
+   "A sequence check that flags missing invoice numbers",
+   "A quarterly review by the IT head of user access rights to the accounting system"
+  ],
+  "a": 3,
+  "m": "General IT controls support the proper functioning of the whole IT environment: managing access, program changes, operations and backup. Reviewing user access rights is a general control. Validation checks, three-way matching and sequence checks are embedded in a business process and are application controls."
+ },
+ {
+  "t": "Direct assistance (SA 610)",
+  "l": "H",
+  "q": "The external auditor of Opal Textiles Ltd plans to use internal auditors for direct assistance, where law permits. For which task would SA 610 NOT permit direct assistance?",
+  "o": [
+   "Sending and controlling confirmation requests for low-risk vendor balances",
+   "Recalculating depreciation on a sample of assets",
+   "Evaluating management's significant accounting estimate for warranty provisions, which involves high judgement",
+   "Tracing a sample of dispatch notes to sales invoices"
+  ],
+  "a": 2,
+  "m": "SA 610 does not allow internal auditors to provide direct assistance on procedures that involve significant judgement, relate to higher assessed risks of material misstatement, involve work they were involved in, or involve decisions on the audit approach and opinion. Evaluating a high-judgement estimate is such a procedure. The other tasks are routine and can be done under direction, supervision and review.",
+  "tr": "Assuming direct assistance is never allowed, or always allowed."
+ },
+ {
+  "t": "Audit procedures",
+  "l": "E",
+  "q": "The auditor of Mayur Paints Ltd independently prepares the March bank reconciliation again from the bank statement and cash book and compares it with the one prepared by the accountant. This procedure is:",
+  "o": [
+   "Recalculation",
+   "Reperformance",
+   "Inspection",
+   "Observation"
+  ],
+  "a": 1,
+  "m": "Reperformance is the auditor's independent execution of procedures or controls originally performed as part of the entity's internal control, such as preparing a bank reconciliation again. Recalculation only checks the mathematical accuracy of documents or records."
+ },
+ {
+  "t": "Projection of misstatement",
+  "l": "M",
+  "q": "From expense vouchers of ₹5,00,00,000, the auditor of Ganga Hotels Ltd tests vouchers worth ₹25,00,000 and finds overstatements of ₹45,000, none of them an anomaly. Using the ratio method, the projected misstatement for the population is:",
+  "o": [
+   "₹45,000",
+   "₹2,25,000",
+   "₹4,50,000",
+   "₹9,00,000"
+  ],
+  "a": 3,
+  "m": "Projected misstatement = ₹45,000 × ₹5,00,00,000 ÷ ₹25,00,000 = ₹45,000 × 20 = ₹9,00,000. Under SA 530 misstatements found in a sample are projected to the population; ₹45,000 is only the sample misstatement.",
+  "sc": "Projection = sample error × population ÷ sample value."
+ },
+ {
+  "t": "Monetary unit sampling",
+  "l": "M",
+  "q": "Receivables of Indus Tyres Ltd total ₹4,80,00,000. The auditor selects 160 sampling units by monetary unit sampling with a random start of ₹1,20,000. The third monetary unit selected is the:",
+  "o": [
+   "₹4,20,000th rupee",
+   "₹6,00,000th rupee",
+   "₹7,20,000th rupee",
+   "₹9,00,000th rupee"
+  ],
+  "a": 2,
+  "m": "Interval = ₹4,80,00,000 ÷ 160 = ₹3,00,000. Selections: ₹1,20,000; ₹4,20,000; ₹7,20,000. ₹4,20,000 is the second selection; ₹9,00,000 adds three full intervals to the start (it is the fourth).",
+  "sc": "nth unit = start + (n − 1) × interval."
+ },
+ {
+  "t": "Litigation and claims (SA 501)",
+  "l": "H",
+  "q": "A ₹4 crore claim against Ravi Foods Ltd (profit ₹30 crore, total assets ₹250 crore) is pending. Management refuses to let the auditor communicate with its external lawyer, and no alternative procedure gives sufficient evidence about the claim. The auditor should:",
+  "o": [
+   "Modify the opinion under SA 705 for inability to obtain sufficient appropriate evidence, ordinarily a qualified opinion as the effect is material but not pervasive",
+   "Issue an adverse opinion because management has misstated the financial statements",
+   "Issue an unmodified opinion with an Emphasis of Matter paragraph on the claim",
+   "Accept a written representation from management in place of the lawyer's reply"
+  ],
+  "a": 0,
+  "m": "SA 501 requires the auditor to seek direct communication with external legal counsel where litigation gives rise to a risk of material misstatement. If management refuses and alternative procedures fail, SA 501 requires the opinion to be modified under SA 705. The possible effect is material but confined to one item, so a qualified opinion fits. Adverse needs a misstatement that is pervasive; EOM needs proper disclosure and sufficient evidence.",
+  "tr": "Treating a scope limitation as a misstatement."
+ },
+ {
+  "t": "Cost of PPE (AS 10)",
+  "l": "M",
+  "q": "Pallav Ltd bought a machine: price ₹30,00,000, non-refundable import duty ₹3,00,000, GST ₹5,40,000 (input credit available), installation ₹1,50,000, testing cost ₹80,000 with samples produced during testing sold for ₹30,000, and staff training ₹40,000. The cost to be capitalised is:",
+  "o": [
+   "₹35,40,000",
+   "₹35,00,000",
+   "₹40,40,000",
+   "₹35,30,000"
+  ],
+  "a": 1,
+  "m": "Cost = price ₹30,00,000 + non-refundable duty ₹3,00,000 + installation ₹1,50,000 + net testing cost (₹80,000 − ₹30,000) ₹50,000 = ₹35,00,000. Recoverable GST and staff training are excluded under AS 10. ₹35,40,000 wrongly includes training; ₹35,30,000 ignores the deduction of sale proceeds of samples but drops training (₹30,00,000 + ₹3,00,000 + ₹1,50,000 + ₹80,000).",
+  "tr": "Capitalising recoverable taxes or training costs."
+ },
+ {
+  "t": "Securities premium",
+  "l": "E",
+  "q": "The auditor of Prism Ltd finds the following uses of the securities premium account. Which use is NOT permitted by Section 52 of the Companies Act 2013?",
+  "o": [
+   "Issue of fully paid bonus shares",
+   "Writing off expenses on issue of shares",
+   "Premium payable on redemption of debentures",
+   "Payment of dividend to equity shareholders"
+  ],
+  "a": 3,
+  "m": "Section 52(2) permits securities premium to be used for fully paid bonus shares, writing off preliminary expenses, writing off expenses, commission or discount on issue of shares or debentures, premium on redemption of preference shares or debentures, and buy-back under Section 68. Paying a dividend is not one of these purposes."
+ },
+ {
+  "t": "Dividend income",
+  "l": "M",
+  "q": "Tara Investments Ltd (year end 31 March 2026) recorded as income final dividends of ₹30,00,000 declared by its investee companies at their AGMs in June 2026. The auditor should conclude that:",
+  "o": [
+   "The dividends are income of 2026-27, since the right to receive payment was established only when the investees' shareholders approved them",
+   "The treatment is correct because the dividends relate to the investees' profits of 2025-26",
+   "The dividend should be disclosed only as a contingent asset",
+   "The treatment is correct if the investees' boards recommended the dividend before 31 March 2026"
+  ],
+  "a": 0,
+  "m": "Under AS 9 dividend income is recognised when the owner's right to receive payment is established. For a final dividend that is when the investee's shareholders approve it, here in June 2026. So the income belongs to 2026-27, and recording it in 2025-26 overstates profit and receivables. A board recommendation does not establish the right.",
+  "tr": "Recognising dividend on the basis of the period of the investee's profits."
+ },
+ {
+  "t": "Confirmation exceptions",
+  "l": "H",
+  "q": "A customer of Leela Fabrics Ltd confirms a balance of ₹18,00,000 against ₹20,00,000 in the books. The difference is a cheque for ₹2,00,000 that the customer sent on 30 March 2026 and the company received and banked on 3 April 2026. Which conclusion is correct?",
+  "o": [
+   "The difference is a misstatement of ₹2,00,000 and the receivable is overstated",
+   "The difference is a timing difference, not a misstatement, once the receipt after the year end is verified",
+   "The customer's figure is wrong and should be ignored",
+   "The auditor must treat the confirmation as a non-response and perform alternative procedures"
+  ],
+  "a": 1,
+  "m": "Under SA 505 the auditor investigates exceptions to see whether they indicate misstatements. Cash in transit at the year end is a timing difference: the company correctly shows ₹20,00,000 until the cheque is received. Verifying the receipt on 3 April and the bank credit resolves the exception without any adjustment.",
+  "tr": "Treating every difference in a confirmation as a misstatement."
+ },
+ {
+  "t": "Audit documentation",
+  "l": "E",
+  "q": "The auditor's report of Sapphire Polymers Ltd is dated 14 June 2026. Under SA 230, the final audit file should ordinarily be assembled not later than:",
+  "o": [
+   "14 July 2026",
+   "14 September 2026",
+   "12 August 2026",
+   "13 August 2026"
+  ],
+  "a": 3,
+  "m": "SA 230 says an appropriate time limit for assembling the final audit file is ordinarily not more than 60 days after the date of the auditor's report. Counting 60 days from 14 June 2026 gives 13 August 2026 (16 days left in June, 31 in July, 13 in August). 14 July is 30 days, and 14 September is three months.",
+  "sc": "Report date + 60 days."
+ },
+ {
+  "t": "Subsequent events (SA 560)",
+  "l": "M",
+  "q": "After the financial statements of Ember Ltd were issued, the auditor learns of a fact that would have changed them. Management revises the statements. The auditor's new report on the revised statements should:",
+  "o": [
+   "Include an Emphasis of Matter or Other Matter paragraph referring to the note that explains the revision and to the earlier report",
+   "Be dated the same as the original report",
+   "Be issued only if the shareholders pass a resolution",
+   "Omit any reference to the revision to avoid confusing users"
+  ],
+  "a": 0,
+  "m": "Under SA 560, where management revises issued statements, the auditor performs the necessary procedures, reviews the steps taken to inform recipients of the earlier statements and report, and gives a new report that includes an Emphasis of Matter or Other Matter paragraph referring to the note explaining the revision and to the earlier report. The new report cannot carry the original date."
+ },
+ {
+  "t": "Going concern",
+  "l": "M",
+  "q": "Management of Orbit Airways Ltd prepares the financial statements on a going concern basis although the company has stopped operations and the board has resolved to liquidate it. In the auditor's judgement the basis is inappropriate. The opinion should be:",
+  "o": [
+   "Unmodified with a Material Uncertainty Related to Going Concern section",
+   "Qualified",
+   "Adverse",
+   "Disclaimer"
+  ],
+  "a": 2,
+  "m": "Under SA 570, if the going concern basis has been used but in the auditor's judgement it is inappropriate, the auditor expresses an adverse opinion. The separate Material Uncertainty section applies only where the basis is appropriate and the uncertainty is adequately disclosed.",
+  "tr": "Confusing an inappropriate basis with an adequately disclosed material uncertainty."
+ },
+ {
+  "t": "Written representations",
+  "l": "H",
+  "q": "The board of Neon Infra Ltd refuses to give the written representation that it has provided the auditor with all relevant information and access, and that all transactions are recorded. All other evidence appears satisfactory. The auditor should:",
+  "o": [
+   "Issue an unmodified opinion since other evidence is satisfactory",
+   "Issue a qualified opinion on the items not covered",
+   "Issue an adverse opinion",
+   "Disclaim an opinion"
+  ],
+  "a": 3,
+  "m": "This is a representation on management's basic responsibilities under SA 580. If management does not provide it, the auditor disclaims an opinion, because the refusal casts doubt on the reliability of all evidence. Other satisfactory evidence does not change this."
+ },
+ {
+  "t": "CARO 2020 applicability",
+  "l": "M",
+  "q": "Hari Pvt Ltd is not a holding or subsidiary company. Its paid-up capital is ₹8 crore and its turnover for the preceding year was ₹90 crore; its borrowings from banks were ₹6 crore during the year. For the year 2025-26 audited in 2026, CARO 2020:",
+  "o": [
+   "Applies, because borrowings exceed ₹1 crore",
+   "Does not apply, because the company is a small company under the limits of ₹10 crore paid-up capital and ₹100 crore turnover",
+   "Applies, because turnover exceeds ₹10 crore",
+   "Does not apply, because all private companies are exempt"
+  ],
+  "a": 1,
+  "m": "Small companies are exempt from CARO 2020. From 1 December 2025 a private company (not a holding or subsidiary company) with paid-up capital up to ₹10 crore and turnover up to ₹100 crore is a small company, so Hari Pvt Ltd is exempt. The ₹1 crore borrowing and ₹10 crore revenue tests belong to the separate private company exemption, which is needed only if the company is not small.",
+  "tr": "Applying the private company limits before checking the small company definition, or using the old ₹4 crore and ₹40 crore limits."
+ },
+ {
+  "t": "Key audit matters",
+  "l": "E",
+  "q": "Under SA 701, communicating key audit matters in the auditor's report is required for audits of complete general purpose financial statements of:",
+  "o": [
+   "Listed entities",
+   "All companies",
+   "Banking companies only",
+   "Companies to which CARO 2020 applies"
+  ],
+  "a": 0,
+  "m": "SA 701 applies to audits of complete sets of general purpose financial statements of listed entities, and to other cases where the auditor decides to communicate KAMs or law or regulation requires it."
+ },
+ {
+  "t": "Fraud reporting (Section 143(12))",
+  "l": "M",
+  "q": "On 10 September 2026 the auditor of Zenith Motors Ltd comes to know of a fraud of ₹1.4 crore by its officers. The auditor reports to the Audit Committee on 12 September and receives its reply on 5 October 2026. By when must the auditor forward the report to the Central Government?",
+  "o": [
+   "12 October 2026",
+   "27 October 2026",
+   "20 October 2026",
+   "4 November 2026"
+  ],
+  "a": 2,
+  "m": "Under Rule 13 for frauds of ₹1 crore or more, after receiving the reply of the Board or Audit Committee the auditor forwards the report with the reply and comments to the Central Government within 15 days of receipt, in Form ADT-4: 5 October + 15 days = 20 October 2026. 27 October counts 45 days from 12 September, which is the deadline for the reply, not for forwarding.",
+  "sc": "2 days to the Board or Audit Committee; 45 days for its reply; 15 days to forward."
+ },
+ {
+  "t": "Auditor's eligibility (Section 141)",
+  "l": "M",
+  "q": "CA Rohan's sister holds equity shares of face value ₹1,20,000 in Kirti Ltd. CA Rohan holds no securities personally. Can CA Rohan be appointed auditor of Kirti Ltd?",
+  "o": [
+   "Yes, because only the auditor's own holding matters",
+   "Yes, because a relative may hold securities of any value if disclosed",
+   "No, because no relative may hold any security of the company",
+   "No, because a relative's holding above face value of ₹1,00,000 disqualifies the auditor"
+  ],
+  "a": 3,
+  "m": "Section 141(3)(d)(i) disqualifies a person whose relative holds securities of the company; Rule 10 of the Companies (Audit and Auditors) Rules 2014 lets a relative hold securities of face value up to ₹1,00,000. A holding of ₹1,20,000 exceeds that limit, so CA Rohan is not eligible.",
+  "tr": "Forgetting the ₹1,00,000 allowance for relatives, or ignoring relatives altogether."
+ },
+ {
+  "t": "Government audit",
+  "l": "E",
+  "q": "Examining whether public expenditure was incurred with prudence and economy, and not more than the occasion demanded, is known as:",
+  "o": [
+   "Audit against provision of funds",
+   "Propriety audit",
+   "Audit of sanctions",
+   "Receipts audit"
+  ],
+  "a": 1,
+  "m": "Propriety audit looks beyond regularity to wisdom, faithfulness and economy: whether spending is more than the occasion demands and whether public money is used for the benefit of a particular person or group. Audit against provision of funds checks only that spending is within the appropriation."
+ },
+ {
+  "t": "NPA provisioning",
+  "l": "H",
+  "q": "A loan of ₹60,00,000 of Unity Bank has been in the doubtful category for 18 months at 31 March 2026. The realisable value of the security is ₹25,00,000. Under the RBI's prudential norms for commercial banks, the provision required is:",
+  "o": [
+   "₹45,00,000",
+   "₹24,00,000",
+   "₹41,25,000",
+   "₹60,00,000"
+  ],
+  "a": 0,
+  "m": "Doubtful for more than one year and up to three years (D2): secured portion at 40% and unsecured portion at 100%. Provision = (₹60,00,000 − ₹25,00,000) × 100% + ₹25,00,000 × 40% = ₹35,00,000 + ₹10,00,000 = ₹45,00,000. ₹24,00,000 applies 40% to the whole balance; ₹41,25,000 uses the D1 rate of 25% on the secured portion.",
+  "tr": "Applying the secured-portion rate to the whole outstanding."
+ },
+ {
+  "t": "Out of order accounts",
+  "l": "M",
+  "q": "The cash credit account of Mehta Traders has stayed within its drawing power throughout, but there have been no credits to the account for the last 95 days. Under the RBI's norms the account is:",
+  "o": [
+   "Standard, because the balance is within the drawing power",
+   "SMA-0, because there is no overdue amount",
+   "Out of order and therefore an NPA",
+   "Doubtful, because 90 days have passed"
+  ],
+  "a": 2,
+  "m": "A cash credit or overdraft account is treated as out of order if the balance remains continuously above the limit or drawing power for 90 days, or, where the balance is within limits, there are no credits continuously for 90 days or the credits are not enough to cover the interest debited. An out of order account is an NPA (sub-standard at first). Doubtful status needs 12 months as sub-standard."
+ },
+ {
+  "t": "Threats to independence",
+  "l": "E",
+  "q": "The audit firm of Lotus Pharma Ltd agrees to represent the company before an appellate tribunal in a dispute with a regulator about the company's accounting treatment. Which threat does this mainly create?",
+  "o": [
+   "Self-review threat",
+   "Familiarity threat",
+   "Intimidation threat",
+   "Advocacy threat"
+  ],
+  "a": 3,
+  "m": "Promoting or defending a client's position to a third party, such as acting for it in a dispute or litigation, creates an advocacy threat, because the firm's objectivity in the audit may be compromised."
+ },
+ {
+  "t": "Change in terms (SA 210)",
+  "l": "M",
+  "q": "During the audit of Crown Steel Ltd the auditor cannot obtain evidence on inventories of ₹20 crore. Management then asks to convert the audit into a review engagement. Under SA 210 the auditor should:",
+  "o": [
+   "Agree, because a review is a lower-level service and needs less evidence",
+   "Not agree, because the request appears to be made to avoid a modified opinion and lacks reasonable justification",
+   "Agree, but mention the original audit and the procedures done in the review report",
+   "Agree only if the shareholders approve"
+  ],
+  "a": 1,
+  "m": "SA 210 does not allow a change in terms without reasonable justification. A request made because the auditor cannot obtain sufficient evidence is not reasonable. If management will not let the audit continue, the auditor withdraws where possible and considers reporting obligations.",
+  "tr": "Thinking any request for a lower level of assurance is acceptable."
+ },
+ {
+  "t": "Professional misconduct",
+  "l": "H",
+  "q": "CA Neha, a practising chartered accountant, signs the audit report on the financial statements of a partnership firm in which CA Neha's partner, CA Vikram, holds a 40% share. CA Neha is guilty of professional misconduct under:",
+  "o": [
+   "Clause 8 of Part I of the First Schedule",
+   "Clause 10 of Part I of the First Schedule",
+   "Clause 4 of Part I of the Second Schedule",
+   "Clause 7 of Part I of the Second Schedule"
+  ],
+  "a": 2,
+  "m": "Clause 4 of Part I of the Second Schedule makes a member in practice guilty if the member expresses an opinion on financial statements of a business in which the member, the firm or a partner has a substantial interest. Clause 8 of the First Schedule is about communicating with the previous auditor, Clause 10 about contingent fees, and Clause 7 of the Second Schedule about gross negligence."
  }
 ]

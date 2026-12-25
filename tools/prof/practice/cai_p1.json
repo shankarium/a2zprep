@@ -273,5 +273,411 @@
   "m": "Loading on invoice price = 25/125 = one-fifth. ₹1,50,000 × 1/5 = ₹30,000, so stock is shown at cost of ₹1,20,000. ₹37,500 is tempting but takes 25% of invoice price, while the 25% is on cost.",
   "sc": "Cost plus x%: loading = x/(100 + x) of invoice price.",
   "tr": "Taking the mark-up percentage of invoice price."
+ },
+ {
+  "t": "Framework",
+  "l": "E",
+  "q": "Under the ICAI Framework for the Preparation and Presentation of Financial Statements, liabilities carried at the undiscounted amount of cash expected to be paid to settle them in the normal course of business are measured at:",
+  "o": [
+   "Historical cost",
+   "Current cost",
+   "Present value",
+   "Realisable (settlement) value"
+  ],
+  "a": 3,
+  "m": "The Framework lists four measurement bases. Realisable (settlement) value carries liabilities at the undiscounted cash expected to settle them in the normal course. Present value would discount those cash flows; historical cost is the proceeds received in exchange for the obligation; current cost is the undiscounted amount needed to settle it now."
+ },
+ {
+  "t": "Applicability of AS",
+  "l": "M",
+  "q": "A partnership firm, not part of any group, had turnover of ₹48 crore in 2024-25, and its bank borrowings peaked at ₹12 crore during that year. For 2025-26, under ICAI's revised scheme for non-company entities (periods from 1 April 2024), which statement is correct?",
+  "o": [
+   "It is a Large entity and must apply AS 17",
+   "It is an MSME; AS 3, AS 17 and AS 24 do not apply, but AS 18 and AS 28 apply",
+   "It is an MSME, and AS 18 and AS 28 also do not apply",
+   "It is an MSME and AS 20 does not apply"
+  ],
+  "a": 1,
+  "m": "Turnover (₹48 crore) is within ₹250 crore and borrowings (₹12 crore) within ₹50 crore, so the firm is an MSME: AS 3, 17 and 24 do not apply. AS 18 and AS 28 are dropped only when turnover is up to ₹50 crore and borrowings up to ₹10 crore; borrowings of ₹12 crore exceed ₹10 crore, so both apply (AS 28 with relaxations).",
+  "tr": "Looking only at turnover (₹48 crore is below ₹50 crore) and missing that borrowings crossed ₹10 crore."
+ },
+ {
+  "t": "AS 1",
+  "l": "E",
+  "q": "Which of the following is a fundamental accounting assumption under AS 1?",
+  "o": [
+   "Accrual",
+   "Prudence",
+   "Materiality",
+   "Substance over form"
+  ],
+  "a": 0,
+  "m": "AS 1 names three fundamental assumptions: going concern, consistency and accrual. Prudence, substance over form and materiality are considerations in selecting accounting policies, not assumptions."
+ },
+ {
+  "t": "AS 3 Cash flow statements",
+  "l": "M",
+  "q": "An NBFC pays interest of ₹40 lakh on its borrowings and receives dividends of ₹6 lakh on investments held as part of its business. Under AS 3 these are classified as:",
+  "o": [
+   "Both financing activities",
+   "Interest paid operating; dividend received investing",
+   "Interest paid financing; dividend received operating",
+   "Both operating activities"
+  ],
+  "a": 3,
+  "m": "For a financial enterprise, interest paid and interest and dividends received arise from its main revenue-producing activities, so both are operating cash flows. The investing/financing split applies to non-financial enterprises.",
+  "tr": "Applying the manufacturing-company rule to a financial enterprise."
+ },
+ {
+  "t": "AS 18 Related parties",
+  "l": "E",
+  "q": "Which of the following is a related party of Prakash Ltd under AS 18?",
+  "o": [
+   "A supplier from whom it buys 70% of its raw material",
+   "The bank that gave it a term loan",
+   "The spouse of its managing director",
+   "The trade union of its workers"
+  ],
+  "a": 2,
+  "m": "The managing director is key management personnel, and a spouse is a relative under AS 18, so the spouse is a related party. Economic dependence on a supplier, providers of finance in normal dealings and trade unions are specifically not related parties merely for those reasons."
+ },
+ {
+  "t": "AS 20 Diluted EPS",
+  "l": "H",
+  "q": "Profit after tax of Vega Ltd is ₹50,00,000. It has 10,00,000 equity shares and 10% convertible preference shares of ₹20,00,000; each ₹100 preference share converts into 5 equity shares. Diluted EPS is:",
+  "o": [
+   "₹4.55",
+   "₹4.80",
+   "₹4.36",
+   "₹5.00"
+  ],
+  "a": 0,
+  "m": "Basic EPS = (50,00,000 − 2,00,000) ÷ 10,00,000 = ₹4.80. On conversion, the preference dividend of ₹2,00,000 is saved and 20,000 × 5 = 1,00,000 shares are added; incremental EPS ₹2 is below ₹4.80, so dilutive. Diluted EPS = 50,00,000 ÷ 11,00,000 = ₹4.545, about ₹4.55. ₹4.36 wrongly keeps the dividend deducted while adding the shares.",
+  "sc": "Add back the preference dividend saved; divide by shares plus conversion shares."
+ },
+ {
+  "t": "AS 24 Discontinuing operations",
+  "l": "E",
+  "q": "Under AS 24, the initial disclosure event for a discontinuing operation is:",
+  "o": [
+   "The date the operation stops trading",
+   "The earlier of a binding sale agreement for substantially all its assets and the board's approval and announcement of a detailed formal plan",
+   "The date the sale proceeds are received",
+   "The balance sheet date following the board's decision"
+  ],
+  "a": 1,
+  "m": "AS 24 defines the initial disclosure event as the earlier of entering into a binding sale agreement and the board approving a detailed formal plan and announcing it. Disclosures start from that event, not from cessation or receipt of proceeds."
+ },
+ {
+  "t": "AS 25 Interim reporting",
+  "l": "M",
+  "q": "Jaya Ltd expects pre-tax income of ₹60 lakh for 2025-26. Tax is 25% on the first ₹40 lakh of annual income and 30% on the rest. Its first-quarter pre-tax income is ₹12 lakh. Tax expense for the first quarter under AS 25 is:",
+  "o": [
+   "₹3,00,000",
+   "₹3,60,000",
+   "₹3,20,000",
+   "₹4,00,000"
+  ],
+  "a": 2,
+  "m": "Annual tax = 25% × 40 + 30% × 20 = ₹16 lakh; effective rate = 16 ÷ 60 = 26.67%. Q1 tax = 12,00,000 × 16/60 = ₹3,20,000. ₹3,00,000 uses the first slab rate only, which AS 25 does not allow.",
+  "sc": "Interim tax = interim income × (estimated annual tax ÷ estimated annual income)."
+ },
+ {
+  "t": "AS 2 Inventories",
+  "l": "M",
+  "q": "Normal capacity of a plant is 20,000 units; actual production is 16,000 units. Fixed production overheads are ₹4,00,000 and variable production cost is ₹45 per unit. The cost per unit for valuing closing inventory under AS 2 is:",
+  "o": [
+   "₹65",
+   "₹70",
+   "₹45",
+   "₹60"
+  ],
+  "a": 0,
+  "m": "Fixed overheads are absorbed on normal capacity: 4,00,000 ÷ 20,000 = ₹20 per unit. Cost = 45 + 20 = ₹65. ₹70 absorbs on actual production (₹25), which would carry the unabsorbed overhead of ₹80,000 into inventory; AS 2 expenses it.",
+  "tr": "Absorbing fixed overheads on actual low production."
+ },
+ {
+  "t": "AS 10 PPE",
+  "l": "M",
+  "q": "A machine is bought for ₹20,00,000 plus GST of ₹3,60,000 (input credit available). Other costs: freight ₹50,000, installation ₹80,000, engineer's professional fees ₹30,000, staff training ₹40,000 and advertising to launch the new product ₹60,000. Cost of the machine under AS 10 is:",
+  "o": [
+   "₹22,60,000",
+   "₹25,20,000",
+   "₹22,00,000",
+   "₹21,60,000"
+  ],
+  "a": 3,
+  "m": "Cost = 20,00,000 + 50,000 + 80,000 + 30,000 = ₹21,60,000. Recoverable GST is excluded; training and costs of introducing a new product (advertising) are not directly attributable costs under AS 10.",
+  "tr": "Capitalising training or launch advertising."
+ },
+ {
+  "t": "Branch accounts",
+  "l": "M",
+  "q": "Goods are sent to a branch at cost plus 33⅓%. Opening stock at invoice price is ₹80,000, goods sent at invoice price ₹4,80,000, sales ₹4,60,000 and closing stock at invoice price ₹96,000 (the difference is an abnormal shortage). Gross profit shown by the branch adjustment account is:",
+  "o": [
+   "₹1,16,000",
+   "₹1,53,333",
+   "₹1,15,000",
+   "₹1,12,000"
+  ],
+  "a": 2,
+  "m": "Loading = 33⅓/133⅓ = 25% of invoice price. Expected closing stock = 80,000 + 4,80,000 − 4,60,000 = 1,00,000, so the shortage is ₹4,000 at invoice price. Branch adjustment: 25% × (80,000 + 4,80,000 − 96,000 − 4,000) = ₹1,15,000, which equals 25% of sales. ₹1,16,000 forgets to remove the loading on the shortage.",
+  "sc": "With no other adjustments, gross profit = loading % × sales."
+ },
+ {
+  "t": "AS 13 Investments",
+  "l": "E",
+  "q": "A current investment costing ₹5,00,000, with fair value of ₹4,20,000, is reclassified as a long-term investment. It is transferred at:",
+  "o": [
+   "₹4,20,000",
+   "₹5,00,000",
+   "₹4,60,000",
+   "Its fair value at the last balance sheet date"
+  ],
+  "a": 0,
+  "m": "AS 13: a current investment reclassified as long-term is transferred at the lower of cost and fair value on the date of transfer, here ₹4,20,000."
+ },
+ {
+  "t": "AS 19 Leases",
+  "l": "H",
+  "q": "Tara Ltd takes a machine (fair value ₹11,00,000) on a finance lease for 3 years at ₹4,00,000 payable at the beginning of each year; the implicit rate is 12%. The finance charge for the first year is (nearest rupee):",
+  "o": [
+   "₹1,29,122",
+   "₹81,122",
+   "₹1,32,000",
+   "₹84,000"
+  ],
+  "a": 1,
+  "m": "PV of MLP = 4,00,000 × (1 + 1/1.12 + 1/1.12²) = 4,00,000 × 2.690051 = ₹10,76,020, lower than fair value, so asset and liability = ₹10,76,020. The first payment on day one is all principal: liability = ₹6,76,020. Year 1 finance charge = 12% × 6,76,020 = ₹81,122. ₹1,29,122 charges interest before deducting the first payment.",
+  "tr": "Charging interest on the full liability when payments are in advance."
+ },
+ {
+  "t": "AS 26 Intangible assets",
+  "l": "M",
+  "q": "A company spends ₹6 lakh on research and ₹15 lakh on development of a product in 2025-26. All the AS 26 criteria for capitalising development were first met on 1 October 2025, by which date ₹9 lakh of development cost had been incurred. The amount capitalised is:",
+  "o": [
+   "₹15 lakh",
+   "₹21 lakh",
+   "₹6 lakh",
+   "₹9 lakh"
+  ],
+  "a": 2,
+  "m": "Research is always expensed. Development cost is capitalised only from the date all criteria are met: 15 − 9 = ₹6 lakh. The ₹9 lakh already expensed cannot be reinstated."
+ },
+ {
+  "t": "AS 28 Impairment",
+  "l": "H",
+  "q": "A cash-generating unit has goodwill ₹2,00,000, machine ₹6,00,000 (net selling price ₹5,60,000) and building ₹4,00,000. Its recoverable amount is ₹9,00,000. After allocating the impairment loss, the building is carried at:",
+  "o": [
+   "₹3,60,000",
+   "₹2,80,000",
+   "₹4,00,000",
+   "₹3,40,000"
+  ],
+  "a": 3,
+  "m": "Loss = 12,00,000 − 9,00,000 = ₹3,00,000. Goodwill takes ₹2,00,000 first. The remaining ₹1,00,000 pro rata (6:4) would cut the machine by ₹60,000, below its net selling price; it can absorb only ₹40,000. The unallocated ₹20,000 goes to the building, which bears ₹40,000 + ₹20,000 = ₹60,000 and is carried at ₹3,40,000. ₹3,60,000 ignores the floor.",
+  "tr": "Ignoring the rule that no asset is reduced below its net selling price."
+ },
+ {
+  "t": "AS 15 Employee benefits",
+  "l": "H",
+  "q": "An unfunded gratuity plan has an opening obligation of ₹30,00,000. Discount rate 7%; current service cost ₹4,00,000; benefits paid at year end ₹3,00,000; the actuary's closing obligation is ₹34,10,000. The total expense for the year under AS 15 is:",
+  "o": [
+   "₹6,10,000",
+   "₹4,10,000",
+   "₹7,10,000",
+   "₹10,10,000"
+  ],
+  "a": 2,
+  "m": "Interest cost = 7% × 30,00,000 = ₹2,10,000. Expected closing = 30,00,000 + 2,10,000 + 4,00,000 − 3,00,000 = 33,10,000; actuarial loss = 1,00,000, recognised immediately in profit or loss. Expense = 4,00,000 + 2,10,000 + 1,00,000 = ₹7,10,000. ₹6,10,000 omits the actuarial loss.",
+  "sc": "For an unfunded plan, expense = closing − opening obligation + benefits paid."
+ },
+ {
+  "t": "AS 29 Provisions",
+  "l": "M",
+  "q": "Under a restructuring announced before the year end, a company estimates: termination payments ₹20 lakh, relocation of continuing staff ₹4 lakh, a new IT system ₹6 lakh, and a gain of ₹3 lakh on sale of a factory. The restructuring provision is:",
+  "o": [
+   "₹24 lakh",
+   "₹17 lakh",
+   "₹20 lakh",
+   "₹30 lakh"
+  ],
+  "a": 2,
+  "m": "Only direct expenditure necessarily entailed and not associated with ongoing activities is provided: termination payments ₹20 lakh. Relocation of continuing staff and new systems relate to future operations, and expected gains on disposal of assets are not taken into account (AS 29).",
+  "tr": "Netting the expected gain on disposal against the provision."
+ },
+ {
+  "t": "AS 4 Events after the balance sheet date",
+  "l": "E",
+  "q": "The board of a company proposes a final dividend on 20 May 2026 for the year ended 31 March 2026. In the financial statements for 2025-26 the dividend is:",
+  "o": [
+   "Disclosed in the notes and not recognised as a liability",
+   "Provided as a current liability",
+   "Adjusted against opening retained earnings",
+   "Ignored completely"
+  ],
+  "a": 0,
+  "m": "Under AS 4 (as revised in 2016), dividends proposed or declared after the balance sheet date are not recognised as a liability; they are disclosed in the notes. Schedule III also requires disclosure of proposed dividend."
+ },
+ {
+  "t": "AS 11 Foreign exchange",
+  "l": "M",
+  "q": "A non-integral foreign branch had net assets of 1,00,000 units of foreign currency throughout the year (no transactions). The rate moved from ₹80 to ₹84. In the reporting enterprise's financial statements:",
+  "o": [
+   "An exchange gain of ₹4,00,000 goes to profit or loss",
+   "₹4,00,000 is credited to foreign currency translation reserve",
+   "Nothing is recorded, since non-monetary items stay at historical rates",
+   "₹4,00,000 is credited to FCMITDA and amortised"
+  ],
+  "a": 1,
+  "m": "For a non-integral foreign operation, assets and liabilities are translated at the closing rate, and the resulting difference (1,00,000 × ₹4 = ₹4,00,000) is accumulated in a foreign currency translation reserve until disposal of the net investment. Profit or loss treatment applies to integral operations."
+ },
+ {
+  "t": "AS 22 Taxes on income",
+  "l": "M",
+  "q": "Profit before tax is ₹80 lakh, including ₹4 lakh of income exempt from tax. Tax depreciation exceeds book depreciation by ₹10 lakh. Tax rate 30%. Tax expense for the year is:",
+  "o": [
+   "₹24,00,000",
+   "₹19,80,000",
+   "₹16,80,000",
+   "₹22,80,000"
+  ],
+  "a": 3,
+  "m": "Current tax = (80 − 4 − 10) × 30% = ₹19,80,000. Deferred tax liability on the timing difference = 10 × 30% = ₹3,00,000. Tax expense = ₹22,80,000 = (80 − 4) × 30%. The exempt income is a permanent difference with no deferred tax; ₹24,00,000 wrongly taxes it.",
+  "sc": "Tax expense = (accounting profit ± permanent differences) × rate."
+ },
+ {
+  "t": "AS 7 Construction contracts",
+  "l": "H",
+  "q": "A fixed price contract is for ₹2,00,00,000. At the end of Year 1, costs to date were ₹60 lakh and estimated total cost ₹1,50,00,000. At the end of Year 2, costs to date are ₹1,26,00,000 and estimated total cost ₹1,80,00,000. The profit or loss recognised in Year 2 is:",
+  "o": [
+   "Loss of ₹6,00,000",
+   "Profit of ₹14,00,000",
+   "Profit of ₹6,00,000",
+   "Loss of ₹20,00,000"
+  ],
+  "a": 0,
+  "m": "Year 1: stage 40%, profit = 40% × 50 lakh = ₹20 lakh. Year 2: stage 126/180 = 70%; cumulative profit = 70% × 20 lakh = ₹14 lakh. Year 2 profit = 14 − 20 = loss of ₹6 lakh (a change in estimate absorbed in Year 2). ₹14 lakh is the cumulative figure.",
+  "tr": "Reporting the cumulative profit as the profit of the year."
+ },
+ {
+  "t": "AS 9 Revenue",
+  "l": "E",
+  "q": "Goods costing ₹3,00,000 are sent to an agent on consignment at a price of ₹4,00,000. By the year end the agent has sold 60% of them. Revenue to be recognised by the consignor is:",
+  "o": [
+   "₹4,00,000",
+   "₹2,40,000",
+   "₹1,80,000",
+   "Nil"
+  ],
+  "a": 1,
+  "m": "Under AS 9 revenue on consignment arises only when the consignee sells to a third party: 60% × 4,00,000 = ₹2,40,000. The unsold 40% stays in the consignor's inventory at cost (₹1,20,000)."
+ },
+ {
+  "t": "AS 12 Government grants",
+  "l": "M",
+  "q": "A grant of ₹30 lakh for a machine costing ₹1,50,00,000 (life 10 years, no residual value) was treated as deferred income. At the beginning of Year 5 the whole grant becomes refundable. The amount charged to profit or loss on the refund is:",
+  "o": [
+   "₹30 lakh",
+   "₹18 lakh",
+   "₹12 lakh",
+   "Nil"
+  ],
+  "a": 2,
+  "m": "Deferred income credited in 4 years = 4 × 3 lakh = ₹12 lakh; unamortised balance ₹18 lakh. On refund, the deferred balance is set off first and the excess of ₹12 lakh is charged to profit or loss (AS 12)."
+ },
+ {
+  "t": "AS 21 Consolidation",
+  "l": "H",
+  "q": "On 1 April 2025 H Ltd bought 70% of S Ltd for ₹56,00,000, when S had share capital ₹50,00,000 and reserves ₹20,00,000. On 30 June 2025 S paid a dividend of ₹10,00,000 out of its 2024-25 profits. Goodwill on consolidation at 31 March 2026 is:",
+  "o": [
+   "₹14,00,000",
+   "₹7,00,000",
+   "Nil",
+   "₹21,00,000"
+  ],
+  "a": 1,
+  "m": "H's share of the pre-acquisition dividend (₹7,00,000) reduces the cost of investment to ₹49,00,000. S's pre-acquisition reserves fall to ₹10,00,000, so H's share of equity = 70% × 60,00,000 = ₹42,00,000. Goodwill = 49 − 42 = ₹7,00,000, the same as on the acquisition date (56 − 70% × 70). ₹14,00,000 results if the dividend is wrongly taken to H's revenue.",
+  "tr": "Crediting a pre-acquisition dividend to the parent's profit and loss."
+ },
+ {
+  "t": "AS 23 Associates",
+  "l": "M",
+  "q": "An investor buys 25% of A Ltd for ₹20 lakh when A's net assets are ₹60 lakh. A makes a loss of ₹8 lakh in the year and pays no dividend. The carrying amount of the investment in the consolidated statements under the equity method is:",
+  "o": [
+   "₹13 lakh",
+   "₹20 lakh",
+   "₹12 lakh",
+   "₹18 lakh"
+  ],
+  "a": 3,
+  "m": "Cost ₹20 lakh includes goodwill of 20 − 15 = ₹5 lakh. The investor's share of loss = 25% × 8 = ₹2 lakh. Carrying amount = 20 − 2 = ₹18 lakh (goodwill stays in the carrying amount, disclosed separately). ₹12 lakh deducts the whole loss."
+ },
+ {
+  "t": "Schedule III",
+  "l": "E",
+  "q": "A fixed deposit with a bank that matures 15 months after the balance sheet date is shown in a Division I balance sheet as:",
+  "o": [
+   "Cash and cash equivalents",
+   "Other current assets",
+   "Current investments",
+   "Other non-current assets"
+  ],
+  "a": 3,
+  "m": "It will not be realised within 12 months of the reporting date, so it is non-current; Schedule III requires bank deposits with more than 12 months maturity to be disclosed separately. It is not a cash equivalent (maturity well beyond three months)."
+ },
+ {
+  "t": "Cash flow statement",
+  "l": "M",
+  "q": "Profit before tax ₹12,00,000 is after charging depreciation ₹2,00,000 and interest ₹80,000 and after crediting profit on sale of investments ₹50,000. Inventory rose by ₹1,00,000 and trade payables rose by ₹60,000. Tax paid was ₹3,00,000. Net cash from operating activities (manufacturing company) is:",
+  "o": [
+   "₹10,10,000",
+   "₹10,90,000",
+   "₹11,90,000",
+   "₹13,90,000"
+  ],
+  "a": 1,
+  "m": "12,00,000 + depreciation 2,00,000 + interest 80,000 − profit on sale of investments 50,000 = 14,30,000; less increase in inventory 1,00,000; add increase in payables 60,000 = 13,90,000; less tax paid 3,00,000 = ₹10,90,000. ₹10,10,000 omits the interest add-back (interest paid is a financing flow for a manufacturer); ₹11,90,000 adds the profit on sale instead of deducting it; ₹13,90,000 forgets tax paid."
+ },
+ {
+  "t": "Buy-back of securities",
+  "l": "H",
+  "q": "Ravi Ltd has 3,00,000 equity shares of ₹10 (₹30,00,000), securities premium ₹6,00,000, general reserve ₹24,00,000, revaluation reserve ₹8,00,000 and total debt ₹60,00,000. The maximum number of shares it can buy back at ₹25 per share is:",
+  "o": [
+   "68,000",
+   "75,000",
+   "85,714",
+   "60,000"
+  ],
+  "a": 3,
+  "m": "Free reserves = 6 + 24 = ₹30 lakh (revaluation reserve excluded); capital + free reserves = ₹60 lakh. Shares test: 25% × 3,00,000 = 75,000. Resources test: 25% × 60 lakh = 15 lakh ÷ 25 = 60,000. Debt test: 60,00,000 − 25x − 10x (CRR) ≥ 30,00,000 gives x ≤ 85,714. The lowest is 60,000. 68,000 wrongly includes revaluation reserve.",
+  "tr": "Counting revaluation reserve as a free reserve."
+ },
+ {
+  "t": "Amalgamation",
+  "l": "M",
+  "q": "Kiran Ltd absorbs Lata Ltd, which has 3,00,000 equity shares of ₹10. Kiran issues 2 equity shares of ₹10 at ₹15 for every 3 shares of Lata and pays ₹2 in cash per Lata share. It also takes over Lata's debentures of ₹10,00,000 by issuing its own debentures. Purchase consideration under AS 14 is:",
+  "o": [
+   "₹46,00,000",
+   "₹26,00,000",
+   "₹36,00,000",
+   "₹30,00,000"
+  ],
+  "a": 2,
+  "m": "Shares: 3,00,000 × 2/3 = 2,00,000 × ₹15 = ₹30,00,000; cash: 3,00,000 × ₹2 = ₹6,00,000; consideration = ₹36,00,000. Debentures discharged by the transferee are a liability taken over, not consideration paid to shareholders. ₹26,00,000 values the shares at par.",
+  "tr": "Adding debentures taken over to purchase consideration."
+ },
+ {
+  "t": "Internal reconstruction",
+  "l": "M",
+  "q": "Under a scheme, 2,00,000 equity shares of ₹10 are reduced to ₹4 each, and creditors forgo ₹1,00,000. The debit balance of profit and loss ₹9,00,000, goodwill ₹2,50,000 and patents ₹50,000 are written off. The balance of capital reduction account is:",
+  "o": [
+   "₹1,00,000, transferred to capital reserve",
+   "₹1,00,000, transferred to general reserve",
+   "₹2,00,000, transferred to capital reserve",
+   "Nil"
+  ],
+  "a": 0,
+  "m": "Credits: 2,00,000 × ₹6 = 12,00,000 + creditors 1,00,000 = 13,00,000. Debits: 9,00,000 + 2,50,000 + 50,000 = 12,00,000. Balance ₹1,00,000 is a capital profit and goes to capital reserve, never to general reserve."
  }
 ]

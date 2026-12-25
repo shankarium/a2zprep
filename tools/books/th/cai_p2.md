@@ -299,7 +299,7 @@ Except as permitted, no person may deal in foreign exchange with anyone other th
 ### Exports and penalties
 Exporters declare export value (Section 7) and realise and repatriate export proceeds within the RBI's time limit (Section 8). Penalty for contravention is up to three times the sum involved where quantifiable, or up to ₹2,00,000 where not, plus up to ₹5,000 per day for continuing contravention (Section 13). Contraventions may be compounded within 180 days of application (Section 15).
 
-**Worked illustration.** Rohan lived in India all of 2025-26 until he left on 10 September 2025 for a job in Dubai with no fixed return date. Answer: despite staying over 182 days in the preceding year, a person who leaves for employment abroad is excluded, so he is a person resident outside India from the date he leaves. A contravention involving ₹10,00,000 can attract a penalty of up to ₹30,00,000.
+**Worked illustration.** Rohan lived in India throughout 2024-25 and left on 10 September 2025 for a job in Dubai with no fixed return date. Answer: despite staying over 182 days in the preceding year, a person who leaves for employment abroad is excluded, so he is a person resident outside India from the date he leaves. A contravention involving ₹10,00,000 can attract a penalty of up to ₹30,00,000.
 
 **Remember:**
 - FEMA contraventions are civil.

@@ -1,0 +1,144 @@
+# CA Intermediate Paper 6 MCQ test 2: FM and SM Case Scenarios (30 marks)
+
+P: Varuna Polymers Ltd. has the following capital at book value: equity share capital of ₹2,00,00,000 (20,00,000 shares of ₹10), reserves of ₹1,00,00,000, 10% irredeemable preference shares of ₹60,00,000, and 12% debentures of ₹1,50,00,000 redeemable at par after 5 years, for which the company received net proceeds of ₹96 per ₹100. The tax rate is 25%. The beta of its equity is 1.2, the risk-free rate is 7% and the expected market return is 13%. Treat the cost of preference shares and the cost of reserves as equal to the preference dividend rate and the cost of equity respectively. The company needs ₹1,00,00,000 for expansion and is considering Plan A: issue 5,00,000 equity shares at ₹20 each, or Plan B: raise a term loan of ₹1,00,00,000 at 11%. The existing debentures and preference shares remain under both plans.
+
+Q: What is Varuna Polymers' cost of equity under CAPM?
+A) 15.60%
+B) 14.20%
+C) 13.00%
+D) 7.20%
+ANS: B
+EXP: Ke = Rf + β(Rm − Rf) = 7% + 1.2 × (13% − 7%) = 7% + 7.2% = 14.20%. 15.60% multiplies beta by the whole market return (1.2 × 13%); 7.20% is only the risk premium part; 13.00% is the market return.
+REF: CA Intermediate FM: Cost of Capital
+
+Q: Using the approximation method, what is the after-tax cost of the debentures?
+A) 13.06%
+B) 9.00%
+C) 10.21%
+D) 10.00%
+ANS: D
+EXP: Kd = [I(1 − t) + (RV − NP)/n] ÷ [(RV + NP)/2] = [12 × 0.75 + (100 − 96)/5] ÷ [(100 + 96)/2] = (9 + 0.8) ÷ 98 = 10.00%. 13.06% ignores the tax shield (12.8 ÷ 98); 9.00% ignores the discount on issue; 10.21% divides by the net proceeds instead of the average of RV and NP.
+REF: CA Intermediate FM: Cost of Capital
+
+Q: What is the weighted average cost of capital using book value weights (before the expansion)?
+A) 12.47%
+B) 12.05%
+C) 13.37%
+D) 11.40%
+ANS: A
+EXP: Equity and reserves ₹300 lakh at 14.20% = 42.60; preference ₹60 lakh at 10% = 6.00; debentures ₹150 lakh at 10% = 15.00. Total cost 63.60 on capital of ₹510 lakh: WACC = 63.60 ÷ 510 = 12.47%. 12.05% leaves out the reserves; 13.37% uses the pre-tax cost of debt (13.06%); 11.40% is a simple average of the three costs.
+REF: CA Intermediate FM: Cost of Capital
+
+Q: At what level of EBIT will the EPS be the same under Plan A and Plan B?
+A) ₹79,00,000
+B) ₹73,00,000
+C) ₹81,00,000
+D) ₹63,00,000
+ANS: C
+EXP: Existing interest = 12% × ₹150 lakh = ₹18 lakh; preference dividend ₹6 lakh, grossed up to 6 ÷ 0.75 = ₹8 lakh. Plan A: (X − 18 − 8) ÷ 25 lakh shares; Plan B: (X − 18 − 11 − 8) ÷ 20 lakh shares. 20(X − 26) = 25(X − 37), so 5X = 405 and X = ₹81 lakh (EPS ₹1.65 under both). ₹79 lakh forgets to gross up the preference dividend; ₹73 lakh ignores the preference dividend; ₹63 lakh ignores the existing debenture interest.
+REF: CA Intermediate FM: Financing Decisions – Capital Structure
+
+Q: What is the financial break-even point under Plan B?
+A) ₹35,00,000
+B) ₹37,00,000
+C) ₹29,00,000
+D) ₹26,00,000
+ANS: B
+EXP: Financial break-even = interest + preference dividend ÷ (1 − t) = (18 + 11) + 6 ÷ 0.75 = 29 + 8 = ₹37 lakh, the EBIT at which EPS is nil. ₹35 lakh does not gross up the preference dividend; ₹29 lakh covers interest only; ₹26 lakh is Plan A's break-even point.
+REF: CA Intermediate FM: Financing Decisions – Capital Structure
+
+P: Coromandel Group's finance team is dealing with three separate matters. (1) Its paint division buys resin on terms of 1/15, net 45 and is considering whether to take the discount; use a 365-day year. (2) Its listed holding company's share sells at ₹120 today; the cost of equity is 12% and a dividend of ₹6 a share is expected at the end of the year; the treasurer wants to apply the Modigliani–Miller approach. (3) Its logistics company has EBIT of ₹40 lakh, debt of ₹1 crore at 10%, and pays a preference dividend of ₹4.5 lakh; the tax rate is 25%.
+
+Q: What is the approximate annual cost to the paint division of not taking the cash discount?
+A) 12.29%
+B) 12.17%
+C) 24.58%
+D) 8.19%
+ANS: A
+EXP: Cost = d ÷ (100 − d) × 365 ÷ (credit days − discount days) = 1 ÷ 99 × 365 ÷ (45 − 15) = 0.0101 × 12.17 = 12.29%. 12.17% divides by 100 instead of 99; 24.58% uses 15 days instead of the 30 days of extra credit; 8.19% uses the full 45 days.
+REF: CA Intermediate FM: Management of Working Capital
+
+Q: Under the Modigliani–Miller approach, what will the holding company's share price be at the end of the year if the dividend is paid?
+A) ₹134.40
+B) ₹114.00
+C) ₹126.00
+D) ₹128.40
+ANS: D
+EXP: Under MM, P0 = (D1 + P1) ÷ (1 + Ke), so P1 = P0(1 + Ke) − D1 = 120 × 1.12 − 6 = 134.40 − 6 = ₹128.40. ₹134.40 is the price if no dividend is paid; ₹114.00 deducts the dividend from today's price; ₹126.00 adds the dividend to today's price.
+REF: CA Intermediate FM: Dividend Decision
+
+Q: What is the degree of financial leverage of the logistics company?
+A) 1.33
+B) 1.20
+C) 1.67
+D) 1.57
+ANS: C
+EXP: DFL = EBIT ÷ [EBIT − interest − preference dividend ÷ (1 − t)] = 40 ÷ (40 − 10 − 4.5 ÷ 0.75) = 40 ÷ (40 − 10 − 6) = 40 ÷ 24 = 1.67. 1.33 ignores the preference dividend (40 ÷ 30); 1.57 deducts the preference dividend without grossing it up (40 ÷ 25.5).
+REF: CA Intermediate FM: Financing Decisions – Leverages
+
+P: Orbit Appliances Ltd. makes washing machines. Its code of conduct says: "Every Orbit employee will act with honesty, respect the customer's time and protect the environment." The washing machine market in India has stopped growing; most households in its cities already own one, rivals are cutting prices and Orbit is working on lower costs and new features to defend its share. To control how its products are sold, the board has decided to acquire a chain of 120 appliance stores. The government has notified that from 2028 every washing machine sold must carry a five-star energy rating. Orbit is building a new factory in three phases, and a project team reviews costs, timelines and results at the end of each phase before the next phase is released.
+
+Q: The statement in Orbit's code of conduct is an example of which element of strategic intent?
+A) Vision
+B) Values
+C) Mission
+D) Objectives
+ANS: B
+EXP: Values are the principles that guide how people in the organisation behave, such as honesty and respect. A vision describes what the firm wants to become, a mission defines its business and customers, and objectives are measurable, time-bound targets.
+REF: Strategic Intent: Vision, Mission, Objectives and Levels of Strategy
+
+Q: In which stage of the product life cycle is Orbit's washing machine business?
+A) Maturity
+B) Growth
+C) Introduction
+D) Decline
+ANS: A
+EXP: Sales have flattened because most households already own a machine, competition is intense and firms defend share through cost cuts and new features: these are the signs of maturity. In decline, sales would be falling; in growth, sales would be rising fast.
+REF: Analysing the External Environment with PESTLE and Porter's Five Forces
+
+Q: Acquiring a chain of appliance stores is an example of:
+A) Horizontal integration
+B) Backward vertical integration
+C) Forward vertical integration
+D) Conglomerate diversification
+ANS: C
+EXP: Moving into a later stage of its own value chain, closer to the final customer (retailing its machines), is forward vertical integration. Backward integration would be making its own inputs such as motors; horizontal integration would be buying another washing machine maker.
+REF: Corporate Level Strategies: Growth, Stability, Retrenchment, Ansoff and BCG
+
+Q: In a PESTLE analysis, the five-star energy rating rule from 2028 is mainly a:
+A) Social factor
+B) Technological factor
+C) Economic factor
+D) Legal factor
+ANS: D
+EXP: A notified rule that products must meet is a legal factor. It may push technological change, but the factor itself is a law or regulation. Social factors concern lifestyles and attitudes; economic factors concern incomes, prices and interest rates.
+REF: Analysing the External Environment with PESTLE and Porter's Five Forces
+
+Q: The phase-by-phase review of the new factory before releasing the next phase is an example of:
+A) Implementation control
+B) Premise control
+C) Special alert control
+D) Strategic surveillance
+ANS: A
+EXP: Implementation control checks whether the strategy is working as it is carried out, by monitoring strategic thrusts and reviewing milestones such as the end of each phase. Premise control checks planning assumptions; special alert control responds to sudden events; strategic surveillance is broad, unfocused scanning.
+REF: Strategy Implementation, Strategic Control and Balanced Scorecard
+
+P: Two independent situations. (1) Pushpa Sweets has a strong brand built over 50 years in Madurai. A national sweets chain is about to open five outlets in the city, and Pushpa plans to use its brand and loyal customers to hold them off through a loyalty card and festival gift packs. (2) Kiran Apparel keeps product design and its brand in-house, but outsources manufacturing, warehousing, delivery and customer support to independent partners, all linked to it through a shared online system.
+
+Q: In a TOWS matrix, Pushpa Sweets' plan is which type of strategy?
+A) SO strategy
+B) WO strategy
+C) WT strategy
+D) ST strategy
+ANS: D
+EXP: Pushpa is using a strength (its brand and loyal customers) to counter a threat (a national chain entering), which is an ST strategy. SO uses strengths to seize opportunities; WO overcomes weaknesses to use opportunities; WT reduces weaknesses while avoiding threats.
+REF: Value Chain Analysis and SWOT Analysis
+
+Q: Kiran Apparel's organisation structure is best described as a:
+A) Matrix structure
+B) Network structure
+C) Hourglass structure
+D) Functional structure
+ANS: B
+EXP: In a network (virtual) structure a small core keeps key activities such as design and brand and coordinates outside partners who carry out other activities, linked by information systems. A matrix has dual reporting; an hourglass structure removes middle-management layers; a functional structure groups activities by function inside the firm.
+REF: Strategy Implementation, Strategic Control and Balanced Scorecard
