@@ -171,7 +171,7 @@ Marginal relief also applies at each surcharge threshold: the extra tax plus sur
 
 **Example 2.2 (120-day rule).** Anita, a PIO settled in the USA, visited India for 130 days in PY 2025-26 and 400 days in the four preceding years. Her income other than from foreign sources is ₹18 lakh. Because it exceeds ₹15 lakh, the 60-day period becomes 120 days: 130 days and 400 days satisfy it, so she is **resident**, and under section 6(6)(c) she is **RNOR**.
 
-**Example 2.3 (deemed resident).** Farhan, an Indian citizen, lives on a yacht and is not liable to tax anywhere. He spent 20 days in India and earns ₹16 lakh rent from Indian property. He is a **deemed resident** under section 6(1A) and is RNOR under section 6(6)(d), so his foreign income (other than from an Indian-controlled business) stays outside the tax net.
+**Example 2.3 (deemed resident).** Farhan, an Indian citizen, lives on a yacht and is not liable to tax anywhere. He spent 20 days in India and earns ₹24 lakh rent from Indian property, so his income from house property is ₹16,80,000 after the 30% standard deduction, above ₹15 lakh. He is a **deemed resident** under section 6(1A) and is RNOR under section 6(6)(d), so his foreign income (other than from an Indian-controlled business) stays outside the tax net.
 
 **Example 2.4 (scope).** Compute gross total income for each status:
 
@@ -294,7 +294,7 @@ The owner (including a deemed owner under section 27) is taxed on the annual val
 
 ### Self-occupied property (section 23(2))
 
-The annual value of up to **two** houses that are occupied for own residence, or cannot be occupied because of employment or business elsewhere, is nil (the Finance Act 2025 removed the condition about living elsewhere due to employment). Interest under the **old regime** is limited to ₹2,00,000 in aggregate for both houses (if the loan was taken on or after 1 April 1999 for purchase or construction completed within 5 years from the end of the FY of borrowing); otherwise ₹30,000. Under the **new regime** no interest is allowed on a self-occupied house.
+The annual value of up to **two** houses that are occupied by the owner for his own residence, or cannot actually be occupied by the owner for any reason, is nil (the Finance Act 2025 replaced the earlier condition about employment or business elsewhere). Interest under the **old regime** is limited to ₹2,00,000 in aggregate for both houses (if the loan was taken on or after 1 April 1999 for purchase or construction completed within 5 years from the end of the FY of borrowing); otherwise ₹30,000. Under the **new regime** no interest is allowed on a self-occupied house.
 
 Loss under the head can be set off against other heads only up to ₹2,00,000 under the old regime (section 71(3A)) and not at all under the new regime.
 
@@ -686,7 +686,7 @@ Payable when tax for the year, after TDS/TCS, is **₹10,000 or more**. A reside
 | 194D | Insurance commission | ₹20,000 | 2% (non-company) |
 | 194H | Commission or brokerage | ₹20,000 | 2% |
 | 194-I | Rent | ₹50,000 per month or part of a month | 2% plant/machinery; 10% land/building/furniture |
-| 194-IA | Transfer of immovable property (non-agricultural) | Consideration ₹50 lakh or more | 1% of higher of consideration and SDV |
+| 194-IA | Transfer of immovable property (non-agricultural) | Consideration or stamp duty value ₹50 lakh or more (no TDS only if both are below) | 1% of higher of consideration and SDV |
 | 194-IB | Rent by individuals/HUFs not under 194-I | ₹50,000 a month | 2% |
 | 194J | Professional fees / technical services, royalty | ₹50,000 each a year; directors' fees: no threshold | 10% professional; 2% technical services, call centres, certain royalties |
 | 194M | Contract work, commission, professional fees by individuals/HUFs not required to deduct under 194C/194H/194J | ₹50 lakh a year | 2% |
@@ -726,7 +726,7 @@ Section 206C(1H) (sale of goods) was omitted from 1 April 2025.
 | Commission ₹18,000 | Nil (below ₹20,000) |
 | FD interest ₹90,000 to a senior citizen by a bank | Nil (below ₹1,00,000) |
 | Remuneration ₹3,00,000 to a partner | 194T 10%: ₹30,000 |
-| Rent ₹55,000 a month paid by a salaried individual | 194-IB 2%: ₹1,100 a month |
+| Rent ₹55,000 a month paid by a salaried individual | 194-IB 2% of the year's rent: ₹13,200, deducted once, from the rent for March 2026 |
 | Purchase of a flat for ₹60 lakh | 194-IA 1%: ₹60,000 |
 | Purchase of a car for ₹12 lakh (TCS by dealer) | 206C(1F) 1%: ₹12,000 |
 

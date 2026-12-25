@@ -7,20 +7,19 @@ Paper 1 of Group I in the CA Intermediate (New Scheme) course tests how Indian A
 ### Who must follow AS
 Accounting Standards are formulated by ICAI's Accounting Standards Board. Companies that do not follow Ind AS apply them under the Companies (Accounting Standards) Rules, 2021. For non-company entities such as firms, LLPs and trusts, ICAI's announcements make them applicable.
 
-### Levels of non-company entities
-ICAI groups non-company entities into four levels:
-- **Level I:** the largest entities, such as those whose securities are listed or are being listed, banks, financial institutions and insurance entities, and entities whose turnover or borrowings exceed the Level I limits.
-- **Level II and Level III:** medium-sized entities, identified by turnover and borrowing bands.
-- **Level IV:** all remaining smaller entities.
+### Classes of non-company entities
+For accounting periods beginning on or after 1 April 2024, ICAI classifies non-company entities into two categories:
+- **MSMEs:** entities that meet all of these: securities not listed or being listed; not a bank, financial institution or insurance entity; turnover (excluding other income) not above ₹250 crore in the preceding accounting year; borrowings (including public deposits) not above ₹50 crore at any time in that year; and not a holding or subsidiary of an entity that is not an MSME.
+- **Large entities:** all others. They apply every Accounting Standard in full.
 
-An entity falls into a level if it crosses either the turnover limit or the borrowing limit. Smaller levels are exempt from some disclosure-heavy standards (for example AS 17) and get relaxations in others such as AS 15, AS 19, AS 20, AS 28 and AS 29. Among companies, a Small and Medium-sized Company (SMC) as defined in the Rules gets similar relaxations; other companies follow all AS in full. An entity that drops to a lower level generally gets that level's relaxations only after staying below the higher limits for two consecutive years.
+MSMEs do not apply AS 3, AS 17 and AS 24, and get relaxations in some others (for example AS 15, AS 19, AS 28 and AS 29). The four-level scheme (Levels I to IV) in older study material applied to earlier periods. Among companies, a Small and Medium-sized Company (SMC) as defined in the Rules gets similar relaxations; other companies follow all AS in full. An entity that drops to a lower level generally gets that level's relaxations only after staying below the higher limits for two consecutive years.
 
-**Worked illustration.** A partnership firm has a small turnover but its bank borrowings are above the Level I limit. It is a Level I entity, because crossing either limit is enough. It must apply AS 17 and the other standards without the smaller-entity relaxations.
+**Worked illustration.** A partnership firm has a turnover of ₹40 crore but its bank borrowings went up to ₹60 crore during the preceding year. It is a Large entity, because an MSME must meet every condition, including borrowings not above ₹50 crore. It must apply AS 17 and the other standards in full.
 
 **Remember:**
 - AS applies to companies not on Ind AS through the 2021 Rules.
-- Non-company entities fall in Level I to IV.
-- Crossing either turnover or borrowing limit puts the entity in the higher level.
+- Non-company entities are MSMEs or Large entities (periods from 1 April 2024).
+- Failing any one MSME condition makes the entity a Large entity.
 
 ## Presentation and Disclosure Based Accounting Standards
 
@@ -97,7 +96,7 @@ An asset is impaired when its carrying amount exceeds its recoverable amount. Re
 Benefits are short-term, post-employment, other long-term and termination benefits. Under a defined contribution plan the employer expenses the contribution due. Under a defined benefit plan (such as gratuity) the obligation is measured by the projected unit credit method and discounted. Under AS 15, actuarial gains and losses are recognised immediately in the statement of profit and loss.
 
 ### AS 29 Provisions, Contingent Liabilities and Contingent Assets
-A provision is recognised when there is a present obligation (legal or constructive) from a past event, an outflow is probable, and a reliable estimate can be made. Under AS 29 the provision is measured at the best estimate and is not discounted to present value. A contingent liability is not recognised but disclosed, unless the possibility of outflow is remote. A contingent asset is not recognised in the financial statements, because that could recognise income that may never be realised.
+A provision is recognised when there is a present obligation from a past event (a legal obligation, or one arising from normal business practice, custom or a wish to keep good business relations), an outflow is probable, and a reliable estimate can be made. Under AS 29 the provision is measured at the best estimate and is not discounted to present value. A contingent liability is not recognised but disclosed, unless the possibility of outflow is remote. A contingent asset is not recognised in the financial statements, because that could recognise income that may never be realised.
 
 **Worked illustration.** A firm sells 1,000 appliances with a one-year warranty. Experience shows 80% need no repair, 15% need minor repairs costing ₹100 each and 5% need major repairs costing ₹600 each. For a large population, a probability-weighted figure is a sound best estimate: 1,000 × (15% × ₹100 + 5% × ₹600) = 1,000 × ₹45 = ₹45,000 provision.
 

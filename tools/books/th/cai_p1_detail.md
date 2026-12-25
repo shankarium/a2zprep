@@ -184,7 +184,7 @@ ICAI chapter 4 is the single biggest AS chapter in recent papers (28 marks in Ja
 - **Primary and secondary format:** the dominant source of risks and returns decides which of business or geographical is primary; full disclosures for the primary format, fewer for the secondary.
 - **Reportable segment tests (any one is enough):** segment revenue (external plus inter-segment) is 10% or more of total revenue of all segments; or segment result (profit or loss) is 10% or more of the greater of the combined result of all profit-making segments and the combined result of all loss-making segments, in absolute amount; or segment assets are 10% or more of total segment assets.
 - **75% rule:** if the total external revenue of reportable segments is below 75% of the enterprise's total revenue, add segments (even below 10%) until 75% is reached.
-- **A segment reportable last year** because it met a test continues to be reported this year if management judges it significant, even if it falls below the thresholds.
+- **A segment reportable last year** because it met a 10% test continues to be a reportable segment this year, even if its revenue, result and assets all fall below the 10% thresholds.
 
 **Worked example 1 (reportable segments).** Kalpa Ltd (a non-SMC) has five business segments (₹ lakh):
 

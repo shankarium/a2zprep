@@ -333,7 +333,7 @@ Section 11(1): the Government may, on the Council's recommendation, exempt goods
 
 | Group | Examples of exempt services |
 |---|---|
-| Charitable and religious | Charitable activities by an entity registered under section 12AB of the Income-tax Act; renting of precincts of a religious place meant for the public (rooms up to ₹1,000 a day, halls up to ₹10,000 a day, shops up to ₹10,000 a month, by such entities); conducting religious ceremonies |
+| Charitable and religious | Charitable activities by an entity registered under section 12AB of the Income-tax Act; renting of precincts of a religious place meant for the public (rooms charged below ₹1,000 a day, halls below ₹10,000 a day, shops below ₹10,000 a month, by such entities); conducting religious ceremonies |
 | Agriculture | Agricultural operations directly related to production of agricultural produce (cultivation, harvesting, supply of farm labour, testing, renting of farm machinery, warehousing of agricultural produce, services of APMCs) |
 | Education | Services by an educational institution to its students, faculty and staff (pre-school to higher secondary, and education leading to a recognised qualification); transport, catering, security and housekeeping to such institutions up to higher secondary |
 | Health | Health care services by a clinical establishment, authorised medical practitioner or paramedic (room rent above ₹5,000 a day, other than ICU, is taxable); services to animals by a veterinary clinic |
@@ -388,7 +388,7 @@ Exempt goods (Notification 2/2017-CT(R)) include fresh fruits and vegetables, un
 | Services, forward charge (13(2)) | (a) Invoice issued in time: earlier of invoice date and payment date; (b) invoice not issued in time: earlier of date of provision of service and payment date; (c) neither: date of recipient's entry in books |
 | Goods, reverse charge (12(3)) | Earliest of: receipt of goods; date of payment; the date immediately after 30 days from the supplier's invoice |
 | Services, reverse charge (13(3)) | Earlier of: date of payment; the date immediately after 60 days from the supplier's invoice; for associated enterprises abroad, earlier of entry in books and payment |
-| Advance up to ₹1,000 | Supplier may take the invoice date as time of supply |
+| Amount up to ₹1,000 received in excess of the invoice amount | Supplier may, at his option, take the invoice date for that excess as the time of supply |
 | Interest, late fee, penalty for delayed payment (12(6), 13(6)) | Date of receipt |
 | Change in rate (section 14) | Two of the three events (supply, invoice, payment) decide whether the old or new rate applies |
 

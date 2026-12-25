@@ -124,7 +124,7 @@ Use incremental, after-tax cash flows. Include opportunity costs, working capita
 When NPV and IRR rank mutually exclusive projects differently (because of size or timing differences), NPV is preferred because it measures the increase in wealth.
 
 ### Risk
-Sensitivity analysis, scenario analysis, the certainty equivalent method and risk-adjusted discount rates are the basic tools.
+Risk analysis in capital budgeting (sensitivity, scenario, certainty equivalent and risk-adjusted discount rate) was part of the old Paper 8A and is not in the new-scheme Paper 6A contents for January 2027.
 
 **Worked illustration.** Outlay ₹3,00,000; annual cash inflow ₹1,20,000 for 4 years; cost of capital 10% (annuity factor 3.1699). PV of inflows = ₹3,80,388; NPV = ₹80,388; PI = 1.27; payback = 2.5 years. Factor needed for IRR = 3,00,000 ÷ 1,20,000 = 2.5; the 4-year factor is 2.5404 at 21% and 2.4936 at 22%, so IRR = 21% + (0.0404 ÷ 0.0468) ≈ 21.86%.
 
