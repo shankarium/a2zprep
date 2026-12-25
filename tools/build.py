@@ -1597,6 +1597,11 @@ def build_home():
 <nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 </div></section>
+<section class="todaysec casec"><div class="wrap"><h2 class="sech">CA exam prep</h2><div class="tgrid">
+<a class="tcard" href="/ca-foundation/"><b>📗 CA Foundation</b><span>Notes, practice and mock tests</span></a>
+<a class="tcard" href="/ca-intermediate/"><b>📘 CA Intermediate</b><span>All six papers, model papers and tests</span></a>
+<a class="tcard" href="/ca-final/"><b>📕 CA Final</b><span>All six papers, model papers and tests</span></a>
+</div></div></section>
 <section class="popsec"><div class="wrap"><h2 class="sech">Most popular exams</h2>{tiles(['CGL', 'NTPC', 'GRPD', 'GD', 'CHSL', 'IBPSPO', 'IBPSCL', 'SBIPO', 'UPSC', 'NEET', 'JEEM', 'CUET', 'CTET', 'UPPC', 'KLDEG', 'BPSC'])}<p class="gmore"><a href="/exams/">All 90+ exams →</a> <a href="/state-psc/">State PSC exams →</a> <a href="/upcoming-exams/">Exam calendar →</a></p></div></section>
 <section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
 <a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
