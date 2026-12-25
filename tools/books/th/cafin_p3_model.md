@@ -1,6 +1,6 @@
 # CA Final Paper 3 (Advanced Auditing, Assurance and Professional Ethics): Model Paper 1, Written Part with Suggested Answers
 
-This is the written part (Part II, 70 marks) of an original A2Z Prep model paper laid out like the ICAI new-scheme paper for the May 2027 attempt. Part I (15 case-scenario MCQs, 30 marks) is set separately as a test on this site. All companies, people and figures are invented. Answer under the standards and law that apply for May 2027: SQC 1 (SQM 1 and SQM 2 stand deferred), the Standards on Auditing, CARO 2020, the Companies Act 2013 as amended and the Chartered Accountants Act 1949. Time for this part: about 2 hours 15 minutes.
+This is the written part (Part II, 70 marks) of an original A2Z Prep model paper laid out like the ICAI new-scheme paper for the May 2027 attempt. Part I (case-scenario MCQs, 30 marks) is set separately as a test on this site. All companies, people and figures are invented. Answer under the standards and law that apply for May 2027: SQC 1 (SQM 1 and SQM 2 stand deferred), the Standards on Auditing, CARO 2020, the Companies Act 2013 as amended and the Chartered Accountants Act 1949. Time for this part: about 2 hours 15 minutes.
 
 ## CA Final Advanced Auditing Model Paper 1: Question Paper
 

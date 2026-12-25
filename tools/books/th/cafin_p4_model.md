@@ -253,7 +253,7 @@ The parent holds 60% of the voting power (more than 26%), so the companies are a
 | Price charged | ₹120 crore × 1.09 | ₹130.80 crore |
 | **Primary adjustment** | | **₹4.20 crore** |
 
-*Secondary adjustment (section 170).* The primary adjustment of ₹4.20 crore is at least ₹1 crore and arises from an adjustment accepted by the company, so the excess money of ₹4.20 crore must be repatriated to India by the parent within the prescribed time. If it is not repatriated, it is deemed an advance by the company to the parent, and interest on it is computed and taxed as prescribed until it is repatriated. Alternatively, the company may pay additional tax at 18% of the excess money, ₹75,60,000 (plus surcharge and cess as provided); this is a final tax for which no credit or deduction is allowed, and after payment no secondary adjustment or interest arises.
+*Secondary adjustment (section 170).* The primary adjustment of ₹4.20 crore is at least ₹1 crore and arises from an adjustment accepted by the company, so the excess money of ₹4.20 crore must be repatriated to India by the parent within the prescribed time. If it is not repatriated, it is deemed an advance by the company to the parent, and interest on it is computed and taxed as prescribed until it is repatriated. Alternatively, the company may pay additional tax at 18% of the excess money, ₹75,60,000, plus surcharge at 12% (₹9,07,200) and cess at 4% (₹3,38,688), total ₹88,05,888; this is a final tax for which no credit or deduction is allowed, and after payment no secondary adjustment or interest arises.
 
 *If cost plus 12.4%.* 12.4% lies within the range of 12.0% to 13.0%, so the price charged is the arm's length price and no adjustment arises.
 

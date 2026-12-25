@@ -6,7 +6,7 @@ This chapter has three parts. The first five pages explain the pattern and a met
 
 ## CA Final IBS: Pattern, Subjects Tested and ICAI Guidance (May 2027)
 
-**Exam date.** ICAI's schedule for the May 2027 examinations was published on 21 December 2026 (listed on icai.org as "Exam schedule for May 2027"). As reported by Business Standard, Careers360, PW and Studycaller, CA Final Group I is on 3, 5 and 7 May 2027 and Group II on 9, 11 and 13 May 2027; Paper 6 is on 13 May 2027 from 2:00 pm to 6:00 pm, with 15 minutes of advance reading time from 1:45 pm. The ICAI PDF itself could not be opened from here, so these dates are reported, not read on icai.org.
+**Exam date.** ICAI's schedule for the May 2027 examinations was published on 21 December 2026 (listed on icai.org under examination announcements, dated 21-12-2026). As reported by Business Standard, Careers360, PW and Studycaller, CA Final Group I is on 3, 5 and 7 May 2027 and Group II on 9, 11 and 13 May 2027. Studycaller prints the paper-wise order from ICAI's announcement No. 13-CA (EXAM)/MAY/2027: Paper 1 on Monday 3 May, Paper 2 on Wednesday 5 May, Paper 3 on Friday 7 May, Paper 4 on Sunday 9 May, Paper 5 on Tuesday 11 May and Paper 6 on Thursday 13 May 2027. Papers 1 to 5 run from 2:00 pm to 5:00 pm and Paper 6 from 2:00 pm to 6:00 pm, with 15 minutes of advance reading time from 1:45 pm. The ICAI PDF itself could not be opened from here, so these dates are reported, not read on icai.org.
 
 ### The paper at a glance
 
@@ -41,7 +41,7 @@ ICAI's study material list for Paper 6 (BoS, for the November 2026 examination, 
 
 For May 2027, Studycaller reports that ICAI's BoS list of 2 December 2026 keeps the same pattern: the core paper study materials (September 2026 editions for FR, Audit, DT and IDT; the November 2024 edition, reprint August 2025 onwards, for AFM), SPOM Set A (September 2025) with amendments relevant to May 2027, SPOM Set B (October 2023), and the two IBS Case Study Digests. The BoS announcement is listed on boslive.icai.org but its PDF was not opened from here.
 
-**Law for May 2027.** The tax and law in the cases follow what applies to the core papers for your attempt. ICAI has announced that the Income-tax Act, 2025 applies from the May 2027 CA examinations onwards (ICAI notification of 8 December 2025), so direct tax answers in IBS should use the 2025 Act and its "tax year" (section 3). GST, Customs and company law follow the amendments ICAI notifies in its study guidelines and statutory update for May 2027; check those before the exam. Ind AS and Standards on Auditing are as in the applicable study material.
+**Law for May 2027.** The tax and law in the cases follow what applies to the core papers for your attempt. ICAI has announced that the Income-tax Act, 2025 applies from the May 2027 CA examinations onwards (ICAI notification of 8 December 2025), so direct tax answers in IBS should use the 2025 Act and its "tax year" (section 3). For May attempts ICAI has fixed the amendment cut-off at 31 October of the previous year (31 October 2025 for May 2026, as reported), so expect the Income-tax Act, 2025 as amended by the Finance Act, 2026 and GST and customs amendments up to 31 October 2026; ICAI's study guidelines for May 2027 had not been seen when this was written. GST, Customs and company law follow the amendments ICAI notifies in its study guidelines and statutory update for May 2027; check those before the exam. Ind AS and Standards on Auditing are as in the applicable study material.
 
 ### How marks are spread across subjects
 
@@ -58,7 +58,7 @@ No official subject-wise split exists: ICAI only fixes the 40:60 MCQ split. The 
 | Corporate laws | 6–8 | 6–8 | 8–10 |
 | FEMA, FCRA, Foreign Trade Policy | 6–8 | 6–8 | 4–6 |
 
-Source: Zeroinfy, "CA Final IBS Paper 6 May 2026: data-backed strategy based on 3 real ICAI papers" (marks across all five cases, so the ranges add to about 110 to 128 of the 125 marks printed). Treat the ranges as the publisher's estimates.
+Source: Zeroinfy, "CA Final IBS Paper 6 May 2026: data-backed strategy based on 3 real ICAI papers" (marks across all five cases, so the ranges add to about 108 to 128 of the 125 marks printed). Treat the ranges as the publisher's estimates.
 
 ### What recent papers asked
 
@@ -121,7 +121,7 @@ After the reading passes, make a one-line issue list for each descriptive questi
 | Expected foreign currency receipt or payment in future | AFM | Forward cover, money market hedge, options; compare the rupee outcome |
 | Machinery or goods imported | IDT (Customs) | Assessable value (transaction value plus freight and insurance, with 20% and 1.125% of FOB where not ascertainable), BCD, Social Welfare Surcharge, IGST on the sum; IGST is creditable |
 | Supplier not paid for many months | IDT (GST) | ITC to be reversed if the supplier is not paid within 180 days of the invoice date; re-availed on payment (section 16(2), CGST Act) |
-| Supplier is a micro or small enterprise | DT and LAW | Deduction only on payment within the MSMED Act time limit (Income-tax Act, 2025, section 37); interest under section 16 of the MSMED Act is not deductible (section 23 of that Act) |
+| Supplier is a micro or small enterprise | DT and LAW | Deduction in the year of the expense only if paid within the MSMED Act time limit; otherwise only in the tax year of actual payment (Income-tax Act, 2025, section 37(2)(g)); interest under section 16 of the MSMED Act is not deductible (section 23 of that Act) |
 | A unit or business is to be sold | FR (Ind AS 105), IDT, DT | Held for sale at lower of carrying amount and fair value less costs to sell; transfer of a going concern is exempt from GST; buyer cannot claim the additional employee cost deduction for a business acquired by transfer |
 | One company acquires another | FR (Ind AS 103), AFM, LAW | Goodwill or bargain purchase; exchange ratio and post-merger EPS; approvals under the Companies Act and SEBI rules |
 | Employee or officer suspected of fraud | AUDIT, LAW | SA 240; section 143(12) of the Companies Act, 2013 and Rule 13 of the Companies (Audit and Auditors) Rules, 2014; CARO 2020 clause (xi) |
@@ -893,7 +893,7 @@ VTL records the 20 lakh shares at ₹90 crore (₹2 crore share capital and ₹8
 
 ## CA Final IBS: Six-Week Plan for May 2027
 
-IBS is on Thursday 13 May 2027, the last day of the CA Final; Paper 5 is expected on 11 May, two days earlier. If you sit both groups, Group I papers fall on 3, 5 and 7 May and Group II on 9, 11 and 13 May, so the last ten days leave almost no time for IBS. The plan therefore front-loads IBS practice into the four weeks before the exams start and keeps short IBS sessions during the exam fortnight. It assumes you have finished the core papers once.
+IBS is on Thursday 13 May 2027, the last day of the CA Final; Paper 5 (Indirect Tax Laws) is on 11 May, two days earlier (as reported). If you sit both groups, Group I papers fall on 3, 5 and 7 May and Group II on 9, 11 and 13 May, so the last ten days leave almost no time for IBS. The plan therefore front-loads IBS practice into the four weeks before the exams start and keeps short IBS sessions during the exam fortnight. It assumes you have finished the core papers once.
 
 | Week | Dates | IBS work | Daily IBS time |
 |---|---|---|---|

@@ -340,7 +340,7 @@ The shares issued at full market price on 1 October are time-weighted; the bonus
 ### Answer 5 (c), Either: First-time adoption (Ind AS 101)
 
 - **Date of transition:** 1 April 2025, the start of the earliest period with full comparative Ind AS information (the comparative year 2025-26). Chinar prepares an opening Ind AS balance sheet at that date (para 6).
-- **Reconciliations (para 24):** equity under previous GAAP to equity under Ind AS at 1 April 2025 and at 31 March 2026; total comprehensive income for 2025-26 (previous GAAP profit to Ind AS total comprehensive income); and an explanation of material adjustments to the statement of cash flows.
+- **Reconciliations (para 24):** equity under previous GAAP to equity under Ind AS at 1 April 2025 and at 31 March 2026; and total comprehensive income for 2025-26 (previous GAAP profit to Ind AS total comprehensive income). **Para 25:** if a statement of cash flows was presented under previous GAAP, an explanation of the material adjustments to it.
 - **Estimates exception (para 14):** estimates under Ind AS at the date of transition must be consistent with estimates made at the same date under previous GAAP (after adjusting for differences in accounting policies), unless there is objective evidence that those estimates were in error. Information received after the date of transition is not used to revise them with hindsight; it is reflected when it arises, like a non-adjusting event.
 
 ### Answer 5 (c), Or: Enhancing qualitative characteristics (Conceptual Framework)

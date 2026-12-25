@@ -19,7 +19,7 @@ Prakriti Pharma Ltd, a manufacturer registered in Gujarat under the regular sche
 | (v) | Free samples distributed to doctors (cost; IGST of ₹9,000 on them is included in (ix)) | 50,000 |
 | (vi) | Sale on 20 November 2026, within Gujarat, of a machine bought on 10 April 2024 on which ITC of ₹1,80,000 was taken | 6,00,000 |
 | (vii) | Freight paid to a GTA (not opted for forward charge) for inward transport within Gujarat | 30,000 |
-| (viii) | Sponsorship fee paid to an event organiser in Gujarat for a medical conference | 1,00,000 |
+| (viii) | Sponsorship fee paid to an event organiser in Gujarat, a partnership firm, for a medical conference | 1,00,000 |
 | (ix) | ITC on inward supplies: IGST ₹3,50,000, CGST ₹1,40,000, SGST ₹1,40,000. The CGST and SGST include ₹20,000 each on construction of a compound wall (capitalised) and ₹5,000 each on group health insurance for employees, which no law requires the company to provide | |
 
 There is no opening balance in the electronic credit ledger. Compute the minimum GST payable in cash for November 2026, with reasons for the treatment of each item. Assume that ITC on tax paid under reverse charge in a month is available for use in that month.
@@ -46,7 +46,7 @@ There is no opening balance in the electronic credit ledger. Compute the minimum
 
 (b) Navdeep, registered in Punjab, sends goods worth ₹80,000 (GST 18%) in his own truck from Ludhiana to a buyer in Jalandhar, 60 km away, without an e-way bill. The truck is detained. Was an e-way bill required, including Part B? What penalty is payable for release if Navdeep comes forward? What would have been the validity of the e-way bill? (4 marks)
 
-(c) Meera Plastics imported a machine and paid customs duty of ₹8,00,000 on 1 August 2026. After using it, the company re-exported it on 20 January 2027. Compute the drawback under section 74, state the conditions, and state the drawback had the machine been re-exported without use. (4 marks)
+(c) Meera Plastics imported a machine and cleared it for home consumption on 1 August 2026 on payment of customs duty of ₹8,00,000. After using it, the company presented it for re-export on 20 January 2027. Compute the drawback under section 74, state the conditions, and state the drawback had the machine been re-exported without use. (4 marks)
 
 **Question 5**
 
@@ -112,7 +112,7 @@ Total cash payable = **₹8,51,000**. (Check: output ₹14,22,000 + RCM ₹19,50
 5. Free samples are not a supply (no consideration, Schedule I does not apply). ITC on goods disposed of as free samples is blocked by section 17(5)(h): IGST ₹9,000 is reversed.
 6. Section 18(6): from 10 April 2024 to 20 November 2026 there are 11 quarters or parts of quarters, so ITC is reduced by 55%: ₹1,80,000 × 45% = ₹81,000. Tax on the transaction value = 18% × ₹6,00,000 = ₹1,08,000. The higher, ₹1,08,000 (CGST ₹54,000 + SGST ₹54,000), is payable.
 7. Construction of a compound wall (a civil structure, not plant and machinery) that is capitalised is blocked by section 17(5)(d). Health insurance not obligatory under any law is blocked by section 17(5)(b)(i).
-8. Reverse charge: GTA ₹30,000 × 5% = ₹1,500; sponsorship services received by a body corporate ₹1,00,000 × 18% = ₹18,000. Total ₹19,500 (CGST ₹9,750 + SGST ₹9,750), paid only in cash (section 49(4)); ITC of the same amount is then available.
+8. Reverse charge: GTA ₹30,000 × 5% = ₹1,500; sponsorship services supplied by a partnership firm (not a body corporate) to a body corporate, ₹1,00,000 × 18% = ₹18,000. Total ₹19,500 (CGST ₹9,750 + SGST ₹9,750), paid only in cash (section 49(4)); ITC of the same amount is then available.
 
 **Answer 2(a). Value of supply of the transformer**
 
@@ -131,7 +131,7 @@ Total cash payable = **₹8,51,000**. (Check: output ₹14,22,000 + RCM ₹19,50
 | **Value of supply** | **12,01,000** |
 | **GST at 18%** | **2,16,180** |
 
-The interest is part of the value but is taxed when received (section 12(5)). The test certificate is included because Sameer obtained it in its own interest, so the pure agent conditions in rule 33 are not met.
+The interest is part of the value but is taxed when received (section 12(6)). The test certificate is included because Sameer obtained it in its own interest, so the pure agent conditions in rule 33 are not met.
 
 **Answer 2(b). Eligible ITC of Tarang Tours**
 
@@ -207,7 +207,7 @@ The consignment value exceeds ₹50,000, so an e-way bill was required (rule 138
 
 **Answer 4(c). Drawback under section 74**
 
-Duty paid on 1 August 2026; re-exported on 20 January 2027, after 5 months and 19 days of use. Under the rates notified for used goods, use of more than 3 months but not more than 6 months gives 85%: drawback = 85% × ₹8,00,000 = **₹6,80,000**. Conditions: the goods must be identified to the satisfaction of the officer as the goods imported, entered for export within two years from payment of duty, and a claim filed in the prescribed manner; the market value must not be less than the drawback. Had the machine been re-exported without use: 98% × ₹8,00,000 = **₹7,84,000**. If drawback is not paid within one month of the claim, interest is payable under section 75A.
+Cleared on 1 August 2026 and placed under customs control for export on 20 January 2027: 5 months and 19 days. Under the rates notified for used goods, use of more than 3 months but not more than 6 months gives 85%: drawback = 85% × ₹8,00,000 = **₹6,80,000**. Conditions: the goods must be identified to the satisfaction of the officer as the goods imported, entered for export within two years from payment of duty, and a claim filed in the prescribed manner; the market value must not be less than the drawback. Had the machine been re-exported without use: 98% × ₹8,00,000 = **₹7,84,000**. If drawback is not paid within one month of the claim, interest is payable under section 75A.
 
 **Answer 5(a). Section 74A demands for 2024-25**
 

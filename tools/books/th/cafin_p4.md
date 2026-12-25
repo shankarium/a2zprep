@@ -27,7 +27,7 @@ These notes cover every chapter of CA Final Paper 4, Direct Tax Laws and Interna
 
 | Part | Content | Marks |
 |---|---|---|
-| Part I: MCQs | Case-scenario and stand-alone MCQs. Up to May 2026: 15 MCQs of 2 marks. November 2026: 23 MCQs, 16 of 1 mark and 7 of 2 marks (observed in the question paper by Studycaller and GradeHunt; no ICAI notice found) | 30 |
+| Part I: MCQs | Case-scenario and stand-alone MCQs. Up to May 2026: 15 MCQs of 2 marks. November 2026: 23 MCQs, 16 of 1 mark and 7 of 2 marks (observed in the question paper by Studycaller and GradeHunt; no ICAI notice found). No ICAI notice had been found by 25 December 2026; prepare for either pattern (MCQ total stays 30 marks) and check the May 2027 MTPs | 30 |
 | Part II: Question 1 | Compulsory; usually a total income and tax computation or a long case | 14 |
 | Part II: Questions 2 to 6 | Answer any four; each 14 marks in two or three parts, with an internal choice in one part | 56 |
 | Total | | 100 |
@@ -89,17 +89,19 @@ The 2025 Act keeps most of the substance of the 1961 Act but renumbers everythin
 | Incomes not included in total income | 10 | 11, read with Schedules II to VII | Two concordances |
 | Business income: charge; depreciation; general deduction | 28; 32; 37 | 26; 33; 34 | Two concordances |
 | Amounts not deductible (including TDS defaults); deductions on actual payment | 40; 43B | 35; 37 | Two concordances |
-| Investment-linked deduction for specified business | 35AD | 46 | One concordance (taxsaral) |
+| Investment-linked deduction for specified business | 35AD | 46 | Two concordances |
 | Presumptive income of residents; royalty and FTS of non-residents with a PE; presumptive income of non-residents (shipping, aircraft, oil services, turnkey projects, cruise ships, electronics) | 44AD; 44DA; 44B, 44BB, 44BBA, 44BBB, 44BBC, 44BBD | 58; 59; 61 | Text read for 61; two concordances for 58 and 59 |
 | Books of account; tax audit | 44AA; 44AB | 62; 63 | Text read (section 61(3) refers to 62 and 63) |
 | Capital gains: charge; not a transfer; computation | 45; 47; 48 | 67; 70; 72 | Two concordances |
-| Slump sale; stamp duty value | 50B; 50C | 77; 78 | 77 two concordances; 78 one concordance |
-| Exemptions for reinvestment (54 to 54GA) | 54, 54B, 54D, 54EC, 54F, 54G, 54GA | 82 to 88 (54 is 82, 54F is 86) | Range in two tables; 82 and 86 in one table |
+| Slump sale; stamp duty value | 50B; 50C | 77; 78 | Two concordances |
+| Exemptions for reinvestment (54 to 54GA) | 54, 54B, 54D, 54EC, 54F, 54G, 54GA | 82 to 88 (54 is 82, 54B is 83, 54EC is 85, 54F is 86) | Two concordances |
 | Income from other sources | 56 | 92 (deductions 93) | Two concordances |
 | Unexplained credits and investments | 68 to 69D | 102 to 106 (tax at special rate in 195) | Text read (Memorandum) |
 | Set off and carry forward; amalgamation losses; change in shareholding | 70 to 80; 72A; 79 | 108 to 121; 116; 119 | Two concordances |
 | Donations; additional employee cost; inter-corporate dividends; IFSC units | 80G; 80JJAA; 80M; 80LA | 133; 146; 148; 147 | Two concordances (147 from the Memorandum) |
 | Rebate | 87A | 156 | Two concordances |
+| Clubbing | 60 to 64 | 96 to 99 (minor child 99(1)(c); ₹1,500 in Schedule III) | Text read |
+| Political parties; electoral trusts | 13A; 13B | 12 with Schedule VIII | Text read |
 
 ### Special rates, entities and anti-avoidance
 
@@ -110,7 +112,7 @@ The 2025 Act keeps most of the substance of the 1961 Act but renumbers everythin
 | Virtual digital assets | 115BBH | 194 | Two concordances |
 | Domestic company concessional rate; new manufacturing company; default regime for individuals etc.; co-operative society option | 115BAA; 115BAB; 115BAC; 115BAD | 200; 201; 202; 203 | Text read (Memorandum) |
 | MAT, AMT and their credits | 115JB, 115JC, 115JAA, 115JD | 206 (MAT in 206(1), AMT in 206(2)) | Text read |
-| Non-residents' dividend, interest, royalty and FTS; foreign institutional investors | 115A; 115AD | 207; 210 | 207 text read; 210 one concordance |
+| Non-residents' dividend, interest, royalty and FTS; foreign institutional investors | 115A; 115AD | 207; 210 | 207 text read; 210 two concordances |
 | Business trusts; tonnage tax | 115UA; 115VA onwards | 223; 225 onwards | Two concordances |
 | Occasional shipping business of non-residents | 172 | 316 | Text read |
 | Charitable and religious trusts (registered non-profit organisations): registration; regular income; taxable regular income; specified income (30%); accreted income | 12A/12AB/10(23C); 11; 11; 13 and 115BBC; 115TD | 332; 335; 336; 337; 352 (Chapter XVII-B, sections 332 to 355) | Text read for 336 and 337; practitioner map for the rest |
@@ -118,6 +120,7 @@ The 2025 Act keeps most of the substance of the 1961 Act but renumbers everythin
 | Notified jurisdictional area; interest limitation (thin capitalisation) | 94A; 94B | 176; 177 | Two concordances; 177 text read |
 | GAAR; approving panel | 95 to 102; 144BA | 178 to 184; 274 | Text read (Taxmann analysis) |
 | Double taxation relief: agreements; unilateral relief | 90, 90A; 91 | 159; 160 | Text read |
+| Head office expenditure of non-residents | 44C | 60 | Text read |
 
 ### Procedure, administration and penalties
 
@@ -128,16 +131,17 @@ The 2025 Act keeps most of the substance of the 1961 Act but renumbers everythin
 | Dispute Resolution Panel | 144C | 275 | Text read |
 | Income escaping assessment; notice; show-cause procedure; time limits | 147; 148; 148A; 149 | 279; 280; 281; 282 | Text read for 282; two concordances |
 | Time limit for assessment; rectification; notice of demand | 153; 154; 156 | 286; 287; 289 | 286 text read; others two concordances |
-| Search and seizure; block assessment | 132; 158B onwards | 247; 295, 296 | One concordance for 247; Memorandum for 295 and 296 |
+| Search and seizure; block assessment | 132; 158B onwards | 247; 295, 296 | Official cross-reference for 247 (section 379 page); Memorandum for 295 and 296 |
 | TDS on salary; TDS on all other payments to residents and non-residents (including old 194 to 194T and 195); TCS | 192; 194 to 195; 206C | 392; 393 (tables in 393(1) for residents and 393(2) for non-residents); 394 | Two concordances and Memorandum |
-| Lower or nil deduction certificate; no deduction on declaration; PAN/TAN requirements; assessee in default | 197; 197A; 206AA, 203A; 201 | 395; 393(6); 397; 398 | Memorandum for 395, 393(6), 397; one concordance for 398 |
+| Lower or nil deduction certificate; no deduction on declaration; PAN/TAN requirements; assessee in default | 197; 197A; 206AA, 203A; 201 | 395; 393(6); 397; 398 | Memorandum for 395, 393(6), 397; 398 text read |
 | Interest for default in return, advance tax, deferment | 234A, 234B, 234C | 423, 424, 425 | Two concordances |
-| Fees (late return, TDS statements) | 234F, 234E | 428, 427 | One concordance and Memorandum |
-| Dispute Resolution Committee | 245MA | 379 | One concordance |
+| Fees (late return, TDS statements) | 234F, 234E | 428, 427 | Two concordances and Memorandum |
+| Dispute Resolution Committee | 245MA | 379 | Text read |
 | Advance rulings (Board for Advance Rulings) | 245N to 245V | 380 to 389 | Practitioner summary of the 2025 Act |
 | Appeals: JCIT(A); CIT(A); procedure; ITAT; order of ITAT; High Court | 246; 246A; 250; 253; 254; 260A | 356; 357; 359; 362; 363; 365 | Two concordances |
 | Revision | 263; 264 | 377; 378 | Two concordances |
 | Penalty for under-reporting and misreporting; immunity; reasonable cause | 270A; 270AA; 273B | 439; 440; 470 | Two concordances; Memorandum |
+| Cash loans, receipts and repayments; penalties | 269SS, 269ST, 269T; 271D, 271DA, 271E | 185, 186, 188; 450, 451, 453 | Text read |
 | Prosecution (for example wilful evasion) | 276C | 478 (prosecution chapter 473 onwards, softened by Finance Act 2026) | Two concordances; Memorandum |
 
 !!! note "Common traps"
@@ -434,7 +438,7 @@ The plot's cost for a later sale will be ₹48,00,000.
 
 ### Clubbing of income (ICAI chapter 6)
 
-The 2025 Act keeps the old rules (old sections 60 to 64): income from a revocable transfer is the transferor's; income of a spouse from a concern in which the individual has a substantial interest (unless due to the spouse's own skill); income from assets transferred to a spouse or son's wife without adequate consideration; and income of a minor child, clubbed with the parent whose income (before clubbing) is higher, with an exemption of ₹1,500 per child. The minor's own income from manual work or skill is not clubbed, and a minor with a disability is excluded. Confirm the new section numbers in the study material.
+The 2025 Act keeps the old rules (sections 96 to 100, old sections 60 to 65): income from a revocable transfer is the transferor's; income of a spouse from a concern in which the individual has a substantial interest (unless due to the spouse's own skill); income from assets transferred to a spouse or son's wife without adequate consideration; and income of a minor child, clubbed with the parent whose income (before clubbing) is higher, with an exemption of ₹1,500 per child. The minor's own income from manual work or skill is not clubbed, and a minor with a disability is excluded. Minor child: section 99(1)(c); spouse: section 99(1)(a); son's wife: section 99(1)(b); the ₹1,500 exemption: Schedule III, S. No. 17.
 
 **Example 6.1 (minor child).** Nisha's minor daughter earns interest of ₹60,000 on fixed deposits bought from gifts by her grandparents. Nisha's income is higher than her husband's. Income clubbed with Nisha = ₹60,000 − ₹1,500 = **₹58,500**.
 
@@ -547,14 +551,14 @@ If the shares of members are indeterminate or unknown, the AOP pays tax on its w
 
 ### Liquidation
 
-When a company in liquidation distributes its assets, two separate rules apply (old sections 2(22)(c) and 46; the 2025 Act keeps the substance: check the new numbers in the study material). (1) The company is not taxed on the distribution of its assets to shareholders. (2) The shareholder receives a **dividend** to the extent the distribution is attributable to the company's accumulated profits, and **capital gains** on the rest: money or market value of assets received, less the deemed dividend, less the cost of the shares.
+When a company in liquidation distributes its assets, two separate rules apply (section 2(40)(c) for the dividend and section 68 for the capital gain; old sections 2(22)(c) and 46). (1) The company is not taxed on the distribution of its assets to shareholders. (2) The shareholder receives a **dividend** to the extent the distribution is attributable to the company's accumulated profits, and **capital gains** on the rest: money or market value of assets received, less the deemed dividend, less the cost of the shares.
 
 **Example 9.2 (liquidation).** Bhavana holds shares of a company in liquidation, bought for ₹4,00,000 in 2019. She receives ₹12,00,000, of which ₹5,00,000 is attributable to accumulated profits.
 
 | Component | ₹ |
 |---|---|
-| Dividend (income from other sources, slab rate) | 5,00,000 |
-| Capital gain: 12,00,000 − 5,00,000 − 4,00,000 | 3,00,000 (long-term, unlisted shares held more than 24 months; 12.5%) |
+| Dividend, section 2(40)(c) (income from other sources, slab rate) | 5,00,000 |
+| Capital gain, section 68(2): 12,00,000 − 5,00,000 − 4,00,000 | 3,00,000 (long-term, unlisted shares held more than 24 months; 12.5%) |
 
 !!! note "Common traps"
     Book profit for partners' remuneration is computed **after** allowable interest to partners. Remuneration to a non-working partner is fully disallowed. A section 200 company still gets section 146 and section 148, which examiners often slip into the question. On liquidation, do not tax the whole receipt as capital gains: the accumulated-profit part is a dividend.
@@ -571,7 +575,7 @@ When a company in liquidation distributes its assets, two separate rules apply (
 | Test | If the tax on total income under the normal provisions is less than MAT on book profit, the book profit is deemed to be total income and tax is payable at the MAT rate |
 | Rate | **14%** of book profit from tax year 2026-27 (15% earlier); 9% for an IFSC unit earning solely in convertible foreign exchange |
 | Who is outside MAT | Companies that opt for section 200 or 201; specified foreign companies (for example those with only special-rate incomes and treaty-protected income, or under presumptive schemes); life insurance business; Finance Act 2026 adds certain non-residents under section 61 such as cruise-ship operators and electronics-service providers |
-| MAT credit | Finance Act 2026: MAT is a **final tax** for companies remaining in the old regime and **no new MAT credit** arises from tax year 2026-27. Brought-forward credit of a domestic company can be set off only after it moves to the new regime (section 200), up to **25% of the tax liability** of that year; a foreign company may set off credit up to the excess of normal tax over MAT |
+| MAT credit | Finance Act 2026: MAT is a **final tax** for companies remaining in the old regime and **no new MAT credit** arises from tax year 2026-27. Brought-forward credit of a domestic company can be set off only after it opts for section 200 (or section 201), up to **25% of the tax payable on the total income** of that year (section 206(3) as substituted by Finance Act 2026); only credit accumulated up to 31 March 2026 under old section 115JAA is carried forward; a foreign company may set off credit up to the excess of normal tax over MAT |
 | Credit period (earlier credit) | Up to the 15th tax year after the year in which it arose; no interest on credit |
 | Surcharge and cess | On MAT, surcharge as for the company (decided on book profit) and cess 4% |
 
@@ -615,7 +619,7 @@ MAT is payable. Under Finance Act 2026 no MAT credit arises for the excess of �
 | **Book profit** | **17.70** |
 | MAT at 14% (before surcharge and cess) | 2.478 |
 
-**Example 9.5 (using old MAT credit after moving to section 200).** A company has MAT credit of ₹2 crore brought forward from earlier years and opts for section 200 in tax year 2026-27, with tax liability of ₹2,40,00,000 under that section. Credit usable this year = 25% × ₹2,40,00,000 = **₹60,00,000**; the remaining ₹1,40,00,000 is carried forward within its 15-year life. (Check in the study material whether surcharge and cess are counted in "tax liability".)
+**Example 9.5 (using old MAT credit after moving to section 200).** A company has MAT credit of ₹2 crore brought forward from earlier years and opts for section 200 in tax year 2026-27, with tax payable on the total income of ₹2,40,00,000 under that section. Credit usable this year = 25% × ₹2,40,00,000 = **₹60,00,000**; the remaining ₹1,40,00,000 is carried forward within its 15-year life. (The Act says 'tax payable on the total income'; it does not say whether surcharge and cess are included. In the exam, state your assumption; here ₹2,40,00,000 is taken as the tax payable.)
 
 ### AMT for persons other than companies (section 206(2))
 
@@ -625,7 +629,7 @@ MAT is payable. Under Finance Act 2026 no MAT credit arises for the excess of �
 | Test and rate | If regular tax is less than 18.5% of adjusted total income (15% for a co-operative society; 9% for an IFSC unit), the adjusted total income is deemed total income and AMT is payable |
 | Adjusted total income | Total income + those deductions + the section 46 deduction − depreciation that would have been allowed on the section 46 assets |
 | Exclusions | Individual, HUF, AOP/BOI or artificial juridical person with adjusted total income up to ₹20 lakh; persons in section 202, 203 or 204 |
-| Credit | Excess of AMT over regular tax, carried forward up to 15 tax years, set off when regular tax exceeds AMT (Finance Act 2026 changed MAT; the Memorandum does not mention AMT, so confirm in the Statutory Update) |
+| Credit | Excess of AMT over regular tax, carried forward up to 15 tax years, set off when regular tax exceeds AMT (unchanged by Finance Act 2026, as the Income Tax Department's MAT/AMT page confirms) |
 
 **Example 9.6 (AMT for an LLP).** Satpura Warehousing LLP claims a deduction of ₹60,00,000 under section 46 for building a cold-chain warehouse; depreciation on it would otherwise be ₹6,00,000. Its total income is ₹40,00,000.
 
@@ -662,7 +666,7 @@ ICAI chapter 10, one of the most reliable sources of marks: asked in all five pa
 
 ### Political parties and electoral trusts
 
-A registered political party's income from house property, other sources, capital gains and voluntary contributions is exempt if it keeps books, records contributions above ₹20,000 with donor details, takes no cash donation above ₹2,000, gets its accounts audited and files its return in time. An approved electoral trust's voluntary contributions are exempt if it distributes at least 95% of the contributions to political parties in the year. (The 2025 Act keeps these rules; confirm the new section numbers in the study material.)
+A registered political party's income from house property, other sources, capital gains and voluntary contributions is exempt if it keeps books, records contributions above ₹20,000 with donor details, takes no cash donation above ₹2,000, gets its accounts audited and files its return in time. An approved electoral trust's voluntary contributions are exempt if it distributes at least 95% of the contributions to political parties in the year. (Section 12 read with Schedule VIII of the 2025 Act; if a condition is not met in a tax year, the income becomes taxable for that year, section 12(2).)
 
 **Example 10.1 (85% rule).** Sarada Seva Trust, a registered NPO, has regular income of ₹2,00,00,000 for tax year 2026-27. It applies ₹1,55,00,000 to its objects in India and validly accumulates ₹10,00,000 under section 342.
 
@@ -718,7 +722,7 @@ ICAI chapter 11.
 | 274 | Procedure: reference by the Assessing Officer to the Principal Commissioner or Commissioner, then to the Approving Panel (chaired by a present or former High Court judge), whose directions bind both sides (144BA) |
 | 159(6) | GAAR applies even where a tax treaty would be more beneficial (90(2A)) |
 
-**Threshold.** GAAR does not apply where the aggregate tax benefit to all parties to the arrangement in the relevant tax year does not exceed **₹3 crore** (rule 128 of the Income-tax Rules, 2026, formerly rule 10U, as reported by Taxmann). The old rule 10U also excluded FPIs not claiming treaty benefits and income from transfers of investments made before 1 April 2017; check the corresponding 2026 rule.
+**Threshold.** GAAR does not apply where the aggregate tax benefit to all parties to the arrangement in the relevant tax year does not exceed **₹3 crore** (rule 128(1)(a) of the Income-tax Rules, 2026, formerly rule 10U). Rule 128 also excludes an FII not claiming treaty benefit, non-residents investing in an FII through offshore derivative instruments, and income from transfers of investments made before 1 April 2017.
 
 **Example 11.1 (round trip).** Indus Ltd routes ₹200 crore through a newly formed company in a treaty country, which invests it back into Indus Ltd as compulsorily convertible debentures carrying interest; the interest is taxed at 2% in that country and the treaty gives a low withholding rate in India. The intermediate company has no employees or premises. Analysis: (1) the main purpose is the tax benefit (deduction of interest in India and low withholding); (2) tainted element: lack of commercial substance (round trip financing, accommodating party, no effect on business risk or cash flows); (3) the tax benefit is well above ₹3 crore. Consequence under section 181: the intermediate company can be disregarded, the "interest" recharacterised as a return on Indus Ltd's own funds, the deduction denied, and the treaty benefit refused (section 159(6) allows this despite the treaty).
 
@@ -757,11 +761,11 @@ ICAI chapter 12 covers virtual digital assets, significant economic presence and
 
 ### Significant economic presence (section 9(9))
 
-A non-resident has a business connection in India through significant economic presence if (a) its transactions in goods, services or property with persons in India (including downloads of data or software) exceed the amount prescribed, or (b) it systematically and continuously solicits business from, or engages in interaction with, the number of users in India prescribed. The prescribed thresholds under the old rule 11UD were ₹2 crore of payments and 3 lakh users; the 2025 Act leaves them to the Rules (confirm the 2026 rule). Only income attributable to the SEP transactions or activities is taxable, and a treaty without an SEP rule protects a treaty-country resident with no PE.
+A non-resident has a business connection in India through significant economic presence if (a) its transactions in goods, services or property with persons in India (including downloads of data or software) exceed the amount prescribed, or (b) it systematically and continuously solicits business from, or engages in interaction with, the number of users in India prescribed. The thresholds are in rule 13 of the Income-tax Rules, 2026 (old rule 11UD): aggregate payments of ₹2 crore in the tax year (section 9(9)(d)(i)) and 3,00,000 users in India (section 9(9)(d)(ii)); either is enough. Only income attributable to the SEP transactions or activities is taxable, and a treaty without an SEP rule protects a treaty-country resident with no PE.
 
 ### Equalisation levy
 
-The 2% levy on e-commerce operators was abolished from 1 August 2024 and the 6% levy on online advertisement from 1 April 2025 (Finance Act 2025). Know the history for theory questions only.
+The 2% levy on e-commerce operators was abolished from 1 August 2024 (Finance (No. 2) Act, 2024) and the 6% levy on online advertisement from 1 April 2025 (Finance Act, 2025). Know the history for theory questions only.
 
 **Example 12.2 (SEP and treaty).** StreamCo, a company resident in a country with which India has a treaty that has no SEP clause, earns ₹40 crore from Indian subscribers through its app, with no office or dependent agent in India. Under section 9(9) it may have a business connection through SEP, but the treaty's PE article prevails as more beneficial (section 159), so its business profits are not taxable in India unless it has a PE. If StreamCo were resident in a non-treaty country, the profits attributable to its Indian SEP would be taxable.
 
@@ -792,7 +796,7 @@ ICAI chapter 13, a top-three chapter: it averaged 11.7 marks over the six papers
 
 ### Rates and thresholds commonly tested (payments to residents)
 
-These are the rates and thresholds carried over from Finance Act 2025 into the section 393(1) table; the Memorandum to the Finance Bill, 2026 states that the TDS rates are unchanged for 2026-27. Check the serial numbers in the study material.
+These are the rates and thresholds carried over from Finance Act 2025 into the section 393(1) table; the Memorandum to the Finance Bill, 2026 states that the TDS rates are unchanged for 2026-27. Table entries (section 393(1) unless stated): contractors Sl. No. 6(i); professional and technical fees Sl. No. 6(iii); rent Sl. No. 2(ii)(a) and (b) (2(i) for rent paid by individuals and HUFs not liable to audit, 2%); commission Sl. No. 1(ii); purchase of goods Sl. No. 8(ii); immovable property Sl. No. 3(i) (1% of the higher of consideration and stamp duty value); VDA Sl. No. 8(vi) (exclusions of ₹50,000 / ₹10,000 in section 393(4), Sl. No. 12); interest Sl. No. 5(ii) and 5(iii); dividend Sl. No. 7 (₹10,000 exclusion in section 393(4), Sl. No. 10(f)).
 
 | Payment | Rate | Threshold |
 |---|---|---|
@@ -802,7 +806,7 @@ These are the rates and thresholds carried over from Finance Act 2025 into the s
 | Commission or brokerage | 2% | ₹20,000 |
 | Purchase of goods (buyer with turnover above ₹10 crore) | 0.1% | Purchases above ₹50 lakh from one seller |
 | Transfer of immovable property (other than agricultural land) | 1% | Consideration of ₹50 lakh or more |
-| Transfer of a virtual digital asset | 1% | Thresholds as prescribed |
+| Transfer of a virtual digital asset | 1% | No deduction where the year's aggregate is up to ₹50,000 (individual/HUF payer without business income meeting the turnover test) or ₹10,000 (others): section 393(4), Sl. No. 12 |
 | Interest other than on securities | 10% | ₹50,000 (bank, co-operative bank, post office; ₹1,00,000 for senior citizens); ₹10,000 others. Finance Act 2026: no TDS on interest paid to co-operative banks and on MACT interest to individuals |
 | Dividend | 10% | ₹10,000 |
 
@@ -820,6 +824,9 @@ These are the rates and thresholds carried over from Finance Act 2025 into the s
 | Tendu leaves | 5% | 2% |
 | LRS remittance for education or medical treatment above ₹10 lakh | 5% | 2% |
 | Overseas tour programme package | 5% up to ₹10 lakh, 20% above | 2%, threshold removed |
+| Timber and forest produce (Sl. No. 3) | 2.5% | 2% |
+
+Table entries in section 394(1): alcoholic liquor, scrap, coal, lignite and iron ore Sl. Nos. 1, 4 and 5; tendu leaves Sl. No. 2; LRS remittance for education or medical treatment Sl. No. 7(a); overseas tour programme package Sl. No. 8.
 
 ### Consequences of default
 
@@ -874,7 +881,7 @@ The Central Board of Direct Taxes, under the Central Boards of Revenue Act, 1963
 | Faceless assessment | 273 (144B) | Through the National Faceless Assessment Centre |
 | Draft order to eligible assessee | 275 (144C) | Non-residents and foreign companies, and TP cases |
 | Income escaping assessment | 279 to 282 (147 to 149) | Show-cause procedure (281) before notice (280) |
-| Time limits | 286 (153) | Measured in the table of section 286 from the end of the financial year following the tax year (or from the year of the notice); 12 months more where a reference is made to the TPO |
+| Time limits | 286 (153) | One year from the end of the financial year succeeding the tax year (tax year 2026-27: 31 March 2029); after an updated return, one year from the end of the financial year in which it was furnished; reassessment, one year from the end of the financial year in which the section 280 notice was served; plus 12 months where a reference is made to the TPO (section 286(2)(a)) |
 | Rectification; demand | 287; 289 (154; 156) | |
 
 **Reassessment time limits (section 282).** A notice under section 280 cannot be issued after **4 years and 3 months** from the end of the relevant tax year, unless the Assessing Officer has evidence that escaped income is (or is likely to be) **₹50 lakh or more**, in which case up to **6 years and 3 months**. The show-cause notice under section 281 has limits of 4 and 6 years. No notice can be issued within one year from the end of the tax year.
@@ -913,7 +920,7 @@ ICAI chapters 16 and 17.
 | Revision prejudicial to revenue | 377 (263) | Principal Commissioner or Commissioner may revise an order that is erroneous and prejudicial to the revenue, after hearing |
 | Revision in favour of assessee | 378 (264) | On application by the assessee or on own motion; cannot be prejudicial |
 
-Time limits under the old law (check the 2025 provisions in the study material): appeal to CIT(A) within 30 days of service of the order; to the ITAT within two months; to the High Court within 120 days; revision under section 263 within two years from the end of the financial year in which the order was passed.
+Time limits under the 2025 Act: appeal to the JCIT(A) or CIT(A) within 30 days of service of the notice of demand (section 358(3)); to the Appellate Tribunal within two months **from the end of the month** in which the order is communicated (section 362(3)); to the High Court within 120 days from receipt of the Tribunal's order (section 365(2)); revision under section 377 within two years from the end of the financial year in which the order was passed (section 377(4)); an assessee's application under section 378 within one year (section 378(3)). Delay can be condoned for sufficient cause.
 
 Finance Act 2026: the penalty for under-reporting is to be imposed in the assessment order itself, and interest on a demand arising from it is to run only after the first appellate order (as reported by TaxGuru and the Memorandum).
 
@@ -929,7 +936,7 @@ Finance Act 2026: the penalty for under-reporting is to be imposed in the assess
 **Example 16.2 (DRC eligibility).** Rekha, a resident, returned income of ₹38 lakh for tax year 2026-27; the AO's order makes additions of ₹7 lakh, not based on a search or survey. Both limits (₹50 lakh and ₹10 lakh) are met, so she may opt for the DRC. If the additions were ₹12 lakh, the DRC would not be available and she would appeal to the CIT(A).
 
 !!! note "Common traps"
-    The DRP route is optional and is for eligible assessees only; a resident without a TPO variation cannot use it. Against a DRP-based final order the appeal lies to the ITAT, not the CIT(A). The High Court hears only substantial questions of law.
+    The DRP route is optional and is for eligible assessees only; a resident without a TPO variation cannot use it. Against a DRP-based final order the appeal lies to the ITAT, not the CIT(A). The High Court hears only substantial questions of law. The ITAT period now runs from the end of the month of communication: an order communicated on 12 June gives time till 31 August.
 
 !!! note "Asked in past papers"
     Appeals and revision: 4 of the 5 papers from Nov 24 to May 26, about 4.8 marks each time and about 4 in May 26 (Studycaller). PW's May 2026 analysis lists appeals and procedures (average difficulty) and a DRP question; Studycaller counts no marks under the separate Dispute Resolution chapter in those five papers.
@@ -940,7 +947,7 @@ ICAI chapters 18 and 19.
 
 ### Miscellaneous provisions (chapter 18)
 
-- **Loans, deposits and cash receipts.** No person may take or accept a loan or deposit or specified sum of ₹20,000 or more, or repay one, otherwise than by account payee cheque, draft, or electronic means; no person may receive ₹2 lakh or more in cash from one person in a day, for one transaction, or for one event. Penalties equal to the amount (old sections 271D, 271E, 271DA; 271D and 271E are reported as sections 450 and 453, with reasonable cause in section 470).
+- **Loans, deposits and cash receipts.** No person may take or accept a loan or deposit or specified sum of ₹20,000 or more, or repay one, otherwise than by account payee cheque, draft, or electronic means; no person may receive ₹2 lakh or more in cash from one person in a day, for one transaction, or for one event. Penalties equal to the amount (restrictions in sections 185 (loans and deposits, old 269SS), 186 (cash receipts, old 269ST) and 188 (repayment, old 269T); penalties equal to the amount under sections 450, 451 and 453 respectively (old 271D, 271DA, 271E); no penalty where reasonable cause is shown, section 470).
 - Other topics: quoting of PAN and Aadhaar, signing of returns, return preparers, and the provisions on service of notices and e-proceedings. Finance Act 2026: a defect in a computer-generated document identification number does not invalidate a communication that refers to it.
 
 ### Penalties (chapter 19)
@@ -1051,7 +1058,7 @@ No deduction for expenses is allowed against these incomes, and if total income 
 
 No loss, allowance or deduction is set off against the presumptive income (section 61(4)). Finance Act 2026 excludes cruise-ship operators and electronics-service providers under section 61 from MAT. For a ship making an occasional call, section 316 deems 7.5% of the freight (including demurrage and handling charges) to be income, collected through a return filed by the master before port clearance.
 
-**Head office expenditure.** A non-resident's deduction for head office expenditure is limited to the lower of 5% of adjusted total income and the amount attributable to the Indian business (old section 44C; confirm its 2025 number). Adjusted total income is computed before this expenditure, unabsorbed depreciation, brought-forward losses and Chapter VIII deductions.
+**Head office expenditure.** A non-resident's deduction for head office expenditure is limited to the lower of 5% of adjusted total income and the amount attributable to the Indian business (section 60, old section 44C). In a loss year the limit is 5% of the average adjusted total income of the preceding three tax years (section 60(2)(a)). Adjusted total income is computed before this expenditure, unabsorbed depreciation, brought-forward losses and Chapter VIII deductions.
 
 **Example 21.1 (shipping).** Oceanic Lines Inc., a foreign company operating cargo ships, receives ₹40 crore of freight for cargo loaded at Indian ports and ₹2 crore of demurrage and handling charges in tax year 2026-27.
 
@@ -1084,7 +1091,7 @@ ICAI chapter 22: asked in 4 of the 5 papers from Nov 24 to May 26, averaging 4.8
 - The Central Government may enter into agreements to avoid double taxation, exchange information and prevent evasion; where an agreement applies, the Act's provisions apply only to the extent they are more beneficial to the assessee, **except** that GAAR applies even if the treaty is more beneficial (section 159(6)).
 - A tax residency certificate (TRC) is necessary but not sufficient for treaty benefit; the prescribed information must be furnished.
 - Methods of relief: exemption (the income is taxed in one country only) or credit (tax paid abroad is credited against Indian tax on that income).
-- **Foreign tax credit (rules):** allowed in the year the income is offered to tax in India; equal to the lower of the foreign tax and the Indian tax on that income; computed separately for each source and country; the statement of foreign income and credit is filed by the return due date; disputed foreign tax gets credit when the dispute is settled.
+- **Foreign tax credit (rules):** allowed in the year the income is offered to tax in India; equal to the lower of the foreign tax and the Indian tax on that income; computed separately for each source and country; the statement in Form 44 (rule 76 of the Income-tax Rules, 2026, old rule 128 and Form 67) is furnished within 12 months from the end of the tax year where the return is filed under section 263(1) or 263(4), verified by an accountant for a company or where the foreign tax is ₹1 lakh or more; credit for disputed foreign tax is claimed by Form 45 within six months from the end of the month in which the dispute is settled.
 
 ### Unilateral relief (section 160)
 
@@ -1193,9 +1200,9 @@ Had Ved Ltd charged cost plus 8.5%, it would be within the range and no adjustme
 
 ### Secondary adjustment (section 170)
 
-Where a primary adjustment of **₹1 crore or more** arises from the assessee's own return, an AO's adjustment accepted by the assessee, an APA, the safe harbour rules or a MAP resolution, the **excess money** (ALP minus the price charged) must be repatriated to India within the prescribed time (90 days under the old rules). If not, it is deemed an advance to the AE and interest is computed on it as prescribed. Alternatively the assessee may pay **additional tax at 18%** of the excess money (with surcharge and cess as the Finance Act provides); this is a final tax with no credit or deduction, and no further secondary adjustment or interest arises after payment.
+Where a primary adjustment of **₹1 crore or more** arises from the assessee's own return, an AO's adjustment accepted by the assessee, an APA, the safe harbour rules or a MAP resolution, the **excess money** (ALP minus the price charged) must be repatriated to India within the prescribed time (90 days, rule 83 of the Income-tax Rules, 2026, counted from the return due date for an adjustment made in the return). If not, it is deemed an advance to the AE and interest is computed on it as prescribed. Alternatively the assessee may pay **additional tax at 18%** of the excess money (section 170(5), plus surcharge at 12% and cess at 4%, an effective 20.9664%); this is a final tax with no credit or deduction, and no further secondary adjustment or interest arises after payment.
 
-**Example 24.5 (secondary adjustment).** Ved Ltd makes the primary adjustment of ₹1.375 crore (Example 24.3) in its own return. As it is ₹1 crore or more, Ved Ltd must get ₹1.375 crore repatriated by Kira Inc. within the prescribed time; otherwise interest is imputed on the deemed advance each year until repatriation. Or Ved Ltd can pay additional tax of 18% × ₹1.375 crore = **₹24,75,000** (plus surcharge and cess) and close the matter.
+**Example 24.5 (secondary adjustment).** Ved Ltd makes the primary adjustment of ₹1.375 crore (Example 24.3) in its own return. As it is ₹1 crore or more, Ved Ltd must get ₹1.375 crore repatriated by Kira Inc. within the prescribed time; otherwise interest is imputed on the deemed advance each year until repatriation. Or Ved Ltd can pay additional tax of 18% × ₹1.375 crore = **₹24,75,000** (plus surcharge and cess: ₹24,75,000 + surcharge ₹2,97,000 + cess ₹1,10,880 = ₹28,82,880) and close the matter.
 
 ### Limitation of interest deduction (section 177, old 94B)
 

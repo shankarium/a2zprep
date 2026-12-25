@@ -9,7 +9,7 @@ Prepared 25 December 2026 for the new exam code CAFIN (slug ca-final). Five name
 
 Status words used in GUIDE['CAFIN']['dates']:
   'official'  read on icai.org or boslive.icai.org
-  'reported'  from news or education sites quoting ICAI, because the ICAI PDF could not be opened from here
+  'tentative' announced by ICAI but read only in news or education sites quoting ICAI, because the ICAI PDF could not be opened from here (build.py shows it as "Announced, tentative")
   'expected'  our inference from ICAI's usual practice; to be confirmed
 
 What was read on ICAI's own sites (25 December 2026):
@@ -20,8 +20,8 @@ What was read on ICAI's own sites (25 December 2026):
   boslive.icai.org study material page (Final, New Scheme): the six paper names and SPOM Sets A and B.
   boslive.icai.org "BOS Study Material applicable for Final Course November 2026 Examination": inputs for Paper 6.
   icai.org/post/23566: title "Applicability of the Income-tax Act, 2025 from May 2027 CA Exams Onwards - (08-12-2025)".
-  icai.org/category/examination-students: lists "Exam schedule for May 2027" dated 21-12-2026 (the PDF on
-      resource.cdn.icai.org could not be opened, so the dates below are 'reported').
+  icai.org/category/examination-students: lists the May 2027 examination schedule dated 21-12-2026 (the PDF on
+      resource.cdn.icai.org could not be opened, so the dates below are 'tentative').
 """
 
 CM, LR, GA = 'Commerce & Accountancy', 'Legal Reasoning', 'General Awareness'
@@ -37,6 +37,7 @@ BOS_MAY27 = 'https://boslive.icai.org/announcement_details.php?id=614'
 C360_MAY27 = 'https://news.careers360.com/icai-ca-may-2027-exam-dates-out-check-foundation-inter-final-schedule-timings'
 BS_MAY27 = 'https://www.business-standard.com/education/news/icai-ca-may-2027-exam-dates-out-check-foundation-inter-final-schedule-nc-126122200841_1.html'
 C360_TWICE = 'https://news.careers360.com/icai-conduct-ca-final-exams-twice-year-foundation-intermediate-starting-from-may-november-2026-chartered-accountant-competitive'
+SC_MAY27 = 'https://studycaller.com/blog/ca-final-may-2027-exam-date'
 
 # ------------------------------------------------------------------ guide page (same keys and order as ENT['CAINT'])
 GUIDE = {
@@ -51,13 +52,13 @@ GUIDE = {
   dates=[('Group I: Papers 1, 2 and 3', 'Monday 3, Wednesday 5 and Friday 7 May 2027, 2:00 to 5:00 pm (advance reading from 1:45 pm)', 'tentative'),
          ('Group II: Papers 4 and 5', 'Sunday 9 and Tuesday 11 May 2027, 2:00 to 5:00 pm', 'tentative'),
          ('Paper 6: Integrated Business Solutions', 'Thursday 13 May 2027, 2:00 to 6:00 pm (4 hours, open book)', 'tentative'),
-         ('Paper by paper, Papers 1 to 5', 'Paper 1 on 3 May, Paper 2 on 5 May, Paper 3 on 7 May, Paper 4 on 9 May and Paper 5 on 11 May, if ICAI keeps its usual order; the reports so far give only the group dates', 'expected'),
+         ('Paper by paper', 'Paper 1 Monday 3 May, Paper 2 Wednesday 5 May, Paper 3 Friday 7 May, Paper 4 Sunday 9 May, Paper 5 Tuesday 11 May and Paper 6 Thursday 13 May 2027 (as printed by Studycaller from ICAI announcement No. 13-CA (EXAM)/MAY/2027 of 21 December 2026)', 'tentative'),
          ('Exam forms for May 2027', '3 to 16 March 2027, or up to 19 March with a late fee of ₹600; corrections 20 to 22 March 2027', 'tentative'),
          ('Next attempt', 'November 2027 (ICAI announces exact dates later)', 'expected')],
   elig=[('Intermediate', 'Pass both groups of CA Intermediate, then register for the Final course; registration is valid for 10 years'),
-        ('Practical training', 'Two years of practical training (articleship). ICAI\'s FAQs require it to be completed six months before the first day of the month of the exam; for May 2027 that works out to 31 October 2026. Check your status on ICAI\'s self-service portal'),
+        ('Practical training', 'Two years of practical training (articleship). ICAI\'s FAQs require it to be completed six months before the first day of the month of the exam; for May 2027 that works out to 31 October 2026, in line with ICAI\'s requirements notice for November 2026, which fixed 30 April 2026 for students on the two-year route. ICAI had not issued its May 2027 requirements notice when this page was written; check your status on ICAI\'s self-service portal'),
         ('Advanced ICITSS', 'Complete the Advanced Integrated Course on Information Technology and Soft Skills (Advanced IT and Management and Communication Skills) after practical training and before the exam'),
-        ('Self-paced online modules', 'Qualify the four self-paced online modules (Set A Corporate and Economic Laws, Set B Strategic Cost and Performance Management, one elective in Set C and one subject in Set D) with at least 50% in each. Students who joined Final earlier have transitional exemptions, and ICAI fixes a last date before each attempt; check ICAI\'s announcement for May 2027')],
+        ('Self-paced online modules', 'Qualify the four self-paced online modules (Set A Corporate and Economic Laws, Set B Strategic Cost and Performance Management, one elective in Set C and one subject in Set D) with at least 50% in each. Students who joined Final earlier have transitional exemptions, and ICAI fixes a last date before each attempt; check ICAI\'s announcement for May 2027 (for November 2026 ICAI fixed 10 October 2026 as the last date for the modules and Advanced ICITSS)')],
   stages=[('Group I (3 papers)', '3 hours for each paper', 'No negative marking',
            [('Paper 1: Financial Reporting', None, 100), ('Paper 2: Advanced Financial Management', None, 100),
             ('Paper 3: Advanced Auditing, Assurance and Professional Ethics', None, 100)]),
@@ -71,7 +72,7 @@ GUIDE = {
        ('Paper 4: Direct Tax Laws and International Taxation', 'Taxation of companies, firms, trusts and other entities, business reorganisation, assessment, appeals and penalties, and international taxation: taxation of non-residents, transfer pricing, double taxation relief and tax treaties, advance rulings, GAAR and BEPS. From May 2027 this paper is on the Income-tax Act, 2025.'),
        ('Paper 5: Indirect Tax Laws', 'GST in depth (supply, charge, place, time and value of supply, input tax credit, registration, invoices, payment, returns, imports and exports, refunds, job work, assessment, audit, demands, appeals and offences), customs law and valuation, and the Foreign Trade Policy.'),
        ('Paper 6: Integrated Business Solutions', 'Multidisciplinary case studies that apply Papers 1 to 5 together with Corporate and Economic Laws (self-paced module Set A), Strategic Cost and Performance Management (Set B) and Strategic Management. ICAI publishes IBS Case Study Digests for practice.')],
-  syl_note='ICAI applies the Income-tax Act, 2025 from the May 2027 exams onwards (ICAI notification of 8 December 2025), so Paper 4 and the direct tax parts of Paper 6 are on the 2025 Act and its "tax year". The Finance Act, the GST and customs amendments and the cut-off dates that apply are fixed in ICAI\'s study guidelines for the attempt; for May attempts ICAI has used amendments up to 31 October of the previous year, so expect 31 October 2026 for May 2027, and check the statutory update. ICAI\'s BoS list of 2 December 2026 (as reported) names the September 2026 study material for Papers 1, 3, 4 and 5 and the November 2024 edition (reprint August 2025 onwards) for Paper 2. This site has original notes for all six papers, practice questions, MCQ tests for Papers 1 to 5 and practice cases for Paper 6.',
+  syl_note='ICAI applies the Income-tax Act, 2025 from the May 2027 exams onwards (ICAI notification of 8 December 2025), so Paper 4 and the direct tax parts of Paper 6 are on the 2025 Act and its "tax year". The Finance Act, the GST and customs amendments and the cut-off dates that apply are fixed in ICAI\'s study guidelines for the attempt; for May attempts ICAI has used amendments up to 31 October of the previous year, so expect 31 October 2026 for May 2027 (31 October 2025 applied for May 2026), with the Income-tax Act, 2025 as amended by the Finance Act, 2026 (as reported); check the statutory update. ICAI\'s BoS list of 2 December 2026 (as reported) names the September 2026 study material for Papers 1, 3, 4 and 5 and the November 2024 edition (reprint August 2025 onwards) for Paper 2. This site has original notes for all six papers, practice questions, MCQ tests for Papers 1 to 5 and practice cases for Paper 6.',
   admit=[('After CA Final', 'Apply for membership of ICAI once you have passed both groups and completed practical training, Advanced ICITSS and the self-paced online modules that apply to you.'),
          ('Groups', 'You can take one group or both groups in an attempt.')],
   seats='There are no seats or rank lists for passing: everyone who meets the pass marks clears the group. ICAI publishes merit ranks for top scorers.',
@@ -79,7 +80,7 @@ GUIDE = {
         'There is no negative marking, so answer every MCQ.',
         'For Paper 6, practise full four-hour sittings of four cases from ICAI\'s IBS Case Study Digests and mock papers; time, not knowledge, is the usual problem.',
         'Study the tax law and amendments ICAI names for your attempt: May 2027 is the first attempt on the Income-tax Act, 2025.'],
-  faq=[('When is CA Final May 2027?', 'As reported from ICAI\'s schedule of 21 December 2026, Group I is on 3, 5 and 7 May 2027 and Group II on 9, 11 and 13 May 2027. Papers 1 to 5 run from 2:00 to 5:00 pm and Paper 6 from 2:00 to 6:00 pm on 13 May.'),
+  faq=[('When is CA Final May 2027?', 'As reported from ICAI\'s schedule of 21 December 2026, Group I is on 3, 5 and 7 May 2027 and Group II on 9, 11 and 13 May 2027, one paper a day in paper order (Paper 1 on 3 May to Paper 6 on 13 May). Papers 1 to 5 run from 2:00 to 5:00 pm and Paper 6 from 2:00 to 6:00 pm.'),
        ('How many times a year is CA Final held?', 'Twice, in May and November. ICAI stopped the January attempt for Final from May 2026, as reported by Careers360 and PW.'),
        ('Is CA Final Paper 6 open book?', 'Yes. Integrated Business Solutions is an open-book, case-study based paper of 4 hours: five case studies of 25 marks, of which you answer any four.'),
        ('Are there MCQs in CA Final Paper 6?', 'Yes. ICAI fixed 40% MCQs and 60% descriptive questions in each case study; with four cases answered, that is 40 marks of MCQs and 60 of written answers.'),
@@ -91,6 +92,7 @@ GUIDE = {
        ('ICAI BoS: Final study material, New Scheme', BOS_SM_FINAL),
        ('ICAI: Applicability of the Income-tax Act, 2025 from May 2027 exams', ICAI_ITA25),
        ('Careers360 (report): CA May 2027 exam dates and timings', C360_MAY27),
+       ('Studycaller (report): CA Final May 2027 paper-wise dates', SC_MAY27),
        ('Careers360 (report): CA Final to be held twice a year from May 2026', C360_TWICE)]),
 }
 

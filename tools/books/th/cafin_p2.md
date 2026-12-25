@@ -17,7 +17,7 @@ These notes cover all fifteen chapters of CA Final Paper 2, Advanced Financial M
 | Part II, Questions 2 to 6 | Answer any four of five; each 14 marks in two or three parts | 56 |
 | Total | | 100 |
 
-Sources: ICAI's FAQs on the new scheme (30 marks of MCQs and 70 marks descriptive in Papers 1 to 5); PW's page on the May 2026 AFM question paper (Question 1 compulsory, four of the remaining five); Zeroinfy's November 2026 question paper analysis and Studycaller's page on the new MCQ pattern (23 MCQs, 16 × 1 mark and 7 × 2 marks). The 23-MCQ pattern is **reported by these sites from the papers themselves; ICAI has not issued a separate notice**, so be ready for either pattern. The tests on this site use 15 MCQs of 2 marks; the skills are the same.
+Sources: ICAI's FAQs on the new scheme (30 marks of MCQs and 70 marks descriptive in Papers 1 to 5); PW's page on the May 2026 AFM question paper (Question 1 compulsory, four of the remaining five); Zeroinfy's November 2026 question paper analysis (23 MCQs in six case scenarios of 4, 4, 4, 6, 6 and 6 marks), PW's analyses of the November 2026 paper and of ICAI's November 2026 MTP (23 MCQs), and Studycaller's page on the new MCQ pattern (16 × 1 mark and 7 × 2 marks, which Zeroinfy's scenario marks also imply). The 23-MCQ pattern is **reported by these sites from the papers themselves; ICAI has not issued a separate notice**, so be ready for either pattern. The tests on this site use 15 MCQs of 2 marks; the skills are the same.
 
 **ICAI weightage.** ICAI's syllabus page for AFM (BoS, "Paper 2: Advanced Financial Management (100 marks)") lists the fifteen chapters and gives no chapter or section weights. The table below is therefore the best published guide: Taxmann's average marks per chapter over the seven attempts from May 2024 to November 2026 (May 2024, November 2024, May 2025, September 2025, January 2026, May 2026, November 2026). The averages count every question set, including the optional questions, so the descriptive figures add up to more than 70.
 
@@ -1235,6 +1235,8 @@ IRP forward = 88.00 × (1 + 0.035) ÷ (1 + 0.02) = **₹89.2941**. The actual fo
 |---|---|
 | Delivery on due date | At the contracted rate |
 | Cancellation on due date | The bank reverses the deal at the spot TT rate of the day (TT buying rate for a contract where the customer was to buy; TT selling rate where the customer was to sell); the difference is paid to or recovered from the customer, with charges |
+| Cancellation before the due date | At the customer's request, at the appropriate forward TT rate for the original maturity (forward TT buying rate where the customer was to buy, forward TT selling rate where the customer was to sell); the difference is paid or recovered, and banks usually recover a loss upfront and pay a gain on the maturity date |
+| No instructions by the due date (automatic cancellation) | The bank cancels a matured contract within three working days after the maturity date at its spot TT rate (TT buying rate for a contract where the customer was to buy, TT selling rate where the customer was to sell); the customer bears any loss, swap cost and interest, but is not entitled to any gain (FEDAI Rules, revised 10th edition, March 2019, as followed in ICAI's study material) |
 | Extension (roll-over) | Cancel the old contract at the spot rate and book a new one at the current forward rate for the new date |
 | Early delivery | Allowed; the bank settles at the contracted rate and adjusts for the swap and any interest on outlay of funds |
 
@@ -1260,7 +1262,7 @@ An importer booked a 3-month forward contract to buy USD 1,00,000 at ₹89.10. O
 The bank had agreed to sell dollars; to cancel, it buys them back at its spot TT buying rate of ₹88.55. The importer pays the difference: (89.10 − 88.55) × 1,00,000 = **₹55,000**, plus the bank's cancellation charges. Had the rupee weakened to ₹89.50/89.55, the bank would have bought back at ₹89.50 and paid the importer ₹40,000.
 
 !!! note "Common traps"
-    Taking the forward bid for a payable (an importer buys foreign currency at the ask); computing the money market hedge for a payable on the full amount instead of its present value; forgetting interest on the option premium; choosing an option without comparing the strike with the forward; cancelling at the forward rate instead of the spot TT rate on the due date.
+    Taking the forward bid for a payable (an importer buys foreign currency at the ask); computing the money market hedge for a payable on the full amount instead of its present value; forgetting interest on the option premium; choosing an option without comparing the strike with the forward; cancelling at the forward rate instead of the spot TT rate on the due date; passing a gain to a customer whose matured contract was cancelled automatically for want of instructions (no gain is paid).
 
 !!! note "Asked in past papers"
     November 2026, MCQ case V (6 marks): import payable hedging through forwards, money market hedges and currency options (Zeroinfy). May 2026, MCQ case: forward contract settlement at maturity, cancellation cost and total cash outflow (PW).

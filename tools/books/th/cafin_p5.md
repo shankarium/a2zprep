@@ -4,7 +4,7 @@ These notes cover CA Final Paper 5, Indirect Tax Laws, chapter by chapter in the
 
 ## CA Final Indirect Tax: Pattern, Weightage and What Past Papers Ask (May 2027)
 
-**Date and timing.** ICAI announced the May 2027 schedule on 22 December 2026: Final Group I on 3, 5 and 7 May and Group II on 9, 11 and 13 May 2027, 2:00–5:00 pm (Paper 6 till 6:00 pm), with 15 minutes of reading time from 1:45 pm (reported by Careers360, PW and Studycaller). Paper 5 is the second Group II paper in ICAI's usual order, which puts it on **Tuesday 11 May 2027**; the paper-wise list was not printed in those reports, so confirm the date on ICAI's notice and your admit card. ICAI's notification of 6 April 2026 made the Final examination twice a year, in **May and November**, from May 2026 (Taxscan, 7 April 2026); the September and January Final attempts have ended.
+**Date and timing.** ICAI announced the May 2027 schedule on 22 December 2026: Final Group I on 3, 5 and 7 May and Group II on 9, 11 and 13 May 2027, 2:00–5:00 pm (Paper 6 till 6:00 pm), with 15 minutes of reading time from 1:45 pm (reported by Careers360, PW and Studycaller). Studycaller's paper-wise timetable, matching ICAI's usual order, puts Paper 5 on **Tuesday 11 May 2027** (ICAI's notice 'Schedule of Examinations, May 2027' of 21 December 2026; confirm on your admit card). ICAI's notification of 6 April 2026 made the Final examination twice a year, in **May and November**, from May 2026 (Taxscan, 7 April 2026); the September and January Final attempts have ended.
 
 **Study material.** ICAI's list for May 2027 (Board of Studies) prescribes for Paper 5: the **September 2026 edition + RTP May 2027 + Statutory Update – May 2027**.
 
@@ -19,11 +19,11 @@ These notes cover CA Final Paper 5, Indirect Tax Laws, chapter by chapter in the
 | Baggage Rules, 2026 replace the Baggage Rules, 2016 | 2 February 2026 | In |
 | Finance Act, 2026: post-sale discounts (section 15(3)(b)), credit notes for them (section 34(1)), 90% provisional refund for inverted duty (section 54(6)), no ₹1,000 minimum for export refunds on payment of IGST (section 54(14)) | 1 November 2026 (Notification 03/2026-CT) | After 31 October 2026, so likely **out** for May 2027 (Studycaller lists them for November 2027). These notes flag them where relevant. |
 
-**Pattern (new scheme).** 100 marks, 3 hours, no negative marking (ICAI FAQs). ICAI's mock test paper (Series II, August 2025) shows the structure used in recent papers:
+**Pattern (new scheme).** 100 marks, 3 hours, no negative marking (ICAI FAQs). ICAI's mock test paper (Series II, August 2025) shows the structure used in recent papers; MTP Series I of March 2026 follows the same structure:
 
 | Part | What it contains | Marks |
 |---|---|---|
-| Division A: case-scenario MCQs | 15 MCQs of 2 marks: usually three GST case scenarios of 4–5 questions, plus one customs and one FTP stand-alone question. Working notes are not required. | 30 |
+| Division A: case-scenario MCQs | ICAI fixes 30 marks of MCQs. 15 MCQs of 2 marks (May 2026): usually three case scenarios of 3 to 5 questions each, plus two or three stand-alone questions (customs and FTP among them), as in ICAI's MTP Series II (August 2025) and Series I (March 2026). November 2026: 23 MCQs of 1 or 2 marks (16 of 1 mark and 7 of 2 marks), as reported by coaching sites; ICAI has issued no notice on the number of MCQs. Working notes are not required. | 30 |
 | Division B, Question 1 | Compulsory: one integrated GST computation (value, ITC, net liability) | 14 |
 | Division B, Questions 2 to 6 | Answer any four of five, 14 marks each; each has 2–3 parts, with a customs or FTP part of 4–5 marks in most questions and one "OR" choice | 56 |
 | Total | | 100 |
@@ -172,7 +172,7 @@ Source: studycaller.com past-paper analysis, CA Final Indirect Tax Laws, chapter
 | Goods transport agency (GTA), where GTA has not opted for forward charge | GTA | Factory, society, co-operative society, registered person, body corporate, partnership firm (including AOP), casual taxable person; the recipient located in taxable territory |
 | Legal services by an advocate or firm of advocates (including senior advocate) | Advocate | Any business entity located in taxable territory |
 | Services of an arbitral tribunal | Arbitral tribunal | Business entity |
-| Sponsorship services | Any person | Body corporate or partnership firm |
+| Sponsorship services | Any person other than a body corporate (sponsorship by a body corporate is under forward charge from 16 January 2025) | Body corporate or partnership firm |
 | Services by Government or local authority (excluding renting of immovable property and specified services) | Government | Business entity |
 | Renting of residential dwelling to a registered person | Any person | Registered person |
 | Renting of immovable property other than residential dwelling (commercial property) by an unregistered person to a registered person | Unregistered person | Registered person (from 10 October 2024; composition taxpayers excluded from 16 January 2025) |
@@ -324,7 +324,7 @@ Section 11 empowers the Government, on the Council's recommendation, to exempt g
 | Religious place | Renting of precincts of a religious place by a person or body under section 10(23C)(v) or 12AB, where charges are: rooms below ₹1,000 per day; premises for community halls below ₹10,000 per day; shops below ₹10,000 per month | Rooms at ₹1,000 or more per day |
 | Agriculture | Cultivation, harvesting, supply of farm labour, warehousing of agricultural produce, renting of agro machinery, services of APMCs, testing and certification of agricultural produce | Warehousing of processed food such as packaged pulses |
 | Education | Services by an educational institution to its students, faculty and staff; pre-school to higher secondary: transport, catering (including mid-day meals), security, cleaning, admission and examination services | Services by private coaching centres; catering to a college (above higher secondary) |
-| Health care | Health care services by a clinical establishment, authorised medical practitioner or para-medics; ambulance; rooms in a hospital other than ICU/CCU/ICCU/NICU above ₹5,000 per day | Hair transplant or cosmetic surgery (except to restore anatomy after congenital defect, injury or trauma) |
+| Health care | Health care services by a clinical establishment, authorised medical practitioner or para-medics; ambulance; ICU/CCU/ICCU/NICU rooms whatever the charge, and other rooms up to ₹5,000 per day | Rooms other than ICU/CCU/ICCU/NICU charged above ₹5,000 per day; hair transplant or cosmetic surgery (except to restore anatomy after congenital defect, injury or trauma) |
 | Transport of passengers | Economy-class air travel embarking from or terminating at an airport in the North-East or Bagdogra; non-AC contract carriage (other than tourism or charter); non-AC stage carriage; railways in a class other than first class or AC coach; metro, monorail or tramway | AC contract carriage |
 | Transport of goods | By road other than GTA or courier; GTA for agricultural produce, milk, salt, food grains, organic manure, newspapers, relief materials, defence goods; GTA where consideration for a consignment is up to ₹1,500 or for all goods for a single consignee up to ₹750 | GTA for packaged branded goods above the limits |
 | Banking | Services by RBI; extending deposits, loans or advances where consideration is interest or discount (other than credit card interest) | Processing fees |
@@ -360,8 +360,8 @@ Section 11 empowers the Government, on the Council's recommendation, to exempt g
 | Section 13(2) services | (a) Invoice issued within the time in section 31(2): earlier of invoice date and payment date; (b) invoice not issued in time: earlier of date of provision of service and payment date; (c) neither applies: date the recipient shows receipt of service in its books |
 | Proviso | Excess payment up to ₹1,000 over the invoice value: at the option of the supplier, time of supply is the date of issue of invoice for that excess |
 | Date of receipt of payment | Earlier of entry in the supplier's books and credit to its bank account |
-| Section 12(5)/13(5) | Interest, late fee or penalty for delayed payment: date the supplier receives it |
-| Section 12(6)/13(6) residual | Where none applies: due date of periodical return, otherwise date of payment of tax |
+| Section 12(6)/13(6) | Interest, late fee or penalty for delayed payment: date the supplier receives it |
+| Section 12(5)/13(5) residual | Where none applies: due date of periodical return, otherwise date of payment of tax |
 
 The earlier rules for **vouchers** in sections 12(4) and 13(4) were omitted with effect from 1 October 2025 (Finance Act, 2025); vouchers are treated as instruments of payment, and the time of supply is that of the underlying goods or services when redeemed.
 
@@ -443,7 +443,7 @@ Circular 251/08/2025-GST (September 2025) clarified that a post-sale discount pa
 |---|---|---|
 | 27 | Consideration not wholly in money | Open market value (OMV); else money + money value of non-monetary consideration; else value of like kind and quality; else rules 30/31 |
 | 28(1) | Related or distinct persons | OMV; else like kind and quality; else rules 30/31. Where goods are for further supply as such by the recipient, at the supplier's option 90% of the price charged by the recipient to unrelated customers. Where the recipient is eligible for full ITC, the invoice value is deemed to be the OMV |
-| 28(2) | Corporate guarantee by a related person or by a holding company for its subsidiary to a bank or financial institution | 1% of the amount guaranteed per annum, or the actual consideration, whichever is higher (deemed OMV proviso still applies if the recipient can take full ITC) |
+| 28(2) | Corporate guarantee to a banking company or financial institution on behalf of a related person located in India | 1% of the amount guaranteed per annum, or the actual consideration, whichever is higher. Proviso to rule 28(2): where the recipient is eligible for full ITC, the value declared in the invoice is deemed to be the value of the supply |
 | 29 | Through an agent | OMV, or at the supplier's option 90% of the price charged by the agent to unrelated customers |
 | 30 | Cost-based | 110% of cost of production, manufacture, acquisition or provision |
 | 31 | Residual | Reasonable means consistent with section 15 and the rules (for services the supplier may skip rule 30) |
@@ -476,7 +476,7 @@ Replacement of parts or goods by a manufacturer under warranty, without consider
 
 **Worked example 2 (distinct person, rule 28).** Kumaran Textiles, Coimbatore, sends fabric to its Bengaluru branch, which sells it as such to unrelated dealers at ₹5,00,000. OMV of identical fabric is ₹4,70,000. Value at Kumaran's option = 90% × ₹5,00,000 = ₹4,50,000; otherwise ₹4,70,000. If the Bengaluru branch is eligible for full ITC, whatever value is shown on the invoice (say ₹4,20,000) is deemed to be the OMV.
 
-**Worked example 3 (corporate guarantee).** Ravi Holdings guarantees a ₹50 crore bank loan to its subsidiary on 1 April 2026 for two years and charges nothing. Value per annum under rule 28(2) = 1% × ₹50 crore = ₹50,00,000; GST at 18% = ₹9,00,000 a year. If the subsidiary is eligible for full ITC, the invoice value is deemed to be the open market value under the proviso to rule 28(1).
+**Worked example 3 (corporate guarantee).** Ravi Holdings guarantees a ₹50 crore bank loan to its subsidiary on 1 April 2026 for two years and charges nothing. Value per annum under rule 28(2) = 1% × ₹50 crore = ₹50,00,000; GST at 18% = ₹9,00,000 a year. If the subsidiary is eligible for full ITC, the value declared in the invoice is deemed to be the value of the supply under the proviso to rule 28(2).
 
 **Worked example 4 (second-hand goods).** Patil Motors, a registered dealer in used cars, buys a car from an individual for ₹4,20,000 and, after minor repairs, sells it for ₹4,80,000. No ITC is available on the purchase. Value = ₹60,000 (margin). A second car bought for ₹6,00,000 is sold for ₹5,70,000: value is nil because a negative margin is ignored.
 
@@ -620,9 +620,9 @@ Exports are zero-rated and therefore part of taxable turnover in F (₹1 crore),
 
 ### Input Service Distributor (sections 2(61) and 20, rule 39)
 
-From 1 April 2025, an office receiving invoices for input services, including services on which tax is payable under reverse charge (section 9(3) or 9(4), and inter-State RCM supplies under section 5(3) or 5(4) of the IGST Act, as clarified by the Finance Act, 2025), for or on behalf of distinct persons with the same PAN, **must** register as an ISD and distribute the credit. Rule 39: distribute in the same month; credit attributable to one recipient goes to that recipient only; common credit to all operational recipients in proportion to their turnover in the State in the previous financial year (or the last quarter for which details are available); IGST, CGST and SGST credit is distributed as IGST to a recipient in another State and as CGST + SGST to a recipient in the same State. Credit wrongly distributed is recovered under sections 73, 74 or 74A (section 21).
+From 1 April 2025, an office receiving invoices for input services, including services on which tax is payable under reverse charge (section 9(3) or 9(4), and inter-State RCM supplies under section 5(3) or 5(4) of the IGST Act, as clarified by the Finance Act, 2025), for or on behalf of distinct persons with the same PAN, **must** register as an ISD and distribute the credit. Rule 39: distribute in the same month; credit attributable to one recipient goes to that recipient only; common credit to all operational recipients in proportion to their turnover in the State in the previous financial year (or the last quarter for which details are available); IGST credit is distributed as IGST to every recipient, including one in the ISD's own State (rule 39(1)(i)); CGST and SGST credit is distributed as CGST + SGST to a recipient in the ISD's State and as IGST to a recipient in another State (rule 39(1)(j)). Credit wrongly distributed is recovered under sections 73, 74 or 74A (section 21).
 
-**Worked example 4 (ISD).** The Mumbai head office of Rao Engineering (ISD) receives an audit fee invoice with IGST of ₹1,80,000 for common use. Turnover of the units in 2025-26: Pune (Maharashtra) ₹30 crore, Chennai ₹45 crore, Kolkata ₹15 crore, and a Bengaluru unit that makes only exempt supplies ₹10 crore. All four are operational. Shares: Pune 30%, Chennai 45%, Kolkata 15%, Bengaluru 10%. Pune gets ₹54,000 as CGST ₹27,000 + SGST ₹27,000 (same State as the ISD); Chennai ₹81,000 IGST; Kolkata ₹27,000 IGST; Bengaluru ₹18,000 IGST, which it cannot use because it makes only exempt supplies (it is reversed there).
+**Worked example 4 (ISD).** The Mumbai head office of Rao Engineering (ISD) receives an audit fee invoice with IGST of ₹1,80,000 for common use. Turnover of the units in 2025-26: Pune (Maharashtra) ₹30 crore, Chennai ₹45 crore, Kolkata ₹15 crore, and a Bengaluru unit that makes only exempt supplies ₹10 crore. All four are operational. Shares: Pune 30%, Chennai 45%, Kolkata 15%, Bengaluru 10%. Pune gets ₹54,000 as IGST (IGST credit is distributed as IGST even to a recipient in the ISD's own State); Chennai ₹81,000 IGST; Kolkata ₹27,000 IGST; Bengaluru ₹18,000 IGST, which it cannot use because it makes only exempt supplies (it is reversed there).
 
 !!! note "Common traps"
     Treating exports as exempt in rule 42: they are zero-rated and part of taxable turnover.
@@ -770,7 +770,7 @@ Late fee (section 47): ₹100 per day per Act for late GSTR-1 or GSTR-3B (capped
 | Intra-State sales of TVs | 12,00,000 |
 | Inter-State sales to registered dealers in Bihar | 8,00,000 |
 | Exports under LUT | 5,00,000 |
-| TVs given free to a charitable hospital (cost ₹40,000, ITC taken) | 60,000 (market value) |
+| TVs given free to a charitable hospital (cost ₹1,00,000, ITC taken) | 1,20,000 (market value) |
 | Freight paid to a GTA (not opted for forward charge) for inward goods, intra-State | 20,000 |
 | ITC on inputs: CGST ₹45,000, SGST ₹45,000, IGST ₹2,50,000 (includes IGST ₹18,000 on the TVs given free) | |
 | Opening balance in the credit ledger: CGST ₹20,000 | |
@@ -1086,7 +1086,7 @@ Self-assessed tax not paid within 30 days of its due date attracts the full pena
 | 79 | Modes: deduction from money owed; detention and sale of goods; recovery from a third person (debtors, bank); distraint of movable or immovable property; certificate to the Collector as arrears of land revenue |
 | 80, rule 158 | Payment in up to **24 monthly instalments** (not for self-assessed tax in the return; not if the person has defaulted on an earlier instalment; not for an amount below ₹25,000) |
 | 81 | Transfer of property after liability arises, to defraud revenue, is void |
-| 83 | Provisional attachment of property, including bank accounts, by the Commissioner during proceedings under sections 62, 63, 64, 67, 73, 74 or 74A, to protect revenue; ceases after one year |
+| 83 | Provisional attachment of property, including bank accounts, by the Commissioner after the initiation of any proceeding under Chapter XII (assessment), Chapter XIV (inspection, search, seizure and arrest) or Chapter XV (demands and recovery), to protect revenue; ceases after one year |
 | 84 | If the demand is reduced or enhanced on appeal, recovery is adjusted; interest refunded or demanded accordingly |
 
 **Worked example 1 (section 74A, non-fraud).** For 2024-25, a scrutiny shows short payment of ₹4,00,000 due to a classification error (no fraud). The annual return for 2024-25 was due on 31 December 2025. Notice must be issued by **30 June 2029** (42 months). If the taxpayer pays tax and interest within 60 days of the notice, no penalty is payable. If it waits for the order, penalty = higher of 10% × ₹4,00,000 = ₹40,000 and ₹10,000 = **₹40,000**.
@@ -1499,10 +1499,10 @@ The owner declares baggage (section 77); the rate and value are those on the dat
 | 59 | Importer executes a bond for **three times** the duty assessed, undertaking to pay duty, interest and charges |
 | 60 | Permission (order) to deposit goods in a warehouse; goods may be deposited without payment of duty |
 | 61(1) | Period: (a) capital goods for an EOU, EHTP or STP unit: until clearance; (b) other goods for such units: until consumed or cleared; (c) **any other goods: one year** from the date of the warehousing order, extendable by the Principal Commissioner/Commissioner by up to one year at a time |
-| 61(2) | Goods under (c) kept beyond **90 days** from the warehousing order: interest at the rate under section 47 (15%) on the duty payable at clearance, for the period from the end of the 90 days till payment of duty (the Board may waive it for specified classes in public interest) |
+| 61(2) | Goods under (c) kept beyond **90 days** from the warehousing order: interest at the rate under section 47 (15%) on the duty payable at clearance, for the period from the end of the 90 days till payment of duty (in the public interest the Board may waive it by order in exceptional cases, exempt notified classes of goods from it, or make it chargeable from the date of the warehousing order for notified classes of goods) |
 | 64 | Owner may inspect, deal with, sort or sample the goods with permission |
 | 65 | Manufacture and other operations in a warehouse (Manufacture and Other Operations in Warehouse Regulations, 2019): imported inputs used to make goods; on export, no duty on inputs; on clearance to the domestic tariff area, duty on the inputs used (as if imported) |
-| 67 | Removal from one warehouse to another (permission requirement removed by the Finance Act, 2026; confirm its commencement in the Statutory Update) |
+| 67 | Removal from one warehouse to another, with the permission of the proper officer. From 1 January 2027 the Customs Warehouse (Custody, Handling and Removal of Goods) Regulations, 2026 replace that permission with an online request accepted by the receiving warehouse; this falls after the expected 31 October 2026 cut-off for May 2027, so check the Statutory Update. |
 | 68 | Clearance for home consumption on an ex-bond bill of entry, after paying duty, interest, rent and charges |
 | 69 | Clearance for export without payment of import duty, on a shipping bill |
 | 71 | Goods not to be taken out except as provided |
@@ -1515,7 +1515,7 @@ The owner declares baggage (section 77); the rate and value are those on the dat
 **Worked example 2 (period).** Goods (not for an EOU) warehoused on 10 August 2025 had to be cleared by 10 August 2026 unless an extension was granted; on expiry without clearance or extension, section 72 lets the officer demand full duty with interest.
 
 !!! note "Common traps"
-    Charging interest from the date of warehousing: it runs only after 90 days, and only for goods under clause (c).
+    Charging interest from the date of warehousing: it runs only after 90 days, and only for goods under clause (c), unless the Board has notified the goods for interest from the date of the order.
     Applying the one-year limit to capital goods for an EOU: they may stay until cleared.
     Taking the duty rate on the date of warehousing: section 15 uses the date of the ex-bond bill of entry.
 
@@ -1528,9 +1528,9 @@ The owner declares baggage (section 77); the rate and value are those on the dat
 
 | Section | Provision |
 |---|---|
-| 74 | Duty-paid imported goods **re-exported as such**: drawback of **98%** of the duty if the goods are identified, not used, and entered for export within **2 years** of payment of duty (extendable by the Board). Used goods: at the rates notified under section 74(2) (Notification 19-Cus of 1965, as amended), for example up to 3 months of use 95%, 3–6 months 85%, 6–9 months 75%, 9–12 months 70%, 12–15 months 65%, 15–18 months 60%, more than 18 months nil |
+| 74 | Duty-paid imported goods **re-exported as such**: drawback of **98%** of the duty if the goods are identified, not used, and entered for export within **2 years** of payment of duty (extendable by the Board). Used goods: at the rates notified under section 74(2) (Notification 19-Cus of 1965, as amended), measured from the date of clearance for home consumption to the date the goods are placed under customs control for export, for example up to 3 months of use 95%, 3–6 months 85%, 6–9 months 75%, 9–12 months 70%, 12–15 months 65%, 15–18 months 60%, more than 18 months nil |
 | 75 | Drawback on imported materials (and inputs suffering duty) used in the manufacture of goods exported: **All Industry Rate** (Customs and Central Excise Duties Drawback Rules, 2017) fixed for a product; **brand rate** for a specific exporter where no AIR exists, or where the AIR is less than four-fifths of the duties paid (rule 7) |
-| Rule 8 (2017 rules) | No drawback if the amount is less than ₹50; or if the rate is less than 1% of the FOB value unless the amount per shipment exceeds ₹500; or if the value addition is negative |
+| Rule 8 (2017 rules) | No amount or rate of drawback is determined under rule 6 or 7 where the export value of the goods is less than the value of the imported materials used in them, or is not more than a percentage of that value notified by the Government (negative or low value addition). Section 76(1)(b): no drawback is allowed where the amount is less than ₹50 |
 | 75A | Interest on drawback not paid within **1 month** of the claim: at the rate under section 27A (6%); drawback paid erroneously is recoverable with interest under section 28AA |
 
 ### Refunds
@@ -1544,16 +1544,16 @@ The owner declares baggage (section 77); the rate and value are those on the dat
 | 27(4) | No refund if the amount is less than ₹100 |
 | 27A | Interest at **6%** from the day after three months of receipt of the application till refund |
 
-**Worked example 1 (section 74).** Lakshmi Industries imported a machine and paid duty of ₹5,00,000 on 10 February 2026. It used the machine and re-exported it on 25 August 2026 (6 months and 15 days of use). Drawback = 75% × ₹5,00,000 = **₹3,75,000**. Had it been re-exported without use within two years, drawback = 98% = **₹4,90,000**.
+**Worked example 1 (section 74).** Lakshmi Industries imported a machine and cleared it for home consumption on 10 February 2026 on payment of duty of ₹5,00,000. It used the machine and placed it under customs control for export on 25 August 2026 (6 months and 15 days). Drawback = 75% × ₹5,00,000 = **₹3,75,000**. Had it been re-exported without use within two years, drawback = 98% = **₹4,90,000**.
 
-**Worked example 2 (rule 8).** An export consignment with FOB ₹40,000 has an AIR of 0.9% of FOB (₹360). The rate is below 1% and the amount is not above ₹500, so **no drawback** is allowed.
+**Worked example 2 (minimum amount and rule 8).** Drawback on a small consignment works out to ₹45. Section 76(1)(b) bars drawback of less than ₹50, so **no drawback** is allowed. Separately, under rule 8 no brand rate is fixed for goods whose export value is less than the value of the imported materials in them.
 
 **Worked example 3 (section 27A interest).** A complete refund claim for ₹2,00,000 was filed on 1 March 2026 and paid on 15 July 2026. Three months ended on 1 June 2026; interest at 6% runs from 2 June to 15 July 2026 (44 days): ₹2,00,000 × 6% × 44 ÷ 365 = **₹1,447**.
 
 !!! note "Common traps"
     Allowing 98% drawback on goods that were used: used goods get the lower notified rates.
     Missing the one-year limit under section 27 for refunds, or forgetting the unjust enrichment test.
-    Paying drawback on a shipment whose rate is below 1% of FOB when the amount is ₹500 or less.
+    Paying drawback of less than ₹50 (section 76(1)(b)), or fixing a rate where value addition is negative (rule 8).
 
 !!! note "Asked in past papers"
     Studycaller shows customs refund in two of the five papers (8 and 4 marks, last in September 2025) and duty drawback not asked; ICAI's August 2025 mock asked about a refund claim after assessment.

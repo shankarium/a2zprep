@@ -16,10 +16,12 @@ The paper carries 100 marks for 3 hours with no negative marking. The January 20
 
 | Part | What it holds | Marks |
 |---|---|---|
-| Part I: MCQs | 15 MCQs of 2 marks each: two integrated case scenarios of 6 questions each and 3 stand-alone MCQs | 30 |
+| Part I: MCQs | Case-scenario and stand-alone MCQs for 30 marks. January 2026: 15 MCQs of 2 marks each (two case scenarios of 6 questions and 3 stand-alone MCQs). November 2026: reportedly 23 MCQs, 16 of 1 mark and 7 of 2 marks (Studycaller, 29 November 2026; no ICAI notice found) | 30 |
 | Part II: Question 1 | Compulsory; three parts of 5, 5 and 4 marks | 14 |
 | Part II: Questions 2 to 6 | Answer any four of five; each 14 marks in parts of 5, 5 and 4; the last part of Question 6 usually has an "OR" | 56 |
 | Total | | 100 |
+
+ICAI has not announced the MCQ split for May 2027; practise for both layouts and check the May 2027 MTPs.
 
 The printed instruction reads, in substance: Question 1 is compulsory; attempt any four of the remaining five questions; working notes form part of the answer.
 
@@ -29,7 +31,7 @@ The printed instruction reads, in substance: Question 1 is compulsory; attempt a
 - **Fraud reporting form.** From 14 July 2025 an auditor's report of a fraud of ₹1 crore or more under Section 143(12) is filed electronically in Form ADT-4 on the MCA portal (Companies (Audit and Auditors) Amendment Rules, 2025, as listed by Studycaller's May 2027 amendments page).
 - **Small company.** From 1 December 2025 a small company is a private company with paid-up capital not over ₹10 crore and turnover not over ₹100 crore (G.S.R. 880(E), as reported by Taxmann). CARO 2020 does not apply to small companies.
 - **Study material.** ICAI's list for May 2027 names the September 2026 edition for Final Paper 3, with an Academic Update and the RTP for May 2027 (BoS announcement of 2 December 2026). ICAI's cut-off for May attempts has been 31 October of the previous year (Studycaller FAQ): check the Study Guidelines for May 2027.
-- **Revised SA 600.** NFRA exposed a revised SA 600 aligned with ISA 600 (Revised) in 2024. Unless the Academic Update says otherwise, study the SA 600 that ICAI's material uses (Using the Work of Another Auditor).
+- **Revised SA 600.** NFRA recommended a revised SA 600 aligned with ISA 600 (Revised) in November 2024, proposed to apply from 1 April 2026, but it had not been notified by the Central Government as of the latest reports (Business Standard, 12 July 2026; no notification reported up to December 2026). Study the existing SA 600, Using the Work of Another Auditor, as in the ICAI study material, and check the Academic Update for May 2027.
 
 ### ICAI weightage
 
@@ -858,7 +860,7 @@ Under Section 129(3) of the Companies Act 2013 a company with one or more subsid
 | Reporting | If the work of the other auditor cannot be used and the principal auditor cannot perform sufficient additional procedures, he modifies the opinion (qualified or disclaimer for the scope limitation) |
 | Practice in India | The report on the CFS usually includes an Other Matter paragraph stating the amounts of components audited by other auditors and that the opinion, so far as it relates to them, is based solely on those auditors' reports |
 
-A revised SA 600 aligned with ISA 600 (Revised), which makes the group engagement team responsible for directing and reviewing component auditors' work, was exposed by NFRA in 2024. Check the Academic Update for May 2027 before answering on the revised approach.
+A revised SA 600 aligned with ISA 600 (Revised), which makes the group engagement team responsible for directing and reviewing component auditors' work, was recommended by NFRA in November 2024 but had not been notified as of the latest reports; answer under the existing SA 600 unless the Academic Update for May 2027 says otherwise.
 
 ### Audit procedures on consolidation
 
@@ -1320,4 +1322,4 @@ Six weeks from Monday 22 March 2027 to Sunday 2 May 2027, leaving the days betwe
 | 6 | 26 Apr–2 May | Two full mock papers under exam conditions (3 hours each), RTP and MTPs for May 2027, Academic Update | Mark against the marking guide; revise weak areas |
 
 !!! note "Exam tip"
-    In the last week, read the Academic Update and RTP for May 2027 once more for any change in standards (watch the status of SQM 1 and the revised SA 600). In the paper, attempt the 15 MCQs first in about 45 minutes, then Question 1, then your four best questions, spending about 25 minutes per 14-mark question.
+    In the last week, read the Academic Update and RTP for May 2027 once more for any change in standards (watch the status of SQM 1 and the revised SA 600). In the paper, attempt the MCQs first in about 45 minutes, then Question 1, then your four best questions, spending about 25 minutes per 14-mark question.
