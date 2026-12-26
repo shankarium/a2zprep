@@ -202,7 +202,32 @@ def run(root, tools, t0=None, pages=None):
         if s != orig:
             open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
     sitemap(root, tools, head, idx, today)
+    print('ad code taken off weak pages:', ads_off_weak(root, files, head, idx))
     return len(idx), len(changed), len(pairs) // 2
+
+
+_ADS = re.compile(r'<script[^>]*src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>\n?')
+MIN_WORDS = 300
+
+
+def words(s):
+    m = re.search(r'<main.*?</main>', s, re.S)
+    b = re.sub(r'<(script|style|svg|nav)\b.*?</\1>', ' ', m.group(0) if m else s, flags=re.S)
+    return len(html.unescape(re.sub(r'<[^>]+>', ' ', b)).split())
+
+
+def ads_off_weak(root, files, head, idx):
+    """AdSense turned the site down for low-value content (Dec 2026). Pages closed to Google, pages under 300 words and the
+    not-found page carry no ad code. A page that grows past 300 words gets it back with the next build."""
+    n = 0
+    for p, s in head.items():
+        if p == '/' or 'adsbygoogle.js' not in s: continue
+        if p not in idx or words(s) < MIN_WORDS:
+            s = _ADS.sub('', s); n += 1
+            open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
+    f = os.path.join(root, '404.html'); s = open(f, encoding='utf-8').read(); t = _ADS.sub('', s)
+    if t != s: open(f, 'w', encoding='utf-8').write(t)
+    return n
 
 
 _SKIP = re.compile(r'<(script|style|svg|nav|template)\b.*?</\1>|<div class="byline">.*?</div>|<p class="updated">.*?</p>|<!--.*?-->', re.S)
