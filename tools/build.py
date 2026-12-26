@@ -3191,6 +3191,8 @@ def topic_notes():
         TOPIC_NOTES[sl] = out[:4]
         for _, u in out[:4]:
             NOTE_TOPIC.setdefault(u, sl)
+    for u, sl in NOTE_TOPIC.items():   # the law topic is for law exams: polity notes lead to the polity questions
+        if sl == 'constitutional-law' and 'indian-polity' in TOPIC: NOTE_TOPIC[u] = 'indian-polity'
     return TOPIC_NOTES
 
 
@@ -5599,7 +5601,7 @@ def build_model_papers():
                     rev = f'<p class="small" style="margin-top:6px">Practise: <a href="{TOPIC[tsl]["url"]}">{e(TOPIC[tsl]["name"])} questions</a></p>'
                 if q['r'] and q['r'] in STUDY['by_head']:
                     rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a>'
-                    tsl = NOTE_TOPIC.get(STUDY['by_head'][q['r']]) or tsl
+                    tsl = tsl or NOTE_TOPIC.get(STUDY['by_head'][q['r']])
                     if tsl:
                         stp[tsl] += 1
                         rev += f' · Practise: <a href="{TOPIC[tsl]["url"]}">{e(TOPIC[tsl]["name"])} questions</a>'
