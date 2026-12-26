@@ -152,6 +152,7 @@ def run(root, tools, t0=None, pages=None):
         s = open(f, encoding='utf-8').read()
         head[p] = s
     _tidy(root, files, head)
+    print('closed to Google, still open to students:', close_weak(files, head))
     idx = {p for p, s in head.items() if 'noindex' not in s[:6000] and 'http-equiv="refresh"' not in s[:3000]}
     # titles
     titles = {}
@@ -214,6 +215,27 @@ def words(s):
     m = re.search(r'<main.*?</main>', s, re.S)
     b = re.sub(r'<(script|style|svg|nav)\b.*?</\1>', ' ', m.group(0) if m else s, flags=re.S)
     return len(html.unescape(re.sub(r'<[^>]+>', ' ', b)).split())
+
+
+def close_weak(files, head):
+    """Near-copies stay on the site for students but leave Google (Dec 2026, after AdSense's low-value content answer):
+    of each mock test series only test 1 stays in search; short drills repeat practice pages; the monthly digest
+    repeats /current-affairs/<month>/; one-question written pages and utility pages have too little of their own."""
+    n = 0
+    series = {}
+    for p in head:
+        m = re.match(r'^/mock-tests/(.+?)-(\d+)(-hindi)?/$', p)
+        if m: series.setdefault((m.group(1), m.group(3)), []).append((int(m.group(2)), p))
+    weak = {p for v in series.values() for _, p in sorted(v)[1:]}
+    weak |= {p for p in head if re.match(r'^/mock-tests/.*(sectional-drill|practice-set|mini-mock)-\d+/$', p)}
+    weak |= {p for p in head if p.startswith('/study/current-affairs/current-affairs-digest-')} | {'/parent/', '/challenge/', '/delete-account/'}
+    weak |= {p for p, s in head.items() if p.startswith('/ca-foundation/written-practice/') and words(s) < MIN_WORDS}
+    for p in sorted(weak):
+        s = head.get(p, '')
+        if not s or 'noindex' in s[:6000] or 'http-equiv="refresh"' in s[:3000]: continue
+        s = s.replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1); n += 1
+        open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
+    return n
 
 
 def ads_off_weak(root, files, head, idx):
