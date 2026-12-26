@@ -228,7 +228,8 @@ def close_weak(files, head):
         if m: series.setdefault((m.group(1), m.group(3)), []).append((int(m.group(2)), p))
     weak = {p for v in series.values() for _, p in sorted(v)[1:]}
     weak |= {p for p in head if re.match(r'^/mock-tests/.*(sectional-drill|practice-set|mini-mock)-\d+/$', p)}
-    weak |= {p for p in head if p.startswith('/study/current-affairs/current-affairs-digest-')} | {'/parent/', '/challenge/', '/delete-account/'}
+    weak |= {p for p in head if p.startswith('/study/current-affairs/current-affairs-digest-')
+             and p.replace('/study/current-affairs/current-affairs-digest-', '/current-affairs/') in head} | {'/parent/', '/challenge/', '/delete-account/'}
     weak |= {p for p, s in head.items() if p.startswith('/ca-foundation/written-practice/') and words(s) < MIN_WORDS}
     for p in sorted(weak):
         s = head.get(p, '')

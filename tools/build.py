@@ -2789,6 +2789,9 @@ def build_reader():
             inbooks = ''.join(f'<a href="/study-material/{b}/">{e(nbooks[b])}</a>' for b in bk)
             inb = ''  # list of other exams' books removed: not useful to the reader
             tsl = NOTE_TOPIC.get(s['url'])
+            md = re.match(r'Current Affairs Digest: (\w+ 20\d\d)$', s['title'])
+            if md and os.path.isdir(os.path.join(ROOT, 'current-affairs', md.group(1).lower().replace(' ', '-'))):
+                inb += f'<p class="small inb"><a href="/current-affairs/{md.group(1).lower().replace(" ", "-")}/">All {e(md.group(1))} current affairs, day by day, with a quiz →</a></p>'
             if tsl:
                 inb += f'<p class="small inb"><a href="{TOPIC[tsl]["url"]}">Practise {len(TOPIC[tsl]["qs"])} {e(TOPIC[tsl]["name"])} questions with solutions →</a></p>'
             body = (f"<section><div class=\"wrap reader\" data-books='{e(json.dumps(bk, ensure_ascii=False))}'>"
@@ -5554,10 +5557,28 @@ def _mp_repeats():
     return out
 
 
+_TBT = {}
+
+
+def _qo_key(q):
+    return same_key(q['q']), tuple(sorted(same_key(o) for o in q['o']))
+
+
+def _topic_by_text():
+    """(question, options) of every bank question -> its topic page; a text that sits on two topics is left out."""
+    if not _TBT:
+        for q in Q:
+            sl = TOPIC_OF_Q.get(q['id'])
+            if sl:
+                k = _qo_key(q); _TBT[k] = sl if _TBT.get(k, sl) == sl else None
+    return _TBT
+
+
 def build_model_papers():
     """Model papers: A2Z Prep's own full papers on the official pattern, printed with answers (the timed version is in build_mocks)."""
     hub = {}
     rpt = _mp_repeats()
+    topic_notes()   # fills NOTE_TOPIC: notes page -> topic page, the main home of the questions on that topic
     for m in {x['slug']: x for v in MODEL_OF.values() for x in v}.values():
         k, slug = m['code'], m['slug']
         path = f'/model-papers/{slug}/'
@@ -5566,13 +5587,23 @@ def build_model_papers():
         for si, (name, pool, marks, neg, smins) in enumerate(m['sections']):
             qs, ps = _parse_pool(pool)
             arts, shown, cur, akey = '', set(), None, []
+            stp = Counter()
             for qi, q in enumerate(qs):
                 n += 1
                 qid = f'mp-{slug}-{n}'
                 opts = ''.join(f'<li><button class="opt" type="button"><span class="k">{letters[i]}</span>{_mhtml(o)}</button></li>' for i, o in enumerate(q['o']))
                 rev = ''
+                tsl = _topic_by_text().get(_qo_key(q))
+                if tsl and not (q['r'] and q['r'] in STUDY['by_head']):   # question from the bank without a notes tag
+                    stp[tsl] += 1
+                    rev = f'<p class="small" style="margin-top:6px">Practise: <a href="{TOPIC[tsl]["url"]}">{e(TOPIC[tsl]["name"])} questions</a></p>'
                 if q['r'] and q['r'] in STUDY['by_head']:
-                    rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a></p>'
+                    rev = f'<p class="small" style="margin-top:6px">Revise: <a href="{STUDY["by_head"][q["r"]]}">{e(q["r"])}</a>'
+                    tsl = NOTE_TOPIC.get(STUDY['by_head'][q['r']]) or tsl
+                    if tsl:
+                        stp[tsl] += 1
+                        rev += f' · Practise: <a href="{TOPIC[tsl]["url"]}">{e(TOPIC[tsl]["name"])} questions</a>'
+                    rev += '</p>'
                 art = (f'<article class="q" id="{qid}" data-a="{q["a"]}"><p class="qtext"><span class="qno">Q{n}.</span>{_mhtml(q["q"])}</p>'
                        f'<ol class="opts">{opts}</ol><details class="sol"><summary>Show answer and explanation</summary>'
                        f'<p class="ans">Answer: {"%.8g" % q["n"] if "n" in q else letters[q["a"]] + ". " + _mhtml(q["o"][q["a"]])}</p><div class="blk s"><h4>Explanation</h4><p>{_mhtml(q["e"])}</p></div>{rev}</details></article>')
@@ -5590,7 +5621,9 @@ def build_model_papers():
             toc += f'<a href="#{sid}">{e(name)}</a>'
             nq = len(qs)
             parts += (f'<section class="mpsec" id="{sid}" style="scroll-margin-top:90px"><h2>{e(name)}</h2><p class="small muted">{nq} questions · {"%g" % round(nq * marks, 2)} marks'
-                      + (f' · {smins} minutes' if smins else '') + '</p><div class="mpq">' + arts + '</div></section>')
+                      + (f' · {smins} minutes' if smins else '') + '</p><div class="mpq">' + arts + '</div>'
+                      + ('<div class="panel" style="margin-top:14px"><h3>Practise more from this section</h3><div class="chips" style="margin-top:8px">'
+                         + ''.join(f'<a class="chip" href="{TOPIC[t]["url"]}">{e(TOPIC[t]["name"])} ({len(TOPIC[t]["qs"])} questions)</a>' for t, _ in stp.most_common(8)) + '</div></div>' if stp else '') + '</section>')
             key.append(f'<h3 style="margin-top:10px">{e(name)}</h3><p class="mpkey">{" ".join(akey)}</p>')
         maxm = round(sum(len(_parse_pool(x[1])[0]) * x[2] for x in m['sections']), 2)
         others = [x for x in MOCKS if x['code'] == k and not x.get('model') and not x.get('lang') and all(os.path.exists(os.path.join(TOOLS, 'mocks', y[1] + '.txt')) for y in x['sections'])]
