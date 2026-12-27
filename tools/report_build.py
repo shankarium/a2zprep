@@ -70,6 +70,7 @@ def build(G):
                 if i is not None: mm[t] = i
     out = {'sj': [SUBJ_NAME.get(s, s) for s in sj], 'tp': tp, 'q': qmap, 'mk': mk, 'mm': mm}
     d = os.path.join(ROOT, 'assets')
+    import skill_build; skill_build.build(G, qmap, tp, G['same_key'])   # questions by level for the 'Not sure?' check
     open(os.path.join(d, 'report.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     qd = os.path.join(d, 'qb')
     os.makedirs(qd, exist_ok=True)

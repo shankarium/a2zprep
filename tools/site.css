@@ -961,7 +961,7 @@ div.chlist{margin-left:0}
 .rbar{display:inline-block;width:min(220px,45vw);height:10px;border-radius:6px;background:var(--line,#e5e7eb);overflow:hidden;vertical-align:middle}.rbar i{display:block;height:100%;border-radius:6px}
 .rlist li{padding:10px 0;border-top:1px solid var(--line,#eee)}.rlist li:first-child{border-top:0}.rrow{margin:2px 0}.rlinks{margin-top:4px}
 .rup{color:#16a34a;font-size:.85em}.rdn{color:#dc2626;font-size:.85em}.rgrp.rw h2{color:#b91c1c}.rgrp.rs h2{color:#15803d}.rgrp.rm h2{color:#b45309}
-.rnext{border-left:4px solid var(--accent,#2563eb)}.rq article.q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#eee)}
+.rnext{border-left:4px solid var(--accent,#2563eb)}.rqz article.q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#eee)}
 .hreport{padding:18px 0}.hreport .hrbox{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:18px;background:var(--card,#fff)}
 .hreport .hrbox>div{flex:1 1 280px;min-width:0}.hrdemo{display:grid;gap:6px;font-size:.9em}.hrdemo span{display:flex;gap:8px;align-items:center}
 .mk-strip{display:flex;align-items:flex-end;gap:2px;height:64px;overflow-x:auto;padding:4px 0;border-bottom:1px solid var(--line,#ddd)}.mk-strip i{flex:0 0 5px;border-radius:2px 2px 0 0}.mk-strip .mk-c{background:#16a34a}.mk-strip .mk-w{background:#dc2626}.mk-strip .mk-u{background:#9ca3af}
@@ -1236,3 +1236,14 @@ main ol.clean>li,main ul.clean>li{overflow-wrap:anywhere}
 .psets{margin-top:16px}.psets-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pset{display:flex;flex-direction:column;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem;line-height:1.25;min-width:84px;max-width:220px}
 .pset small{color:var(--muted);font-size:.75rem}.pset.on{border-color:var(--navy);background:var(--navy-soft)}
+
+/* Choose your course (home) and chooser pages */
+.crs{margin-top:.9rem}.crd b a{color:inherit;text-decoration:underline;text-underline-offset:3px}.crd span a{color:var(--accent,#c33)}.chgrid{display:grid;grid-template-columns:1fr;gap:.6rem;margin:.6rem 0 1rem}.chc{padding:1rem 1.1rem;min-height:64px;justify-content:center}.chc b{font-size:1.1rem}.chc span{font-size:.88rem}@media(min-width:760px){.chgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* exam finder: application window, separate from 'You're eligible' */
+.fcard .xwin{margin:0;color:var(--ink)}.xap{display:inline-block;font-size:.84rem;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}.xap.open{background:var(--good-soft);color:var(--good);border-color:transparent}.xap.soon{background:var(--navy-soft);color:var(--navy);border-color:transparent}
+/* 'Not sure? Help me choose': home button, quiz and result (.rqz, not .rq: that class is the 'Report an issue' link) */
+.rqz{display:grid;gap:14px;margin-top:18px}.skf fieldset[hidden]{display:none}.sknote{background:var(--marigold-soft);border-radius:10px;padding:10px 12px;margin:0}.skex{display:grid;gap:10px;padding-left:1.2rem;margin:8px 0}.skex .small{line-height:1.45}
+.nsbtn{display:flex;align-items:center;gap:.8rem;width:100%;min-height:64px;margin:.7rem 0 0;padding:.8rem 1rem;border-radius:14px;background:var(--marigold,#f5b301);color:#1a1a1a;text-decoration:none;text-align:left}.nsbtn:hover,.nsbtn:focus-visible{filter:brightness(1.05)}.ns-i{font-size:1.6rem}.ns-t{flex:1;min-width:0}.ns-t b{display:block;font-size:1.08rem}.ns-t small{display:block;font-size:.85rem;line-height:1.35}.ns-go{font-size:1.3rem}
+.gt-when{display:block}.gt-when:not(.gt-nx){color:var(--ink)}
+.chc{border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:.35rem}.chn{display:block;color:var(--ink);text-decoration:none}.chn b{display:block}.chn:hover b{text-decoration:underline}.chw{font-size:.88rem}.chc .plinks{margin:.2rem 0 0}.chpick{display:grid;gap:8px;margin-top:8px}.cmp{min-width:560px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;text-transform:none;letter-spacing:0}

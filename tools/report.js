@@ -117,10 +117,10 @@
       fresh = by('new').sort(function (a, b) { return b.n - a.n; });
     var h = '';
     if (X.n < GOAL) {
-      h += '<div class="panel rhero"><h2>' + (X.n ? 'Keep going: ' + (GOAL - X.n) + ' more answers for a full report' : 'Not sure what to study? Start with a quick skill check') + '</h2>' +
-        '<p>Tell us your education and interests, take a quick 10-question check or a detailed 50-question test on the subjects that matter for you, and get your strong and weak areas, the topics to study first and exams to look at.</p>' +
+      h += '<div class="panel rhero"><h2>' + (X.n ? 'Keep going: ' + (GOAL - X.n) + ' more answers for a full report' : 'Not sure what to prepare for? Let’s find out') + '</h2>' +
+        '<p>Tell us what you have studied and what sounds interesting. Then answer 10 questions at your level. You get exams that fit, their next dates, and what to study first.</p>' +
         (X.n ? '<div class="rprog">' + bar(Math.min(100, X.n / GOAL * 100)) + ' <b>' + X.n + ' / ' + GOAL + '</b> answers for your full report</div>' : '') +
-        '<p style="margin-top:10px"><button type="button" class="btn" data-skill>Find out what to study</button> <a class="btn ghost" href="/practice/">Practise by exam</a></p></div><div id="rquiz"></div>';
+        '<p style="margin-top:10px"><button type="button" class="btn" data-skill>Help me choose</button> <a class="btn ghost" href="/practice/">Practise by exam</a></p></div><div id="rquiz"></div>';
     }
     if (!X.n) h += mockHtml();
     if (X.n) {
@@ -178,7 +178,7 @@
       plan.forEach(function (p, i) { pick(banks[i], p[0], p[1], a).forEach(function (q) { qs.push({ q: q, t: p[0].t, rev: rev.indexOf(p[0]) >= 0 }); }); });
       if (!qs.length) { box.innerHTML = '<p class="panel">No questions found. Try a topic page instead.</p>'; return; }
       var before = {}; plan.forEach(function (p) { before[p[0].t] = p[0].st; });
-      var h = '<div class="panel rq"><h2>Your practice set (' + qs.length + ' questions)</h2><p class="small muted">Mostly from your weak topics, at a level that suits your recent answers' + (rev.length ? ', plus a quick revision question from your strengths' : '') + '. Tap an option to check it.</p>';
+      var h = '<div class="panel rqz"><h2>Your practice set (' + qs.length + ' questions)</h2><p class="small muted">Mostly from your weak topics, at a level that suits your recent answers' + (rev.length ? ', plus a quick revision question from your strengths' : '') + '. Tap an option to check it.</p>';
       qs.forEach(function (x, k) {
         var q = x.q;
         h += '<article class="q" data-i="' + k + '"><p class="muted small">' + esc(R.tp[x.t][0]) + (x.rev ? ' · revision' : '') + '</p><p><b>Q' + (k + 1) + '.</b> ' + txt(q[1]) + '</p><ol class="opts">' +
@@ -204,115 +204,106 @@
     }).catch(function () { box.innerHTML = '<p class="panel">Could not load questions. Check your connection and try again.</p>'; });
   }
 
-  /* ---------- skill check: a few questions about you, then up to 10 questions, then advice ---------- */
-  var QA = 'Quantitative Aptitude', RE = 'Reasoning', EN = 'English', GA = 'General Awareness & Science';
+  /* ---------- "Not sure? Help me choose": what you have studied, what you like, then questions at your level, then exams ---------- */
+  // Questions come from /assets/skill/<level or stream>.json and exams from /assets/skill/exams.json (tools/skill_build.py)
+  var SM = 'Maths', SR = 'Reasoning', SE = 'English', SG = 'General Awareness';
+  var LVL = { s: 0, '10': 1, '12': 2, g: 3 }, LN = { s: 'school', '10': 'Class 10', '12': 'Class 12', g: 'graduate' };
+  // interest: [label, lowest level its exams need, subjects to test, exams to name, what to say below that level or about it]
   var INT = {
-    rail: ['Railway jobs', [QA, RE, GA]], ssc: ['SSC jobs', [QA, RE, EN, GA]], bank: ['Bank jobs', [QA, RE, EN]],
-    def: ['Defence and police', [QA, RE, GA, EN]], psc: ['UPSC and state PSC', [GA, RE, QA]], teach: ['Teaching jobs', ['Child Development & Pedagogy', RE, GA]],
-    med: ['Medical (NEET)', ['Biology', 'Chemistry', 'Physics']], eng: ['Engineering (JEE)', ['Mathematics', 'Physics', 'Chemistry']],
-    law: ['Law (CLAT)', ['Legal Reasoning', EN, RE]], mba: ['MBA (CAT and others)', [QA, RE, EN]], school: ['School studies', [GA, QA, EN]]
+    unsure: ['I’m not sure yet', '10', [SG, SR, SM, SE]],
+    rail: ['Railway jobs', '10', [SG, SR, SM]], ssc: ['SSC and central govt jobs', '10', [SM, SR, SE, SG]],
+    bank: ['Bank jobs', 'g', [SR, SM, SE], 'Bank exams need a degree.'],
+    def: ['Defence and police', '10', [SG, SM, SE, SR]],
+    psc: ['UPSC and State PSC', 'g', [SG, SR, SM, SE], 'UPSC and State PSC civil services exams need a degree.'],
+    com: ['Commerce and CA', '12', ['Accounts', SM, 'Economics', SR], 'CA Foundation is taken after Class 12, though you can register for it after Class 10.'],
+    teach: ['Teaching jobs', '12', [SE, 'Child Development', SM, SG], 'Teaching exams need Class 12 and a teaching course such as a D.El.Ed, or a degree with a B.Ed.'],
+    med: ['Medical (NEET)', '12', ['Biology', 'Chemistry', 'Physics'], 'NEET UG is taken in or after Class 12, with Physics, Chemistry and Biology.'],
+    eng: ['Engineering (JEE)', '12', ['Mathematics', 'Physics', 'Chemistry'], 'JEE is taken in or just after Class 12, with Physics and Maths.'],
+    law: ['Law (CLAT)', '12', ['Legal Reasoning', SG, SE, SR], 'CLAT is taken in or after Class 12.'],
+    mba: ['MBA (CAT and others)', 'g', [SE, SR, SM], 'MBA entrance exams need a degree, or the final year of one.']
   };
-  var SHORT = { 'Quantitative Aptitude': 'Maths', 'General Awareness & Science': 'General Awareness', 'Child Development & Pedagogy': 'Child Development' };
-  var EX = {
-    rail: { 10: [['RRB Group D', '/rrb-group-d/']], 12: [['RRB NTPC (12th level)', '/rrb-ntpc/'], ['RRB Group D', '/rrb-group-d/']], g: [['RRB NTPC (Graduate)', '/rrb-ntpc/'], ['RRB Group D', '/rrb-group-d/']] },
-    ssc: { 10: [['SSC GD Constable', '/ssc-gd/'], ['SSC MTS', '/ssc-mts/']], 12: [['SSC CHSL', '/ssc-chsl/'], ['SSC GD Constable', '/ssc-gd/']], g: [['SSC CGL', '/ssc-cgl/'], ['SSC CHSL', '/ssc-chsl/']] },
-    bank: { g: [['IBPS PO', '/ibps-po/'], ['SBI PO', '/sbi-po/'], ['IBPS Clerk', '/ibps-clerk/']] },
-    def: { 10: [['Agniveer', '/agniveer/'], ['SSC GD Constable', '/ssc-gd/']], 12: [['NDA', '/nda/'], ['Agniveer', '/agniveer/']], g: [['CDS', '/cds/'], ['SSC CGL (CPO)', '/ssc-cgl/']] },
-    psc: { g: [['UPSC Civil Services', '/upsc-civil-services/'], ['State PSC exams', '/exams/']] },
-    teach: { 12: [['CTET', '/ctet/'], ['KTET', '/ktet/']], g: [['CTET', '/ctet/'], ['KTET', '/ktet/']] },
-    med: { 12: [['NEET UG', '/neet-ug/']] }, eng: { 12: [['JEE Main', '/jee-main/']] }, law: { 12: [['CLAT', '/clat/']], g: [['CLAT', '/clat/']] },
-    mba: { g: [['CAT', '/cat/']] }, school: {}
+  var STREAM = { com: ['Accounts', 'Economics'], teach: ['Child Development'], med: ['Biology', 'Chemistry', 'Physics'], eng: ['Mathematics', 'Physics', 'Chemistry'], law: ['Legal Reasoning'] };
+  // exams to name for each interest and level, best known first
+  var OPT = {
+    rail: { '10': ['GRPD'], '12': ['NTPC', 'GRPD'], g: ['NTPC', 'GRPD'] }, ssc: { '10': ['MTS', 'GD'], '12': ['CHSL', 'GD'], g: ['CGL', 'CHSL'] },
+    bank: { g: ['IBPSPO', 'SBIPO', 'IBPSCL'] }, def: { '10': ['AGNI', 'GD'], '12': ['NDA', 'AGNI', 'GD'], g: ['CDS', 'GD'] }, psc: { g: ['UPSC', 'BPSC'] },
+    com: { '10': ['CAF'], '12': ['CAF', 'CUET'], g: ['CAINT', 'CSEXE', 'CMAINT'] }, teach: { '12': ['CTET', 'KTET'], g: ['CTET', 'UPTET', 'KVSNVS'] },
+    med: { '10': ['NEET'], '12': ['NEET'], g: ['NEET', 'NEETPG', 'NORCET'] }, eng: { '10': ['JEEM'], '12': ['JEEM'], g: ['GATE', 'ESE', 'SSCJE'] },
+    law: { '10': ['CLAT'], '12': ['CLAT'], g: ['CLAT', 'CLATPG'] }, mba: { g: ['CAT', 'XAT', 'CMAT'] }, unsure: { '10': ['GD', 'GRPD', 'MTS'], '12': ['CHSL', 'NTPC', 'CUET'], g: ['CGL', 'IBPSPO', 'NTPC'] }
   };
-  // share of marks by subject in each exam's first stage (from the exam patterns on A2Z Prep's exam pages)
-  var M = 'Maths', RS = 'Reasoning', E2 = 'English', G2 = 'General Awareness';
-  var EXS = [
-    ['RRB NTPC', '/rrb-ntpc/', '12', 'rail', [[G2, 40], [M, 30], [RS, 30]]],
-    ['RRB Group D', '/rrb-group-d/', '10', 'rail', [[G2, 45], [RS, 30], [M, 25]]],
-    ['SSC CGL', '/ssc-cgl/', 'g', 'ssc', [[RS, 25], [G2, 25], [M, 25], [E2, 25]]],
-    ['SSC CHSL', '/ssc-chsl/', '12', 'ssc', [[E2, 25], [RS, 25], [M, 25], [G2, 25]]],
-    ['SSC GD Constable', '/ssc-gd/', '10', 'def', [[RS, 25], [G2, 25], [M, 25], [E2, 25]]],
-    ['IBPS PO', '/ibps-po/', 'g', 'bank', [[RS, 40], [M, 30], [E2, 30]]],
-    ['IBPS Clerk', '/ibps-clerk/', 'g', 'bank', [[M, 35], [RS, 35], [E2, 30]]],
-    ['NDA', '/nda/', '12', 'def', [[G2, 44], [M, 33], [E2, 22]]],
-    ['CDS', '/cds/', 'g', 'def', [[E2, 33], [G2, 33], [M, 33]]],
-    ['UPSC Civil Services (Prelims)', '/upsc-civil-services/', 'g', 'psc', [[G2, 100]]],
-    ['CTET', '/ctet/', '12', 'teach', [['Child Development', 20], [E2, 40], [M, 20], [G2, 20]]],
-    ['CLAT', '/clat/', '12', 'law', [[G2, 25], ['Legal Reasoning', 25], [E2, 20], [RS, 20], [M, 10]]],
-    ['CAT', '/cat/', 'g', 'mba', [[E2, 35], [RS, 32], [M, 32]]],
-    ['NEET UG', '/neet-ug/', '12', 'med', [['Biology', 50], ['Chemistry', 25], ['Physics', 25]]],
-    ['JEE Main', '/jee-main/', '12', 'eng', [['Mathematics', 34], ['Physics', 33], ['Chemistry', 33]]]
-  ];
-  function suggest(P, p, ints) {
-    var ok = { s: [], '10': ['10'], '12': ['10', '12'], g: ['10', '12', 'g'] }[p.ed] || [];
-    var cand = EXS.filter(function (x) { return ok.indexOf(x[2]) >= 0; });
-    var mine = cand.filter(function (x) { return ints.indexOf(x[3]) >= 0; });
-    var pool = mine.length >= 2 ? mine : cand;
-    var sc = pool.map(function (x) {
-      var cov = 0, sum = 0; x[4].forEach(function (w) { if (P[w[0]] != null) { cov += w[1]; sum += w[1] * P[w[0]]; } });
-      return { x: x, cov: cov, fit: cov ? Math.round(sum / cov) : 0 };
-    }).filter(function (o) { return o.cov >= 60; }).sort(function (a, b) { return b.fit - a.fit || b.cov - a.cov; });
-    return sc.slice(0, 3);
-  }
-  var STATE = /(Kerala|Tamil|Karnataka|Andhra|Telangana|Maharashtra|Gujarat|Rajasthan|Punjab|Haryana|Bihar|Jharkhand|Odisha|Bengal|Assam|Uttar|Uttarakhand|Himachal|Madhya|Chhattisgarh|Goa|Delhi|Kashmir|Manipur|Meghalaya|Tripura|Mizoram|Nagaland|Sikkim|Arunachal|Malayalam|Hindi)/i;
+  var X_ = null, SK = {};
+  function skFile(f) { return SK[f] ? Promise.resolve(SK[f]) : fetch('/assets/skill/' + f + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { SK[f] = j; return j; }); }
   function prof() { try { return JSON.parse(localStorage.getItem('a2z-profile') || '{}') || {}; } catch (e) { return {}; } }
+  function fits(k, ed) { return LVL[ed] >= LVL[INT[k][1]]; }
+  // engineering for a graduate means GATE and similar, which need general subjects here, not Class 12 PCM
+  function areasOf(k, ed) { return fits(k, ed) && !(k === 'eng' && ed === 'g') && !(k === 'com' && ed === '10') ? INT[k][2] : ((k === 'med' || k === 'eng') && ed === '10' ? ['Science', SM, SR, SE] : [SG, SR, SM, SE]); }
+  function poolFor(a, ed, ints) {
+    if (ed === 's') return 's';
+    for (var i = 0; i < ints.length; i++) if (STREAM[ints[i]] && STREAM[ints[i]].indexOf(a) >= 0) return ints[i];
+    return ed === 'g' && ints.length === 1 && ints[0] === 'mba' && a !== SG ? 'mba' : ed;
+  }
   function skill() {
     window.a2zBusy = true;
     var box = document.getElementById('rquiz') || root, P = prof(), sel = P.int || [];
-    var ed = [['s', 'Studying in school (Class 6–10)'], ['10', 'Passed Class 10'], ['12', 'Passed Class 12'], ['g', 'Graduate or above']];
-    box.innerHTML = '<form class="panel rq skf"><h2>First, a little about you</h2><p class="small muted">Three quick questions so we pick the right questions for you. Saved only on this device.</p>' +
-      '<fieldset><legend><b>1. Your education</b></legend>' + ed.map(function (x) { return '<label class="skopt"><input type="radio" name="ed" value="' + x[0] + '"' + (P.ed === x[0] ? ' checked' : '') + ' required> ' + x[1] + '</label>'; }).join('') + '</fieldset>' +
-      '<fieldset><legend><b>2. What are you interested in?</b> <span class="small muted">(pick up to 3)</span></legend><div class="skgrid">' + Object.keys(INT).map(function (k) { return '<label class="skopt"><input type="checkbox" name="int" value="' + k + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + INT[k][0] + '</label>'; }).join('') + '</div></fieldset>' +
+    var ed = [['s', 'Studying in Class 6 to 10'], ['10', 'Passed Class 10, or studying in Class 11 or 12'], ['12', 'Passed Class 12'], ['g', 'Graduate, or in the final year of a degree']];
+    box.innerHTML = '<form class="panel rqz skf"><h2>First, a little about you</h2><p class="small muted">Three quick questions, so we ask at your level. Saved only on this device.</p>' +
+      '<fieldset><legend><b>1. What have you studied?</b></legend>' + ed.map(function (x) { return '<label class="skopt"><input type="radio" name="ed" value="' + x[0] + '"' + (P.ed === x[0] ? ' checked' : '') + ' required> ' + x[1] + '</label>'; }).join('') + '</fieldset>' +
+      '<fieldset class="skint"><legend><b>2. What sounds interesting?</b> <span class="small muted">(up to 2, or pick “I’m not sure yet”)</span></legend><div class="skgrid">' + Object.keys(INT).map(function (k) { return '<label class="skopt"><input type="checkbox" name="int" value="' + k + '"' + (sel.indexOf(k) >= 0 ? ' checked' : '') + '> ' + INT[k][0] + '</label>'; }).join('') + '</div></fieldset>' +
       '<fieldset><legend><b>3. How much time do you have?</b></legend>' +
       '<label class="skopt"><input type="radio" name="len" value="10"' + (P.len !== 50 ? ' checked' : '') + '> <span><b>Quick check: 10 questions</b> · about 10 minutes</span></label>' +
       '<label class="skopt"><input type="radio" name="len" value="50"' + (P.len === 50 ? ' checked' : '') + '> <span><b>Detailed test: 50 questions</b> · about 45 minutes, a much more accurate result</span></label></fieldset>' +
-      '<p class="skerr small" hidden style="color:var(--bad,#dc2626)">Please pick your education and at least one interest.</p><p style="margin-top:10px"><button class="btn" type="submit">Start</button></p></form>';
+      '<p class="skerr small" hidden role="alert" style="color:var(--bad,#dc2626)">Please pick what you have studied.</p><p style="margin-top:10px"><button class="btn" type="submit">Start</button></p></form>';
     var f = box.querySelector('form');
-    f.addEventListener('change', function (ev) { var c = f.querySelectorAll('input[name=int]:checked'); if (c.length > 3 && ev.target.name === 'int') ev.target.checked = false; });
+    function sync() { var e1 = f.querySelector('input[name=ed]:checked'); f.querySelector('.skint').hidden = !!(e1 && e1.value === 's'); }
+    sync();
+    f.addEventListener('change', function (ev) {
+      if (ev.target.name === 'int' && ev.target.checked) {
+        if (ev.target.value === 'unsure') f.querySelectorAll('input[name=int]').forEach(function (x) { if (x !== ev.target) x.checked = false; });
+        else { f.querySelector('input[value=unsure]').checked = false; if (f.querySelectorAll('input[name=int]:checked').length > 2) ev.target.checked = false; }
+      }
+      sync();
+    });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var e1 = f.querySelector('input[name=ed]:checked'), ints = [].map.call(f.querySelectorAll('input[name=int]:checked'), function (x) { return x.value; });
-      if (!e1 || !ints.length) { f.querySelector('.skerr').hidden = false; return; }
+      if (!e1) { f.querySelector('.skerr').hidden = false; return; }
+      if (!ints.length || e1.value === 's') ints = ['unsure'];
       var ln = f.querySelector('input[name=len]:checked'), p = { ed: e1.value, int: ints, len: ln && ln.value === '50' ? 50 : 10 }; try { localStorage.setItem('a2z-profile', JSON.stringify(p)); } catch (e) { }
-      if (p.ed === 's' && ints.indexOf('school') < 0) ints.push('school');
       skillQs(box, p, ints);
     });
     box.scrollIntoView({ behavior: 'smooth' });
   }
+  function notes(p, ints) { return ints.filter(function (k) { return p.ed !== 's' && INT[k][3] && (!fits(k, p.ed) || k === 'teach' || (k === 'eng' && p.ed === 'g')); }).map(function (k) { return k === 'eng' && p.ed === 'g' ? 'JEE is for Class 12 students. After an engineering degree, look at GATE, UPSC ESE or SSC JE.' : INT[k][3]; }); }
   function skillQs(box, p, ints) {
-    var areas = [];
-    for (var r = 0; r < 4 && areas.length < 4; r++) ints.forEach(function (k) { var a = INT[k][1][r]; if (a && areas.indexOf(a) < 0 && R.sj.indexOf(a) >= 0 && areas.length < 4) areas.push(a); });
-    var N = p.len || 10, fr = areas.length === 1 ? [1] : areas.length === 2 ? [.5, .5] : areas.length === 3 ? [.4, .3, .3] : [.3, .3, .2, .2];
-    box.innerHTML = '<p class="panel">Picking your questions…</p>';
-    var groups = [];  // [label, topic list, target]
-    if (p.ed === 's') {  // school students: only the class-level topics, grouped as Maths, Science, Social Science and GK
-      [['Maths', ['Mathematics'], .4], ['Science', ['Physics', 'Chemistry', 'Biology'], .3], ['Social Science and GK', [GA], .3]].forEach(function (g) {
-        var ts = []; R.tp.forEach(function (t, i) { if (/^Class \d/.test(t[0]) && g[1].indexOf(R.sj[t[1]]) >= 0) ts.push(i); });
-        groups.push([g[0], ts, Math.round(N * g[2])]);
-      });
-    } else areas.forEach(function (a, ai) {
-      var si = R.sj.indexOf(a), ts = []; R.tp.forEach(function (t, i) { if (t[1] === si && !/^Class \d/.test(t[0]) && !STATE.test(t[0]) && !/\b(MP|UP|TN|AP)\b/.test(t[0])) ts.push(i); });
-      groups.push([SHORT[a] || a, ts, Math.round(N * fr[ai])]);
+    var N = p.len || 10, areas = [], left = [];
+    if (p.ed === 's') areas = [SM, 'Science', SR];
+    else ints.forEach(function (k, n) {   // a second interest is added only if all its subjects fit; otherwise we say it was left out
+      var add = areasOf(k, p.ed).filter(function (a) { return areas.indexOf(a) < 0; });
+      if (n && areas.length + add.length > (N === 50 ? 7 : 4)) left.push(k); else areas = areas.concat(add);
     });
-    var tot = groups.reduce(function (s, g) { return s + g[2]; }, 0); if (groups.length) groups[0][2] += N - tot;
-    var plan = [];
-    groups.forEach(function (g) { g[1].sort(function () { return Math.random() - .5; }); g[1] = g[1].slice(0, g[2] + 4); g[1].forEach(function (t) { plan.push(t); }); });
-    Promise.all(plan.map(function (t) { return bank(t).catch(function () { return []; }); })).then(function () {
-      var qs = [], A = ans(), seenQ = {};
-      groups.forEach(function (g) {
-        var pools = g[1].map(function (t) { var b = (cache[t] || []).filter(function (q) { return q[2].length >= 2; }); b.sort(function (x, y) { return (A[x[0]] ? 1 : 0) - (A[y[0]] ? 1 : 0) || Math.abs(x[5] - 1) - Math.abs(y[5] - 1) || Math.random() - .5; }); return { t: t, b: b }; });
-        var got = 0, guard = 0;
-        while (got < g[2] && guard++ < 400) {
-          var moved = false;
-          pools.forEach(function (pl) { if (got >= g[2]) return; var q = pl.b.shift(); while (q && seenQ[q[0]]) q = pl.b.shift(); if (q) { seenQ[q[0]] = 1; qs.push({ q: q, t: pl.t, area: g[0] }); got++; moved = true; } });
-          if (!moved) break;
-        }
+    var share = N === 50 ? null : { 1: [10], 2: [5, 5], 3: [4, 3, 3], 4: [3, 3, 2, 2] }[areas.length];
+    if (!share) { share = areas.map(function () { return Math.floor(N / areas.length); }); for (var z = 0; z < N - Math.floor(N / areas.length) * areas.length; z++) share[z]++; }
+    box.innerHTML = '<p class="panel">Picking your questions…</p>';
+    var used = ints.filter(function (k) { return left.indexOf(k) < 0; }), files = {};
+    areas.forEach(function (a) { files[poolFor(a, p.ed, used)] = 1; });
+    Promise.all([skFile('exams')].concat(Object.keys(files).map(skFile))).then(function () {
+      X_ = SK.exams;
+      var qs = [], A = ans();
+      areas.forEach(function (a, ai) {
+        var J = SK[poolFor(a, p.ed, used)], rows = (J.a[a] || []).slice(), by = {};
+        rows.forEach(function (q, i) { (by[q[5]] = by[q[5]] || []).push([q, (A[q[0]] ? 100 : 0) + (N === 10 ? i / 4 : 0) + Math.random() * 12]); });   // new questions first; easier ones first in the quick check
+        var ts = Object.keys(by); ts.forEach(function (t) { by[t].sort(function (x, y) { return x[1] - y[1]; }); }); ts.sort(function (x, y) { return by[x][0][1] - by[y][0][1]; });
+        for (var r = 0, got = 0; got < share[ai] && r < 60; r++) ts.forEach(function (t) { var c = by[t][r]; if (c && got < share[ai]) { qs.push({ q: c[0], T: J.t[c[0][5]], area: a }); got++; } });
       });
-      var got = {}; qs.forEach(function (x) { got[x.area] = 1; });
+      if (!qs.length) throw 0;
       window.a2zSkillT0 = Date.now();
-      var h = '<div class="panel rq"><h2>Your ' + qs.length + ' questions <span class="skcount small muted">· 0 answered</span></h2><p class="small muted">From ' + esc(Object.keys(got).join(', ')) + ', the subjects that matter for what you picked.</p>';
+      var nt = notes(p, ints), below = ints.filter(function (k) { return p.ed !== 's' && !fits(k, p.ed); });
+      var h = '<div class="panel rqz">' + (nt.length ? '<p class="sknote">' + nt.map(esc).join(' ') + (below.length ? ' Until then, we’ll check you on subjects that ' + (p.ed === '10' ? 'Class 10' : 'Class 12') + ' pass exams use.' : '') + '</p>' : '') +
+        '<h2>Your ' + qs.length + ' questions <span class="skcount small muted">· 0 answered</span></h2><p class="small muted">' + esc(areas.join(', ')) + (p.ed === 's' ? ', from Class 5 to 9 topics.' : ', at ' + ({ '10': 'Class 10', '12': 'Class 12', g: 'graduate' })[p.ed] + ' level.') + ' Skip nothing: a guess is fine.</p>' +
+        (left.length ? '<p class="small muted">A quick check can’t cover ' + esc(left.map(function (k) { return INT[k][0]; }).join(' and ')) + ' as well. Take it again for that one, or pick the 50-question test.</p>' : '');
       qs.forEach(function (x, k) {
         var q = x.q;
-        h += '<article class="q" data-i="' + k + '"><p class="muted small">' + esc(x.area) + ' · ' + esc(R.tp[x.t][0]) + '</p><p><b>Q' + (k + 1) + '.</b> ' + txt(q[1]) + '</p><ol class="opts">' +
+        h += '<article class="q" data-i="' + k + '"><p class="muted small">' + esc(x.area) + ' · ' + esc(x.T[0]) + '</p><p><b>Q' + (k + 1) + '.</b> ' + txt(q[1]) + '</p><ol class="opts">' +
           q[2].map(function (o, j) { return '<li><button type="button" class="opt" data-j="' + j + '"><span class="k">' + 'ABCDE'[j] + '</span> ' + txt(o) + '</button></li>'; }).join('') + '</ol><div class="ans" hidden></div></article>';
       });
       h += '<div id="rqres"></div></div>'; box.innerHTML = h; box.scrollIntoView({ behavior: 'smooth' });
@@ -325,7 +316,7 @@
             art.querySelectorAll('.opt').forEach(function (bb, i) { bb.disabled = true; if (i === q[3]) bb.classList.add('right'); else if (i === j) bb.classList.add('wrong'); });
             var r = art.querySelector('.ans'); r.hidden = false; r.innerHTML = (ok ? '<b>Correct.</b> ' : '<b>Not quite.</b> Answer: ' + 'ABCDE'[q[3]] + '. ') + txt(q[4]);
             var A2 = ans(); A2[q[0]] = { pick: j, ok: ok, d: Date.now() }; saveAns(A2);
-            var o = res[x.area] = res[x.area] || { c: 0, n: 0, miss: [] }; o.n++; if (ok) o.c++; else o.miss.push(x.t);
+            var o = res[x.area] = res[x.area] || { c: 0, n: 0, miss: [] }; o.n++; if (ok) o.c++; else o.miss.push(x.T);
             ++done; var cc = box.querySelector('.skcount'); if (cc) cc.textContent = '· ' + done + ' of ' + qs.length + ' answered';
             if (done === qs.length) skillDone(res, p, ints, qs.length);
           });
@@ -333,22 +324,47 @@
       });
     }).catch(function () { box.innerHTML = '<p class="panel">Could not load questions. Check your connection and try again.</p>'; });
   }
+  /* An exam is matched only when every subject that carries 20% or more of its marks was tested, with enough questions for its size. */
+  function suggest(res, p, ints) {
+    var cand = X_.ex.filter(function (x) {
+      if (LVL[p.ed] < LVL[x.l] || (x.k === 'JEEM' && p.ed === 'g')) return false;
+      return x.w.every(function (w) { var o = res[w[0]]; return w[1] < 20 || (o && o.n >= Math.max(2, Math.round(w[1] / 15))); });
+    }).map(function (x) {
+      var cov = 0, sum = 0, c = 0, n = 0; x.w.forEach(function (w) { var o = res[w[0]]; if (o) { cov += w[1]; sum += w[1] * o.c / o.n; c += o.c; n += o.n; } });
+      return { x: x, fit: Math.round(sum / cov * 100), c: c, n: n, mine: ints.indexOf(x.i) >= 0 };
+    });
+    var mine = cand.filter(function (o) { return o.mine; }), any = ints[0] === 'unsure' || !mine.length;
+    // with equal scores, the exam nearest the student's own level comes first
+    return (any ? cand : mine).sort(function (a, b) { return b.fit - a.fit || LVL[b.x.l] - LVL[a.x.l]; }).slice(0, 3);
+  }
+  function exLine(x) { return '<li><a href="' + x.u + '"><b>' + esc(x.n) + '</b></a> <span class="small muted">· Needs: ' + esc(x.q) + '</span><br><span class="small">' + esc(x.d.join('. ')) + '</span>'; }
   function skillDone(res, p, ints, nq) {
     var mins = Math.max(1, Math.round((Date.now() - (window.a2zSkillT0 || Date.now())) / 60000)), tc = 0; Object.keys(res).forEach(function (k) { tc += res[k].c; });
     var areas = Object.keys(res).map(function (k) { return { a: k, p: pc(res[k].c, res[k].n), o: res[k] }; }).sort(function (x, y) { return x.p - y.p; });
-    var weak = areas[0], best = areas[areas.length - 1];
-    var P = {}; areas.forEach(function (x) { P[x.a] = x.p; }); var sug = suggest(P, p, ints);
-    var miss = []; areas.forEach(function (x) { x.o.miss.forEach(function (t) { if (miss.indexOf(t) < 0) miss.push(t); }); });
-    var h = '<div class="panel" style="margin-top:12px"><h2>Your result and what to do next</h2><p><b>' + tc + ' of ' + nq + ' correct</b> (' + pc(tc, nq) + '%) in about ' + mins + ' minute' + (mins > 1 ? 's' : '') + ' · ' + (Math.round(mins * 60 / nq)) + ' seconds a question on average.</p><ul class="clean rlist">' +
-      areas.slice().reverse().map(function (x) { return '<li><div class="rrow"><b>' + esc(x.a) + '</b> <span>' + x.o.c + ' / ' + x.o.n + '</span></div>' + bar(x.p) + '</li>'; }).join('') + '</ul>' +
-      '<h3 style="margin-top:14px">Study first</h3>' + (areas.length > 1 ? '<p><b>' + esc(weak.a) + '</b> needs the most work. Your strongest area is <b>' + esc(best.a) + '</b>.</p>' : '') +
-      (miss.length ? '<ul>' + miss.slice(0, 5).map(function (t) { var T = R.tp[t]; return '<li>' + esc(T[0]) + ': ' + (T[3] ? '<a href="' + esc(T[3]) + '">read the notes</a> · ' : '') + '<a href="' + esc(T[2]) + '">practise</a></li>'; }).join('') + '</ul>' : '<p>All correct. Take a full mock test to find harder gaps.</p>') +
-      (sug.length ? '<h3 style="margin-top:14px">Exams that suit your strengths</h3><p>You did best in <b>' + esc(best.a) + '</b>. These exams give a big share of marks to the subjects you scored well in:</p><ol>' +
-        sug.map(function (o) { var x = o.x; return '<li><a href="' + x[1] + '"><b>' + esc(x[0]) + '</b></a> · your match ' + o.fit + '%<br><span class="small muted">Marks: ' + x[4].map(function (w) { return (w[0] === best.a ? '<b>' + esc(w[0]) + ' ' + w[1] + '%</b>' : esc(w[0]) + ' ' + w[1] + '%'); }).join(' · ') + '</span></li>'; }).join('') +
-        '</ol><p class="small muted">Match = your score in each subject, weighted by how many marks that subject carries in the exam. Check eligibility (age, qualification) on each exam page.</p>'
-        : (p.ed === 's' ? '<h3 style="margin-top:14px">For your class</h3><p><a href="/school/">Class 6 to 12 lessons and practice</a> · <a href="/kids/">Class 1 to 5 games</a></p>' : '')) +
-      (nq < 50 ? '<p class="small muted">10 questions give a first idea. For a more accurate picture, take the detailed 50-question test.</p>' : '<p class="small muted">Your full report keeps getting sharper as you practise more.</p>') +
-      '<p style="margin-top:10px"><button type="button" class="btn" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Try again</button></p></div>';
+    var weak = areas[0], best = areas[areas.length - 1], level = weak.p === best.p, sug = p.ed === 's' ? [] : suggest(res, p, ints), low = pc(tc, nq) < 40;
+    var miss = [], seen = {}; areas.forEach(function (x) { x.o.miss.forEach(function (T) { if (!seen[T[0]]) { seen[T[0]] = 1; miss.push(T); } }); });
+    var named = {}; sug.forEach(function (o) { named[o.x.k] = 1; });
+    // when the match is not from the family they picked, the family they picked still comes first
+    var own = ints[0] === 'unsure' || !!ints.filter(function (k) { return !fits(k, p.ed); }).length || sug.some(function (o) { return o.mine; });
+    var opts = []; if (p.ed !== 's') ints.forEach(function (k) { var o = (OPT[k] || {})[p.ed]; if (!o) return; o.forEach(function (c) { if (!named[c] && opts.length < 4) { named[c] = 1; opts.push(X_.al[c] || X_.ex.filter(function (x) { return x.k === c; })[0]); } }); });
+    var below = ints.filter(function (k) { return p.ed !== 's' && !fits(k, p.ed); }), nt = notes(p, ints);
+    var h = '<div class="panel" style="margin-top:12px"><h2>Your result and what to do next</h2><p><b>' + tc + ' of ' + nq + ' correct</b> (' + pc(tc, nq) + '%) in about ' + mins + ' minute' + (mins > 1 ? 's' : '') + '.' + (low ? ' That is a normal place to start from.' : '') + '</p><ul class="clean rlist">' +
+      areas.slice().reverse().map(function (x) { return '<li><div class="rrow"><b>' + esc(x.a) + '</b> <span>' + x.o.c + ' / ' + x.o.n + '</span></div>' + bar(x.p) + '</li>'; }).join('') + '</ul>';
+    var oh = opts.length ? '<h3 style="margin-top:14px">' + (sug.length && own ? 'Also worth a look' : below.length ? 'What you can aim for' : 'Exams for what you picked') + '</h3><ul class="skex">' + opts.map(function (x) { return exLine(x) + '</li>'; }).join('') + '</ul>' : '';
+    if (nt.length) h += '<p class="sknote" style="margin-top:14px">' + nt.map(esc).join(' ') + '</p>';
+    if (sug.length) {
+      h += (own ? '' : oh) + '<h3 style="margin-top:14px">' + (!own ? 'These also fit your score' : below.length ? 'Until then, these fit you' : 'Exams to look at first') + '</h3><ol class="skex">' +
+        sug.map(function (o) { return exLine(o.x) + '<br><span class="small muted">' + (nq >= 50 ? 'Your match: ' + o.fit + '%. ' : 'You got ' + o.c + ' of ' + o.n + ' right in its subjects. ') + 'Marks: ' + o.x.w.map(function (w) { return esc(w[0]) + ' ' + w[1] + '%'; }).join(', ') + '</span></li>'; }).join('') + '</ol>';
+    } else if (p.ed !== 's' && !below.length) {
+      h += '<p class="small muted" style="margin-top:14px">We haven’t given you a match, because this check didn’t cover every big subject of these exams.' + (ints.indexOf('com') >= 0 && p.ed !== '10' ? ' Business Laws, a quarter of CA Foundation, is new to most students.' : '') + '</p>';
+    }
+    if (own || !sug.length) h += oh;
+    if (p.ed === 's') h += '<h3 style="margin-top:14px">For your class</h3><p><a href="/school/">Class 6 to 12 lessons and practice</a> · <a href="/olympiad/">Maths and Science olympiads</a> · <a href="/sainik-school-entrance-exam-aissee/">Sainik School entrance</a></p>';
+    else h += '<p style="margin-top:10px"><a class="btn" href="/eligibility-checker/?q=' + ({ '10': '10', '12': '12', g: 'grad' })[p.ed] + '">See every exam you’re eligible for</a></p>';
+    h += '<h3 style="margin-top:14px">Study first</h3>' + (areas.length > 1 && !level ? '<p><b>' + esc(weak.a) + '</b> needs the most work. Your strongest area is <b>' + esc(best.a) + '</b>.</p>' : '') +
+      (miss.length ? '<ul>' + miss.slice(0, 5).map(function (T) { return '<li>' + esc(T[0]) + ': ' + (T[1] ? '<a href="' + esc(T[1]) + '">read the notes</a> · ' : '') + '<a href="' + esc(T[2]) + '">practise' + (T[3] ? ' in ' + esc(T[3]) + ' questions' : '') + '</a></li>'; }).join('') + '</ul>' : '<p>All correct. Take a full mock test to find harder gaps.</p>') +
+      '<p class="small muted">' + (nq < 50 ? 'Ten questions give only a first idea. For a better picture, take the 50-question test.' : 'Match means your score in each subject, weighted by the marks that subject carries in the exam.') + ' Check your age on the exam page before you decide.</p>' +
+      '<p style="margin-top:10px"><button type="button" class="btn ghost" data-upd>See my full report</button> <button type="button" class="btn ghost" data-again>Try again</button></p></div>';
     var el = document.getElementById('rqres'); el.innerHTML = h; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.querySelector('[data-upd]').addEventListener('click', function () { window.a2zBusy = false; render(); window.scrollTo(0, 0); });
     el.querySelector('[data-again]').addEventListener('click', function () { skill(); });

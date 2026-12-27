@@ -12,9 +12,12 @@ Qualification levels: '10', '12', 'grad', 'pg'. Course tags a student can tick:
   iti   ITI or Act Apprenticeship        dip  3-year engineering diploma
   eng   engineering degree (BE/B.Tech)   bsc  B.Sc   bcom B.Com   llb LLB
   bed   B.Ed   deled D.El.Ed / TTC        mbbs MBBS   comp computer course (O Level etc.)
+  bds   BDS    nurs  B.Sc Nursing or GNM  fmg  foreign medical degree   bankjob  already works in a bank
+  caf   CA Foundation   cai CA Intermediate   cseet CSEET   cmaf CMA Foundation (passed)
 'req' is a list of alternatives: any one tag is enough. Empty means no special course.
 'rel' gives upper-age relaxation in years: obc, sc (SC/ST), pwd (PwBD, General). None for pwd
 means persons with disabilities are not eligible for the post; 0 means no relaxation stated.
+'dom': reason shown to a student from another state, when the notice asks for that state's domicile or language.
 'fy': True if final-year students may apply, False if the result must be out by the closing date.
 """
 
@@ -23,6 +26,8 @@ NONE = {'obc': 0, 'sc': 0, 'pwd': 0}
 
 SSC = ('SSC', 'https://ssc.gov.in')
 UPSCS = ('UPSC', 'https://upsc.gov.in')
+
+_KVS = ('KVS and NVS recruitment notification 01/2025', 'https://www.cbse.gov.in/cbsenew/documents/Detailed_Notification_KVS_NVS_2025_13112025.pdf')
 
 ROUTES = [
     # ---------------- SSC
@@ -153,6 +158,15 @@ ROUTES = [
          note='Not yet confirmed from the MPPSC notification: figures are from the State Service Exam 2026 notice as reported by coaching sites. Age is counted on 1 January of the exam year; uniformed posts such as DSP have an upper limit of 33. MP-domicile women and government employees also get 5 more years. Candidates from other states are treated as unreserved.'),
     dict(code='MPPC', label='MP Police Constable (Madhya Pradesh)', q='10', min=18, max=33, rel={'obc': 5, 'sc': 5, 'pwd': None}, tags=['state', 'police'], ok=False, st='Madhya Pradesh',
          note='Not yet confirmed from the ESB rule book.'),
+    # ---------------- Added 27 December 2026: exams that had a guide but were missing here
+    dict(code='SSCJE', label='SSC Junior Engineer (JE)', q='10', req=['dip', 'eng'], min=18, max=32, rel=STD, tags=['ssc', 'engg'], ok=False,
+         on='1 August 2026', note='Needs an engineering diploma or degree in civil, mechanical or electrical. The limit is 30 for most posts and 32 for some, as reported. SSC\'s site could not be opened, so this is not yet confirmed from the official notice.'),
+    dict(code='KVSNVS', label='KVS Primary Teacher (PRT)', q='12', req=['deled'], min=18, max=30, rel=STD, tags=['teach'], ok=True, fy=False,
+         on='4 December 2025', src=_KVS, note='Needs Class 12 with 50% and CTET Paper I, with the D.El.Ed or B.El.Ed already passed. Women get 10 more years. These are the rules of the 2025 recruitment.'),
+    dict(code='KVSNVS', label='KVS and NVS Trained Graduate Teacher (TGT)', q='grad', req=['bed'], min=18, max=35, rel=STD, tags=['teach'], ok=True, fy=False,
+         on='4 December 2025', src=_KVS, note='Needs a degree with 50% in the subject and, for most posts, CTET Paper II. Women get 10 more years. These are the rules of the 2025 recruitment.'),
+    dict(code='KVSNVS', label='KVS and NVS Post Graduate Teacher (PGT)', q='pg', req=['bed'], min=18, max=40, rel=STD, tags=['teach'], ok=True, fy=False,
+         on='4 December 2025', src=_KVS, note='Needs a master\'s degree with 50% in the subject and a B.Ed. Women get 10 more years. These are the rules of the 2025 recruitment.'),
 ]
 
 # State civil services exams from the December 2026 content release: not yet checked against each notification.
@@ -163,8 +177,8 @@ ROUTES += [dict(code=_k, label=_v[4].split(':')[0].rsplit(' (' + _v[2] + ')', 1)
 # Further-study routes (entrance exams): qualification and courses only. Ages where the exam sets one.
 STUDY = [
     dict(code='NEET', q='12', req=['pcb'], tags=['medical'], min=17, note='Class 12 (or appearing) with Physics, Chemistry and Biology, 50% in PCB for General. At least 17 by 31 December of the admission year.'),
-    dict(code='JEEM', q='12', req=['pcm'], tags=['engg'], note='Class 12 (or appearing) with Physics and Maths for B.E./B.Tech.'),
-    dict(code='JEEA', q='12', req=['pcm'], tags=['engg'], note='Only for the top 2,50,000 in JEE Main Paper 1.'),
+    dict(code='JEEM', q='12', qx='12', qw='JEE Main 2027 is only for students who passed Class 12 in 2025 or 2026, or take it in 2027', req=['pcm'], tags=['engg'], note='Passed Class 12 in 2025 or 2026, or taking it in 2027, with Physics and Maths for B.E./B.Tech.'),
+    dict(code='JEEA', q='12', qx='12', qw='JEE Advanced 2027 is only for students who first took Class 12 in 2026 or 2027', req=['pcm'], tags=['engg'], note='Only for the top 2,50,000 in JEE Main Paper 1, who first took Class 12 in 2026 or 2027.'),
     dict(code='CUET', q='12', tags=['univ'], note='Class 12 (or appearing) in any stream; each university sets its own rules.'),
     dict(code='CLAT', q='12', tags=['law'], note='Class 12 with 45% (40% for SC and ST), or appearing.'),
     dict(code='CAF', q='10', tags=['commerce'], note='Register after Class 10; you must pass Class 12 before the exam.'),
@@ -180,17 +194,33 @@ STUDY = [
     dict(code='NEETPG', q='grad', req=['mbbs'], tags=['medical'], note='An MBBS with internship completed by the cut-off date.'),
     dict(code='UGCNET', q='pg', tags=['teach', 'research'], note='A master\'s degree with 55% (50% for reserved categories). JRF has an upper age limit.'),
     dict(code='CSIRNET', q='pg', tags=['research'], note='An M.Sc or equivalent with 55% (50% for reserved categories); a four-year bachelor\'s with 75% qualifies for JRF and PhD only. JRF age limit is 30 (with relaxation).'),
+    dict(code='MAT', q='grad', tags=['mba'], note='A degree in any subject, or in the final year. No age limit.'),
+    dict(code='INICET', q='grad', req=['mbbs', 'bds'], tags=['medical'], fy=False, note='An MBBS (for MD and MS) or a BDS (for MDS), with the internship completed by the date in the prospectus.'),
+    dict(code='NEETMDS', q='grad', req=['bds'], tags=['medical'], fy=False, note='A BDS with the internship completed by the cut-off date, and dental council registration.'),
+    dict(code='FMGE', q='grad', req=['fmg'], tags=['medical'], fy=False, note='For Indian citizens and OCI holders with a medical degree from another country.'),
+    dict(code='NORCET', label='AIIMS NORCET (Nursing Officer)', q='12', req=['nurs'], tags=['medical'], min=18, max=30, fy=False, note='A job exam for registered nurses: B.Sc Nursing, or GNM with two years\' experience in a hospital of 50 beds or more. The age limit was 18 to 30 in NORCET-11, with relaxation as per AIIMS rules.'),
+    dict(code='CAINT', label='CA Intermediate (after CA Foundation)', q='12', req=['caf'], tags=['commerce'], fy=False, note='Pass CA Foundation, register for Intermediate, then complete eight months of study before the exam.'),
+    dict(code='CAINT', label='CA Intermediate (direct entry for graduates)', q='grad', tags=['commerce'], note='A commerce degree with 55%, or any other degree with 60%. Final-year students can register provisionally. Eight months of study before the exam.'),
+    dict(code='CAFIN', q='12', req=['cai'], tags=['commerce'], fy=False, note='Both groups of CA Intermediate, two years of practical training, and ICAI\'s Advanced ICITSS and online modules.'),
+    dict(code='CSEXE', q='12', req=['cseet'], tags=['commerce'], fy=False, note='Pass the CS Executive Entrance Test (CSEET). ICSI exempts some candidates from it, so check the list on icsi.edu.'),
+    dict(code='CMAINT', q='12', req=['cmaf'], tags=['commerce'], fy=False, note='Pass CMA Foundation. ICMAI also has direct entry routes, for example for graduates: check the conditions on icmai.in.'),
+    dict(code='JAIIB', q='12', req=['bankjob'], tags=['bank'], fy=False, note='For people already working in a bank or financial institution, who are ordinary members of IIBF. It is not a way to get a bank job.'),
+    dict(code='CAIIB', q='12', req=['bankjob'], tags=['bank'], fy=False, note='For bank staff who have passed JAIIB. It is not a way to get a bank job.'),
+    dict(code='IMO', q='5', qx='10', tags=['school'], note='For Classes 1 to 12, through a school that has registered with SOF. It is a competition, not an admission test.'),
+    dict(code='ISO', q='5', qx='10', tags=['school'], note='For Classes 1 to 12, through a school that has registered with SOF. It is a competition, not an admission test.'),
 ]
 
 INTERESTS = [('bank', 'Banking'), ('ssc', 'Central govt offices (SSC)'), ('rail', 'Railways'), ('police', 'Police and armed police'),
              ('defence', 'Army, Navy, Air Force'), ('state', 'My state government'), ('teach', 'Teaching'), ('upsc', 'Civil services (IAS, IPS)'),
              ('engg', 'Engineering'), ('medical', 'Medicine'), ('law', 'Law'), ('mba', 'Management (MBA)'), ('univ', 'College admission'),
-             ('research', 'Research and lecturer'), ('commerce', 'CA and accounts'), ('school', 'Sainik School')]
+             ('research', 'Research and lecturer'), ('commerce', 'CA, CS and CMA'), ('school', 'Sainik School and olympiads')]
 
 COURSES = [('pcm', '12th with Physics and Maths', '12'), ('pcb', '12th with Biology (PCB)', '12'), ('iti', 'ITI or apprenticeship', '10'),
            ('dip', 'Engineering diploma', '10'), ('eng', 'Engineering degree (B.E./B.Tech)', 'grad'), ('bsc', 'B.Sc', 'grad'),
            ('bcom', 'B.Com', 'grad'), ('llb', 'LLB (law degree)', 'grad'), ('mbbs', 'MBBS', 'grad'), ('bed', 'B.Ed', 'grad'),
-           ('deled', 'D.El.Ed, TTC or B.El.Ed', '12'), ('comp', 'Computer course (O Level or similar)', '10')]
+           ('deled', 'D.El.Ed, TTC or B.El.Ed', '12'), ('comp', 'Computer course (O Level or similar)', '10'),
+           ('caf', 'CA Foundation passed', '12'), ('cai', 'CA Intermediate passed (both groups)', '12'), ('cseet', 'CSEET passed', '12'), ('cmaf', 'CMA Foundation passed', '12'),
+           ('nurs', 'B.Sc Nursing or GNM', '12'), ('bds', 'BDS', 'grad'), ('fmg', 'Medical degree from another country', 'grad'), ('bankjob', 'I already work in a bank', '12')]
 
 # Teacher exams from the December 2026 gap release (rows kept in tools/teacher_exams.py)
 from teacher_exams import ROUTES as _TCH_ROUTES

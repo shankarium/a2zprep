@@ -160,12 +160,21 @@
   if(!forms.length)return;
   var idx=null,loading=null;
   function load(){if(idx)return Promise.resolve(idx);if(loading)return loading;
-    loading=fetch('/assets/search.json').then(function(r){return r.json()}).then(function(d){idx=d.map(function(x){x._t=x.t.toLowerCase();x._k=x.k.toLowerCase();x._s=(x.t+' '+x.a+' '+x.d+' '+x.k).toLowerCase();return x});return idx}).catch(function(){idx=[];return idx});return loading}
+    loading=fetch('/assets/search.json').then(function(r){return r.json()}).then(function(d){idx=d.map(function(x){x._t=x.t.toLowerCase();x._k=x.k.toLowerCase();x._n=x.n?'|'+x.n.toLowerCase()+'|':'';x._s=(x.t+' '+x.a+' '+x.d+' '+x.k+' '+(x.n||'')).toLowerCase();return x});return idx}).catch(function(){idx=[];return idx});return loading}
   var RANK={'Exam guide':0,'Syllabus & pattern':1,'Admit card & result':2,'Practice':3,'Study material':2,'Page':4};
-  function find(q){q=q.toLowerCase().replace(/[^a-z0-9 +]/g,' ').trim();if(!q)return[];var ws=q.split(/\s+/);
-    var out=[];idx.forEach(function(x){var sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(x._s.indexOf(w)<0)return;if(x._t.indexOf(w)>=0)sc+=3;if((' '+x._t).indexOf(' '+w)>=0)sc+=2;if(w.length>2&&x._k.indexOf(w)>=0)sc+=4}
-      out.push([sc-(RANK[x.k]||0)*0.5,x])});
-    out.sort(function(a,b){return b[0]-a[0]});return out.map(function(o){return o[1]})}
+  /* words that carry no meaning in a search, and Hindi words with their English ones */
+  var FILL=' a an the i am me my to for of in on is are do does did can could should will want need how what which who when where after before with without and or best good easy easiest top get become exam exams test tests take give please tell about be it want prepare preparation study pass passed ';
+  var HI={'नौकरी':'job','नौकरियां':'job','सरकारी':'govt','बैंक':'bank','रेलवे':'railway','शिक्षक':'teaching','टीचर':'teaching','पुलिस':'police','सेना':'defence','आर्मी':'defence','गणित':'maths','विज्ञान':'science','रीजनिंग':'reasoning','अंग्रेजी':'english','सिलेबस':'syllabus','पाठ्यक्रम':'syllabus','पात्रता':'eligibility','रिजल्ट':'result','परिणाम':'result','एडमिट':'admit','कार्ड':'card','प्रवेश':'admit','करंट':'current','अफेयर्स':'affairs','एसएससी':'ssc','यूपीएससी':'upsc','नीट':'neet','जेईई':'jee','सीटेट':'ctet','पीएससी':'psc','डॉक्टर':'neet','इंजीनियर':'jee','मॉक':'mock','नोट्स':'notes','कक्षा':'class','परीक्षा':'','परीक्षाएं':'','तैयारी':''};
+  function find(q){q=q.toLowerCase().trim();if(!q)return[];
+    var raw=q.replace(/[?!.,"'’]/g,' ').replace(/\s+/g,' ').trim(),out=[],seen={};
+    /* "Start here" rows answer a question typed in full, such as "what to do after 12th" (tools/search_help.py) */
+    idx.forEach(function(x){if(!x.h)return;if(!x._h)x._h=x.h.map(function(p){return new RegExp(p)});var b=-1;x._h.forEach(function(r,i){if(b<0&&r.test(raw))b=i});if(b>=0)out.push([200-(x.o||0),x])});
+    q=raw.split(' ').map(function(w){return HI[w]!==undefined?HI[w]:w}).join(' ').replace(/[^a-z0-9 +]/g,' ').trim();
+    var all=q?q.split(/\s+/):[],ws=all.filter(function(w){return FILL.indexOf(' '+w+' ')<0});if(!ws.length)ws=out.length?[]:all;var name=ws.join(' ');
+    function pass(min){idx.forEach(function(x){if(x.h||seen[x.u])return;var sc=0,hit=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(x._s.indexOf(w)<0)continue;hit++;if(x._t.indexOf(w)>=0)sc+=3;if((' '+x._t).indexOf(' '+w)>=0)sc+=2;if(w.length>2&&x._k.indexOf(w)>=0)sc+=4}
+      if(!hit||hit<min)return;if(x._n&&(x._n.indexOf('|'+q+'|')>=0||x._n.indexOf('|'+name+'|')>=0))sc+=30;seen[x.u]=1;out.push([sc-(RANK[x.k]||0)*0.5-(ws.length-hit)*20,x])})}
+    if(ws.length){pass(ws.length);if(!out.length&&ws.length>1)pass(Math.ceil(ws.length/2))}
+    out.sort(function(a,b){return b[0]-a[0]});var u={};return out.map(function(o){return o[1]}).filter(function(x){if(u[x.u])return false;u[x.u]=1;return true})}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   forms.forEach(function(f){
     var inp=f.querySelector('input'),ul=f.querySelector('.sres'),full=f.hasAttribute('data-full'),sel=-1,res=[];
@@ -173,7 +182,7 @@
     function draw(){var q=inp.value;res=find(q).slice(0,full?40:8);sel=-1;
       if(!q.trim()){ul.innerHTML='';close();return}
       ul.innerHTML=res.length?res.map(function(x,i){return '<li role="option" id="'+ul.id+'-'+i+'"><a href="'+x.u+'"><b>'+esc(x.t)+'</b><span>'+esc(x.k)+'</span></a></li>'}).join('')+(full?'':'<li class="sall"><a href="/search/?q='+encodeURIComponent(q)+'">See all results</a></li>')
-        :'<li class="snone">No match. Try an exam name, such as "CGL" or "NEET". Not on A2Z Prep yet? <a href="/request/#need='+encodeURIComponent(q)+'">Ask us to add it</a></li>';
+        :'<li class="snone">No match for that. <a href="/my-report/#skill-check"><b>Not sure what to prepare for? Help me choose</b></a> or try an exam name, such as "CGL" or "NEET". Not on A2Z Prep yet? <a href="/request/#need='+encodeURIComponent(q)+'">Ask us to add it</a></li>';
       ul.hidden=false;inp.setAttribute('aria-expanded','true')}
     function hi(){[].slice.call(ul.querySelectorAll('li[role=option]')).forEach(function(li,i){li.classList.toggle('on',i===sel);if(i===sel)inp.setAttribute('aria-activedescendant',li.id)})}
     inp.addEventListener('focus',function(){load().then(function(){if(inp.value)draw()})});

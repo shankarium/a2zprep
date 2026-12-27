@@ -446,11 +446,11 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Latest exams'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
+NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/ca-cs-cma/', 'CA, CS, CMA'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Latest exams'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
        ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
 
 # top menu look: an icon per item and three colour groups (1 exams and updates, 2 school, 3 prepare)
-NAV_ICON = {'/exams/': '💼', '/admission-exams/': '🎓', '/latest-jobs/': '🔔', '/exam-news/': '📅', '/current-affairs/': '📰', '/school/': '📘', '/kids/': '🎈',
+NAV_ICON = {'/exams/': '💼', '/admission-exams/': '🎓', '/ca-cs-cma/': '🧾', '/latest-jobs/': '🔔', '/exam-news/': '📅', '/current-affairs/': '📰', '/school/': '📘', '/kids/': '🎈',
             '/study-material/': '📖', '/practice/': '✏️', '/mock-tests/': '⏱️', '/previous-year-papers/': '📄', '/tools/': '🧰'}
 NAV_GROUP_OF = {'/school/': 2, '/kids/': 2, '/study-material/': 3, '/practice/': 3, '/mock-tests/': 3, '/previous-year-papers/': 3, '/tools/': 3}
 NAV_GROUP_START = {'/school/', '/study-material/'}
@@ -1528,6 +1528,44 @@ def home_highlight():
             f'<div class="hl-row">{"".join(cards)}</div></div></section>{js}')
 
 
+# "Choose your course": exam-name cards on the home page, each opening a list or a chooser (Shankar, 25 Dec 2026)
+COURSES = [
+    ('🧾', [('CA', '/ca/'), ('CS', '/cs-executive/'), ('CMA', '/cma-intermediate/')], 'Chartered, company and cost accountant courses'),
+    ('📝', [('SSC', '/ssc-exams/')], 'CGL, CHSL, MTS, GD, CPO'),
+    ('🚆', [('Railway', '/railway-exams/')], 'NTPC, Group D, ALP, JE'),
+    ('🏦', [('Bank, Insurance', '/bank-exams/')], 'SBI, IBPS, RBI, NABARD, LIC'),
+    ('🏛️', [('UPSC', '/civil-services-exams/')], 'IAS, IPS, ESE, CAPF'),
+    ('🗺️', [('State PSC', '/state-psc/'), ('State jobs', '/state-government-exams/')], 'Kerala, TN, UP, Bihar, MP and more; police and clerk'),
+    ('🧑‍🏫', [('Teaching', '/teaching-exams/')], 'CTET, state TETs, KVS, NVS, Kerala SET'),
+    ('🎖️', [('Defence', '/defence-exams/')], 'NDA, CDS, Agniveer, Navy, Air Force'),
+    ('🎓', [('NEET', '/neet/'), ('JEE', '/jee/'), ('CUET', '/cuet-ug/'), ('CLAT', '/clat/')], 'After Class 12', '/entrance-exams-after-12th/'),
+    ('📚', [('MBA', '/mba-entrance-exams/'), ('GATE', '/gate/'), ('NET', '/net-exams/'), ('Medical PG', '/medical-pg-exams/')], 'After graduation', '/entrance-exams-after-graduation/'),
+    ('🎒', [('Class 1–5', '/kids/'), ('Class 6–12', '/school/'), ('Olympiad', '/olympiad/'), ('Sainik School', '/sainik-school-entrance-exam-aissee/')], 'School lessons, games and tests'),
+    ('🧑‍🎓', [('B.Com, BBA', '/semester/bcom-bba/'), ('B.Tech', '/semester/btech/'), ('B.Sc', '/semester/bsc/')], 'College first-year notes'),
+]
+
+
+def course_grid():
+    out = ''
+    for c in COURSES:
+        ic, names, sub = c[0], c[1], c[2]
+        more = f' · <a href="{c[3]}">all exams →</a>' if len(c) > 3 else ''
+        if len(names) == 1 and not more:
+            out += f'<a class="tcard crd" href="{names[0][1]}"><b><span aria-hidden="true">{ic}</span> {e(names[0][0])}</b><span>{e(sub)}</span></a>'
+        else:
+            nm = ' · '.join(f'<a href="{u}">{e(n)}</a>' for n, u in names)
+            out += f'<div class="tcard crd"><b><span aria-hidden="true">{ic}</span> {nm}</b><span>{e(sub)}{more}</span></div>'
+    return (f'<div class="crs" aria-label="Choose your course"><div class="tgrid crgrid">{out}</div>'
+            '<p class="gmore"><a href="/exams/">All govt exams →</a> <a href="/admission-exams/">All entrance exams →</a> <a href="/eligibility-checker/">Which exams am I eligible for? →</a></p></div>')
+
+
+import choosers as CHO   # chooser pages for names that cover more than one exam (tools/choosers.py)
+CHOOSER_NAMES = CHO.names()
+
+
+def build_choosers(): CHO.build(globals())
+
+
 def build_home():
     _cad = sorted(d['date'] for d in json.load(open(os.path.join(ROOT, 'tools', 'current_affairs.json'), encoding='utf-8'))['days'])[-1]
     CA_LATEST, CA_LATEST_D = f'/current-affairs/{_cad}/', _dnice(_cad)
@@ -1574,7 +1612,7 @@ def build_home():
         elif k in SLUG: nm_, sl = SHORT[k], SLUG[k]
         else: return ''
         up = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == k and (u.get('end') or u['d']) >= TODAY_ISO), None)
-        when = f'<span class="gt-when">Next: {e(shortwhen(up["when"]))}</span>' if up else '<span class="gt-when">Guide, syllabus, eligibility</span>'
+        when = ''.join(f'<span class="gt-when{" gt-nx" if n else ""}">{e(x)}</span>' for n, x in enumerate(when_lines(k)))
         acts = []
         if mock_for(k, up['event'] if up else ''): acts.append(f'<a href="{MOCK_OF[k]}">Mock test</a>')
         if k in SLUG and qcount(k): acts.append(f'<a href="{prac_url(k)}">Practice</a>')
@@ -1585,7 +1623,7 @@ def build_home():
     for _k in SLUG:
         _up = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == _k and (u.get('end') or u['d']) >= TODAY_ISO), None)
         _mk = mock_for(_k, _up['event'] if _up else '')
-        _hx[SLUG[_k]] = {'n': SHORT[_k], 'u': f'/{SLUG[_k]}/', 'w': shortwhen(_up['when']) if _up else '', 'd': _up['d'] if _up else '', 'e': _up['event'] if _up else '',
+        _hx[SLUG[_k]] = {'n': SHORT[_k], 'u': f'/{SLUG[_k]}/', 'w': ' · '.join(when_lines(_k)), 'd': next((u['d'] for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == _k and WHEN.is_exam(u) and u['d'] > TODAY_ISO), ''), 'e': _up['event'] if _up else '',
                          'm': _mk or '', 'p': prac_url(_k) if qcount(_k) else '', 'b': BOOKS.get(_k, '')}
     _code2slug = {k: SLUG[k] for k in SLUG}
     MYEX_JS = ('<script>(function(){var X=' + json.dumps(_hx, ensure_ascii=False).replace('<', '\\u003c') + ',C=' + json.dumps(_code2slug) + ';'
@@ -1593,10 +1631,10 @@ def build_home():
       'var s=null,th=g("a2z-thist")||{},best=0;Object.keys(th).forEach(function(c){var h=th[c];Object.keys(h).forEach(function(t){var l=h[t];if(l.length&&l[l.length-1][0]>best&&C[c]){best=l[l.length-1][0];s=C[c]}})});'
       'if(!s){(g("a2z-recent")||[]).some(function(r){var m=(r.p||"").split("/")[1];if(X[m]){s=m;return true}})}'
       'var x=s&&X[s],box=document.getElementById("myex");if(!x||!box)return;'
-      'var n="",q="";if(x.d){var p=x.d.split("-"),t=new Date();t.setHours(0,0,0,0);var dd=Math.round((new Date(+p[0],p[1]-1,+p[2])-t)/864e5);n=dd>1?"in "+dd+" days":dd===1?"tomorrow":dd===0?"today":"under way"}'
+      'var n="",q="";if(x.d){var p=x.d.split("-"),t=new Date();t.setHours(0,0,0,0);var dd=Math.round((new Date(+p[0],p[1]-1,+p[2])-t)/864e5);n=dd>1?"in "+dd+" days":dd===1?"tomorrow":dd===0?"today":""}'
       'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
       'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
-      'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.d?\'<p class="mx-w">Next: \'+esc(x.w)+" <b>("+n+")</b></p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
+      'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.w?\'<p class="mx-w">\'+esc(x.w)+(n?" <b>(exam "+n+")</b>":"")+"</p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
     _pm = [k for k in ['NTPC', 'CGL', 'IBPSCL', 'GD', 'KLDEG', 'CHSL', 'GRPD', 'UPPC', 'CTET', 'BPSC', 'SBICL', 'NDA'] if k in MOCK_OF][:10]
     POP_MOCKS = ''.join(f'<a class="sbar-i" href="{MOCK_OF[k]}"><b>{SHORT[k]}</b><span>Free full mock · timed</span></a>' for k in _pm)
     goals = [
@@ -1616,9 +1654,10 @@ def build_home():
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
 <p class="eyebrow">India's free competitive exam preparation platform · Class 1 to your first job</p>
 <h1>What are you <em>preparing for</em>?</h1>
-<p class="hsub">Pick one and we'll show you where to start.</p>
-<nav class="gbtns" aria-label="Choose your goal">{gbtns}</nav>
-<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Search exams</label><input id="home-q" name="q" type="search" placeholder="Or search: SSC CGL, NEET, Kerala PSC, Class 10 Maths…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
+<p class="hsub">Type your exam, or tap a course below.</p>
+<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
+<a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Tell us what you’ve studied, try 10 questions, and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a>
+{course_grid()}
 </div></section>
 <section class="popsec"><div class="wrap"><h2 class="sech">Most popular exams</h2>{tiles(['CGL', 'NTPC', 'GRPD', 'GD', 'CHSL', 'IBPSPO', 'IBPSCL', 'SBIPO', 'UPSC', 'NEET', 'JEEM', 'CUET', 'CTET', 'UPPC', 'KLDEG', 'BPSC'])}<p class="gmore"><a href="/exams/">All 90+ exams →</a> <a href="/state-psc/">State PSC exams →</a> <a href="/upcoming-exams/">Exam calendar →</a></p></div></section>
 <section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
@@ -1629,7 +1668,6 @@ def build_home():
 <a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
 {WEEK_CARDS}</div></div></section>{MYEX_JS}
 {home_highlight()}
-<section class="gsec"><div class="wrap" id="gwrap">{gpanels}</div></section>
 
 
 <section id="resume" class="resume-sec" hidden></section>
@@ -3355,11 +3393,18 @@ def build_levels():
 from finder_rules import ROUTES as FR_ROUTES, STUDY as FR_STUDY, INTERESTS as FR_INT, COURSES as FR_COURSES
 FR_ROUTES += FIN.ROUTES
 FINDER = '/eligibility-checker/'
+FINDER_V = _hl.md5(open(os.path.join(TOOLS, 'finder.js'), 'rb').read()).hexdigest()[:8]
 
 
-def _next_date(code):
-    ups = sorted([u for u in UPC_ALL if u['code'] == code and u.get('end', u['d']) >= TODAY_ISO], key=lambda u: u['d'])
-    return f"{ups[0]['event']}: {ups[0]['when']}" if ups else ''
+def _finder_next(k):
+    """Exam date and next step for a finder card. The application window has its own label there, so it is left out here."""
+    return '. '.join(x for x in WHEN.lines(globals(), k) if not re.match(r'Appl|Next|Registration|IIBF|No exam', x))
+
+
+import exam_when as WHEN   # what each date on a card is, and whether applications are open (tools/exam_when.py)
+
+
+def when_lines(k): return WHEN.lines(globals(), k)
 
 
 def finder_json():
@@ -3368,13 +3413,13 @@ def finder_json():
         k = r['code']
         rows.append(dict(k=k, n=r['label'], q=r['q'], req=r.get('req', []), min=r['min'], max=r['max'], rel=r['rel'], st=r.get('st', ''), open=r.get('open', False),
                          t=r['tags'], ok=r['ok'], src=list(r.get('src') or []), note=r['note'], fy=r.get('fy', False), on=r.get('on', ''), lang=r.get('lang', False),
-                         pay=pay_range(k, r.get('posts')), u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''), nx=_next_date(k), job=1))
+                         pay=pay_range(k, r.get('posts')), u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''), nx=_finder_next(k), ap=WHEN.apply(globals(), k), job=1, **({'dom': r['dom']} if 'dom' in r else {})))
     for r in FR_STUDY:
         k = r['code']
-        rows.append(dict(k=k, n=SHORT[k], q=r['q'], req=r.get('req', []), min=r.get('min', 0), max=r.get('max'),
+        rows.append(dict(k=k, n=r.get('label', SHORT[k]), q=r['q'], req=r.get('req', []), min=r.get('min', 0), max=r.get('max'),
                          rel={'obc': 0, 'sc': 0, 'pwd': 0}, st='', open=False, t=r['tags'], ok='bulletin', src=[f"{ENT[k]['site']} (official site)", ENT[k]['site_url']],
-                         note=r['note'], fy=k not in ('NEETPG', 'AISSEE'), on='', lang=False, pay='', u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''),
-                         nx=_next_date(k), job=0, fw=ENT[k].get('forwhat', ''), **({'qx': r['qx']} if 'qx' in r else {})))
+                         note=r['note'], fy=r.get('fy', k not in ('NEETPG', 'AISSEE')), on='', lang=False, pay='', u=f'/{SLUG[k]}/', p=prac_url(k), m=MOCK_OF.get(k, ''), b=BOOKS.get(k, ''),
+                         nx=_finder_next(k), ap=WHEN.apply(globals(), k), job=0, fw=ENT[k].get('forwhat', ''), **{f: r[f] for f in ('qx', 'qw') if f in r}))
     return json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -3398,10 +3443,10 @@ def finder():
 </div><p class="small muted" id="xf-exact" aria-live="polite"></p></fieldset>
 <fieldset><legend>3. What interests you (optional)</legend><div class="cks">{ints}</div></fieldset>
 </form>
-<div id="xf-out" aria-live="polite"><p class="fsum">Choose your highest qualification to see the exams you can apply for.</p></div>
+<div id="xf-out" aria-live="polite"><p class="fsum">Choose your highest qualification to see the exams you’re eligible for.</p></div>
 <p class="muted small" style="margin-top:12px">Rules for {nv} job exams are checked against the exam body's own notification, which each card links to. Cards marked "not yet confirmed" use the site's earlier figures: check the official notice before you apply. Age is counted on each exam's own cut-off date, and rules change a little every year. Entrance exams are shown with their main conditions only; their information bulletin has the full rules.</p>
 <script type="application/json" id="xf-data" data-stp="{e(json.dumps({st: "/state-government-exams/" + re.sub(r"[^a-z0-9]+", "-", st.lower()).strip("-") + "/" for st in sorted(set(STATE_OF.values()))}))}">{finder_json()}</script>
-<script src="/assets/finder.js" defer></script>
+<script src="/assets/finder.js?v={FINDER_V}" defer></script>
 </div>'''
 
 
@@ -3419,7 +3464,7 @@ def build_finder():
            'description': 'Free tool for Indian students: enter your qualification, age, category, state and interests to see the government job exams and entrance exams you can apply for.'}
     links = ''.join(f'<a class="chip" href="/{s}/">Jobs after {n}</a>' for (s, _), n in zip(LEVELS.values(), ['10th', '12th', 'graduation'])) + f'<a class="chip" href="{ENT_HUB}">Entrance exams after 12th</a><a class="chip" href="/latest-jobs/">Latest jobs</a>'
     body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Career &amp; exam finder</p><h1>Which Government Exams Can I Apply For? Find Yours</h1>
-<p class="lead">Tell us what you have studied, your age, category, state and interests. We show every government job and entrance exam on A2Z Prep that you can apply for, why the others don't fit yet, and the next date for each, with free notes, practice and mock tests.</p>
+<p class="lead">Tell us what you have studied, your age, category, state and interests. We show every government job and entrance exam on A2Z Prep that you're eligible for, whether it is taking applications now, why the others don't fit yet, and the next date for each, with free notes, practice and mock tests.</p>
 <p class="updated">Last updated {UPDATED}</p></div>{finder()}<div class="chips">{links}</div>{faq_html}</div></section>'''
     desc = 'Free career and exam finder for Indian students: enter your qualification, age, category, state and interests to see which SSC, Railway, Bank, UPSC, defence, teaching, state and entrance exams you can apply for.'
     write(FINDER, page(FINDER, 'Career & Exam Finder: Which Govt Exams Can I Apply For? | A2Z Prep', desc, body,
@@ -3870,6 +3915,23 @@ def build_search():
     for pth, (t, dsc) in SEARCH_IDX.items():
         seg = pth.strip('/').split('/')[0]
         rows.append({'t': t, 'u': pth, 'k': search_kind(pth), 'd': dsc[:140], 'a': alias.get(seg, '')})
+        if pth in CHOOSER_NAMES: rows[-1]['n'] = CHOOSER_NAMES[pth]
+    # short names a student may type, so the right course page comes first (25 Dec 2026)
+    hits = {'/cs-executive/': ('CS Executive', 'cs|company secretary|cs course'), '/cma-intermediate/': ('CMA Intermediate', 'cma|cost accountant|cma course|icwa'),
+            '/ssc-exams/': ('SSC exams', 'ssc|ssc exams'), '/railway-exams/': ('Railway exams', 'railway|railways|rrb exams'), '/bank-exams/': ('Bank exams', 'bank|bank exams|banking|insurance'),
+            '/upsc-civil-services/': ('UPSC Civil Services', 'upsc|ias|ips'), '/state-psc/': ('State PSC exams', 'psc|state psc'), '/state-government-exams/': ('State government exams', 'state jobs|state govt jobs'),
+            '/teaching-exams/': ('Teaching exams', 'teaching|teacher|tet'), '/defence-exams/': ('Defence exams', 'defence|army|navy|air force'),
+            '/kids/': ('Class 1 to 5', 'class 1|class 2|class 3|class 4|class 5|kids|class 1 to 5'), '/school/': ('Class 6 to 12', 'school|class 6 to 12'),
+            '/semester/bcom-bba/': ('B.Com and BBA notes', 'bcom|b com|bba|b com notes'), '/semester/btech/': ('B.Tech first-year notes', 'btech|b tech|engineering notes'),
+            '/semester/bsc/': ('B.Sc first-year notes', 'bsc|b sc'), '/semester/': ('College semester notes', 'college|semester|degree notes')}
+    for c in range(6, 13):
+        hits[f'/school/class-{c}/'] = (f'Class {c}', f'class {c}|{c}th|class {c} notes')
+    byu = {r['u']: r for r in rows}
+    for u, (t, n) in hits.items():
+        if u in byu: byu[u]['n'] = (byu[u].get('n', '') + '|' + n).strip('|')
+        elif os.path.exists(os.path.join(ROOT, u.strip('/'), 'index.html')): rows.append({'t': t, 'u': u, 'k': 'Page', 'd': t, 'a': '', 'n': n})
+    import search_help   # answers for a question typed in full: 'what to do after 12th'
+    rows += search_help.rows(lambda u: u.split('?')[0].split('#')[0] == '/my-report/' or u.split('?')[0].split('#')[0] in SEARCH_IDX or os.path.exists(os.path.join(ROOT, u.split('?')[0].split('#')[0].strip('/'), 'index.html')))
     open(os.path.join(ROOT, 'assets', 'search.json'), 'w', encoding='utf-8').write(json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
     body = '''<section><div class="wrap stack" style="max-width:820px"><div><h1>Search</h1><p class="lead">Search every exam guide, syllabus, admit card and result page, practice topic and study book on A2Z Prep.</p></div>
 <form class="bigsearch" role="search" data-search data-full><label class="vh" for="ps-q">Search</label><input id="ps-q" name="q" type="search" placeholder="Try: NEET syllabus, SSC CGL salary, CLAT result" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ps-list" aria-autocomplete="list"><ul class="sres static" id="ps-list" role="listbox"></ul></form></div></section>'''
@@ -6805,7 +6867,7 @@ def build_meta():
 
 if __name__ == '__main__':
     import time as _time; _T0 = _time.time() - 1
-    build_home(); build_categories(); build_upcoming(); build_updates(); build_help(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_psu_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior(); build_extra()
+    build_home(); build_categories(); build_upcoming(); build_updates(); build_help(); build_news(); build_exams_index(); build_guides(); build_syllabus(); build_practice(); build_levels(); build_finder(); build_states(); build_psc_hub(); build_psu_hub(); build_entrance(); build_about(); build_reader(); build_tools(); build_planner(); build_mocks(); build_short_tests(); build_topics(); build_myprep(); build_score(); build_daily(); build_challenges(); build_request(); build_latest(); build_cutoffs(); build_model_papers(); build_pyq(); build_pyq_exams(); build_exam_week(); build_events(); build_hindi(); build_malayalam(); build_ca(); build_analysis(); build_choosers(); build_search(); build_login(); build_admin(); build_app_pages(); build_kids(); build_school(); build_board(); build_kerala(); build_papers(); build_senior(); build_extra()
     import caf_written; caf_written.build(globals())
     MW.build(globals())
     import report_build; report_build.build(globals()); import smart_build; smart_build.build(globals()); import vz_build; vz_build.build(globals())
