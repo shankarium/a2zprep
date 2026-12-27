@@ -1564,7 +1564,9 @@ COURSES = [
 # Front page, 27 Dec 2026. Popular: the eight exams with the most applicants in the latest published counts, plus UPSC and a bank exam from the earlier popular list.
 HOME_POP = ['CGL', 'GRPD', 'NTPC', 'JEEM', 'NEET', 'UPSC', 'GD', 'IBPSCL', 'CTET', 'UPPC']
 # The exams with the most different questions on the site (exam_total), after CA, which has its own wide tile with its three levels.
-HOME_RICH = ['CUET', 'UGCNET', 'MPPSC', 'CDS']
+# Each has at least 7.5 lakh applicants in its latest cycle (2026) and one of the site's largest question banks; the numbers are in the notes of 27 December 2026
+HOME_RICH = ['CUET', 'CHSL', 'SBICL', 'UPTGT', 'ALP', 'UGCNET']
+HOME_NAME = {'UPTGT': 'UP TGT'}
 
 
 def exam_total(k):
@@ -1665,7 +1667,7 @@ def build_home():
         what = '12th-level exam' if k == 'NTPC' and 'Undergraduate' in u['event'] else re.sub(r' exam$', '', WHEN._stage(u['event'])) if lead else ''
         t = f"{what} {'from ' if u.get('end') else ''}{d.day} {d:%b}" + (' (as reported)' if u['st'] == 'tentative' else '')
         return f'<small class="xd" data-ed="{u["d"]}">{e(t.strip())}</small>'
-    def xt(k): return f'<a class="tcard crd xt" href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b><span>{exam_total(k):,} questions</span>{soon(k)}</a>'
+    def xt(k): return f'<a class="tcard crd xt" href="/{SLUG[k]}/"><b>{e(HOME_NAME.get(k, SHORT[k]))}</b><span>{exam_total(k):,} questions</span>{soon(k)}</a>'
     pop10, rich4 = ''.join(map(xt, HOME_POP)), ''.join(map(xt, HOME_RICH))
     import glob as _gl
     ca_pages = len(_gl.glob(os.path.join(ROOT, 'study', 'ca-*', '**', 'index.html'), recursive=True))
