@@ -446,14 +446,20 @@ RELAX = 'OBC +3 years, SC/ST +5 years, PwBD +10 years (more for reserved PwBD), 
 
 
 # ---------------------------------------------------------------- page shell
-NAV = [('/exams/', 'Govt exams'), ('/admission-exams/', 'Entrance exams'), ('/ca-cs-cma/', 'CA, CS, CMA'), ('/latest-jobs/', 'Latest jobs'), ('/exam-news/', 'Latest exams'), ('/current-affairs/', 'Current affairs'), ('/school/', 'Class 6–12'), ('/kids/', 'Class 1–5'),
-       ('/study-material/', 'Free study material'), ('/practice/', 'Practice'), ('/mock-tests/', 'Mock tests'), ('/previous-year-papers/', 'Previous papers'), ('/tools/', 'Free tools')]
+# Top menu (27 Dec 2026): four buttons, the steps every student takes for any exam, and "More" with everything else, on every page.
+NAV_TOP = [('/all-exams/', 'All exams', '🎯'), ('/study-material/', 'Notes', '📖'), ('/practice/', 'Practice', '✏️'), ('/mock-tests/', 'Mock tests', '⏱️')]
+NAV_MORE = [('/exams/', 'Govt exams', '💼'), ('/admission-exams/', 'Entrance exams', '🎓'), ('/ca-cs-cma/', 'CA, CS, CMA', '🧾'), ('/school/', 'Class 6–12', '📘'), ('/kids/', 'Class 1–5', '🎈'), ('/semester/', 'College notes', '🏫'),
+            ('/latest-jobs/', 'Latest jobs', '🔔'), ('/exam-news/', 'Latest exams', '📅'), ('/current-affairs/', 'Current affairs', '📰'), ('/daily-quiz/', 'Daily quiz', '🧠'),
+            ('/previous-year-papers/', 'Previous papers', '📄'), ('/tools/', 'Free tools', '🧰')]
 
-# top menu look: an icon per item and three colour groups (1 exams and updates, 2 school, 3 prepare)
-NAV_ICON = {'/exams/': '💼', '/admission-exams/': '🎓', '/ca-cs-cma/': '🧾', '/latest-jobs/': '🔔', '/exam-news/': '📅', '/current-affairs/': '📰', '/school/': '📘', '/kids/': '🎈',
-            '/study-material/': '📖', '/practice/': '✏️', '/mock-tests/': '⏱️', '/previous-year-papers/': '📄', '/tools/': '🧰'}
-NAV_GROUP_OF = {'/school/': 2, '/kids/': 2, '/study-material/': 3, '/practice/': 3, '/mock-tests/': 3, '/previous-year-papers/': 3, '/tools/': 3}
-NAV_GROUP_START = {'/school/', '/study-material/'}
+
+def nav_html(nav):
+    """nav = the menu page the current page belongs to. It is marked in the row, or inside More with the More button lit."""
+    def a(p, n, ic): return f'<a href="{p}"{" aria-current=page" if p == nav else ""}><span class="ni" aria-hidden="true">{ic}</span>{e(n)}</a>'
+    on = any(p == nav for p, _, _ in NAV_MORE)
+    return (''.join(a(*x) for x in NAV_TOP)
+            + f'<details class="nmore{" on" if on else ""}"><summary><span class="ni" aria-hidden="true">☰</span><span>More</span></summary><div class="nmp">{"".join(a(*x) for x in NAV_MORE)}</div></details>')
+
 
 ADM = '/admission-exams/'
 # breadcrumb trails use the same names as the top menu; the exam calendar sits under Latest exams
@@ -469,7 +475,7 @@ def crumb_names(crumbs):
     return out
 
 
-NAV_ALIAS = {'/eligibility-checker/': '/tools/', '/upcoming-exams/': '/exam-news/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
+NAV_ALIAS = {'/ca-foundation/': '/ca-cs-cma/', '/eligibility-checker/': '/tools/', '/upcoming-exams/': '/exam-news/', ENT_HUB: ADM, ENT_HUB_PG: ADM}
 
 
 SEARCH_IDX = {}
@@ -687,6 +693,8 @@ def hreflang(path):
 # Hindi wording for the header, menu, breadcrumbs, request strip and footer on Hindi pages (the page body is written in Hindi by its own builder).
 HI_CHROME = [
     ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
+    ('>All exams</a>', '>सभी परीक्षाएँ</a>'), ('>Notes</a>', '>नोट्स</a>'), ('>Mock tests</a>', '>मॉक टेस्ट</a>'), ('<span>More</span></summary>', '<span>और</span></summary>'),
+    ('>Entrance exams</a>', '>प्रवेश परीक्षा</a>'), ('>College notes</a>', '>कॉलेज नोट्स</a>'), ('>Daily quiz</a>', '>डेली क्विज़</a>'),
     ('>Job exams</a>', '>नौकरी परीक्षा</a>'),
     ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>', '<span class="nlg">प्रवेश परीक्षा</span><span class="nsm">प्रवेश</span>'),
     ('>Latest jobs</a>', '>लेटेस्ट जॉब्स</a>'), ('>Latest exams</a>', '>लेटेस्ट परीक्षाएँ</a>'),
@@ -819,7 +827,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (p, n) in enumerate(crumbs)]})
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     nav = NAV_ALIAS.get(nav, nav)
-    navh = ''.join(f'<a href="{p}" class="ng{NAV_GROUP_OF.get(p, 1)}{" ngs" if p in NAV_GROUP_START else ""}"{" aria-current=page" if p == nav else ""}><span class="ni" aria-hidden="true">{NAV_ICON.get(p, "")}</span>' + ('<span class="nlg">Entrance</span><span class="nsm">Entrance</span>' if n == 'Entrance exams' else '<span class="nlg">Mock tests</span><span class="nsm">Mock tests</span>' if n == 'Mock tests' else e(n)) + '</a>' for p, n in NAV)
+    navh = nav_html(nav)
     crumbh = ''
     if crumbs:
         items = ''.join(f'<li><a href="{p}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
@@ -852,7 +860,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
 <a class="logo" href="/" aria-label="A2Z Prep home"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
-<nav class="main" aria-label="Main">{navh}</nav>
+<nav class="main nav5" aria-label="Main">{navh}</nav>
 <form class="hsearch" role="search" action="/search/" data-search><label class="vh" for="hs-q">Search A2Z Prep</label><input id="hs-q" name="q" type="search" placeholder="Search exams, syllabus, results…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list"><ul class="sres" id="hs-list" role="listbox" hidden></ul></form>
 {lang_switch(path)}{ACCT}</div></header>
 {crumbh}
@@ -1535,7 +1543,7 @@ COURSES = [
     ('🚆', [('Railway', '/railway-exams/')], 'NTPC, Group D, ALP, JE'),
     ('🏦', [('Bank, Insurance', '/bank-exams/')], 'SBI, IBPS, RBI, NABARD, LIC'),
     ('🏛️', [('UPSC', '/civil-services-exams/')], 'IAS, IPS, ESE, CAPF'),
-    ('🗺️', [('State PSC', '/state-psc/'), ('State jobs', '/state-government-exams/')], 'Kerala, TN, UP, Bihar, MP and more; police and clerk'),
+    ('🗺️', [('State PSC', '/state-psc/'), ('State jobs', '/state-government-exams/'), ('State PSU', '/state-psu-exams/')], 'Kerala, TN, UP, Bihar, MP and more; police, clerk and power companies'),
     ('🧑‍🏫', [('Teaching', '/teaching-exams/')], 'CTET, state TETs, KVS, NVS, Kerala SET'),
     ('🎖️', [('Defence', '/defence-exams/')], 'NDA, CDS, Agniveer, Navy, Air Force'),
     ('🎓', [('NEET', '/neet/'), ('JEE', '/jee/'), ('CUET', '/cuet-ug/'), ('CLAT', '/clat/')], 'After Class 12', '/entrance-exams-after-12th/'),
@@ -1543,6 +1551,12 @@ COURSES = [
     ('🎒', [('Class 1–5', '/kids/'), ('Class 6–12', '/school/'), ('Olympiad', '/olympiad/'), ('Sainik School', '/sainik-school-entrance-exam-aissee/')], 'School lessons, games and tests'),
     ('🧑‍🎓', [('B.Com, BBA', '/semester/bcom-bba/'), ('B.Tech', '/semester/btech/'), ('B.Sc', '/semester/bsc/')], 'College first-year notes'),
 ]
+
+
+# the six choices on the front page: each opens a list that already exists
+HOME_SIX = [('/school/', '🎒', 'School', 'Class 1 to 12'), (ENT_HUB, '🎓', 'After 12th', 'NEET, JEE, CUET, CLAT'),
+            ('/exams/', '💼', 'Government jobs', 'SSC, Railway, Bank, UPSC, Police'), (ENT_HUB_PG, '📚', 'After graduation', 'MBA, GATE, NET, Medical PG'),
+            ('/ca-cs-cma/', '🧾', 'CA, CS, CMA', 'Foundation to Final'), ('/semester/', '🏫', 'College notes', 'B.Com, BBA, B.Tech, B.Sc')]
 
 
 def course_grid():
@@ -1576,37 +1590,6 @@ def build_home():
     WEEK_CARDS = ''.join(f'<a class="tcard tw" href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d, till in _wk if TODAY_ISO <= till)
     nm = sum(all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']) for m in MOCKS)
     nent = len(ENT_ORDER) + len(PG_ORDER) + len(SCH_ORDER)
-    def chips(items):
-        return ''.join(f'<a href="{u}">{e(t)}</a>' for t, u in items)
-    ent_chips = chips([(ENT[k]['short'], f'/{ENT[k]["slug"]}/') for k in ['NEET', 'JEEM', 'CUET', 'CLAT', 'CAT', 'GATE'] if k in ENT])
-    job_chips = chips([(lab, f'/{CAT[c][0]}/') for c, lab in [('SSC', 'SSC'), ('Banking', 'Banks'), ('Railways', 'Railways'), ('Defence', 'Defence'),
-                                                              ('Civil', 'UPSC'), ('Teaching', 'Teaching'), ('State', 'State jobs')]])
-    kid_chips = chips([(f'Class {c}', '/kids/') for c in range(1, 6)])
-    tools = [('/mock-tests/', 'Mock tests', f'{nm} timed tests'), ('/daily-quiz/', 'Daily quiz', '10 new questions a day'),
-             ('/practice/', 'Practice', f'{indian(distinct_q())} solved questions'), ('/my-report/', 'My report', 'Your strong and weak topics'), ('/study-material/', 'Study material', 'Free notes, read online'),
-             ('/eligibility-checker/', 'Career & exam finder', 'Which exams can I apply for?'), ('/upcoming-exams/', 'Upcoming exams', f'{len(UPC)} dates in 6 months')]
-    tool_list = ''.join(f'<a href="{u}"><b>{t}</b><span>{d}</span></a>' for u, t, d in tools)
-    def shortwhen(w):
-        w = re.sub(r'\s*\(.*?\)', '', w); w = re.sub(r',\s*[\d.:–-]+\s*(am|pm).*$', '', w); w = re.sub(r'^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+', '', w)
-        return w.strip()
-    def nxt(pred, n=3):
-        rows = [u for u in sorted(UPC, key=lambda u: u['d']) if pred(u['code'])][:n]
-        return ('<ul class="dnext"><li class="dnh">Coming up</li>' + ''.join(f'<li><a href="/{SLUG[u["code"]]}/">{SHORT[u["code"]]}</a> <span>{e(u["event"].replace(SHORT[u["code"]], "").strip(" ·:-") or u["event"])}</span> <b>{e(shortwhen(u["when"]))}</b>{prep_links(u["code"], ev=u["event"])}</li>' for u in rows) + '</ul>') if rows else ''
-    sch_live = [c for c in range(6, 10) if os.path.exists(os.path.join(TOOLS, 'school', f'class{c}.py'))] + [10]
-    sch_chips = ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live)
-    nxt_job, nxt_ent = nxt(lambda c: c not in ENT), nxt(lambda c: c in ENT)
-    doors = f'''<div class="doors">
-<div class="door d-job"><p class="dtag"><span aria-hidden="true">💼</span> For job seekers · after 10th, 12th or graduation</p><h2><a href="/exams/">Government job exams</a></h2>
-<p>{len(ORDER)} exams with salary, eligibility, syllabus, study material and practice.</p><div class="dchips">{job_chips}</div><a class="dgo" href="/exams/">See all job exams →</a></div>
-<div class="door d-ent"><p class="dtag"><span aria-hidden="true">🎓</span> For students · after 12th and graduation</p><h2><a href="/admission-exams/">Entrance exams</a></h2>
-<p>{nent} admission exams with eligibility, syllabus, colleges, practice and mock tests.</p><div class="dchips">{ent_chips}</div>
-<div class="dgos"><a class="dgo" href="{ENT_HUB}">After 12th →</a><a class="dgo" href="{ENT_HUB_PG}">After graduation →</a></div></div>
-<div class="door d-sch"><p class="dtag"><span aria-hidden="true">📘</span> For school students · Class 6 to 12</p><h2><a href="/school/">School lessons and practice</a></h2>
-<p>NCERT chapter lessons with diagrams, practice that adapts to you and step-by-step solutions in Maths and Science.</p><div class="dchips">{sch_chips}</div><a class="dgo" href="/school/">Open school section →</a></div>
-<div class="door d-kid"><p class="dtag"><span aria-hidden="true">🎈</span> For kids · Class 1 to 5</p><h2><a href="/kids/">Learn by playing</a></h2>
-<p>Maths and Science games built on the NCERT syllabus. Levels adapt to each child.</p><div class="dchips">{kid_chips}</div><a class="dgo" href="/kids/">Open kids' games →</a></div>
-<div class="door d-tool"><p class="dtag"><span aria-hidden="true">🧰</span> Free for everyone</p><h2>Practice and tools</h2><div class="dtools">{tool_list}</div></div>
-</div>'''
     def tile(k):
         if k in ENT: nm_, sl = ENT[k]['short'], ENT[k]['slug']
         elif k in SLUG: nm_, sl = SHORT[k], SLUG[k]
@@ -1635,50 +1618,44 @@ def build_home():
       'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
       'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
       'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.w?\'<p class="mx-w">\'+esc(x.w)+(n?" <b>(exam "+n+")</b>":"")+"</p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
-    _pm = [k for k in ['NTPC', 'CGL', 'IBPSCL', 'GD', 'KLDEG', 'CHSL', 'GRPD', 'UPPC', 'CTET', 'BPSC', 'SBICL', 'NDA'] if k in MOCK_OF][:10]
-    POP_MOCKS = ''.join(f'<a class="sbar-i" href="{MOCK_OF[k]}"><b>{SHORT[k]}</b><span>Free full mock · timed</span></a>' for k in _pm)
-    goals = [
-        ('job', '💼', 'A government job', 'SSC, Railways, Banks, Police, Teaching',
-         tiles(['CGL', 'NTPC', 'IBPSPO', 'GD', 'CHSL', 'CTET']) + '<p class="gmore"><a href="/exams/">All job exams →</a> <a href="/eligibility-checker/">Which exams can I apply for? →</a></p>'),
-        ('ent', '🎓', 'An entrance exam', 'NEET, JEE, CUET, CLAT, CAT',
-         tiles(['NEET', 'JEEM', 'CUET', 'CLAT', 'CAT', 'GATE']) + f'<p class="gmore"><a href="{ENT_HUB}">After 12th →</a> <a href="{ENT_HUB_PG}">After graduation →</a></p>'),
-        ('psc', '🏛️', 'A State PSC exam', 'Kerala, TN, UP, MP, Bihar, Rajasthan',
-         tiles(['KLDEG', 'KLDC', 'TNG4', 'BPSC', 'UPPCS', 'MPPSC', 'RAS', 'MPSCC']) + '<p class="gmore"><a href="/state-psc/">All State PSC exams by state →</a> <a href="/state-psu-exams/">State PSU exams →</a> <a href="/current-affairs/states/">State current affairs →</a></p>'),
-        ('sch', '🎒', 'Class 1 to 12', 'School: 1–5 · 6–10 · 11–12',
-         '<h3 class="gsub">Class 1 to 5</h3><div class="gtiles"><div class="gtile"><a class="gt-name" href="/kids/">Maths and Science games</a><span class="gt-when">Levels adapt to each child</span></div></div>'
-         '<h3 class="gsub">Class 6 to 10 <small class="muted">· Maths and Science</small></h3><div class="gchips">' + ''.join(f'<a href="/school/class-{c}/">Class {c}</a>' for c in sch_live) + '</div><p class="gmore"><a href="/school/class-10/board-exam/">Class 10 board exam revision →</a></p>'
-         '<h3 class="gsub">Class 11 and 12</h3><div class="gtiles"><div class="gtile"><a class="gt-name" href="/school/class-11/">Class 11</a><span class="gt-when">Physics, Chemistry, Maths, Biology</span></div><div class="gtile"><a class="gt-name" href="/school/class-12/">Class 12 Science</a><span class="gt-when">Lessons, practice, mock papers</span></div><div class="gtile"><a class="gt-name" href="/school/class-12/commerce/">Class 12 Commerce</a><span class="gt-when">Accountancy, Business, Economics, Maths, Statistics</span></div></div>'),
-    ]
-    gbtns = ''.join(f'<a class="gbtn" href="#g-{g}" data-goal="{g}"><span class="gi" aria-hidden="true">{ic}</span><b>{t}</b><small>{d}</small></a>' for g, ic, t, d, _ in goals) + '<a class="gbtn gbtn-rep" href="/my-report/#skill-check"><span class="gi" aria-hidden="true">🧭</span><b>Not sure what to study?</b><small>Quick 10-question check or detailed 50-question test</small></a>'
-    gpanels = ''.join(f'<div class="gpanel" id="g-{g}" data-panel="{g}"><h2>{t}: start here</h2>{c}</div>' for g, ic, t, d, c in goals)
+    six = ''.join(f'<a class="tcard crd" href="{u}"><b><span aria-hidden="true">{ic}</span> {e(t)}</b><span>{e(d)}</span></a>' for u, ic, t, d in HOME_SIX)
+    # The front page asks one question (27 Dec 2026). Popular exams, dates and the rest are on /all-exams/.
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
-<p class="eyebrow">India's free competitive exam preparation platform · Class 1 to your first job</p>
+<p class="eyebrow">India's free competitive exam preparation platform</p>
 <h1>What are you <em>preparing for</em>?</h1>
-<p class="hsub">Type your exam, or tap a course below.</p>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Tell us what you’ve studied, try 10 questions, and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a>
-{course_grid()}
+<div class="crs six"><p class="sixh">Or pick where you are</p><div class="tgrid crgrid">{six}</div></div>
 </div></section>
-<section class="popsec"><div class="wrap"><h2 class="sech">Most popular exams</h2>{tiles(['CGL', 'NTPC', 'GRPD', 'GD', 'CHSL', 'IBPSPO', 'IBPSCL', 'SBIPO', 'UPSC', 'NEET', 'JEEM', 'CUET', 'CTET', 'UPPC', 'KLDEG', 'BPSC'])}<p class="gmore"><a href="/exams/">All 90+ exams →</a> <a href="/state-psc/">State PSC exams →</a> <a href="/upcoming-exams/">Exam calendar →</a></p></div></section>
-<section class="todaysec"><div class="wrap"><h2 class="sech">Today on A2Z Prep</h2><div id="myex"></div><div class="tgrid">
-<a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
-<a class="tcard" href="/current-affairs/"><b>📰 Latest current affairs</b><span>Updated daily, with a quiz</span></a>
+<section class="todaysec dayrow"><div class="wrap"><h2 class="sech">Every day</h2><div class="tgrid day3">
+<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/daily-quiz/"><b><span aria-hidden="true">🎯</span> Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
+<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/current-affairs/"><b><span aria-hidden="true">📰</span> Current affairs</b><span>New every day</span></a>
+<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>Free and timed</span></a>
+</div><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
+    allb = f'''<section><div class="wrap stack alx"><div><p class="eyebrow">Everything on A2Z Prep</p><h1>All exams and courses</h1>
+<p class="lead">Pick a course, or go to the popular exams, the next dates or the daily practice.</p></div>
+<nav class="ctoc" aria-label="Sections"><a href="#courses">Courses</a><a href="#popular">Popular exams</a><a href="#dates">Next dates</a><a href="#daily">Daily and tools</a></nav>
+<div id="courses">{course_grid()}</div><div id="myex"></div></div></section>{MYEX_JS}
+<section id="resume" class="resume-sec" hidden></section>
+<section class="popsec" id="popular"><div class="wrap"><h2 class="sech">Most popular exams</h2>{tiles(['CGL', 'NTPC', 'GRPD', 'GD', 'CHSL', 'IBPSPO', 'IBPSCL', 'SBIPO', 'UPSC', 'NEET', 'JEEM', 'CUET', 'CTET', 'UPPC', 'KLDEG', 'BPSC'])}<p class="gmore"><a href="/exams/">All {len(ORDER)} job exams →</a> <a href="/admission-exams/">All {nent} entrance and course exams →</a></p></div></section>
+<div id="dates">{home_highlight()}</div>
+<section class="todaysec" id="daily"><div class="wrap"><h2 class="sech">Daily practice and tools</h2><div class="tgrid">
+<a class="tcard" href="/daily-quiz/"><b>🎯 Daily quiz</b><span>10 fresh questions</span></a>
+<a class="tcard" href="/current-affairs/"><b>📰 Current affairs</b><span>Updated daily, with a quiz</span></a>
 <a class="tcard" href="/question-of-the-day/"><b>❓ Question of the day</b><span>One question, full explanation, keep your streak</span></a>
 <a class="tcard" href="/weekly-challenge/"><b>🏆 Weekly mock challenge</b><span>This week's full timed test</span></a>
 <a class="tcard" href="/today/"><b>📅 Your plan for today</b><span>Revise, fix weak topics, practise</span></a>
-{WEEK_CARDS}</div></div></section>{MYEX_JS}
-{home_highlight()}
-
-
-<section id="resume" class="resume-sec" hidden></section>
-
-<section class="doors-sec"><div class="wrap"><h2 class="sech">Browse everything</h2>{doors}</div></section>
+<a class="tcard" href="/mock-tests/"><b>⏱️ Mock tests</b><span>{nm} timed tests</span></a>
+<a class="tcard" href="/practice/"><b>✏️ Practice</b><span>{indian(distinct_q())} solved questions</span></a>
+<a class="tcard" href="/my-report/"><b>📊 My report</b><span>Your strong and weak topics</span></a>
+{WEEK_CARDS}</div></div></section>
 <section class="asked"><div class="wrap"><div class="askbox"><div><p class="eyebrow">You asked, we added</p><h2>We are building A2Z Prep with you</h2><p>We add new content to A2Z Prep every day, and your suggestions help us improve it. Here are some things we added recently:</p>
 <ul class="asklist"><li><a href="{prac_url('UGCNET')}">UGC NET Paper I</a>: 84 more practice questions</li><li><a href="/school/class-12/commerce/">Class 12 Commerce</a>: all five subjects</li><li><a href="/ktet/">KTET</a>, <a href="/kerala-set/">Kerala SET</a> and <a href="/ctet/">CTET</a> guides</li><li><a href="/study-material/ca-foundation/">CA Foundation</a> study material</li></ul></div>
 <div class="askcta"><p><b>Have a suggestion?</b></p><p class="small">Tell us which exam, topic or questions you need, or what we could do better. Follow <b>@a2zprep.in</b> on Instagram and send us a message. We read every message and add the most-asked ones first.</p><a class="btn" href="{IG_URL}" target="_blank" rel="noopener">Follow and message on Instagram</a></div></div></div></section>
-{home_share()}
-
-<script>(function(){{var w=document.getElementById('gwrap');if(!w)return;var bs=document.querySelectorAll('.gbtn[data-goal]');function pick(g,save){{w.className='wrap gjs';var any=false;document.querySelectorAll('.gpanel').forEach(function(p){{var on=p.getAttribute('data-panel')===g;p.classList.toggle('on',on);if(on)any=true}});bs.forEach(function(b){{b.classList.toggle('on',b.getAttribute('data-goal')===g);b.setAttribute('aria-current',b.getAttribute('data-goal')===g?'true':'false')}});if(save){{try{{localStorage.setItem('a2z-goal',g)}}catch(e){{}}}}return any}}bs.forEach(function(b){{b.addEventListener('click',function(ev){{ev.preventDefault();pick(b.getAttribute('data-goal'),true);w.scrollIntoView({{behavior:'smooth',block:'start'}})}})}});var g=null;try{{g=localStorage.getItem('a2z-goal')}}catch(e){{}}if(!(g&&pick(g,false)))pick('job',false)}})();</script>'''
+{home_share()}'''
+    write('/all-exams/', page('/all-exams/', 'All Exams and Courses: SSC, Bank, NEET, JEE, CA, School | A2Z Prep',
+                              'Every exam and course on A2Z Prep in one place: government jobs, entrance exams, CA, CS and CMA, State PSC, teaching, college notes and Class 1 to 12, with the next exam dates.',
+                              allb, crumbs=[('/', 'Home'), ('/all-exams/', 'All exams')], nav='/all-exams/'))
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'A2Z Prep', 'alternateName': ['a2zprep', 'a2zprep.in', 'A2Z Prep India'], 'url': SITE + '/'},
           {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'A2Z Prep', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png', 'sameAs': [IG_URL]}]
     write('/', page('/', 'A2Z Prep – Free Mock Tests and Notes: Govt, Entrance and School Exams',
@@ -6450,7 +6427,8 @@ def build_school():
     live = [c for c in range(6, 11) if c in CL]
     body = f'''<section><div class="wrap stack">
 <div><p class="eyebrow">School · Class 6 to 12</p><h1>Learn each chapter, then practise until it sticks</h1>
-<p class="lead">Short chapter lessons with diagrams that follow the new NCERT books (and the Kerala SCERT books for Class 10), and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p></div>
+<p class="lead">Short chapter lessons with diagrams that follow the new NCERT books (and the Kerala SCERT books for Class 10), and practice questions that get harder as you improve, each with a step-by-step solution. Free, no sign-up.</p>
+<p class="gmore"><a href="/kids/">Class 1 to 5: maths and science games →</a> <a href="/olympiad/">Olympiads →</a> <a href="/sainik-school-entrance-exam-aissee/">Sainik School entrance →</a></p></div>
 <div class="ctapair">{BOARDCTA}{KBOARDCTA}</div>
 <nav class="ctoc" aria-label="Sections"><a href="#class-6-10">Class 6 to 10</a><a href="#class-11-12">Class 11 and 12</a></nav>
 <div><h2 id="class-6-10">Class 6 to 10</h2><p class="muted small">Maths and Science chapter lessons with practice (NCERT; Kerala SCERT for Class 10).</p><div class="clsgrid">{cells}</div></div>

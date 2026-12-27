@@ -129,7 +129,7 @@ def build(g):
             '<li>Match the units to your university\'s syllabus: the order and names of units differ between universities.</li></ul></div></div></section>')
     write(HUB, page(HUB, 'Semester Notes: B.Com, BBA, B.Tech, B.Sc First Year | A2Z Prep',
                     f'Free first-year semester notes for B.Com, BBA, B.Tech and B.Sc: unit-wise notes, {nq} exam questions with model answers and a quiz for every unit.',
-                    body, crumbs=crumb0, nav='/study-material/'))
+                    body, crumbs=crumb0, nav='/semester/'))
 
     for dslug, dname, dsub, ddesc, names in DEGREES:
         ss = subjects[dslug]
@@ -145,7 +145,7 @@ def build(g):
                 f'<div class="grid3">{rows}</div><div class="panel"><h2>Other degrees</h2><div class="chips" style="margin-top:8px">{others}</div></div></div></section>')
         write(dpath, page(dpath, f'{dname} Semester Notes, Model Answers and Quizzes | A2Z Prep',
                           f'Free {dname} semester notes: ' + ', '.join(s['title'] for s in ss) + ', with model answers and unit quizzes.',
-                          body, crumbs=dcrumb, nav='/study-material/'))
+                          body, crumbs=dcrumb, nav='/semester/'))
 
         for s in ss:
             spath = f'{dpath}{s["slug"]}/'
@@ -158,7 +158,7 @@ def build(g):
                     f'<p class="small"><a href="{dpath}">All {e(dname)} subjects</a></p></div></section>')
             write(spath, page(spath, f'{s["title"]} Notes for {dname}: Units 1–5 | A2Z Prep',
                               f'{s["title"]} semester notes for {dname}: ' + '; '.join(u['title'] for u in s['units']) + '. Model answers and quizzes.',
-                              body, crumbs=scrumb, nav='/study-material/'))
+                              body, crumbs=scrumb, nav='/semester/'))
             for i, u in enumerate(s['units']):
                 upath = f'{spath}unit-{u["n"]}/'
                 uid = f'{s["slug"]}-u{u["n"]}'
@@ -176,5 +176,5 @@ def build(g):
                         f'<div class="btns">{prev}<a class="btn ghost" href="{spath}">All units</a>{nxt}</div></div></section>')
                 write(upath, page(upath, f'{s["title"]} Unit {u["n"]}: {u["title"]} ({dname}) | A2Z Prep',
                                   f'{s["title"]} Unit {u["n"]} notes for {dname}: {u["title"]}, with 2, 5 and 10-mark model answers and a quiz.',
-                                  body, crumbs=scrumb + [(upath, f'Unit {u["n"]}')], nav='/study-material/'))
+                                  body, crumbs=scrumb + [(upath, f'Unit {u["n"]}')], nav='/semester/'))
     print(f'semester notes: {nsub} subjects, {nsub * 5} units, {nq} exam questions, {nquiz} quiz questions')

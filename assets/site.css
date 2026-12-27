@@ -1248,4 +1248,29 @@ main ol.clean>li,main ul.clean>li{overflow-wrap:anywhere}
 .gt-when{display:block}.gt-when:not(.gt-nx){color:var(--ink)}
 .chc{border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:.35rem}.chn{display:block;color:var(--ink);text-decoration:none}.chn b{display:block}.chn:hover b{text-decoration:underline}.chw{font-size:.88rem}.chc .plinks{margin:.2rem 0 0}.chpick{display:grid;gap:8px;margin-top:8px}.cmp{min-width:560px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;text-transform:none;letter-spacing:0}
 /* the home hero's text is white: the course cards on it need their own ink, in light and dark */
-.crs .tcard{background:var(--surface);color:var(--ink)}.crs .tcard:hover{border-color:var(--marigold)}.crs .crd span a{color:var(--navy)}.crs .gmore a{color:#fff}
+.crs .tcard{background:var(--surface);color:var(--ink)}.crs .tcard:hover{border-color:var(--marigold)}.crs .crd span a{color:var(--navy)}.hband .crs .gmore a{color:#fff}
+
+/* ---- shorter menu (27 Dec 2026): four buttons and More, one row on every screen. Scoped to .nav5, so a saved copy of an older page keeps its own menu ---- */
+header.site nav.main.nav5{display:flex;flex-wrap:nowrap;gap:4px;overflow:visible;-webkit-mask-image:none;mask-image:none;align-items:center}
+.nav5 .nmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:7px 8px;border-radius:8px;border-bottom:2px solid transparent;font-weight:600;font-size:.9rem;color:var(--ink);white-space:nowrap;user-select:none}
+.nav5 .nmore>summary::-webkit-details-marker{display:none}
+.nav5 .nmore>summary:hover{background:var(--navy-soft)}.nav5 .nmore[open]>summary,.nav5 .nmore.on>summary{background:var(--navy);color:var(--surface)}
+.nav5 .nmp{position:absolute;z-index:30;top:100%;left:0;right:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px 16px 14px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(20,27,52,.18);max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain}
+header.site nav.main.nav5 .nmp a{flex-direction:row;justify-content:flex-start;text-align:left;gap:9px;min-height:46px;padding:8px 12px;font-size:.92rem;white-space:normal;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+header.site nav.main.nav5 .nmp a:hover{background:var(--navy-soft);border-color:var(--navy)}
+header.site nav.main.nav5 .nmp a[aria-current="page"]{background:var(--navy-soft);color:var(--ink);border-color:var(--navy)}
+@media (min-width:761px){.nav5 .nmore{position:relative}.nav5 .nmp{top:calc(100% + 8px);right:auto;width:440px;border:1px solid var(--line);border-radius:14px;padding:12px}}
+@media (min-width:1000px){header.site .bar:has(.nav5){flex-wrap:nowrap}header.site nav.main.nav5{order:0;width:auto;margin-left:6px}header.site .bar:has(.nav5) .hsearch{margin-left:auto}}
+@media (max-width:760px){
+ header.site nav.main.nav5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .nav5 .nmore>summary{flex-direction:column;justify-content:center;gap:2px;min-height:46px;padding:5px 3px;font-size:.76rem;line-height:1.2;border:1px solid color-mix(in srgb,var(--navy) 22%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--navy) 9%,var(--surface))}
+ .nav5 .nmore>summary .ni{font-size:1.05rem}
+}
+@media (max-width:560px){.nav5 .nmore>summary{font-size:.74rem;min-height:44px}}@media (max-width:360px){.nav5 .nmore>summary{font-size:.68rem}header.site nav.main.nav5 .nmp a{font-size:.84rem;padding:8px 9px}}
+/* the home page: one question, six choices, a daily row */
+.sixh{margin:.2rem 0 .1rem;color:rgba(255,255,255,.84);font-weight:600}.six .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.six .crd{min-height:78px;justify-content:center}.six .crd b{font-size:1.05rem;line-height:1.25}
+@media (min-width:760px){.six .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.six .crd{padding:1rem 1.1rem}}
+.dayrow .day3{grid-template-columns:repeat(3,minmax(0,1fr))}.dayrow .tcard{background:var(--surface);color:var(--ink)}.homeline{margin-top:1rem;color:var(--muted);font-size:.92rem;max-width:70ch}
+@media (max-width:759px){.dayrow .tgrid .tcard:last-child:nth-child(odd){grid-column:auto}.dayrow .tcard{padding:.65rem .55rem}.dayrow .tcard b span{display:block;font-size:1.25rem;line-height:1.3}.dayrow .tcard b{font-size:.88rem}}
+.alx .tcard,.todaysec .tcard{background:var(--surface);color:var(--ink)}
+#courses,#popular,#dates,#daily{scroll-margin-top:120px}

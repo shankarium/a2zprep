@@ -643,9 +643,17 @@ n.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',
 (function(){var hd=document.querySelector('header.site'),R=document.documentElement;if(!hd||!window.requestAnimationFrame)return;
 var last=Math.max(0,window.pageYOffset||0),acc=0,tick=false,off=false;
 function set(h){if(h===off)return;off=h;hd.classList.toggle('tuck',h);R.classList.toggle('hd-tuck',h)}
-function busy(){var a=document.activeElement;return !!(a&&a!==document.body&&hd.contains(a))}
+function busy(){var a=document.activeElement;return !!(a&&a!==document.body&&hd.contains(a))||!!hd.querySelector('.nmore[open]')}
 function run(){tick=false;var max=Math.max(0,R.scrollHeight-window.innerHeight),y=Math.min(max,Math.max(0,window.pageYOffset||0)),d=y-last;last=y;
 if(y<=hd.offsetHeight||busy()){acc=0;set(false);return}
 if(d*acc<0)acc=0;acc+=d;if(acc>12)set(true);else if(acc<-12)set(false)}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
 hd.addEventListener('focusin',function(){acc=0;set(false)})})();
+
+/* Menu: "More" closes on a tap outside it, on Escape, and when the page is scrolled well past it */
+(function(){var m=document.querySelector('.nmore');if(!m)return;var s=m.querySelector('summary'),y0=0;
+m.addEventListener('toggle',function(){y0=window.pageYOffset||0});
+document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;s.focus()}});
+m.addEventListener('focusout',function(e){if(m.open&&e.relatedTarget&&!m.contains(e.relatedTarget))m.open=false});
+window.addEventListener('scroll',function(){if(m.open&&Math.abs((window.pageYOffset||0)-y0)>160)m.open=false},{passive:true})})();
