@@ -112,6 +112,9 @@ if os.path.exists(_r4): Q.extend(json.load(open(_r4, encoding='utf-8')))
 for _k in ('jeem', 'neet', 'upsc'):
     _f = os.path.join(TOOLS, 'pool', 'new', f'dec27_{_k}.json')
     if os.path.exists(_f): Q.extend(json.load(open(_f, encoding='utf-8')))
+# JEE Main questions on topics no longer in its syllabus (27 December 2026); the list and how to bring one back are in the file
+_drop = set(json.load(open(os.path.join(TOOLS, 'pool', 'jeem_dropped.json'), encoding='utf-8'))['ids'])
+Q[:] = [q for q in Q if q['id'] not in _drop]
 for _k, _v in EM.JOB_NEW.items():
     ORDER.insert(ORDER.index(_v['order_after']) + 1, _k); SLUG[_k] = _v['slug']; SHORT[_k] = _v['short']; BODY[_k] = 'SSC'; EXSUBJ[_k] = list(_v['exsubj'])
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit

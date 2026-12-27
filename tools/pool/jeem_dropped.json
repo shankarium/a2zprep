@@ -1,0 +1,225 @@
+{
+ "note": "JEE Main questions on topics that are not in the 2027 syllabus, taken out on 27 December 2026. The practice records stay in the pool files; removing an id here brings the question back. For the mock tests, put the text back in the named file in place of the new one.",
+ "ids": [
+  "PH23",
+  "MA23",
+  "J1-JEEM-038",
+  "J1-JEEM-047",
+  "NNEET0067",
+  "P124130",
+  "P124134",
+  "P124138",
+  "P124142",
+  "P124146",
+  "P124150",
+  "P124154",
+  "P124158",
+  "P130382",
+  "P130383",
+  "P130384",
+  "P130385",
+  "P130386",
+  "P130387",
+  "P130401",
+  "P130402",
+  "P130403",
+  "P130421"
+ ],
+ "practice": [
+  {
+   "id": "PH23",
+   "t": "Modern physics",
+   "q": "A radioactive sample has a half-life of 10 days. What fraction remains after 30 days?"
+  },
+  {
+   "id": "MA23",
+   "t": "Linear algebra",
+   "q": "The eigenvalues of the matrix [[2, 0], [0, 5]] are:"
+  },
+  {
+   "id": "J1-JEEM-038",
+   "t": "Sequences and series",
+   "q": "The value of 1·2 + 2·2² + 3·2³ + … + 10·2¹⁰ is:"
+  },
+  {
+   "id": "J1-JEEM-047",
+   "t": "Three-dimensional geometry",
+   "q": "The distance between the parallel planes 2x − 2y + z + 3 = 0 and 4x − 4y + 2z + 5 = 0 is:"
+  },
+  {
+   "id": "NNEET0067",
+   "t": "Chemistry",
+   "q": "For an ideal gas, the compressibility factor Z is:"
+  },
+  {
+   "id": "P124130",
+   "t": "Geometry",
+   "q": "What is each interior angle of a regular polygon with 5 sides?"
+  },
+  {
+   "id": "P124134",
+   "t": "Geometry",
+   "q": "What is each interior angle of a regular polygon with 6 sides?"
+  },
+  {
+   "id": "P124138",
+   "t": "Geometry",
+   "q": "What is each interior angle of a regular polygon with 8 sides?"
+  },
+  {
+   "id": "P124142",
+   "t": "Geometry",
+   "q": "What is each interior angle of a regular polygon with 10 sides?"
+  },
+  {
+   "id": "P124146",
+   "t": "Geometry",
+   "q": "What is each interior angle of a regular polygon with 12 sides?"
+  },
+  {
+   "id": "P124150",
+   "t": "Geometry",
+   "q": "An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 35° at the circumference?"
+  },
+  {
+   "id": "P124154",
+   "t": "Geometry",
+   "q": "An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 60° at the circumference?"
+  },
+  {
+   "id": "P124158",
+   "t": "Geometry",
+   "q": "An angle in a semicircle is how many degrees, and what is the angle at the centre subtended by an arc that subtends 70° at the circumference?"
+  },
+  {
+   "id": "P130382",
+   "t": "Modern physics",
+   "q": "A radioactive sample has a half-life of 5 days. What fraction remains after 15 days?"
+  },
+  {
+   "id": "P130383",
+   "t": "Modern physics",
+   "q": "A radioactive sample has a half-life of 10 days. What fraction remains after 40 days?"
+  },
+  {
+   "id": "P130384",
+   "t": "Modern physics",
+   "q": "A radioactive sample has a half-life of 2 days. What fraction remains after 6 days?"
+  },
+  {
+   "id": "P130385",
+   "t": "Thermodynamics",
+   "q": "What is the efficiency of a Carnot engine working between 500 K and 300 K?"
+  },
+  {
+   "id": "P130386",
+   "t": "Thermodynamics",
+   "q": "What is the efficiency of a Carnot engine working between 600 K and 400 K?"
+  },
+  {
+   "id": "P130387",
+   "t": "Thermodynamics",
+   "q": "What is the efficiency of a Carnot engine working between 400 K and 300 K?"
+  },
+  {
+   "id": "P130401",
+   "t": "States of matter",
+   "q": "A gas occupies 10 L at 1 atm. At constant temperature, what volume will it occupy at 2 atm?"
+  },
+  {
+   "id": "P130402",
+   "t": "States of matter",
+   "q": "A gas occupies 6 L at 2 atm. At constant temperature, what volume will it occupy at 3 atm?"
+  },
+  {
+   "id": "P130403",
+   "t": "States of matter",
+   "q": "A gas occupies 5 L at 4 atm. At constant temperature, what volume will it occupy at 1 atm?"
+  },
+  {
+   "id": "P130421",
+   "t": "s-block elements",
+   "q": "Which alkali metal is the most reactive?"
+  }
+ ],
+ "mocks": [
+  {
+   "file": "jee_mat_a.txt",
+   "number": 18,
+   "old": "Q: The distance of the point (1, 2, 3) from the plane 2x − y + 2z + 3 = 0 is:\nA) 1\nB) 2\nC) 3\nD) 4\nANS: C\nEXP: |2 − 2 + 6 + 3| / √(4 + 1 + 4) = 9/3 = 3.\nREF: Three-Dimensional Geometry: Lines and Planes",
+   "new": "Q: Two lines have direction ratios (1, 1, 0) and (0, 1, 1). The acute angle between them is:\nA) 30°\nB) 45°\nC) 60°\nD) 90°\nANS: C\nEXP: cos θ = (1×0 + 1×1 + 0×1) ÷ (√2 × √2) = 1/2, so θ = 60°.\nREF: Three-Dimensional Geometry"
+  },
+  {
+   "file": "jee_phy_a.txt",
+   "number": 10,
+   "old": "Q: A Carnot engine works between 500 K and 300 K. Its efficiency is:\nA) 20%\nB) 40%\nC) 60%\nD) 67%\nANS: B\nEXP: η = 1 − T₂/T₁ = 1 − 300/500 = 0.4.\nREF: Thermodynamics",
+   "new": "Q: A gas takes in 500 J of heat and does 200 J of work on its surroundings. Its internal energy:\nA) falls by 300 J\nB) rises by 300 J\nC) rises by 500 J\nD) rises by 700 J\nANS: B\nEXP: By the first law, ΔU = Q − W = 500 − 200 = 300 J, a rise.\nREF: Thermodynamics"
+  },
+  {
+   "file": "jee_phy_b.txt",
+   "number": 3,
+   "old": "Q: A radioactive sample of 64 g decays for four half-lives. The mass remaining, in grams, is ____.\nANS: 4\nEXP: 64 → 32 → 16 → 8 → 4 g.\nREF: Atoms and Nuclei",
+   "new": "Q: Taking R₀ = 1.2 fm, the radius of a nucleus of mass number 125, in femtometres, is ____.\nANS: 6\nEXP: R = R₀A^(1/3) = 1.2 × 5 = 6 fm.\nREF: Atoms and Nuclei"
+  },
+  {
+   "file": "jee2_mat_a.txt",
+   "number": 19,
+   "old": "Q: The number of solutions of sin x = 1/2 in the interval [0, 2π] is:\nA) 1\nB) 2\nC) 3\nD) 4\nANS: B\nEXP: They are π/6 and 5π/6.",
+   "new": "Q: The value of sin⁻¹(1/2) + cos⁻¹(1/2) is:\nA) π/3\nB) π/2\nC) 2π/3\nD) π\nANS: B\nEXP: sin⁻¹(1/2) = π/6 and cos⁻¹(1/2) = π/3, and they add up to π/2."
+  },
+  {
+   "file": "jee2_phy_a.txt",
+   "number": 18,
+   "old": "Q: In an ideal LC circuit, the energy:\nA) stays only in the capacitor\nB) is lost as heat\nC) stays only in the inductor\nD) passes back and forth between the electric and magnetic fields\nANS: D\nEXP: There is no resistance to use it up.",
+   "new": "Q: In a series LCR circuit at resonance, the current is:\nA) zero\nB) at its smallest value\nC) ahead of the applied voltage by 90°\nD) in phase with the applied voltage\nANS: D\nEXP: At resonance the inductive and capacitive reactances cancel, so the circuit acts as a pure resistance and the current is in phase and at its largest."
+  },
+  {
+   "file": "jee2_phy_b.txt",
+   "number": 2,
+   "old": "Q: The efficiency (in %) of a Carnot engine between 400 K and 300 K is ____.\nANS: 25\nEXP: η = (1 − 300/400) × 100 = 25%.",
+   "new": "Q: The heat (in J) needed to warm 2 moles of a rigid diatomic ideal gas by 10 K at constant pressure is ____. (R = 8.3 J/mol K)\nANS: 581\nEXP: Cp = 7R/2, so Q = nCpΔT = 2 × 3.5 × 8.3 × 10 = 581 J."
+  },
+  {
+   "file": "jee2_che_a.txt",
+   "number": 14,
+   "old": "Q: A gas occupies 10 L at 1 atm. At constant temperature, what volume will it occupy at 2 atm?\nA) 7 L\nB) 5 L\nC) 10 L\nD) 20 L\nANS: B\nEXP: Boyle's law: P₁V₁ = P₂V₂, V₂ = 1×10/2 = 5 L.",
+   "new": "Q: For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kp is equal to:\nA) Kc(RT)²\nB) Kc(RT)⁻²\nC) Kc(RT)\nD) Kc\nANS: B\nEXP: Kp = Kc(RT)^Δn, and here Δn = 2 − (1 + 3) = −2."
+  },
+  {
+   "file": "jee3_mat_a.txt",
+   "number": 15,
+   "old": "Q: The distance of the point (1, 2, 3) from the plane 2x − y + 2z = 15 is:\nA) 1\nB) 3\nC) 5\nD) 9\nANS: B\nEXP: |2 − 2 + 6 − 15| ÷ 3 = 9 ÷ 3 = 3.",
+   "new": "Q: Two lines with direction ratios (2, k, 3) and (3, −2, 4) are perpendicular. The value of k is:\nA) 6\nB) 9\nC) −9\nD) 12\nANS: B\nEXP: 2×3 + k×(−2) + 3×4 = 0 gives 18 − 2k = 0, so k = 9."
+  },
+  {
+   "file": "jee3_mat_a.txt",
+   "number": 16,
+   "old": "Q: The statement \"p implies q\" is false only when:\nA) p is true and q is false\nB) both are true\nC) both are false\nD) p is false and q is true\nANS: A\nEXP: An implication fails only if a true statement leads to a false one.",
+   "new": "Q: Set A has 8 elements, set B has 6, and 3 elements are in both. How many elements are in A ∪ B?\nA) 11\nB) 14\nC) 17\nD) 5\nANS: A\nEXP: n(A ∪ B) = 8 + 6 − 3 = 11."
+  },
+  {
+   "file": "jee3_phy_a.txt",
+   "number": 10,
+   "old": "Q: A radioactive sample falls to 1/16 of its activity in 40 days. What is its half-life?\nA) 4 days\nB) 8 days\nC) 10 days\nD) 20 days\nANS: C\nEXP: 1/16 = (1/2)⁴, so 40 days are 4 half-lives.",
+   "new": "Q: An electron starts from rest and is accelerated through 100 V. Its de Broglie wavelength is about:\nA) 0.012 nm\nB) 12.3 nm\nC) 0.123 nm\nD) 1.23 nm\nANS: C\nEXP: λ ≈ 1.227 ÷ √V nm = 1.227 ÷ 10 = 0.123 nm."
+  },
+  {
+   "file": "jee3_phy_b.txt",
+   "number": 3,
+   "old": "Q: The efficiency (in %) of a Carnot engine between 400 K and 300 K is ____.\nANS: 25\nEXP: η = (1 − 300/400) × 100 = 25%.",
+   "new": "Q: One mole of a monatomic ideal gas is warmed by 20 K at constant volume. The heat taken in (in J) is ____. (R = 8.3 J/mol K)\nANS: 249\nEXP: Cv = 3R/2, so Q = 1 × 1.5 × 8.3 × 20 = 249 J."
+  },
+  {
+   "file": "jee3_che_a.txt",
+   "number": 14,
+   "old": "Q: Which alkali metal is the most reactive?\nA) Lithium\nB) Caesium (among stable ones)\nC) Sodium\nD) Potassium\nANS: B\nEXP: Reactivity increases down group 1; caesium is the most reactive stable alkali metal.",
+   "new": "Q: Which of these is the strongest acid in water?\nA) HF\nB) HI\nC) HCl\nD) HBr\nANS: B\nEXP: The H–X bond gets weaker down group 17, so HI gives up its proton most easily."
+  },
+  {
+   "file": "jee3_che_b.txt",
+   "number": 4,
+   "old": "Q: A gas at 3 atm occupies 8 L. At constant temperature, its volume (in L) at 6 atm is ____.\nANS: 4\nEXP: By Boyle's law P₁V₁ = P₂V₂: 3 × 8 = 6 × V₂, so V₂ = 24/6 = 4 L. Twice the pressure gives half the volume.",
+   "new": "Q: The oxidation number of chromium in K₂Cr₂O₇ is ____.\nANS: 6\nEXP: 2(+1) + 2x + 7(−2) = 0, so 2x = 12 and x = +6."
+  }
+ ]
+}
