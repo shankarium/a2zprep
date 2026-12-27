@@ -4926,6 +4926,9 @@ MOCKS += [dict(slug=f'jee-main-{_a}-numerical-test-1', code='JEEM', title=f'JEE 
                sections=[('Numerical value questions', f'jeem_num_{_c}', 4, 1, None)],
                setting=f'Practice for Section B of JEE Main Paper 1: 20 {_n} questions, each with a whole-number answer that you type in. The real paper has 5 such questions in {_n}. Every correct answer earns 4 marks and every wrong answer costs 1 mark, as in the real paper. This is a short practice test, not a full mock.', qual=None)
           for _a, _n, _c in (('maths', 'Mathematics', 'mat'), ('physics', 'Physics', 'phy'), ('chemistry', 'Chemistry', 'che'))]
+MOCKS += [dict(slug='upsc-csat-practice-test-1', code='UPSC', title='UPSC CSAT: Practice Test 1 (40 Questions)', mins=60, sectional=False,
+               sections=[('Comprehension, numeracy and reasoning', 'upsc_csat_p1', 2.5, 2.5 / 3, None)],
+               setting="Half the length of the real CSAT (GS Paper II), at the same pace: 40 questions for 100 marks in 1 hour. 16 questions are on short passages, 12 on basic numeracy and 12 on reasoning. Every wrong answer costs one-third of the question's marks (0.83). This is a practice test, not a full mock.", qual=None)]
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
