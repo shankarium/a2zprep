@@ -283,7 +283,7 @@ PLAN = {
              'You have one minute a question. A common order is Biology in 45 to 50 minutes, Chemistry in 50, and the rest for Physics.',
              'Physics usually decides the rank among students with strong Biology. Solve 25 numericals a day by hand.',
              'A wrong answer costs 1 mark and loses the 4 you could have had. Leave a question if two options still look right after a minute.',
-             'Keep the last six weeks for full tests on OMR sheets, at the same time of day as the exam.'],
+             'Keep the last six weeks for full tests, at the same time of day as the exam. Take them on OMR sheets or on a computer, whichever mode is announced for 2027.'],
     'JEEM': ['Paper 1 has 25 questions in each subject, with five numerical-answer questions in each. Wrong numerical answers also cost a mark.',
              'You have 180 minutes for 75 questions. Many students begin with Chemistry, which needs less calculation, and use the saved time for Mathematics.',
              'Use the chapter table below to order your revision. A chapter that gives a question in nearly every shift is worth more than a rare hard one.',
