@@ -1,0 +1,81 @@
+# JEEM numerical value practice test: Mathematics
+
+Q: The square of the distance between the parallel lines r = (î + ĵ) + λ(2î + ĵ + 2k̂) and r = (3î + 2ĵ + 5k̂) + μ(2î + ĵ + 2k̂) is ____.
+ANS: 5
+EXP: The vector joining the points is (2, 1, 5), with squared length 30. Its projection on the common direction is (4 + 1 + 10)/3 = 5. Distance² = 30 − 25 = 5.
+
+Q: The function y(x) satisfies dy/dx + 2y = 4 with y(0) = 5. As x → ∞, y(x) approaches ____.
+ANS: 2
+EXP: The solution is y = 2 + 3e^(−2x). The exponential term goes to 0, so y approaches 2.
+
+Q: The variance of the first 10 even natural numbers is ____.
+ANS: 33
+EXP: The variance of the first n natural numbers is (n² − 1)/12. Doubling each value multiplies it by 4, giving (n² − 1)/3 = 99/3 = 33.
+
+Q: The line through (2, 1, 4) and (4, 0, 2) meets the xy-plane at the point (a, b, 0). The value of a + b is ____.
+ANS: 5
+EXP: The direction is (2, −1, −2). Set z = 4 − 2t = 0, so t = 2. The point is (2 + 4, 1 − 2, 0) = (6, −1, 0), and a + b = 5.
+
+Q: The sum of the first n terms of an AP is 2n² + 7n. The term equal to 101 is the ____th term.
+ANS: 24
+EXP: aₙ = Sₙ − Sₙ₋₁ = 4n + 5. Setting 4n + 5 = 101 gives n = 24.
+
+Q: The number of ways to arrange the letters of the word BANANA so that no two N's are together is ____.
+ANS: 40
+EXP: Arrange B, A, A, A in 4!/3! = 4 ways. This leaves 5 gaps, and the two N's go in any 2 of them: C(5, 2) = 10. Total = 4 × 10 = 40.
+
+Q: If α and β are the roots of x² − 4x + 2 = 0, then α³ + β³ is ____.
+ANS: 40
+EXP: α + β = 4 and αβ = 2. α³ + β³ = (α + β)³ − 3αβ(α + β) = 64 − 24 = 40.
+
+Q: The volume of the parallelepiped with edges î + 2ĵ, ĵ + pk̂ and 2î + k̂ is 13 cubic units, where p > 0. The value of p is ____.
+ANS: 3
+EXP: The scalar triple product is 1(1 − 0) − 2(0 − 2p) + 0 = 1 + 4p. Setting 1 + 4p = 13 gives p = 3.
+
+Q: The value of ∫ from −3 to 3 of |x − 1| dx is ____.
+ANS: 10
+EXP: The graph gives two triangles: from −3 to 1 with area ½ × 4 × 4 = 8, and from 1 to 3 with area ½ × 2 × 2 = 2. Total = 10.
+
+Q: If |a × b|² + (a · b)² = 225 and |a| = 5, then |b| is ____.
+ANS: 3
+EXP: |a × b|² + (a · b)² = |a|²|b|². So 25|b|² = 225 and |b| = 3.
+
+Q: The value of ∫ from 0 to 10 of [x] dx, where [x] is the greatest integer function, is ____.
+ANS: 45
+EXP: On each interval [n, n + 1) the integrand is n, so the integral is 0 + 1 + 2 + … + 9 = 45.
+
+Q: Let A be the 2 × 2 matrix with rows (1, 1) and (0, 1). The sum of all the elements of A⁵⁰ is ____.
+ANS: 52
+EXP: Aⁿ has rows (1, n) and (0, 1). So A⁵⁰ has elements 1, 50, 0 and 1, which add to 52.
+
+Q: The number of reflexive relations on a set of 3 elements is ____.
+ANS: 64
+EXP: Of the 9 ordered pairs, the 3 pairs (a, a) must be present. The other 6 may each be in or out, giving 2⁶ = 64.
+
+Q: The number of integer values of k for which x² − kx + 9 = 0 has no real roots is ____.
+ANS: 11
+EXP: The discriminant k² − 36 must be negative, so −6 < k < 6. The integers from −5 to 5 number 11.
+
+Q: The radius of the circle with centre (2, 3) that touches the line 3x + 4y + 7 = 0 is ____.
+ANS: 5
+EXP: The radius is the distance from the centre to the line: |6 + 12 + 7|/5 = 25/5 = 5.
+
+Q: The sum of the first 10 terms of the series 1·3 + 2·5 + 3·7 + … is ____.
+ANS: 825
+EXP: The nth term is n(2n + 1) = 2n² + n. For n = 10 the sum is 2(385) + 55 = 825.
+
+Q: The distance between the foci of the hyperbola x²/16 − y²/9 = 1 is ____.
+ANS: 10
+EXP: c² = a² + b² = 16 + 9 = 25, so c = 5 and the foci are 2c = 10 apart.
+
+Q: The area, in square units, of the region bounded by |x| + |y| = 4 is ____.
+ANS: 32
+EXP: The region is a square whose diagonals are both 8. Area = ½ × 8 × 8 = 32.
+
+Q: A is a square matrix of order 3 with |A| = 3. The value of |A · adj A| is ____.
+ANS: 27
+EXP: A · adj A = |A| I = 3I. Its determinant is 3³ = 27.
+
+Q: The function f(x) = kx + 1 for x ≤ 3 and f(x) = x² − 2 for x > 3 is continuous at x = 3. The value of k is ____.
+ANS: 2
+EXP: The two pieces must agree at x = 3: 3k + 1 = 9 − 2 = 7, so k = 2.

@@ -1,0 +1,3593 @@
+[
+{
+"id": "JN001",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The shortest distance between the lines r = (î + 2k̂) + λ(2î + ĵ − k̂) and r = (3î + ĵ − k̂) + μ(î + 2ĵ + k̂) is:",
+"o": [
+"2√3",
+"√3",
+"2/√3",
+"1/√3"
+],
+"a": 2,
+"m": "The cross product of the direction vectors is 3î − 3ĵ + 3k̂, of length 3√3. The vector joining the given points is 2î + ĵ − 3k̂, and its dot product with the cross product is 6 − 3 − 9 = −6. Distance = 6/(3√3) = 2/√3.",
+"s": "Mathematics"
+},
+{
+"id": "JN002",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The image of the point (4, 3, 1) in the line (x − 1)/1 = (y − 1)/2 = z/2 is:",
+"o": [
+"(0, 3, 1)",
+"(0, 3, 3)",
+"(2, 3, 2)",
+"(−2, 3, 3)"
+],
+"a": 1,
+"m": "A general point of the line is (1 + t, 1 + 2t, 2t). The foot of the perpendicular needs (t − 3) + 2(2t − 2) + 2(2t − 1) = 0, so t = 1 and the foot is (2, 3, 2). The image is 2(2, 3, 2) − (4, 3, 1) = (0, 3, 3).",
+"s": "Mathematics"
+},
+{
+"id": "JN003",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A line makes an angle θ with each of the x- and y-axes and an angle 2θ with the z-axis, where 0° < θ < 90°. The value of θ is:",
+"o": [
+"75°",
+"30°",
+"45°",
+"60°"
+],
+"a": 2,
+"m": "The squares of the direction cosines add to 1: 2cos²θ + cos²2θ = 1. Since 2cos²θ = 1 + cos 2θ, this gives cos 2θ(1 + cos 2θ) = 0. For 0° < θ < 90° only cos 2θ = 0 works, so θ = 45°.",
+"s": "Mathematics"
+},
+{
+"id": "JN004",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The lines (x − 1)/k = (y + 2)/2 = (z − 4)/(−1) and (x + 3)/1 = (y − 1)/k = z/3 are perpendicular. The value of k is:",
+"o": [
+"3",
+"3/2",
+"1",
+"−1"
+],
+"a": 2,
+"m": "Perpendicular lines need k·1 + 2·k + (−1)·3 = 0, so 3k = 3 and k = 1.",
+"s": "Mathematics"
+},
+{
+"id": "JN005",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A point on the line r = (î − ĵ + 2k̂) + λ(2î − ĵ + 2k̂) that is 6 units away from (1, −1, 2) is:",
+"o": [
+"(5, −3, 4)",
+"(3, −2, 4)",
+"(7, −4, 8)",
+"(5, −3, 6)"
+],
+"a": 3,
+"m": "The direction vector has length 3, so 6 units means λ = ±2. With λ = 2 the point is (1 + 4, −1 − 2, 2 + 4) = (5, −3, 6).",
+"s": "Mathematics"
+},
+{
+"id": "JN006",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The lines (x − 1)/1 = (y − 2)/(−1) = (z − 1)/2 and (x − 1)/2 = (y − 1)/(−1) = (z − k)/2 intersect. The value of k is:",
+"o": [
+"1",
+"−3",
+"3",
+"5"
+],
+"a": 2,
+"m": "Equate x: 1 + s = 1 + 2t, so s = 2t. Equate y: 2 − s = 1 − t, so t = 1 and s = 2. Equate z: 1 + 2(2) = k + 2(1), so k = 3.",
+"s": "Mathematics"
+},
+{
+"id": "JN007",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The distance of the point (2, 3, −1) from the line through (1, 1, 0) with direction ratios 2, 2, 1 is:",
+"o": [
+"√29/3",
+"√6",
+"5/3",
+"√29"
+],
+"a": 0,
+"m": "The vector from (1, 1, 0) to the point is (1, 2, −1), of squared length 6. Its projection on the line is (2 + 4 − 1)/3 = 5/3. Distance² = 6 − 25/9 = 29/9, so the distance is √29/3.",
+"s": "Mathematics"
+},
+{
+"id": "JN008",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The area of the triangle with vertices (1, 0, 0), (0, 2, 0) and (0, 0, 2) is:",
+"o": [
+"√6",
+"2√6",
+"3",
+"√3"
+],
+"a": 0,
+"m": "Two sides from (1, 0, 0) are (−1, 2, 0) and (−1, 0, 2). Their cross product is (4, 2, 2), of length √24. Area = √24/2 = √6.",
+"s": "Mathematics"
+},
+{
+"id": "JN009",
+"t": "Three-dimensional geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The projection of the line segment joining (1, 2, 3) and (4, −1, 5) on a line with direction ratios 2, −1, 2 is:",
+"o": [
+"13/3",
+"√22",
+"7/3",
+"13"
+],
+"a": 0,
+"m": "The segment is the vector (3, −3, 2). Its dot product with (2, −1, 2) is 6 + 3 + 4 = 13, and (2, −1, 2) has length 3. Projection = 13/3.",
+"s": "Mathematics"
+},
+{
+"id": "JN010",
+"t": "Vector algebra",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "If |a| = 2, |b| = 3 and a · b = 4, then |a − 2b| is equal to:",
+"o": [
+"6",
+"4",
+"2√14",
+"2√6"
+],
+"a": 3,
+"m": "|a − 2b|² = |a|² − 4(a · b) + 4|b|² = 4 − 16 + 36 = 24, so |a − 2b| = 2√6.",
+"s": "Mathematics"
+},
+{
+"id": "JN011",
+"t": "Vector algebra",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Three vectors satisfy a + b + c = 0, with |a| = 4, |b| = 5 and |c| = √21. The angle between a and b is:",
+"o": [
+"150°",
+"60°",
+"120°",
+"90°"
+],
+"a": 2,
+"m": "Since c = −(a + b), |c|² = |a|² + |b|² + 2a · b. So 21 = 16 + 25 + 40 cos θ, which gives cos θ = −1/2 and θ = 120°.",
+"s": "Mathematics"
+},
+{
+"id": "JN012",
+"t": "Vector algebra",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A unit vector perpendicular to both î + ĵ and ĵ + k̂ is:",
+"o": [
+"(î + ĵ + k̂)/√3",
+"(î − ĵ + k̂)/√3",
+"(î + ĵ − k̂)/√3",
+"(î − k̂)/√2"
+],
+"a": 1,
+"m": "(î + ĵ) × (ĵ + k̂) = î − ĵ + k̂, whose length is √3. Dividing gives (î − ĵ + k̂)/√3.",
+"s": "Mathematics"
+},
+{
+"id": "JN013",
+"t": "Vector algebra",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The diagonals of a parallelogram are 2î + ĵ − 2k̂ and î + 3ĵ + k̂. Its area, in square units, is:",
+"o": [
+"3√5",
+"3√10/2",
+"3√10",
+"√90/4"
+],
+"a": 1,
+"m": "Area = ½|d₁ × d₂|. The cross product is 7î − 4ĵ + 5k̂, of length √90 = 3√10. Area = 3√10/2.",
+"s": "Mathematics"
+},
+{
+"id": "JN014",
+"t": "Vector algebra",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The projection of λî + 2ĵ + k̂ on î − 2ĵ + 2k̂ is 1. The value of λ is:",
+"o": [
+"−1",
+"3",
+"9",
+"5"
+],
+"a": 3,
+"m": "Projection = (λ − 4 + 2)/3 = 1, so λ − 2 = 3 and λ = 5.",
+"s": "Mathematics"
+},
+{
+"id": "JN015",
+"t": "Matrices and determinants",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A and B are 3 × 3 matrices with |A| = 2 and |B| = −3. The value of |2A⁻¹Bᵀ| is:",
+"o": [
+"−12",
+"−3",
+"−48",
+"12"
+],
+"a": 0,
+"m": "|2A⁻¹Bᵀ| = 2³ × (1/|A|) × |B| = 8 × ½ × (−3) = −12.",
+"s": "Mathematics"
+},
+{
+"id": "JN016",
+"t": "Matrices and determinants",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The system x + 2y − z = 1, 2x + 5y + z = 4, 3x + 7y + kz = 5 has infinitely many solutions when k is:",
+"o": [
+"1",
+"−1",
+"0",
+"2"
+],
+"a": 2,
+"m": "The determinant of the coefficients is 1(5k − 7) − 2(2k − 3) − 1(14 − 15) = k. It is zero when k = 0. Then the third equation is the sum of the first two (5 = 1 + 4), so the system is consistent and has infinitely many solutions.",
+"s": "Mathematics"
+},
+{
+"id": "JN017",
+"t": "Matrices and determinants",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A is a symmetric matrix and B is a skew-symmetric matrix of the same order. The matrix AB − BA is:",
+"o": [
+"symmetric",
+"a zero matrix",
+"skew-symmetric",
+"an identity matrix"
+],
+"a": 0,
+"m": "(AB − BA)ᵀ = BᵀAᵀ − AᵀBᵀ = −BA + AB = AB − BA. A matrix equal to its transpose is symmetric.",
+"s": "Mathematics"
+},
+{
+"id": "JN018",
+"t": "Matrices and determinants",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A square matrix A satisfies A² − 4A + I = O. Then A⁻¹ is equal to:",
+"o": [
+"A − 4I",
+"4I − A",
+"A + 4I",
+"4A − I"
+],
+"a": 1,
+"m": "Multiply A² − 4A + I = O by A⁻¹: A − 4I + A⁻¹ = O, so A⁻¹ = 4I − A.",
+"s": "Mathematics"
+},
+{
+"id": "JN019",
+"t": "Sequences and series",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The sum of the infinite series 1 + 2/3 + 3/9 + 4/27 + … is:",
+"o": [
+"9/2",
+"3",
+"9/4",
+"3/2"
+],
+"a": 2,
+"m": "This is 1 + 2r + 3r² + … with r = 1/3, whose sum is 1/(1 − r)² = 1/(4/9) = 9/4.",
+"s": "Mathematics"
+},
+{
+"id": "JN020",
+"t": "Sequences and series",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Three positive numbers in GP have product 216 and sum 26. The largest of them is:",
+"o": [
+"24",
+"18",
+"12",
+"16"
+],
+"a": 1,
+"m": "Let them be a/r, a, ar. Then a³ = 216, so a = 6. From 6/r + 6 + 6r = 26, 3r² − 10r + 3 = 0, so r = 3 (or 1/3). The numbers are 2, 6 and 18.",
+"s": "Mathematics"
+},
+{
+"id": "JN021",
+"t": "Sequences and series",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The value of 1/(1·3) + 1/(2·4) + 1/(3·5) + … to infinity is:",
+"o": [
+"1/2",
+"3/4",
+"2/3",
+"1"
+],
+"a": 1,
+"m": "1/(n(n + 2)) = ½[1/n − 1/(n + 2)]. The sum telescopes to ½(1 + 1/2) = 3/4.",
+"s": "Mathematics"
+},
+{
+"id": "JN022",
+"t": "Integrals",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The value of ∫ from 1 to 5 of √x/(√x + √(6 − x)) dx is:",
+"o": [
+"4",
+"2",
+"1",
+"3"
+],
+"a": 1,
+"m": "Replace x by 1 + 5 − x = 6 − x. Adding the two forms gives 2I = ∫ from 1 to 5 of 1 dx = 4, so I = 2.",
+"s": "Mathematics"
+},
+{
+"id": "JN023",
+"t": "Integrals",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The area, in square units, enclosed by the curve y = x² and the line y = 2x + 3 is:",
+"o": [
+"16/3",
+"64/3",
+"9",
+"32/3"
+],
+"a": 3,
+"m": "They meet where x² − 2x − 3 = 0, at x = −1 and x = 3. Area = ∫ from −1 to 3 of (2x + 3 − x²) dx = 32/3.",
+"s": "Mathematics"
+},
+{
+"id": "JN024",
+"t": "Integrals",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "∫ eˣ (x − 1)/x² dx is equal to:",
+"o": [
+"eˣ/x + C",
+"eˣ/x² + C",
+"x eˣ + C",
+"−eˣ/x + C"
+],
+"a": 0,
+"m": "(x − 1)/x² = 1/x − 1/x², which has the form f(x) + f′(x) with f(x) = 1/x. So the integral is eˣ/x + C.",
+"s": "Mathematics"
+},
+{
+"id": "JN025",
+"t": "Integrals",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "∫ dx/√(5 − 4x − x²) is equal to:",
+"o": [
+"(1/3) sin⁻¹((x + 2)/3) + C",
+"sin⁻¹((x + 2)/3) + C",
+"sin⁻¹((x − 2)/3) + C",
+"sin⁻¹((x + 2)/9) + C"
+],
+"a": 1,
+"m": "Complete the square: 5 − 4x − x² = 9 − (x + 2)². The standard result gives sin⁻¹((x + 2)/3) + C.",
+"s": "Mathematics"
+},
+{
+"id": "JN026",
+"t": "Differential equations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The integrating factor of x dy/dx − 3y = x⁵ (x > 0) is:",
+"o": [
+"e⁻³ˣ",
+"x³",
+"1/x",
+"1/x³"
+],
+"a": 3,
+"m": "Divide by x: dy/dx − (3/x)y = x⁴. The integrating factor is e^(∫−3/x dx) = e^(−3 ln x) = 1/x³.",
+"s": "Mathematics"
+},
+{
+"id": "JN027",
+"t": "Differential equations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "If dy/dx = (x + y)/x and y(1) = 0, then y(e) is equal to:",
+"o": [
+"e",
+"0",
+"1",
+"e²"
+],
+"a": 0,
+"m": "The equation is dy/dx − y/x = 1. With integrating factor 1/x, y/x = ln x + C. From y(1) = 0, C = 0. So y = x ln x and y(e) = e.",
+"s": "Mathematics"
+},
+{
+"id": "JN028",
+"t": "Differential equations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The order and degree of the differential equation (d²y/dx²)^(2/3) = 1 + dy/dx are respectively:",
+"o": [
+"2 and 1",
+"2 and 3",
+"1 and 3",
+"2 and 2"
+],
+"a": 3,
+"m": "Cube both sides to clear the fractional power: (d²y/dx²)² = (1 + dy/dx)³. The highest derivative is of order 2 and its power is 2.",
+"s": "Mathematics"
+},
+{
+"id": "JN029",
+"t": "Differential equations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "If dy/dx = 2xy and y(0) = 3, then y(1) is:",
+"o": [
+"3e²",
+"6e",
+"3e",
+"e³"
+],
+"a": 2,
+"m": "Separate the variables: dy/y = 2x dx, so ln y = x² + C and y = 3e^(x²). At x = 1, y = 3e.",
+"s": "Mathematics"
+},
+{
+"id": "JN030",
+"t": "Sets, relations and functions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The domain of f(x) = √(log₀.₅(x − 2)) is:",
+"o": [
+"[3, ∞)",
+"[2, 3]",
+"(2, 3]",
+"(2, ∞)"
+],
+"a": 2,
+"m": "The logarithm needs x − 2 > 0. With base 0.5, log₀.₅(x − 2) ≥ 0 needs x − 2 ≤ 1. So 2 < x ≤ 3.",
+"s": "Mathematics"
+},
+{
+"id": "JN031",
+"t": "Sets, relations and functions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The range of f(x) = x/(1 + |x|) for real x is:",
+"o": [
+"[0, 1)",
+"[−1, 1]",
+"(−∞, ∞)",
+"(−1, 1)"
+],
+"a": 3,
+"m": "For x ≥ 0, f(x) = x/(1 + x) takes values in [0, 1). For x < 0, f(x) = x/(1 − x) takes values in (−1, 0). Together the range is (−1, 1).",
+"s": "Mathematics"
+},
+{
+"id": "JN032",
+"t": "Sets, relations and functions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The number of equivalence relations on a set of 4 elements is:",
+"o": [
+"15",
+"64",
+"10",
+"16"
+],
+"a": 0,
+"m": "Each equivalence relation matches one partition of the set. The partitions of 4 elements number 1 + 7 + 6 + 1 = 15.",
+"s": "Mathematics"
+},
+{
+"id": "JN033",
+"t": "Sets, relations and functions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A function satisfies f(x) + 2f(1/x) = 3x for all x ≠ 0. The value of f(2) is:",
+"o": [
+"1",
+"−3",
+"3",
+"−1"
+],
+"a": 3,
+"m": "Put x = 2: f(2) + 2f(1/2) = 6. Put x = 1/2: f(1/2) + 2f(2) = 3/2. Eliminating f(1/2) gives f(2) − 4f(2) = 6 − 3, so f(2) = −1.",
+"s": "Mathematics"
+},
+{
+"id": "JN034",
+"t": "Coordinate geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The length of the latus rectum of the ellipse 9x² + 25y² = 225 is:",
+"o": [
+"50/3",
+"9/5",
+"6",
+"18/5"
+],
+"a": 3,
+"m": "The ellipse is x²/25 + y²/9 = 1, so a = 5 and b = 3. Latus rectum = 2b²/a = 18/5.",
+"s": "Mathematics"
+},
+{
+"id": "JN035",
+"t": "Coordinate geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The line y = mx + 4 touches the parabola y² = 8x. The point of contact is:",
+"o": [
+"(8, 4)",
+"(8, 8)",
+"(4, 8)",
+"(2, 4)"
+],
+"a": 1,
+"m": "For y² = 4ax with a = 2, tangency needs c = a/m, so 4 = 2/m and m = 1/2. The point of contact is (a/m², 2a/m) = (8, 8).",
+"s": "Mathematics"
+},
+{
+"id": "JN036",
+"t": "Coordinate geometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The image of the point (1, 2) in the line x + y = 5 is:",
+"o": [
+"(2, 3)",
+"(4, 3)",
+"(4, 1)",
+"(3, 4)"
+],
+"a": 3,
+"m": "The foot of the perpendicular from (1, 2) is (2, 3), which lies on x + y = 5. The image is 2(2, 3) − (1, 2) = (3, 4).",
+"s": "Mathematics"
+},
+{
+"id": "JN037",
+"t": "Limits and derivatives",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The value of the limit of (1 − cos 4x)/(x sin 2x) as x → 0 is:",
+"o": [
+"8",
+"2",
+"16",
+"4"
+],
+"a": 3,
+"m": "1 − cos 4x = 2 sin²2x. So the expression is 2 sin 2x/x, which tends to 2 × 2 = 4.",
+"s": "Mathematics"
+},
+{
+"id": "JN038",
+"t": "Limits and derivatives",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The value of the limit of (e³ˣ − 1 − 3x)/x² as x → 0 is:",
+"o": [
+"3/2",
+"9/2",
+"3",
+"9"
+],
+"a": 1,
+"m": "Expand: e³ˣ = 1 + 3x + 9x²/2 + … . After subtracting 1 + 3x and dividing by x², the limit is 9/2.",
+"s": "Mathematics"
+},
+{
+"id": "JN039",
+"t": "Limits and derivatives",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The function f(x) = 2x³ − 9x² + 12x + 1 is decreasing on the interval:",
+"o": [
+"(0, 1)",
+"(2, ∞)",
+"(1, 2)",
+"(−∞, 1)"
+],
+"a": 2,
+"m": "f′(x) = 6x² − 18x + 12 = 6(x − 1)(x − 2), which is negative only for 1 < x < 2.",
+"s": "Mathematics"
+},
+{
+"id": "JN040",
+"t": "Permutations and combinations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "How many four-digit even numbers can be formed from the digits 0, 1, 2, 3 and 4 without repeating a digit?",
+"o": [
+"60",
+"96",
+"48",
+"72"
+],
+"a": 0,
+"m": "If the last digit is 0, there are 4 × 3 × 2 = 24 numbers. If it is 2 or 4, the first digit has 3 choices (not 0), then 3 and 2 choices: 2 × 3 × 3 × 2 = 36. Total = 60.",
+"s": "Mathematics"
+},
+{
+"id": "JN041",
+"t": "Permutations and combinations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A committee of 5 is to be formed from 6 men and 4 women with at least 2 women. The number of ways is:",
+"o": [
+"126",
+"180",
+"246",
+"186"
+],
+"a": 3,
+"m": "Of all C(10, 5) = 252 committees, remove those with no woman, C(6, 5) = 6, and with one woman, 4 × C(6, 4) = 60. That leaves 186.",
+"s": "Mathematics"
+},
+{
+"id": "JN042",
+"t": "Probability",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Machines X and Y make 60% and 40% of the bulbs in a factory. Of these, 2% from X and 3% from Y are faulty. A bulb picked at random is faulty. The probability that Y made it is:",
+"o": [
+"1/2",
+"3/5",
+"1/3",
+"2/5"
+],
+"a": 0,
+"m": "P(faulty) = 0.6 × 0.02 + 0.4 × 0.03 = 0.024. P(Y | faulty) = 0.012/0.024 = 1/2.",
+"s": "Mathematics"
+},
+{
+"id": "JN043",
+"t": "Probability",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "For two events, P(A) = 1/2, P(B) = 1/3 and P(A ∪ B) = 2/3. The value of P(A | B) is:",
+"o": [
+"1/2",
+"2/3",
+"1/3",
+"1/6"
+],
+"a": 0,
+"m": "P(A ∩ B) = 1/2 + 1/3 − 2/3 = 1/6. So P(A | B) = (1/6)/(1/3) = 1/2.",
+"s": "Mathematics"
+},
+{
+"id": "JN044",
+"t": "Probability",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A and B throw a fair die in turns, A first. The first to throw a six wins. The probability that A wins is:",
+"o": [
+"1/2",
+"7/12",
+"6/11",
+"5/11"
+],
+"a": 2,
+"m": "A wins on the 1st, 3rd, 5th, … throw: 1/6 + (5/6)²(1/6) + … = (1/6)/(1 − 25/36) = 6/11.",
+"s": "Mathematics"
+},
+{
+"id": "JN045",
+"t": "Trigonometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The value of sin(2 tan⁻¹(1/3)) + cos(2 tan⁻¹(1/2)) is:",
+"o": [
+"7/5",
+"6/5",
+"4/5",
+"1"
+],
+"a": 1,
+"m": "sin 2θ = 2t/(1 + t²) = (2/3)/(10/9) = 3/5 with t = 1/3. cos 2θ = (1 − t²)/(1 + t²) = (3/4)/(5/4) = 3/5 with t = 1/2. The sum is 6/5.",
+"s": "Mathematics"
+},
+{
+"id": "JN046",
+"t": "Trigonometry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The number of solutions of 2cos²x + 3 sin x = 0 in the interval [0, 2π] is:",
+"o": [
+"2",
+"3",
+"4",
+"1"
+],
+"a": 0,
+"m": "Put cos²x = 1 − sin²x: 2 sin²x − 3 sin x − 2 = 0, so sin x = −1/2 (2 is not possible). In [0, 2π], sin x = −1/2 at 7π/6 and 11π/6.",
+"s": "Mathematics"
+},
+{
+"id": "JN047",
+"t": "Complex numbers",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The points z = x + iy that satisfy |z − 2| = |z − 4i| lie on the line:",
+"o": [
+"2x − y + 3 = 0",
+"x − 2y − 3 = 0",
+"x − 2y + 3 = 0",
+"x + 2y − 5 = 0"
+],
+"a": 2,
+"m": "(x − 2)² + y² = x² + (y − 4)² gives −4x + 4 = −8y + 16, so x − 2y + 3 = 0. It is the perpendicular bisector of the segment joining 2 and 4i.",
+"s": "Mathematics"
+},
+{
+"id": "JN048",
+"t": "Complex numbers",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "If ω is a non-real cube root of unity, then (1 + ω)⁷ is equal to:",
+"o": [
+"−1 − ω",
+"1 + ω",
+"ω",
+"1 − ω"
+],
+"a": 1,
+"m": "Since 1 + ω = −ω², (1 + ω)⁷ = −ω¹⁴ = −ω². That equals 1 + ω.",
+"s": "Mathematics"
+},
+{
+"id": "JN049",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A coil of 200 turns and area 0.05 m² lies with its plane perpendicular to a magnetic field that falls uniformly from 0.6 T to 0.2 T in 0.1 s. The emf induced in the coil is:",
+"o": [
+"60 V",
+"20 V",
+"4 V",
+"40 V"
+],
+"a": 3,
+"m": "emf = N A ΔB/Δt = 200 × 0.05 × 0.4/0.1 = 40 V.",
+"s": "Physics"
+},
+{
+"id": "JN050",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A series LCR circuit has R = 30 Ω, X_L = 80 Ω and X_C = 40 Ω, and is joined to a 200 V (rms) supply. The average power used is:",
+"o": [
+"480 W",
+"800 W",
+"640 W",
+"1333 W"
+],
+"a": 0,
+"m": "Z = √(30² + 40²) = 50 Ω, so I = 200/50 = 4 A. Power is used only in R: P = I²R = 16 × 30 = 480 W.",
+"s": "Physics"
+},
+{
+"id": "JN051",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A metal rod of length 0.5 m turns at 40 rad/s about one end, in a plane perpendicular to a magnetic field of 0.2 T. The emf between its ends is:",
+"o": [
+"2 V",
+"4 V",
+"1 V",
+"0.5 V"
+],
+"a": 2,
+"m": "For a rod turning about one end, emf = ½BωL² = ½ × 0.2 × 40 × 0.25 = 1 V.",
+"s": "Physics"
+},
+{
+"id": "JN052",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The current in a 4 mH inductor rises from 2 A to 5 A. The increase in the energy stored in it is:",
+"o": [
+"18 mJ",
+"42 mJ",
+"6 mJ",
+"84 mJ"
+],
+"a": 1,
+"m": "ΔU = ½L(I₂² − I₁²) = ½ × 4 × 10⁻³ × (25 − 4) = 42 × 10⁻³ J.",
+"s": "Physics"
+},
+{
+"id": "JN053",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "An ideal transformer has 1000 primary turns and 50 secondary turns. The primary is joined to 220 V AC and the secondary drives a 5.5 Ω resistor. The primary current is:",
+"o": [
+"0.05 A",
+"2 A",
+"0.1 A",
+"0.4 A"
+],
+"a": 2,
+"m": "Secondary voltage = 220 × 50/1000 = 11 V, so the secondary current is 11/5.5 = 2 A. With no loss, 220 × I = 11 × 2, so I = 0.1 A.",
+"s": "Physics"
+},
+{
+"id": "JN054",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "An LCR series circuit is at resonance. If the capacitance alone is made four times as large, the resonant frequency becomes:",
+"o": [
+"half",
+"double",
+"unchanged",
+"one fourth"
+],
+"a": 0,
+"m": "f₀ = 1/(2π√(LC)). Making C four times as large doubles √(LC), so f₀ is halved.",
+"s": "Physics"
+},
+{
+"id": "JN055",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The current in an AC circuit is i = 5 sin(100πt + π/6) A and the voltage is v = 40 sin(100πt − π/6) V. The average power is:",
+"o": [
+"100 W",
+"86.6 W",
+"50 W",
+"200 W"
+],
+"a": 2,
+"m": "The phase difference is π/3. P = ½ V₀I₀ cos φ = ½ × 40 × 5 × ½ = 50 W.",
+"s": "Physics"
+},
+{
+"id": "JN056",
+"t": "Electromagnetic induction and AC",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "A bar magnet is dropped, north pole first, through a horizontal closed copper ring. While it is approaching the ring, its acceleration is:",
+"o": [
+"equal to g",
+"zero",
+"less than g",
+"more than g"
+],
+"a": 2,
+"m": "By Lenz's law the induced current opposes the change that causes it, so the ring repels the approaching magnet and its acceleration is less than g.",
+"s": "Physics"
+},
+{
+"id": "JN057",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The magnetic field of a plane electromagnetic wave in vacuum has amplitude 2 × 10⁻⁷ T. The amplitude of its electric field is:",
+"o": [
+"30 V/m",
+"60 V/m",
+"600 V/m",
+"6.7 × 10⁻¹⁶ V/m"
+],
+"a": 1,
+"m": "E₀ = cB₀ = 3 × 10⁸ × 2 × 10⁻⁷ = 60 V/m.",
+"s": "Physics"
+},
+{
+"id": "JN058",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a plane electromagnetic wave the electric field at a point is along +y and the wave travels along +x. The magnetic field at that instant and point is along:",
+"o": [
+"+z",
+"+x",
+"−z",
+"−y"
+],
+"a": 0,
+"m": "E × B points along the direction of travel. ĵ × k̂ = î, so B is along +z.",
+"s": "Physics"
+},
+{
+"id": "JN059",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "The correct order of increasing wavelength is:",
+"o": [
+"X-rays, ultraviolet, infrared, microwaves",
+"X-rays, infrared, ultraviolet, microwaves",
+"microwaves, infrared, ultraviolet, X-rays",
+"ultraviolet, X-rays, microwaves, infrared"
+],
+"a": 0,
+"m": "X-rays have the shortest wavelengths here, then ultraviolet, then infrared, and microwaves the longest.",
+"s": "Physics"
+},
+{
+"id": "JN060",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A parallel-plate capacitor is being charged by a steady current of 0.15 A. The total displacement current between its plates is:",
+"o": [
+"0.075 A",
+"0.30 A",
+"zero",
+"0.15 A"
+],
+"a": 3,
+"m": "The displacement current ε₀ dΦ/dt between the plates equals the conduction current in the wires, so it is 0.15 A.",
+"s": "Physics"
+},
+{
+"id": "JN061",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Light of intensity 18 W/cm² falls normally on a perfectly absorbing surface of area 20 cm² for 30 minutes. The total momentum delivered to it is:",
+"o": [
+"4.32 × 10⁻³ kg m/s",
+"2.16 × 10⁻³ kg m/s",
+"3.6 × 10⁻⁵ kg m/s",
+"1.08 × 10⁻³ kg m/s"
+],
+"a": 1,
+"m": "Energy = 18 × 20 × 1800 = 6.48 × 10⁵ J. For full absorption p = U/c = 6.48 × 10⁵/(3 × 10⁸) = 2.16 × 10⁻³ kg m/s.",
+"s": "Physics"
+},
+{
+"id": "JN062",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The electric field of an electromagnetic wave in a medium is E = E₀ sin(2 × 10⁷x − 4 × 10¹⁵t), in SI units. The refractive index of the medium is:",
+"o": [
+"1.33",
+"2",
+"1.2",
+"1.5"
+],
+"a": 3,
+"m": "Speed = ω/k = 4 × 10¹⁵/(2 × 10⁷) = 2 × 10⁸ m/s. Refractive index = 3 × 10⁸/(2 × 10⁸) = 1.5.",
+"s": "Physics"
+},
+{
+"id": "JN063",
+"t": "Electromagnetic waves",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a plane electromagnetic wave in vacuum, the ratio of the average energy density of the electric field to that of the magnetic field is:",
+"o": [
+"1 : 1",
+"c : 1",
+"1 : 2",
+"c² : 1"
+],
+"a": 0,
+"m": "Since E₀ = cB₀ and c² = 1/(μ₀ε₀), ½ε₀E² = B²/(2μ₀). The two energy densities are equal.",
+"s": "Physics"
+},
+{
+"id": "JN064",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "With light of 400 nm the stopping potential for a metal is 0.8 V. With light of 310 nm it is (hc = 1240 eV nm):",
+"o": [
+"0.9 V",
+"0.62 V",
+"1.7 V",
+"1.03 V"
+],
+"a": 2,
+"m": "The photon energies are 1240/400 = 3.1 eV and 1240/310 = 4.0 eV. The stopping potential rises by the difference, 0.9 V, to 1.7 V.",
+"s": "Physics"
+},
+{
+"id": "JN065",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A proton and an alpha particle are accelerated from rest through the same potential difference. The ratio of their de Broglie wavelengths λ_p : λ_α is:",
+"o": [
+"√2 : 1",
+"1 : 2√2",
+"2 : 1",
+"2√2 : 1"
+],
+"a": 3,
+"m": "λ = h/√(2mqV). λ_p/λ_α = √(m_α q_α/(m_p q_p)) = √(4 × 2) = 2√2.",
+"s": "Physics"
+},
+{
+"id": "JN066",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "When light of frequency 2f₀ falls on a metal of threshold frequency f₀, the fastest electrons have speed v. For light of frequency 5f₀ the greatest speed is:",
+"o": [
+"√5 v",
+"2.5v",
+"4v",
+"2v"
+],
+"a": 3,
+"m": "The maximum kinetic energy is h(f − f₀): hf₀ in the first case and 4hf₀ in the second. Four times the energy means twice the speed.",
+"s": "Physics"
+},
+{
+"id": "JN067",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The intensity of light falling on a photosensitive surface is doubled at the same frequency, which is above the threshold. Then:",
+"o": [
+"both the saturation current and the stopping potential double",
+"the saturation current doubles and the stopping potential is unchanged",
+"the stopping potential doubles and the saturation current is unchanged",
+"neither of them changes"
+],
+"a": 1,
+"m": "More photons per second free more electrons, so the saturation current doubles. The energy of each photon is the same, so the stopping potential does not change.",
+"s": "Physics"
+},
+{
+"id": "JN068",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The de Broglie wavelength of an electron accelerated from rest through 100 V is closest to:",
+"o": [
+"12.3 nm",
+"1.23 nm",
+"0.123 nm",
+"0.0123 nm"
+],
+"a": 2,
+"m": "For an electron λ = 1.227/√V nm = 1.227/10 = 0.123 nm.",
+"s": "Physics"
+},
+{
+"id": "JN069",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A 100 W source emits light of wavelength 600 nm. The number of photons it emits each second is about (h = 6.63 × 10⁻³⁴ J s):",
+"o": [
+"3 × 10²²",
+"3 × 10²⁰",
+"6 × 10²⁰",
+"3 × 10¹⁸"
+],
+"a": 1,
+"m": "Energy of one photon = hc/λ = 6.63 × 10⁻³⁴ × 3 × 10⁸/(6 × 10⁻⁷) ≈ 3.3 × 10⁻¹⁹ J. Number = 100/(3.3 × 10⁻¹⁹) ≈ 3 × 10²⁰.",
+"s": "Physics"
+},
+{
+"id": "JN070",
+"t": "Dual nature of matter and radiation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A graph of stopping potential against the frequency of light is a straight line for every metal. Its slope is:",
+"o": [
+"φ/e, different for each metal",
+"h, the same for all metals",
+"h/e, different for each metal",
+"h/e, the same for all metals"
+],
+"a": 3,
+"m": "eV₀ = hf − φ gives V₀ = (h/e)f − φ/e. The slope h/e has no property of the metal in it; only the intercept depends on the metal.",
+"s": "Physics"
+},
+{
+"id": "JN071",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a p–n junction diode, making the reverse bias larger (below breakdown) makes the depletion region:",
+"o": [
+"of the same width",
+"disappear",
+"wider",
+"narrower"
+],
+"a": 2,
+"m": "Reverse bias pulls the majority carriers away from the junction, so the depletion region widens.",
+"s": "Physics"
+},
+{
+"id": "JN072",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A Zener diode of breakdown voltage 6 V is joined across a 2 kΩ load. A 10 V supply feeds the pair through a 500 Ω series resistor. The current in the Zener diode is:",
+"o": [
+"5 mA",
+"3 mA",
+"11 mA",
+"8 mA"
+],
+"a": 0,
+"m": "The series resistor carries (10 − 6)/500 = 8 mA. The load carries 6/2000 = 3 mA. The Zener diode takes the rest, 8 − 3 = 5 mA.",
+"s": "Physics"
+},
+{
+"id": "JN073",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "Which one of these, added in a small amount to pure silicon, makes a p-type semiconductor?",
+"o": [
+"Phosphorus",
+"Boron",
+"Antimony",
+"Arsenic"
+],
+"a": 1,
+"m": "Boron has three valence electrons, so it leaves holes and gives a p-type material. The other three have five valence electrons and give n-type material.",
+"s": "Physics"
+},
+{
+"id": "JN074",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The output of a logic circuit is Y = NOT(NOT A AND NOT B). It is the same as that of:",
+"o": [
+"an AND gate",
+"a NAND gate",
+"an OR gate",
+"a NOR gate"
+],
+"a": 2,
+"m": "By De Morgan's law, NOT(NOT A AND NOT B) = A OR B.",
+"s": "Physics"
+},
+{
+"id": "JN075",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "An AC input of 50 Hz is given to a full-wave rectifier. The frequency of the ripple in its output is:",
+"o": [
+"200 Hz",
+"50 Hz",
+"100 Hz",
+"25 Hz"
+],
+"a": 2,
+"m": "Both halves of each input cycle give an output pulse, so there are two pulses in every cycle and the ripple frequency is 100 Hz.",
+"s": "Physics"
+},
+{
+"id": "JN076",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A semiconductor has an energy gap of 1.9 eV. A light-emitting diode made from it gives light of wavelength about (hc = 1240 eV nm):",
+"o": [
+"1240 nm",
+"553 nm",
+"453 nm",
+"653 nm"
+],
+"a": 3,
+"m": "λ = hc/E = 1240/1.9 ≈ 653 nm, which is red light.",
+"s": "Physics"
+},
+{
+"id": "JN077",
+"t": "Electronic devices",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Two inputs A and B are joined together at the input of a NAND gate, so that A = B. The gate then works as:",
+"o": [
+"a NOT gate",
+"a NOR gate",
+"an AND gate",
+"an OR gate"
+],
+"a": 0,
+"m": "With both inputs equal to A, the output is NOT(A AND A) = NOT A.",
+"s": "Physics"
+},
+{
+"id": "JN078",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A screw gauge has a pitch of 0.5 mm and 50 divisions on its circular scale. With the jaws closed the zero of the circular scale is 3 divisions below the reference line. For a wire the main scale shows 2.5 mm and the circular scale 28. The diameter is:",
+"o": [
+"2.75 mm",
+"2.81 mm",
+"2.72 mm",
+"2.78 mm"
+],
+"a": 0,
+"m": "Least count = 0.5/50 = 0.01 mm. The zero error is +0.03 mm. Diameter = 2.5 + 0.28 − 0.03 = 2.75 mm.",
+"s": "Physics"
+},
+{
+"id": "JN079",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a vernier calliper, 20 vernier divisions equal 19 main-scale divisions of 1 mm each. Its least count is:",
+"o": [
+"0.05 mm",
+"0.1 mm",
+"0.02 mm",
+"0.95 mm"
+],
+"a": 0,
+"m": "Least count = 1 main division − 1 vernier division = 1 − 19/20 = 0.05 mm.",
+"s": "Physics"
+},
+{
+"id": "JN080",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a metre-bridge experiment a 6 Ω resistor in the left gap balances an unknown resistor in the right gap at 40 cm from the left end. The unknown resistance is:",
+"o": [
+"12 Ω",
+"9 Ω",
+"4 Ω",
+"2.4 Ω"
+],
+"a": 1,
+"m": "6/X = 40/60, so X = 6 × 60/40 = 9 Ω.",
+"s": "Physics"
+},
+{
+"id": "JN081",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a resonance-tube experiment the first two resonances occur at air-column lengths of 17 cm and 53 cm with a 480 Hz tuning fork. The speed of sound is:",
+"o": [
+"345.6 m/s",
+"172.8 m/s",
+"508.8 m/s",
+"326.4 m/s"
+],
+"a": 0,
+"m": "The gap between the two lengths is half a wavelength, so λ = 2 × 36 = 72 cm. v = 480 × 0.72 = 345.6 m/s. The end correction cancels out.",
+"s": "Physics"
+},
+{
+"id": "JN082",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A galvanometer of resistance G shows a deflection θ. When a shunt S is joined across it (half-deflection method, with a very large series resistance R), the deflection becomes θ/2. Then G is nearly equal to:",
+"o": [
+"S/2",
+"S",
+"2S",
+"R"
+],
+"a": 1,
+"m": "When R is very large the main current hardly changes. Half the deflection means half the current goes through the shunt, so G ≈ S.",
+"s": "Physics"
+},
+{
+"id": "JN083",
+"t": "Experimental skills",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In finding g with a simple pendulum, the length is measured to 1% and the period to 2%. The largest percentage error in g is:",
+"o": [
+"1%",
+"4%",
+"3%",
+"5%"
+],
+"a": 3,
+"m": "g = 4π²L/T², so the percentage errors add as ΔL/L + 2ΔT/T = 1 + 4 = 5%.",
+"s": "Physics"
+},
+{
+"id": "JN084",
+"t": "Kinetic theory of gases",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The rms speed of the molecules of a gas at 27 °C is v. The temperature at which it becomes 2v is:",
+"o": [
+"927 °C",
+"108 °C",
+"627 °C",
+"1200 °C"
+],
+"a": 0,
+"m": "v_rms ∝ √T, so doubling the speed needs 4 times the absolute temperature: 4 × 300 = 1200 K = 927 °C.",
+"s": "Physics"
+},
+{
+"id": "JN085",
+"t": "Kinetic theory of gases",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The average kinetic energy of translation of a molecule of an ideal gas at temperature T is:",
+"o": [
+"larger for diatomic gases",
+"larger for heavier molecules",
+"smaller at higher pressure",
+"the same for all gases"
+],
+"a": 3,
+"m": "It equals (3/2)k_BT, which depends on temperature alone.",
+"s": "Physics"
+},
+{
+"id": "JN086",
+"t": "Kinetic theory of gases",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "One mole of a monatomic gas is mixed with one mole of a rigid diatomic gas. The ratio γ = C_p/C_v of the mixture is:",
+"o": [
+"4/3",
+"3/2",
+"7/5",
+"5/3"
+],
+"a": 1,
+"m": "C_v = (3R/2 + 5R/2)/2 = 2R and C_p = C_v + R = 3R. So γ = 3/2.",
+"s": "Physics"
+},
+{
+"id": "JN087",
+"t": "Kinetic theory of gases",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "At constant temperature the pressure of an ideal gas is doubled. The mean free path of its molecules becomes:",
+"o": [
+"four times",
+"double",
+"half",
+"unchanged"
+],
+"a": 2,
+"m": "Mean free path = 1/(√2 πd²n), and n = P/(k_BT) doubles, so the mean free path is halved.",
+"s": "Physics"
+},
+{
+"id": "JN088",
+"t": "Kinetic theory of gases",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The ratio of the rms speed of hydrogen molecules (M = 2) to that of oxygen molecules (M = 32) at the same temperature is:",
+"o": [
+"1 : 4",
+"4 : 1",
+"2 : 1",
+"16 : 1"
+],
+"a": 1,
+"m": "v_rms = √(3RT/M), so the ratio is √(32/2) = 4.",
+"s": "Physics"
+},
+{
+"id": "JN089",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A circular coil of 50 turns and radius 5 cm carries 2 A. The magnetic field at its centre is (μ₀ = 4π × 10⁻⁷ SI):",
+"o": [
+"8π × 10⁻⁴ T",
+"2π × 10⁻⁴ T",
+"4π × 10⁻⁶ T",
+"4π × 10⁻⁴ T"
+],
+"a": 3,
+"m": "B = μ₀NI/(2R) = 4π × 10⁻⁷ × 50 × 2/(0.1) = 4π × 10⁻⁴ T.",
+"s": "Physics"
+},
+{
+"id": "JN090",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A proton and a deuteron with the same kinetic energy enter a uniform magnetic field at right angles to it. The ratio of the radii of their paths r_p : r_d is:",
+"o": [
+"1 : 2",
+"1 : 1",
+"1 : √2",
+"√2 : 1"
+],
+"a": 2,
+"m": "r = √(2mK)/(qB). The charges are equal, so r ∝ √m and r_p : r_d = 1 : √2.",
+"s": "Physics"
+},
+{
+"id": "JN091",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Two long parallel wires 10 cm apart carry 5 A and 8 A in the same direction. The force on 1 m of either wire is:",
+"o": [
+"4 × 10⁻⁵ N, attractive",
+"8 × 10⁻⁵ N, attractive",
+"8 × 10⁻⁵ N, repulsive",
+"8 × 10⁻⁷ N, repulsive"
+],
+"a": 1,
+"m": "F/L = μ₀I₁I₂/(2πd) = 2 × 10⁻⁷ × 5 × 8/0.1 = 8 × 10⁻⁵ N/m. Currents in the same direction attract.",
+"s": "Physics"
+},
+{
+"id": "JN092",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "A galvanometer of resistance 50 Ω gives full deflection for 2 mA. To change it into a voltmeter that reads up to 10 V, the resistance to be joined in series is:",
+"o": [
+"4500 Ω",
+"0.01 Ω",
+"4950 Ω",
+"5000 Ω"
+],
+"a": 2,
+"m": "Total resistance needed = 10/(2 × 10⁻³) = 5000 Ω. Series resistance = 5000 − 50 = 4950 Ω.",
+"s": "Physics"
+},
+{
+"id": "JN093",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The magnetic susceptibility of a substance is small and negative. The substance is:",
+"o": [
+"paramagnetic",
+"diamagnetic",
+"ferromagnetic",
+"a permanent magnet"
+],
+"a": 1,
+"m": "A small negative susceptibility means weak magnetisation opposite to the applied field, which is the mark of a diamagnetic substance.",
+"s": "Physics"
+},
+{
+"id": "JN094",
+"t": "Magnetic effects of current and magnetism",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A particle of charge q moves with velocity v through a region where E and B are uniform and perpendicular to each other and to v, and it is not deflected. Its speed is:",
+"o": [
+"qE/B",
+"B/E",
+"EB",
+"E/B"
+],
+"a": 3,
+"m": "The electric and magnetic forces balance: qE = qvB, so v = E/B whatever the charge or mass.",
+"s": "Physics"
+},
+{
+"id": "JN095",
+"t": "Gravitation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The height above the Earth's surface at which g becomes one ninth of its surface value is (R = radius of the Earth):",
+"o": [
+"2R",
+"8R",
+"3R",
+"R"
+],
+"a": 0,
+"m": "g′ = g[R/(R + h)]² = g/9 gives R + h = 3R, so h = 2R.",
+"s": "Physics"
+},
+{
+"id": "JN096",
+"t": "Gravitation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A satellite in a circular orbit of radius r has a period T. The period in an orbit of radius 4r is:",
+"o": [
+"2T",
+"4T",
+"16T",
+"8T"
+],
+"a": 3,
+"m": "T² ∝ r³, so the period is multiplied by 4^(3/2) = 8.",
+"s": "Physics"
+},
+{
+"id": "JN097",
+"t": "Gravitation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The work needed to lift a body of mass m from the Earth's surface to a height equal to the Earth's radius R is:",
+"o": [
+"mgR",
+"mgR/2",
+"mgR/4",
+"2mgR"
+],
+"a": 1,
+"m": "Change in potential energy = GMm/R − GMm/(2R) = GMm/(2R) = mgR/2, since GM = gR².",
+"s": "Physics"
+},
+{
+"id": "JN098",
+"t": "Gravitation",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "At the same distance R/2 from the Earth's surface, going down and going up, the ratio g(depth) : g(height) is:",
+"o": [
+"8 : 9",
+"9 : 8",
+"3 : 4",
+"1 : 1"
+],
+"a": 1,
+"m": "At depth R/2, g is halved: g/2. At height R/2, g is g/(3/2)² = 4g/9. The ratio is (1/2)/(4/9) = 9/8.",
+"s": "Physics"
+},
+{
+"id": "JN099",
+"t": "Ray optics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A thin convex lens of focal length 20 cm (refractive index 1.5) is put in water (refractive index 4/3). Its focal length becomes:",
+"o": [
+"20 cm",
+"40 cm",
+"60 cm",
+"80 cm"
+],
+"a": 3,
+"m": "In air 1/f ∝ (1.5 − 1) = 0.5. In water it is ∝ (1.5/(4/3) − 1) = 0.125. The focal length is 4 times as large: 80 cm.",
+"s": "Physics"
+},
+{
+"id": "JN100",
+"t": "Wave optics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a Young's double-slit experiment, light of 480 nm and 640 nm falls on the slits together. The lowest order of the 480 nm light whose bright fringe falls on a bright fringe of the 640 nm light (other than the central one) is:",
+"o": [
+"3",
+"6",
+"4",
+"8"
+],
+"a": 2,
+"m": "The fringes meet when n₁ × 480 = n₂ × 640, so n₁/n₂ = 4/3. The lowest value of n₁ is 4.",
+"s": "Physics"
+},
+{
+"id": "JN101",
+"t": "Wave optics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Two waves of intensities I and 9I interfere. The ratio of the greatest to the least intensity is:",
+"o": [
+"4 : 1",
+"10 : 8",
+"9 : 1",
+"16 : 1"
+],
+"a": 0,
+"m": "Amplitudes are in the ratio 1 : 3. I_max : I_min = (3 + 1)² : (3 − 1)² = 16 : 4 = 4 : 1.",
+"s": "Physics"
+},
+{
+"id": "JN102",
+"t": "Ray optics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Light passes from a medium of refractive index √2 into air. The critical angle is:",
+"o": [
+"30°",
+"90°",
+"45°",
+"60°"
+],
+"a": 2,
+"m": "sin C = 1/√2, so C = 45°.",
+"s": "Physics"
+},
+{
+"id": "JN103",
+"t": "Rotational motion",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A solid sphere rolls without slipping down an incline of height 1.4 m. Its speed at the bottom is (g = 10 m/s²):",
+"o": [
+"√14 m/s",
+"√20 m/s",
+"√28 m/s",
+"5 m/s"
+],
+"a": 1,
+"m": "For a solid sphere v² = 2gh/(1 + 2/5) = 28/1.4 = 20, so v = √20 m/s.",
+"s": "Physics"
+},
+{
+"id": "JN104",
+"t": "Rotational motion",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A disc turning freely at 60 rad/s has an identical disc at rest dropped on it on the same axis. They then turn together at:",
+"o": [
+"42 rad/s",
+"15 rad/s",
+"60 rad/s",
+"30 rad/s"
+],
+"a": 3,
+"m": "Angular momentum is conserved: I × 60 = 2I × ω, so ω = 30 rad/s.",
+"s": "Physics"
+},
+{
+"id": "JN105",
+"t": "Rotational motion",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The moment of inertia of a uniform rod of mass M and length L about an axis perpendicular to it through a point L/4 from one end is:",
+"o": [
+"ML²/12",
+"7ML²/48",
+"ML²/3",
+"ML²/48"
+],
+"a": 1,
+"m": "The axis is L/4 from the centre. By the parallel-axis theorem, I = ML²/12 + M(L/4)² = ML²(4 + 3)/48 = 7ML²/48.",
+"s": "Physics"
+},
+{
+"id": "JN106",
+"t": "Thermodynamics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A Carnot engine working between 500 K and 300 K takes in 1000 J of heat from the source in each cycle. The work done per cycle is:",
+"o": [
+"400 J",
+"600 J",
+"1000 J",
+"300 J"
+],
+"a": 0,
+"m": "Efficiency = 1 − 300/500 = 0.4. Work = 0.4 × 1000 = 400 J.",
+"s": "Physics"
+},
+{
+"id": "JN107",
+"t": "Thermodynamics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "An ideal monatomic gas (γ = 5/3) is compressed adiabatically to one eighth of its volume. Its absolute temperature becomes:",
+"o": [
+"8 times",
+"4 times",
+"32 times",
+"2 times"
+],
+"a": 1,
+"m": "TV^(γ−1) is constant, so T₂/T₁ = 8^(2/3) = 4.",
+"s": "Physics"
+},
+{
+"id": "JN108",
+"t": "Thermodynamics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A gas takes in 500 J of heat and expands by 2 × 10⁻³ m³ at a constant pressure of 1 × 10⁵ Pa. The change in its internal energy is:",
+"o": [
+"500 J",
+"700 J",
+"300 J",
+"200 J"
+],
+"a": 2,
+"m": "Work done by the gas = PΔV = 200 J. ΔU = Q − W = 500 − 200 = 300 J.",
+"s": "Physics"
+},
+{
+"id": "JN109",
+"t": "Atoms and nuclei",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The energy needed to take the electron in a hydrogen atom from n = 2 to n = 4 is (ground-state energy −13.6 eV):",
+"o": [
+"2.55 eV",
+"0.85 eV",
+"10.2 eV",
+"3.4 eV"
+],
+"a": 0,
+"m": "E₄ − E₂ = −0.85 − (−3.4) = 2.55 eV.",
+"s": "Physics"
+},
+{
+"id": "JN110",
+"t": "Atoms and nuclei",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A radioactive sample has a half-life of 20 minutes. The fraction left undecayed after 1 hour 40 minutes is:",
+"o": [
+"1/64",
+"1/5",
+"1/32",
+"1/16"
+],
+"a": 2,
+"m": "100 minutes are 5 half-lives, so the fraction left is (1/2)⁵ = 1/32.",
+"s": "Physics"
+},
+{
+"id": "JN111",
+"t": "Units and measurements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "If force F, velocity V and time T are taken as the fundamental quantities, the dimensional formula of mass is:",
+"o": [
+"F T² V⁻¹",
+"F V⁻¹ T⁻¹",
+"F V T⁻¹",
+"F T V⁻¹"
+],
+"a": 3,
+"m": "F = MV/T, so M = F T V⁻¹.",
+"s": "Physics"
+},
+{
+"id": "JN112",
+"t": "Units and measurements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A physical quantity is P = a³b²/(c√d). The percentage errors in a, b, c and d are 1%, 3%, 2% and 4%. The percentage error in P is:",
+"o": [
+"13%",
+"10%",
+"9%",
+"15%"
+],
+"a": 0,
+"m": "Errors add with the powers: 3(1) + 2(3) + 1(2) + ½(4) = 3 + 6 + 2 + 2 = 13%.",
+"s": "Physics"
+},
+{
+"id": "JN113",
+"t": "Oscillations",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The displacement of a body in simple harmonic motion is x = A sin ωt. Its kinetic energy equals three times its potential energy when x is:",
+"o": [
+"A/√2",
+"A/4",
+"√3A/2",
+"A/2"
+],
+"a": 3,
+"m": "If K = 3U, the total energy is 4U: ½kA² = 4 × ½kx², so x = A/2.",
+"s": "Physics"
+},
+{
+"id": "JN114",
+"t": "Electrostatics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Two point charges +4 μC and −1 μC are 30 cm apart. The distance from the −1 μC charge, on the far side from the +4 μC charge, at which the electric field is zero is:",
+"o": [
+"60 cm",
+"15 cm",
+"10 cm",
+"30 cm"
+],
+"a": 3,
+"m": "Set 4/(30 + x)² = 1/x². Then 2x = 30 + x, so x = 30 cm.",
+"s": "Physics"
+},
+{
+"id": "JN115",
+"t": "Properties of solids and liquids",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Eight equal drops of water, each falling at a terminal speed v, join to form one drop. Its terminal speed is:",
+"o": [
+"2v",
+"v",
+"4v",
+"8v"
+],
+"a": 2,
+"m": "The volume is 8 times as large, so the radius doubles. Terminal speed ∝ r², so it becomes 4v.",
+"s": "Physics"
+},
+{
+"id": "JN116",
+"t": "Properties of solids and liquids",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A wire of length L and radius r stretches by l under a load. A wire of the same material with length 2L and radius 2r stretches under the same load by:",
+"o": [
+"l/2",
+"2l",
+"l/4",
+"l"
+],
+"a": 0,
+"m": "Extension = FL/(πr²Y). Doubling L doubles it and doubling r divides it by 4, so it is l/2.",
+"s": "Physics"
+},
+{
+"id": "JN117",
+"t": "Atomic structure",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The number of radial nodes and angular nodes in a 4p orbital are respectively:",
+"o": [
+"2 and 0",
+"2 and 1",
+"1 and 2",
+"3 and 1"
+],
+"a": 1,
+"m": "Radial nodes = n − l − 1 = 4 − 1 − 1 = 2. Angular nodes = l = 1.",
+"s": "Chemistry"
+},
+{
+"id": "JN118",
+"t": "Atomic structure",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The energy of the electron in the second orbit of He⁺ is (ground state of hydrogen −13.6 eV):",
+"o": [
+"−27.2 eV",
+"−13.6 eV",
+"−54.4 eV",
+"−3.4 eV"
+],
+"a": 1,
+"m": "E = −13.6 Z²/n² = −13.6 × 4/4 = −13.6 eV.",
+"s": "Chemistry"
+},
+{
+"id": "JN119",
+"t": "Atomic structure",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The wavelength of the first line of the Balmer series of hydrogen is λ. The wavelength of the second line of the same series is:",
+"o": [
+"3λ/4",
+"20λ/27",
+"27λ/20",
+"5λ/9"
+],
+"a": 1,
+"m": "1/λ = R(1/4 − 1/9) = 5R/36 and 1/λ′ = R(1/4 − 1/16) = 3R/16. So λ′ = λ × (5/36)/(3/16) = 20λ/27.",
+"s": "Chemistry"
+},
+{
+"id": "JN120",
+"t": "Atomic structure",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The largest number of electrons in an atom that can have n = 4 and m_l = +1 is:",
+"o": [
+"6",
+"10",
+"8",
+"2"
+],
+"a": 0,
+"m": "m_l = +1 is found in the 4p, 4d and 4f subshells, once in each. Three orbitals hold 3 × 2 = 6 electrons.",
+"s": "Chemistry"
+},
+{
+"id": "JN121",
+"t": "Periodic properties",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The correct order of first ionisation enthalpy is:",
+"o": [
+"B < Be < N < O",
+"Be < B < O < N",
+"Be < B < N < O",
+"B < Be < O < N"
+],
+"a": 3,
+"m": "Be (filled 2s) is above B, and N (half-filled 2p) is above O. The values are about 801, 899, 1314 and 1402 kJ/mol for B, Be, O and N.",
+"s": "Chemistry"
+},
+{
+"id": "JN122",
+"t": "Periodic properties",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Among the ions O²⁻, F⁻, Na⁺ and Mg²⁺, the largest is:",
+"o": [
+"Mg²⁺",
+"F⁻",
+"O²⁻",
+"Na⁺"
+],
+"a": 2,
+"m": "All four have 10 electrons. The one with the smallest nuclear charge, O²⁻ (Z = 8), holds them least tightly and is the largest.",
+"s": "Chemistry"
+},
+{
+"id": "JN123",
+"t": "Periodic properties",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The element whose electron gain enthalpy is the most negative is:",
+"o": [
+"chlorine",
+"bromine",
+"oxygen",
+"fluorine"
+],
+"a": 0,
+"m": "Chlorine has the most negative value. In fluorine the added electron meets strong repulsion in the small 2p subshell.",
+"s": "Chemistry"
+},
+{
+"id": "JN124",
+"t": "Periodic properties",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "The oxide that is amphoteric is:",
+"o": [
+"Na₂O",
+"Al₂O₃",
+"SO₃",
+"Cl₂O₇"
+],
+"a": 1,
+"m": "Al₂O₃ reacts with both acids and bases. Na₂O is basic, while SO₃ and Cl₂O₇ are acidic.",
+"s": "Chemistry"
+},
+{
+"id": "JN125",
+"t": "Periodic properties",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The successive ionisation enthalpies of an element (kJ/mol) are 738, 1451, 7733 and 10540. The element belongs to group:",
+"o": [
+"2",
+"3",
+"1",
+"13"
+],
+"a": 0,
+"m": "The large jump comes after the second electron, so the atom has two valence electrons and belongs to group 2.",
+"s": "Chemistry"
+},
+{
+"id": "JN126",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The pair in which both species have the same shape is:",
+"o": [
+"XeF₂ and I₃⁻",
+"CO₂ and SO₂",
+"BF₃ and PF₃",
+"XeF₄ and SF₄"
+],
+"a": 0,
+"m": "XeF₂ and I₃⁻ both have 2 bond pairs and 3 lone pairs on the central atom, and both are linear. In the other pairs the lone pairs differ.",
+"s": "Chemistry"
+},
+{
+"id": "JN127",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The number of P–OH bonds in H₃PO₃ and in H₃PO₂ respectively is:",
+"o": [
+"1 and 2",
+"2 and 1",
+"3 and 3",
+"3 and 2"
+],
+"a": 1,
+"m": "H₃PO₃ has two P–OH bonds and one P–H bond. H₃PO₂ has one P–OH bond and two P–H bonds.",
+"s": "Chemistry"
+},
+{
+"id": "JN128",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The hydride with the highest boiling point among these is:",
+"o": [
+"PH₃",
+"HCl",
+"AsH₃",
+"NH₃"
+],
+"a": 3,
+"m": "NH₃ (about 240 K) boils higher than AsH₃ (about 211 K), HCl (about 188 K) and PH₃ (about 185 K) because its molecules form hydrogen bonds.",
+"s": "Chemistry"
+},
+{
+"id": "JN129",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The correct order of strength of the oxoacids of chlorine is:",
+"o": [
+"HClO < HClO₃ < HClO₂ < HClO₄",
+"HClO < HClO₂ < HClO₃ < HClO₄",
+"HClO₂ < HClO < HClO₄ < HClO₃",
+"HClO₄ < HClO₃ < HClO₂ < HClO"
+],
+"a": 1,
+"m": "More oxygen atoms on chlorine spread the negative charge of the anion over more atoms, so acid strength rises from HClO to HClO₄.",
+"s": "Chemistry"
+},
+{
+"id": "JN130",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Which one of these molecules has an electron-deficient central atom and acts as a Lewis acid?",
+"o": [
+"CCl₄",
+"H₂O",
+"BF₃",
+"NH₃"
+],
+"a": 2,
+"m": "Boron in BF₃ has only six valence electrons, so it can accept a lone pair. The others have complete octets.",
+"s": "Chemistry"
+},
+{
+"id": "JN131",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The oxidation state +1 is more stable than +3 for thallium because of:",
+"o": [
+"the lanthanoid contraction alone",
+"its high electronegativity",
+"the inert pair effect",
+"its low atomic mass"
+],
+"a": 2,
+"m": "The 6s² electrons are held tightly because the inner d and f electrons shield them poorly, so they tend not to take part in bonding. This is the inert pair effect.",
+"s": "Chemistry"
+},
+{
+"id": "JN132",
+"t": "p-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "E",
+"q": "The gas given off when copper is heated with concentrated nitric acid is:",
+"o": [
+"N₂O",
+"NO₂",
+"N₂",
+"NH₃"
+],
+"a": 1,
+"m": "Cu + 4HNO₃(conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O. Dilute nitric acid gives mainly NO.",
+"s": "Chemistry"
+},
+{
+"id": "JN133",
+"t": "d- and f-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The transition-metal ion that is colourless in aqueous solution is:",
+"o": [
+"Ni²⁺",
+"Ti³⁺",
+"Cu²⁺",
+"Sc³⁺"
+],
+"a": 3,
+"m": "Sc³⁺ has no d electron (3d⁰), so no d–d transition is possible. The others have partly filled d subshells.",
+"s": "Chemistry"
+},
+{
+"id": "JN134",
+"t": "d- and f-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In acidic medium one mole of KMnO₄ takes up x moles of electrons, and in neutral medium y moles. The values of x and y are:",
+"o": [
+"3 and 5",
+"5 and 1",
+"5 and 3",
+"7 and 4"
+],
+"a": 2,
+"m": "In acid Mn goes from +7 to +2 (5 electrons). In neutral or faintly alkaline medium it goes from +7 to +4 in MnO₂ (3 electrons).",
+"s": "Chemistry"
+},
+{
+"id": "JN135",
+"t": "d- and f-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The similar atomic radii of zirconium and hafnium are due to:",
+"o": [
+"lanthanoid contraction",
+"the diagonal relationship",
+"the inert pair effect",
+"actinoid contraction"
+],
+"a": 0,
+"m": "The 14 elements before hafnium fill the 4f subshell, which shields the nucleus poorly. The contraction that follows cancels the expected increase in size.",
+"s": "Chemistry"
+},
+{
+"id": "JN136",
+"t": "d- and f-Block elements",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "When a solution of potassium chromate is made acidic, its colour changes from yellow to orange because:",
+"o": [
+"chromium is reduced to +3",
+"chromium is oxidised to +7",
+"chromate ions change to dichromate ions",
+"chromic hydroxide is formed"
+],
+"a": 2,
+"m": "2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O. Chromium stays in the +6 state, so this is not a redox change.",
+"s": "Chemistry"
+},
+{
+"id": "JN137",
+"t": "Coordination compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The complex [Co(NH₃)₄Cl₂]⁺ shows geometrical isomerism. The number of its geometrical isomers is:",
+"o": [
+"1",
+"4",
+"2",
+"3"
+],
+"a": 2,
+"m": "The two chloride ligands of an MA₄B₂ octahedral complex can be next to each other (cis) or opposite (trans), so there are 2 isomers.",
+"s": "Chemistry"
+},
+{
+"id": "JN138",
+"t": "Coordination compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The crystal field stabilisation energy of a high-spin d⁵ octahedral complex, leaving out pairing energy, is:",
+"o": [
+"−1.2 Δₒ",
+"−2.0 Δₒ",
+"−0.4 Δₒ",
+"0"
+],
+"a": 3,
+"m": "Three electrons in t₂g give −1.2 Δₒ and two in e_g give +1.2 Δₒ, which add to zero.",
+"s": "Chemistry"
+},
+{
+"id": "JN139",
+"t": "Coordination compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Which of these complexes is diamagnetic? (Co = 27, Fe = 26, Ni = 28)",
+"o": [
+"[Co(NH₃)₆]³⁺",
+"[Fe(H₂O)₆]²⁺",
+"[CoF₆]³⁻",
+"[NiCl₄]²⁻"
+],
+"a": 0,
+"m": "Co³⁺ is d⁶. With NH₃ all six electrons pair up in t₂g, so the complex is diamagnetic. The other three are high-spin or tetrahedral with unpaired electrons.",
+"s": "Chemistry"
+},
+{
+"id": "JN140",
+"t": "Purification and characterisation of organic compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A mixture of o-nitrophenol and p-nitrophenol is separated by steam distillation because:",
+"o": [
+"o-nitrophenol is steam volatile owing to hydrogen bonding within its molecule",
+"o-nitrophenol is an ionic solid",
+"p-nitrophenol is steam volatile owing to hydrogen bonding within its molecule",
+"the two differ greatly in molar mass"
+],
+"a": 0,
+"m": "In o-nitrophenol the hydrogen bond is within the molecule, so molecules hold each other weakly and it is steam volatile. p-Nitrophenol forms hydrogen bonds between molecules.",
+"s": "Chemistry"
+},
+{
+"id": "JN141",
+"t": "Purification and characterisation of organic compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In the Lassaigne test for nitrogen, the Prussian blue colour is due to the formation of:",
+"o": [
+"Na₄[Fe(CN)₆]",
+"Fe(SCN)₃",
+"Fe₄[Fe(CN)₆]₃",
+"Na₂[Fe(CN)₅NOS]"
+],
+"a": 2,
+"m": "Sodium cyanide forms hexacyanidoferrate(II), which gives iron(III) hexacyanidoferrate(II), Fe₄[Fe(CN)₆]₃, with Fe³⁺ ions.",
+"s": "Chemistry"
+},
+{
+"id": "JN142",
+"t": "Purification and characterisation of organic compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In paper chromatography a spot of a compound moves 4.5 cm while the solvent front moves 15 cm from the base line. The R_f value of the compound is:",
+"o": [
+"0.45",
+"3.33",
+"0.70",
+"0.30"
+],
+"a": 3,
+"m": "R_f = distance moved by the compound/distance moved by the solvent = 4.5/15 = 0.30.",
+"s": "Chemistry"
+},
+{
+"id": "JN143",
+"t": "Purification and characterisation of organic compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "In the Carius method, 0.40 g of an organic compound gives 0.574 g of AgCl. The percentage of chlorine in it is (Ag = 108, Cl = 35.5):",
+"o": [
+"50.0",
+"24.7",
+"35.5",
+"14.2"
+],
+"a": 2,
+"m": "Mass of Cl = 35.5/143.5 × 0.574 = 0.142 g. Percentage = 0.142/0.40 × 100 = 35.5.",
+"s": "Chemistry"
+},
+{
+"id": "JN144",
+"t": "Purification and characterisation of organic compounds",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Aniline (boiling point 457 K) decomposes a little if it is distilled at normal pressure near its boiling point. It is best purified by:",
+"o": [
+"simple filtration",
+"crystallisation from water",
+"sublimation",
+"steam distillation"
+],
+"a": 3,
+"m": "Aniline is steam volatile and does not mix with water, so it distils with steam below 373 K without decomposing.",
+"s": "Chemistry"
+},
+{
+"id": "JN145",
+"t": "Organic chemistry: basic principles",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The carbocation that is the most stable is:",
+"o": [
+"(CH₃)₃C⁺",
+"CH₃CH₂⁺",
+"C₆H₅CH₂⁺",
+"(C₆H₅)₃C⁺"
+],
+"a": 3,
+"m": "In the triphenylmethyl cation the positive charge is spread over three benzene rings by resonance.",
+"s": "Chemistry"
+},
+{
+"id": "JN146",
+"t": "Organic chemistry: basic principles",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The number of stereoisomers of CH₃–CH=CH–CH(OH)–CH₃ is:",
+"o": [
+"3",
+"8",
+"2",
+"4"
+],
+"a": 3,
+"m": "The molecule has one double bond (cis or trans) and one chiral carbon (R or S), which gives 2 × 2 = 4.",
+"s": "Chemistry"
+},
+{
+"id": "JN147",
+"t": "Organic chemistry: basic principles",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The correct order of strength of these carboxylic acids is:",
+"o": [
+"ClCH₂COOH < CH₃COOH < Cl₂CHCOOH < Cl₃CCOOH",
+"CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH",
+"CH₃COOH < Cl₃CCOOH < Cl₂CHCOOH < ClCH₂COOH",
+"Cl₃CCOOH < Cl₂CHCOOH < ClCH₂COOH < CH₃COOH"
+],
+"a": 1,
+"m": "Each chlorine atom pulls electrons away and makes the carboxylate ion more stable, so the acid gets stronger as chlorine atoms are added.",
+"s": "Chemistry"
+},
+{
+"id": "JN148",
+"t": "Hydrocarbons",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Propene reacts with HBr in the presence of an organic peroxide. The main product is:",
+"o": [
+"1,2-dibromopropane",
+"2-bromopropane",
+"3-bromopropene",
+"1-bromopropane"
+],
+"a": 3,
+"m": "With a peroxide, HBr adds by a free-radical path (anti-Markovnikov), so bromine goes to the end carbon.",
+"s": "Chemistry"
+},
+{
+"id": "JN149",
+"t": "Hydrocarbons",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Ozonolysis of an alkene followed by Zn/H₂O gives only propanone. The alkene is:",
+"o": [
+"2-methylpropene",
+"2-methylbut-2-ene",
+"2,3-dimethylbut-2-ene",
+"but-2-ene"
+],
+"a": 2,
+"m": "Joining the two carbonyl carbons of two propanone molecules by a double bond gives (CH₃)₂C=C(CH₃)₂.",
+"s": "Chemistry"
+},
+{
+"id": "JN150",
+"t": "Hydrocarbons",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Which of these reacts with ammoniacal silver nitrate to give a white precipitate?",
+"o": [
+"But-1-yne",
+"But-1-ene",
+"But-2-yne",
+"Butane"
+],
+"a": 0,
+"m": "Only a terminal alkyne has the acidic ≡C–H hydrogen that silver replaces. But-2-yne has no such hydrogen.",
+"s": "Chemistry"
+},
+{
+"id": "JN151",
+"t": "Hydrocarbons",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The species that is aromatic is:",
+"o": [
+"cyclooctatetraene",
+"the cyclopentadienyl anion",
+"the cyclopentadienyl cation",
+"cyclobutadiene"
+],
+"a": 1,
+"m": "The cyclopentadienyl anion is planar, fully conjugated and has 6 π electrons (4n + 2 with n = 1).",
+"s": "Chemistry"
+},
+{
+"id": "JN152",
+"t": "Hydrocarbons",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Benzene is converted into acetophenone by:",
+"o": [
+"CH₃COCl and anhydrous AlCl₃",
+"CH₃CHO and dilute NaOH",
+"CO, HCl and anhydrous AlCl₃",
+"CH₃Cl and anhydrous AlCl₃"
+],
+"a": 0,
+"m": "This is Friedel–Crafts acylation, which puts the CH₃CO group on the ring.",
+"s": "Chemistry"
+},
+{
+"id": "JN153",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The halide that reacts fastest by the Sₙ2 mechanism is:",
+"o": [
+"CH₃Br",
+"(CH₃)₂CHBr",
+"(CH₃)₃CBr",
+"CH₃CH₂Br"
+],
+"a": 0,
+"m": "The nucleophile attacks the carbon from the back. CH₃Br has the least crowding, so it reacts the fastest.",
+"s": "Chemistry"
+},
+{
+"id": "JN154",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "An optically active alkyl halide undergoes a pure Sₙ1 reaction with water. The alcohol formed is:",
+"o": [
+"always a meso compound",
+"largely racemic",
+"fully retained in configuration",
+"fully inverted"
+],
+"a": 1,
+"m": "The planar carbocation can be attacked from either face, so both enantiomers form and the product is largely racemic.",
+"s": "Chemistry"
+},
+{
+"id": "JN155",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "2-Bromobutane is heated with alcoholic KOH. The main product is:",
+"o": [
+"butan-2-ol",
+"butane",
+"but-1-ene",
+"but-2-ene"
+],
+"a": 3,
+"m": "Elimination follows Saytzeff's rule, so the more substituted alkene, but-2-ene, is the main product.",
+"s": "Chemistry"
+},
+{
+"id": "JN156",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Chlorobenzene is less reactive than chloromethane towards nucleophilic substitution mainly because:",
+"o": [
+"resonance gives its C–Cl bond partial double-bond character",
+"its carbon is sp³ hybridised",
+"it is more soluble in water",
+"its C–Cl bond is longer"
+],
+"a": 0,
+"m": "A lone pair of chlorine is shared with the ring, so the C–Cl bond is shorter and stronger and harder to break.",
+"s": "Chemistry"
+},
+{
+"id": "JN157",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Ethyl bromide is treated in turn with magnesium in dry ether, then CO₂, then dilute acid. The final product is:",
+"o": [
+"propanoic acid",
+"propan-1-ol",
+"ethanoic acid",
+"ethyl methanoate"
+],
+"a": 0,
+"m": "C₂H₅Br gives C₂H₅MgBr, which adds to CO₂. Acid then gives CH₃CH₂COOH, with one more carbon atom.",
+"s": "Chemistry"
+},
+{
+"id": "JN158",
+"t": "Organic compounds containing halogens",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The Finkelstein reaction is used to prepare:",
+"o": [
+"aryl chlorides",
+"alkyl iodides",
+"alkyl fluorides",
+"alkyl cyanides"
+],
+"a": 1,
+"m": "An alkyl chloride or bromide is heated with NaI in dry acetone. NaCl or NaBr separates out, which drives the reaction to the alkyl iodide.",
+"s": "Chemistry"
+},
+{
+"id": "JN159",
+"t": "Organic compounds containing oxygen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The alcohol that gives a white turbidity at once with the Lucas reagent at room temperature is:",
+"o": [
+"ethanol",
+"2-methylpropan-2-ol",
+"butan-2-ol",
+"butan-1-ol"
+],
+"a": 1,
+"m": "Tertiary alcohols react at once because they form a stable tertiary carbocation. Secondary alcohols take about five minutes and primary alcohols do not react at room temperature.",
+"s": "Chemistry"
+},
+{
+"id": "JN160",
+"t": "Organic compounds containing oxygen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The compound that undergoes the Cannizzaro reaction is:",
+"o": [
+"propanal",
+"ethanal",
+"propanone",
+"benzaldehyde"
+],
+"a": 3,
+"m": "Only aldehydes with no α-hydrogen undergo it with concentrated alkali. Benzaldehyde has none.",
+"s": "Chemistry"
+},
+{
+"id": "JN161",
+"t": "Organic compounds containing oxygen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "An organic compound C₄H₈O gives a 2,4-DNP derivative and a yellow precipitate with iodine and NaOH, but does not reduce Tollens' reagent. It is:",
+"o": [
+"2-methylpropanal",
+"but-3-en-1-ol",
+"butan-2-one",
+"butanal"
+],
+"a": 2,
+"m": "The 2,4-DNP test shows a carbonyl group. A positive iodoform test needs CH₃CO–, and no reaction with Tollens' reagent rules out an aldehyde, so it is butan-2-one.",
+"s": "Chemistry"
+},
+{
+"id": "JN162",
+"t": "Organic compounds containing oxygen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Anisole is heated with excess HI. The products are:",
+"o": [
+"phenol and methanol",
+"iodobenzene and iodomethane",
+"phenol and iodomethane",
+"iodobenzene and methanol"
+],
+"a": 2,
+"m": "The O–C(ring) bond has partial double-bond character and does not break. HI breaks the O–CH₃ bond, which gives phenol and CH₃I.",
+"s": "Chemistry"
+},
+{
+"id": "JN163",
+"t": "Organic compounds containing oxygen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The reagent that changes an acid chloride into an aldehyde is:",
+"o": [
+"Zn(Hg) with HCl",
+"H₂ with Pd on BaSO₄",
+"H₂ with Ni at high temperature",
+"LiAlH₄"
+],
+"a": 1,
+"m": "This is the Rosenmund reduction. The poisoned palladium catalyst stops the reaction at the aldehyde.",
+"s": "Chemistry"
+},
+{
+"id": "JN164",
+"t": "Organic compounds containing nitrogen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The order of basic strength in aqueous solution is:",
+"o": [
+"C₆H₅NH₂ < CH₃NH₂ < NH₃ < (CH₃)₂NH",
+"(CH₃)₂NH < CH₃NH₂ < NH₃ < C₆H₅NH₂",
+"NH₃ < C₆H₅NH₂ < CH₃NH₂ < (CH₃)₂NH",
+"C₆H₅NH₂ < NH₃ < CH₃NH₂ < (CH₃)₂NH"
+],
+"a": 3,
+"m": "In aniline the lone pair is shared with the ring, so it is weaker than ammonia. Methyl groups push electrons to nitrogen, and (CH₃)₂NH is the strongest methylamine in water.",
+"s": "Chemistry"
+},
+{
+"id": "JN165",
+"t": "Organic compounds containing nitrogen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The test that a primary amine gives with chloroform and alcoholic KOH, forming a foul-smelling product, is:",
+"o": [
+"the azo-dye test",
+"the Tollens test",
+"the carbylamine test",
+"the Hinsberg test"
+],
+"a": 2,
+"m": "The product is an isocyanide (carbylamine). Secondary and tertiary amines do not give it.",
+"s": "Chemistry"
+},
+{
+"id": "JN166",
+"t": "Organic compounds containing nitrogen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Propanamide is treated with bromine and aqueous NaOH. The product is:",
+"o": [
+"ethanamine",
+"propan-1-amine",
+"ethanamide",
+"propanenitrile"
+],
+"a": 0,
+"m": "In the Hofmann bromamide reaction the amine formed has one carbon atom fewer than the amide.",
+"s": "Chemistry"
+},
+{
+"id": "JN167",
+"t": "Organic compounds containing nitrogen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Benzenediazonium chloride is warmed with water. The main organic product is:",
+"o": [
+"phenol",
+"chlorobenzene",
+"aniline",
+"benzene"
+],
+"a": 0,
+"m": "The diazonium group is replaced by –OH with loss of N₂. This is why diazonium solutions are kept at 273–278 K.",
+"s": "Chemistry"
+},
+{
+"id": "JN168",
+"t": "Organic compounds containing nitrogen",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "Gabriel phthalimide synthesis cannot be used to prepare:",
+"o": [
+"aniline",
+"phenylmethanamine",
+"propan-1-amine",
+"ethanamine"
+],
+"a": 0,
+"m": "Aryl halides do not undergo nucleophilic substitution with the phthalimide anion, so aromatic primary amines cannot be made this way.",
+"s": "Chemistry"
+},
+{
+"id": "JN169",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A disaccharide that does not reduce Fehling's solution is:",
+"o": [
+"maltose",
+"cellobiose",
+"sucrose",
+"lactose"
+],
+"a": 2,
+"m": "In sucrose both anomeric carbons are joined in the glycosidic bond, so no free hemiacetal group is left. The other three have one free hemiacetal group.",
+"s": "Chemistry"
+},
+{
+"id": "JN170",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In a sample of double-stranded DNA, 30% of the bases are adenine. The percentage of guanine is:",
+"o": [
+"30%",
+"20%",
+"70%",
+"40%"
+],
+"a": 1,
+"m": "Adenine pairs with thymine, so thymine is 30%. The remaining 40% is shared equally by guanine and cytosine, 20% each.",
+"s": "Chemistry"
+},
+{
+"id": "JN171",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "At a pH below its isoelectric point, an amino acid with one amino group and one carboxyl group in an electric field moves towards the:",
+"o": [
+"cathode",
+"anode",
+"neither electrode",
+"cathode first and then the anode"
+],
+"a": 0,
+"m": "Below the isoelectric point the molecule carries a net positive charge, so it moves to the cathode.",
+"s": "Chemistry"
+},
+{
+"id": "JN172",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Glucose reacts with HI on long heating to give n-hexane. This shows that:",
+"o": [
+"it exists in a ring form",
+"its six carbon atoms are in a straight chain",
+"it has five –OH groups",
+"it has an aldehyde group"
+],
+"a": 1,
+"m": "Reduction to n-hexane keeps the carbon skeleton, so all six carbon atoms must be joined in an unbranched chain.",
+"s": "Chemistry"
+},
+{
+"id": "JN173",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The vitamin that is soluble in water is:",
+"o": [
+"vitamin D",
+"vitamin A",
+"vitamin C",
+"vitamin K"
+],
+"a": 2,
+"m": "Vitamins A, D, E and K dissolve in fat. Vitamin C and the B group dissolve in water.",
+"s": "Chemistry"
+},
+{
+"id": "JN174",
+"t": "Biomolecules",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "When an egg is boiled, the structure of its protein that is not changed is the:",
+"o": [
+"both secondary and tertiary structures",
+"tertiary structure",
+"secondary structure",
+"primary structure"
+],
+"a": 3,
+"m": "Heating breaks the weak bonds that hold the secondary and tertiary structures. The peptide bonds of the primary structure stay.",
+"s": "Chemistry"
+},
+{
+"id": "JN175",
+"t": "Principles of practical chemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A salt solution gives a white precipitate with dilute HCl, and the precipitate dissolves in hot water. The cation is:",
+"o": [
+"Al³⁺",
+"Pb²⁺",
+"Ag⁺",
+"Hg₂²⁺"
+],
+"a": 1,
+"m": "PbCl₂ is sparingly soluble in cold water and dissolves in hot water. AgCl and Hg₂Cl₂ do not dissolve in hot water, and Al³⁺ gives no precipitate with HCl.",
+"s": "Chemistry"
+},
+{
+"id": "JN176",
+"t": "Principles of practical chemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "In the titration of oxalic acid with KMnO₄, the acid is made with dilute H₂SO₄ and not HCl because:",
+"o": [
+"HCl reacts with oxalic acid",
+"KMnO₄ oxidises HCl to chlorine",
+"HCl is a weaker acid",
+"HCl hides the end point with its colour"
+],
+"a": 1,
+"m": "Permanganate would be used up in oxidising chloride ions, so the reading would be too high.",
+"s": "Chemistry"
+},
+{
+"id": "JN177",
+"t": "Principles of practical chemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The brown-ring test is used to detect the:",
+"o": [
+"chloride ion",
+"carbonate ion",
+"nitrate ion",
+"sulphate ion"
+],
+"a": 2,
+"m": "Fe²⁺ reduces nitrate to NO, which forms the brown complex [Fe(H₂O)₅(NO)]²⁺ where the two layers meet.",
+"s": "Chemistry"
+},
+{
+"id": "JN178",
+"t": "Principles of practical chemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The suitable indicator for the titration of acetic acid with sodium hydroxide is:",
+"o": [
+"starch",
+"methyl orange",
+"phenolphthalein",
+"methyl red"
+],
+"a": 2,
+"m": "The solution at the equivalence point is basic because of the acetate ion. Phenolphthalein changes colour in the range of pH 8.3 to 10.",
+"s": "Chemistry"
+},
+{
+"id": "JN179",
+"t": "Principles of practical chemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "Excess ammonia solution is added to a solution that may hold Cu²⁺ or Cd²⁺ ions. The result that shows Cu²⁺ is:",
+"o": [
+"a yellow precipitate",
+"a white precipitate that does not dissolve",
+"a brick-red precipitate",
+"a deep blue solution"
+],
+"a": 3,
+"m": "Both hydroxides dissolve in excess ammonia, but [Cu(NH₃)₄]²⁺ is deep blue while [Cd(NH₃)₄]²⁺ is colourless.",
+"s": "Chemistry"
+},
+{
+"id": "JN180",
+"t": "Chemical kinetics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The rate constant of a first-order reaction is 0.0693 min⁻¹. The time taken for 75% of the reactant to react is:",
+"o": [
+"20 min",
+"10 min",
+"40 min",
+"30 min"
+],
+"a": 0,
+"m": "t½ = 0.693/0.0693 = 10 min. For 75% to react, two half-lives are needed: 20 min.",
+"s": "Chemistry"
+},
+{
+"id": "JN181",
+"t": "Chemical kinetics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "For the reaction A + 2B → products, doubling [B] alone makes the rate 4 times and doubling both concentrations makes it 8 times. The overall order is:",
+"o": [
+"1",
+"3",
+"4",
+"2"
+],
+"a": 1,
+"m": "The order in B is 2 because 2² = 4. Doubling A as well only multiplies the rate by 2 more, so the order in A is 1. The overall order is 3.",
+"s": "Chemistry"
+},
+{
+"id": "JN182",
+"t": "Solutions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The aqueous solution with the lowest freezing point is (complete dissociation):",
+"o": [
+"0.1 m Al₂(SO₄)₃",
+"0.1 m glucose",
+"0.1 m NaCl",
+"0.1 m BaCl₂"
+],
+"a": 0,
+"m": "Depression depends on the number of particles. Al₂(SO₄)₃ gives 5 ions, BaCl₂ 3, NaCl 2 and glucose 1.",
+"s": "Chemistry"
+},
+{
+"id": "JN183",
+"t": "Solutions",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "A mixture of chloroform and acetone shows negative deviation from Raoult's law because:",
+"o": [
+"hydrogen bonds in acetone are broken",
+"the two react to give a gas",
+"hydrogen bonds form between their molecules",
+"both are non-polar"
+],
+"a": 2,
+"m": "The new hydrogen bond between CHCl₃ and the oxygen of acetone holds the molecules more strongly, so the vapour pressure is lower than expected.",
+"s": "Chemistry"
+},
+{
+"id": "JN184",
+"t": "Thermodynamics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "For a reaction ΔH = +30 kJ/mol and ΔS = +100 J/(K mol). The reaction is spontaneous when the temperature is:",
+"o": [
+"at no temperature",
+"at any temperature",
+"below 300 K",
+"above 300 K"
+],
+"a": 3,
+"m": "ΔG = ΔH − TΔS is negative when T > 30000/100 = 300 K.",
+"s": "Chemistry"
+},
+{
+"id": "JN185",
+"t": "Thermodynamics",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "H",
+"q": "The enthalpies of combustion of C(s), H₂(g) and CH₄(g) are −394, −286 and −890 kJ/mol. The enthalpy of formation of methane is:",
+"o": [
+"−1570 kJ/mol",
+"−210 kJ/mol",
+"−76 kJ/mol",
+"+76 kJ/mol"
+],
+"a": 2,
+"m": "C + 2H₂ → CH₄: ΔH = −394 + 2(−286) − (−890) = −76 kJ/mol.",
+"s": "Chemistry"
+},
+{
+"id": "JN186",
+"t": "Equilibrium",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The solubility product of AgCl is 1.6 × 10⁻¹⁰. Its solubility in 0.1 M NaCl is:",
+"o": [
+"1.6 × 10⁻¹⁰ M",
+"1.6 × 10⁻¹¹ M",
+"1.26 × 10⁻⁵ M",
+"1.6 × 10⁻⁹ M"
+],
+"a": 3,
+"m": "The common ion fixes [Cl⁻] at 0.1 M. So [Ag⁺] = 1.6 × 10⁻¹⁰/0.1 = 1.6 × 10⁻⁹ M.",
+"s": "Chemistry"
+},
+{
+"id": "JN187",
+"t": "Electrochemistry",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The standard electrode potentials of Zn²⁺/Zn and Ag⁺/Ag are −0.76 V and +0.80 V. The standard emf of the cell Zn | Zn²⁺ || Ag⁺ | Ag is:",
+"o": [
+"2.36 V",
+"−1.56 V",
+"0.04 V",
+"1.56 V"
+],
+"a": 3,
+"m": "E° = E°(cathode) − E°(anode) = 0.80 − (−0.76) = 1.56 V. The value is not doubled although two silver ions are reduced.",
+"s": "Chemistry"
+},
+{
+"id": "JN188",
+"t": "Chemical bonding",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The bond order of O₂⁺ is:",
+"o": [
+"2.5",
+"1.5",
+"2",
+"3"
+],
+"a": 0,
+"m": "O₂ has bond order 2. Removing one electron from an antibonding π* orbital raises it by 0.5 to 2.5.",
+"s": "Chemistry"
+},
+{
+"id": "JN189",
+"t": "Chemical bonding",
+"ex": [
+"JEEM"
+],
+"x": "JEEM",
+"l": "M",
+"q": "The molecule with zero dipole moment is:",
+"o": [
+"SO₂",
+"NF₃",
+"CHCl₃",
+"BF₃"
+],
+"a": 3,
+"m": "BF₃ is trigonal planar and its three bond dipoles cancel. The others are not symmetrical.",
+"s": "Chemistry"
+}
+]

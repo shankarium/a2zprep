@@ -108,6 +108,10 @@ REPORTED = set(PSU.ORDER) | set(PS2.ORDER)   # exams whose facts come from news 
 # Round 4 (tools/pool/new/r4_share.py): shared and new questions that bring thin practice sections up to 3x the real paper
 _r4 = os.path.join(TOOLS, 'pool', 'new', 'r4.json')
 if os.path.exists(_r4): Q.extend(json.load(open(_r4, encoding='utf-8')))
+# More questions for the thinnest popular exams (27 December 2026), one file per exam; the numerical and reading sets are in tools/mocks
+for _k in ('jeem', 'neet', 'upsc'):
+    _f = os.path.join(TOOLS, 'pool', 'new', f'dec27_{_k}.json')
+    if os.path.exists(_f): Q.extend(json.load(open(_f, encoding='utf-8')))
 for _k, _v in EM.JOB_NEW.items():
     ORDER.insert(ORDER.index(_v['order_after']) + 1, _k); SLUG[_k] = _v['slug']; SHORT[_k] = _v['short']; BODY[_k] = 'SSC'; EXSUBJ[_k] = list(_v['exsubj'])
 # exam-specific topic chips on syllabus pages where the generic subject topics do not fit
@@ -4917,6 +4921,11 @@ MOCKS += EM.MOCKS_NEW
 MOCKS += _GX.MOCKS  # CAT, CMAT, MAT mocks and SOF olympiad practice tests
 import mocks_x3 as _X3
 MOCKS += _X3.MOCKS  # December 2026 3x push
+# JEE Main numerical value practice, one timed test per subject (27 December 2026)
+MOCKS += [dict(slug=f'jee-main-{_a}-numerical-test-1', code='JEEM', title=f'JEE Main {_n}: Numerical Value Test 1', mins=50, sectional=False,
+               sections=[('Numerical value questions', f'jeem_num_{_c}', 4, 1, None)],
+               setting=f'Practice for Section B of JEE Main Paper 1: 20 {_n} questions, each with a whole-number answer that you type in. The real paper has 5 such questions in {_n}. Every correct answer earns 4 marks and every wrong answer costs 1 mark, as in the real paper. This is a short practice test, not a full mock.', qual=None)
+          for _a, _n, _c in (('maths', 'Mathematics', 'mat'), ('physics', 'Physics', 'phy'), ('chemistry', 'Chemistry', 'che'))]
 MOCKS += MODEL_PAPERS
 MODEL_OF = {}
 for _m in MODEL_PAPERS:
