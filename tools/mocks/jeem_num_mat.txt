@@ -28,9 +28,9 @@ Q: If α and β are the roots of x² − 4x + 2 = 0, then α³ + β³ is ____.
 ANS: 40
 EXP: α + β = 4 and αβ = 2. α³ + β³ = (α + β)³ − 3αβ(α + β) = 64 − 24 = 40.
 
-Q: The volume of the parallelepiped with edges î + 2ĵ, ĵ + pk̂ and 2î + k̂ is 13 cubic units, where p > 0. The value of p is ____.
-ANS: 3
-EXP: The scalar triple product is 1(1 − 0) − 2(0 − 2p) + 0 = 1 + 4p. Setting 1 + 4p = 13 gives p = 3.
+Q: The area of the parallelogram with adjacent sides 2î + pĵ and î + 3k̂ is 14 square units, where p > 0. The value of p is ____.
+ANS: 4
+EXP: (2î + pĵ) × (î + 3k̂) = 3pî − 6ĵ − pk̂, whose squared length is 10p² + 36. Setting 10p² + 36 = 196 gives p² = 16, so p = 4.
 
 Q: The value of ∫ from −3 to 3 of |x − 1| dx is ____.
 ANS: 10
@@ -56,13 +56,13 @@ Q: The number of integer values of k for which x² − kx + 9 = 0 has no real ro
 ANS: 11
 EXP: The discriminant k² − 36 must be negative, so −6 < k < 6. The integers from −5 to 5 number 11.
 
-Q: The radius of the circle with centre (2, 3) that touches the line 3x + 4y + 7 = 0 is ____.
+Q: The ends of a diameter of a circle are (1, −2) and (7, 6). The radius of the circle is ____.
 ANS: 5
-EXP: The radius is the distance from the centre to the line: |6 + 12 + 7|/5 = 25/5 = 5.
+EXP: The length of the diameter is √(6² + 8²) = 10, so the radius is 5.
 
-Q: The sum of the first 10 terms of the series 1·3 + 2·5 + 3·7 + … is ____.
-ANS: 825
-EXP: The nth term is n(2n + 1) = 2n² + n. For n = 10 the sum is 2(385) + 55 = 825.
+Q: Four arithmetic means are inserted between 3 and 28. The sum of the four means is ____.
+ANS: 62
+EXP: The common difference is (28 − 3)/5 = 5, so the means are 8, 13, 18 and 23. Their sum is 62.
 
 Q: The distance between the foci of the hyperbola x²/16 − y²/9 = 1 is ____.
 ANS: 10

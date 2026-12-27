@@ -349,15 +349,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "The sum of the infinite series 1 + 2/3 + 3/9 + 4/27 + … is:",
+"q": "The sum of an infinite GP is 12 and its second term is 3. Its common ratio is:",
 "o": [
-"9/2",
-"3",
-"9/4",
-"3/2"
+"3/4",
+"1/4",
+"1/2",
+"1/3"
 ],
 "a": 2,
-"m": "This is 1 + 2r + 3r² + … with r = 1/3, whose sum is 1/(1 − r)² = 1/(4/9) = 9/4.",
+"m": "a/(1 − r) = 12 and ar = 3 give 12r(1 − r) = 3, so 4r² − 4r + 1 = 0 and r = 1/2.",
 "s": "Mathematics"
 },
 {
@@ -387,15 +387,15 @@
 ],
 "x": "JEEM",
 "l": "H",
-"q": "The value of 1/(1·3) + 1/(2·4) + 1/(3·5) + … to infinity is:",
+"q": "For x > 0, the least value of 4x + 9/x is:",
 "o": [
-"1/2",
-"3/4",
-"2/3",
-"1"
+"6",
+"12",
+"36",
+"13"
 ],
 "a": 1,
-"m": "1/(n(n + 2)) = ½[1/n − 1/(n + 2)]. The sum telescopes to ½(1 + 1/2) = 3/4.",
+"m": "By the AM–GM relation, 4x + 9/x ≥ 2√(4x × 9/x) = 12. Equality holds when 4x = 9/x, that is, at x = 3/2.",
 "s": "Mathematics"
 },
 {
@@ -653,15 +653,15 @@
 ],
 "x": "JEEM",
 "l": "H",
-"q": "The line y = mx + 4 touches the parabola y² = 8x. The point of contact is:",
+"q": "The ellipse x²/a² + y²/b² = 1 (a > b) has eccentricity 1/2 and passes through (2, 3). The value of a² is:",
 "o": [
-"(8, 4)",
-"(8, 8)",
-"(4, 8)",
-"(2, 4)"
+"9",
+"16",
+"25",
+"12"
 ],
 "a": 1,
-"m": "For y² = 4ax with a = 2, tangency needs c = a/m, so 4 = 2/m and m = 1/2. The point of contact is (a/m², 2a/m) = (8, 8).",
+"m": "b² = a²(1 − 1/4) = 3a²/4. So 4/a² + 9 × 4/(3a²) = 16/a² = 1, which gives a² = 16.",
 "s": "Mathematics"
 },
 {
@@ -862,15 +862,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "The number of solutions of 2cos²x + 3 sin x = 0 in the interval [0, 2π] is:",
+"q": "The value of (sin 75° + sin 15°)/(cos 75° + cos 15°) is:",
 "o": [
+"1",
+"1/√3",
 "2",
-"3",
-"4",
-"1"
+"√3"
 ],
 "a": 0,
-"m": "Put cos²x = 1 − sin²x: 2 sin²x − 3 sin x − 2 = 0, so sin x = −1/2 (2 is not possible). In [0, 2π], sin x = −1/2 at 7π/6 and 11π/6.",
+"m": "Numerator = 2 sin 45° cos 30° and denominator = 2 cos 45° cos 30°. The ratio is tan 45° = 1.",
 "s": "Mathematics"
 },
 {
@@ -900,7 +900,7 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "If ω is a non-real cube root of unity, then (1 + ω)⁷ is equal to:",
+"q": "If ω is a root of x² + x + 1 = 0, then (1 + ω)⁷ is equal to:",
 "o": [
 "−1 − ω",
 "1 + ω",
@@ -908,7 +908,7 @@
 "1 − ω"
 ],
 "a": 1,
-"m": "Since 1 + ω = −ω², (1 + ω)⁷ = −ω¹⁴ = −ω². That equals 1 + ω.",
+"m": "Here ω³ = 1 and 1 + ω = −ω². So (1 + ω)⁷ = −ω¹⁴ = −ω², which equals 1 + ω.",
 "s": "Mathematics"
 },
 {
@@ -1147,15 +1147,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "Light of intensity 18 W/cm² falls normally on a perfectly absorbing surface of area 20 cm² for 30 minutes. The total momentum delivered to it is:",
+"q": "Which statement about electromagnetic waves is not correct?",
 "o": [
-"4.32 × 10⁻³ kg m/s",
-"2.16 × 10⁻³ kg m/s",
-"3.6 × 10⁻⁵ kg m/s",
-"1.08 × 10⁻³ kg m/s"
+"They are transverse waves",
+"They need a material medium to travel",
+"Accelerated charges produce them",
+"Their speed in vacuum is 1/√(μ₀ε₀)"
 ],
 "a": 1,
-"m": "Energy = 18 × 20 × 1800 = 6.48 × 10⁵ J. For full absorption p = U/c = 6.48 × 10⁵/(3 × 10⁸) = 2.16 × 10⁻³ kg m/s.",
+"m": "Electromagnetic waves travel through vacuum, so they need no medium. The other three statements are correct.",
 "s": "Physics"
 },
 {
@@ -2002,15 +2002,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "A Carnot engine working between 500 K and 300 K takes in 1000 J of heat from the source in each cycle. The work done per cycle is:",
+"q": "One mole of an ideal gas expands isothermally at 300 K to e times its volume (e = 2.718). The heat it takes in is (R = 8.3 J/(mol K)):",
 "o": [
-"400 J",
-"600 J",
-"1000 J",
-"300 J"
+"2490 J",
+"zero",
+"830 J",
+"3735 J"
 ],
 "a": 0,
-"m": "Efficiency = 1 − 300/500 = 0.4. Work = 0.4 × 1000 = 400 J.",
+"m": "ΔU = 0, so Q = W = nRT ln(V₂/V₁) = 1 × 8.3 × 300 × 1 = 2490 J.",
 "s": "Physics"
 },
 {
@@ -2078,15 +2078,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "A radioactive sample has a half-life of 20 minutes. The fraction left undecayed after 1 hour 40 minutes is:",
+"q": "The binding energies per nucleon of ²H and ⁴He are 1.1 MeV and 7.0 MeV. The energy given out when two ²H nuclei join to form one ⁴He nucleus is:",
 "o": [
-"1/64",
-"1/5",
-"1/32",
-"1/16"
+"13.9 MeV",
+"26.9 MeV",
+"23.6 MeV",
+"5.9 MeV"
 ],
 "a": 2,
-"m": "100 minutes are 5 half-lives, so the fraction left is (1/2)⁵ = 1/32.",
+"m": "Energy released = 4 × 7.0 − 4 × 1.1 = 28 − 4.4 = 23.6 MeV.",
 "s": "Physics"
 },
 {
@@ -2401,15 +2401,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "The number of P–OH bonds in H₃PO₃ and in H₃PO₂ respectively is:",
+"q": "Nitrogen exists as N₂ molecules but phosphorus as P₄ because:",
 "o": [
-"1 and 2",
-"2 and 1",
-"3 and 3",
-"3 and 2"
+"phosphorus is more electronegative than nitrogen",
+"the small nitrogen atom can form strong pπ–pπ multiple bonds",
+"nitrogen has more valence electrons",
+"nitrogen has d orbitals in its valence shell"
 ],
 "a": 1,
-"m": "H₃PO₃ has two P–OH bonds and one P–H bond. H₃PO₂ has one P–OH bond and two P–H bonds.",
+"m": "The 2p orbitals of the small nitrogen atoms overlap well to form a triple bond. In phosphorus the larger 3p orbitals do not, so it forms single bonds in P₄.",
 "s": "Chemistry"
 },
 {
@@ -2439,15 +2439,15 @@
 ],
 "x": "JEEM",
 "l": "M",
-"q": "The correct order of strength of the oxoacids of chlorine is:",
+"q": "Which of these does not exist, because the central atom has no d orbitals in its valence shell?",
 "o": [
-"HClO < HClO₃ < HClO₂ < HClO₄",
-"HClO < HClO₂ < HClO₃ < HClO₄",
-"HClO₂ < HClO < HClO₄ < HClO₃",
-"HClO₄ < HClO₃ < HClO₂ < HClO"
+"SF₆",
+"NCl₅",
+"SiF₆²⁻",
+"PCl₅"
 ],
 "a": 1,
-"m": "More oxygen atoms on chlorine spread the negative charge of the anion over more atoms, so acid strength rises from HClO to HClO₄.",
+"m": "Nitrogen is in the second period and can have at most four pairs of electrons in its valence shell. The others have central atoms from the third period.",
 "s": "Chemistry"
 },
 {
@@ -2496,15 +2496,15 @@
 ],
 "x": "JEEM",
 "l": "E",
-"q": "The gas given off when copper is heated with concentrated nitric acid is:",
+"q": "Down group 14, from carbon to lead, the stability of the +2 oxidation state:",
 "o": [
-"N₂O",
-"NO₂",
-"N₂",
-"NH₃"
+"decreases",
+"increases",
+"stays the same",
+"first increases and then decreases"
 ],
 "a": 1,
-"m": "Cu + 4HNO₃(conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O. Dilute nitric acid gives mainly NO.",
+"m": "The ns² electrons take part in bonding less and less down the group (inert pair effect), so Pb²⁺ is more stable than Pb⁴⁺.",
 "s": "Chemistry"
 },
 {
@@ -3065,16 +3065,16 @@
 "JEEM"
 ],
 "x": "JEEM",
-"l": "H",
-"q": "Anisole is heated with excess HI. The products are:",
+"l": "M",
+"q": "Phenol gives a white precipitate with bromine water at room temperature. The precipitate is:",
 "o": [
-"phenol and methanol",
-"iodobenzene and iodomethane",
-"phenol and iodomethane",
-"iodobenzene and methanol"
+"2-bromophenol",
+"bromobenzene",
+"2,4,6-tribromophenol",
+"4-bromophenol"
 ],
 "a": 2,
-"m": "The O–C(ring) bond has partial double-bond character and does not break. HI breaks the O–CH₃ bond, which gives phenol and CH₃I.",
+"m": "The –OH group makes the ring very reactive and directs to the ortho and para positions. In water all three positions are brominated.",
 "s": "Chemistry"
 },
 {
@@ -3389,7 +3389,7 @@
 ],
 "x": "JEEM",
 "l": "H",
-"q": "Excess ammonia solution is added to a solution that may hold Cu²⁺ or Cd²⁺ ions. The result that shows Cu²⁺ is:",
+"q": "Excess ammonia solution is added to a solution that may hold Cu²⁺ or Zn²⁺ ions. The result that shows Cu²⁺ is:",
 "o": [
 "a yellow precipitate",
 "a white precipitate that does not dissolve",
@@ -3397,7 +3397,7 @@
 "a deep blue solution"
 ],
 "a": 3,
-"m": "Both hydroxides dissolve in excess ammonia, but [Cu(NH₃)₄]²⁺ is deep blue while [Cd(NH₃)₄]²⁺ is colourless.",
+"m": "Both hydroxides dissolve in excess ammonia, but [Cu(NH₃)₄]²⁺ is deep blue while [Zn(NH₃)₄]²⁺ is colourless.",
 "s": "Chemistry"
 },
 {

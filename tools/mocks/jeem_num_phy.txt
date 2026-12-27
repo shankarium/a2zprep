@@ -1,8 +1,8 @@
 # JEEM numerical value practice test: Physics
 
-Q: A refrigerator works between 270 K and 300 K as a reversed Carnot engine. Its coefficient of performance is ____.
-ANS: 9
-EXP: COP = T₂/(T₁ − T₂) = 270/30 = 9.
+Q: A gas (γ = 1.5) at a pressure of 2 atm is compressed adiabatically to one fourth of its volume. Its final pressure, in atm, is ____.
+ANS: 16
+EXP: PV^γ is constant, so P₂ = 2 × 4^1.5 = 2 × 8 = 16 atm.
 
 Q: A pump lifts 600 kg of water through 10 m in one minute (g = 10 m/s²). Its useful power, in watt, is ____.
 ANS: 1000
@@ -68,9 +68,9 @@ Q: The ratio of the radius of a nucleus of mass number 216 to that of a nucleus 
 ANS: 3
 EXP: R ∝ A^(1/3), so the ratio is (216/8)^(1/3) = 27^(1/3) = 3.
 
-Q: In an intrinsic semiconductor nᵢ = 2 × 10¹⁶ m⁻³. After doping, the electron density is 4 × 10²² m⁻³. The hole density is ____ × 10¹⁰ m⁻³.
-ANS: 1
-EXP: nₑnₕ = nᵢ², so nₕ = 4 × 10³²/(4 × 10²²) = 1 × 10¹⁰ m⁻³.
+Q: A Zener diode of breakdown voltage 5 V regulates a 12 V supply through a 350 Ω series resistor, with no load joined. The power used in the Zener diode, in milliwatt, is ____.
+ANS: 100
+EXP: The current is (12 − 5)/350 = 0.02 A. Power = 5 × 0.02 = 0.1 W = 100 mW.
 
 Q: A 4 μF capacitor charged to 50 V is joined across an uncharged 6 μF capacitor. The common potential, in volt, is ____.
 ANS: 20
