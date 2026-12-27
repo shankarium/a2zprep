@@ -1554,9 +1554,27 @@ COURSES = [
 
 
 # the six choices on the front page: each opens a list that already exists
+# Front page, 27 Dec 2026. Popular: the eight exams with the most applicants in the latest published counts, plus UPSC and a bank exam from the earlier popular list.
+HOME_POP = ['CGL', 'GRPD', 'NTPC', 'JEEM', 'NEET', 'UPSC', 'GD', 'IBPSCL', 'CTET', 'UPPC']
+# The exams with the most different questions on the site (exam_total), after CA, which has its own wide tile with its three levels.
+HOME_RICH = ['CUET', 'UGCNET', 'MPPSC', 'CDS']
+
+
+def exam_total(k):
+    """Different questions with answers for one exam: practice, mock tests, model papers and mains answer writing. A repeated question counts once."""
+    nz = lambda t: re.sub(r'\W+', '', t.lower())
+    got = {nz(q['q']) for q in Q if k in q['ex']}
+    for m in MOCKS:
+        ps = [os.path.join(TOOLS, 'mocks', x[1] + '.txt') for x in m['sections']]
+        if m['code'] != k or m.get('lang') == 'hi' or not all(map(os.path.exists, ps)): continue
+        for p in ps:
+            got |= {nz(l[2:]) for l in open(p, encoding='utf-8') if l.startswith('Q:')}
+    return len(got) + (MW.count(k) if k in MW.SETS else 0)
+
+
 HOME_SIX = [('/school/', '🎒', 'School', 'Class 1 to 12'), (ENT_HUB, '🎓', 'After 12th', 'NEET, JEE, CUET, CLAT'),
             ('/exams/', '💼', 'Government jobs', 'SSC, Railway, Bank, UPSC, State PSC, Police, Teaching, Defence'), (ENT_HUB_PG, '📚', 'After graduation', 'MBA, GATE, NET, Medical PG'),
-            ('/ca-cs-cma/', '🧾', 'CA, CS, CMA', 'Foundation to Final'), ('/semester/', '🏫', 'College notes', 'B.Com, BBA, B.Tech, B.Sc')]
+            ('/ca-cs-cma/', '🧾', 'CS and CMA', 'Company secretary, cost accountant'), ('/semester/', '🏫', 'College notes', 'B.Com, BBA, B.Tech, B.Sc')]
 
 
 def course_grid():
@@ -1623,27 +1641,48 @@ def build_home():
     nx, had = [], set()
     for u in sorted(UPC, key=lambda u: u['d']):
         k = u['code']
-        if k in had or k not in SLUG or u['d'] <= TODAY_ISO or k in PSU.ORDER or u['st'] == 'expected' or 'Section Officer' in u['event'] or not WHEN.is_exam(u): continue
+        if k in had or k not in SLUG or u['d'] <= TODAY_ISO or k in PSU.ORDER or u['st'] == 'expected' or 'Section Officer' in u['event'] or not WHEN.is_exam(u) or k in HOME_POP + HOME_RICH + ['CAF', 'CAINT', 'CAFIN']: continue
         had.add(k); nx.append((u['d'], k, ('12th-level e' + WHEN.exam_line(globals(), u)[1:]) if k == 'NTPC' and 'Undergraduate' in u['event'] else WHEN.exam_line(globals(), u)))
         if len(nx) == 10: break
     next4 = ''.join(f'<li data-d="{d}"{" hidden" if n > 3 else ""}><a href="/{SLUG[k]}/">{e(SHORT[k])}</a><span>{e(t)}</span></li>' for n, (d, k, t) in enumerate(nx))
     NEXT_JS = ('<script>(function(){var t=new Date(),s=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2),n=0;'
-               'document.querySelectorAll(".nx4 li").forEach(function(l){var on=l.getAttribute("data-d")>=s&&n<4;l.hidden=!on;if(on)n++});if(!n)document.getElementById("next").hidden=true})();</script>')
+               'document.querySelectorAll(".nx4 li").forEach(function(l){var on=l.getAttribute("data-d")>=s&&n<4;l.hidden=!on;if(on)n++});if(!n)document.querySelector(".nx4").hidden=true;'
+               'document.querySelectorAll("[data-ed]").forEach(function(x){if(x.getAttribute("data-ed")<s)x.hidden=true})})();</script>')
     six = ''.join(f'<a class="tcard crd" href="{u}"><b><span aria-hidden="true">{ic}</span> {e(t)}</b><span>{e(d)}</span></a>' for u, ic, t, d in HOME_SIX)
+    def soon(k, lead=True):
+        """The exam's next confirmed or reported start date within 45 days; the browser hides it once it has passed."""
+        u = next((u for u in sorted(UPC, key=lambda u: u['d']) if u['code'] == k and u['d'] > TODAY_ISO and WHEN.is_exam(u)), None)
+        if not u or u['st'] == 'expected' or re.match(r'\d|[A-Z][a-z]+ [IV]+:|(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d|From', u['when']) is None: return ''
+        d = _dt.date.fromisoformat(u['d'])
+        if (d - _dt.date.fromisoformat(TODAY_ISO)).days > 45: return ''
+        what = '12th-level exam' if k == 'NTPC' and 'Undergraduate' in u['event'] else re.sub(r' exam$', '', WHEN._stage(u['event'])) if lead else ''
+        t = f"{what} {'from ' if u.get('end') else ''}{d.day} {d:%b}" + (' (as reported)' if u['st'] == 'tentative' else '')
+        return f'<small class="xd" data-ed="{u["d"]}">{e(t.strip())}</small>'
+    def xt(k): return f'<a class="tcard crd xt" href="/{SLUG[k]}/"><b>{e(SHORT[k])}</b><span>{exam_total(k):,} questions</span>{soon(k)}</a>'
+    pop10, rich4 = ''.join(map(xt, HOME_POP)), ''.join(map(xt, HOME_RICH))
+    import glob as _gl
+    ca_pages = len(_gl.glob(os.path.join(ROOT, 'study', 'ca-*', '**', 'index.html'), recursive=True))
+    ca_q = sum(exam_total(k) for k in ('CAF', 'CAINT', 'CAFIN')) + len(json.load(open(os.path.join(TOOLS, 'caf', 'written.json'), encoding='utf-8')))  # the last: written questions with model answers
+    ca_tile = ('<div class="tcard crd cawide"><b><a href="/ca/">CA (Chartered Accountancy)</a></b>'
+               f'<span>{ca_pages} pages of notes, {ca_q:,} questions</span><div class="capl">'
+               + ''.join(f'<a href="/{SLUG[k]}/"><b>{n}</b>{soon(k, False)}</a>' for k, n in (('CAF', 'Foundation'), ('CAINT', 'Intermediate'), ('CAFIN', 'Final'))) + '</div></div>')
     # The front page asks one question (27 Dec 2026). Popular exams, dates and the rest are on /all-exams/.
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
 <p class="eyebrow">India's free competitive exam preparation platform</p>
 <h1>What are you <em>preparing for</em>?</h1>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Tell us what you’ve studied, try 10 questions, and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a>
-<div class="crs six"><p class="sixh">Or pick where you are</p><div class="tgrid crgrid">{six}</div></div>
+<div class="crs pops"><h2 class="sixh">Popular exams</h2><div class="tgrid pop10">{pop10}</div>
+<h2 class="sixh">Most notes and questions</h2><div class="tgrid rich">{ca_tile}{rich4}</div>
+<p class="gmore"><a href="/all-exams/">See all {len(ALLX)} exams →</a></p></div>
 </div></section>
+<section class="todaysec whr"><div class="wrap"><h2 class="sech">Or pick where you are</h2><div class="tgrid">{six}</div></div></section>
 <section class="todaysec dayrow"><div class="wrap"><h2 class="sech">Every day</h2><div class="tgrid day3">
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/daily-quiz/"><b><span aria-hidden="true">🎯</span> Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/current-affairs/"><b><span aria-hidden="true">📰</span> Current affairs</b><span>New every day</span></a>
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>Free and timed</span></a>
 </div></div></section>
-<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">Coming up next</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
+<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">More exams coming up</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
 <p class="gmore"><a href="/latest-jobs/">Latest jobs: apply now →</a> <a href="/upcoming-exams/">All exam dates →</a></p></div></section>
 <section class="aboutline"><div class="wrap"><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
     allb = f'''<section><div class="wrap stack alx"><div><p class="eyebrow">Everything on A2Z Prep</p><h1>All exams and courses</h1>
