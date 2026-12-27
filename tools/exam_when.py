@@ -23,7 +23,7 @@ OVER = {
     'PSPCL': dict(x='Next Assistant Lineman notice not out yet'),   # the open notice is for apprentices
     'CLAT': dict(x='Registration last opened in August 2026; the CLAT 2028 notice is not out yet'),
     'CLATPG': dict(x='Registration last opened in August 2026; the CLAT 2028 notice is not out yet'),
-    'CMAT': dict(c='2026-12-28', r=1, x='with a late fee'),   # NTA's own notice said 25 Dec; the extension is as reported (PW)
+    'CMAT': dict(c='2026-12-28', x='with a late fee'),   # NTA public notice of 20 Dec 2026: late submission 25-28 December, read 27 Dec 2026
     'JEEA': dict(x='Registration opens after JEE Main session 2'),
     'CAF': dict(o='2027-03-03', c='2027-03-19', r=1, x='for the May 2027 exam'),
     'CAINT': dict(o='2027-03-03', c='2027-03-19', r=1, x='for the May 2027 exam'),

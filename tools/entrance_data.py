@@ -700,7 +700,7 @@ ENT_UPC += [
  dict(d='2027-02-06', end='2027-02-21', when='6–7, 13–14, 20–21 Feb 2027', code='GATE', event='GATE 2027 (IIT Madras)', st='official',
       src=['GATE 2027 important dates', 'https://gate2027.iitm.ac.in/important_dates']),
  dict(d='2026-12-28', when='25–28 Dec 2026 (₹500 late fee)', code='CMAT', event='CMAT 2027 late registration closes (exam 11 Feb 2027)', st='official',
-      src=['PW: CMAT 2027 registration extended', 'https://www.pw.live/news/cmat-2027-registration-last-date-extended']),
+      src=['NTA public notice, 20 December 2026', 'https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/12/202612191487561391.pdf']),
  dict(d='2027-02-11', when='Thu 11 Feb 2027', code='CMAT', event='CMAT 2027 exam (NTA)', st='official',
       src=['NTA: CMAT-2027 Information Bulletin', 'https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611251159357847.pdf']),
  dict(d='2027-02-14', when='Sun 14 Feb 2027', code='JAM', event='IIT JAM 2027 (IIT Kharagpur)', st='official',
