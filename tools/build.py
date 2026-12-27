@@ -1555,7 +1555,7 @@ COURSES = [
 
 # the six choices on the front page: each opens a list that already exists
 HOME_SIX = [('/school/', '🎒', 'School', 'Class 1 to 12'), (ENT_HUB, '🎓', 'After 12th', 'NEET, JEE, CUET, CLAT'),
-            ('/exams/', '💼', 'Government jobs', 'SSC, Railway, Bank, UPSC, Police'), (ENT_HUB_PG, '📚', 'After graduation', 'MBA, GATE, NET, Medical PG'),
+            ('/exams/', '💼', 'Government jobs', 'SSC, Railway, Bank, UPSC, State PSC, Police, Teaching, Defence'), (ENT_HUB_PG, '📚', 'After graduation', 'MBA, GATE, NET, Medical PG'),
             ('/ca-cs-cma/', '🧾', 'CA, CS, CMA', 'Foundation to Final'), ('/semester/', '🏫', 'College notes', 'B.Com, BBA, B.Tech, B.Sc')]
 
 
@@ -1618,6 +1618,17 @@ def build_home():
       'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
       'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
       'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.w?\'<p class="mx-w">\'+esc(x.w)+(n?" <b>(exam "+n+")</b>":"")+"</p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
+    # "Coming up next": each exam's next start date after today. Ten are written, the browser shows the first four that have not begun.
+    # State power-company tests stay on the calendar, so they don't crowd out the exams most students take.
+    nx, had = [], set()
+    for u in sorted(UPC, key=lambda u: u['d']):
+        k = u['code']
+        if k in had or k not in SLUG or u['d'] <= TODAY_ISO or k in PSU.ORDER or u['st'] == 'expected' or 'Section Officer' in u['event'] or not WHEN.is_exam(u): continue
+        had.add(k); nx.append((u['d'], k, ('12th-level e' + WHEN.exam_line(globals(), u)[1:]) if k == 'NTPC' and 'Undergraduate' in u['event'] else WHEN.exam_line(globals(), u)))
+        if len(nx) == 10: break
+    next4 = ''.join(f'<li data-d="{d}"{" hidden" if n > 3 else ""}><a href="/{SLUG[k]}/">{e(SHORT[k])}</a><span>{e(t)}</span></li>' for n, (d, k, t) in enumerate(nx))
+    NEXT_JS = ('<script>(function(){var t=new Date(),s=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2),n=0;'
+               'document.querySelectorAll(".nx4 li").forEach(function(l){var on=l.getAttribute("data-d")>=s&&n<4;l.hidden=!on;if(on)n++});if(!n)document.getElementById("next").hidden=true})();</script>')
     six = ''.join(f'<a class="tcard crd" href="{u}"><b><span aria-hidden="true">{ic}</span> {e(t)}</b><span>{e(d)}</span></a>' for u, ic, t, d in HOME_SIX)
     # The front page asks one question (27 Dec 2026). Popular exams, dates and the rest are on /all-exams/.
     body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
@@ -1631,7 +1642,10 @@ def build_home():
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/daily-quiz/"><b><span aria-hidden="true">🎯</span> Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/current-affairs/"><b><span aria-hidden="true">📰</span> Current affairs</b><span>New every day</span></a>
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>Free and timed</span></a>
-</div><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
+</div></div></section>
+<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">Coming up next</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
+<p class="gmore"><a href="/latest-jobs/">Latest jobs: apply now →</a> <a href="/upcoming-exams/">All exam dates →</a></p></div></section>
+<section class="aboutline"><div class="wrap"><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
     allb = f'''<section><div class="wrap stack alx"><div><p class="eyebrow">Everything on A2Z Prep</p><h1>All exams and courses</h1>
 <p class="lead">Pick a course, or go to the popular exams, the next dates or the daily practice.</p></div>
 <nav class="ctoc" aria-label="Sections"><a href="#courses">Courses</a><a href="#popular">Popular exams</a><a href="#dates">Next dates</a><a href="#daily">Daily and tools</a></nav>
@@ -1697,7 +1711,7 @@ def build_exams_index():
         groups[BODY[k]].append(k)
     sec = ''.join(f'<section id="{CAT[g][0]}"><div class="wrap"><h2 style="margin-bottom:14px"><a href="/{CAT[g][0]}/" style="color:inherit">{GROUP_NAME[g]}</a></h2><div class="grid3">{"".join(exam_card(k) for k in ks)}</div></div></section>' for g, ks in groups.items())
     body = (f'<section style="padding-bottom:0"><div class="wrap"><h1>Job Exams: Government and Bank Jobs</h1><p class="lead">{len(ORDER)} major {EXAM_LIST}, each explained: what it is for, who can apply, posts and salary, career path and selection process.</p><p class="updated">Last updated {UPDATED}</p>'
-            + '<div class="panel" style="margin-top:16px"><h2 style="font-size:1.1rem">By sector</h2><div class="chips" style="margin-top:8px">' + ''.join(f'<a class="chip" href="#{CAT[c][0]}">{e(CAT[c][1])}</a>' for c in CAT) + '</div>'
+            + '<div class="panel" style="margin-top:16px"><h2 style="font-size:1.1rem">By sector</h2><div class="chips" style="margin-top:8px">' + ''.join(f'<a class="chip" href="#{CAT[c][0]}">{e(CAT[c][1])}</a>' for c in CAT) + '<a class="chip" href="/state-psc/">State PSC</a></div>'
             + '<h2 style="font-size:1.1rem;margin-top:14px">By what you have passed</h2><div class="chips" style="margin-top:8px">' + ''.join(f'<a class="chip" href="/{LEVELS[lv][0]}/">Jobs after {LEVELS[lv][1]}</a>' for lv in LEVELS)
             + '<a class="chip" href="/eligibility-checker/">Eligibility checker (age and category)</a></div>'
             + f'<p class="small" style="margin-top:12px">Looking for college admission instead? <a href="/admission-exams/">See admission exams →</a></p></div></div></section>{sec}')
