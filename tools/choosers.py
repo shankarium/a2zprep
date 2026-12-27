@@ -94,7 +94,7 @@ PAGES = [
 
  ('/mba-entrance-exams/', 'MBA', 'Which MBA entrance exam should you take?', 'MBA Entrance Exams: CAT, XAT, SNAP, CMAT, MAT | A2Z Prep',
   'CAT, XAT, SNAP, CMAT and MAT compared: which colleges accept each, the pattern, negative marking and next dates, with free notes, practice and mock tests.',
-  'Five exams, one syllabus. Any graduate can take them, so choose by the colleges you want.', 'mba|mba entrance|management entrance|iim|bba after',
+  'Five exams with much the same syllabus. CAT and SNAP ask for 50% in your degree, so check that first, then choose by the colleges you want.', 'mba|mba entrance|management entrance|iim|bba after',
   [('', ['CAT', 'XAT', 'SNAP', 'CMAT', 'MAT'])],
   [('CAT', 'you want an IIM. More than 1,000 other business schools accept it too, so most students start here.'),
    ('XAT', 'you want XLRI, or one of the 160 and more schools that accept XAT. It has a Decision Making section that the others don’t.'),
