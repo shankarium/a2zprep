@@ -1673,7 +1673,7 @@ def build_home():
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
 <a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Tell us what you’ve studied, try 10 questions, and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a>
 <div class="crs pops"><h2 class="sixh">Popular exams</h2><div class="tgrid pop10">{pop10}</div>
-<h2 class="sixh">Most notes and questions</h2><div class="tgrid rich">{ca_tile}{rich4}</div>
+<h2 class="sixh">Extensive coverage</h2><div class="tgrid rich">{ca_tile}{rich4}</div>
 <p class="gmore"><a href="/all-exams/">See all {len(ALLX)} exams →</a></p></div>
 </div></section>
 <section class="todaysec whr"><div class="wrap"><h2 class="sech">Or pick where you are</h2><div class="tgrid">{six}</div></div></section>
