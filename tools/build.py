@@ -4024,16 +4024,6 @@ def mark_play_app():
     print(f'Play app marker added to {n} pages')
 
 def build_app_pages():
-    # /offline/: shown by the service worker when a page is opened offline and was never saved
-    body = '''<section><div class="wrap" style="max-width:640px"><h1>You are offline</h1>
-<p class="lead">This page is not saved on this device yet.</p>
-<p>Connect to the internet and open this page again. Pages you have already opened on this device still work now.</p>
-<div class="btns" style="margin-top:14px"><a class="btn" href="/">Go to home</a><a class="btn ghost" href="/my-prep/">My preparation</a></div></div></section>'''
-    html_ = page('/offline/', 'You Are Offline | A2Z Prep', 'This page is not saved on this device yet.', body)
-    write('/offline/', html_.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1))
-    PAGES.remove('/offline/')
-    SEARCH_IDX.pop('/offline/', None)
-
     # /privacy-policy/
     body = f'''<section><div class="wrap stack" style="max-width:820px">
 <div><h1>Privacy Policy</h1><p class="lead">How A2Z Prep (www.a2zprep.in) handles your information.</p><p class="updated">Effective {POLICY_DATE}</p></div>
@@ -4043,7 +4033,7 @@ def build_app_pages():
 <li>We use Google Analytics to count visits and see which pages help students. We show no ads.</li>
 <li>We do not sell your information, and we do not give your account or progress to advertisers. Google shows ads on the site using its own cookies (see <a href="#ads">Advertising</a>).</li>
 <li>You can delete your account and its data at any time on the <a href="/delete-account/">delete account page</a>.</li></ul></div>
-<div class="panel"><h2>Information kept on your device</h2><p style="margin-top:8px">Your mock test scores and history, practice levels, study plan, daily quiz streak, recently opened pages and the state you pick are saved in your browser on your own device. Pages kept for offline use are saved there too. This stays on your device unless you sign in. You can clear it with <b>Reset saved data and refresh</b> at the bottom of any page, or by clearing the app's storage in your phone's settings.</p></div>
+<div class="panel"><h2>Information kept on your device</h2><p style="margin-top:8px">Your mock test scores and history, practice levels, study plan, daily quiz streak, recently opened pages and the state you pick are saved in your browser on your own device. This stays on your device unless you sign in. You can clear it with <b>Reset saved data and refresh</b> at the bottom of any page, or by clearing the app's storage in your phone's settings.</p></div>
 <div class="panel"><h2>If you sign in with Google</h2><p style="margin-top:8px">Sign-in is optional. When you sign in, Google shares your name, email address and profile picture with us, and our sign-in provider gives you an account ID. We store:</p><ul class="clean" style="margin-top:8px">
 <li><b>Your account:</b> name, email address, profile picture link and when you signed up and last signed in.</li>
 <li><b>Your saved progress:</b> the same progress described above, so it is the same on all your devices.</li>
@@ -4149,7 +4139,7 @@ TOOLS_LIST = [
     ('/tools/negative-marking-calculator/', 'Negative Marking Score Calculator', 'Work out your score from the answer key with the exact marking scheme of SSC, RRB, IBPS, SBI, UPSC, NEET, JEE, CUET, CAT, GATE and more.', 'score'),
     ('/tools/jee-main-percentile-rank/', 'JEE Main Percentile to Rank Calculator', 'Estimate your JEE Main rank from your percentile, or the percentile you need for a target rank.', 'rank'),
     ('/tools/typing-test/', 'Typing Speed Test (SSC Pattern)', 'Free English and Hindi typing test with speed in words per minute, key depressions per hour and accuracy, checked against SSC standards.', 'typing'),
-    ('/tools/image-to-pdf/', 'Image to PDF Converter', 'Turn photos of certificates and mark sheets into one PDF for online applications, with a size limit you choose. Works offline on your phone.', 'pdf'),
+    ('/tools/image-to-pdf/', 'Image to PDF Converter', 'Turn photos of certificates and mark sheets into one PDF for online applications, with a size limit you choose. Your files stay on your phone.', 'pdf'),
     ('/tools/compress-pdf/', 'Compress PDF to 100 KB, 200 KB or Any Size', 'Shrink a scanned PDF below the upload limit of an application form, right in your browser.', 'pdf'),
     ('/tools/document-checker/', 'Application Document Checker', 'Check whether your photo, signature or PDF meets an exam form’s size, pixel and format rules before you upload.', 'check'),
     ('/tools/study-planner/', 'Free Study Planner: Day-by-Day Timetable', 'Pick your exam, exam date and daily hours to get a day-by-day study timetable with the free notes, practice and mock tests in the right order.', 'plan'),
@@ -6928,6 +6918,5 @@ if __name__ == '__main__':
     import semester_build; semester_build.build(globals())   # college semester notes (tools/semester/*.md)
     build_meta()
     mark_play_app()   # every page: hide Class 1 to 5 inside the Google Play app
-    import offline_build; offline_build.main()   # /offline.json: what the app saves for offline use
     import seo_final; print('SEO pass (indexable pages, titles fixed, en/hi pairs):', seo_final.run(ROOT, TOOLS, _T0, PAGES))
     print(f'Built {len(PAGES)} pages')
