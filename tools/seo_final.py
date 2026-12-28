@@ -183,6 +183,12 @@ def run(root, tools, t0=None, pages=None):
             cur = cur[:-len(SUFFIX)]
         if cur != html.unescape(t):
             changed[p] = cur
+    # language links must not point at pages closed to Google
+    for p in idx:
+        t = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="' + re.escape(SITE) + r'([^"]*)"\s*/?>\n?', lambda m: m.group(0) if m.group(1) in idx else '', head[p])
+        if t != head[p]:
+            if t.count('hreflang=') < 2: t = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>\n?', '', t)
+            head[p] = t; open(files[p], 'w', encoding='utf-8').write(t)
     # hreflang pairs
     pairs = {}
     for p in idx:
@@ -217,6 +223,10 @@ def words(s):
     return len(html.unescape(re.sub(r'<[^>]+>', ' ', b)).split())
 
 
+# Sections open to Google by rule; any other page must be listed in tools/keep_open.json (Dec 2026, after Google dropped most of the site).
+CORE = re.compile(r'^/$|^/[^/]+/$|^/[^/]+/(syllabus|admit-card-answer-key-result)/$|^/(practice|current-affairs|tools|exam-analysis|state-government-exams)/')
+
+
 def close_weak(files, head):
     """Near-copies stay on the site for students but leave Google (Dec 2026, after AdSense's low-value content answer):
     of each mock test series only test 1 stays in search; short drills repeat practice pages; the monthly digest
@@ -231,6 +241,12 @@ def close_weak(files, head):
     weak |= {p for p in head if p.startswith('/study/current-affairs/current-affairs-digest-')
              and p.replace('/study/current-affairs/current-affairs-digest-', '/current-affairs/') in head} | {'/parent/', '/challenge/', '/delete-account/'}
     weak |= {p for p, s in head.items() if p.startswith('/ca-foundation/written-practice/') and words(s) < MIN_WORDS}
+    keep = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keep_open.json'), encoding='utf-8'))
+    op, re_ = set(keep['open']) | set(keep['reopen']), set(keep['reopen'])
+    weak = (weak | {p for p in head if not CORE.match(p)}) - op
+    for p in re_ & set(head):
+        s = re.sub(r'<meta name="robots" content="[^"]*noindex[^"]*">', '', head[p])
+        if s != head[p]: open(files[p], 'w', encoding='utf-8').write(s); head[p] = s
     for p in sorted(weak):
         s = head.get(p, '')
         if not s or 'noindex' in s[:6000] or 'http-equiv="refresh"' in s[:3000]: continue
