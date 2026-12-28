@@ -25,7 +25,7 @@ Current events of national and international importance supply the largest singl
 
 ## Current Affairs Digest: December 2026
 
-Facts checked against official releases and news reports as of 7 December 2026. This section grows through the month.
+Facts checked against official releases and news reports as of 28 December 2026. This section grows through the month.
 
 - **Economy:** at its meeting of **2–4 December 2026** the RBI's Monetary Policy Committee (Governor **Sanjay Malhotra**) raised the **repo rate by 50 basis points, from 5.50% to 6%**, by a 5–1 vote, and kept the stance at "calibrated tightening". The **SDF is now 5.75%** and the **MSF and Bank Rate 6.25%**. The RBI raised its 2026-27 GDP growth projection to **7.5%** and its CPI inflation projection to **5.3%**. The next meeting is on 3–5 February 2027.
 - **Economy (GST):** gross **GST collections for November 2026 were ₹2.16 lakh crore**, up 27.2% on November 2025; net collections after refunds were about ₹1.78 lakh crore (data released 1 December).
@@ -45,6 +45,14 @@ Facts checked against official releases and news reports as of 7 December 2026. 
     - **Navy Day, 4 December** (marks Operation Trident, 1971): theme **"Surakshit Sagar, Samriddh Bharat"**; the main operational demonstration was held at **Kochi**.
     - **World Soil Day, 5 December** (FAO): the 2026 theme is **soil compaction**.
     - **Mahaparinirvan Diwas, 6 December:** the death anniversary of **Dr B. R. Ambedkar** (died 6 December 1956); the national observance was held at **Prerna Sthal, Parliament House** lawns.
+- **Week of 21–27 December 2026:**
+    - **Polity:** the **Winter Session of Parliament** began on **21 December** and runs until **30 December**; the first batch of **Supplementary Demands for Grants for 2026-27** (₹1.57 lakh crore gross, about ₹1.10 lakh crore net cash outgo) was passed through the **Appropriation (No. 4) Bill, 2026**.
+    - **Summits and international:** India handed the **BRICS chairship for 2027 to China** in **Jaipur** on 21 December, after hosting the 18th BRICS Summit in New Delhi. **Catherine Pollard** of Guyana will be caretaker **UN Secretary-General** from 1 January to 28 February 2027, the first woman to lead the UN.
+    - **Appointments:** **Tarun Chhabra** became **CMD of BSNL**; **Arindam Bagchi** was named **High Commissioner to Sri Lanka**; **Sharat Chauhan** will be **Chief Secretary of Delhi** from 1 January 2027; **Himanta Biswa Sarma** was re-elected **BAI President** for a third term (2026–2030).
+    - **States and heritage:** the **Barabar and Nagarjuni Hills caves** (Jehanabad, Bihar) joined India's **UNESCO Tentative List**, taking it to 82 sites. **Gandhinagar** became the first tehsil with **PNG in all its 58 villages**.
+    - **Awards and days:** the **PM Rashtriya Bal Puraskar 2026** went to **22 children** on **Veer Baal Diwas (26 December)**. **National Mathematics Day** (22 December, Ramanujan), **National Farmers' Day** (23 December, Chaudhary Charan Singh, whose 125th birth anniversary year began), **National Consumer Day** (24 December, 40 years of the Consumer Protection Act, 1986) and **Good Governance Day** (25 December, Atal Bihari Vajpayee's 102nd birth anniversary).
+    - **Sports:** **Maharashtra** led the medal table going into the last day of the **8th Khelo India Youth Games** (Telangana, 11–22 December); **Sourav Kothari** won the **Asian Billiards Championship** in Bangkok, completing a National–Asian–World treble; **Shreyanka Patil** hit **31 runs in an over**, a women's List A record.
+    - **Defence and economy:** **ADA** named the **Bharat Forge–BEML–Data Patterns** consortium L1 for **AMCA** prototypes; the Cabinet approved six-laning of the **Hyderabad–Vijayawada** stretch of **NH-65** (₹10,287 crore); **forex reserves** were **$700.8 billion** in the week ended 18 December.
 
 ## Current Affairs Digest: November 2026
 

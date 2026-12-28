@@ -16,8 +16,8 @@ TOOLS = os.path.join(ROOT, 'tools')
 import hashlib as _hl
 ASSET_V = _hl.md5(b''.join(open(os.path.join(TOOLS, f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
 SITE = 'https://www.a2zprep.in'
-UPDATED_ISO = '2026-12-27'
-UPDATED = '27 December 2026'
+UPDATED_ISO = '2026-12-28'
+UPDATED = '28 December 2026'
 D = json.load(open(os.path.join(TOOLS, 'data.json'), encoding='utf-8'))
 G, S, Q, TOP = D['guide'], D['syllabus'], D['questions'], D['topics']
 UPC, AWAIT = D.get('upcoming', []), D.get('awaited', [])
@@ -3912,7 +3912,7 @@ def build_analysis():
                          f'<div class="agrid">{tp}</div>{note}<p class="small muted" style="margin-top:6px">Compiled from: {src}</p></details>')
         summ = ''.join(f'<li>{e(t)}</li>' for t in x['summary'])
         prep = prep_links(k)
-        faqs = [(f'How was {x["title"]} so far?', f'Reports for the shifts held so far rate the paper {sh[0]["overall"]} overall in the opening shift. The latest shift covered here ({_ana_date(last["date"])}, {last["shift"]}) was rated {last["overall"]}' + (f', with good attempts around {last["attempts"]}.' if last["attempts"] != 'Not published' else '; good-attempt figures for it have not been published yet.')),
+        faqs = [(f'How was {x["title"]} so far?', f'Reports for the shifts held so far rate the paper {sh[0]["overall"]} overall in the opening shift. The latest shift covered here ({_ana_date(last["date"])}, {last["shift"]}) was rated {last["overall"]}' + (f', with good attempts around {last["attempts"]}.' if last["attempts"] not in ('Not published', 'Not agreed') else ('; reports differ on good attempts for it, so none are shown.' if last["attempts"] == 'Not agreed' else '; good-attempt figures for it have not been published yet.'))),
                 ('What are good attempts?', 'Good attempts is the number of questions a well-prepared candidate could answer with high accuracy in that shift, as estimated by coaching institutes from candidate feedback. It is not an official cut-off. Accuracy matters as much as the number attempted because of negative marking.'),
                 ('Is this analysis official?', f'No. {BODY.get(k, "The exam body")} does not publish shift-wise difficulty. These figures are compiled from public reports by coaching institutes based on candidate feedback, with each source linked. Where sources differ, we show the range.')]
         fq, fld = faq_block(faqs)
