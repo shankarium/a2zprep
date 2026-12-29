@@ -116,6 +116,33 @@
     if (!me) st.parentNode.insertBefore(note, st.nextSibling);
   }
 
+  /* ---------- a short "free sign in" note near the end of learning and exam pages ----------
+     Added by script so it is not repeated text in the page itself. Not on children's pages (/kids/, /school/), and not for signed-in users.
+     A visitor can close it; it then stays away for 30 days on that device. */
+  function signNote() {
+    var p = location.pathname, hi = document.documentElement.lang === 'hi', main = document.getElementById('main'), K = 'az-signnote', T = null;
+    if (me || !main || /^\/(kids|school|login|my-prep|request|contact|about|terms|privacy-policy|delete-account|admin|search|parent|challenge)\//.test(p)) return;
+    if (/^\/mock-tests\/./.test(p) || document.querySelector('.mk-signnote')) return;   // these have their own note
+    try { if (Date.now() - (+localStorage.getItem(K) || 0) < 30 * 864e5) return; } catch (e) { }
+    if (p === '/') {
+      if (document.querySelector('[data-signhome]')) return;
+    }
+    if (hi) T = 'मुफ़्त साइन इन करें: आपके मॉक टेस्ट के अंक, अभ्यास और पढ़ाई की योजना हर फ़ोन पर सुरक्षित रहेगी, और पता चलेगा कि कहाँ मेहनत करनी है।';
+    else if (/^\/practice\/|\/practice\/$/.test(p)) T = 'Sign in free to save your practice answers and see your strong and weak topics on any phone.';
+    else if (/^\/tools\/study-planner\//.test(p)) T = 'Sign in free to keep your study plan on every phone and computer you use.';
+    else if (/^\/(study|study-material|semester|model-papers|previous-year-papers)\//.test(p)) T = 'Sign in free to save your practice and mock scores, and see which topics need more work.';
+    else if (/^\/(current-affairs|daily-quiz|daily)\//.test(p)) T = 'Sign in free to save your progress and carry on from any phone.';
+    else T = 'Sign in free to keep your exams, study plan and mock scores in one place, and see how ready you are.';
+    var d = document.createElement('section'); d.className = 'signnote'; d.setAttribute('aria-label', hi ? 'मुफ़्त साइन इन' : 'Free sign in');
+    d.innerHTML = '<div class="wrap"><div class="sn-in"><p></p><span class="sn-b"><a class="btn" href="' + loginUrl().replace(/"/g, '%22') + '">' + (hi ? 'मुफ़्त साइन इन' : 'Free sign in') + '</a><button type="button" class="sn-x" aria-label="' + (hi ? 'बंद करें' : 'Close this note') + '">×</button></span></div></div>';
+    d.querySelector('p').textContent = T;
+    d.querySelector('.sn-x').addEventListener('click', function () { d.remove(); try { localStorage.setItem(K, String(Date.now())); } catch (e) { } });
+    var kids = main.children, at = null, x;   // near the end: before the closing share or request box, never above the page's own content
+    for (x = kids.length - 1; x > 0 && !at; x--) if (kids[x].querySelector('.morebox')) at = kids[x];
+    if (at && at.previousElementSibling !== kids[0] && at.previousElementSibling && at.previousElementSibling.querySelector('[data-share]') && at.previousElementSibling.textContent.trim().length < 400) at = at.previousElementSibling;
+    if (at) main.insertBefore(d, at); else main.appendChild(d);
+  }
+
   /* ---------- login page ---------- */
   function loginPage() {
     var box = document.getElementById('login'); if (!box) return;
@@ -174,10 +201,10 @@
 
   /* ---------- start ---------- */
   var needLib = hasToken() || document.getElementById('login') || document.getElementById('admin') || /[?&]code=/.test(location.search);
-  if (!needLib) { acct(null); gateMocks(); loginPage(); deletePage(); return; }
+  if (!needLib) { acct(null); gateMocks(); signNote(); loginPage(); deletePage(); return; }
   user().then(function (u) {
     me = u; acct(u);
     if (u) { document.documentElement.classList.add('a2z-in'); startSync(); startActivity(); }
-    gateMocks(); loginPage(); deletePage();
-  }).catch(function () { acct(null); gateMocks(); loginPage(); deletePage(); });
+    gateMocks(); signNote(); loginPage(); deletePage();
+  }).catch(function () { acct(null); gateMocks(); signNote(); loginPage(); deletePage(); });
 })();

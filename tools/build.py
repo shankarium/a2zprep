@@ -1607,6 +1607,10 @@ CHOOSER_NAMES = CHO.names()
 def build_choosers(): CHO.build(globals())
 
 
+HOME_SIGN = ('<section class="signnote" data-signhome><div class="wrap"><div class="sn-in"><p><b>Free sign in: track your progress.</b> Save your scores, see your strong and weak topics, and carry on from any phone.</p>'
+             '<span class="sn-b"><a class="btn" href="/login/#next=/my-prep/">Free sign in</a></span></div></div></section>\n') if AUTH else ''
+
+
 def build_home():
     _cad = sorted(d['date'] for d in json.load(open(os.path.join(ROOT, 'tools', 'current_affairs.json'), encoding='utf-8'))['days'])[-1]
     CA_LATEST, CA_LATEST_D = f'/current-affairs/{_cad}/', _dnice(_cad)
@@ -1691,7 +1695,7 @@ def build_home():
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/current-affairs/"><b><span aria-hidden="true">📰</span> Current affairs</b><span>New every day</span></a>
 <a class="tcard" style="background:var(--surface);color:var(--ink)" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>Free and timed</span></a>
 </div></div></section>
-<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">More exams coming up</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
+{HOME_SIGN}<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">More exams coming up</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
 <p class="gmore"><a href="/latest-jobs/">Latest jobs: apply now →</a> <a href="/upcoming-exams/">All exam dates →</a></p></div></section>
 <section class="aboutline"><div class="wrap"><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
     allb = f'''<section><div class="wrap stack alx"><div><p class="eyebrow">Everything on A2Z Prep</p><h1>All exams and courses</h1>
@@ -3983,7 +3987,9 @@ def build_login():
         return
     body = '''<section><div class="wrap" style="max-width:520px"><div class="panel" id="login">
 <h1 style="font-size:1.6rem">Sign in to A2Z Prep</h1>
-<p class="lead" style="font-size:1rem">Sign-in is free. A free account saves your mock test scores, practice levels and study plan, so you can continue on any phone or computer. Signed in, you also see your performance and where to focus for your exam on My preparation. Study notes, practice questions and mock tests are open to everyone without signing in.</p>
+<p class="lead" style="font-size:1rem">Free, with your Google account. Here is what you get:</p>
+<ul class="sn-list"><li><b>Scores saved:</b> your mock test scores and practice answers are kept in your account.</li><li><b>Strong and weak topics:</b> see where you are losing marks and what to study next.</li><li><b>Your exams and study plan:</b> exam dates and your day-by-day plan in one place.</li><li><b>Any phone or computer:</b> sign in anywhere and carry on where you stopped.</li></ul>
+<p class="small muted" style="margin-top:8px">Notes, practice questions and mock tests stay open to everyone without signing in.</p>
 <div id="l-form"><button class="btn gbtn" type="button" id="l-google" style="width:100%;margin-top:14px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
 <p id="l-msg" class="small" role="status" style="margin-top:8px"></p></div>
 <div id="l-signed" hidden><p>Signed in as <b id="l-email"></b>.</p><p class="small muted">Your progress is saved to your account automatically.</p><p><a class="btn" href="/my-prep/">See my performance and where to focus</a></p>
