@@ -107,7 +107,8 @@ ENT = {
   dates=[('Group I: Papers 1, 2 and 3', '2, 4 and 6 January 2027', 'official'),
          ('Group II: Papers 4, 5 and 6', '8, 10 and 12 January 2027', 'official'),
          ('Exam forms for January 2027', '3 to 16 November 2026, or 19 November with a late fee (closed)', 'official'),
-         ('Next attempts', 'May 2027 and September 2027 (ICAI announces exact dates later)', 'expected')],
+         ('May 2027 attempt', 'Group I: 4, 6 and 8 May 2027 · Group II: 10, 12 and 14 May 2027; exam forms 3–16 March 2027 (till 19 March with a ₹600 late fee)', 'official'),
+         ('Next attempt after that', 'September 2027 (ICAI announces exact dates later)', 'expected')],
   elig=[('Foundation route', 'Pass CA Foundation, then register for Intermediate'),
         ('Direct entry', 'Commerce graduates or postgraduates with at least 55% marks; graduates or postgraduates in other subjects with at least 60%; or those who have passed the Intermediate level of ICSI or ICMAI'),
         ('Final-year students', 'Can register provisionally, subject to getting the required marks and completing the study period ICAI sets'),
@@ -153,7 +154,7 @@ ENT = {
   cands='ICSI publishes pass rates with each result',
   dates=[('December 2026 papers', '21, 22, 23, 24, 26, 27 and 28 December 2026 (no exam on 25 December), 2:00 pm to 5:15 pm', 'official'),
          ('E-admit card', 'Released by ICSI on 10 December 2026', 'official'),
-         ('Next session', 'June 2027 (ICSI announces dates later)', 'expected')],
+         ('June 2027 session', '1 to 7 June 2027, 9:00 am to 12:15 pm (as reported from ICSI\'s time table of 28 December 2026)', 'expected')],
   elig=[('Entry', 'Pass the CS Executive Entrance Test (CSEET), or qualify for one of ICSI\'s exemptions from it (check the categories on icsi.edu)'),
         ('Before the exam', 'Complete ICSI\'s online pre-examination test and the orientation programme ICSI requires for your session'),
         ('Groups', 'Group 1 has Papers 1 to 4 and Group 2 has Papers 5 to 7; you can take one group or both in a session')],
@@ -377,13 +378,13 @@ AWAIT = [dict(code='CSEXE', note='CS Executive December 2026: papers ended on 28
 CHECKED = {'CAINT': '2026-12-20', 'CSEXE': '2026-12-20', 'CMAINT': '2026-12-20', 'CAFIN': '2026-12-25'}
 WEIGHT.update(_CF.WEIGHT)
 WSRC.update(_CF.WSRC)
-UPD['CAFIN'] = dict(updated='25 December 2026', yr='2027', official=['ICAI official website', 'https://www.icai.org'],
-                    intro='CA Final is now held twice a year, in May and November. The next attempt is May 2027: Group I papers on 3, 5 and 7 May and Group II papers on 9, 11 and 13 May 2027, as reported from ICAI\'s schedule of 21 December 2026. Exam forms are reported to open on 3 March 2027.',
-                    stages=[['Exam form', 'Reported to open on 3 March 2027', 'next'],
-                            ['Group I papers', '3, 5 and 7 May 2027 (reported)', 'next'],
-                            ['Group II papers', '9, 11 and 13 May 2027 (reported)', 'next'],
+UPD['CAFIN'] = dict(updated='29 December 2026', yr='2027', official=['ICAI official website', 'https://www.icai.org'],
+                    intro='CA Final is now held twice a year, in May and November. The next attempt is May 2027: Group I papers on 3, 5 and 7 May and Group II papers on 9, 11 and 13 May 2027, as announced by ICAI in December 2026. Exam forms can be filled from 3 to 16 March 2027, or till 19 March with a ₹600 late fee.',
+                    stages=[['Exam form', '3 to 16 March 2027, or till 19 March 2027 with a ₹600 late fee', 'next'],
+                            ['Group I papers', '3, 5 and 7 May 2027', 'next'],
+                            ['Group II papers', '9, 11 and 13 May 2027', 'next'],
                             ['Result', 'ICAI announces the result date later', 'wait']],
-                    src=[['Careers360 (report): CA May 2027 exam dates and timings', _CF.C360_MAY27], ['ICAI: examination announcements', _CF.ICAI_EXAMS]])
+                    src=[['Deccan Herald: ICAI announces CA May 2027 exam dates', 'https://www.deccanherald.com/education/ca-may-2027-exams-icai-announces-dates-for-foundation-intermediate-and-final-exams-4263601'], ['Careers360 (report): CA May 2027 exam dates and timings', _CF.C360_MAY27], ['ICAI: examination announcements', _CF.ICAI_EXAMS]])
 _CF_SET = ('ICAI gives 30 marks in Final Papers 1 to 5 to case-scenario and case-study based MCQs, with no negative marking; the other 70 marks are written answers. '
            'This test is that MCQ part only: 15 original questions of 2 marks each, built around case scenarios. Reports of the November 2026 papers mention a different split (23 MCQs of 1 or 2 marks); follow ICAI\'s announcement for your attempt. '
            'The 45 minutes here are a suggested pace, not ICAI\'s timing.')

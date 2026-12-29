@@ -309,10 +309,10 @@ SSCJE_OFFICIAL = ({'Paper 1': ['General Intelligence and Reasoning', 'General Aw
                   ['Staff Selection Commission: SSC JE 2026 notice (ssc.gov.in did not load from our server on 20 December 2026; parts as reported by Adda247)', 'https://ssc.gov.in'])
 AWAIT_NEW = [
     {'code': 'NEETMDS', 'note': 'NEET MDS 2027: NBEMS has not announced the date yet. NEET MDS 2026 was held on 2 May 2026 (as reported by Careers360).', 'src': list(NEETMDS_SRC)},
-    {'code': 'INICET', 'note': 'INI-CET July 2027 session: AIIMS has not opened registration yet. For the July 2026 session it opened on 29 March 2026.', 'src': list(AIIMS)},
+    {'code': 'INICET', 'note': 'INI-CET July 2027 session: exam tentatively on 22 May 2027 as per the AIIMS calendar (reported 10 December 2026); registration not open yet. For the July 2026 session it opened on 29 March 2026.', 'src': ['Medical Dialogues (reported): INI-CET July 2027 exam date', 'https://medicaldialogues.in/news/education/medical-admissions/aiims-announces-exam-date-for-ini-cet-july-2027-185052']},
     {'code': 'FMGE', 'note': 'FMGE January 2027 session: moved from 9 January 2027 to a later date in January or February 2027; the new date is awaited (NBEMS notice of 28 August 2026, as reported).', 'src': list(FMGE_DATE_SRC)},
-    {'code': 'NORCET', 'note': 'AIIMS NORCET-12: not announced yet. NORCET-11 Stage II was held on 30 September 2026.', 'src': list(AIIMS)},
-    {'code': 'SSCJE', 'note': 'SSC JE 2026: Paper 1 was planned for October–November 2026 and Paper 2 for December 2026 (as reported). SSC\'s site did not load from our server on 20 December 2026, so check ssc.gov.in.', 'src': list(SSCJE_PW)},
+    {'code': 'NORCET', 'note': 'AIIMS NORCET-12: notification not out yet. The AIIMS calendar, as reported, puts Stage I on 10 April 2027 and Stage II on 30 April 2027 (tentative). NORCET-11 Stage II was held on 30 September 2026.', 'src': ['PW (reported): AIIMS NORCET-12 2027', 'https://www.pw.live/nursing/exams/aiims-norcet-12-2027']},
+    {'code': 'SSCJE', 'note': 'SSC JE 2026: Paper 1 was held on 2–6 November 2026 and tentative answer keys followed (as reported). The Paper 2 date has not been announced; check ssc.gov.in.', 'src': ['Testbook (reported): SSC exam calendar 2026-27', 'https://testbook.com/news/ssc-new-exam-calendar-2026-27-out/']},
 ]
 UPD_NEW = {
     'NEETMDS': {'updated': '20 December 2026', 'yr': '2027', 'official': ['NBEMS website', 'https://natboard.edu.in'],

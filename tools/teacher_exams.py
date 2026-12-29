@@ -344,6 +344,7 @@ UPD = {
 
 UPC = [
     dict(d='2026-12-26', end='2026-12-27', when='26–27 Dec 2026', code='HTET', event='HTET 2026 (Level 3 on 26 Dec; Levels 2 and 1 on 27 Dec)', st='official', src=HTET_SCHED),
+    dict(d='2026-12-30', when='Apply by 30 Dec 2026 (extended; corrections till 3 Jan 2027)', code='UPTET', event='UPTET 2026 applications and fee payment close', st='tentative', src=['Adda247: UPTET 2026 (UPESSC notice of 23 Dec 2026)', 'https://www.adda247.com/teaching-jobs-exam/uptet-notification-2026-out/']),
     dict(d='2027-02-26', end='2027-02-27', when='26–27 Feb 2027', code='UPTET', event='UPTET 2026 (Advertisement 10/2026), primary and upper primary', st='tentative', src=UPTET_C360),
 ]
 AWAIT = [

@@ -116,8 +116,8 @@ WSRC = {'CAFIN': 'Marks per paper as fixed by ICAI for the New Scheme (ICAI FAQs
 # st='tentative': the ICAI PDF of 21 December 2026 is listed on icai.org but could not be opened; dates from Careers360 and Business Standard.
 UPC = [
     dict(d='2027-05-03', end='2027-05-13', when='Group I: 3, 5, 7 May · Group II: 9, 11, 13 May 2027 (Paper 6 till 6 pm)', code='CAFIN',
-         event='CA Final May 2027 (ICAI)', st='tentative',
-         src=['Careers360 (report): CA May 2027 exam dates and timings', C360_MAY27]),
+         event='CA Final May 2027 (ICAI)', st='official',
+         src=['ICAI: examination announcements (May 2027 schedule of 22 December 2026)', ICAI_EXAMS]),
 ]
 
 # ------------------------------------------------------------------ syllabus: official paper list by group (as OFFICIAL / OFFICIAL_SRC for CAINT)
