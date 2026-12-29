@@ -355,10 +355,10 @@ UPD = {
                           ['Group II papers', '8, 10 and 12 January 2027', 'next'],
                           ['Result', 'ICAI announces the result date later', 'wait']],
                   src=[['ICAI: Important Announcement, 23 September 2026', ICAI_JAN27], ['ICAI: Important dates for January 2027 exam forms', ICAI_DATES]]),
-    'CSEXE': dict(updated='20 December 2026', yr='2026', official=['ICSI official website', 'https://www.icsi.edu'],
-                  intro='CS Executive December 2026 papers run on 21, 22, 23, 24, 26, 27 and 28 December 2026, from 2:00 pm to 5:15 pm. ICSI released the e-admit card on 10 December 2026.',
+    'CSEXE': dict(updated='29 December 2026', yr='2026', official=['ICSI official website', 'https://www.icsi.edu'],
+                  intro='CS Executive December 2026 papers were held on 21, 22, 23, 24, 26, 27 and 28 December 2026, from 2:00 pm to 5:15 pm, as per ICSI\'s time table. ICSI will announce the result date later on icsi.edu.',
                   stages=[['E-admit card', 'Released on 10 December 2026', 'done'],
-                          ['Papers', '21 to 28 December 2026 (no exam on 25 December)', 'next'],
+                          ['Papers', '21 to 28 December 2026 (no exam on 25 December; over)', 'done'],
                           ['Result', 'ICSI announces the result date later', 'wait']],
                   src=[['ICSI: CS main examinations time table, December 2026', ICSI_DEC26], ['ICSI official website (latest updates)', 'https://www.icsi.edu']]),
     'CMAINT': dict(updated='20 December 2026', yr='2026', official=['ICMAI official website', 'https://icmai.in'],
@@ -368,7 +368,9 @@ UPD = {
                            ['June 2027 exams', 'Time table not announced yet', 'wait']],
                    src=[['ICMAI: Intermediate and Final time table, December 2026', ICMAI_DEC26]]),
 }
-AWAIT = [dict(code='CMAINT', note='CMA Intermediate June 2027: ICMAI has not announced the time table yet. The December 2026 exams ended on 17 December.',
+AWAIT = [dict(code='CSEXE', note='CS Executive December 2026: papers ended on 28 December 2026 as per ICSI\'s time table; the result date has not been announced yet.',
+              src=['ICSI: CS main examinations time table, December 2026', ICSI_DEC26]),
+         dict(code='CMAINT', note='CMA Intermediate June 2027: ICMAI has not announced the time table yet. The December 2026 exams ended on 17 December.',
               src=['ICMAI: Intermediate and Final time table, December 2026', ICMAI_DEC26])]
 
 
