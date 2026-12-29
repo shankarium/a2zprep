@@ -28,6 +28,22 @@
   function synced(k) { return k.indexOf('a2z-') === 0 && !(k.indexOf('a2z-mock-') === 0 && k.indexOf('a2z-mock-hist-') !== 0); }
   function snapshot() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (synced(k)) o[k] = localStorage.getItem(k); } } catch (e) { } return o; }
   function J(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  // daily quiz: days done on either device count, and the streak is worked out again from the joined days
+  function mergeDaily(a, b) {
+    var ah = a.hist || {}, bh = b.hist || {}, o = Object.assign({}, a), h = Object.assign({}, ah), later = (b.last || '') > (a.last || '') ? b : a;
+    Object.keys(bh).forEach(function (d) { if (h[d] == null) h[d] = bh[d]; });
+    var ks = Object.keys(h).sort(); while (ks.length > 90) delete h[ks.shift()];
+    if (a.hist || b.hist) o.hist = h;
+    if (later.last) {
+      var n = 0, t = Date.parse(later.last + 'T00:00:00Z');
+      while (!isNaN(t) && h[new Date(t).toISOString().slice(0, 10)] != null) { n++; t -= 864e5; }
+      o.last = later.last; o.streak = Math.max(n, later.streak || 0, a.last === b.last ? Math.max(a.streak || 0, b.streak || 0) : 0);
+      o.best = Math.max(a.best || 0, b.best || 0, o.streak);
+    }
+    if (b.day && b.day.d && (!a.day || !a.day.d || b.day.d > a.day.d)) o.day = b.day;
+    else if (b.day && a.day && b.day.d === a.day.d) o.day = Object.assign({}, a.day, { p: Object.assign({}, a.day.p, Object.assign({}, b.day.p, a.day.p)) });
+    return JSON.stringify(o);
+  }
   function merge(k, local, cloud) {
     var a = J(local), b = J(cloud);
     if (a == null) return cloud; if (b == null) return local;
@@ -37,6 +53,7 @@
       out.sort(function (x, y) { return String(x.d || x.date || '').localeCompare(String(y.d || y.date || '')); });
       return JSON.stringify(out.slice(-50));
     }
+    if (k === 'a2z-daily' && typeof a === 'object' && typeof b === 'object') return mergeDaily(a, b);
     if (k === 'a2z-plan' && a.done && b.done) { a.done = Object.assign({}, b.done, a.done); return JSON.stringify(a); }
     if (k.indexOf('a2z-sch-') === 0 && typeof a.a === 'number' && typeof b.a === 'number') return a.a >= b.a ? local : cloud;
     if (typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) return JSON.stringify(Object.assign({}, b, a));

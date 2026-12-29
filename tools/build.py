@@ -1607,6 +1607,17 @@ CHOOSER_NAMES = CHO.names()
 def build_choosers(): CHO.build(globals())
 
 
+# Returning students: tools/return.js fills these empty spots from progress saved in the browser. First-time visitors see nothing.
+RETURN_V = _hl.md5(open(os.path.join(TOOLS, 'return.js'), 'rb').read()).hexdigest()[:8]
+RETURN_JS = f'<script src="/assets/return.js?v={RETURN_V}" defer></script>'
+# holds the box's place before the first paint, so the page does not jump when it appears
+RETURN_HOME = ('<section id="ret-home" aria-label="Continue where you left off" hidden></section><script>(function(){try{var l=localStorage,k=0,i,n,t=new Date(Date.now()+198e5).toISOString().slice(0,10);'
+               'for(i=0;i<l.length;i++){n=l.key(i);if(n.indexOf("a2z-mock-")===0)k=2}'
+               'if(!k&&/\\w/.test(l.getItem("a2z-myexams")||""))k=1;'
+               'if(!k)(JSON.parse(l.getItem("a2z-recent")||"[]")||[]).forEach(function(x){if(x&&x.d&&new Date(x.d+198e5).toISOString().slice(0,10)<t)k=1});'
+               'if(k){var b=document.getElementById("ret-home");b.hidden=false;b.style.minHeight=(k>1?210:140)+"px"}}catch(e){}})()</script>' + RETURN_JS + '\n')
+
+
 HOME_SIGN = ('<section class="signnote" data-signhome><div class="wrap"><div class="sn-in"><p><b>Free sign in: track your progress.</b> Save your scores, see your strong and weak topics, and carry on from any phone.</p>'
              '<span class="sn-b"><a class="btn" href="/login/#next=/my-prep/">Free sign in</a></span></div></div></section>\n') if AUTH else ''
 
@@ -1680,7 +1691,7 @@ def build_home():
                f'<span>{ca_pages} pages of notes, {ca_q:,} questions</span><div class="capl">'
                + ''.join(f'<a href="/{SLUG[k]}/"><b>{n}</b>{soon(k, False)}</a>' for k, n in (('CAF', 'Foundation'), ('CAINT', 'Intermediate'), ('CAFIN', 'Final'))) + '</div></div>')
     # The front page asks one question (27 Dec 2026). Popular exams, dates and the rest are on /all-exams/.
-    body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
+    body = f'''{RETURN_HOME}<section class="hero hband hsmall hgoal"><div class="wrap">
 <p class="eyebrow">India's free competitive exam preparation platform</p>
 <h1>What are you <em>preparing for</em>?</h1>
 <form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
@@ -5475,11 +5486,19 @@ def build_mocks():
         html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '') + '<div class="mk-list" style="margin-top:10px">'
                   + fold([f'<div class="mk-card"><b>{e(m["title"])}</b> ' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}" aria-label="Take the test: {e(m["title"])}">Start</a></div>' for p, m, nq, maxm in cards[k]], 'tests')
                   + '</div>')
+    # exam and test names for tools/return.js, in the order of this page: [slug, title, exam, paper (same number = same sections), Hindi, short test]
+    sigs, rt = {}, []
+    for k in order:
+        for _, m, _, _ in cards[k]:
+            rt.append([m['slug'], m['title'], k, sigs.setdefault((k, '|'.join(x[0] for x in m['sections'])), len(sigs)), int(m.get('lang') == 'hi'), 0])
+    rt += [[t['slug'], t['title'], t['code'], -1, 0, 1] for k in ORDER for t in SHORT_TESTS if t['code'] == k]
+    open(os.path.join(ROOT, 'assets', 'return.json'), 'w', encoding='utf-8').write(json.dumps(
+        {'ex': {k: [SHORT[k], f'/{SLUG[k]}/', prac_url(k)] for k in SLUG if k in G or k in ENT}, 't': rt}, ensure_ascii=False, separators=(',', ':')))
     soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
     body = ('<section><div class="wrap stack" style="max-width:1000px"><div><p class="eyebrow">Free · timed · real exam pattern</p><h1>Free Mock Tests</h1>'
             '<p class="lead">Full-length timed mock tests set exactly to each exam\'s pattern: the same number of questions, time, section timing and negative marking. '
             'You get your score, section-wise accuracy and time, and a full solution for every question. No sign-in needed. If you sign in free with Google, your scores are saved to your account and My preparation shows your performance and where to focus for your exam.</p></div>'
-            + html_ + short_tests_hub() +
+            + '<div id="ret-mk" hidden></div>' + RETURN_JS + html_ + short_tests_hub() +
             '<div class="panel"><h2>Coming next</h2><p class="small muted">Mock tests are being added in order of exam dates.</p><div class="chips" style="margin-top:8px">'
             + ''.join(f'<span class="chip">{e(x)}</span>' for x in soon) + '</div></div>'
             '<div class="panel"><h2>Also free</h2><p><a href="/practice/">Topic-wise practice questions</a> · <a href="/study-material/">Study material</a> · <a href="/upcoming-exams/">Upcoming exams</a></p></div></div></section>')
@@ -6228,6 +6247,8 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
         write(p, page(p, f'Current Affairs {dlong(iso)} with Quiz for Govt Exams | A2Z Prep',
                       f'Current affairs for {dlong(iso)}: ' + '; '.join(x['cat'] for x in d['items'][:4]) + ' and more, checked against official sources, with a quiz for govt exams.',
                       body, crumbs=[('/', 'Home'), (H, 'Current affairs'), (mpath(mkey(iso)), mname(mkey(iso))), (p, dlong(iso))], nav=H))
+    # the student's daily quiz streak and missed days (tools/return.js); data-days: days whose own page has a news quiz
+    ret_ca = f'<div id="ret-ca" data-days="{",".join(d["date"] for d in days[:10] if d.get("quiz"))}" hidden></div>{RETURN_JS}'
     # one round-up page per month
     mkeys = sorted(months, reverse=True)
     for k in mkeys:
@@ -6253,7 +6274,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
         sib = ''.join(f'<a href="{mpath(o)}">{e(mname(o))}</a>' for o in mkeys if o != k)
         body = f"""<section><div class="wrap"><p class="eyebrow">Monthly current affairs</p><h1>Current Affairs {e(mname(k))}: Monthly Round-up</h1>
 <p class="lead">All {n_items} exam-relevant news items of {e(mname(k))} in one place, grouped by topic, each with its source, and a {len(qs)}-question revision quiz.</p>
-<p class="updated">Covers {len(ds)} days{' so far. This page grows through the month.' if k == mkey(days[0]['date']) else '.'}</p>
+<p class="updated">Covers {len(ds)} days{' so far. This page grows through the month.' if k == mkey(days[0]['date']) else '.'}</p>{ret_ca if k == mkeys[0] else ''}
 <div class="panel"><h2>Day by day</h2><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{dlinks}</div></div>
 <nav class="ctoc" aria-label="Topics">{toc}<a href="#quiz">Quiz</a></nav>
 <h2>By topic</h2>{secs}
@@ -6322,6 +6343,7 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     ca_exp, ca_ld = DEEP.ca_explainer(globals())
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Current Affairs Today: {_TODAY_LONG}</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
+{ret_ca}
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Recent news</a><a href="#months">Monthly round-ups</a></nav>
 <div class="panel"><h2>Current affairs by topic</h2><nav class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{''.join(f'<a class="chip" href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)}<a class="chip" href="/question-of-the-day/">Question of the day</a><a class="chip" href="/daily-quiz/">Daily quiz</a></nav></div>
 <h2 id="latest">Latest news</h2><p class="updated">Updated <time datetime="{latest["date"]}">{e(dlong(latest["date"]))}</time></p><ul class="cal">{cats(latest)}</ul>
@@ -6905,7 +6927,7 @@ def build_meta():
     open(os.path.join(ROOT, '91524dc9cd1e4b78b8a869262884b63a.txt'), 'w').write('91524dc9cd1e4b78b8a869262884b63a')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')  # no blocks: Shankar asked to remove every block (22 Dec 2026)
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
-    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
+    for f in ('site.css', 'site.js', 'tools.js', 'mock.js', 'planner.js', 'finder.js', 'myprep.js', 'report.js', 'smart.js', 'return.js', 'states-geo.json') + (('auth.js', 'admin.js') if AUTH else ()):
         shutil.copy(os.path.join(TOOLS, f), os.path.join(ROOT, 'assets', f))
 
 
