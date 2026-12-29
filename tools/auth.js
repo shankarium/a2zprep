@@ -103,7 +103,7 @@
   function acct(u) {
     document.querySelectorAll('[data-acct]').forEach(function (a) {
       if (u) { a.textContent = (u.user_metadata && (u.user_metadata.given_name || (u.user_metadata.full_name || '').split(' ')[0])) || 'Account'; a.href = '/login/'; a.title = 'Signed in as ' + u.email; a.classList.add('in'); }
-      else { a.textContent = document.documentElement.lang === 'hi' ? 'साइन इन' : 'Sign in'; a.href = loginUrl(); }
+      else { a.textContent = document.documentElement.lang === 'hi' ? 'मुफ़्त साइन इन' : 'Sign in free'; a.href = loginUrl(); }
     });
   }
 
@@ -137,10 +137,22 @@
     d.innerHTML = '<div class="wrap"><div class="sn-in"><p></p><span class="sn-b"><a class="btn" href="' + loginUrl().replace(/"/g, '%22') + '">' + (hi ? 'मुफ़्त साइन इन' : 'Free sign in') + '</a><button type="button" class="sn-x" aria-label="' + (hi ? 'बंद करें' : 'Close this note') + '">×</button></span></div></div>';
     d.querySelector('p').textContent = T;
     d.querySelector('.sn-x').addEventListener('click', function () { d.remove(); try { localStorage.setItem(K, String(Date.now())); } catch (e) { } });
-    var kids = main.children, at = null, x;   // near the end: before the closing share or request box, never above the page's own content
-    for (x = kids.length - 1; x > 0 && !at; x--) if (kids[x].querySelector('.morebox')) at = kids[x];
-    if (at && at.previousElementSibling !== kids[0] && at.previousElementSibling && at.previousElementSibling.querySelector('[data-share]') && at.previousElementSibling.textContent.trim().length < 400) at = at.previousElementSibling;
-    if (at) main.insertBefore(d, at); else main.appendChild(d);
+    // Below the first screen, between two blocks of the page, so it is seen without covering or pushing what is being read. Short pages: at the end.
+    var at = null, x, c, t, vh = Math.max(500, window.innerHeight), H = main.scrollHeight, top0 = main.getBoundingClientRect().top;
+    var list = [].slice.call(main.querySelectorAll('#main > section > .wrap > *, #main > section > .wrap > .prose > *, #main > section')), last = null;
+    var pos = function (e) { return e.getBoundingClientRect().top - top0; };
+    list = list.filter(function (e) {
+      var q = e.previousElementSibling;
+      return e.offsetHeight > 0 && q && !/^H[1-6]$/.test(q.tagName) && !e.closest('details,[hidden]') && !/^(ASIDE|SCRIPT)$/.test(e.tagName) && !(e.classList.contains('prose') && e.parentNode.classList.contains('reader'));
+    }).sort(function (x1, x2) { return pos(x1) - pos(x2); });
+    for (x = 0; x < list.length && !at; x++) {
+      t = pos(list[x]);
+      if (t > vh * 1.05) { at = t < vh * 3 ? list[x] : (last && pos(last) > vh * .45 ? last : null); break; }   // a very long block (a question list): put the note before it
+      last = list[x];
+    }
+    if (at && at.closest('section') && at.closest('section').querySelector('[data-share]') && at.closest('section').offsetHeight < 600) at = null;
+    if (!at) for (c = main.children, x = c.length - 1; x > 0 && !at; x--) if (c[x].querySelector('.morebox')) at = c[x];
+    if (at) at.parentNode.insertBefore(d, at); else main.appendChild(d);
   }
 
   /* ---------- login page ---------- */

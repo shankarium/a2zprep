@@ -163,10 +163,10 @@ if not AUTH:   # a fresh clone has no auth.json: reuse the public address and pu
     except OSError: pass
     print('sign-in settings:', 'taken from the live home page' if AUTH else 'MISSING - the Sign in button and login page would be lost; do not publish this build')
 BOOKDIR = os.path.join(ROOT, 'study-material')
-ACCT = '<a class="acct" href="/login/" data-acct>Sign in</a>' if AUTH else ''
+ACCT = '<a class="acct" href="/login/" data-acct>Sign in free</a>' if AUTH else ''
 AUTHHEAD = ("\n<script>try{if(localStorage.getItem('sb-" + AUTH['url'].split('//')[1].split('.')[0] + "-auth-token'))document.documentElement.classList.add('a2z-in')}catch(e){}</script>") if AUTH else ''
 AUTHJS = (f'<script>window.A2Z_AUTH={json.dumps({"url": AUTH["url"], "key": AUTH["key"]})};</script>\n'
-          '<script src="/assets/auth.js" defer></script>\n') if AUTH else ''
+          f'<script src="/assets/auth.js?v={_hl.md5(open(os.path.join(TOOLS, "auth.js"), "rb").read()).hexdigest()[:8]}" defer></script>\n') if AUTH else ''
 # Study books are read online at /study-material/<book>/ (built by build_reader); no PDFs are published.
 WEBBOOK_OF = {'MAT': 'mba-entrance', 'GATE': 'gate', 'CUETPG': 'cuet-pg', 'CAPF': 'upsc-capf', 'UPPC': 'up-police-constable', 'RRBJE': 'rrb-je', 'KTET': 'ktet', 'KSET': 'kerala-set', 'KLSI': 'kerala-psc', 'KLDC': 'kerala-psc', 'KLDEG': 'kerala-psc', 'CAT': 'mba-entrance', 'XAT': 'mba-entrance', 'SNAP': 'mba-entrance', 'CMAT': 'mba-entrance', 'MPSCC': 'mpsc-group-c', 'RJCET': 'rajasthan-cet-graduation-level', 'MPPC': 'mp-police-constable', 'RPAPO': 'rpsc-apo', 'UPTGT': 'upessc-tgt', 'UPAUD': 'upsssc-auditor', 'UPPET': 'upsssc-pet', 'ESE': 'upsc-ese', 'CAF': 'ca-foundation', 'BPSC': 'bpsc-cce', 'MPPSC': 'mppsc-state-service', 'CTET': 'ctet', 'UGCNET': 'ugc-net-paper-1', 'CUET': 'cuet-ug', 'GRPD': 'railways-mts-delhi-police', 'ALP': 'railways-mts-delhi-police', 'TECH': 'railways-mts-delhi-police', 'MTS': 'railways-mts-delhi-police', 'DPC': 'railways-mts-delhi-police', 'TNG4': 'tnpsc-group-4', 'CGL': 'ssc-cgl', 'CPO': 'ssc-cgl', 'SELPOST': 'ssc-cgl', 'NEET': 'neet-ug', 'IBPSCL': 'bank-exams', 'IBPSPO': 'bank-exams', 'SBIPO': 'bank-exams', 'SBICL': 'bank-exams', 'IBPSRRB': 'bank-exams', 'AGNI': 'agniveer', 'NAVY': 'agniveer', 'IAF': 'agniveer', 'JEEM': 'jee-main', 'JEEA': 'jee-main', 'UPSC': 'upsc-prelims', 'CHSL': 'ssc-chsl', 'NTPC': 'rrb-ntpc', 'GD': 'ssc-gd', 'NDA': 'nda-cds', 'CDS': 'nda-cds'}
 WEBBOOK_OF.update({_k: TCH.NEW[_k][0] for _k in TCH.ORDER})
@@ -716,7 +716,7 @@ HI_CHROME = [
     ('>Previous papers</a>', '>पिछले पेपर</a>'), ('>Tools</a>', '>टूल्स</a>'),
     ('>Search A2Z Prep</label>', '>A2Z Prep में खोजें</label>'),
     ('placeholder="Search exams, syllabus, results…"', 'placeholder="परीक्षा, सिलेबस, रिज़ल्ट खोजें…"'),
-    ('data-acct>Sign in</a>', 'data-acct>साइन इन</a>'),
+    ('data-acct>Sign in free</a>', 'data-acct>मुफ़्त साइन इन</a>'),
     ('<li><a href="/">Home</a></li>', '<li><a href="/">होम</a></li>'),
     ('<li><a href="/mock-tests/">Mock tests</a></li>', '<li><a href="/mock-tests/">मॉक टेस्ट</a></li>'),
     ('<b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span>', '<b>कोई परीक्षा, टॉपिक या और प्रश्न चाहिए?</b> <span class="muted">हमें बताइए, हम जोड़ देंगे।</span>'),
