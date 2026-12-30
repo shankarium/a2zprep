@@ -1789,13 +1789,26 @@ def build_exams_index():
 
 
 # ---------------------------------------------------------------- GUIDES
+AGNIVEER = ('AGNI', 'NAVY', 'IAF')
+
+
+def salary_answer(k):
+    pr = str(pay_range(k))
+    if k in AGNIVEER:
+        return 'A fixed package: ₹30,000 a month in the first year, rising to ₹40,000 in the fourth. Of this, 30% goes into the Seva Nidhi fund, which the government matches, so the first year pays ₹21,000 in hand. DA and HRA are not added. Risk, dress and travel allowances apply where notified.'
+    if not re.search(r'\d', pr):
+        return f'The pay depends on the post, and the notification gives the pay level of each one. DA, HRA and other allowances are added to the basic pay.'
+    many = len(G[k].get('posts', [])) > 1
+    return f'Starting basic pay is {pr}{" depending on the post" if many and "–" in pr else ""}. Take-home pay is higher once DA, HRA and other allowances are added.'
+
+
 def guide_faqs(k):
     g = G[k]
     posts = ', '.join(p[0] for p in g['posts'][:6]) + (' and more' if len(g['posts']) > 6 else '')
     return [
         (f'What is the age limit for {SHORT[k]}?', (f'{agestr(g)} years for the General category. ' if g['age'][1] is not None else '') + f'{g["ageNote"]} Relaxation: {g.get("relax") or RELAX}'),
         (f'What qualification is needed for {SHORT[k]}?', g['qual']),
-        (f'What is the salary in {SHORT[k]}?', f'Starting basic pay is {pay_range(k)} depending on the post. Take-home pay is higher once DA, HRA and other allowances are added.'),
+        (f'What is the salary in {SHORT[k]}?', salary_answer(k)),
         (f'Which posts are filled through {SHORT[k]}?', posts + '.'),
         (f'How is the selection done in {SHORT[k]}?', ' → '.join(g['select']) + '.'),
         (f'Who conducts {SHORT[k]} and how often?', f'{g["body"]}. {g["freq"]}. Official website: {g["site"]}.'),
@@ -1932,7 +1945,7 @@ def build_guides():
 {d_toc}{upbox(k)}{imp_links(k)}{d_top}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
 <div class="panel" id="posts"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
-<p class="muted small" style="margin-top:8px">Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.</p></div>
+<p class="muted small" style="margin-top:8px">{'The Agniveer package is fixed. DA and HRA are not added to it, and 30% goes into the exit fund.' if k in AGNIVEER else 'Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.'}</p></div>
 {d_pay}<div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}<p style="margin-top:10px"><a href="/{slug}/syllabus/">{SHORT[k]} syllabus, exam pattern and previous year papers →</a></p></div>
@@ -1945,7 +1958,7 @@ def build_guides():
 <div><dt>Education</dt><dd>{e(g['qual'])}</dd></div>
 <div><dt>Age</dt><dd>{(agefull(g) + ' (General). ') if g['age'][1] is not None else ''}{e(g['ageNote'])}</dd></div>
 <div><dt>Age relaxation</dt><dd>{e(g.get('relax') or RELAX)}</dd></div>
-<div><dt>Nationality</dt><dd>Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).</dd></div></dl>
+<div><dt>Nationality</dt><dd>{'Indian citizen, as per the notification.' if k in STATE_OF or k in AGNIVEER else 'Indian citizen (some posts also accept citizens of Nepal or Bhutan, as per the notification).'}</dd></div></dl>
 <p style="margin-top:10px"><a href="/eligibility-checker/">Check your eligibility for all exams →</a></p></div>
 <div class="panel"><h2 style="font-size:1.1rem">Prepare for free</h2><div class="btns">{f'<a class="btn alt" href="{MOCK_OF[k]}">Free {SHORT[k]} mock test</a>' if k in MOCK_OF else ''}{f'<a class="btn" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''}<a class="btn{' ghost' if k in BOOKS else ''}" href="/{slug}/syllabus/">{SHORT[k]} syllabus &amp; pattern</a></div>
 <p class="small" style="margin-top:12px">Free tools: <a href="/tools/photo-signature-resizer/">photo and signature resizer</a> · <a href="/tools/negative-marking-calculator/">score calculator</a> · <a href="/tools/cgpa-to-percentage/">CGPA to percentage</a></p>
@@ -2847,6 +2860,20 @@ def _short_sec(x):
     return len(re.sub(r'<[^>]+>', ' ', x['html']).split()) < 300
 
 
+def _topic_gist(h):
+    """What a topic covers, in its own first sentences and its sub-headings."""
+    h = re.sub(r'<(script|style|svg|figure|details)\b.*?</\1>', '', h, flags=re.S)
+    txt = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
+    first = next((t for t in (txt(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', h, re.S)) if len(t) > 80 and not t.startswith('Source')), '')
+    out = ''
+    for sen in re.split(r'(?<=[.?!])\s+(?=[A-Z“"])', first):
+        if out and len(out) + len(sen) > 330: break
+        out += (' ' if out else '') + sen
+    if len(out) > 420: out = ''
+    subs = [t for t in (txt(x) for x in re.findall(r'<h3[^>]*>(.*?)</h3>', h, re.S)) if t and len(t) < 90 and t.lower() not in ('sources', 'remember')][:7]
+    return (f'<p class="small" style="margin:4px 0 0">{e(out)}</p>' if out else '') + (f'<p class="small muted" style="margin:2px 0 8px">Inside: {e("; ".join(subs))}.</p>' if len(subs) > 1 else '')
+
+
 def build_reader():
     load_study()
     topic_notes()
@@ -2939,6 +2966,8 @@ def build_reader():
             full += ('<div class="lockcard" data-lockcard><h2>Sign in free to read the full chapter</h2>'
                      '<p>A2Z Prep study material is free. Sign in once with your Google account to read every topic for every exam.</p>'
                      f'<a class="btn" href="/login/#next=/study/{c["slug"]}/" data-signin>Continue with Google</a></div>')
+        if not full:
+            lst = ''.join(f'<li><a href="{_href(x)}">{e(x["title"])}</a>{_topic_gist(x["html"])}</li>' for x in ss)
         body = (f"<section><div class=\"wrap prose\" style=\"max-width:860px\"><p class=\"eyebrow\">Study material</p><h1>{e(c['title'])}</h1>{level_note(c['slug'], chap_of)}{c['intro']}"
                 f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>{full}"
                 f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{_href(ss[0])}\">Start reading</a><a class=\"btn ghost\" href=\"/study-material/#by-subject\">All study material</a></div></div></section>")
@@ -3431,21 +3460,37 @@ def build_topics():
 
 
 # ---------------------------------------------------------------- JOBS AFTER X + CHECKER
+# Pick by what you studied or want: level -> [(your situation, [exam codes])]. Our own advice, from the eligibility on each guide.
+PICK_BY = {
+    '10': [('Class 10 pass, any marks, want an office or station job', ['MTS', 'GRPD']), ('Class 10 pass, fit, want a uniform', ['GD', 'AGNI', 'NAVY']), ('Class 10 with an ITI or apprenticeship', ['ALP', 'TECH']), ('Want to work in your own state', ['KLDC', 'TNG4', 'MPPC', 'UPPET'])],
+    '12': [('Any stream, want a desk job with the central government', ['CHSL', 'NTPC']), ('Physics and Maths in Class 12, want the armed forces', ['NDA', 'IAF', 'NAVY']), ('Any stream, want the police', ['DPC', 'UPPC', 'GD']), ('Have an engineering diploma', ['RRBJE', 'SSCJE']), ('Have a D.El.Ed and want to teach small children', ['CTET', 'KTET', 'REET'])],
+    'grad': [('Any degree, want a central government office', ['CGL', 'NTPC']), ('Any degree, want a bank job', ['IBPSPO', 'SBIPO', 'IBPSCL', 'SBICL']), ('Want to be a uniformed officer', ['CDS', 'CAPF', 'CPO']), ('Want the civil services', ['UPSC', 'BPSC', 'MPPSC']), ('Have an engineering degree', ['ESE', 'RRBJE', 'SSCJE', 'GATE'])],
+}
+
+
 def build_levels():
     for lv, (slug, label) in LEVELS.items():
         rows = [r for r in FIND if RANK[lv] >= RANK[r['q']]]
         need = [r for r in rows if r['q'] == lv]
         lower = [r for r in rows if r['q'] != lv]
+        plus = [r for r in need if lv != 'grad' and (r['code'] in ('RRBJE', 'SSCJE', 'CTET', 'KTET', 'HTET', 'REET', 'MAHATET', 'DSSSB', 'DSSSBT', 'RVUNL') or re.search(r'diploma|D\.El\.Ed|\bITI\b|engineering degree|B\.Sc', r.get('desc') or ''))]
+        need = [r for r in need if r not in plus]
 
         def table(rs):
             return '<div class="tscroll"><table><thead><tr><th>Exam</th><th>What you become</th><th class="r">Age (Gen)</th><th class="r">Starting pay</th></tr></thead><tbody>' + ''.join(
                 f'<tr><td><a href="/{SLUG[r["code"]]}/">{e(r["label"])}</a></td><td>{e(r.get("desc") or first_sentence(G[r["code"]]["about"]))}</td><td class="r">{rowage(r)}</td><td class="r">{pay_range(r["code"], r.get("posts"))}</td></tr>'
                 for r in rs) + '</tbody></table></div>'
         lower_html = f'<div class="panel"><h2>Also open to you (need a lower qualification)</h2><div style="margin-top:8px">{table(lower)}</div></div>' if lower else ''
-        best = max(rows, key=lambda r: min(pay_nums(pay_range(r['code'], r.get('posts'))) or [0]))  # entry pay, not the top of a pay scale
+        plus_html = f'<div class="panel"><h2>Need a diploma, degree or teacher training as well as {label}</h2><p class="muted" style="margin-top:4px">Passing {label} alone is not enough for these. Read the second column before you plan for one.</p><div style="margin-top:8px">{table(plus)}</div></div>' if plus else ''
+        pick = ''.join(f'<tr><td>{e(a)}</td><td>' + ' · '.join(f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' for k in ks if k in SLUG and k in SHORT) + '</td></tr>' for a, ks in PICK_BY[lv])
+        pick_html = f'<div class="panel" id="pick"><h2>Which one should you start with?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You</th><th>Look at these first</th></tr></thead><tbody>{pick}</tbody></table></div><p class="small" style="margin-top:8px">Prepare for one main exam and use a second one with the same syllabus as a backup. <a href="/eligibility-checker/?q={lv}">Check your age and category →</a></p></div>'
+        codes = {r['code'] for r in rows}
+        nxt = ''.join(up_row(u) for u in sorted([u for u in UPC if u['code'] in codes and (u.get('end') or u['d']) >= TODAY_ISO], key=lambda u: u['d'])[:10])
+        nxt_html = f'<div class="panel" id="dates"><h2>Next dates for these exams</h2><ul class="uplist">{nxt}</ul><p class="small" style="margin-top:6px"><a href="/upcoming-exams/">Full exam calendar →</a></p></div>' if nxt else ''
+        best = max([r for r in rows if r['code'] not in AGNIVEER], key=lambda r: min(pay_nums(pay_range(r['code'], r.get('posts'))) or [0]))  # entry pay, not the top of a pay scale
         faqs = [
-            (f'Which government jobs can I get after {label}?', 'You can apply for ' + ', '.join(r['label'] for r in rows) + ', subject to age limits.'),
-            (f'Which government job after {label} pays the most?', f'Among these exams, {best["label"]} has the highest starting basic pay ({pay_range(best["code"], best.get("posts")).split("–")[0]} a month), before allowances. Compare the starting pay column above for the rest.'),
+            (f'Which government jobs can I get after {label}?', 'With ' + label + ' alone you can apply for ' + ', '.join(r['label'] for r in need + lower) + ', subject to age limits and, for some posts, an ITI or another course named above.'),
+            (f'Which government job after {label} pays the most?', f'Among these exams, {best["label"]} has the highest starting basic pay ({pay_range(best["code"], best.get("posts")).split("–")[0]} a month), before allowances. Agniveer posts show a fixed package instead of basic pay, so we leave them out here. Compare the starting pay column above for the rest.'),
             ('What is the age relaxation for reserved categories?', 'OBC (non-creamy layer) 3 years, SC/ST 5 years and PwBD 10 years over the General upper age limit, with more for reserved PwBD and ex-servicemen as per rules.'),
         ]
         faq_html, faq_ld = faq_block(faqs)
@@ -3456,7 +3501,10 @@ def build_levels():
 <div><p class="eyebrow">Find your exam</p><h1>Government Jobs After {nice}: Exams, Age Limit and Salary</h1>
 <p class="lead">Every major government exam on A2Z Prep that you can apply for after {label}, with what the job is, the age limit and the starting pay. Tap an exam for the full guide.</p>
 <p class="updated">Last updated {UPDATED}</p></div>
+{pick_html}
 <div class="panel"><h2>Exams that need {label}</h2><div style="margin-top:8px">{table(need)}</div></div>
+{nxt_html}
+{plus_html}
 {lower_html}
 {ent_panel if lv == '12' else (pg_panel if lv == 'grad' else '')}
 <div class="panel"><h2>Check with your exact age and category</h2><p style="margin-top:6px">Age limits differ by category. <a href="/eligibility-checker/?q={lv}">Use the eligibility checker →</a></p></div>
@@ -4634,10 +4682,6 @@ MOCKS = [
          sections=[('General English', 'snap3_en', 1, 0.25, None), ('Analytical and Logical Reasoning', 'snap3_lr', 1, 0.25, None),
                    ('Quantitative, DI and DS', 'snap3_qa', 1, 0.25, None), ('Ethics, Morality and Values', 'snap3_eth', 1, 0.25, None)],
          setting='As in SNAP 2026: 60 questions for 60 marks in 60 minutes, with −0.25 for each wrong answer and no sectional time limit, so you can move between sections freely. The four sections follow the 2026 pattern, including the new Ethics, Morality and Values section.'),
-    dict(slug='mppsc-state-service-prelims-paper-1-mock-test-1', code='MPPSC', title='MPPSC State Service Prelims Paper 1 (General Studies): Full Mock Test 1', mins=120, sectional=False,
-         sections=[('Madhya Pradesh: History, Geography, Polity, Economy, Tribes and Culture', 'mppsc_mp', 3, 1, None), ('History of India', 'mppsc_his', 3, 1, None), ('Geography of India and the World', 'mppsc_geo', 3, 1, None), ('Polity and Economy', 'mppsc_pol', 3, 1, None), ('Science, Environment and Health', 'mppsc_sci', 3, 1, None), ('Information and Communication Technology', 'mppsc_ict', 3, 1, None), ('Current Events', 'mppsc_ca', 3, 1, None)],
-         setting='As in the real prelims: Paper 1 (General Studies) has 100 questions for 300 marks in 2 hours, with 3 marks for each right answer and 1 mark deducted for each wrong one. Madhya Pradesh topics run through the paper, as in MPPSC prelims. Only Paper 1 marks decide who is called to mains. The real paper is in Hindi and English, and the Hindi version is final if they differ; this mock is in English.',
-         qual=dict(pct=40, text='You need at least 40% in Paper 1 (120 of 300 marks), or 30% (90 of 300) if you are an SC, ST, OBC, EWS or PwD candidate. Above that, your Paper 1 marks decide whether you reach the mains.')),
     dict(slug='mppsc-state-service-prelims-paper-2-gat-mock-test-1', code='MPPSC', title='MPPSC State Service Prelims Paper 2 (General Aptitude Test): Full Mock Test 1', mins=120, sectional=False,
          sections=[('Comprehension (English)', 'mppsc_rc', 3, 1, None), ('हिंदी भाषा बोध (Hindi Comprehension)', 'mppsc_hin', 3, 1, None), ('Logical Reasoning and Analytical Ability', 'mppsc_lr', 3, 1, None), ('Basic Numeracy and Data Interpretation', 'mppsc_num', 3, 1, None), ('Decision Making, Problem Solving and Communication', 'mppsc_dm', 3, 1, None)],
          setting='As in the real prelims: Paper 2 (General Aptitude Test) has 100 questions for 300 marks in 2 hours, with 3 marks for each right answer and 1 mark deducted for each wrong one. It is qualifying: you need 40% (30% for MP-domicile SC, ST, OBC and PwD candidates), and its marks do not count for merit. Hindi comprehension questions are asked in Hindi only, as in the real exam.',

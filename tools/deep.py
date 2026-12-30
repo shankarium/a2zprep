@@ -4,6 +4,7 @@ Facts come from tools/data.json (already sourced) plus the tables below, each wi
 Advice text (PLAN) is A2Z Prep's own and follows from the exam pattern. Checked 22 Dec 2026.
 """
 import html, re
+import deep_more as DM
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -579,8 +580,8 @@ def compare(k, B):
 
 
 def toc(blocks):
-    names = [('glance', 'At a glance'), ('vacancy', 'Vacancies'), ('posts', 'Posts and salary'), ('inhand', 'In-hand pay'), ('age', 'Age limit'), ('fee', 'Fee'), ('apply', 'How to apply'), ('pattern', 'Exam pattern'),
-             ('syllabus', 'Syllabus'), ('weightage', 'Topic weightage'), ('cutoff', 'Cut-off'), ('prepare', 'How to prepare'), ('units', 'Syllabus explained'), ('schedule', '8-week plan'), ('papers', 'Free papers'), ('samples', 'Sample questions'), ('compare', 'Compare exams'), ('faq', 'FAQs')]
+    names = [('glance', 'At a glance'), ('vacancy', 'Vacancies'), ('posts', 'Posts and salary'), ('inhand', 'In-hand pay'), ('age', 'Age limit'), ('standards', 'Physical test'), ('pay4', 'Pay and exit fund'), ('fee', 'Fee'), ('apply', 'How to apply'), ('pattern', 'Exam pattern'),
+             ('syllabus', 'Syllabus'), ('weightage', 'Topic weightage'), ('asked', 'What papers ask'), ('cutoff', 'Cut-off'), ('prepare', 'How to prepare'), ('units', 'Syllabus explained'), ('timeplan', 'Time plan'), ('last2', 'Last two weeks'), ('schedule', '8-week plan'), ('papers', 'Free papers'), ('samples', 'Sample questions'), ('compare', 'Compare exams'), ('faq', 'FAQs')]
     return '<nav class="ctoc dtoc" aria-label="On this page">' + ''.join(f'<a href="#{i}">{n}</a>' for i, n in names if f'id="{i}"' in blocks) + '</nav>'
 
 
@@ -598,10 +599,11 @@ def job(k, B):
              + ('Uniformed and running posts get extra allowances that are not counted here. ' if k in ('GD', 'CPO', 'DPC', 'ALP', 'NTPC', 'NDA', 'CDS', 'UPSC', 'GRPD') else '')
              + ('State government rules for UP differ slightly. ' if k == 'UPPC' else '') + '<a href="/tools/in-hand-salary-calculator/">Work out your own figure →</a></p></div>')
         if k == 'UPPC': b = ''
-    c = age_html(k, B) + apply_html(k, B) + topic_sections(k, B) + cut_html(k, B)
+    c = age_html(k, B) + DM.standards(k, B, sec, tbl) + apply_html(k, B) + topic_sections(k, B) + DM.asked(k, B) + cut_html(k, B)
     if k == 'CGL':
         c += sec('centres', 'SSC regions and the states they cover', tbl(('SSC region', 'States and union territories'), REGIONS, num=False) + '<p style="margin-top:8px">SSC uses the same regions for its other exams too. Choose centres you can reach easily on the day before the exam.</p>', [CP('ssc-cgl', 'SSC CGL exam centres')])
-    c += units_html(k, B) + plan_html(k, B) + schedule(k, B) + papers(k, B) + samples(k, B) + compare(k, B)
+    l2 = DM.last2(k, B)
+    c += units_html(k, B) + plan_html(k, B) + DM.timeplan(k, B) + (l2 or schedule(k, B)) + papers(k, B) + samples(k, B) + compare(k, B)
     f = []
     if k in TREND:
         r = TREND[k][0]
@@ -622,7 +624,7 @@ def ent(k, B):
     """Sections for the entrance exam pages (these pages already have pattern and syllabus text)."""
     if k not in TOP30:
         return cut_html(k, B) if k in CUTS else ''
-    return apply_html(k, B) + topic_sections(k, B, pattern=False) + cut_html(k, B) + units_html(k, B) + plan_html(k, B) + schedule(k, B) + papers(k, B) + samples(k, B)
+    return apply_html(k, B) + topic_sections(k, B, pattern=False) + DM.asked(k, B) + cut_html(k, B) + units_html(k, B) + plan_html(k, B) + DM.timeplan(k, B) + schedule(k, B) + papers(k, B) + samples(k, B)
 
 
 def pyq_extra(k, B):
@@ -658,3 +660,6 @@ def ca_explainer(B):
          '<p style="margin-top:8px">At the end of the month, read the monthly round-up and take its revision quiz. In the last week before your exam, revise only the pages of mistakes and the topic pages for awards, sports and schemes.</p>'
          '<p style="margin-top:8px">Link each news item to the static fact behind it. If a country hosts a summit, learn its capital and currency. If a scheme is in the news, learn its ministry and start year. Examiners often ask the static part.</p></div>')
     return h + fh, ld
+
+
+DM.install(globals())
