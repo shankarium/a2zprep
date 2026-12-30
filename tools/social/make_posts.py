@@ -81,6 +81,11 @@ POSTS = {
    ('Negative marking', '¼ mark per wrong answer'), ('Posts include', 'clerk-typist, tax assistant, talathi')])
    + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>174 topics, read online</li><li>Full prelims mock in the real timing</li><li>3 model papers, a solution for every question</li></ul></div>'
    + '<div class="sub" style="font-size:26px">Always confirm on the official MPSC website.</div>' + FOOT),
+ '15-upsc-cse-2027': page('<style>.row{padding:8px 0;font-size:30px}.card{margin-top:32px;padding:26px 36px}li{padding:7px 0 7px 46px;font-size:31px}h1{margin-top:24px}.tag{margin-top:46px}</style><div class="tag">UPSC CIVIL SERVICES 2027</div><h1>Forms open 13 Jan.<br><em>Free notes + mocks</em></h1>' + rows([
+   ('Apply', '13 Jan – 2 Feb 2027'), ('Apply on', 'upsconline.gov.in'), ('Prelims', '23 May 2027'),
+   ('Eligibility', 'graduate, any subject'), ('Age (General)', '21–32 years')])
+   + '<div class="card" style="margin-top:28px"><ul style="color:#141b34"><li>152 prelims topics, GS + CSAT, read online</li><li>2 GS Paper I mocks + a CSAT mock</li><li>16 sectional drills, a solution for every question</li></ul></div>'
+   + '<div class="sub" style="font-size:26px">Dates from the UPSC calendar. Always confirm on upsc.gov.in.</div>' + FOOT),
 }
 LOGO = f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>*{{margin:0}}body{{width:1080px;height:1080px;background:#1d2a6b;display:grid;place-items:center;font:700 300px "Space Grotesk","DM Sans",sans-serif;color:#fff;letter-spacing:-6px}}b{{color:#ff7a30}}small{{display:block;font:800 70px Inter;letter-spacing:22px;text-align:center;margin-top:-10px}}</style></head><body><div>A<b>2</b>Z<small>PREP</small></div></body></html>'
 
