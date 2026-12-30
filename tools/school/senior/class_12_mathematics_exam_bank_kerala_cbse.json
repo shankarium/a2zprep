@@ -180,7 +180,7 @@
           "question_type": "Very Short Answer",
           "marks": 1,
           "topic": "Singular Matrix",
-          "question": "Find x if [[x, 2], [18, x]] = [[6, 2], [18, 6]].",
+          "question": "Find x if |x 2; 18 x| = |6 2; 18 6|, i.e. det([[x, 2], [18, x]]) = det([[6, 2], [18, 6]]).",
           "detailed_answer": "x^2 - 36 = 36 - 36 = 0 => x^2 = 36 => x = +-6."
         },
         {
@@ -275,7 +275,7 @@
           "marks": 3,
           "topic": "Logarithmic Differentiation",
           "question": "Differentiate (log x)^(cos x) with respect to x.",
-          "detailed_answer": "Let y = (log x)^(cos x) => ln y = cos x * ln(log x). Differentiating: (1/y)y' = cos x / (x log x) - sin x * ln(log x). Multiply by y."
+          "detailed_answer": "Let y = (log x)^(cos x) => log y = cos x * log(log x). Differentiating: (1/y)(dy/dx) = cos x * (1/log x)*(1/x) - sin x * log(log x) = cos x / (x log x) - sin x * log(log x). Multiply by y: dy/dx = (log x)^(cos x) * [cos x / (x log x) - sin x * log(log x)]."
         }
       ]
     },

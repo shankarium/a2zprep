@@ -254,7 +254,7 @@
           "topic": "Graphical Solution of LPP",
           "explanation": "Optimize objective function Z = ax + by subject to linear constraints and non-negativity (x >= 0, y >= 0). By the Corner Point Method, optimal value occurs at a corner point of the feasible region.",
           "key_points": [
-            "If feasible region is unbounded, verify half-plane ax + by > M has no common points."
+            "If the feasible region is unbounded, a maximum value M found at a corner point is the maximum only if the open half-plane ax + by > M has no point in common with the feasible region; similarly, a minimum value m is the minimum only if ax + by < m has no point in common with it."
           ]
         }
       ],

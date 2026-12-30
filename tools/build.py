@@ -231,9 +231,20 @@ CHECKED.update(PS2.CHECKED)
 CHECKED.update(_PC.CHECKED)
 
 
+_OFFICIAL = re.compile(r'//[^/]*(\.gov\.in|\.nic\.in|\.gov\.org|ibps\.in|sbi\.co\.in|bank\.in|icai\.org|icsi\.edu|icmai\.in|rbi\.org\.in|nta\.ac\.in|natboard\.edu\.in|consortiumofnlus\.ac\.in|iitk?\w*\.ac\.in|iim\w*\.ac\.in|xatonline\.in|snaptest\.org|aiimsexams\.ac\.in|aima\.in|sofworld\.org|licindia\.in|nabard\.org|sebi\.gov\.in|iibf\.org\.in)(/|$)', re.I)
+
+
+def checked_against(code):
+    """What the 'facts last checked' date really rests on: said the same way on every guide."""
+    if code in REPORTED: return 'from the reports listed on this page; the official notice was not read'
+    srcs = (ENT[code].get('src') if code in ENT else G[code].get('src')) or []
+    if any(_OFFICIAL.search(x[1]) for x in srcs if len(x) > 1): return 'against the official pages and reports listed under Sources'
+    return 'against the news and coaching reports listed under Sources; confirm on the official site'
+
+
 def checked_line(code):
     d = _dt.date.fromisoformat(CHECKED.get(code, UPDATED_ISO))
-    return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports listed on this page; the official notice was not read' if code in REPORTED else 'against the official sources listed on this page') + ' · '
+    return (f'<p class="updated">Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + checked_against(code) + ' · '
             f'<a href="/about/#how-we-check">How we check</a></p>')
 # multi-day events (with an 'end' date) stay listed until their last day
 # the Upcoming section lists only events that start on or after UPC_FROM; exam pages keep every date
@@ -446,6 +457,7 @@ def agefull(g):
 
 
 def rowage(r):
+    if r['max'] is None and not r['min']: return 'No limit'
     return f'{num(r["min"])}+' if r['max'] is None else f'{num(r["min"])}–{num(r["max"])}'
 
 
@@ -1104,7 +1116,7 @@ def exam_card(k):
     vac = g['vac'].split(' (')[0]
     return f'''<article class="card"><div class="top"><h3><a href="/{SLUG[k]}/">{SHORT[k]}</a></h3><span class="{badge}">{ex_qual(k)}</span></div>
 <p>{e(first_sentence(g['about']))}</p>
-<dl class="kv"><div><dt>Age</dt><dd>{agestr(g)}</dd></div><div><dt>Starting pay</dt><dd>{pay_range(k).split('–')[0]}+</dd></div><div><dt>Vacancies</dt><dd>{e(vac)}</dd></div></dl>
+<dl class="kv"><div><dt>Age</dt><dd>{agestr(g)}</dd></div><div><dt>Starting pay</dt><dd>{pay_range(k).split('–')[0] + ('+' if pay_nums(pay_range(k)) else '')}</dd></div><div><dt>Vacancies</dt><dd>{e(vac)}</dd></div></dl>
 <div class="links"><a class="pri" href="/{SLUG[k]}/">Exam guide</a><a href="/{SLUG[k]}/syllabus/">Syllabus &amp; practice</a>{''.join(re.findall(r'<a [^>]*>.*?</a>', prep_links(k)))}</div></article>'''
 
 
@@ -1173,6 +1185,9 @@ def up_filters():
             + '<p class="small muted" id="uf-sum" aria-live="polite"></p></div>')
 
 
+import other_exams as OX   # big exams of the next six months without a guide yet (tools/other_exams.py)
+
+
 def cal_parts():
     """The month-by-month exam calendar (filters, months, dates awaited), shared by /upcoming-exams/ and the top of /exam-news/."""
     import datetime
@@ -1205,11 +1220,12 @@ def build_upcoming():
 <p class="small" style="margin-top:8px">This calendar also opens the <a href="/exam-news/">Latest exams</a> page, followed by admit card, answer key and result updates for each exam.</p>
 {legend}</div>
 {cal}
+{OX.panel(globals(), 'Other big exams, January to June 2027', 'We have no full guide for these yet. Here are the dates, the official site and the free notes on this site that cover the same topics.')}
 {faq_html}
 <p class="muted small">Exam bodies often revise dates. Always confirm on the official website before you plan travel or leave.</p>
 </div></section>'''
     write('/upcoming-exams/', page('/upcoming-exams/', f'Upcoming Govt & Entrance Exams {mk[0][:3]} {mk[0][-4:]} – {mk[-1][:3]} {mk[-1][-4:]} | A2Z Prep',
-                                   'Upcoming exam dates: CLAT, JEE Main, NEET, CUET, SSC GD, RRB NTPC, IBPS Clerk and RRB, CTET, TNPSC Group 4, NDA, CDS, UPSC Prelims 2027 and expected Agniveer notifications.',
+                                   f'Exam dates and last dates to apply, {RANGE}: SSC, railway, bank, UPSC and state PSC exams, JEE Main, NEET, CUET, MHT CET, KCET and more, each with its source.',
                                    body, crumbs=[('/', 'Home'), ('/upcoming-exams/', 'Upcoming exam prep')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
 
@@ -1800,21 +1816,21 @@ def imp_links(k):
     notice = next((u for u in reversed(ups) if u['st'] == 'official'), None)
     rows = [('Official website', f'<a href="{e(site_url)}" rel="nofollow noopener" target="_blank">{e(site)}</a>')]
     if off and off[1] != site_url:
-        rows.append((e(off[0]), f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">Open</a>'))
+        rows.append((e(off[0]), f'<a href="{e(off[1])}" rel="nofollow noopener" target="_blank">{e(re.sub(r"^https?://(www[.])?", "", off[1]).split("/")[0])}</a>'))
     if notice:
         rows.append(('Official dates notice', f'<a href="{e(notice["src"][1])}" rel="nofollow noopener" target="_blank">{e(notice["src"][0])}</a>'))
-    rows.append(('Syllabus and exam pattern', f'<a href="/{slug}/syllabus/">Open</a>' if k not in ENT else f'<a href="/{slug}/#pattern">Open</a>'))
-    if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">Open</a>'))
+    rows.append(('Syllabus and exam pattern', f'<a href="/{slug}/syllabus/">{e(short)} syllabus and pattern</a>' if k not in ENT else f'<a href="/{slug}/#pattern">{e(short)} exam pattern</a>'))
+    if k in UPD: rows.append(('Admit card, answer key, result', f'<a href="/{slug}/{UPD_SLUG}/">{e(short)} admit card and result</a>'))
     if k in NEWS: rows.append(('Exam updates (official)', ' · '.join(f'<a href="/{slug}/{s_}/">{l_}</a>' for s_, l_ in XN.STAGES)))
     if k in MOCK_OF: rows.append(('Free full mock test', f'<a href="{MOCK_OF[k]}">Start the mock</a>'))
-    if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">Read online</a>'))
+    if k in BOOKS: rows.append(('Free study material', f'<a href="{BOOKS[k]}">{e(short)} notes, read online</a>'))
     if qcount(k): rows.append(('Practice questions', f'<a href="{prac_url(k)}">{qcount(k)} questions with solutions</a>'))
-    if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">Open</a>'))
+    if G.get(k, {}).get('papers') or G.get(k, {}).get('papersNote'): rows.append(('Previous year papers', f'<a href="/previous-year-papers/{slug}/">{e(short)} previous year papers</a>'))
     if k in MODEL_OF: rows.append(('Model papers with answers', model_links(k) if len(MODEL_OF[k]) < 3 else f'<details class="mpl"><summary>See all {len(MODEL_OF[k])} papers</summary>{model_links(k)}</details>'))
     if k in MW.SETS: rows.append(('Mains answer writing', f'<a href="{MW.hub(k)}">{MW.count(k)} questions with model answers</a>'))
     if k in {x for _, _, xs, _ in WEBBOOKS for x in xs}: rows.append(('Study plan', f'<a href="/tools/study-planner/#exam={k}">Make a day-by-day timetable</a>'))
     if k in ANA_OF: rows.append(('Exam analysis (shift-wise)', f'<a href="{ANA_OF[k]}">Difficulty and good attempts</a>'))
-    if UPD.get(k, {}).get('cutoff') or k in DEEP.CUTS: rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">Open</a>'))
+    if UPD.get(k, {}).get('cutoff') or k in DEEP.CUTS: rows.append(('Previous cut-off', f'<a href="/cut-off/#{slug}">{e(short)} cut-off</a>'))
     if k in MOCK_OF or k in SCORE_CODES: rows.append(('Score calculator', '<a href="/tools/score-calculator/">Check your score</a>'))
     if k in HI_KEYS: rows.append(('हिंदी में गाइड', f'<a href="/hi/{slug}/" lang="hi">पढ़ें</a>'))
     if k not in ENT: rows.append(('Am I eligible?', '<a href="/eligibility-checker/">Eligibility checker</a>'))
@@ -1873,8 +1889,16 @@ def start_bar(k):
 def author_line(k):
     d = _dt.date.fromisoformat(CHECKED.get(k, UPDATED_ISO))
     return (f'<div class="byline"><span><b>Prepared by the A2Z Prep team</b> · Dr Kavya M J (MDS) and Shankar M S (MBA, IIM Bangalore)</span>'
-            f'<span>Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + ('from the reports named under Sources; the official notice was not read' if k in REPORTED else 'against the official notification') + ' · '
+            f'<span>Facts last checked <time datetime="{d.isoformat()}">{d.day} {d:%B %Y}</time> ' + checked_against(k) + ' · '
             f'<a href="#sources">Sources</a> · <a href="/about/#how-we-check">How we check</a></span></div>')
+
+
+def related_exams(k, n=4):
+    """Exams a student of this one can also take: the same state's first, then the same body or qualification; never another state's."""
+    st = STATE_OF.get(k)
+    def score(x): return 4 * bool(st and STATE_OF.get(x) == st) + 2 * (BODY[x] == BODY[k]) + (G[x]['q'] == G[k]['q'])
+    L = [x for x in ORDER if x != k and STATE_OF.get(x) in (None, st) and score(x)]
+    return sorted(L, key=lambda x: -score(x))[:n]
 
 
 def build_guides():
@@ -1890,7 +1914,7 @@ def build_guides():
         faq_html, faq_ld = faq_block(faqs)
         faq_html = faq_html.replace('<div class="panel faq">', '<div class="panel faq" id="faq">', 1)
         subj_links = f'<a class="chip" href="{prac_url(k)}">{qcount(k)} {SHORT[k]} practice questions</a>' if qcount(k) else ''
-        related = [x for x in ORDER if x != k and (BODY[x] == BODY[k] or G[x]['q'] == g['q'])][:4]
+        related = related_exams(k)
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         d_top, d_pay, d_more, _ = DEEP.job(k, globals())
         d_toc = DEEP.toc(d_top + d_pay + d_more + 'id="posts"id="faq"') if d_top else ''
@@ -2338,6 +2362,17 @@ def _split_preview(h, words=90):
 def _plain(h, n=155):
     t = re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', h))).strip()
     return t
+
+
+def _chap_desc(c, ss):
+    """Search description of a chapter: what it covers, from its own topic names."""
+    names = [re.sub(r'^.*?:\s+', '', s['title']) if ss[0]['title'].split(':')[0] == s['title'].split(':')[0] and ':' in s['title'] else s['title'] for s in ss]
+    out = f"{c['title']}, free notes: "
+    for i, n in enumerate(names):
+        t = out + ('' if i == 0 else ', ') + n
+        if len(t) > 150: break
+        out = t
+    return out.rstrip(' :,') + '.'
 
 
 def study_desc(s, c):
@@ -2908,7 +2943,7 @@ def build_reader():
                 f"<h2>Topics in this chapter ({len(ss)})</h2><ol class=\"chlist\">{lst}</ol>{full}"
                 f"<div class=\"btns\" style=\"margin-top:16px\"><a class=\"btn\" href=\"{_href(ss[0])}\">Start reading</a><a class=\"btn ghost\" href=\"/study-material/#by-subject\">All study material</a></div></div></section>")
         write(f"/study/{c['slug']}/", page(f"/study/{c['slug']}/", f"{c['title']}: Free Study Material for Competitive Exams | A2Z Prep",
-                                           f"Free {c['title']} study material for SSC, Railway, Defence and other exams: {len(ss)} topics explained with rules, examples and common traps.",
+                                           _chap_desc(c, ss),
                                            body, crumbs=[('/', 'Home'), ('/study-material/', 'Study material'), (f"/study/{c['slug']}/", c['title'])], nav='/study-material/'))
 
     # library index
@@ -3407,10 +3442,10 @@ def build_levels():
                 f'<tr><td><a href="/{SLUG[r["code"]]}/">{e(r["label"])}</a></td><td>{e(r.get("desc") or first_sentence(G[r["code"]]["about"]))}</td><td class="r">{rowage(r)}</td><td class="r">{pay_range(r["code"], r.get("posts"))}</td></tr>'
                 for r in rs) + '</tbody></table></div>'
         lower_html = f'<div class="panel"><h2>Also open to you (need a lower qualification)</h2><div style="margin-top:8px">{table(lower)}</div></div>' if lower else ''
-        best = max(rows, key=lambda r: max(pay_nums(pay_range(r['code'], r.get('posts'))) or [0]))
+        best = max(rows, key=lambda r: min(pay_nums(pay_range(r['code'], r.get('posts'))) or [0]))  # entry pay, not the top of a pay scale
         faqs = [
             (f'Which government jobs can I get after {label}?', 'You can apply for ' + ', '.join(r['label'] for r in rows) + ', subject to age limits.'),
-            (f'Which government job after {label} pays the most?', f'Among these exams, {best["label"]} has the highest starting basic pay ({pay_range(best["code"], best.get("posts"))}), before allowances.'),
+            (f'Which government job after {label} pays the most?', f'Among these exams, {best["label"]} has the highest starting basic pay ({pay_range(best["code"], best.get("posts")).split("–")[0]} a month), before allowances. Compare the starting pay column above for the rest.'),
             ('What is the age relaxation for reserved categories?', 'OBC (non-creamy layer) 3 years, SC/ST 5 years and PwBD 10 years over the General upper age limit, with more for reserved PwBD and ex-servicemen as per rules.'),
         ]
         faq_html, faq_ld = faq_block(faqs)
@@ -3607,7 +3642,7 @@ def build_states():
 <p class="updated">Last updated {UPDATED}</p>
 <p style="margin-top:10px"><a class="btn" href="{FINDER}?st={fq}">Find the exams I can apply for in {e(st)}</a></p></div>
 <div class="grid3">{cards}</div>
-{upc}{news}{noteh}{mkh}
+{upc}{OX.panel(globals(), f'Other {st} exams and entrance tests', 'No full guide here yet: the dates, the official site and the free notes that cover the same topics.', state=st)}{news}{noteh}{mkh}
 <div class="panel"><h2>Central government exams open to {e(st)} candidates</h2><p class="small muted">SSC, Railway and bank exams recruit across India.</p><div class="chips" style="margin-top:8px">{cen}</div></div>
 {faq_html}</div></section>'''
         desc = f'{st} government exams 2026–27: {names}. Next exam dates, latest updates with sources, eligibility, free notes, practice questions and mock tests.'
@@ -3790,7 +3825,8 @@ def build_entrance():
 <div class="grid3">{"".join(ent_card(k) for k in ENT_ORDER)}</div>
 <div class="panel"><h2>Which exam for which course?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You want</th><th>Take this exam</th></tr></thead><tbody>{cmap}</tbody></table></div></div>
 <div class="panel"><h2>Coming up</h2><ul class="uplist">{ups}</ul></div>
-<div class="panel"><h2>Other entrance exams after 12th</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">Full guides for these are coming. Confirm dates on each official website.</p></div>
+<div class="panel"><h2>Other entrance exams after 12th</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">We have no full guide for these yet. Confirm dates on each official website.</p></div>
+{OX.panel(globals(), 'State and private entrance exam dates 2027', 'Dates announced or reported so far, with the official site for each.', groups=('ug',))}
 <div class="panel"><h2>Prefer a government job after 12th?</h2><p style="margin-top:6px">SSC CHSL, RRB NTPC, NDA, Agniveer, Delhi Police and state police exams are open after 12th. <a href="/govt-jobs-after-12th/">See government jobs after 12th →</a></p></div>
 {faq_html}
 </div></section>'''
@@ -3813,7 +3849,7 @@ def build_entrance():
 <div class="grid3">{"".join(ent_card(k) for k in PG_ORDER)}</div>
 <div class="panel"><h2>Which exam for which goal?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You want</th><th>Take this exam</th></tr></thead><tbody>{cmap}</tbody></table></div></div>
 <div class="panel"><h2>Coming up</h2><ul class="uplist">{ups}</ul></div>
-<div class="panel"><h2>Other exams after graduation</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">Full guides for these are coming. Confirm dates on each official website.</p></div>
+<div class="panel"><h2>Other exams after graduation</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Exam</th><th>For</th><th>Official website</th></tr></thead><tbody>{oth}</tbody></table></div><p class="muted small" style="margin-top:6px">We have no full guide for these yet. Confirm dates on each official website.</p></div>
 {faq_html}
 </div></section>'''
     write(ENT_HUB_PG, page(ENT_HUB_PG, 'Exams After Graduation 2027: CAT, GATE, CUET PG, UGC NET, NEET PG | A2Z Prep',
@@ -3830,7 +3866,7 @@ def build_about():
 <div class="panel" id="founders"><h2>Our founders</h2><p style="margin-top:8px">A2Z Prep is co-founded by:</p><ul class="clean" style="margin-top:8px"><li><b>Dr Kavya M J</b>, MDS, Government Dental College, Kottayam</li><li><b>Shankar M S</b>, MBA, IIM Bangalore</li></ul></div>
 <div class="panel"><h2>Who writes it</h2><p style="margin-top:8px">A2Z Prep is written and maintained by a small independent team led by its co-founders. We are not a coaching institute and we do not sell courses. We do not claim to be examiners or officials, and we do not put names of experts on pages they have not worked on.</p></div>
 <div class="panel" id="how-we-check"><h2>How we write and check content</h2><ul class="clean" style="margin-top:8px">
-<li><b>Exam guides</b> are compiled from official notifications and websites (SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, state PSCs and boards). The sources are linked at the bottom of every guide.</li>
+<li><b>Exam guides</b> are compiled from official notices and websites (SSC, RRB, IBPS, SBI, UPSC, NTA, CBSE, state PSCs and boards) and, where we could not open the official notice, from news and coaching sites. Every guide lists its sources at the bottom and says which kind they are.</li>
 <li><b>"Facts last checked"</b> on each guide is the date we last compared its age limits, qualifications, pay, pattern and dates against those sources. Time-sensitive facts, such as exam dates, age limits, vacancies, RBI rates and current affairs, are re-checked when a new notice comes out, and we review every guide at least once a month.</li>
 <li><b>Syllabus and patterns</b> follow the latest official notification. Topic weightage comes from published analyses of recent papers, and we say so where it is an estimate.</li>
 <li><b>Practice and mock questions</b> ({nq} practice questions and every mock test) are original. We study previous papers only for topics, style and difficulty; we never copy them, and we link to official past papers instead. Every answer key is re-solved in a separate check before it goes live: each calculation is redone, each puzzle is tested to have exactly one answer, and each fact is matched to a source.</li>
@@ -6155,6 +6191,7 @@ def build_latest():
 {sec('apply', 'Applications open or opening', 'Apply only on the official website. Check age limit and eligibility before you pay the fee.', apps_h)}
 {sec('soon', 'Exams in the next 30 days', 'Take a free full mock test for each one.', soon_h)}
 {sec('next', 'Coming up next', 'Answer keys, results and next stages that have been announced.', nxt)}
+{OX.panel(globals(), 'More recruitments to watch', 'Big recruitments we have no full guide for yet, with the official site for each.', groups=('job',))}
 {sec('awaited', 'Notifications awaited', 'Exams whose next notification or date has not been announced yet.', aw)}
 <div data-share="Latest govt jobs, admit cards and results, updated every morning: https://www.a2zprep.in/latest-jobs/" data-lead="Share this page with your exam group."></div>
 <p class="muted small">Dates and notices change. Always confirm on the official website before applying. A2Z Prep is not affiliated with any recruiting body.</p>
