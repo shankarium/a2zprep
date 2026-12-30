@@ -132,7 +132,7 @@ def last2(k, B):
 def standards(k, B, sec, tbl):
     if k == 'KLSI':
         return sec('standards', 'Physical standards and efficiency test',
-                   tbl(('Standard', 'Men', 'Women'), [('SI (448 to 450/2025): height', '165.10 cm (SC, ST 160.02)', '160 cm (SC, ST 155)'), ('SI: chest', '81.28 cm, expands by 5.08 cm', 'Not measured'), ('Armed Police SI (446, 447/2025): height', '167 cm (SC, ST 160)', 'Not eligible'), ('Armed Police SI: chest', '81 cm, expands by 5 cm (SC, ST 76)', '–')])
+                   tbl(('Standard', 'Men', 'Women'), [('SI (448 to 450/2025): height', '165.10 cm (SC, ST 160.02)', '160 cm (SC, ST 155)'), ('SI: chest', '81.28 cm, expands by 5.08 cm', 'Not measured'), ('Armed Police SI (446, 447/2025): height', '167 cm (SC, ST 160)', 'Not eligible'), ('Armed Police SI: chest', '81 cm, expands by 5 cm (SC, ST 76)', '–')], num=False)
                    + '<p style="margin-top:8px">Eyesight must be 6/6 in both eyes without glasses. Colour blindness and the other defects listed in the notification disqualify you. Reach the mark in any five of these eight events:</p>'
                    + tbl(('Men', 'Mark to reach'), KL_PET_M) + tbl(('Women', 'Mark to reach'), KL_PET_W), [KPSC_N1, KPSC_N2],
                    'Selected trainees get one year of training at the police training college and ten and a half months of practical training, and are on probation for two years. Read the notification of your own category, because the standards differ.')

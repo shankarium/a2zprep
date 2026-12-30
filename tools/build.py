@@ -3482,7 +3482,7 @@ def build_levels():
                 for r in rs) + '</tbody></table></div>'
         lower_html = f'<div class="panel"><h2>Also open to you (need a lower qualification)</h2><div style="margin-top:8px">{table(lower)}</div></div>' if lower else ''
         plus_html = f'<div class="panel"><h2>Need a diploma, degree or teacher training as well as {label}</h2><p class="muted" style="margin-top:4px">Passing {label} alone is not enough for these. Read the second column before you plan for one.</p><div style="margin-top:8px">{table(plus)}</div></div>' if plus else ''
-        pick = ''.join(f'<tr><td>{e(a)}</td><td>' + ' · '.join(f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' for k in ks if k in SLUG and k in SHORT) + '</td></tr>' for a, ks in PICK_BY[lv])
+        pick = ''.join(f'<tr><td>{e(a)}</td><td><div class="uplinks" style="margin-top:0">' + ''.join(f'<a href="/{SLUG[k]}/">{e(SHORT[k])}</a>' for k in ks if k in SLUG and k in SHORT) + '</div></td></tr>' for a, ks in PICK_BY[lv])
         pick_html = f'<div class="panel" id="pick"><h2>Which one should you start with?</h2><div class="tscroll" style="margin-top:8px"><table><thead><tr><th>You</th><th>Look at these first</th></tr></thead><tbody>{pick}</tbody></table></div><p class="small" style="margin-top:8px">Prepare for one main exam and use a second one with the same syllabus as a backup. <a href="/eligibility-checker/?q={lv}">Check your age and category →</a></p></div>'
         codes = {r['code'] for r in rows}
         nxt = ''.join(up_row(u) for u in sorted([u for u in UPC if u['code'] in codes and (u.get('end') or u['d']) >= TODAY_ISO], key=lambda u: u['d'])[:10])

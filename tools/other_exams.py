@@ -96,7 +96,7 @@ def _rel(B, r):
         elif x in B['SLUG']:
             L.append((f'/{B["SLUG"][x]}/', f'{B["SHORT"][x]} guide'))
             if x in B['BOOKS'] and len(L) < 3: L.append((B['BOOKS'][x], f'{B["SHORT"][x]} notes'))
-    return ' · '.join(f'<a href="{u}">{e(t)}</a>' for u, t in L[:3])
+    return ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in L[:3])
 
 
 def panel(B, title, intro, groups=None, state=None):
@@ -109,5 +109,5 @@ def panel(B, title, intro, groups=None, state=None):
         rel = _rel(B, r)
         li += (f'<li class="uprow"><div class="upwhen num">{e(r[5])}</div><div class="upwhat"><b>{e(r[0])}</b> · {e(r[4])} <span class="upst {cls}">{lab}</span> '
                f'<a class="upsrc" href="{e(r[10][1])}" rel="nofollow noopener" target="_blank">source</a>'
-               f'<div class="small" style="margin-top:4px">Official site: <a href="{e(r[9][1])}" rel="nofollow noopener" target="_blank">{e(r[9][0])}</a>' + (f' · Free here, same topics: {rel}' if rel else '') + '</div></div></li>')
+               f'<div class="small" style="margin-top:4px">Official site: <a href="{e(r[9][1])}" rel="nofollow noopener" target="_blank">{e(r[9][0])}</a>' + '</div>' + (f'<div class="uplinks">{rel}</div>' if rel else '') + '</div></li>')
     return f'<div class="panel" id="more-exams"><h2>{e(title)}</h2><p class="muted" style="margin-top:4px">{e(intro)}</p><ul class="uplist">{li}</ul></div>'
