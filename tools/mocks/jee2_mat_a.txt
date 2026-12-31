@@ -1,52 +1,58 @@
 # JEE Main mock 2: Mathematics, Section A (20 MCQ)
 
-Q: What are the roots of x² − 5x + 6 = 0?
-A) -3 and -2
-B) 3 and 2
-C) 4 and 2
-D) 3 and 0
-ANS: B
-EXP: Discriminant = 1; x = (5 ± 1)/2 gives 3 and 2.
-
-Q: For x² − 5x + 6 = 0, what is the sum of the squares of the roots?
-A) 6
-B) 25
-C) 15
-D) 13
-ANS: D
-EXP: α² + β² = (α + β)² − 2αβ = (5)² − 2(6) = 13.
-
-Q: What are the roots of 2x² − 7x + 3 = 0?
-A) 4 and 1/2
-B) 3 and -3/2
-C) -3 and -1/2
-D) 3 and 1/2
-ANS: D
-EXP: Discriminant = 25; x = (7 ± 5)/4 gives 3 and 1/2.
-
-Q: For 2x² − 7x + 3 = 0, what is the sum of the squares of the roots?
-A) 49/4
-B) 45/4
-C) 37/4
-D) 3/2
-ANS: C
-EXP: α² + β² = (α + β)² − 2αβ = (7/2)² − 2(3/2) = 37/4.
-
-Q: What are the roots of x² + x − 12 = 0?
-A) 3 and -4
-B) 3 and -6
-C) -3 and 4
-D) 4 and -4
-ANS: A
-EXP: Discriminant = 49; x = (-1 ± 7)/2 gives 3 and -4.
-
-Q: For x² + x − 12 = 0, what is the sum of the squares of the roots?
+Q: If (z − 2)/(z + 2) is purely imaginary and z ≠ ±2, then |z| is:
 A) 1
-B) -12
-C) 25
-D) 27
+B) 4
+C) 2
+D) √2
 ANS: C
-EXP: α² + β² = (α + β)² − 2αβ = (-1)² − 2(-12) = 25.
+EXP: A purely imaginary number and its conjugate add up to 0: (z − 2)(z̄ + 2) + (z̄ − 2)(z + 2) = 0. This gives 2zz̄ = 8, so |z| = 2.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: If one root of x² − kx + 8 = 0 is the square of the other and both roots are real, then k is:
+A) 6
+B) 4
+C) 9
+D) −6
+ANS: A
+EXP: Let the roots be α and α². Then α³ = 8, so α = 2. The roots are 2 and 4, and k = 6.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: If A = [cos θ  −sin θ; sin θ  cos θ] (rows separated by a semicolon), 0 < θ < π/2, and A + Aᵀ = I, then θ is:
+A) π/6
+B) π/4
+C) 5π/12
+D) π/3
+ANS: D
+EXP: A + Aᵀ = 2 cos θ · I. So cos θ = 1/2 and θ = π/3.
+REF: Matrices and Determinants
+
+Q: The values of λ for which the system λx + y + z = 0, x + λy + z = 0, x + y + λz = 0 has a non-zero solution are:
+A) −1 and 2
+B) 1 and −2
+C) 1 and 2
+D) −1 and −2
+ANS: B
+EXP: The determinant is (λ + 2)(λ − 1)². It must be 0, so λ = 1 or λ = −2.
+REF: Matrices and Determinants
+
+Q: The sum of the first 10 terms of the series 3 + 7 + 13 + 21 + 31 + … is:
+A) 440
+B) 441
+C) 450
+D) 460
+ANS: C
+EXP: The differences are 4, 6, 8, …, so the nth term is n² + n + 1. The sum is 385 + 55 + 10 = 450.
+REF: Sequences and Series: AP, GP, Means and Special Sums
+
+Q: lim (x→0) (cos x)^(1/x²) is equal to:
+A) e^(−1/2)
+B) 1
+C) e^(−1)
+D) e^(1/2)
+ANS: A
+EXP: The limit has the form 1^∞, so it is e raised to lim (cos x − 1)/x² = −1/2.
+REF: Limits
 
 Q: The value of ∫ from 0 to π/2 of sin x/(sin x + cos x) dx is:
 A) 1
@@ -56,37 +62,41 @@ D) π/4
 ANS: D
 EXP: Replacing x by π/2 − x and adding the two forms gives 2I = π/2.
 
-Q: The number of diagonals of a polygon with 12 sides is:
-A) 54
-B) 60
-C) 66
-D) 132
-ANS: A
-EXP: Each of the 12 corners can be joined to 12 − 3 = 9 others by a diagonal (not to itself or its two neighbours). Every diagonal is counted twice, so the number is 12 × 9 ÷ 2 = 54.
-
-Q: What are the roots of x² − 2x − 15 = 0?
-A) 6 and -3
-B) 5 and -3
-C) 5 and -5
-D) -5 and 3
-ANS: B
-EXP: Discriminant = 64; x = (2 ± 8)/2 gives 5 and -3.
-
-Q: For x² − 2x − 15 = 0, what is the sum of the squares of the roots?
-A) -15
-B) 4
-C) 34
-D) 36
+Q: If [t] is the greatest integer not more than t, the number of points in the open interval (0, 3) at which f(x) = [x²] is not continuous is:
+A) 2
+B) 3
+C) 8
+D) 9
 ANS: C
-EXP: α² + β² = (α + β)² − 2αβ = (2)² − 2(-15) = 34.
+EXP: In (0, 3), x² takes every value between 0 and 9. The function jumps where x² = 1, 2, 3, …, 8, which gives 8 points.
+REF: Continuity and Differentiability
 
-Q: What is the sum of the first 20 terms of the AP 3, 7, 11, …?
-A) 810
-B) 79
-C) 900
-D) 820
+Q: If y = e^(3 sin⁻¹ x), then (1 − x²)y″ − xy′ is equal to:
+A) 3y
+B) −9y
+C) 0
+D) 9y
 ANS: D
-EXP: S = n/2 [2a + (n − 1)d] = 20/2 [6 + 19×4] = 820.
+EXP: √(1 − x²) y′ = 3y. Square to get (1 − x²)(y′)² = 9y², differentiate and divide by 2y′: (1 − x²)y″ − xy′ = 9y.
+REF: Differentiation: Rules and Methods
+
+Q: A ladder 13 m long leans against a wall. Its foot is pulled away from the wall along the ground at 1.2 m/min. How fast does the top come down when the foot is 5 m from the wall?
+A) 0.6 m/min
+B) 1.2 m/min
+C) 0.5 m/min
+D) 2.88 m/min
+ANS: C
+EXP: x² + y² = 169 gives x dx/dt + y dy/dt = 0. At x = 5, y = 12: dy/dt = −(5 × 1.2)/12 = −0.5.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: ∫ dx/(x² + 4x + 13) is equal to:
+A) (1/3) tan⁻¹[(x + 2)/3] + C
+B) tan⁻¹[(x + 2)/3] + C
+C) (1/9) tan⁻¹[(x + 2)/3] + C
+D) (1/3) tan⁻¹(x + 2) + C
+ANS: A
+EXP: x² + 4x + 13 = (x + 2)² + 3². Use ∫ du/(u² + a²) = (1/a) tan⁻¹(u/a).
+REF: Indefinite Integration
 
 Q: In how many ways can 7 people sit round a table if two of them must sit together?
 A) 120
@@ -96,37 +106,41 @@ D) 1,440
 ANS: B
 EXP: Treat the two as one: 5! × 2! = 240.
 
-Q: What is the sum of the first 12 terms of the AP -2, 3, 8, …?
-A) 366
-B) 53
-C) 296
-D) 306
-ANS: D
-EXP: S = n/2 [2a + (n − 1)d] = 12/2 [-4 + 11×5] = 306.
+Q: The area (in square units) of the smaller part of the circle x² + y² = 4 cut off by the line x = 1 is:
+A) 2π/3 − √3/2
+B) 4π/3 − √3
+C) 4π/3 − √3/2
+D) 4π/3 + √3
+ANS: B
+EXP: The chord makes an angle of 2π/3 at the centre. Area = ½ × 4 × (2π/3 − sin 2π/3) = 4π/3 − √3.
+REF: Definite Integration and Area
 
-Q: The focus of the parabola y² = 12x is at:
-A) (0, 3)
-B) (6, 0)
-C) (12, 0)
-D) (3, 0)
+Q: The latus rectum of an ellipse is half of its minor axis. Its eccentricity is:
+A) 1/2
+B) 1/√2
+C) 1/√3
+D) √3/2
 ANS: D
-EXP: Compare y² = 12x with the standard form y² = 4ax: 4a = 12, so a = 3. The parabola opens to the right and its focus is (a, 0) = (3, 0).
+EXP: 2b²/a = b gives b = a/2. So e = √(1 − b²/a²) = √(1 − 1/4) = √3/2.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
 
-Q: In how many ways can a committee of 3 be chosen from 8 people?
-A) 70
-B) 112
-C) 336
-D) 56
-ANS: D
-EXP: The order does not matter, so use combinations: 8C3 = (8 × 7 × 6) ÷ (3 × 2 × 1) = 336 ÷ 6 = 56.
+Q: The orthocentre of the triangle with vertices (0, 0), (4, 0) and (1, 3) is:
+A) (2, 1)
+B) (5/3, 1)
+C) (1, 1)
+D) (1, 2)
+ANS: C
+EXP: The altitude from (1, 3) is x = 1. The side from (0, 0) to (1, 3) has slope 3, so the altitude from (4, 0) is y = −(x − 4)/3. At x = 1, y = 1.
+REF: Points and Straight Lines
 
-Q: In how many ways can 3 prizes (first, second, …) be given to 8 students, one prize each?
-A) 168
-B) 512
-C) 56
-D) 336
-ANS: D
-EXP: Order matters: ⁿPᵣ = 8P3 = 336.
+Q: If a and b are unit vectors such that a + 2b is perpendicular to 5a − 4b, the angle between a and b is:
+A) 60°
+B) 30°
+C) 45°
+D) 90°
+ANS: A
+EXP: (a + 2b) · (5a − 4b) = 5 + 6a·b − 8 = 0, so a·b = 1/2 and the angle is 60°.
+REF: Vector Algebra: Products and Applications
 
 Q: The number of terms free from radicals in the expansion of (√3 + ⁴√2)⁸ is:
 A) 2

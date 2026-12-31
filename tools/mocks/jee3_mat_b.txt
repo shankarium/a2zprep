@@ -1,21 +1,26 @@
 # JEE Main mock 3: Mathematics, Section B (5 numerical)
 
-Q: The number of ways of choosing 2 items from 5 distinct items is ____.
-ANS: 10
-EXP: The order does not matter, so use combinations: 5C2 = (5 × 4) ÷ (2 × 1) = 20 ÷ 2 = 10.
+Q: The square of the shortest distance between the lines r = s(i + k) and r = (4i + j − k) + t(j + k) is ____.
+ANS: 12
+EXP: (i + k) × (j + k) = −i − j + k, of length √3. Its dot product with 4i + j − k is −6. So d = 6/√3 and d² = 12.
+REF: Three-Dimensional Geometry: Lines and Planes
 
-Q: If z = 8 + 15i, then |z|² is ____.
-ANS: 289
-EXP: |z|² = 8² + 15² = 289.
-
-Q: The sum of the first 10 terms of the AP 4, 8, 12, … is ____.
-ANS: 220
-EXP: S = n/2[2a + (n − 1)d] = 220.
-
-Q: The value of ∫₀^3 9x² dx is ____.
-ANS: 81
-EXP: [3x³] from 0 to 3 = 81.
-
-Q: The number of diagonals of a polygon with 6 sides is ____.
+Q: If A is the area (in square units) enclosed between y = 4x − x² and y = x, then 2A is ____.
 ANS: 9
-EXP: n(n − 3)/2 = 6×3/2 = 9.
+EXP: The curves meet at x = 0 and x = 3. A = ∫₀³ (3x − x²) dx = 27/2 − 9 = 9/2, so 2A = 9.
+REF: Definite Integration and Area
+
+Q: The mean of 5 observations is 6 and their variance is 8. Three of them are 2, 6 and 10. The product of the other two is ____.
+ANS: 32
+EXP: The other two add up to 30 − 18 = 12. The sum of all the squares is 5(8 + 36) = 220, so theirs is 220 − 140 = 80. Product = (144 − 80)/2 = 32.
+REF: Statistics
+
+Q: The number of solutions of 2 sin²x + 3 cos x = 0 in the interval [0, 4π] is ____.
+ANS: 4
+EXP: 2 cos²x − 3 cos x − 2 = 0 gives cos x = −1/2 (cos x = 2 is not possible). There are 2 solutions in each interval of length 2π.
+REF: Trigonometric Equations and Inverse Trigonometric Functions
+
+Q: The number of ways in which 5 different books can be given to 3 students so that each student gets at least one is ____.
+ANS: 150
+EXP: 3⁵ − 3 × 2⁵ + 3 = 243 − 96 + 3 = 150.
+REF: Permutations and Combinations: Counting Methods

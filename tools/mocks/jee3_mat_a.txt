@@ -1,28 +1,31 @@
 # JEE Main mock 3: Mathematics, Section A (20 MCQ)
 
-Q: In how many ways can a committee of 5 be chosen from 12 people?
-A) 95040
-B) 924
-C) 1584
-D) 792
-ANS: D
-EXP: The order does not matter, so use combinations: 12C5 = (12 × 11 × 10 × 9 × 8) ÷ (5 × 4 × 3 × 2 × 1) = 95,040 ÷ 120 = 792.
+Q: If f(x) = (2ˣ − 2⁻ˣ)/(2ˣ + 2⁻ˣ), then the inverse function f⁻¹(x) for |x| < 1 is:
+A) ½ log₂[(1 − x)/(1 + x)]
+B) log₂[(1 + x)/(1 − x)]
+C) ½ log₂[(1 + x)/(1 − x)]
+D) 2 log₂[(1 + x)/(1 − x)]
+ANS: C
+EXP: Multiply top and bottom by 2ˣ: y = (4ˣ − 1)/(4ˣ + 1). Then 4ˣ = (1 + y)/(1 − y), so 2x = log₂[(1 + y)/(1 − y)]. Interchange x and y.
+REF: Sets, Relations and Functions: Types and Counting
 
-Q: In how many ways can 5 prizes (first, second, …) be given to 12 students, one prize each?
-A) 248832
-B) 95040
-C) 47520
-D) 792
-ANS: B
-EXP: Order matters: ⁿPᵣ = 12P5 = 95040.
-
-Q: A fair coin is tossed 6 times. What is the probability of getting exactly 2 heads?
-A) 15/64
-B) 1/3
-C) 1/4
-D) 2/4
+Q: If z is a complex number with z + |z| = 2 + 8i, then |z| is:
+A) 17
+B) 15
+C) 10
+D) 13
 ANS: A
-EXP: P = ⁿCₖ/2ⁿ = 15/64 = 15/64.
+EXP: Let z = x + 8i. Then x + √(x² + 64) = 2, so x² + 64 = (2 − x)² and x = −15. So |z| = 2 + 15 = 17.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: If A = [2 −1; −1 2] (rows separated by a semicolon) and A³ = aA + bI, then a + b is:
+A) 25
+B) 13
+C) −1
+D) 1
+ANS: D
+EXP: The characteristic equation gives A² = 4A − 3I. Then A³ = 4A² − 3A = 13A − 12I, so a + b = 13 − 12 = 1.
+REF: Matrices and Determinants
 
 Q: If the sum of the first n terms of a sequence is 3n² + 2n, its 10th term is:
 A) 53
@@ -32,13 +35,14 @@ D) 320
 ANS: B
 EXP: S₁₀ − S₉ = 320 − 261 = 59.
 
-Q: The circle x² + y² − 4x + 6y − 12 = 0 has a radius of:
-A) √13
-B) 1
-C) 25
-D) 5
-ANS: D
-EXP: Centre (2, −3), radius √(4 + 9 + 12) = 5.
+Q: The system x + y + z = 6, x + 2y + 3z = 10, x + 2y + λz = μ has no solution when:
+A) λ = 3 and μ = 10
+B) λ ≠ 3 and μ = 10
+C) λ = 3 and μ ≠ 10
+D) λ ≠ 3 and μ ≠ 10
+ANS: C
+EXP: Subtract the second equation from the third: (λ − 3)z = μ − 10. This cannot be true only when λ = 3 and μ ≠ 10.
+REF: Matrices and Determinants
 
 Q: The eccentricity of the hyperbola 9x² − 16y² = 144 is:
 A) 5/4
@@ -48,13 +52,14 @@ D) 3/4
 ANS: A
 EXP: a² = 16 and b² = 9, so e = √(1 + 9/16) = 5/4.
 
-Q: Two dice are thrown. What is the probability that the sum is 5?
-A) 1/5
-B) 1/3
-C) 1/9
-D) 5/36
-ANS: C
-EXP: 4 favourable outcomes out of 36: 1/9.
+Q: How many 5-digit numbers divisible by 4 can be formed with the digits 1, 2, 3, 4 and 5, each used once?
+A) 18
+B) 24
+C) 30
+D) 36
+ANS: B
+EXP: The last two digits must be 12, 24, 32 or 52. For each, the other three digits can be placed in 3! = 6 ways: 4 × 6 = 24.
+REF: Permutations and Combinations: Counting Methods
 
 Q: If α and β are the roots of x² − 5x + 3 = 0, then α² + β² is:
 A) 16
@@ -80,37 +85,41 @@ D) 4
 ANS: B
 EXP: The coefficient of x² in (1 + ax)⁶ is ⁶C₂ a² = 15a². Put 15a² = 60: a² = 4, and the positive value is a = 2.
 
-Q: What is the distance between the points (1, 2) and (4, 6)?
-A) 5
-B) 10
-C) 6
-D) 7
+Q: A bag has 4 red and 6 black balls. A ball is drawn, its colour is noted, and it is put back with 2 more balls of the same colour. The probability that a second ball drawn is red is:
+A) 1/2
+B) 1/3
+C) 3/5
+D) 2/5
+ANS: D
+EXP: P = (4/10)(6/12) + (6/10)(4/12) = 1/5 + 1/5 = 2/5.
+REF: Probability: Conditional, Bayes and Binomial
+
+Q: Let f(x) = (1 − cos 4x)/x² for x < 0, f(0) = a, and f(x) = √x/(√(16 + √x) − 4) for x > 0. If f is continuous at x = 0, then a is:
+A) 8
+B) 4
+C) 2
+D) 16
 ANS: A
-EXP: d = √[(3)² + (4)²] = 5.
+EXP: From the left, 2 sin²2x/x² tends to 8. From the right, multiply by the conjugate: f(x) = √(16 + √x) + 4, which also tends to 8.
+REF: Continuity and Differentiability
 
-Q: What is the slope of the line through (1, 2) and (4, 6)?
-A) 4/3
-B) 7/3
-C) 3/4
-D) -4/3
-ANS: A
-EXP: m = (6 − 2)/(4 − 1) = 4/3.
+Q: If xʸ = eˣ⁻ʸ, then the value of dy/dx at x = e is:
+A) 1/2
+B) 1
+C) 1/4
+D) e/4
+ANS: C
+EXP: Take logs: y ln x = x − y, so y = x/(1 + ln x). Then dy/dx = ln x/(1 + ln x)², which is 1/4 at x = e.
+REF: Differentiation: Rules and Methods
 
-Q: What is the distance between the points (-2, 3) and (4, -5)?
-A) 20
-B) 10
-C) 14
-D) 11
-ANS: B
-EXP: d = √[(6)² + (-8)²] = 10.
-
-Q: What is the slope of the line through (-2, 3) and (4, -5)?
-A) -1/3
-B) -4/3
-C) -3/4
-D) 4/3
-ANS: B
-EXP: m = (-5 − 3)/(4 − -2) = -4/3.
+Q: The greatest area (in square units) of a rectangle inscribed in the ellipse x²/16 + y²/9 = 1, with sides parallel to the axes, is:
+A) 12
+B) 36
+C) 48
+D) 24
+ANS: D
+EXP: Take the corner (4 cos θ, 3 sin θ). The area is 4 × 12 sin θ cos θ = 24 sin 2θ, and its greatest value is 24.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
 
 Q: Two lines with direction ratios (2, k, 3) and (3, −2, 4) are perpendicular. The value of k is:
 A) 6
@@ -120,42 +129,47 @@ D) 12
 ANS: B
 EXP: 2×3 + k×(−2) + 3×4 = 0 gives 18 − 2k = 0, so k = 9.
 
-Q: Set A has 8 elements, set B has 6, and 3 elements are in both. How many elements are in A ∪ B?
-A) 11
-B) 14
-C) 17
-D) 5
+Q: ∫ dx/(eˣ + 1) is equal to:
+A) x − ln(1 + eˣ) + C
+B) ln(1 + eˣ) + C
+C) x + ln(1 + eˣ) + C
+D) eˣ/(1 + eˣ) + C
 ANS: A
-EXP: n(A ∪ B) = 8 + 6 − 3 = 11.
+EXP: Write 1/(eˣ + 1) = 1 − eˣ/(1 + eˣ) and integrate each part.
+REF: Indefinite Integration
 
-Q: What is the distance between the points (3, -1) and (-3, 7)?
-A) 20
-B) 11
-C) 14
-D) 10
+Q: The value of the integral of x/(1 + sin x) from 0 to π is:
+A) π/2
+B) π
+C) 2π
+D) π²/2
+ANS: B
+EXP: Replace x by π − x and add: 2I = π ∫ dx/(1 + sin x) from 0 to π. The last integral is 2, so I = π.
+REF: Definite Integration and Area
+
+Q: If (1 + x²) dy/dx + 2xy = 4x² and y(0) = 0, then y(1) is:
+A) 1/3
+B) 1
+C) 4/3
+D) 2/3
 ANS: D
-EXP: d = √[(-6)² + (8)²] = 10.
+EXP: The left side is the derivative of y(1 + x²). So y(1 + x²) = 4x³/3, and at x = 1, 2y = 4/3.
+REF: Differential Equations: Forming and Solving
 
-Q: What is the slope of the line through (3, -1) and (-3, 7)?
-A) -3/4
-B) 4/3
-C) -1/3
-D) -4/3
-ANS: D
-EXP: m = (7 − -1)/(-3 − 3) = -4/3.
+Q: Let a = i + j + k and c = j − k. If a × b = c and a · b = 3, then |b|² is:
+A) 7/3
+B) 3
+C) 11/3
+D) 11
+ANS: C
+EXP: |a × b|² + (a · b)² = |a|²|b|². So 2 + 9 = 3|b|² and |b|² = 11/3.
+REF: Vector Algebra: Products and Applications
 
-Q: What are the centre and radius of the circle x² + y² − 4x + 6y − 12 = 0?
-A) centre (2, -3), radius 5
-B) centre (-3, 2), radius 5
-C) centre (2, -3), radius 25
-D) centre (-2, 3), radius 5
+Q: Tangents are drawn from P(13, 7) to the circle x² + y² − 2x − 4y − 20 = 0. The area (in square units) of the quadrilateral formed by the two tangents and the two radii to the points of contact is:
+A) 60
+B) 30
+C) 65
+D) 120
 ANS: A
-EXP: Compare with x² + y² + 2gx + 2fy + c = 0: centre (−g, −f) = (2, -3), radius √(g² + f² − c) = 5.
-
-Q: What are the centre and radius of the circle x² + y² + 2x − 8y + 8 = 0?
-A) centre (4, -1), radius 3
-B) centre (-1, 4), radius 9
-C) centre (1, -4), radius 3
-D) centre (-1, 4), radius 3
-ANS: D
-EXP: Compare with x² + y² + 2gx + 2fy + c = 0: centre (−g, −f) = (-1, 4), radius √(g² + f² − c) = 3.
+EXP: The centre is (1, 2) and the radius 5. The distance of P from the centre is 13, so each tangent is √(169 − 25) = 12. Area = 2 × ½ × 12 × 5 = 60.
+REF: Circles

@@ -1,21 +1,26 @@
 # JEE Main mock 2: Mathematics, Section B (5 numerical)
 
-Q: The number of ways of choosing 2 items from 7 distinct items is ____.
-ANS: 21
-EXP: The order does not matter, so use combinations: 7C2 = (7 × 6) ÷ (2 × 1) = 42 ÷ 2 = 21.
-
-Q: The determinant of [[6, 2], [2, 1]] is ____.
+Q: The lines (x − 1)/1 = (y − 2)/2 = (z − 3)/3 and (x + 2)/2 = (y − k)/1 = (z − 4)/1 intersect. The value of k is ____.
 ANS: 2
-EXP: For [[a, b], [c, d]] the determinant is ad − bc = 6 × 1 − 2 × 2 = 6 − 4 = 2.
+EXP: Take (1 + s, 2 + 2s, 3 + 3s) and (−2 + 2t, k + t, 4 + t). The x and z values agree when s = 1 and t = 2. Then 4 = k + 2, so k = 2.
+REF: Three-Dimensional Geometry: Lines and Planes
 
-Q: If z = 5 + 12i, then |z|² is ____.
-ANS: 169
-EXP: |z|² = 5² + 12² = 169.
+Q: A binomial variable X has mean 4 and variance 2. The value of 1/P(X = 1) is ____.
+ANS: 32
+EXP: np = 4 and npq = 2 give q = p = 1/2 and n = 8. P(X = 1) = 8/2⁸ = 1/32.
+REF: Probability: Conditional, Bayes and Binomial
 
-Q: If the 5th term of an AP is 17 and the 9th term is 33, its first term is ____.
-ANS: 1
-EXP: 4d = 16, so d = 4 and a = 17 − 16 = 1.
+Q: If S = sin⁴(π/8) + sin⁴(3π/8) + sin⁴(5π/8) + sin⁴(7π/8), then the value of 2S is ____.
+ANS: 3
+EXP: S = 2[sin⁴(π/8) + cos⁴(π/8)] = 2[1 − ½ sin²(π/4)] = 2 × 3/4 = 3/2. So 2S = 3.
+REF: Trigonometric Ratios and Identities
 
-Q: The area (in square units) of the triangle with vertices (0, 0), (6, 0) and (4, 5) is ____.
-ANS: 15
-EXP: Take the side from (0, 0) to (6, 0) as the base, 6. The height is the y-value of the third point, 5. Area = ½ × 6 × 5 = 15.
+Q: If M and m are the greatest and least values of f(x) = x³ − 6x² + 9x + 15 on [0, 5], then M + m is ____.
+ANS: 50
+EXP: f′(x) = 3(x − 1)(x − 3). f(0) = 15, f(1) = 19, f(3) = 15 and f(5) = 35. So M + m = 35 + 15 = 50.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: If L is the length of the chord that the line y = x − 3 cuts off on the parabola y² = 4x, then L² is ____.
+ANS: 128
+EXP: (x − 3)² = 4x gives x = 1 and x = 9. The ends are (1, −2) and (9, 6), so L² = 64 + 64 = 128.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
