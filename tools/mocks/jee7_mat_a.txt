@@ -1,0 +1,181 @@
+# JEE Main mock test 7: Mathematics section A
+
+Q: If f(x) = (4x + 3)/(6x − 4) for x ≠ 2/3, then f(f(5)) is equal to:
+A) 23/26
+B) 1/5
+C) −5
+D) 5
+ANS: D
+EXP: f(f(x)) = [4(4x + 3) + 3(6x − 4)]/[6(4x + 3) − 4(6x − 4)] = 34x/34 = x. So f is its own inverse.
+REF: Sets, Relations and Functions: Types and Counting
+
+Q: The argument of (1 + i√3)/(√3 + i) is:
+A) π/2
+B) π/6
+C) 2π/3
+D) π/3
+ANS: B
+EXP: arg = π/3 − π/6 = π/6.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: The product of the real roots of x² − |x| − 6 = 0 is:
+A) 6
+B) −6
+C) −9
+D) 9
+ANS: C
+EXP: Put t = |x|: t² − t − 6 = 0 gives t = 3 (t = −2 is rejected). So x = ±3 and the product is −9.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: A is a 3 × 3 matrix with |adj A| = 64 and |A| > 0. The value of |2A⁻¹| is:
+A) 1
+B) 1/4
+C) 8
+D) 1/8
+ANS: A
+EXP: |A|² = 64 gives |A| = 8. |2A⁻¹| = 2³/8 = 1.
+REF: Matrices and Determinants
+
+Q: If A = [0 1; −1 0] (rows separated by a semicolon), then A²⁰²⁶ is equal to:
+A) I
+B) −A
+C) A
+D) −I
+ANS: D
+EXP: A² = −I, so A²⁰²⁶ = (−I)¹⁰¹³ = −I.
+REF: Matrices and Determinants
+
+Q: In how many ways can 5 boys and 4 girls stand in a row so that no two girls are together?
+A) 2,880
+B) 17,280
+C) 43,200
+D) 86,400
+ANS: C
+EXP: Arrange the boys in 5! = 120 ways and place the girls in 4 of the 6 gaps in ⁶P₄ = 360 ways: 120 × 360 = 43,200.
+REF: Permutations and Combinations: Counting Methods
+
+Q: The number of rational terms in the expansion of (√2 + ∛3)³⁰ is:
+A) 6
+B) 10
+C) 11
+D) 5
+ANS: A
+EXP: The term with 2^((30 − r)/2) · 3^(r/3) is rational when r is a multiple of both 2 and 3: r = 0, 6, 12, 18, 24, 30.
+REF: Binomial Theorem: General Term, Coefficients and Remainders
+
+Q: The sum of the first 20 terms of 1/(1·3) + 1/(3·5) + 1/(5·7) + … is:
+A) 19/39
+B) 20/41
+C) 40/41
+D) 20/39
+ANS: B
+EXP: Each term is ½[1/(2n − 1) − 1/(2n + 1)], so the sum is ½(1 − 1/41) = 20/41.
+REF: Sequences and Series: AP, GP, Means and Special Sums
+
+Q: lim (x→2) (x⁵ − 32)/(x³ − 8) is equal to:
+A) 5/3
+B) 20/3
+C) 40/3
+D) 10/3
+ANS: B
+EXP: The limit is 5·2⁴/(3·2²) = 80/12 = 20/3.
+REF: Limits
+
+Q: If sin y = x sin(a + y), then dy/dx is equal to:
+A) sin²(a + y)/sin a
+B) sin a/sin²(a + y)
+C) sin(a + y)/sin a
+D) cos²(a + y)/cos a
+ANS: A
+EXP: x = sin y/sin(a + y). Differentiating with respect to y gives dx/dy = sin a/sin²(a + y).
+REF: Differentiation: Rules and Methods
+
+Q: The greatest value of f(x) = x e⁻²ˣ for real x is:
+A) 2/e
+B) 1/e
+C) 1/e²
+D) 1/(2e)
+ANS: D
+EXP: f′(x) = e⁻²ˣ(1 − 2x) is zero at x = 1/2, where f = ½e⁻¹.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: ∫ eˣ(tan x + sec²x) dx is equal to:
+A) eˣ sec²x + C
+B) eˣ sec x + C
+C) eˣ tan x + C
+D) eˣ(tan x + sec x) + C
+ANS: C
+EXP: ∫ eˣ[f(x) + f′(x)] dx = eˣf(x) + C with f(x) = tan x.
+REF: Indefinite Integration
+
+Q: The value of the integral of √x/(√x + √(5 − x)) from 1 to 4 is:
+A) 3
+B) 1
+C) 5/2
+D) 3/2
+ANS: D
+EXP: Replace x by 5 − x and add: 2I = ∫₁⁴ dx = 3, so I = 3/2.
+REF: Definite Integration and Area
+
+Q: The area (in square units) between the curve y = cos x and the x-axis from x = 0 to x = 2π is:
+A) 4
+B) 0
+C) 2
+D) 8
+ANS: A
+EXP: The parts are 1 (0 to π/2), 2 (π/2 to 3π/2) and 1 (3π/2 to 2π), which add to 4.
+REF: Definite Integration and Area
+
+Q: A curve passes through (1, 1) and its slope at any point (x, y) is 2y/x. The curve also passes through:
+A) (2, 3)
+B) (2, 8)
+C) (3, 9)
+D) (3, 6)
+ANS: C
+EXP: dy/y = 2dx/x gives y = Cx², and C = 1. So y = x² and (3, 9) lies on it.
+REF: Differential Equations: Forming and Solving
+
+Q: The angle between the two tangents drawn from (7, 1) to the circle x² + y² = 25 is:
+A) 45°
+B) 90°
+C) 120°
+D) 60°
+ANS: B
+EXP: The distance of the point from the centre is √50. sin(θ/2) = 5/√50 = 1/√2, so θ = 90°.
+REF: Circles
+
+Q: The sum of the distances of a moving point from (3, 0) and (−3, 0) is always 10. Its locus is:
+A) x²/25 + y²/9 = 1
+B) x²/100 + y²/64 = 1
+C) x²/16 + y²/25 = 1
+D) x²/25 + y²/16 = 1
+ANS: D
+EXP: 2a = 10 and c = 3 give a² = 25 and b² = 25 − 9 = 16.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: If a + b + c = 0 with |a| = 3, |b| = 5 and |c| = 7, the angle between a and b is:
+A) 60°
+B) 45°
+C) 30°
+D) 120°
+ANS: A
+EXP: |a + b|² = |c|²: 9 + 25 + 30 cos θ = 49, so cos θ = ½.
+REF: Vector Algebra: Products and Applications
+
+Q: The lines (x − 1)/1 = (y − 1)/2 = (z − 1)/(−1) and (x − 4)/1 = (y − 3)/(−2) = z/1 meet at:
+A) (2, 3, 0)
+B) (5, 1, 1)
+C) (3, 5, −1)
+D) (4, 7, −2)
+ANS: C
+EXP: At parameter 2 the first line gives (3, 5, −1), and at parameter −1 the second line gives the same point.
+REF: Three-Dimensional Geometry: Lines and Planes
+
+Q: A and B throw a fair die in turn, starting with A. The first to get a six wins. The probability that A wins is:
+A) 1/6
+B) 6/11
+C) 1/2
+D) 5/11
+ANS: B
+EXP: P = (1/6)[1 + (5/6)² + (5/6)⁴ + …] = (1/6)/(1 − 25/36) = 6/11.
+REF: Probability: Conditional, Bayes and Binomial

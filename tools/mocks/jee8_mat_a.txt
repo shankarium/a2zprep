@@ -1,0 +1,181 @@
+# JEE Main mock test 8: Mathematics section A
+
+Q: The number of onto functions from a set of 4 elements to a set of 2 elements is:
+A) 14
+B) 12
+C) 8
+D) 16
+ANS: A
+EXP: There are 2⁴ = 16 functions, and 2 of them (the constant ones) are not onto.
+REF: Sets, Relations and Functions: Types and Counting
+
+Q: If z² + z + 1 = 0, then z²⁰²⁶ + 1/z²⁰²⁶ is equal to:
+A) 1
+B) −1
+C) 0
+D) 2
+ANS: B
+EXP: z is ω or ω². As 2026 = 3 × 675 + 1, z²⁰²⁶ = z, and z + 1/z = −1.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: Both roots of x² − 2kx + k² − 1 = 0 lie between −2 and 4 if and only if:
+A) −3 < k < 5
+B) −2 < k < 4
+C) 0 < k < 3
+D) −1 < k < 3
+ANS: D
+EXP: The roots are k − 1 and k + 1. We need k − 1 > −2 and k + 1 < 4.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: If A is a square matrix with A² = A, then (I + A)⁴ is equal to:
+A) I + 16A
+B) 16(I + A)
+C) I + 15A
+D) I + 4A
+ANS: C
+EXP: (I + A)⁴ = I + (4 + 6 + 4 + 1)A = I + 15A, because every power of A is A.
+REF: Matrices and Determinants
+
+Q: If the determinants |2x 5; 8 x| and |6 −2; 7 3| (rows separated by semicolons) are equal, then x is:
+A) ±3
+B) 6 only
+C) ±36
+D) ±6
+ANS: D
+EXP: 2x² − 40 = 18 + 14 = 32 gives x² = 36.
+REF: Matrices and Determinants
+
+Q: There are 12 points in a plane, of which 5 are on one line and no other three are collinear. The number of triangles with vertices at these points is:
+A) 210
+B) 200
+C) 220
+D) 185
+ANS: A
+EXP: C(12, 3) − C(5, 3) = 220 − 10 = 210.
+REF: Permutations and Combinations: Counting Methods
+
+Q: The coefficient of x⁵ in (1 + x)³(1 − x)⁶ is:
+A) −12
+B) −6
+C) 6
+D) 3
+ANS: B
+EXP: It equals (1 − x²)³(1 − x)³. The x⁵ terms are (−3x²)(−x³) = 3x⁵ and (3x⁴)(−3x) = −9x⁵, total −6.
+REF: Binomial Theorem: General Term, Coefficients and Remainders
+
+Q: The sum of an infinite GP is 15 and the sum of the squares of its terms is 45. Its first term is:
+A) 6
+B) 3
+C) 5
+D) 10
+ANS: C
+EXP: a/(1 − r) = 15 and a²/(1 − r²) = 45. Then 225(1 − r)/(1 + r) = 45 gives r = 2/3 and a = 5.
+REF: Sequences and Series: AP, GP, Means and Special Sums
+
+Q: lim (x→0) (3ˣ − 2ˣ)/tan x is equal to:
+A) ln 6
+B) 1
+C) ln(3/2)
+D) ln 3/ln 2
+ANS: C
+EXP: (3ˣ − 1)/x → ln 3 and (2ˣ − 1)/x → ln 2, while tan x/x → 1.
+REF: Limits
+
+Q: f(x) = x² for x ≤ 1 and f(x) = ax + b for x > 1. If f is differentiable at x = 1, then (a, b) is:
+A) (−1, 2)
+B) (1, 0)
+C) (2, 1)
+D) (2, −1)
+ANS: D
+EXP: Continuity gives a + b = 1 and equal derivatives give a = 2, so b = −1.
+REF: Continuity and Differentiability
+
+Q: The equation of the normal to the curve y² = 4x at the point (1, 2) is:
+A) x + 2y = 5
+B) x + y = 3
+C) x − y = −1
+D) 2x − y = 0
+ANS: B
+EXP: 2y y′ = 4 gives slope 1 at (1, 2). The normal has slope −1: y − 2 = −(x − 1).
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: The function f(x) = x/ln x (x > 0, x ≠ 1) is increasing on:
+A) (e, ∞)
+B) (0, 1)
+C) (1, e)
+D) (0, e)
+ANS: A
+EXP: f′(x) = (ln x − 1)/(ln x)², which is positive only for x > e.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: ∫ dx/√(9 − 4x²) is equal to:
+A) ⅓ sin⁻¹(2x/3) + C
+B) ½ sin⁻¹(2x/3) + C
+C) sin⁻¹(2x/3) + C
+D) ½ sin⁻¹(3x/2) + C
+ANS: B
+EXP: Write it as ½∫ dx/√((3/2)² − x²) = ½ sin⁻¹(x/(3/2)) + C.
+REF: Indefinite Integration
+
+Q: The value of the integral of sin²x cos³x from 0 to π/2 is:
+A) 8/15
+B) 1/3
+C) 1/15
+D) 2/15
+ANS: D
+EXP: Put t = sin x: ∫₀¹ t²(1 − t²) dt = 1/3 − 1/5 = 2/15.
+REF: Definite Integration and Area
+
+Q: The integrating factor of x dy/dx + 2y = x² ln x (x > 0) is:
+A) ln x
+B) e²ˣ
+C) x²
+D) x
+ANS: C
+EXP: In standard form dy/dx + (2/x)y = x ln x, so the factor is e^(∫2/x dx) = x².
+REF: Differential Equations: Forming and Solving
+
+Q: The distance between the parallel lines 3x + 4y = 9 and 6x + 8y = 15 is:
+A) 3/10
+B) 3/5
+C) 6/5
+D) 3/2
+ANS: A
+EXP: Write the second as 3x + 4y = 7.5. Distance = |9 − 7.5|/5 = 0.3.
+REF: Points and Straight Lines
+
+Q: One end of a focal chord of the parabola y² = 12x is (12, 12). The length of the chord is:
+A) 25/2
+B) 15
+C) 75/4
+D) 24
+ANS: C
+EXP: Here a = 3 and the point is t = 2. The other end has t = −1/2, and the length is a(t + 1/t)² = 3 × (5/2)² = 75/4.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: The area of the triangle with vertices (1, 0, 0), (0, 2, 0) and (0, 0, 3) is:
+A) 7/2
+B) 7
+C) 3
+D) √14/2
+ANS: A
+EXP: AB × AC = (−1, 2, 0) × (−1, 0, 3) = (6, 3, 2), of length 7. Area = 7/2.
+REF: Vector Algebra: Products and Applications
+
+Q: The cosine of the acute angle between lines with direction ratios (2, 2, 1) and (4, 1, 8) is:
+A) 3/4
+B) 2/3
+C) 5/9
+D) 1/3
+ANS: B
+EXP: cos θ = (8 + 2 + 8)/(3 × 9) = 18/27 = 2/3.
+REF: Three-Dimensional Geometry: Lines and Planes
+
+Q: Two cards are drawn together from a pack of 52. The probability that they are of different colours is:
+A) 1/2
+B) 13/51
+C) 25/51
+D) 26/51
+ANS: D
+EXP: (26 × 26)/C(52, 2) = 676/1326 = 26/51.
+REF: Probability: Conditional, Bayes and Binomial

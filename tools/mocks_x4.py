@@ -13,3 +13,14 @@ MOCKS = [
                    ('Part B: Aptitude and Mental Ability', f'tng4m{n}_apt', 1.5, 0, None)],
          setting=_TN, qual=_TNQ) for n in (2, 3)
 ]
+
+# JEE Main Paper 1: full tests 4 to 8
+MOCKS += [
+    dict(slug=f'jee-main-2027-mock-test-{n}', code='JEEM', title=f'JEE Main 2027: Full Mock Test {n}', mins=180, sectional=False,
+         sections=[('Mathematics: Section A (MCQ)', f'jee{n}_mat_a', 4, 1, None), ('Mathematics: Section B (numerical value)', f'jee{n}_mat_b', 4, 1, None),
+                   ('Physics: Section A (MCQ)', f'jee{n}_phy_a', 4, 1, None), ('Physics: Section B (numerical value)', f'jee{n}_phy_b', 4, 1, None),
+                   ('Chemistry: Section A (MCQ)', f'jee{n}_che_a', 4, 1, None), ('Chemistry: Section B (numerical value)', f'jee{n}_che_b', 4, 1, None)],
+         setting='As in JEE Main Paper 1 (B.E./B.Tech.): 75 questions for 300 marks in 3 hours. Each subject has 20 multiple-choice questions in Section A and 5 numerical value questions in Section B, all compulsory. '
+                 'Every correct answer earns 4 marks and every wrong answer, including a wrong numerical answer, costs 1 mark. For Section B questions, type a whole number in the answer box. '
+                 'The questions are written by A2Z Prep on the JEE Main syllabus and are not from past papers.', qual=None) for n in range(4, 9)
+]

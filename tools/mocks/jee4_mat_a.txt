@@ -1,0 +1,181 @@
+# JEE Main mock test 4: Mathematics section A
+
+Q: A relation R on the set of integers is defined by a R b if a² − b² is divisible by 3. R is an equivalence relation. The number of equivalence classes is:
+A) 3
+B) 2
+C) 1
+D) 4
+ANS: B
+EXP: A square leaves remainder 0 (for multiples of 3) or 1 (otherwise) on division by 3. So there are two classes.
+REF: Sets, Relations and Functions: Types and Counting
+
+Q: If |z − 3 − 4i| = 2, the product of the greatest and the least values of |z| is:
+A) 25
+B) 14
+C) 21
+D) 10
+ANS: C
+EXP: The centre is 5 units from the origin, so |z| lies between 5 − 2 = 3 and 5 + 2 = 7. Product = 21.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: Let α and β be the roots of x² − 5x − 3 = 0 and aₙ = αⁿ − βⁿ. The value of (a₁₂ − 3a₁₀)/a₁₁ is:
+A) 5
+B) 15
+C) 3
+D) 8
+ANS: A
+EXP: Each root satisfies αⁿ⁺² = 5αⁿ⁺¹ + 3αⁿ, so a₁₂ − 3a₁₀ = 5a₁₁.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: If A is a 3 × 3 matrix with |A| = 4, then |2 adj A| is:
+A) 512
+B) 64
+C) 32
+D) 128
+ANS: D
+EXP: |adj A| = |A|² = 16 and |2B| = 2³|B|, so the value is 8 × 16 = 128.
+REF: Matrices and Determinants
+
+Q: The system x + 2y + z = 4, 2x + 5y + 3z = 9, x + 3y + kz = m has infinitely many solutions. The value of k + m is:
+A) 5
+B) 9
+C) 7
+D) 3
+ANS: C
+EXP: Second minus first gives x + 3y + 2z = 5. The third must be the same equation, so k = 2 and m = 5.
+REF: Matrices and Determinants
+
+Q: How many 4-digit numbers greater than 5000 can be formed from the digits 0, 1, 3, 5, 7, 8 without repeating a digit?
+A) 180
+B) 300
+C) 120
+D) 360
+ANS: A
+EXP: The first digit can be 5, 7 or 8 (3 ways); the rest can be filled in 5 × 4 × 3 = 60 ways. Total 180.
+REF: Permutations and Combinations: Counting Methods
+
+Q: The term independent of x in the expansion of (2x² − 1/x)⁹ is:
+A) 5376
+B) 672
+C) −672
+D) 84
+ANS: B
+EXP: General term: C(9, r)(2x²)⁹⁻ʳ(−1/x)ʳ has power 18 − 3r, so r = 6. Term = C(9, 6) × 2³ = 84 × 8 = 672.
+REF: Binomial Theorem: General Term, Coefficients and Remainders
+
+Q: The sum to infinity of the series 1 + 3/4 + 5/4² + 7/4³ + … is:
+A) 16/9
+B) 4/3
+C) 8/3
+D) 20/9
+ANS: D
+EXP: S = Σ(2k + 1)/4ᵏ = 2 × (1/4)/(3/4)² + 1/(3/4) = 8/9 + 12/9 = 20/9.
+REF: Sequences and Series: AP, GP, Means and Special Sums
+
+Q: lim (x→0) (e²ˣ − 1 − 2x)/(1 − cos x) is equal to:
+A) 4
+B) 8
+C) 2
+D) 1
+ANS: A
+EXP: Numerator ≈ (2x)²/2 = 2x² and denominator ≈ x²/2, so the limit is 4.
+REF: Limits
+
+Q: The function f(x) = sin 5x/(√(x + 4) − 2) for x ≠ 0 and f(0) = k is continuous at x = 0. The value of k is:
+A) 5
+B) 5/4
+C) 10
+D) 20
+ANS: D
+EXP: Multiply by √(x + 4) + 2: f(x) = (sin 5x/x)(√(x + 4) + 2) → 5 × 4 = 20.
+REF: Continuity and Differentiability
+
+Q: If y = tan⁻¹[(√(1 + x²) − 1)/x], then dy/dx at x = 1 is:
+A) 1
+B) 1/8
+C) 1/4
+D) 1/2
+ANS: C
+EXP: Put x = tan θ. Then y = θ/2 = ½ tan⁻¹x and dy/dx = 1/[2(1 + x²)] = 1/4 at x = 1.
+REF: Differentiation: Rules and Methods
+
+Q: The length of the interval on which f(x) = 2x³ − 9x² − 24x + 7 is decreasing is:
+A) 6
+B) 5
+C) 4
+D) 3
+ANS: B
+EXP: f′(x) = 6(x − 4)(x + 1) is negative on (−1, 4), which has length 5.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: The value of the integral of x sin x/(1 + cos²x) from 0 to π is:
+A) π²/8
+B) π²/2
+C) π²/4
+D) π/4
+ANS: C
+EXP: Using x → π − x, 2I = π∫ sin x/(1 + cos²x) dx = π × π/2, so I = π²/4.
+REF: Definite Integration and Area
+
+Q: ∫ dx/[x(x⁴ + 1)] is equal to:
+A) ¼ ln[x⁴/(x⁴ + 1)] + C
+B) ln[x⁴/(x⁴ + 1)] + C
+C) ½ ln(x⁴ + 1) + C
+D) ¼ ln[(x⁴ + 1)/x⁴] + C
+ANS: A
+EXP: Multiply above and below by x³ and put t = x⁴: ¼∫ dt/[t(t + 1)] = ¼ ln[t/(t + 1)] + C.
+REF: Indefinite Integration
+
+Q: The area (in square units) enclosed between y = x² and y = 2x + 3 is:
+A) 64/3
+B) 16/3
+C) 8
+D) 32/3
+ANS: D
+EXP: The curves meet at x = −1 and x = 3. Area = (3 − (−1))³/6 = 64/6 = 32/3.
+REF: Definite Integration and Area
+
+Q: If dy/dx + y tan x = sec x and y(0) = 1, then y(π/4) is:
+A) 1/√2
+B) √2
+C) 1
+D) 2
+ANS: B
+EXP: The integrating factor is sec x: y sec x = tan x + 1. At π/4, y√2 = 2, so y = √2.
+REF: Differential Equations: Forming and Solving
+
+Q: The length of the chord cut off by the circle x² + y² = 25 on the line 3x + 4y = 15 is:
+A) 10
+B) 6
+C) 8
+D) 4
+ANS: C
+EXP: The line is 15/5 = 3 units from the centre. Chord = 2√(25 − 9) = 8.
+REF: Circles
+
+Q: The distance between the directrices of the ellipse x²/25 + y²/9 = 1 is:
+A) 25/2
+B) 25/4
+C) 50/3
+D) 8
+ANS: A
+EXP: e = √(1 − 9/25) = 4/5. Distance = 2a/e = 10 × 5/4 = 25/2.
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: The shortest distance between the lines r = i + s(i + j) and r = (j + k) + t(i + k) is:
+A) 3
+B) 1/√3
+C) √2
+D) √3
+ANS: D
+EXP: The normal is (1, 1, 0) × (1, 0, 1) = (1, −1, −1). Distance = |(−1, 1, 1)·(1, −1, −1)|/√3 = 3/√3 = √3.
+REF: Three-Dimensional Geometry: Lines and Planes
+
+Q: Box I has 3 red and 2 black balls; Box II has 2 red and 4 black balls. A box is chosen at random and a ball drawn from it is red. The probability that it came from Box I is:
+A) 9/28
+B) 9/14
+C) 5/14
+D) 3/5
+ANS: B
+EXP: By Bayes: (½ × 3/5)/(½ × 3/5 + ½ × 1/3) = (9/15)/(14/15) = 9/14.
+REF: Probability: Conditional, Bayes and Binomial

@@ -1,0 +1,181 @@
+# JEE Main mock test 5: Mathematics section A
+
+Q: The domain of the real function f(x) = √[log₀.₅(x − 1)] is:
+A) [1, 2]
+B) [2, ∞)
+C) (1, ∞)
+D) (1, 2]
+ANS: D
+EXP: We need x − 1 > 0 and log₀.₅(x − 1) ≥ 0, which means 0 < x − 1 ≤ 1. So 1 < x ≤ 2.
+REF: Sets, Relations and Functions: Types and Counting
+
+Q: If ω is a non-real cube root of unity, then (3 + 5ω + 3ω²)⁴ is equal to:
+A) −16ω
+B) 16ω²
+C) 16ω
+D) 16
+ANS: C
+EXP: 3 + 3ω² = −3ω, so the bracket is 2ω. (2ω)⁴ = 16ω⁴ = 16ω.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: The value of (1 + i)⁸ + (1 − i)⁸ is:
+A) 32i
+B) 32
+C) 16
+D) 0
+ANS: B
+EXP: (1 + i)² = 2i, so (1 + i)⁸ = (2i)⁴ = 16. The other term is also 16.
+REF: Complex Numbers: Polar Form, Roots of Unity and Loci
+
+Q: The least integer k for which both roots of x² − 2(k − 1)x + (k + 5) = 0 are real and positive is:
+A) 4
+B) 3
+C) 5
+D) 2
+ANS: A
+EXP: Real roots need (k − 1)² ≥ k + 5, i.e. (k − 4)(k + 1) ≥ 0. Positive roots need k > 1. So k ≥ 4.
+REF: Quadratic Equations: Roots, Signs and Location
+
+Q: If A = [2 3; 1 2] (rows separated by a semicolon), then A⁻¹ is equal to:
+A) A − 4I
+B) 4A − I
+C) A + 4I
+D) 4I − A
+ANS: D
+EXP: The characteristic equation is A² − 4A + I = 0. Multiplying by A⁻¹ gives A⁻¹ = 4I − A.
+REF: Matrices and Determinants
+
+Q: The sum of all values of k for which the triangle with vertices (k, 0), (4, 0) and (0, 2) has area 4 square units is:
+A) 16
+B) 8
+C) 4
+D) 0
+ANS: B
+EXP: Area = ½ × |k − 4| × 2 = |k − 4| = 4, so k = 0 or 8. Sum = 8.
+REF: Matrices and Determinants
+
+Q: In how many arrangements of the letters of the word BANANA are the two N's not next to each other?
+A) 20
+B) 60
+C) 40
+D) 30
+ANS: C
+EXP: Arrange B, A, A, A in 4 ways and place the two N's in 2 of the 5 gaps: 4 × 10 = 40.
+REF: Permutations and Combinations: Counting Methods
+
+Q: If the coefficients of the 5th, 6th and 7th terms in the expansion of (1 + x)ⁿ are in AP, the sum of the possible values of n is:
+A) 21
+B) 28
+C) 14
+D) 7
+ANS: A
+EXP: 2C(n, 5) = C(n, 4) + C(n, 6) reduces to n² − 21n + 98 = 0, so n = 7 or 14.
+REF: Binomial Theorem: General Term, Coefficients and Remainders
+
+Q: Three numbers in GP have the sum 26 and the product 216. The largest of them is:
+A) 16
+B) 18
+C) 12
+D) 24
+ANS: B
+EXP: The middle number is ∛216 = 6. Then 6/r + 6r = 20 gives r = 3 (or 1/3), and the numbers are 2, 6, 18.
+REF: Sequences and Series: AP, GP, Means and Special Sums
+
+Q: lim (x→∞) [(x + 3)/(x − 1)]ˣ⁺² is equal to:
+A) e²
+B) e
+C) e³
+D) e⁴
+ANS: D
+EXP: The base is 1 + 4/(x − 1), so the limit is e raised to lim 4(x + 2)/(x − 1) = 4.
+REF: Limits
+
+Q: The number of points at which f(x) = |x² − 4x + 3| + cos |x| is not differentiable is:
+A) 2
+B) 1
+C) 0
+D) 3
+ANS: A
+EXP: cos |x| = cos x is differentiable everywhere. |(x − 1)(x − 3)| has corners at x = 1 and x = 3.
+REF: Continuity and Differentiability
+
+Q: If y = xˣ, the value of dy/dx at x = e is:
+A) eᵉ
+B) eᵉ⁺¹
+C) 2eᵉ
+D) 2e
+ANS: C
+EXP: ln y = x ln x, so dy/dx = xˣ(1 + ln x). At x = e this is 2eᵉ.
+REF: Differentiation: Rules and Methods
+
+Q: The least value of x² + 250/x for x > 0 is:
+A) 65
+B) 100
+C) 75
+D) 50
+ANS: C
+EXP: The derivative 2x − 250/x² is zero at x = 5. The value is 25 + 50 = 75.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: The distance between the points on y = x³ − 3x + 2 at which the tangent is parallel to the x-axis is:
+A) 2√3
+B) 2√5
+C) 4
+D) √5
+ANS: B
+EXP: 3x² − 3 = 0 gives x = ±1; the points are (1, 0) and (−1, 4). Distance = √(4 + 16) = 2√5.
+REF: Applications of Derivatives: Tangents, Monotonicity and Extrema
+
+Q: The value of the integral of x²eˣ from 0 to 1 is:
+A) 2e − 5
+B) e + 2
+C) e − 1
+D) e − 2
+ANS: D
+EXP: An antiderivative is eˣ(x² − 2x + 2). From 0 to 1 it gives e − 2.
+REF: Definite Integration and Area
+
+Q: The value of the integral of (x³ cos x + 3x² + |x|) from −2 to 2 is:
+A) 20
+B) 24
+C) 16
+D) 12
+ANS: A
+EXP: The first term is odd and gives 0. The rest gives 16 + 4 = 20.
+REF: Definite Integration and Area
+
+Q: The order and degree of the differential equation [1 + (dy/dx)²]^(3/2) = d²y/dx² are respectively:
+A) 2 and 3
+B) 2 and 2
+C) 1 and 2
+D) 2 and 1
+ANS: B
+EXP: Squaring removes the fractional power: [1 + (y′)²]³ = (y″)². The highest derivative y″ has power 2.
+REF: Differential Equations: Forming and Solving
+
+Q: The focus of the parabola y² − 4y − 8x + 20 = 0 is:
+A) (2, 4)
+B) (2, 2)
+C) (0, 2)
+D) (4, 2)
+ANS: D
+EXP: (y − 2)² = 8(x − 2). The vertex is (2, 2) and a = 2, so the focus is (4, 2).
+REF: Conic Sections: Parabola, Ellipse and Hyperbola
+
+Q: If |a| = 3, |b| = 4 and a·b = 6, then |a × b| is:
+A) 3√6
+B) 6
+C) 6√3
+D) 12
+ANS: C
+EXP: |a × b|² = |a|²|b|² − (a·b)² = 144 − 36 = 108, so |a × b| = 6√3.
+REF: Vector Algebra: Products and Applications
+
+Q: The perpendicular distance of the point (3, 1, 2) from the line x − 1 = y = z − 1 is:
+A) √6/3
+B) √2
+C) 2/3
+D) √6
+ANS: A
+EXP: A point on the line is (1 + t, t, 1 + t). The join is perpendicular to (1, 1, 1) at t = 4/3, and the vector is (−2/3, 1/3, 1/3) of length √6/3.
+REF: Three-Dimensional Geometry: Lines and Planes
