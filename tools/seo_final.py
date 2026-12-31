@@ -278,6 +278,7 @@ def blocks(s):
     b = _SKIP.sub(' ', m.group(1) if m else s)
     b = re.sub(r'<section><div class="wrap"><div (?:data-share|class="panel morebox").*?</section>', ' ', b, flags=re.S)
     b = re.sub(r'<div class="panel" id="samples">.*?(?=<div class="panel"|</section>)', ' ', b, flags=re.S)  # sample questions are re-picked when the bank grows
+    b = re.sub(r'<h1[^>]*>.*?</h1>', lambda h: re.sub(r'\b20\d\d(?:[–-]\d\d)?\b', 'year', h.group(0)), b, flags=re.S)  # a new year in the heading is not new content, so it does not move the date
     b = re.sub(r'</?(?:b|i|em|strong|span|a|sup|sub|small|mark|time|code)\b[^>]*>', '', b)
     return {t for t in (re.sub(r'\s+', ' ', html.unescape(x)).strip() for x in re.split(r'<[^>]+>', b)) if len(t) > 3}
 

@@ -292,8 +292,16 @@ def _job_year(k):
     return '2027' if us and re.search(r'(?<![/\d])2027', us[0]['event']) else '2026'
 
 
+# Exams whose next exam or notice is in 2027 although the calendar entry does not carry the year in its name (Shankar, 31 Dec 2026).
+# Later stages of a 2026 cycle (IBPS RRB mains, RRB JE CBT 2, RAS mains ...) and exams with no next date keep 2026.
+YEAR_NEXT = {k: '2027' for k in ('TNG4', 'GRPD', 'BPSC', 'APG1', 'APG2', 'MSETCL', 'NAVY', 'IAF', 'DPC')}
+# The body's own name says 2026 (or 2026-27), but the first exam or the applications are in 2027: both years.
+YEAR_NEXT.update({k: '2026–27' for k in ('UPPC', 'RJCET', 'MPSCC', 'UPTET', 'NABARD', 'SEBIA', 'RVUNL')})
 for _k in ORDER:
-    SYEAR.setdefault(_k, _job_year(_k))
+    SYEAR.setdefault(_k, max(_job_year(_k), YEAR_NEXT.get(_k, '2026')))
+# The admit card and result pages: 2027 only where the next hall ticket or notice is for 2027 and no 2026 result is still the main news.
+for _k in ('TNG4', 'GRPD', 'BPSC', 'APG1', 'APG2', 'MSETCL', 'GD', 'UPSC', 'KSET', 'MPPSC', 'ESE', 'CAPF', 'AISSEE', 'FMGE', 'NORCET'): UPD[_k]['yr'] = '2027'
+for _k in ('UPPC', 'RJCET', 'MPSCC', 'UPTET', 'NABARD', 'SEBIA', 'RVUNL'): UPD[_k]['yr'] = '2026–27'
 ALLX = ORDER + ENT_ORDER + PG_ORDER + SCH_ORDER
 import hindi as _hindi
 HI_KEYS = set(_hindi.HI_EXAMS)
@@ -792,6 +800,39 @@ def _more_kind(path):
     return None
 
 
+# Pages open to Google that no other open page led to (31 Dec 2026): each is linked from the open page a student would come from.
+_CH = [('Class 6 to 9', [('/school/class-6/maths/data-handling/', 'Class 6 Maths: Data Handling'), ('/school/class-7/science/light/', 'Class 7 Science: Light, Shadows and Reflections'),
+                         ('/school/class-8/maths/geometric-themes/', 'Class 8 Maths: Geometric Themes'), ('/school/class-9/maths/quadrilaterals/', 'Class 9 Maths: Quadrilaterals')]),
+       ('Class 10', [('/school/class-10/board-exam/cbse-class-10-science-model-paper-1/', 'CBSE Science Model Paper 1 with answers'), ('/school/class-10/board-exam/our-environment/', 'CBSE Science: Our Environment, important questions'),
+                     ('/school/kerala-class-10/maths/polynomials-and-equations/', 'Kerala Maths: Polynomials and Equations'), ('/school/kerala-class-10/physics/electromagnetic-induction/', 'Kerala Physics: Electromagnetic Induction'),
+                     ('/school/kerala-class-10/sslc-exam/kerala-sslc-physics-model-paper-1/', 'Kerala SSLC Physics Model Paper 1'), ('/school/kerala-class-10/sslc-exam/kerala-sslc-biology-model-paper-1/', 'Kerala SSLC Biology Model Paper 1')]),
+       ('Class 11 Science', [('/school/class-11/physics/system-of-particles-and-rotational-motion/', 'Physics: Rotational Motion'), ('/school/class-11/chemistry/equilibrium/', 'Chemistry: Equilibrium'),
+                             ('/school/class-11/biology/plant-kingdom/', 'Biology: Plant Kingdom'), ('/school/class-11/biology/anatomy-of-flowering-plants/', 'Biology: Anatomy of Flowering Plants')]),
+       ('Class 12 Science', [('/school/class-12/maths/application-of-integrals/', 'Maths: Application of Integrals'), ('/school/class-12/physics/dual-nature-of-radiation-and-matter/', 'Physics: Dual Nature of Radiation and Matter'),
+                             ('/school/class-12/chemistry/biomolecules/', 'Chemistry: Biomolecules'), ('/school/class-12/biology/organisms-and-populations/', 'Biology: Organisms and Populations')]),
+       ('Class 12 Commerce', [('/school/class-12/commerce/accountancy/cash-flow-statement/', 'Accountancy: Cash Flow Statement'), ('/school/class-12/commerce/business-studies/principles-of-management/', 'Business Studies: Principles of Management'),
+                              ('/school/class-12/commerce/business-studies/consumer-protection/', 'Business Studies: Consumer Protection'), ('/school/class-12/commerce/economics/national-income-accounting/', 'Economics: National Income Accounting'),
+                              ('/school/class-12/commerce/basic-mathematics/definite-integrals-and-its-application-to-areas/', 'Basic Maths: Definite Integrals and Areas')])]
+_CW = '/ca-foundation/written-practice/'
+READ_NEXT = {
+    '/school/': ('Popular chapters and papers', _CH),
+    '/ca-foundation/': ('Written questions with model answers', [('', [(_CW + 'paper-1-accounting/theoretical-framework/', 'Accounting: Theoretical Framework'), (_CW + 'paper-2-business-laws/indian-regulatory-framework/', 'Business Laws: Indian Regulatory Framework'),
+        (_CW + 'paper-2-business-laws/the-sale-of-goods-act-1930/', 'Business Laws: The Sale of Goods Act, 1930'), (_CW + 'paper-3-quantitative-aptitude/sequences-and-series/', 'Quantitative Aptitude: Sequences and Series'), (_CW + 'paper-3-quantitative-aptitude/basics-of-calculus/', 'Quantitative Aptitude: Basics of Calculus')])]),
+    '/bpsc-cce/': ('Read next', [('', [('/study/bpsc-prelims-past-papers-2027/bpsc-cce-prelims-current-affairs-and-mental-ability-the-35-40-marks-to-bank/', 'BPSC prelims: current affairs and mental ability')])]),
+    '/jee-main/': ('Read next', [('', [('/study/jee-main-past-papers-2027/jee-main-final-two-week-revision-plan/', 'JEE Main: final two-week revision plan')])]),
+    '/upsc-capf/': ('Read next', [('', [('/study/upsc-capf-paper-2-essay-comprehension/capf-developing-counter-arguments-method-and-worked-illustration/', 'CAPF Paper 2: how to write counter-arguments')])]),
+    '/all-exams/': ('More on A2Z Prep', [('', [('/syllabus/', 'Syllabus and pattern of every exam'), ('/tools/', 'Free tools'), ('/my-prep/', 'My preparation'), ('/hi/', 'हिंदी में परीक्षा गाइड')])]),
+    '/about/': ('', [('', [('/terms/', 'Terms and disclaimer')])]),
+}
+
+
+def read_next(path):
+    if path not in READ_NEXT: return ''
+    head, groups = READ_NEXT[path]
+    out = ''.join((f'<h3>{e(g)}</h3>' if g else '') + '<div class="chips rn">' + ''.join(f'<a class="chip" href="{u}"{" lang=hi" if u == "/hi/" else ""}>{e(t)}</a>' for u, t in L) + '</div>' for g, L in groups)
+    return f'<section class="rnsec"><div class="wrap"><div class="panel">{f"<h2>{e(head)}</h2>" if head else ""}{out}</div></div></section>'
+
+
 def more_box(path, title):
     kind = _more_kind(path)
     if not kind or path.startswith(('/hi/', '/ml/')):
@@ -834,7 +875,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
         if _pm:
             body = body[:_pm.end()] + prep_bar(_pk, path) + body[_pm.end():]
             if 'prep-s' in body: body = re.sub(r'<span class="plinks">.*?</span>', '', body, count=1, flags=re.S)
-    body = body + share_box(path, title, body) + more_box(path, title)
+    body = body + read_next(path) + share_box(path, title, body) + more_box(path, title)
     if path not in ('/404.html', '/search/'):
         SEARCH_IDX[path] = (title.replace(' | A2Z Prep', ''), desc)
     title = fit_title(title)
@@ -6289,7 +6330,7 @@ document.querySelectorAll('.ljsec').forEach(function(sc){{var any=[].some.call(s
 n.textContent=(q||st)?shown+' matching updates':''}}
 f.addEventListener('click',function(ev){{var b=ev.target.closest('.chip');if(!b)return;q=b.dataset.q;f.querySelectorAll('.chip').forEach(function(c){{c.setAttribute('aria-pressed',c===b?'true':'false')}});run()}});
 sel.addEventListener('change',function(){{st=sel.value;run()}})}})();</script>"""
-    write('/latest-jobs/', page('/latest-jobs/', 'Latest Govt Jobs 2026: Admit Cards, Results, Notifications | A2Z Prep',
+    write('/latest-jobs/', page('/latest-jobs/', 'Latest Govt Jobs 2027: Admit Cards, Results, Notifications | A2Z Prep',
                                 'Latest government job notifications, admit cards, exam dates, answer keys and results for SSC, Railway, Bank, UPSC, Defence and state exams, each with its official source.',
                                 body, crumbs=[('/', 'Home'), ('/latest-jobs/', 'Latest jobs')], nav='/latest-jobs/'))
 
