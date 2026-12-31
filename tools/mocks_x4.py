@@ -69,3 +69,12 @@ def _ut(slug, title, k, last):
 MOCKS += [_ut(f'uptet-primary-mock-test-{n}', f'UPTET Primary Level (Classes 1–5): Full Mock Test {n}', f'utp{n}', [('Mathematics', 'mat'), ('Environmental Studies', 'evs')]) for n in (3, 4)]
 MOCKS += [_ut(f'uptet-upper-primary-maths-science-mock-test-{n}', f'UPTET Upper Primary Level (Classes 6–8), Mathematics and Science: Full Mock Test {n}', f'utm{n}', [('Mathematics', 'mat'), ('Science', 'sci')]) for n in (1, 2)]
 MOCKS += [_ut(f'uptet-upper-primary-social-studies-mock-test-{n}', f'UPTET Upper Primary Level (Classes 6–8), Social Studies: Full Mock Test {n}', f'uts{n}', [('Social Studies', 'soc')]) for n in (1, 2)]
+
+# NEET UG: full tests 2 to 7
+MOCKS += [
+    dict(slug=f'neet-ug-mock-test-{n}', code='NEET', title=f'NEET UG: Full Mock Test {n}', mins=180, sectional=False,
+         sections=[('Physics', f'neet{n}_phy', 4, 1, None), ('Chemistry', f'neet{n}_che', 4, 1, None), ('Biology: Botany', f'neet{n}_bot', 4, 1, None), ('Biology: Zoology', f'neet{n}_zoo', 4, 1, None)],
+         setting='As in NEET UG 2026: 180 compulsory questions for 720 marks in 3 hours, +4 for a correct answer and −1 for a wrong one. Physics and Chemistry have 45 questions each and Biology 90. '
+                 'Questions follow the current NCERT Class 11 and 12 books. They are written by A2Z Prep and are not from past papers.', qual=None)
+    for n in range(2, 8)
+]
