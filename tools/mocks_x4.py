@@ -44,3 +44,15 @@ MOCKS += [
                  f'The common part is the same in our Civil, Mechanical and Electrical Mock Test {n}. The questions are written by A2Z Prep on the reported syllabus and are not from past papers.', qual=None)
     for b, k in (('Civil', 'civ'), ('Mechanical', 'mec'), ('Electrical', 'ele')) for n in (1, 2)
 ]
+
+# Kerala PSC Sub Inspector main exam: full tests 2 to 4
+MOCKS += [
+    dict(slug=f'kerala-psc-si-mains-mock-test-{n}', code='KLSI', title=f'Kerala PSC SI Mains: Full Mock Test {n}', mins=90, sectional=False,
+         sections=[('General Knowledge', f'si{n}_gk', 1, 1 / 3, None), ('Current Affairs', f'si{n}_ca', 1, 1 / 3, None), ('Simple Arithmetic, Mental Ability and Reasoning', f'si{n}_apt', 1, 1 / 3, None),
+                   ('Special Topic: BNS, BNSS and BSA', f'si{n}_law', 1, 1 / 3, None), ('Special Topic: Constitution, RTI Act and IT Act', f'si{n}_cri', 1, 1 / 3, None),
+                   ('Special Topic: Basics of IT and Cyber Crime', f'si{n}_cyb', 1, 1 / 3, None), ('Special Topic: Human Psychology', f'si{n}_psy', 1, 1 / 3, None),
+                   ('General English', f'si{n}_en', 1, 1 / 3, None), ('Malayalam', f'si{n}_mal', 1, 1 / 3, None)],
+         setting='As in the real SI main exam: 100 questions for 100 marks in 1 hour 30 minutes, with one-third of a mark deducted for each wrong answer. Sections: general knowledge 20, current affairs 5, arithmetic and reasoning 10, '
+                 'the 45-mark special topic (BNS, BNSS and BSA 5 each, Constitution 7, RTI 3, IT Act 3, IT and cyber crime 7, psychology 10), English 10 and Malayalam 10. '
+                 'The questions are written by A2Z Prep on the present syllabus and are not from past papers.', qual=None) for n in (2, 3, 4)
+]
