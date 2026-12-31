@@ -419,6 +419,12 @@
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
     setTimeout(function(){busy=false;try{document.dispatchEvent(new Event('a2z-state'))}catch(e){}},0);
   }
+  /* A link straight to one exam's section (/mock-tests/#tng4): if the filter would hide it, show that state for this visit. The saved choice stays as it is. */
+  function target(){var id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+    var el=id&&document.getElementById(id);if(!el||!main.contains(el)||el.closest('.stbar'))return null;
+    var ks={},n=0,s='';[].forEach.call(el.querySelectorAll('a[href^="/"]'),function(a){var k=kind(a.getAttribute('href'));if(k&&k!=='nat'&&!ks[k]){ks[k]=1;n++;s=k}});
+    return n===1&&hides(s)&&(M.n[s]||0)?{el:el,st:s}:null}
+  function follow(){var t=target();if(!t)return;cur=t.st;apply();setTimeout(function(){t.el.scrollIntoView()},0)}
   function set(v){cur=v;try{localStorage.setItem(KEY,v===''?'all':v)}catch(e){}apply()}
   bars.forEach(function(b){b.querySelector('select').addEventListener('change',function(){set(this.value)})});
   /* Use my location: the position is matched to a state inside this page using a built-in boundary map; it is never sent anywhere */
@@ -444,7 +450,7 @@
   if(navigator.geolocation){bars.forEach(function(b){var l=b.querySelector('.stloc');if(l){l.hidden=false;l.addEventListener('click',function(){useLoc(false)})}});
     /* Visitors who already allowed location for this site, and have not chosen a filter themselves, get their state picked automatically */
     if(saved===null&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(p){if(p.state==='granted')useLoc(true)}).catch(function(){});}
-  apply();
+  apply();follow();window.addEventListener('hashchange',follow);
   if(window.MutationObserver){var t;new MutationObserver(function(recs){if(busy)return;
     if(recs.every(function(r){var n=r.target.nodeType===1?r.target:r.target.parentNode;return n&&n.closest&&n.closest('.stbar')}))return;
     clearTimeout(t);t=setTimeout(apply,60)}).observe(main,{childList:true,subtree:true})}
@@ -556,6 +562,15 @@ if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(functio
     var en=e2?(function(b){return Date.UTC(+b[0],b[1]-1,+b[2])})(e2.split('-')):s,n=Math.round((s-today)/864e5),ev=el.getAttribute('data-ev')||'';
     var hi=!!el.closest('[lang=hi]'),txt=hi?(n>1?n+' दिन बाकी':n===1?'कल':n===0?'आज':(today<=en?'जारी है':'')):(n>1?n+' days to go':n===1?'Tomorrow':n===0?'Today':(today<=en?'On now':''));
     if(!txt){el.remove();return}el.innerHTML='<b>'+txt+'</b>'+(ev?' · '+esc(ev):'');el.classList.add(n<=7?'soon':'later')});
+})();
+
+/* phones: the footer's link lists fold up under their headings, so the page ends sooner; every link stays in the page */
+(function(){var f=document.querySelector('footer.site .cols');if(!f||!window.matchMedia)return;var mq=matchMedia('(max-width:760px)');
+  [].forEach.call(f.querySelectorAll('h2'),function(h,i){var ul=h.nextElementSibling;if(!ul||ul.tagName!=='UL')return;ul.id='fl'+i;
+    var b=document.createElement('button');b.type='button';b.className='ftog';b.setAttribute('aria-controls',ul.id);b.textContent=h.textContent;
+    function on(o){b.setAttribute('aria-expanded',o?'true':'false');ul.hidden=!o}
+    function mode(){if(mq.matches){if(b.parentNode!==h){h.textContent='';h.appendChild(b)}on(false)}else{h.textContent=b.textContent;ul.hidden=false}}
+    b.addEventListener('click',function(){on(ul.hidden)});mode();if(mq.addEventListener)mq.addEventListener('change',mode)});
 })();
 
 /* reset saved data + refresh cached files */
