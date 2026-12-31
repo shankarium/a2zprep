@@ -419,6 +419,12 @@
       var c=m.querySelector('.stclr');if(c)c.addEventListener('click',function(){set('')})});
     setTimeout(function(){busy=false;try{document.dispatchEvent(new Event('a2z-state'))}catch(e){}},0);
   }
+  /* A link straight to one exam's section (/mock-tests/#tng4): if the filter would hide it, show that state for this visit. The saved choice stays as it is. */
+  function target(){var id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+    var el=id&&document.getElementById(id);if(!el||!main.contains(el)||el.closest('.stbar'))return null;
+    var ks={},n=0,s='';[].forEach.call(el.querySelectorAll('a[href^="/"]'),function(a){var k=kind(a.getAttribute('href'));if(k&&k!=='nat'&&!ks[k]){ks[k]=1;n++;s=k}});
+    return n===1&&hides(s)&&(M.n[s]||0)?{el:el,st:s}:null}
+  function follow(){var t=target();if(!t)return;cur=t.st;apply();setTimeout(function(){t.el.scrollIntoView()},0)}
   function set(v){cur=v;try{localStorage.setItem(KEY,v===''?'all':v)}catch(e){}apply()}
   bars.forEach(function(b){b.querySelector('select').addEventListener('change',function(){set(this.value)})});
   /* Use my location: the position is matched to a state inside this page using a built-in boundary map; it is never sent anywhere */
@@ -444,7 +450,7 @@
   if(navigator.geolocation){bars.forEach(function(b){var l=b.querySelector('.stloc');if(l){l.hidden=false;l.addEventListener('click',function(){useLoc(false)})}});
     /* Visitors who already allowed location for this site, and have not chosen a filter themselves, get their state picked automatically */
     if(saved===null&&navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(p){if(p.state==='granted')useLoc(true)}).catch(function(){});}
-  apply();
+  apply();follow();window.addEventListener('hashchange',follow);
   if(window.MutationObserver){var t;new MutationObserver(function(recs){if(busy)return;
     if(recs.every(function(r){var n=r.target.nodeType===1?r.target:r.target.parentNode;return n&&n.closest&&n.closest('.stbar')}))return;
     clearTimeout(t);t=setTimeout(apply,60)}).observe(main,{childList:true,subtree:true})}
