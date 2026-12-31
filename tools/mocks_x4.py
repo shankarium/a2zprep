@@ -1,0 +1,15 @@
+"""Full tests added in January 2027 for the exams that come next (question files in tools/mocks/).
+Every question was written for these tests and answered a second time without the key before it was added."""
+
+_TN = ('As in the real exam: 200 questions for 300 marks (1.5 marks each) in 3 hours, with no negative marking, and you can move freely between parts. '
+       'Part A (Tamil, 100 questions) comes first: grammar 25, vocabulary 15, writing skills 15, technical terms 10, comprehension 15, translation 5 and literature 15. '
+       'Part B has 75 general studies and 25 aptitude questions. In the real exam Part B is printed in both Tamil and English; this mock gives it in English. '
+       'The questions are written by A2Z Prep on the official syllabus and are not from past papers.')
+_TNQ = dict(pct=40, sec=0, text='In the real exam you must score at least 40% in Part A (60 of 150 marks); only then is Part B evaluated. Your Part A score counts towards the rank list too.')
+
+MOCKS = [
+    dict(slug=f'tnpsc-group-4-mock-test-{n}', code='TNG4', title=f'TNPSC Group 4: Full Mock Test {n}', mins=180, sectional=False,
+         sections=[('Part A: Tamil Eligibility-cum-Scoring Test', f'tng4m{n}_tam', 1.5, 0, None), ('Part B: General Studies', f'tng4m{n}_gs', 1.5, 0, None),
+                   ('Part B: Aptitude and Mental Ability', f'tng4m{n}_apt', 1.5, 0, None)],
+         setting=_TN, qual=_TNQ) for n in (2, 3)
+]

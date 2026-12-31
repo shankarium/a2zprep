@@ -5003,6 +5003,8 @@ MOCKS += EM.MOCKS_NEW
 MOCKS += _GX.MOCKS  # CAT, CMAT, MAT mocks and SOF olympiad practice tests
 import mocks_x3 as _X3
 MOCKS += _X3.MOCKS  # December 2026 3x push
+import mocks_x4 as _X4
+MOCKS += _X4.MOCKS  # full tests for the exams of January to May 2027
 # JEE Main numerical value practice, one timed test per subject (27 December 2026)
 MOCKS += [dict(slug=f'jee-main-{_a}-numerical-test-1', code='JEEM', title=f'JEE Main {_n}: Numerical Value Test 1', mins=50, sectional=False,
                sections=[('Numerical value questions', f'jeem_num_{_c}', 4, 1, None)],
