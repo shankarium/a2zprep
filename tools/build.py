@@ -733,8 +733,8 @@ HI_CHROME = [
     ('<li><a href="/mock-tests/">Mock tests</a></li>', '<li><a href="/mock-tests/">मॉक टेस्ट</a></li>'),
     ('<b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span>', '<b>कोई परीक्षा, टॉपिक या और प्रश्न चाहिए?</b> <span class="muted">हमें बताइए, हम जोड़ देंगे।</span>'),
     ('>Request it</a>', '>अनुरोध भेजें</a>'),
-    ('Every exam. Every topic. Checked against official sources.', 'हर परीक्षा। हर टॉपिक। आधिकारिक स्रोतों से जाँचा हुआ।'),
-    (f'Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.', 'SSC, रेलवे, बैंक, UPSC, शिक्षक, रक्षा और राज्य परीक्षाओं के लिए मुफ़्त परीक्षा गाइड, पात्रता जाँच, सिलेबस और अभ्यास प्रश्न।'),
+    ('Free notes, practice and mock tests.', 'मुफ़्त नोट्स, अभ्यास और मॉक टेस्ट।'),
+    (f'Guides, syllabus and questions for {EXAM_LIST}. Each exam guide lists its sources.', 'SSC, रेलवे, बैंक, UPSC, शिक्षक, रक्षा और राज्य परीक्षाओं के गाइड, सिलेबस और प्रश्न। हर परीक्षा गाइड में उसके स्रोत दिए हैं।'),
     ('<span>Follow @a2zprep.in</span>', '<span>@a2zprep.in फ़ॉलो करें</span>'),
     ('On Instagram: a quiz Reel every evening at 7 pm.', 'Instagram पर: हर शाम 7 बजे एक क्विज़ रील।'),
     ('<h2>Govt exams</h2>', '<h2>सरकारी परीक्षाएँ</h2>'), ('>All govt exams</a>', '>सभी सरकारी परीक्षाएँ</a>'),
@@ -889,8 +889,8 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/#from={quote(path)}">Request it</a></div></aside>'}
 <footer class="site"><div class="wrap cols">
 <div><a class="logo" href="/"><img src="/assets/logo-h120.jpg" alt="A2Z Prep" width="110" height="40"></a>
-<p style="margin-top:10px;font-weight:700">Every exam. Every topic. Checked against official sources.</p>
-<p class="muted small" style="margin-top:4px">Free exam guides, eligibility checker, syllabus and practice questions for {EXAM_LIST}.</p>
+<p style="margin-top:10px;font-weight:700">Free notes, practice and mock tests.</p>
+<p class="muted small" style="margin-top:4px">Guides, syllabus and questions for {EXAM_LIST}. Each exam guide lists its sources.</p>
 <p style="margin-top:12px">{IG_BTN}</p><p class="muted small" style="margin-top:4px">On Instagram: a quiz Reel every evening at 7 pm.</p></div>
 <div><h2>Govt exams</h2><ul>{foot_ex}</ul></div>
 <div><h2>Find your exam</h2><ul><li><a href="/eligibility-checker/">Career &amp; exam finder</a></li><li><a href="/my-prep/">My preparation</a></li><li><a href="/govt-jobs-after-10th/">Jobs after 10th</a></li><li><a href="/govt-jobs-after-12th/">Jobs after 12th</a></li><li><a href="/govt-jobs-after-graduation/">Jobs after graduation</a></li><li><a href="/admission-exams/">All admission exams</a></li><li><a href="/entrance-exams-after-12th/">Entrance exams after 12th</a></li><li><a href="/entrance-exams-after-graduation/">Exams after graduation</a></li></ul></div>
@@ -1586,6 +1586,8 @@ HOME_POP = ['CGL', 'GRPD', 'NTPC', 'JEEM', 'NEET', 'UPSC', 'GD', 'IBPSCL', 'CTET
 # Each has at least 7.5 lakh applicants in its latest cycle (2026) and one of the site's largest question banks; the numbers are in the notes of 27 December 2026
 HOME_RICH = ['CUET', 'CHSL', 'SBICL', 'UPTGT', 'ALP', 'UGCNET']
 HOME_NAME = {'UPTGT': 'UP TGT'}
+# States shown first in the home page's state row: the ones with the most guides here; the rest open under "More states"
+HOME_STATES = ['Kerala', 'Tamil Nadu', 'Uttar Pradesh', 'Bihar', 'Maharashtra', 'Rajasthan', 'Madhya Pradesh', 'West Bengal']
 
 
 def exam_total(k):
@@ -1668,17 +1670,26 @@ def build_home():
       'function a(u,l,c){return u?\'<a class="\'+(c||"")+\'" href="\'+u+\'">\'+l+"</a>":""}'
       'var esc=function(v){var d=document.createElement("div");d.textContent=v;return d.innerHTML};'
       'box.innerHTML=\'<div class="myex"><p class="mx-k">Your exam</p><a class="mx-n" href="\'+x.u+\'">\'+esc(x.n)+"</a>"+(x.w?\'<p class="mx-w">\'+esc(x.w)+(n?" <b>(exam "+n+")</b>":"")+"</p>":"")+\'<div class="mx-a">\'+a(x.m,"Mock test","btn")+a(x.p,"Practice","btn ghost")+a(x.b,"Notes","btn ghost")+"</div></div>"})();</script>')
-    # "Coming up next": each exam's next start date after today. Ten are written, the browser shows the first four that have not begun.
-    # State power-company tests stay on the calendar, so they don't crowd out the exams most students take.
+    # "Exams in the next few weeks": exams being held now, then the next ones, with days left and the exam's test and notes.
+    # Twelve are written and the browser shows the first five that are not over. State power-company tests stay on the calendar.
     nx, had = [], set()
-    for u in sorted(UPC, key=lambda u: u['d']):
-        k = u['code']
-        if k in had or k not in SLUG or u['d'] <= TODAY_ISO or k in PSU.ORDER or u['st'] == 'expected' or 'Section Officer' in u['event'] or not WHEN.is_exam(u) or k in HOME_POP + HOME_RICH + ['CAF', 'CAINT', 'CAFIN']: continue
-        had.add(k); nx.append((u['d'], k, ('12th-level e' + WHEN.exam_line(globals(), u)[1:]) if k == 'NTPC' and 'Undergraduate' in u['event'] else WHEN.exam_line(globals(), u)))
-        if len(nx) == 10: break
-    next4 = ''.join(f'<li data-d="{d}"{" hidden" if n > 3 else ""}><a href="/{SLUG[k]}/">{e(SHORT[k])}</a><span>{e(t)}</span></li>' for n, (d, k, t) in enumerate(nx))
+    for u in sorted(UPC, key=lambda u: (max(u['d'], TODAY_ISO), u.get('end') or u['d'])):
+        k = u['code']; end = u.get('end') or u['d']
+        if k in had or k not in SLUG or end <= TODAY_ISO or k in PSU.ORDER or u['st'] == 'expected' or 'Section Officer' in u['event'] or not WHEN.is_exam(u): continue
+        had.add(k)
+        d0 = _dt.date.fromisoformat(u['d'])
+        st = '12th-level exam' if k == 'NTPC' and 'Undergraduate' in u['event'] else WHEN._stage(u['event'])
+        d1 = _dt.date.fromisoformat(end)
+        t = (f'{st} until {d1.day} {d1:%b}' if u['d'] <= TODAY_ISO else f"{st} {'from ' if u.get('end') else 'on '}{d0.day} {d0:%b}") + (' (as reported)' if u['st'] == 'tentative' else '')
+        mk = mock_for(k, u['event'])
+        acts = (f'<a href="{mk}" aria-label="{e(SHORT[k])} mock test">Mock test</a>' if mk else '') + (f'<a href="{BOOKS[k]}" aria-label="{e(SHORT[k])} notes">Notes</a>' if k in BOOKS else '')
+        nx.append((u['d'], end, k, t, acts))
+        if len(nx) == 14: break
+    next5 = ''.join(f'<li data-d="{d}" data-e="{en}"{" hidden" if n > 4 else ""}><a class="nx-n" href="/{SLUG[k]}/">{e(HOME_NAME.get(k, SHORT[k]))}</a><b class="nx-l"></b><span class="nx-w">{e(t)}</span><span class="nx-a">{acts}</span></li>' for n, (d, en, k, t, acts) in enumerate(nx))
     NEXT_JS = ('<script>(function(){var t=new Date(),s=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2),n=0;'
-               'document.querySelectorAll(".nx4 li").forEach(function(l){var on=l.getAttribute("data-d")>=s&&n<4;l.hidden=!on;if(on)n++});if(!n)document.querySelector(".nx4").hidden=true;'
+               'function days(d){var p=d.split("-");return Math.round((new Date(+p[0],p[1]-1,+p[2])-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)}'
+               'document.querySelectorAll(".nx5 li").forEach(function(l){var on=l.getAttribute("data-e")>=s&&n<5,k=days(l.getAttribute("data-d")),b=l.querySelector(".nx-l");l.hidden=!on;if(!on)return;n++;'
+               'b.textContent=k<0?"On now":k===0?"Today":k===1?"Tomorrow":k+" days left";if(k<=7)b.className="nx-l nx-s"});if(!n)document.querySelector(".hsoon").hidden=true;'
                'document.querySelectorAll("[data-ed]").forEach(function(x){if(x.getAttribute("data-ed")<s)x.hidden=true})})();</script>')
     six = ''.join(f'<a class="tcard crd" href="{u}"><b><span aria-hidden="true">{ic}</span> {e(t)}</b><span>{e(d)}</span></a>' for u, ic, t, d in HOME_SIX)
     def soon(k, lead=True):
@@ -1690,7 +1701,11 @@ def build_home():
         what = '12th-level exam' if k == 'NTPC' and 'Undergraduate' in u['event'] else re.sub(r' exam$', '', WHEN._stage(u['event'])) if lead else ''
         t = f"{what} {'from ' if u.get('end') else ''}{d.day} {d:%b}" + (' (as reported)' if u['st'] == 'tentative' else '')
         return f'<small class="xd" data-ed="{u["d"]}">{e(t.strip())}</small>'
-    def xt(k): return f'<a class="tcard crd xt" href="/{SLUG[k]}/"><b>{e(HOME_NAME.get(k, SHORT[k]))}</b><span>{exam_total(k):,} questions</span>{soon(k)}</a>'
+    _tests = Counter(m['code'] for m in MOCKS if all(os.path.exists(os.path.join(TOOLS, 'mocks', x[1] + '.txt')) for x in m['sections']))
+    def xt(k):
+        n = _tests[k]
+        return (f'<a class="tcard crd xt" href="/{SLUG[k]}/"><b>{e(HOME_NAME.get(k, SHORT[k]))}</b><span>' + (f'{n} test{"s" * (n > 1)}, ' if n else '')
+                + f'{exam_total(k):,} questions</span>{soon(k)}</a>')
     pop10, rich4 = ''.join(map(xt, HOME_POP)), ''.join(map(xt, HOME_RICH))
     import glob as _gl
     ca_pages = len(_gl.glob(os.path.join(ROOT, 'study', 'ca-*', '**', 'index.html'), recursive=True))
@@ -1698,25 +1713,37 @@ def build_home():
     ca_tile = ('<div class="tcard crd cawide"><b><a href="/ca/">CA (Chartered Accountancy)</a></b>'
                f'<span>{ca_pages} pages of notes, {ca_q:,} questions</span><div class="capl">'
                + ''.join(f'<a href="/{SLUG[k]}/"><b>{n}</b>{soon(k, False)}</a>' for k, n in (('CAF', 'Foundation'), ('CAINT', 'Intermediate'), ('CAFIN', 'Final'))) + '</div></div>')
-    # The front page asks one question (27 Dec 2026). Popular exams, dates and the rest are on /all-exams/.
-    body = f'''<section class="hero hband hsmall hgoal"><div class="wrap">
-<p class="eyebrow">India's free competitive exam preparation platform</p>
-<h1>What are you <em>preparing for</em>?</h1>
-<form class="bigsearch" role="search" action="/search/" data-search><label class="vh" for="home-q">Which exam are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: CA, NEET, SSC CGL, Class 10…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
-<a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Tell us what you’ve studied, try 10 questions, and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a>
-<div class="crs pops"><h2 class="sixh">Popular exams</h2><div class="tgrid pop10">{pop10}</div>
-<h2 class="sixh">Extensive coverage</h2><div class="tgrid rich">{ca_tile}{rich4}</div>
+    _day = next(d for d in json.load(open(os.path.join(ROOT, 'tools', 'current_affairs.json'), encoding='utf-8'))['days'] if d['date'] == _cad)
+    def _head(t, most=88):  # the start of a news item, cut at a word
+        t = re.split(r'(?<=[a-z)])[.;] ', t)[0].rstrip('.')
+        return t if len(t) <= most else t[:most].rsplit(' ', 1)[0].rstrip(',;:( ') + '…'
+    ca_news = ''.join(f'<li><b>{e(x["cat"])}</b> {e(_head(x["text"]))}</li>' for x in _day['items'][:3])
+    _nq = len(_day.get('quiz') or [])
+    _slug = lambda st: re.sub(r'[^a-z0-9]+', '-', st.lower()).strip('-')
+    _sts = sorted(set(STATE_OF.values()))
+    chip = lambda st: f'<a class="chip" href="/state-government-exams/{_slug(st)}/">{e(st)}</a>'
+    top_st = [x for x in HOME_STATES if x in _sts]
+    states = ''.join(map(chip, top_st)) + '<details class="morest"><summary class="chip">More states</summary><div>' + ''.join(chip(x) for x in _sts if x not in top_st) + '</div></details>'
+    # The front page (31 Dec 2026): what the site gives, one search, popular exams, exams close by, then today's news and quiz, states, and the rest.
+    # On a phone the parts follow this order; on a computer the exams close by sit beside the search (.hgrid in site.css).
+    body = f'''<section class="hero hband hsmall hgoal"><div class="wrap hgrid">
+<div class="h-in"><p class="eyebrow">Govt jobs, entrance exams, CA and school</p>
+<h1>Free mock tests, notes and practice for <em>your exam</em></h1>
+<form class="bigsearch" role="search" action="/search/" data-search><label for="home-q">What are you preparing for?</label><input id="home-q" name="q" type="search" placeholder="Type your exam: SSC CGL, NEET, CA…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="home-list" aria-autocomplete="list"><ul class="sres" id="home-list" role="listbox" hidden></ul></form>
+<a class="nsbtn" href="/my-report/#skill-check"><span class="ns-i" aria-hidden="true">🧭</span><span class="ns-t"><b>Not sure? Help me choose</b><small>Answer a few questions and see which exams fit you</small></span><span class="ns-go" aria-hidden="true">→</span></a></div>
+<div class="crs pops h-pop"><h2 class="sixh">Popular exams</h2><div class="tgrid pop10">{pop10}</div></div>
+<div class="hsoon"><h2 class="sixh">Exams in the next few weeks</h2><ul class="nx5">{next5}</ul>{NEXT_JS}<p class="gmore"><a href="/upcoming-exams/">All exam dates →</a> <a href="/latest-jobs/">Jobs open now →</a></p></div>
+<div class="crs pops h-rich"><h2 class="sixh">Extensive coverage</h2><div class="tgrid rich">{ca_tile}{rich4}</div>
 <p class="gmore"><a href="/all-exams/">See all {len(ALLX)} exams →</a></p></div>
 </div></section>
-<section class="todaysec whr"><div class="wrap"><h2 class="sech">Or pick where you are</h2><div class="tgrid">{six}</div></div></section>
-<section class="todaysec dayrow"><div class="wrap"><h2 class="sech">Every day</h2><div class="tgrid day3">
-<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/daily-quiz/"><b><span aria-hidden="true">🎯</span> Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
-<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/current-affairs/"><b><span aria-hidden="true">📰</span> Current affairs</b><span>New every day</span></a>
-<a class="tcard" style="background:var(--surface);color:var(--ink)" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>Free and timed</span></a>
+<section class="todaysec daynews"><div class="wrap"><h2 class="sech">Every day</h2><div class="dn">
+<div class="tcard dn-ca"><h3><a href="{CA_LATEST}">Current affairs, {CA_LATEST_D}</a></h3><ul>{ca_news}</ul><p><a class="btn" href="{CA_LATEST}">Read all {len(_day['items'])}{f' and take the {_nq}-question quiz' if _nq else ''}</a> <a class="dn-m" href="/current-affairs/">Earlier days →</a></p></div>
+<a class="tcard" href="/daily-quiz/"><b><span aria-hidden="true">🎯</span> Daily quiz</b><span>10 fresh questions <span class="act-x" id="hd-streak"></span></span></a>
+<a class="tcard" href="/mock-tests/"><b><span aria-hidden="true">⏱️</span> Mock tests</b><span>{nm} timed tests with solutions</span></a>
 </div></div></section>
-{HOME_SIGN}<section class="nextsec" id="next"><div class="wrap"><h2 class="sech">More exams coming up</h2><ul class="nx4">{next4}</ul>{NEXT_JS}
-<p class="gmore"><a href="/latest-jobs/">Latest jobs: apply now →</a> <a href="/upcoming-exams/">All exam dates →</a></p></div></section>
-<section class="aboutline"><div class="wrap"><p class="homeline">Free notes, practice questions and mock tests for SSC, Railway, Bank, UPSC and State PSC jobs, NEET, JEE, CUET and other entrance exams, CA, and Class 1 to 12. <a href="/all-exams/">See all exams and courses →</a></p></div></section>'''
+<section class="todaysec stsec"><div class="wrap"><h2 class="sech">State exams</h2><p class="small muted">PSC, police, teaching and clerk exams in your state</p><div class="chips stchips">{states}</div></div></section>
+<section class="todaysec whr"><div class="wrap"><h2 class="sech">Or pick where you are</h2><div class="tgrid">{six}</div></div></section>
+{HOME_SIGN}<section class="aboutline"><div class="wrap"><p class="homeline"><b>Who runs A2Z Prep?</b> A small independent team led by Dr Kavya M J (MDS) and Shankar M S (MBA, IIM Bangalore). We sell no courses. <a href="/about/">How we write and check the pages →</a></p></div></section>'''
     allb = f'''<section><div class="wrap stack alx"><div><p class="eyebrow">Everything on A2Z Prep</p><h1>All exams and courses</h1>
 <p class="lead">Pick a course, or go to the popular exams, the next dates or the daily practice.</p></div>
 <nav class="ctoc" aria-label="Sections"><a href="#courses">Courses</a><a href="#popular">Popular exams</a><a href="#dates">Next dates</a><a href="#daily">Daily and tools</a></nav>
@@ -6421,10 +6448,10 @@ if(n===Q.length){{var s=el.querySelector('.caqs');s.innerHTML='<b>You scored '+s
     body = f"""<section><div class="wrap"><p class="eyebrow">Updated every morning</p><h1>Current Affairs Today: {_TODAY_LONG}</h1>
 <p class="lead">The news most likely to be asked in SSC, Railway, Bank, Defence and State PSC exams: appointments, awards, sports, schemes, economy, reports and important days, each checked against official releases or reputable news. With a quick quiz every day.</p>
 <nav class="ctoc" aria-label="On this page"><a href="#latest">Latest</a><a href="#quiz">Quiz</a><a href="#earlier">Recent news</a><a href="#months">Monthly round-ups</a></nav>
-<div class="panel"><h2>Current affairs by topic</h2><nav class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{''.join(f'<a class="chip" href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)}<a class="chip" href="/question-of-the-day/">Question of the day</a><a class="chip" href="/daily-quiz/">Daily quiz</a></nav></div>
 <h2 id="latest">Latest news</h2><p class="updated">Updated <time datetime="{latest["date"]}">{e(dlong(latest["date"]))}</time></p><ul class="cal">{cats(latest)}</ul>
 
 {f'<h2 id="quiz">Quick quiz: {len(lq)} questions</h2>' + quiz(lq, 'caq', 'in the latest current affairs quiz on A2Z Prep. Try it: https://www.a2zprep.in/current-affairs/') if lq else ''}
+<div class="panel"><h2>Current affairs by topic</h2><nav class="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">{''.join(f'<a class="chip" href="{H}{t[0]}/">{t[1]}</a>' for t in TOPICS)}<a class="chip" href="/question-of-the-day/">Question of the day</a><a class="chip" href="/daily-quiz/">Daily quiz</a></nav></div>
 {recent}
 {ca_exp}<h2 id="months">Monthly round-ups</h2><p class="muted">Every news item of the month, grouped by topic, with a revision quiz.</p><div class="chlist">{mlinks}</div>
 {('<h2>Monthly digests from the study notes</h2><p class="muted">The most exam-relevant facts of each month, in short. For the full framework (which news gets asked and the static GK behind it) read the <a href="/study/current-affairs/">current affairs chapter</a>.</p>' + mon) if mon else ''}

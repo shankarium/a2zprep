@@ -564,6 +564,15 @@ if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(functio
     if(!txt){el.remove();return}el.innerHTML='<b>'+txt+'</b>'+(ev?' · '+esc(ev):'');el.classList.add(n<=7?'soon':'later')});
 })();
 
+/* phones: the footer's link lists fold up under their headings, so the page ends sooner; every link stays in the page */
+(function(){var f=document.querySelector('footer.site .cols');if(!f||!window.matchMedia)return;var mq=matchMedia('(max-width:760px)');
+  [].forEach.call(f.querySelectorAll('h2'),function(h,i){var ul=h.nextElementSibling;if(!ul||ul.tagName!=='UL')return;ul.id='fl'+i;
+    var b=document.createElement('button');b.type='button';b.className='ftog';b.setAttribute('aria-controls',ul.id);b.textContent=h.textContent;
+    function on(o){b.setAttribute('aria-expanded',o?'true':'false');ul.hidden=!o}
+    function mode(){if(mq.matches){if(b.parentNode!==h){h.textContent='';h.appendChild(b)}on(false)}else{h.textContent=b.textContent;ul.hidden=false}}
+    b.addEventListener('click',function(){on(ul.hidden)});mode();if(mq.addEventListener)mq.addEventListener('change',mode)});
+})();
+
 /* reset saved data + refresh cached files */
 (function(){document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-reset]');if(!b)return;
 if(!confirm('Reset A2Z Prep on this device?\n\nThis clears your saved mock scores, study plan ticks, quiz streaks and recent pages, and reloads the latest version.'))return;
