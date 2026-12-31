@@ -91,6 +91,176 @@ Facts checked against news reports and official releases as of 5 December 2026.
     - **Asian Para Games 2026:** India won a record **114 medals, including 30 gold**, its best ever haul.
     - **Manisha Bhanwala** became the **first Indian woman to win gold at the senior World Wrestling Championships** (59 kg freestyle).
 
+## Current Affairs Digest: September 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Summits:**
+    - **26th SCO Summit, Bishkek (Kyrgyzstan)**, 31 August to 1 September: leaders adopted the **Bishkek Declaration**, and the chair passed to **Pakistan**.
+    - **18th BRICS Summit, Bharat Mandapam, New Delhi**, 12–13 September. Theme: "Building for Resilience, Innovation, Cooperation and Sustainability". Leaders adopted the **New Delhi Declaration**; **China** chairs BRICS in 2027 and hosts the 19th summit.
+- **Space:** ISRO's **GSLV-F17** launched **EOS-05** on 4 September, India's **first imaging satellite for geosynchronous orbit**.
+- **Economy:**
+    - Real **GDP grew 7.8% in April–June 2026** (Q1 of 2026-27), above the RBI's 7% estimate.
+    - The Cabinet raised the **EPFO wage ceiling from ₹15,000 to ₹25,000 a month** on 16 September, the first change since 2014.
+- **Railways:** the **2,843 km Dedicated Freight Corridor network** was completed on 8 September with the last part of the Western corridor. The Eastern corridor runs from Ludhiana to Sonnagar; the Western from Dadri to JNPT.
+- **Environment:** **Swachh Vayu Sarvekshan 2026** (cities above 10 lakh people): **Lucknow first**, Indore second by one point, Jabalpur third.
+- **Awards:**
+    - **72nd National Film Awards**, given at **Kevadia, Gujarat**, on 22 September: best feature film *Article 370*; best actor shared by Mammootty and Kartik Aaryan; best actress Yami Gautam. **Dadasaheb Phalke Award: Anant Nag.**
+    - **Ramon Magsaysay Award 2026** (named 31 August): **Tommy Koh** (Singapore), **Bo Kyi** (Myanmar) and **Runa Khan** (Bangladesh).
+- **Reports:** **Global Innovation Index 2026** (WIPO, 29 September): Switzerland first, then Sweden and the United States.
+- **Sports:**
+    - **Satwiksairaj Rankireddy and Chirag Shetty** won the China Masters, the first Indian pair to do so.
+    - **Dhiraj Bommadevara** became the first Indian man to win recurve gold at the Archery World Cup Final.
+    - US Open: Alexander Zverev and Elena Rybakina. The **20th Asian Games** opened at Aichi–Nagoya on 19 September.
+
+## Current Affairs Digest: August 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **States and Constitution:** Parliament passed the **Kerala (Alteration of Name) Bill** on 12 August; the President gave assent on 18 August, and **Kerala became "Keralam"**. A state's name is changed by an ordinary law under **Article 3**, on the President's recommendation, after the state legislature's views are sought.
+- **Judiciary:** Parliament raised the **strength of the Supreme Court from 34 to 38 judges**, including the Chief Justice. Parliament fixes this number under **Article 124**.
+- **Independence Day:** the **80th Independence Day**; Prime Minister Narendra Modi gave his **13th speech in a row** from the Red Fort.
+- **Economy:**
+    - **RBI, 5 August:** the repo rate stayed at **5.25%** with a neutral stance, unchanged for the fourth meeting running.
+    - **UPI completed 10 years** in August 2026. July had set a record of about 23.66 billion payments, and August passed it with 24.51 billion.
+    - **Pradhan Mantri Jan Dhan Yojana** completed 12 years on 28 August.
+- **Defence:** **Agni-4**, a ballistic missile with a range of about 4,000 km, was test-fired from Odisha on 6 August.
+- **Appointment:** **Varsha Ashok Aglawe** became the **first woman Director General of the Geological Survey of India** (named 31 July).
+- **Infrastructure:** **Alluri Sitarama Raju International Airport, Bhogapuram** (Andhra Pradesh), was inaugurated on 1 August.
+- **Environment:** **Glaw Lake, Arunachal Pradesh**, became India's **101st Ramsar site** on 3 August. NASA's **Nancy Grace Roman Space Telescope** was launched on 30 August.
+- **Sports:**
+    - **Commonwealth Games, Glasgow** (23 July to 2 August): **India came 4th with 39 medals (13 gold, 17 silver, 9 bronze)**. Australia topped the table. **Ahmedabad hosts the 2030 Games.**
+    - **Hockey World Cups** in Belgium and the Netherlands: **Germany** (men) and **Argentina** (women). India's women finished fifth.
+
+## Current Affairs Digest: July 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Laws and schemes:**
+    - The **Viksit Bharat–G RAM G Act, 2025** replaced **MGNREGA (2005)** from 1 July 2026. Guaranteed work goes up from **100 to 125 days** a year for a rural household.
+    - The **RBI Integrated Ombudsman Scheme, 2026** took effect on 1 July in place of the 2021 scheme.
+- **World and trade:**
+    - The **India–UK Comprehensive Economic and Trade Agreement (CETA)** came into force on **15 July 2026**.
+    - Prime Minister Modi visited **Indonesia, Australia and New Zealand**; India and Australia agreed on **uranium exports** on 9 July.
+    - **Andy Burnham** became Prime Minister of the United Kingdom on 20 July.
+- **Heritage:** **Sarnath (Uttar Pradesh)** became India's **45th UNESCO World Heritage Site** on 25 July, at the committee's 48th session in **Busan, South Korea**. The Buddha gave his first sermon there.
+- **Space:** **Vikram-1**, built by **Skyroot Aerospace** of Hyderabad, reached orbit on 18 July, the first Indian private rocket to do so.
+- **Defence:** **INS Mahendragiri**, the sixth stealth frigate of **Project 17A**, was commissioned at Visakhapatnam on 11 July.
+- **Appointments:** **Viswanathan Anand** became interim President of **FIDE**. **Pralhad Joshi** was given charge of the Ministry of Education.
+- **Sports:**
+    - **FIFA World Cup 2026** (USA, Canada, Mexico): **Spain beat Argentina 1–0** on 19 July. Rodri won the Golden Ball, Kylian Mbappé the Golden Boot (10 goals) and Unai Simón the Golden Glove.
+    - Wimbledon: **Jannik Sinner** and **Linda Nosková**. Women's T20 World Cup in England: **Australia**.
+    - **P. V. Sindhu** won the Japan Open.
+
+## Current Affairs Digest: June 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Appointments:** **General Dhiraj Seth** became Chief of the Army Staff on 30 June. **Mahesh Dixit** was named Director of the **Intelligence Bureau**, and **Saurabh Vijay** took charge as CEO of **UIDAI**.
+- **Trade:** the **India–Oman Comprehensive Economic Partnership Agreement** came into force on **1 June 2026**.
+- **Economy:** the RBI kept the **repo rate at 5.25%** on 5 June and lowered its growth forecast for 2026-27 to 6.6%.
+- **Summits and visits:**
+    - **52nd G7 Summit, Evian-les-Bains, France**, 15–17 June. India was an invited guest.
+    - Prime Minister Modi made a state visit to **Seychelles** and received the "Guardian of the Blue Horizon" honour.
+    - **Khalilur Rahman of Bangladesh** was elected President of the 81st UN General Assembly.
+- **Days:**
+    - **World Environment Day, 5 June:** hosted by **Azerbaijan**.
+    - **International Day of Yoga, 21 June:** the 12th edition, theme **"Yoga for Healthy Ageing"**; the main event was at Red Road, Kolkata.
+- **Environment:** **Jai Prakash Narayan Bird Sanctuary (Surha Tal), Uttar Pradesh**, became India's **100th Ramsar site** on 5 June.
+- **Defence:** the Navy commissioned **INS Dunagiri** (Project 17A), INS Sanshodhak and INS Agray at Kolkata on 21 June.
+- **Sports:** French Open: **Alexander Zverev** and **Mirra Andreeva**. The FIFA World Cup, with **48 teams** for the first time, began on 11 June.
+
+## Current Affairs Digest: May 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **New Chief Ministers after the state elections:** **Suvendu Adhikari** (West Bengal), **Vijay** (Tamil Nadu) and **V. D. Satheesan** (Kerala). **Himanta Biswa Sarma** returned in Assam. In Karnataka, **D. K. Shivakumar** was chosen to succeed Siddaramaiah.
+- **Defence chiefs, 31 May:** **General N. S. Raja Subramani** became the third **Chief of Defence Staff**, after General Anil Chauhan. **Admiral Krishna Swaminathan** became the **27th Chief of the Naval Staff**.
+- **Appointments:** **Prasoon Joshi**, Chairman of Prasar Bharati; **Shashi Shekhar Vempati**, Chairperson of the Central Board of Film Certification; **Rohit Jain**, Deputy Governor of the RBI.
+- **Economy:** the RBI transferred a record surplus of about **₹2.87 lakh crore** to the Centre for 2025-26.
+- **World:** the **United Arab Emirates left OPEC** on 1 May. The **third India–Nordic Summit** was held in Oslo.
+- **Awards and reports:**
+    - **International Booker Prize 2026:** *Taiwan Travelogue* by **Yang Shuang-zi**, translated by **Lin King**, the first winner translated from Mandarin Chinese.
+    - **World Press Freedom Index 2026:** Norway first; India 157th of 180.
+- **Judiciary:** Sikkim was declared India's **first fully paperless state judiciary**.
+- **Sports:**
+    - **IPL 2026:** **Royal Challengers Bengaluru** beat Gujarat Titans for their second title in a row.
+    - **Thomas Cup: China. Uber Cup: South Korea.**
+    - **Gurindervir Singh** set a national 100 m record of **10.09 seconds** at Ranchi.
+
+## Current Affairs Digest: April 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Census 2027:** the **houselisting phase** began on 1 April 2026 and ran to September; counting of people follows in **February 2027**. It is India's **first digital census**, the 16th in all and the 8th since Independence, and people can fill in their own details online.
+- **Science:** the **500 MW Prototype Fast Breeder Reactor at Kalpakkam, Tamil Nadu**, built by BHAVINI, reached first criticality on **6 April**. It marks the second stage of India's three-stage nuclear programme.
+- **Space:** NASA's **Artemis II** (launched 1 April) carried four astronauts around the Moon, the farthest people have travelled from Earth.
+- **Trade:** the **India–New Zealand Free Trade Agreement** was signed in New Delhi on 28 April.
+- **Appointments:** **Ashok Lahiri**, Vice Chairperson of **NITI Aayog**; **Harivansh**, re-elected Deputy Chairman of the Rajya Sabha for a third term; **Ashwini Bhide**, first woman Municipal Commissioner of Mumbai. **Samrat Choudhary** became Chief Minister of Bihar.
+- **Parliament:** the **Constitution (131st Amendment) Bill** on delimitation failed in the Lok Sabha on 17 April because it did not get a **two-thirds majority**.
+- **Defence:** **INS Taragiri** (Project 17A) was commissioned. **Defence exports reached a record ₹38,424 crore in 2025-26.**
+- **Education:** **NCERT** became an institution deemed to be a university.
+- **Environment:** **Shekha Jheel Bird Sanctuary, Aligarh**, became India's **99th Ramsar site** on 22 April.
+- **Sports:**
+    - **R. Vaishali** won the **Women's Candidates Tournament** in Cyprus and earned a title match with Ju Wenjun; **Javokhir Sindarov** of Uzbekistan won the open event to challenge **D. Gukesh**.
+    - **Sabastian Sawe** of Kenya won the London Marathon in under two hours.
+
+## Current Affairs Digest: March 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Sports:**
+    - **India won the Men's T20 World Cup**, beating **New Zealand** in the final on 8 March, the first team to defend the title. **Sanju Samson** was Player of the Tournament.
+    - The **World Athletics Indoor Championships** were held in Toruń, Poland. **Bhubaneswar** will host the 2028 edition.
+    - All England Open: **Lakshya Sen** finished runner-up.
+- **Literature:** **Sahitya Akademi Awards 2025** (announced 16 March, 24 languages): **Mamta Kalia** for Hindi (*Jeete Jee Allahabad*), **Navtej Sarna** for English (*Crimson Spring*), **N. Prabhakaran** for Malayalam and **Sa. Tamilselvan** for Tamil.
+- **World prizes:** **Abel Prize:** Gerd Faltings (Germany). **Pritzker Prize:** Smiljan Radić (Chile). **Oscars:** *One Battle After Another* won Best Picture at the 98th Academy Awards.
+- **Reports:** **World Happiness Report 2026:** Finland first for the ninth year; India 116th.
+- **Infrastructure:** **Noida International Airport, Jewar**, was inaugurated on 28 March.
+- **Health:** the **National Dental Commission** replaced the Dental Council of India on 19 March.
+- **Law:** on 11 March the Supreme Court allowed the withdrawal of life support for Harish Rana, the first such permission by an Indian court. Passive euthanasia had been recognised in **Common Cause v. Union of India (2018)**.
+- **World:** Prime Ministers Modi and **Mark Carney** of Canada agreed on 2 March to rebuild economic ties. **Balen Shah's** party won Nepal's election.
+
+## Current Affairs Digest: February 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Union Budget 2026-27** (1 February, Nirmala Sitharaman):
+
+| Item | Figure |
+|---|---|
+| Fiscal deficit | 4.3% of GDP |
+| Public capital expenditure | ₹12.2 lakh crore |
+| Total expenditure | ₹53.5 lakh crore |
+| Debt-to-GDP ratio | 55.6% |
+
+- **Budget ideas:** three **kartavyas** (growth, people's capacity, access for all), **Biopharma SHAKTI** (₹10,000 crore over five years) and **seven high-speed rail corridors**, including Mumbai–Pune, Chennai–Bengaluru and Delhi–Varanasi.
+- **Statistics:** the **GDP series moved to base year 2022-23** and the **CPI series to 2024**.
+- **Technology:** the **India AI Impact Summit** was held at Bharat Mandapam, New Delhi, from 16 February, the first of its series in the Global South. Micron's chip assembly and test plant opened at **Sanand, Gujarat**, on 28 February.
+- **Transport:** the full **Delhi–Meerut Namo Bharat (RRTS) corridor** was inaugurated on 22 February. **Bharat Taxi**, a cooperative ride service, was launched on 5 February.
+- **Politics:** **Yumnam Khemchand Singh** became Chief Minister of Manipur on 4 February, ending President's rule. In Japan, **Sanae Takaichi's** LDP won a large majority.
+- **Sports:**
+    - **India won the Under-19 Men's World Cup**, beating England; **Vaibhav Sooryavanshi** made 175 in the final.
+    - **RCB** won the Women's Premier League. **Services** beat Kerala 1–0 for their eighth **Santosh Trophy**.
+    - **Winter Olympics, Milano Cortina** (6–22 February): **Norway** topped the table with 18 gold medals.
+- **Days:** World Wetlands Day (2 February) marks the **Ramsar Convention of 1971**. National Science Day (28 February) marks the **Raman Effect**; the 2026 theme was about women in science.
+
+## Current Affairs Digest: January 2026
+
+Facts checked against official releases and news reports as of 31 December 2026.
+
+- **Republic Day:** the 77th, on 26 January 2026. Chief guests: **Ursula von der Leyen**, President of the European Commission, and **António Costa**, President of the European Council. **Maharashtra's** tableau was judged best among the states, and the **Indian Navy** the best marching contingent of the services.
+- **Honours:**
+    - **Ashoka Chakra:** Group Captain **Shubhanshu Shukla**, the first Indian on the International Space Station.
+    - **Padma Awards 2026:** 131 in all: **5 Padma Vibhushan, 13 Padma Bhushan and 113 Padma Shri**. The Padma Vibhushan went to **Dharmendra** and **V. S. Achuthanandan** (both posthumous), **K. T. Thomas, N. Rajam and P. Narayanan**.
+- **Trade:** **India and the European Union concluded their free trade talks on 27 January**, at the 16th India–EU Summit in New Delhi.
+- **World:** **Bulgaria adopted the euro** on 1 January, the 21st country to do so. The **United States left the World Health Organization** on 22 January. India took the **BRICS chair for 2026**.
+- **Appointments:** **Rakesh Aggarwal**, Director General of the NIA; **Praveen Kumar**, BSF; **Shatrujeet Singh Kapoor**, ITBP. **Nitin Nabin** became national president of the BJP.
+- **Space:** **PSLV-C62** failed on 12 January after a fault in its third stage; the satellite EOS-N1 was lost.
+- **Environment:** **Patna Bird Sanctuary (Uttar Pradesh)** and **Chhari-Dhand (Gujarat)** became Ramsar sites on 31 January, taking India to 98. Ecologist **Madhav Gadgil**, who led the Western Ghats expert panel of 2011, died on 7 January.
+- **Courts:** India's first **paperless district court** opened at **Kalpetta, Wayanad**.
+- **Sports:** **Vidarbha** won their first **Vijay Hazare Trophy**. **Saina Nehwal** retired. Australian Open: **Carlos Alcaraz** (completing a career Grand Slam) and **Elena Rybakina**.
+
 !!! note "How to use the monthly digests"
     Learn each fact with its static anchor: the repo rate with what the MPC is, COP31 with the UNFCCC, the ISA with its founding, the Nobel Prizes with their fields. Questions often pair a new fact with an old one. For exams more than six months away, older digests matter less than the latest two or three.
 

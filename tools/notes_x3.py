@@ -15,14 +15,17 @@ WEB_PARTS = {
                       ('Part 8: Mental Ability (Paper II)', ['upsc_csat1', 'reasoning', 'maths_a', 'maths_b']), ('Part 9: Current Affairs', ['current'])],
     'iit-jam': [('Part 1: Mathematics (MA)', ['jam_math']), ('Part 2: Physics (PH)', ['jam_phy'])],
 }
-WEB_SCOPE = {'appsc-group-1': 'both APPSC Group 1 prelims papers, general studies and general aptitude, with a full chapter on Andhra Pradesh',
+WEB_SCOPE = {'appsc-group-1': 'APPSC Group 1 prelims (Paper I and Paper II)',
              'iit-jam': 'the IIT JAM Mathematics (MA) and Physics (PH) syllabi: core definitions, theorems, formulae and worked examples'}
 WEBBOOK_OF = {'APG1': 'appsc-group-1', 'JAM': 'iit-jam'}
 WEB_COVER = {
-    'APG1': {'History and culture': ['History of the Andhra Region', 'Art, Culture and Heritage of Andhra Pradesh'],
-             'Constitution, polity, social justice and international relations': ['Polity and Administration of Andhra Pradesh'],
-             'Indian and Andhra Pradesh economy and planning': ['Economy and Infrastructure of Andhra Pradesh'],
-             'Geography': ['Geography of Andhra Pradesh', 'Andhra Pradesh at a Glance']},
+    'APG1': {'History and culture': ['Prehistoric India and the Indus Valley Civilisation', 'The Mauryan Empire', 'The Mughal Empire', 'The Revolt of 1857', 'The National Movement, 1885–1919', 'The Gandhian Era, 1915–1947', 'History of the Andhra Region', 'Art, Culture and Heritage of Andhra Pradesh'],
+             'Constitution, polity, social justice and international relations': ['Making of the Constitution', 'Fundamental Rights (Part III, Articles 12–35)', 'Parliament', 'Local Government', 'Polity and Administration of Andhra Pradesh', 'Social Issues', 'Welfare Laws and Safeguards', 'The United Nations System', 'India and Its Neighbours'],
+             'Indian and Andhra Pradesh economy and planning': ['Basic Concepts', 'Money and Banking', 'Government Finance and Taxes', 'Planning and Reforms', 'Economy and Infrastructure of Andhra Pradesh'],
+             'Geography': ['Indian Geography', 'World Geography', 'River Systems', 'Geography of Andhra Pradesh', 'Andhra Pradesh at a Glance'],
+             'General mental ability and psychological abilities': ['Logical Reasoning and Analytical Ability', 'Decision Making and Problem Solving', 'General Mental Ability', 'Basic Numeracy', 'Data Interpretation and Data Sufficiency', 'Interpersonal and Communication Skills'],
+             'Science and technology': ['Physics in Everyday Life', 'Human Body and Health', 'Space Technology', 'Biotechnology', 'Information and Digital Technology', 'Nuclear Technology', 'Defence Technology'],
+             'Current events of regional, national and international importance': ['Categories Examiners Use', 'A Monthly Routine', 'Current Affairs Digest: December 2026', 'Current Affairs Digest: November 2026', 'Current Affairs Digest: October 2026', 'Current Affairs Digest: September 2026']},
     'JAM': {'Biotechnology (BT), Chemistry (CY), Economics (EN), Geology (GG), Mathematics (MA), Mathematical Statistics (MS), Physics (PH)':
             ['Sequences and Series of Real Numbers', 'Real Analysis: Functions of One Variable', 'Functions of Two or Three Variables', 'Integral Calculus',
              'Differential Equations (JAM)', 'Vector Calculus', 'Group Theory', 'Linear Algebra', 'Mathematical Methods', 'Mechanics and General Properties of Matter',

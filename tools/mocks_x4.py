@@ -24,3 +24,12 @@ MOCKS += [
                  'Every correct answer earns 4 marks and every wrong answer, including a wrong numerical answer, costs 1 mark. For Section B questions, type a whole number in the answer box. '
                  'The questions are written by A2Z Prep on the JEE Main syllabus and are not from past papers.', qual=None) for n in range(4, 9)
 ]
+
+# Current affairs: one short test for each month of 2026, January to September
+MOCKS += [
+    dict(slug=f'current-affairs-{m.lower()}-2026-test', code='CGL', title=f'Current Affairs Test: {m} 2026', mins=15, sectional=False,
+         sections=[('Current Affairs', f'ca_2026_{n:02d}', 1, 0, None)],
+         setting=f'A short practice test on the news of {m} 2026 and the static facts behind it: 30 questions in 15 minutes, 1 mark each, no negative marking. Useful for SSC, Railway, Bank, Defence and State PSC exams. '
+                 'The questions are written by A2Z Prep from official releases and news reports, checked on 31 December 2026.', qual=None)
+    for n, m in enumerate('January February March April May June July August September'.split(), 1)
+]
