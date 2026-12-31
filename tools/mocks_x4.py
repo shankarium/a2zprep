@@ -56,3 +56,16 @@ MOCKS += [
                  'the 45-mark special topic (BNS, BNSS and BSA 5 each, Constitution 7, RTI 3, IT Act 3, IT and cyber crime 7, psychology 10), English 10 and Malayalam 10. '
                  'The questions are written by A2Z Prep on the present syllabus and are not from past papers.', qual=None) for n in (2, 3, 4)
 ]
+
+# UPTET: primary full tests 3 and 4, and the first upper primary full tests (maths-science and social studies)
+_UT = 'As in the real exam: 150 questions, 150 marks, 2 hours 30 minutes, no negative marking, and you can move freely between sections. '
+_UQ = dict(pct=60, text='UPTET qualifying mark is reported as 60% (90 of 150), and 55% (82 of 150) for reserved categories.')
+_UW = 'This mock uses English as Language II. The questions are written by A2Z Prep on the reported syllabus and are not from past papers.'
+def _ut(slug, title, k, last):
+    return dict(slug=slug, code='UPTET', title=title, mins=150, sectional=False,
+                sections=[('Child Development and Pedagogy', f'{k}_cdp', 1, 0, None), ('Language I: Hindi', f'{k}_hin', 1, 0, None), ('Language II: English', f'{k}_eng', 1, 0, None)]
+                         + [(t, f'{k}_{f}', 1, 0, None) for t, f in last],
+                setting=_UT + _UW, qual=_UQ)
+MOCKS += [_ut(f'uptet-primary-mock-test-{n}', f'UPTET Primary Level (Classes 1–5): Full Mock Test {n}', f'utp{n}', [('Mathematics', 'mat'), ('Environmental Studies', 'evs')]) for n in (3, 4)]
+MOCKS += [_ut(f'uptet-upper-primary-maths-science-mock-test-{n}', f'UPTET Upper Primary Level (Classes 6–8), Mathematics and Science: Full Mock Test {n}', f'utm{n}', [('Mathematics', 'mat'), ('Science', 'sci')]) for n in (1, 2)]
+MOCKS += [_ut(f'uptet-upper-primary-social-studies-mock-test-{n}', f'UPTET Upper Primary Level (Classes 6–8), Social Studies: Full Mock Test {n}', f'uts{n}', [('Social Studies', 'soc')]) for n in (1, 2)]

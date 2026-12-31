@@ -259,7 +259,7 @@ SYL = {
   'stages': [_st('Primary level (Classes 1–5)', '2 hr 30 min', 'None (as reported)', [['Child Development & Pedagogy', 30, 30], ['Language I: Hindi', 30, 30], ['Language II (English, Urdu or Sanskrit)', 30, 30], ['Mathematics', 30, 30], ['Environmental Studies', 30, 30]]),
              _st('Upper primary level (Classes 6–8)', '2 hr 30 min', 'None (as reported)', [['Child Development & Pedagogy', 30, 30], ['Language I: Hindi', 30, 30], ['Language II', 30, 30], ['Mathematics & Science, or Social Studies', 60, 60]])],
   'wsrc': 'Pattern as reported for Advertisement 10/2026 (Careers360 and a copy of the advertisement); the UPESSC website could not be read on 20 December 2026. Questions are in Hindi and English, except the language sections.',
-  'note': 'This site covers the primary level in full (English as Language II) and the common sections of the upper primary level.',
+  'note': 'This site covers the primary level in full (English as Language II). For the upper primary level it has the common sections and full mock tests for both choices: Mathematics and Science, and Social Studies.',
   'official': {'Child Development and Pedagogy': ['Child development, learning and pedagogy, inclusive education'], 'Language I (Hindi) and Language II': ['Comprehension', 'Grammar', 'Language pedagogy'],
                'Mathematics': ['Content of Classes 1–5', 'Pedagogy'], 'Environmental Studies': ['Family, food, health, water, shelter, plants and animals, environment, our country and state', 'Pedagogy']},
   'officialSrc': UPTET_C360,
