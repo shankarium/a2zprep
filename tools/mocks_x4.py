@@ -33,3 +33,14 @@ MOCKS += [
                  'The questions are written by A2Z Prep from official releases and news reports, checked on 31 December 2026.', qual=None)
     for n, m in enumerate('January February March April May June July August September'.split(), 1)
 ]
+
+# RRB JE second stage (CBT 2): two full tests for each of three branches; the 50 common questions are shared
+MOCKS += [
+    dict(slug=f'rrb-je-cbt-2-{b.lower()}-mock-test-{n}', code='RRBJE', title=f'RRB JE CBT 2 {b} Engineering: Full Mock Test {n}', mins=120, sectional=False,
+         sections=[('General Awareness', f'rjc{n}_ga', 1, 1 / 3, None), ('Physics and Chemistry', f'rjc{n}_pc', 1, 1 / 3, None),
+                   ('Basics of Computers and Applications', f'rjc{n}_cs', 1, 1 / 3, None), ('Environment and Pollution Control', f'rjc{n}_en', 1, 1 / 3, None),
+                   (f'Technical Abilities: {b} Engineering', f'rj{k}{n}', 1, 1 / 3, None)],
+         setting='As in the RRB JE second stage: 150 questions for 150 marks in 120 minutes, with one-third of a mark taken off for a wrong answer. The 50 common questions come first and the 100 branch questions after them. '
+                 f'The common part is the same in our Civil, Mechanical and Electrical Mock Test {n}. The questions are written by A2Z Prep on the reported syllabus and are not from past papers.', qual=None)
+    for b, k in (('Civil', 'civ'), ('Mechanical', 'mec'), ('Electrical', 'ele')) for n in (1, 2)
+]
