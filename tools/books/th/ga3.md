@@ -83,6 +83,38 @@
 
 **Multi-sport events.** Olympics and Commonwealth Games every four years; Asian Games every four years. India hosted the first Asian Games in New Delhi in 1951 and the Commonwealth Games in Delhi in 2010.
 
+**Number of players on each side.**
+
+| Sport | Players |
+|---|---|
+| Football, hockey, cricket | 11 |
+| Kho-kho (traditional form), baseball | 9 |
+| Kabaddi, handball, netball, water polo | 7 |
+| Volleyball | 6 |
+| Basketball | 5 |
+| Polo | 4 |
+
+**Measures.** A cricket pitch is 22 yards (20.12 m) long. A marathon is 42.195 km. A football match lasts 90 minutes and a hockey match 60 minutes, in four quarters.
+
+**The Olympics.** The first modern Games were held at Athens in 1896. The five rings stand for the five inhabited continents. The motto since 2021 is "Faster, Higher, Stronger – Together". The headquarters of the IOC are at Lausanne in Switzerland. Los Angeles will be the host in 2028 and Brisbane in 2032.
+
+**Indian firsts at the Olympics.**
+
+- K. D. Jadhav, wrestling, bronze in 1952: the first individual medal of independent India.
+- Leander Paes, tennis, bronze in 1996.
+- Karnam Malleswari, weightlifting, bronze in 2000: the first medal by an Indian woman.
+- P. V. Sindhu won silver in 2016 and bronze in 2020.
+- Manu Bhaker won two bronze medals in shooting at Paris in 2024.
+- Neeraj Chopra added a silver at Paris to his gold from Tokyo.
+
+**Cricket World Cups.** India's men won the one-day World Cup in 1983 and 2011, and the T20 World Cup in 2007, 2024 and 2026. India's women won their first one-day World Cup in 2025.
+
+**2026 at a glance.** At the Commonwealth Games in Glasgow, India came fourth with 39 medals. At the Asian Games in Aichi–Nagoya, Japan, India came fourth with 85 medals. Ahmedabad will host the Commonwealth Games in 2030.
+
+**National awards.** The Major Dhyan Chand Khel Ratna is the highest sports award. The Arjuna Award is for good play over the last four years, and the Dronacharya Award is for coaches. National Sports Day, 29 August, is Major Dhyan Chand's birthday.
+
+**More terms.** Boxing: jab, upper cut, knock-out. Golf: birdie, eagle, bogey, tee. Volleyball: spike, libero. Basketball: dunk, rebound. Kabaddi: raid, bonus line. Billiards: cue, cannon.
+
 ## Science and Technology: Space and Nuclear Programmes
 
 **Space**

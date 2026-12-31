@@ -57,6 +57,28 @@
 
 **Indian Nobel laureates.** Rabindranath Tagore (Literature, 1913), C. V. Raman (Physics, 1930), Har Gobind Khorana (Medicine, 1968), Mother Teresa (Peace, 1979), S. Chandrasekhar (Physics, 1983), Amartya Sen (Economics, 1998), Venkatraman Ramakrishnan (Chemistry, 2009), Kailash Satyarthi (Peace, 2014) and Abhijit Banerjee (Economics, 2019). Several of these were citizens of other countries when they won.
 
+**Rules about the Bharat Ratna.** At most three can be given in a year by the usual practice, though five were announced in 2024. The five were Karpoori Thakur, L. K. Advani, P. V. Narasimha Rao, Chaudhary Charan Singh and M. S. Swaminathan. It is not a title, because Article 18 of the Constitution ends titles, so it may not be used before or after a name. Lal Bahadur Shastri was the first person to receive it after death.
+
+**Gallantry.** The first Param Vir Chakra went to Major Somnath Sharma, for Badgam in 1947. The medal was designed by Savitri Khanolkar. Gallantry awards are announced twice a year, on Republic Day and Independence Day. Do not mix up the two sets: names with "Vir" are for war, and Ashoka, Kirti and Shaurya are for bravery away from the battlefield.
+
+**Books and writing.**
+
+| Award | First winner or a key winner |
+|---|---|
+| Jnanpith (first given for 1965) | G. Sankara Kurup, Malayalam |
+| Booker Prize | Arundhati Roy (1997), Kiran Desai (2006), Aravind Adiga (2008) |
+| International Booker Prize | Geetanjali Shree, *Tomb of Sand* (2022); Banu Mushtaq, *Heart Lamp* (2025) |
+
+The Sahitya Akademi Award covers 24 languages. That is the 22 languages of the Eighth Schedule with English and Rajasthani.
+
+**Nobel Prize.** It has been given since 1901, in memory of Alfred Nobel, on 10 December, the day he died. The prizes are for physics, chemistry, medicine, literature and peace, with economics added from 1969. The Peace Prize is given at Oslo in Norway and the others at Stockholm in Sweden. There is no Nobel Prize for mathematics. The Fields Medal and the Abel Prize honour mathematicians.
+
+**Science in India.** The Rashtriya Vigyan Puraskar has four parts: Vigyan Ratna for a lifetime of work, Vigyan Shri, Vigyan Yuva–Shanti Swarup Bhatnagar for those up to 45, and Vigyan Team.
+
+**Films.** Bhanu Athaiya was the first Indian to win an Oscar, for the costumes of *Gandhi*. Satyajit Ray received an honorary Oscar in 1992. The song "Naatu Naatu" won in 2023.
+
+**Other pairs.** Pritzker Prize: architecture (B. V. Doshi, 2018). Grammy: music. Right Livelihood Award: often called the "alternative Nobel". Vinoba Bhave received the Ramon Magsaysay Award in its first year, 1958.
+
 ## Firsts in India
 
 | First | Person or event |

@@ -143,6 +143,32 @@ Hydrocarbons contain only carbon and hydrogen. Saturated hydrocarbons (alkanes) 
 
 LPG is mainly butane and propane, with a strong-smelling compound (ethyl mercaptan) added to detect leaks. Hard water contains calcium and magnesium salts; temporary hardness is removed by boiling and permanent hardness by washing soda or ion exchange. The ozone layer absorbs harmful ultraviolet rays and is damaged by chlorofluorocarbons (CFCs). Greenhouse gases (carbon dioxide, methane, nitrous oxide and water vapour) trap heat and cause global warming. Acid rain comes from oxides of sulphur and nitrogen. Carbon monoxide is poisonous because it binds to haemoglobin more strongly than oxygen. Fire extinguishers use carbon dioxide or foam to cut off oxygen.
 
+**Common names and formulas.**
+
+| Common name | Chemical name | Formula | Use |
+|---|---|---|---|
+| Baking soda | Sodium hydrogencarbonate | NaHCO₃ | Baking, antacid |
+| Washing soda | Sodium carbonate decahydrate | Na₂CO₃·10H₂O | Cleaning, softening water |
+| Bleaching powder | Calcium oxychloride | CaOCl₂ | Cleaning drinking water |
+| Plaster of Paris | Calcium sulphate hemihydrate | CaSO₄·½H₂O | Casts for broken bones |
+| Quicklime | Calcium oxide | CaO | Cement, whitewash |
+| Slaked lime | Calcium hydroxide | Ca(OH)₂ | Whitewash, treating acid soil |
+| Blue vitriol | Copper sulphate | CuSO₄·5H₂O | Killing fungus on crops |
+| Laughing gas | Nitrous oxide | N₂O | Used by dentists |
+| Dry ice | Solid carbon dioxide | CO₂ | Keeping things cold |
+
+**Alloys.** Brass is copper and zinc. Bronze is copper and tin. Solder is lead and tin. Steel is iron with a little carbon, and stainless steel also has chromium and nickel. An alloy with mercury is called an amalgam.
+
+**Acids and bases at home.** Lemon has citric acid, vinegar acetic acid, tamarind tartaric acid, curd lactic acid and an ant's sting formic acid. The pH of pure water is 7, of human blood about 7.4 and of milk about 6.5. Soil that is too acidic is treated with lime.
+
+**Soap and detergent.** Soap is a sodium or potassium salt of a fatty acid. It does not lather well in hard water, because it forms scum with calcium and magnesium. Detergents work in hard water too.
+
+**Air.** Nitrogen is about 78%, oxygen 21%, argon 0.9% and carbon dioxide about 0.04%.
+
+**Which fire extinguisher?** Water suits burning wood and paper. It must not be used on burning oil, because oil floats on water, or on electrical fires, because water can carry current. Carbon dioxide is right for electrical fires.
+
+**Dates and agreements.** The Montreal Protocol (1987) limits substances that harm the ozone layer. World Ozone Day is 16 September. The Kyoto Protocol (1997) and the Paris Agreement (2015) deal with greenhouse gases.
+
 ## The Cell
 
 The cell is the basic structural and functional unit of life (Robert Hooke named it in 1665 after observing cork). Prokaryotic cells (bacteria) have no true nucleus; eukaryotic cells do.
@@ -161,6 +187,37 @@ The cell is the basic structural and functional unit of life (Robert Hooke named
 | Vacuole | Storage; large in plant cells |
 | Cell wall | Rigid outer layer of plant cells (cellulose) |
 | Cell membrane | Controls what enters and leaves the cell |
+
+**Plant cell and animal cell.**
+
+| Point | Plant cell | Animal cell |
+|---|---|---|
+| Cell wall | Present (cellulose) | Absent |
+| Plastids | Present | Absent |
+| Vacuole | One large vacuole | Small or none |
+| Centrioles | Absent in higher plants | Present |
+| Food stored as | Starch | Glycogen |
+
+**Prokaryotic and eukaryotic cells.** In bacteria the DNA lies in a region called the nucleoid with no membrane round it. They have ribosomes of the 70S type and no mitochondria. Eukaryotic cells have a true nucleus and 80S ribosomes in the cytoplasm. Mitochondria and chloroplasts have their own DNA and ribosomes, so they can make some of their own proteins.
+
+**Cell division.**
+
+| Point | Mitosis | Meiosis |
+|---|---|---|
+| Where | Body cells | Cells that make eggs and sperms |
+| Number of new cells | 2 | 4 |
+| Number of chromosomes | Same as the parent | Half of the parent |
+| Purpose | Growth and repair | Sexual reproduction, variety |
+
+A human body cell has 46 chromosomes, in 23 pairs. An egg or a sperm has 23.
+
+**People and dates.** Robert Hooke saw dead cells in cork in 1665. Anton van Leeuwenhoek saw living cells a few years later. Robert Brown found the nucleus in 1831. Schleiden (1838) and Schwann (1839) gave the cell theory. Rudolf Virchow added in 1855 that all cells come from cells that already exist.
+
+**Movement through the membrane.** Diffusion is the movement of a substance from where there is more of it to where there is less. Osmosis is the movement of water through a selectively permeable membrane towards the more concentrated solution. A raisin swells in plain water and a fresh grape shrinks in strong sugar solution.
+
+**Extremes.** The egg of an ostrich is the largest cell. Mycoplasma is among the smallest. The nerve cell is the longest cell in the human body. Mature human red blood cells have no nucleus.
+
+**A trap.** Viruses are not cells. They show signs of life only inside a living cell.
 
 ## Tissues
 
@@ -207,9 +264,67 @@ Plant tissues are meristematic (dividing, at tips of roots and shoots) or perman
 
 **The human skeleton.** An adult has 206 bones. The femur (thigh bone) is the longest and the stapes in the ear is the smallest. The skin is the largest organ.
 
+**Vitamins: names and sources.**
+
+| Vitamin | Chemical name | Good sources |
+|---|---|---|
+| A | Retinol | Carrot, papaya, green leaves, milk |
+| B1 | Thiamine | Whole grains, pulses |
+| B2 | Riboflavin | Milk, eggs |
+| B12 | Cobalamin | Milk, eggs, fish, meat |
+| C | Ascorbic acid | Amla, guava, lemon, orange |
+| D | Calciferol | Sunlight on the skin, fish oil |
+| E | Tocopherol | Vegetable oils, nuts |
+| K | Phylloquinone | Green leaves |
+
+Vitamins A, D, E and K dissolve in fat and are stored in the body. The B group and C dissolve in water, so they are needed often. Vitamin C is easily destroyed by heat.
+
+**Energy.** One gram of carbohydrate or protein gives about 4 kcal and one gram of fat about 9 kcal.
+
+**How diseases spread.**
+
+| Way | Examples |
+|---|---|
+| Air and droplets | Tuberculosis, influenza, measles, COVID-19 |
+| Water and food | Cholera, typhoid, hepatitis A, polio |
+| Insects | Malaria (Anopheles), dengue and chikungunya (Aedes), filariasis (Culex), kala-azar (sandfly) |
+| Blood and sexual contact | AIDS, hepatitis B and C |
+
+**Diseases and the part they affect.** Jaundice and hepatitis: liver. Pneumonia: lungs. Glaucoma and cataract: eyes. Goitre: thyroid gland. Arthritis: joints. Diabetes: linked with insulin from the pancreas.
+
+**Blood.** The groups are A, B, AB and O. O negative can be given to most people in an emergency and AB positive can receive from all groups. The Rh factor was first found in rhesus monkeys. Haemoglobin has iron. Platelets help blood to clot.
+
+**Normal values for a healthy adult.** Blood pressure about 120/80 mm Hg, pulse about 72 a minute, temperature about 37 °C (98.6 °F).
+
+**Days.** World Health Day 7 April, World Tuberculosis Day 24 March, World AIDS Day 1 December.
+
 ## Ecology and Environment (Life Science)
 
 An ecosystem consists of living organisms and their physical surroundings. Producers (green plants) make food; consumers eat plants (herbivores) or animals (carnivores); decomposers, mainly bacteria and fungi, break down dead matter and return nutrients to the soil. A food chain shows who eats whom, and food chains link into food webs. Only about 10% of the energy at one level passes to the next (the 10% law), so if producers hold 10,000 J, primary consumers get about 1,000 J and secondary consumers about 100 J. Harmful chemicals such as DDT become more concentrated up a food chain (biological magnification). Biodegradable wastes are broken down by microbes; non-biodegradable wastes such as plastics are not.
+
+**Who named them.** Ernst Haeckel used the word "ecology" in 1866. A. G. Tansley gave the word "ecosystem" in 1935. The 10% law is Lindeman's.
+
+**Food chain by levels.** Take grass → grasshopper → frog → snake → eagle. Grass is the producer. The grasshopper is the primary consumer, the frog the secondary, the snake the tertiary and the eagle the top consumer. If grass holds 20,000 J, the frog's level gets about 200 J (20,000 → 2,000 → 200). This is why food chains seldom have more than four or five steps.
+
+**Pyramids.** The pyramid of energy is always upright. The pyramid of numbers can be upside down, as when many insects feed on one tree. The pyramid of biomass is often upside down in the sea.
+
+**How living things affect each other.**
+
+| Relation | Effect | Example |
+|---|---|---|
+| Mutualism | Both gain | Lichen: a fungus and an alga |
+| Commensalism | One gains, the other is not affected | Orchid on a mango tree |
+| Parasitism | One gains, the other is harmed | Cuscuta (amarbel) on a plant |
+| Predation | One eats the other | Tiger and deer |
+| Competition | Both lose something | Two plants that need the same light |
+
+**Nitrogen cycle.** Rhizobium in the roots of pulses fixes nitrogen from the air. Nitrosomonas turns ammonia into nitrite and Nitrobacter turns nitrite into nitrate, which plants take in. Pseudomonas sends nitrogen back to the air.
+
+**Dirty water.** Biochemical oxygen demand (BOD) shows how much oxygen microbes need to break down the waste in water. A high BOD means polluted water. When fertilisers run into a lake, algae grow fast, use up the oxygen and fish die. This is called eutrophication.
+
+**Protecting nature.** National parks, sanctuaries and biosphere reserves protect species where they live (in situ). Zoos, seed banks and botanical gardens protect them elsewhere (ex situ). India has 18 biosphere reserves.
+
+**Days.** Wetlands Day 2 February, Earth Day 22 April, Biodiversity Day 22 May, World Environment Day 5 June.
 
 ## Common Chemical Names and Units at a Glance
 
@@ -258,6 +373,42 @@ An ecosystem consists of living organisms and their physical surroundings. Produ
 | Chandrasekhar limit (stars) | S. Chandrasekhar |
 
 National Science Day (28 February) marks C. V. Raman's discovery of the Raman effect in 1928.
+
+**More pairs that are asked.**
+
+| Discovery or invention | Scientist |
+|---|---|
+| X-rays (1895) | Wilhelm Röntgen |
+| Electron (1897) | J. J. Thomson |
+| Radium and polonium (1898) | Marie and Pierre Curie |
+| Nucleus of the atom (1911) | Ernest Rutherford |
+| Neutron (1932) | James Chadwick |
+| Periodic table (1869) | Dmitri Mendeleev |
+| Law of buoyancy | Archimedes |
+| Improved steam engine | James Watt |
+| Dynamite | Alfred Nobel |
+| Germ theory, rabies vaccine | Louis Pasteur |
+| Bacteria of tuberculosis | Robert Koch |
+| Insulin (1921) | Banting and Best |
+| Photoelectric effect explained (1905) | Albert Einstein |
+
+**Indian scientists.**
+
+- **Aryabhata** wrote the *Aryabhatiya* and said that the earth turns on its axis.
+- **Brahmagupta** gave rules for working with zero.
+- **Sushruta** is linked with surgery and **Charaka** with medicine.
+- **Srinivasa Ramanujan**, mathematician; National Mathematics Day is his birthday, 22 December.
+- **S. N. Bose** worked with Einstein on Bose–Einstein statistics; the boson is named after him.
+- **Meghnad Saha** gave the ionisation equation used in the study of stars.
+- **Homi J. Bhabha** built up India's nuclear programme and **Vikram Sarabhai** its space programme.
+- **M. S. Swaminathan** led the Green Revolution in wheat. **Verghese Kurien** led the White Revolution in milk.
+- **Salim Ali** studied birds and **Birbal Sahni** fossil plants.
+
+**Units named after scientists.** Newton (force), joule (energy), watt (power), pascal (pressure), hertz (frequency), ampere (current), volt (potential difference), ohm (resistance), coulomb (charge), tesla (magnetic field).
+
+**Discovery or invention?** A discovery finds something that was already there, such as the neutron. An invention makes something new, such as dynamite. Read the option again if a question asks for "inventor".
+
+**A pair often mixed up.** Alexander Fleming found penicillin. John Ambrose Fleming made the first vacuum tube diode. In the same way, Edward Jenner made the smallpox vaccine and Pasteur the rabies vaccine.
 
 ## The Human Body: Systems in Brief
 

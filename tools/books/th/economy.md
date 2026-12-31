@@ -37,6 +37,40 @@ Economy questions in railway papers test basic concepts (GDP, inflation, money a
 
 **Taxes.** Direct taxes are paid by the person on whom they fall (income tax, corporation tax). Indirect taxes are passed on to consumers (GST, customs duty). The **Goods and Services Tax** came into force on **1 July 2017** after the **101st Amendment**; it replaced many central and state taxes with a single tax with CGST, SGST and IGST parts. The **GST Council**, chaired by the Union Finance Minister, decides rates. A **Finance Commission** is set up every five years under Article 280 to recommend how central taxes are shared with the states.
 
+**Deficits: a worked example.** Suppose a government has these figures, in lakh crore rupees: total spending 50, of which revenue spending is 38. Revenue receipts are 32. Receipts from selling shares and from loans paid back to it are 2. Interest payments are 12.
+
+- Revenue deficit = 38 − 32 = 6
+- Fiscal deficit = 50 − (32 + 2) = 16
+- Primary deficit = 16 − 12 = 4
+
+So it must borrow 16, and most of this goes to pay interest on old loans. A fall in the primary deficit shows better control even if interest is high.
+
+**Who levies which tax.**
+
+| Union | States |
+|---|---|
+| Income tax (other than on farm income) | Tax on farm income |
+| Corporation tax | Land revenue |
+| Customs duty | Stamp duty and registration |
+| Central GST and Integrated GST | State GST |
+| Excise on petrol, diesel and tobacco | VAT on petrol and diesel; excise on alcohol for drinking |
+
+**GST in more detail.** It is a tax on the place of use and not of making. CGST and SGST are charged on a sale inside a state, and IGST on a sale between states. From 22 September 2025 most goods and services fall under two rates, 5% and 18%, with 40% on luxury and harmful goods. Petrol, diesel, crude oil, natural gas and aviation fuel are not yet under GST. In the GST Council (Article 279A) the Centre has one-third of the votes and the states two-thirds. A decision needs three-fourths of the votes.
+
+**Funds of the government.**
+
+| Fund | Article | Point |
+|---|---|---|
+| Consolidated Fund | 266 | All revenue and loans; money is taken out only with Parliament's approval |
+| Contingency Fund | 267 | For sudden needs; held by the President |
+| Public Account | 266 | Money held in trust, such as provident funds |
+
+**Budget words.** Vote on Account (Article 116) lets the government spend for a few months before the full Budget is passed. A cut motion asks for a grant to be reduced. The Railway Budget was joined with the main Budget from 2017. The Finance Bill puts the tax proposals into law.
+
+**Recent.** The Income-tax Act, 2025 replaced the Act of 1961 from 1 April 2026. The 16th Finance Commission, chaired by Arvind Panagariya, covers 2026–31.
+
+**Progressive and regressive.** A progressive tax takes a larger share from those with higher income, as income tax does. A tax on goods used by all takes a larger share from the poor.
+
 ## Planning and Reforms
 
 India's **Five-Year Plans** ran from 1951 to 2017. The First Plan (1951–56) focused on agriculture and irrigation; the Second (1956–61), based on the **Mahalanobis model**, on heavy industry. The Planning Commission (1950) was replaced by **NITI Aayog** on **1 January 2015**; NITI Aayog is a policy think tank chaired by the Prime Minister.

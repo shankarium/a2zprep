@@ -24,6 +24,37 @@ The Constituent Assembly was set up under the Cabinet Mission Plan of 1946 and m
 
 The Preamble declares that the people of India resolve to constitute India into a **Sovereign, Socialist, Secular, Democratic Republic** and to secure to all citizens justice (social, economic and political), liberty (of thought, expression, belief, faith and worship), equality (of status and opportunity) and fraternity (assuring the dignity of the individual and the unity and integrity of the nation). The words "Socialist", "Secular" and "Integrity" were added by the **42nd Amendment (1976)**. The Supreme Court held in the Kesavananda Bharati case that the Preamble is part of the Constitution.
 
+**Where it came from.** Jawaharlal Nehru moved the Objectives Resolution on 13 December 1946. The Constituent Assembly adopted it on 22 January 1947, and the Preamble is based on it. The Preamble gives the date on which the Constitution was adopted: 26 November 1949.
+
+**What the words mean.**
+
+| Word | Meaning |
+|---|---|
+| Sovereign | India is free to decide its own affairs, inside and outside |
+| Socialist | Wealth should be shared more fairly; both public and private sectors exist |
+| Secular | The state has no religion of its own and treats all alike |
+| Democratic | The people choose the government |
+| Republic | The head of state is elected and is not a hereditary ruler |
+
+**Four aims.** Justice, liberty, equality and fraternity. The ideas of liberty, equality and fraternity are linked with the French Revolution. A usual slip is to put "economic" next to liberty. Justice is social, economic and political. Liberty is of thought, expression, belief, faith and worship.
+
+**Court cases.**
+
+- **Berubari (1960):** the Preamble is a key to the minds of the makers, but not a part of the Constitution.
+- **Kesavananda Bharati (1973):** it is a part of the Constitution. Parliament can amend it, but cannot harm the basic structure.
+- **S. R. Bommai (1994):** secularism belongs to the basic structure.
+- **LIC of India (1995):** the Preamble is an integral part of the Constitution.
+- In November 2024 the Supreme Court refused to strike out the words "Socialist" and "Secular".
+
+**Points that are tested.**
+
+1. It has been amended only once, in 1976.
+2. It cannot be enforced in a court by itself, and it gives no power to Parliament.
+3. It names the source of authority: "We, the People of India".
+4. The phrase "unity of the nation" became "unity and integrity of the nation" in 1976.
+
+**A typical question.** "Which word was not in the Preamble in 1950?" Look for Socialist, Secular or Integrity. "Republic", "Sovereign" and "Democratic" were there from the start.
+
 ## Union, States and Citizenship
 
 India is described as a "Union of States" (Article 1). Parliament can form new states and alter boundaries (Article 3). States were reorganised on linguistic lines in 1956; Andhra State (1953) was the first linguistic state. Citizenship (Articles 5–11) is single for the whole country; it can be acquired by birth, descent, registration, naturalisation or incorporation of territory, under the Citizenship Act 1955.
@@ -48,6 +79,37 @@ The right to property was removed from the list by the **44th Amendment (1978)**
 The **Directive Principles of State Policy** (Part IV, Articles 36–51), borrowed from Ireland, are guidelines for making laws and policy; they cannot be enforced in court. They include equal pay for equal work (39), village panchayats (40), the right to work and education (41), a uniform civil code (44), early childhood care (45), protection of the environment and wildlife (48A), separation of the judiciary from the executive (50) and promotion of international peace (51).
 
 The **Fundamental Duties** (Part IV-A, **Article 51A**) were added by the 42nd Amendment on the recommendation of the Swaran Singh Committee. There are now eleven, including respecting the Constitution, the flag and the anthem, protecting the environment and developing a scientific temper; the eleventh, added by the 86th Amendment, requires parents to provide education to children aged 6–14.
+
+**Groups of Directive Principles.** The Constitution does not make these groups, but books and papers use them.
+
+| Group | Examples (Article) |
+|---|---|
+| Socialist | Equal pay (39), free legal aid (39A), just conditions of work and maternity relief (42), living wage (43), workers in management (43A) |
+| Gandhian | Village panchayats (40), cottage industries (43), help to weaker sections (46), ban on harmful drinks and drugs (47), cow protection (48) |
+| Liberal | Uniform civil code (44), monuments (49), separate judiciary (50), world peace (51) |
+
+**Added later.** The 42nd Amendment added Articles 39A, 43A and 48A. The 86th Amendment changed Article 45 to early childhood care, because education for ages 6 to 14 became a right under Article 21A. The 97th Amendment added Article 43B on co-operative societies.
+
+**Rights and Directives compared.**
+
+| Fundamental Rights | Directive Principles |
+|---|---|
+| Part III | Part IV |
+| Can be enforced in court | Cannot be enforced in court |
+| Mostly tell the state what not to do | Tell the state what to do |
+| Aim at political democracy | Aim at social and economic democracy |
+
+In *Minerva Mills* (1980) the Supreme Court said that harmony between the two is part of the basic structure.
+
+**The eleven duties in short.** Respect the Constitution, flag and anthem. Cherish the ideals of the freedom struggle. Protect India's unity. Defend the country. Promote brotherhood and give up practices that lower the dignity of women. Value our mixed culture. Protect nature. Develop a scientific temper. Guard public property. Strive for excellence. Give education to one's child of 6 to 14 years.
+
+**Points that are tested.**
+
+- The Swaran Singh Committee suggested eight duties; ten were added in 1976.
+- The duties apply to citizens only, not to foreigners.
+- They cannot be enforced directly, but laws such as the one against insult to the national flag support them.
+- Paying taxes and voting are not in the list. Examiners often place them among the options.
+- The idea of duties was taken from the constitution of the former USSR.
 
 ## The Union Executive
 
@@ -79,6 +141,38 @@ Each state has a **Governor** appointed by the President for five years (minimum
 ## Local Government
 
 The **73rd Amendment (1992)** gave constitutional status to panchayats (Part IX, Eleventh Schedule), with a three-tier system at the village, intermediate and district levels, elections every five years and one-third of seats reserved for women. The **74th Amendment** did the same for municipalities (Part IX-A, Twelfth Schedule). The Balwant Rai Mehta Committee (1957) recommended the three-tier panchayat system, first adopted in Rajasthan (Nagaur, 1959).
+
+**Main Articles for panchayats.**
+
+| Article | Subject |
+|---|---|
+| 243A | Gram Sabha |
+| 243D | Reservation of seats for SC, ST and women |
+| 243E | Term of five years |
+| 243G | Powers and duties (29 subjects in the Eleventh Schedule) |
+| 243I | State Finance Commission, every five years |
+| 243K | State Election Commission |
+
+**Key rules.** The least age to stand for election is 21. If a panchayat is dissolved early, elections must be held within six months. A Gram Sabha is made up of all persons on the voters' list of the village. States with a population of up to 20 lakh need not have the middle tier.
+
+**Towns.** There are three kinds of bodies: a Nagar Panchayat for an area changing from village to town, a Municipal Council for a smaller town, and a Municipal Corporation for a large city. Ward Committees are formed where the population is three lakh or more. The Twelfth Schedule lists 18 subjects. Article 243ZD provides for a District Planning Committee.
+
+**Dates.** The 73rd Amendment came into force on 24 April 1993, which is now National Panchayati Raj Day. The 74th came into force on 1 June 1993.
+
+**Committees in order.**
+
+| Year | Committee | Main idea |
+|---|---|---|
+| 1957 | Balwant Rai Mehta | Three tiers |
+| 1977 | Ashok Mehta | Two tiers, with the mandal below the district |
+| 1985 | G. V. K. Rao | The district as the centre of planning |
+| 1986 | L. M. Singhvi | Constitutional status for panchayats |
+
+**Areas left out.** Nagaland, Meghalaya and Mizoram are among the areas to which Part IX does not apply. The PESA Act of 1996 extended panchayats, with changes, to the Fifth Schedule (tribal) areas and gave the Gram Sabha a strong role there.
+
+**A little history.** Lord Ripon's resolution of 1882 earned him the name "father of local self-government in India". Article 40, a Directive Principle, asked the states to organise village panchayats long before the 73rd Amendment.
+
+**Officers.** The sarpanch or pradhan is elected. The panchayat secretary is a government employee. The Block Development Officer works at the middle level.
 
 ## Elections and Constitutional Bodies
 

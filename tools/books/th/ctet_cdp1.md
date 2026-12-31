@@ -94,6 +94,38 @@ Child Development and Pedagogy (CDP) is 30 questions in both CTET papers: Paper 
 - **Educational implications:** collaborative and cooperative learning, peer tutoring, reciprocal teaching, guided participation, dialogue, teaching within the ZPD, culturally relevant teaching.
 - **Piaget vs Vygotsky:** both constructivists; Piaget — individual, development precedes learning, stages; Vygotsky — social, learning leads development, no universal stages, language central.
 
+**The ZPD in a real class.** Mina can add 24 + 13 alone. She cannot add 27 + 15 alone, because she does not know how to carry. With sticks tied in tens and a few hints from her teacher, she can do it. The sum 27 + 15 is inside her zone. A sum such as 27 × 15 is beyond the zone for now, even with help.
+
+**How support is reduced step by step.**
+
+1. The teacher solves one sum aloud, saying each step.
+2. The teacher and Mina solve the next one together.
+3. Mina solves one while the teacher only asks, "What will you do with the ten?"
+4. Mina solves one alone and explains it to a friend.
+
+This is scaffolding. The support is meant to go away. Help that never ends makes the child depend on the teacher. Giving the answer is not scaffolding at all.
+
+**Three kinds of speech.**
+
+| Speech | Age (about) | Purpose |
+|---|---|---|
+| Social speech | From birth to 3 | To talk to others and control them ("Give!") |
+| Private speech | 3 to 7 | Talking aloud to oneself to guide an action |
+| Inner speech | After 7 | Silent thinking in words |
+
+If a child whispers "first the red one, then the blue one" while making a chain, the teacher should not stop the child. The speech helps the child to plan.
+
+**Dynamic assessment.** Two children both score 5 out of 10 alone. With hints one reaches 9 and the other 6. Their marks are the same but their zones are not. Vygotsky would say that a test must show what a child can do with help, and not only what has already been learnt.
+
+**Questions on this theory: how to choose.**
+
+- "Learning is a social activity" points to Vygotsky. "The child is a little scientist who explores alone" points to Piaget.
+- "Cultural tools" (language, number systems, maps) points to Vygotsky.
+- If the options are lecture, drill, group work with mixed ability, and silent reading, choose the group work.
+- "The child is ready to learn only after a stage is reached" is Piaget's view and not Vygotsky's.
+
+**Limits.** The theory says less about how the body and brain grow. The zone is hard to measure exactly. Not all cultures teach children mainly through talk; some teach through watching.
+
 !!! note "Asked in past papers"
     CTET asks the meaning of ZPD and scaffolding, the role of private speech, which theorist emphasised social interaction, and contrasts between Piaget and Vygotsky.
 
@@ -107,6 +139,32 @@ Child Development and Pedagogy (CDP) is 30 questions in both CTET papers: Paper 
 - **Criticism:** **Carol Gilligan** said it is biased towards men's justice orientation and neglects the **ethics of care**; also culturally biased; reasoning may not predict behaviour.
 - **Piaget on morality:** **heteronomous morality** (rules fixed by authority, about 4–7) and **autonomous morality** (rules can change by agreement, about 10+).
 - **Implications:** discuss dilemmas, encourage reasoning, model values, democratic classroom.
+
+**One story, six kinds of answer.** Heinz's wife is dying. A chemist sells the only medicine at a price he cannot pay. Should he steal it? The table shows one possible reason at each stage. A "yes" and a "no" can both belong to the same stage, because only the reason counts.
+
+| Stage | A reason a person may give |
+|---|---|
+| 1. Obedience and punishment | "No, he will go to jail." |
+| 2. Exchange | "Yes, because he needs his wife to look after him." |
+| 3. Good relations | "Yes, a good husband would do that, and people will respect him." |
+| 4. Law and order | "No, if everybody broke the law there would be no order." |
+| 5. Social contract | "Laws are made by people. A law that lets a person die for money should be changed." |
+| 6. Universal principle | "Yes, life is worth more than property, whoever the person is." |
+
+**The same in school.** A child does not copy in a test. Why?
+
+- "The teacher will scold me." (stage 1)
+- "If I don't copy, he will share his lunch with me." (stage 2)
+- "My mother will be sad." (stage 3)
+- "It is against the rules of the exam." (stage 4)
+
+**Key points on the stages.** They come in a fixed order, and no stage is skipped. A person may stop at any stage. Kohlberg found that few adults reach stage 5 or 6. "Conventional" means going by what the family, group or society expects.
+
+**Link with Piaget.** Kohlberg built on Piaget. Moral reasoning needs growth in thinking, so a child who cannot see another person's point of view cannot reach the higher stages.
+
+**What a teacher can do.** Discuss real cases, such as finding a lost purse, and ask "Why?" after each answer. Let children help to make the rules of the class. Give them a reason one stage above their own, for that is the kind they can grow into. A list of rules to learn by heart does little.
+
+**Points that are tested.** The theory was built mostly from interviews with boys, and this was the ground of Gilligan's criticism. Her book is *In a Different Voice* (1982). Also remember that knowing what is right is not the same as doing it.
 
 !!! note "Asked in past papers"
     Questions ask the stage shown by a child's reason ("I won't cheat because I'll be punished" is stage 1; "because a good student doesn't cheat" is stage 3), who criticised Kohlberg (Gilligan), and the method he used (moral dilemmas).

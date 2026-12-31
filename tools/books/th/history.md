@@ -14,6 +14,36 @@ The Vedic people spoke an early form of Sanskrit. The **Early Vedic (Rig Vedic) 
 
 **Literature.** The four Vedas are the Rig Veda (hymns; the oldest, containing the Gayatri Mantra), the Sama Veda (melodies, the root of Indian music), the Yajur Veda (rituals) and the Atharva Veda (charms, spells and medicine). The Brahmanas explain rituals, the Aranyakas are forest texts, and the Upanishads discuss philosophy; "Satyameva Jayate", India's national motto, comes from the Mundaka Upanishad. The Ramayana (Valmiki) and Mahabharata (Ved Vyasa, including the Bhagavad Gita) are the two epics.
 
+**Life in the Rig Vedic period.** The unit of society was the family (kula), headed by the kulapa. Families made a village (grama), and villages made a clan (vish) and a tribe (jana). Cattle were so important that a war was called gavishti, a search for cows. People gave the chief a gift called bali. There was no regular tax and no standing army.
+
+**The Battle of Ten Kings.** Sudas, chief of the Bharatas, defeated a group of ten tribes on the bank of the Parushni (Ravi). The Rig Veda describes it in its seventh book.
+
+**Old names of rivers.**
+
+| Vedic name | Present name |
+|---|---|
+| Sindhu | Indus |
+| Vitasta | Jhelum |
+| Asikni | Chenab |
+| Parushni | Ravi |
+| Vipas | Beas |
+| Shutudri | Sutlej |
+
+**What changed in the Later Vedic period.**
+
+| Point | Early Vedic | Later Vedic |
+|---|---|---|
+| Area | Punjab region | Ganga–Yamuna doab and further east |
+| Main work | Cattle keeping | Farming of rice and wheat |
+| Metal | Copper and bronze | Iron as well (shyama ayas) |
+| Assemblies | Strong sabha and samiti | Weak; kings became powerful |
+| Main gods | Indra, Agni, Varuna | Prajapati, Vishnu, Rudra |
+| Women | Some composed hymns, such as Ghosha, Lopamudra and Apala | Their position fell |
+
+Kings performed large sacrifices to show their power: the rajasuya at the crowning, the ashvamedha with a horse and the vajapeya with a chariot race. The four stages of life (ashramas) and the gotra system also belong to this period. The pottery linked with it is Painted Grey Ware.
+
+**Facts asked often.** The Rig Veda has 10 books (mandalas) and 1,028 hymns. The Purusha Sukta in the tenth book names the four varnas. The Gayatri Mantra, addressed to Savitri, is in the third book. The Upanishads are also called Vedanta, "the end of the Vedas". Ayurveda, on medicine, is one of the Upavedas.
+
 ## Buddhism, Jainism and the Mahajanapadas
 
 By the sixth century BCE, sixteen large states called **mahajanapadas** had emerged; Magadha (capital Rajagriha, later Pataliputra) became the most powerful under the Haryanka, Shishunaga and Nanda dynasties.
@@ -27,6 +57,36 @@ By the sixth century BCE, sixteen large states called **mahajanapadas** had emer
 Chandragupta Maurya founded the Mauryan Empire around 321 BCE by overthrowing the Nandas, with the help of his adviser Chanakya (Kautilya), author of the *Arthashastra* on statecraft. The Greek ambassador Megasthenes described his capital Pataliputra in *Indica*. Chandragupta defeated Seleucus Nicator and in later life is said to have become a Jain.
 
 **Ashoka** (about 268–232 BCE) was the greatest Mauryan ruler. After the bloody Kalinga war (about 261 BCE) he turned to Buddhism and to **dhamma**, a moral code of tolerance, non-violence and welfare, which he spread through rock and pillar edicts. Most edicts are in Prakrit in the Brahmi script (some in the north-west use Kharosthi, Greek and Aramaic); James Prinsep deciphered Brahmi in 1837. He sent missionaries, including his son Mahendra and daughter Sanghamitra, to Sri Lanka. The Lion Capital of his pillar at Sarnath is India's national emblem, and the wheel on it appears on the national flag.
+
+**The rulers in order.** Chandragupta, Bindusara and Ashoka are the three great names. Bindusara, called Amitraghata ("slayer of enemies"), carried the empire into the Deccan. The last ruler, Brihadratha, was killed by his general Pushyamitra Shunga in about 185 BCE.
+
+**How the empire was run.**
+
+- The king had a council of ministers, the mantriparishad.
+- Provinces were ruled by princes from Taxila, Ujjain, Tosali and Suvarnagiri. Pataliputra was the capital.
+- Megasthenes says that six committees of five members each looked after the capital.
+- Land tax (bhaga) was usually one-sixth of the crop. The state also ran mines and forests.
+- The *Arthashastra* describes spies, officers and punishments in detail. R. Shamasastry found its text in 1905.
+
+**Ashoka's edicts.** In most edicts he calls himself Devanampiya Piyadasi, "beloved of the gods". The Maski edict gives his own name.
+
+| Edict | What it tells |
+|---|---|
+| Major Rock Edict I | Limits the killing of animals |
+| Major Rock Edict II | Care of people and animals, wells and trees |
+| Major Rock Edict V | Appoints dhamma mahamattas, officers of dhamma |
+| Major Rock Edict XII | Respect for all sects |
+| Major Rock Edict XIII | The Kalinga war and Ashoka's sorrow |
+
+Dhamma was not a new religion. It was a way of good conduct: respect for elders, kindness to servants, and tolerance.
+
+**The Third Buddhist Council** met at Pataliputra in Ashoka's reign under Moggaliputta Tissa.
+
+**Art.** Mauryan pillars are cut from single blocks of Chunar sandstone and have a bright polish. The rock-cut Barabar caves in Bihar were given to the Ajivikas. The stupa at Sanchi was begun by Ashoka and made larger later. The rock elephant at Dhauli stands near the Kalinga battlefield.
+
+**A useful link.** The Junagadh inscription of Rudradaman (about 150 CE) says that the Sudarshana lake was built in Chandragupta's time by Pushyagupta. So a later king's inscription is a source for Mauryan history.
+
+**Why it declined.** Weak rulers after Ashoka, distant provinces that broke away, the cost of the army and officers, and attacks from the north-west.
 
 ## From the Mauryas to the Guptas
 
@@ -69,6 +129,42 @@ Muhammad Ghori's victory over Prithviraj Chauhan at the Second Battle of Tarain 
 
 **The Marathas.** Shivaji was crowned at Raigad in 1674; he governed with a council of eight ministers (ashtapradhan) and collected chauth and sardeshmukhi. Under the Peshwas the Marathas became the leading power of the 18th century until the Third Battle of Panipat (1761), when Ahmad Shah Abdali defeated them.
 
+**Battles in order.**
+
+| Year | Battle | Result |
+|---|---|---|
+| 1526 | Panipat I | Babur beat Ibrahim Lodi |
+| 1527 | Khanwa | Babur beat Rana Sanga |
+| 1528 | Chanderi | Babur beat Medini Rai |
+| 1529 | Ghaghara | Babur beat the Afghans |
+| 1539 | Chausa | Sher Shah beat Humayun |
+| 1540 | Kannauj (Bilgram) | Sher Shah beat Humayun |
+| 1556 | Panipat II | Akbar's army beat Hemu |
+| 1576 | Haldighati | Akbar's army fought Maharana Pratap |
+| 1658 | Samugarh | Aurangzeb beat Dara Shikoh |
+
+**Akbar's system.**
+
+- **Mansabdari:** every officer held a rank. *Zat* fixed his personal status and pay. *Sawar* fixed the number of horsemen he had to keep.
+- **Jagir:** most officers were paid by the right to collect the revenue of an area.
+- **Zabt and dahsala (1580):** Todar Mal's method took the average yield and prices of ten years. The state's share was one-third, to be paid in cash.
+- **Sulh-i kul**, "peace with all", was his policy towards every faith. Scholars of many religions met in the Ibadat Khana at Fatehpur Sikri.
+
+**Books and writers.**
+
+| Book | Writer |
+|---|---|
+| *Humayun Nama* | Gulbadan Begum, Babur's daughter |
+| *Akbarnama* and *Ain-i-Akbari* | Abul Fazl |
+| *Tuzuk-i-Jahangiri* | Jahangir |
+| *Padshahnama* | Abdul Hamid Lahori |
+
+**Art.** Painting was at its best under Jahangir; Ustad Mansur painted birds and animals. Building was at its best under Shah Jahan. Humayun's Tomb in Delhi was the first great garden tomb of the Mughals in India.
+
+**Where they are buried.** Babur in Kabul, Humayun in Delhi, Akbar at Sikandra, Jahangir near Lahore, Shah Jahan at Agra and Aurangzeb at Khuldabad.
+
+**The end.** After 1707 weak rulers, fights for the throne and the rise of new states broke the empire. Nadir Shah of Persia sacked Delhi in 1739, when Muhammad Shah was emperor, and took away the Peacock Throne.
+
 ## The Coming of the Europeans and British Rule
 
 The Portuguese came first: Vasco da Gama reached Calicut in 1498 and Goa became their base. The Dutch, English (East India Company, chartered in 1600) and French followed. The English won the Carnatic Wars against the French. In Bengal, **Robert Clive** defeated Siraj-ud-Daulah at the **Battle of Plassey (1757)**, and victory over the combined forces of Mir Qasim, the Nawab of Awadh and the Mughal emperor at the **Battle of Buxar (1764)** gave the Company the Diwani (revenue rights) of Bengal, Bihar and Odisha in 1765. The Company then defeated Mysore (Haidar Ali and Tipu Sultan, in four Anglo-Mysore wars ending in 1799), the Marathas and the Sikhs.
@@ -81,6 +177,36 @@ The Portuguese came first: Vasco da Gama reached Calicut in 1498 and Goa became 
 
 The revolt began with the sepoys at **Meerut on 10 May 1857** (Mangal Pandey had attacked officers at Barrackpore in March). The immediate cause was the rumour that cartridges of the new Enfield rifle were greased with cow and pig fat; deeper causes were annexations, heavy land revenue, the decline of old aristocracies and social interference. Leaders included Bahadur Shah Zafar (Delhi), Rani Lakshmibai (Jhansi), Nana Sahib and Tantia Tope (Kanpur), Begum Hazrat Mahal (Lucknow) and Kunwar Singh (Bihar). The revolt was suppressed by 1858. The Government of India Act 1858 ended Company rule and transferred power to the British Crown; the Governor-General became the Viceroy (Canning was the first).
 
+**Centres, leaders and the British officers who fought them.**
+
+| Centre | Leader | British officer |
+|---|---|---|
+| Delhi | Bahadur Shah Zafar, Bakht Khan | John Nicholson, Hudson |
+| Kanpur | Nana Sahib, Tantia Tope, Azimullah Khan | Wheeler, later Colin Campbell |
+| Lucknow | Begum Hazrat Mahal | Henry Lawrence, later Colin Campbell |
+| Jhansi | Rani Lakshmibai | Hugh Rose |
+| Bihar (Jagdishpur) | Kunwar Singh, Amar Singh | William Taylor, Vincent Eyre |
+| Bareilly | Khan Bahadur Khan | Colin Campbell |
+| Faizabad | Maulvi Ahmadullah Shah | – |
+
+**Causes in groups.**
+
+- **Political:** the Doctrine of Lapse took Satara, Jhansi and Nagpur. Awadh was taken in 1856 on the charge of misrule.
+- **Economic:** high land revenue, the ruin of weavers, and loss of land by old zamindars and taluqdars.
+- **Military:** low pay, no rise to high rank, and the order of 1856 that new soldiers must serve overseas.
+- **Social and religious:** fear that the British wished to change people's religion.
+
+**Why it failed.** There was no common plan or single leader. The south and much of Punjab stayed quiet. Several princes, among them the rulers of Gwalior and Hyderabad, helped the British. The British had better arms and used the telegraph.
+
+**What followed.**
+
+1. Company rule ended. A Secretary of State for India was appointed in London, with a council of 15 members.
+2. Queen Victoria's Proclamation was read by Canning at Allahabad on 1 November 1858. It promised to respect the princes and not to take more states.
+3. The share of British soldiers in the army was raised, and Indians were kept out of the artillery.
+4. Bahadur Shah was sent to Rangoon, where he died in 1862.
+
+**How writers have named it.** V. D. Savarkar called it the First War of Indian Independence. Many British writers called it a sepoy mutiny. S. N. Sen wrote the government's history of it for the centenary in 1957.
+
 ## The National Movement, 1885–1919
 
 **The Indian National Congress** was founded in December 1885 at Bombay; W. C. Bonnerjee presided and A. O. Hume helped found it. The **Moderates** (Dadabhai Naoroji, whose "drain theory" showed how wealth flowed to Britain; Gopal Krishna Gokhale; Pherozeshah Mehta) used petitions and constitutional methods. The **Extremists** (Bal Gangadhar Tilak, who declared "Swaraj is my birthright"; Lala Lajpat Rai; Bipin Chandra Pal: "Lal, Bal, Pal") demanded self-rule through mass action.
@@ -88,6 +214,35 @@ The revolt began with the sepoys at **Meerut on 10 May 1857** (Mangal Pandey had
 **Partition of Bengal (1905).** Lord Curzon divided Bengal, officially for administration but in effect to divide Hindus and Muslims. The **Swadeshi movement** that followed boycotted British goods and promoted Indian industry and education. The Muslim League was founded at Dhaka in 1906. The Congress split at Surat in 1907. The Morley–Minto Reforms (1909) introduced separate electorates for Muslims. The partition was annulled in 1911 and the capital moved from Calcutta to Delhi.
 
 **The war years.** Annie Besant and Tilak started Home Rule Leagues in 1916; the same year the Congress and the Muslim League signed the Lucknow Pact. The Ghadar Party, formed in America, planned revolt from abroad.
+
+**Sessions of the Congress worth learning.**
+
+| Year | Place | President | Why it matters |
+|---|---|---|---|
+| 1885 | Bombay | W. C. Bonnerjee | First session, 72 delegates |
+| 1886 | Calcutta | Dadabhai Naoroji | – |
+| 1887 | Madras | Badruddin Tyabji | First Muslim president |
+| 1888 | Allahabad | George Yule | First English president |
+| 1906 | Calcutta | Dadabhai Naoroji | The word "Swaraj" used as the aim |
+| 1907 | Surat | Rash Behari Ghosh | Split |
+| 1916 | Lucknow | A. C. Majumdar | Moderates and Extremists join again |
+| 1917 | Calcutta | Annie Besant | First woman president |
+
+**Newspapers.** *Kesari* (Marathi) and *Mahratta* (English) by Tilak; *Bengalee* by Surendranath Banerjea; *New India* and *Commonweal* by Annie Besant; *Amrita Bazar Patrika* by the Ghosh brothers.
+
+**Revolutionaries.**
+
+- The Anushilan Samiti worked in Bengal from 1902.
+- V. D. Savarkar set up Abhinav Bharat in 1904.
+- Shyamji Krishna Varma opened India House in London in 1905.
+- Khudiram Bose and Prafulla Chaki threw a bomb at Muzaffarpur in 1908.
+- The Ghadar Party was formed in 1913 on the west coast of America by Sohan Singh Bhakna, Lala Har Dayal and others.
+
+**1905 to 1919 in order.** Partition of Bengal (1905) → Muslim League (1906) → Surat split (1907) → Morley–Minto Reforms (1909) → partition ended (1911) → First World War (1914) → Home Rule Leagues and Lucknow Pact (1916) → Champaran and the Montagu declaration (1917) → Rowlatt Act, Jallianwala Bagh and the Government of India Act (1919).
+
+**Drain of wealth.** Naoroji set this out in *Poverty and Un-British Rule in India*. R. C. Dutt wrote *The Economic History of India*. Both showed that India's money left the country with no return.
+
+**How to tell a Moderate from an Extremist in a question.** Prayer, petition and trust in British justice point to a Moderate. Boycott, swadeshi, national schools and passive resistance point to an Extremist.
 
 ## The Gandhian Era, 1915–1947
 

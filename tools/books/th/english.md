@@ -19,6 +19,40 @@ Every word in a sentence does one of eight jobs.
 
 The same word can change its part of speech with its use: "a fast train" (adjective), "he runs fast" (adverb), "a week-long fast" (noun), "they fast on Mondays" (verb). Error questions often hinge on a word being used as the wrong part of speech, as in "she sings good" (an adjective where the adverb "well" is needed).
 
+**Kinds within each part.**
+
+| Part | Kinds with examples |
+|---|---|
+| Noun | proper (Delhi), common (city), collective (team), material (gold), abstract (courage) |
+| Pronoun | personal (she), reflexive (herself), relative (who), demonstrative (this), indefinite (someone) |
+| Adjective | quality (brave), quantity (some), number (three), demonstrative (those boys) |
+| Adverb | manner (slowly), time (soon), place (here), degree (very), frequency (often) |
+| Conjunction | joining equals (and, but, or), joining unequals (because, although, if), pairs (either ... or) |
+
+**Endings that help.** Nouns often end in -tion, -ness, -ment or -ity. Adjectives often end in -ful, -less, -ous, -able or -ive. Most adverbs end in -ly, but friendly, lovely, lonely and costly are adjectives. Say "in a friendly way", not "friendlily".
+
+**Same word, different job.**
+
+- *After* he left, we slept. (conjunction)
+- We met *after* lunch. (preposition)
+- They lived happily ever *after*. (adverb)
+- I like *that* pen. (adjective)
+- I like *that*. (pronoun)
+- I know *that* he is honest. (conjunction)
+
+To find the job of a word, ask what it does in that sentence. A preposition has a noun or pronoun after it. A conjunction has a clause with its own verb after it.
+
+**Mistakes that papers use.**
+
+1. *He is a fast bowler. He bowls fast.* "Fastly" is not a word.
+2. *She worked hard* means with effort. *She hardly worked* means almost not at all.
+3. *The soup tastes good*, not "well". After look, feel, taste, smell and seem, use an adjective.
+4. *These news are true* is wrong. News takes a singular verb: *This news is true.*
+5. *I, you and he* is not the usual polite order. Write *you, he and I* for good things.
+6. Use *few* with things you can count and *little* with things you cannot: few books, little water.
+
+**Quick test.** In "The very old man walked slowly across the road", name each word. *The* is an article (counted with adjectives), *very* an adverb, *old* an adjective, *man* a noun, *walked* a verb, *slowly* an adverb, *across* a preposition, and *road* a noun.
+
 ## Nouns and Their Number
 
 **Kinds of noun.** Proper nouns name particular persons or places (Gandhi, Kerala) and take capital letters. Common nouns name any member of a class (boy, city). Collective nouns name a group as one unit (team, jury, flock, committee). Material nouns name substances (gold, milk, wood). Abstract nouns name qualities or states (kindness, childhood, freedom).

@@ -84,6 +84,30 @@ Simplification tests whether you apply operations in the right order. The rule i
 
 **Surds** are irrational roots such as √2 and ∛5. They follow √a × √b = √(ab) and √a/√b = √(a/b), but √a + √b is not √(a + b). To remove a surd from a denominator, multiply above and below by its conjugate: 1/(√5 + 2) becomes (√5 − 2)/(5 − 4) = √5 − 2. To compare surds, raise them to a common power; to compare ∛4 and √3, raise both to the sixth power: 16 against 27.
 
+**Fractional and negative powers.** The lower number of the power is the root and the upper number is the power. Take the root first, because it keeps the numbers small.
+
+- 8^(2/3) = (∛8)² = 2² = 4
+- 81^(−3/4) = 1 ÷ (⁴√81)³ = 1 ÷ 27
+- (0.04)^(1/2) = 0.2
+
+**Equations.** Bring both sides to one base. In 3^x = 9^(x − 1), the right side is 3^(2x − 2). So x = 2x − 2 and x = 2.
+
+**Comparing large powers.** Make the powers equal. To compare 2^40 and 3^30, take out the common factor 10: (2⁴)^10 = 16^10 and (3³)^10 = 27^10. Since 27 is greater than 16, 3^30 is greater.
+
+**Adding surds.** Only like surds can be added, so simplify first. √12 + √27 − √3 = 2√3 + 3√3 − √3 = 4√3.
+
+**Square root of a surd.** For √(7 + 4√3), write 4√3 as 2 × 2 × √3. Look for two numbers whose squares add up to 7 and whose product is 2√3. They are 2 and √3, because 4 + 3 = 7. So the root is 2 + √3.
+
+**Conjugate pairs.** If x = 3 + 2√2, then 1/x = 3 − 2√2, because (3 + 2√2)(3 − 2√2) = 9 − 8 = 1. So x + 1/x = 6 and x² + 1/x² = 6² − 2 = 34. Examiners use this pattern often. Check first if the product of the pair is 1.
+
+**Roots that never end.** Let x = √(6 + √(6 + √(6 + …))). Then x² = 6 + x, so x² − x − 6 = 0 and x = 3. For the product form √(6√(6√(6…))), the answer is simply 6.
+
+**Common slips.**
+
+- (a + b)² is not a² + b². In the same way √(9 + 16) is 5 and not 7.
+- 2³ × 3³ is 6³, but 2³ × 2⁴ is 2⁷, not 4⁷.
+- a⁰ is 1 and not 0, for any a that is not zero.
+
 ## Percentage
 
 A percentage is a fraction with denominator 100: x% of y is xy/100. Percentages turn every comparison into a common scale, which is why they appear in nearly every arithmetic topic — profit, interest, population, marks and elections.
@@ -139,6 +163,32 @@ A ratio a : b compares two quantities of the same kind; it does not change when 
 
 In a business partnership, profit is shared in the ratio of each partner's capital multiplied by the time for which it was invested. If A invests ₹30,000 for 12 months and B joins after 4 months with ₹40,000, their shares are 30,000 × 12 : 40,000 × 8 = 9 : 8; a profit of ₹34,000 gives A ₹18,000. When one partner is also a working partner, a stated percentage of the profit is first paid to him for managing, and only the rest is shared in the capital ratio.
 
+**When capital changes during the year.** Add up capital × months for each part of the year. A puts in ₹20,000 for the full year. B puts in ₹30,000 and takes out ₹10,000 after 6 months.
+
+- A: 20 × 12 = 240
+- B: 30 × 6 + 20 × 6 = 300
+
+The ratio is 240 : 300 = 4 : 5. If the profit is ₹27,000, A gets ₹12,000 and B gets ₹15,000. (Work in thousands to keep the sums short.)
+
+**Finding the time.** A puts in ₹24,000 for 12 months. B joins later with ₹36,000. At the end of the year they share the profit equally. When did B join? For equal shares, 24 × 12 = 36 × t, so t = 8 months. B joined after 4 months.
+
+**A working partner.** A and B put in ₹40,000 and ₹60,000. A manages the shop and first takes 10% of the profit for this. The profit is ₹50,000.
+
+1. A's pay for managing: ₹5,000.
+2. Left to share: ₹45,000 in the ratio 2 : 3.
+3. A gets 5,000 + 18,000 = ₹23,000 and B gets ₹27,000.
+
+**Three partners.** If the capitals are in the ratio 2 : 3 : 5 and the times in the ratio 6 : 4 : 3, the profits are in the ratio 12 : 12 : 15 = 4 : 4 : 5.
+
+**Working backwards.** Profit ratio ÷ time ratio gives the capital ratio. If profits are 5 : 6 and the times are 10 months and 8 months, the capitals are 5/10 : 6/8 = 1/2 : 3/4 = 2 : 3.
+
+**Read these words with care.**
+
+- "After 4 months" means the money works for 8 months of the year. "For 4 months" means it works for 4.
+- If part of the profit is given to charity or kept in the business, take it away first.
+- Interest on capital, if the question gives it, is also paid before the profit is shared.
+- A loss is shared in the same ratio as a profit.
+
 ## Average
 
 The average (arithmetic mean) of a set of values is their sum divided by their number. The average does not have to be one of the values, and it always lies between the smallest and the largest.
@@ -156,6 +206,24 @@ The average (arithmetic mean) of a set of values is their sum divided by their n
 ## Problems on Ages
 
 Age problems are linear equations about the present, the past and the future. Choose one unknown (usually the present age of the younger person), write every other age in terms of it, and remember that everyone ages by the same number of years. If a father is three times his son's age and in ten years will be twice the son's age, then 3x + 10 = 2(x + 10), so the son is 10 and the father 30. Ratio forms work the same way: ages in the ratio 4 : 5 that become 5 : 6 after six years satisfy (4x + 6)/(5x + 6) = 5/6, so x = 6 and the ages are 24 and 30. The difference between two people's ages never changes, which is often the quickest key.
+
+**The ratio short cut.** The difference between two ages never changes. The ages of Ria and Tom are in the ratio 3 : 5. After 10 years the ratio will be 5 : 7. The difference is 2 parts in both ratios, so the parts are of the same size. The first number has grown by 2 parts in 10 years, so 1 part is 5 years. Ria is 15 and Tom is 25. Check: 25 : 35 = 5 : 7.
+
+If the differences are not the same number of parts, multiply the ratios until they are. For 4 : 3 now and 6 : 5 later the difference is 1 part in both, so no change is needed. For 7 : 3 and 2 : 1, multiply the second by 4 to get 8 : 4.
+
+**Past and present.** A mother and daughter are together 50 years old. Five years ago the mother was seven times as old as the daughter. Let the daughter be d. Then 45 − d = 7(d − 5), so 80 = 8d and d = 10. The mother is 40.
+
+**Ages and averages.** A couple married 5 years ago, when their average age was 23. Now the average age of the couple and their child is 20.
+
+- The couple's total was 46 and is now 46 + 10 = 56.
+- The total of three people is now 60.
+- The child is 60 − 56 = 4 years old.
+
+**"As much younger as older."** If A is as much younger than B as he is older than C, then A's age is midway between the two. When B and C are together 48, A is 24.
+
+**Setting up the equation.** Mark three columns: past, now and future. Write the age of each person in each column before making the equation. The usual slip is to add the years to one person only, or to add them to the total only once. For three people, the total rises by 3 each year.
+
+**Test the options.** Many of these questions can be solved by trying the four answers. The right one must give whole numbers in every column.
 
 ## Mixture and Alligation
 
@@ -182,3 +250,23 @@ Age problems are linear equations about the present, the past and the future. Ch
 ## Pipes and Cisterns
 
 Pipes and cisterns are time and work with a sign: a pipe that fills does positive work and a pipe or leak that empties does negative work. With the tank as 60 units, a pipe filling in 20 minutes adds 3 units a minute, one filling in 30 minutes adds 2, and a leak emptying in 60 minutes removes 1; with all three open the tank gains 4 units a minute and fills in 15 minutes. If a tap that normally fills a tank in 6 hours takes 8 hours because of a leak, the tank is 24 units, the tap adds 4 an hour and the tap with the leak adds 3, so the leak removes 1 unit an hour and alone would empty the tank in 24 hours.
+
+**Turn by turn.** Pipe A fills a tank in 10 hours and pipe B in 15 hours. They are opened for one hour each in turn, A first. Take the tank as 30 units. A adds 3 and B adds 2, so every 2 hours add 5 units. The tank needs 30 ÷ 5 = 6 rounds, which is 12 hours. If the last round is not full, see which pipe has its turn and work out only the part that is left.
+
+**One pipe is closed early.** A fills a tank in 12 minutes and B in 15 minutes. Both are opened and A is closed after 4 minutes. Take the tank as 60 units. A adds 5 and B adds 4 a minute.
+
+- In 4 minutes: 9 × 4 = 36 units.
+- Left: 24 units, filled by B alone in 24 ÷ 4 = 6 minutes.
+- Total time: 10 minutes.
+
+**Finding the size of the tank.** A leak empties a full tank in 10 hours. A tap that lets in 4 litres a minute is opened, and now the tank empties in 15 hours. The tap's work in an hour is 1/10 − 1/15 = 1/30 of the tank. So the tap alone fills the tank in 30 hours. The tank holds 30 × 60 × 4 = 7,200 litres.
+
+**Pipes of different width.** Water let in depends on the area of the opening, so it goes with the square of the diameter. A pipe with twice the diameter fills the tank in a quarter of the time.
+
+**Checks that save marks.**
+
+- If the emptying pipe is faster than the filling pipe, an empty tank never fills. A full tank empties.
+- "Half full" or "one third full" at the start means only the rest must be filled.
+- Two filling pipes together always take less time than the faster one alone. If your answer is larger, a sign is wrong.
+- The time with a leak is always longer than the time without it.
+

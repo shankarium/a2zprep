@@ -1,0 +1,20 @@
+# Note sections made fuller on 31 December 2026. They stay in full on their chapter page (no page of their own), whatever their length.
+IN_CHAPTER = {
+    'bank-english': ['Reading Comprehension for Bank Exams', 'Cloze Test and Fillers', 'Error Spotting and Phrase Replacement', 'Para Jumbles and Sentence Rearrangement', 'Vocabulary: Word Usage, Word Swap and Column Matching'],
+    'banking-awareness-system-rbi': ['Payment Systems and Digital Banking'],
+    'bank-quant-data-interpretation': ['Simplification and Approximation: Bank Speed Methods', 'Number Series: Missing and Wrong Number', 'Quadratic Equations and Quantity Comparison', 'Data Interpretation: Tables and Bar Graphs', 'Arithmetic Data Interpretation and Bank-Level Word Problems'],
+    'bank-reasoning-puzzles': ['Circular, Square and Rectangular Seating', 'Floor and Flat Puzzles'],
+    'bank-reasoning-other-types': ['Inequality: Direct and Coded', 'Syllogism: Venn Method, "Only a Few" and Possibilities', 'Coding–Decoding: New Pattern', 'Blood Relations: Direct and Coded'],
+    'ctet-child-development': ["Vygotsky's Socio-cultural Theory", "Kohlberg's Theory of Moral Development"],
+    'current-affairs': ['A Monthly Routine'],
+    'economy': ['Government Finance and Taxes'],
+    'english-language': ['Parts of Speech'],
+    'static-gk': ['Games and Sports', 'Awards and Honours'],
+    'geography': ['Population and Society (Census Facts)'],
+    'history': ['The Vedic Age', 'The Mauryan Empire', 'The Mughal Empire', 'The Revolt of 1857', 'The National Movement, 1885–1919'],
+    'mathematics': ['Surds and Indices', 'Partnership', 'Problems on Ages', 'Pipes and Cisterns', 'Boats and Streams', 'Mensuration: Solids', 'Trigonometry', 'Elementary Statistics', 'Data Interpretation'],
+    'polity': ['The Preamble', 'Directive Principles and Fundamental Duties', 'Local Government'],
+    'reasoning': ['The Alphabet: Positions and Pairs', 'Analogy', 'Classification (Odd One Out)', 'Mathematical Operations', 'Blood Relations', 'Direction Sense', 'Puzzles', 'Syllogism', 'Venn Diagrams (Relationships Between Classes)', 'Statement and Conclusion, Assumption and Course of Action', 'Decision Making', 'Clock'],
+    'general-science': ['Everyday Chemistry and the Environment', 'The Cell', 'Health, Disease and Nutrition', 'Ecology and Environment (Life Science)', 'Scientists and Discoveries'],
+    'upsc-csat-paper-2': ['Reading Comprehension for CSAT', 'Interpersonal and Communication Skills', 'Decision Making and Problem Solving', 'Data Interpretation and Data Sufficiency'],
+}

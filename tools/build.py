@@ -2858,8 +2858,13 @@ WEB_COVER.update(PSU.WEB_COVER)
 WEB_COVER.update(PS2.WEB_COVER)
 
 
+from fuller_notes import IN_CHAPTER as _IN_CHAPTER
+
+
 def _short_sec(x):
     """A note section too short to stand as its own page (under 300 words): it is shown in full on its chapter page."""
+    if x['title'] in _IN_CHAPTER.get(x['url'].split('/')[2], ()):
+        return True  # made fuller, but kept on its chapter page (tools/fuller_notes.py)
     return len(re.sub(r'<[^>]+>', ' ', x['html']).split()) < 300
 
 

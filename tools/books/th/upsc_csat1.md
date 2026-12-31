@@ -30,12 +30,73 @@ Paper II (CSAT) has **80 questions for 200 marks in two hours**, with one-third 
 - **Traps:** extreme words (**always, never, only, all, must**) are usually wrong; options that repeat passage words but change the meaning; options that are true in the real world but not stated or implied in the passage.
 - **Method:** read the question stem first for short passages; for long passages, read the passage once actively, noting the author's view and the "but", "however", "therefore" turns. Eliminate options rather than look for a perfect one.
 
+**A passage to work on.**
+
+*Cities often answer traffic jams by building wider roads. For a year or two the jams ease. Then more people choose to drive, because driving has become easier, and the road fills up again. A bus lane, by contrast, moves more people as it gets busier. The question for a city is not how many vehicles pass a point in an hour, but how many people do.*
+
+**Main idea.** "A city should judge its roads by the people moved, not the vehicles." Reject "Wider roads are useless", which is stronger than the passage. Reject "Bus lanes are used in many cities", which is not stated.
+
+**Inference.** "Making driving easier can increase the number of drivers." This follows from the third sentence.
+
+**Assumption.** The writer takes for granted that "moving more people is the purpose of a city road". Use the "not" test. If moving people is not the purpose, the last sentence loses its force. So this is an assumption.
+
+**Not an assumption.** "All drivers would like to use a bus." The argument stands without it.
+
+**Corollary.** "A full bus lane may serve a city better than a full car lane." It goes a small step beyond the text and follows directly from it.
+
+**Which sentence decides what?**
+
+| Question asks | Look at |
+|---|---|
+| Main idea, message | The last sentence and any sentence after "but" or "however" |
+| Inference | Two sentences that must be joined |
+| Assumption | The gap between the reason and the conclusion |
+| Tone | Adjectives and adverbs |
+
+**Statement questions.** UPSC often gives two assumptions and asks which are valid. Treat each one alone, as a true or false question. Do not let the first one colour the second.
+
+**How much time.** CSAT is qualifying, at 33%, but a wrong answer costs one-third of the marks. Choose short passages with clear ideas first. Leave passages where two options still look equal after a second reading. About 27 questions come from reading in many years, so this part can decide the result.
+
 ## Interpersonal and Communication Skills
 
 - **Communication process:** sender → message → channel → receiver → feedback; barriers: semantic (language), psychological (emotions, prejudice), physical (noise), organisational (hierarchy), cultural.
 - **Effective communication:** clarity, conciseness, active listening, empathy, appropriate tone, non-verbal cues (body language, eye contact), feedback.
 - **Interpersonal skills:** teamwork, conflict resolution (collaborate before compete; address the problem, not the person), negotiation (win–win), emotional intelligence (self-awareness, self-regulation, motivation, empathy, social skill: Daniel Goleman), assertiveness (neither passive nor aggressive).
 - **In questions:** prefer options that are respectful, involve dialogue, follow rules while showing empathy, and solve the problem at the right level. Avoid options that ignore the issue, escalate unnecessarily or humiliate someone.
+
+**A case to work on.** You are in charge of a small office. A member of the public shouts at a clerk because a certificate is late. The clerk shouts back. What do you do first?
+
+1. Tell the visitor to come another day.
+2. Scold the clerk before everyone.
+3. Take the visitor aside, listen, find out why the certificate is late and tell them a date.
+4. Call the police.
+
+The best answer is 3. It lowers the heat, deals with the real need and keeps the clerk's dignity. You can speak to the clerk later and in private. Option 1 avoids the issue, 2 shames a person in public, and 4 is out of proportion.
+
+**Three ways to reply.** A colleague asks you to do their work again.
+
+| Way | What you say |
+|---|---|
+| Passive | "All right, I will do it," though you cannot |
+| Aggressive | "You are lazy. Never ask me again." |
+| Assertive | "I can't take it today. I can show you how to finish it." |
+
+The assertive reply respects both people. It is usually the best option in a test.
+
+**Listening.** An active listener looks at the speaker, does not cut in, and repeats the main point: "So you applied on the 3rd and have had no reply?" This shows respect and catches mistakes early.
+
+**Directions of communication in an office.** Downward (officer to staff), upward (staff to officer), horizontal (between equals) and diagonal (across departments and levels). The informal kind is called the grapevine. It is quick, but not reliable.
+
+**Barriers and cures.**
+
+| Barrier | Cure |
+|---|---|
+| Hard words | Plain language and examples |
+| Noise, poor line | Write it down, or meet |
+| Fear of the senior | Ask for views and thank people for them |
+| Too much information | Give only what is needed now |
+
+**Words of feedback.** Speak about the act and not the person. "The report has three wrong totals" helps. "You are careless" does not. Give one good point, one thing to change and one next step.
 
 ## Logical Reasoning and Analytical Ability
 
@@ -54,6 +115,30 @@ Paper II (CSAT) has **80 questions for 200 marks in two hours**, with one-third 
 - **Principles for choosing an answer:** follow the law and rules; act in the public interest; protect the vulnerable; be fair and transparent; act promptly within your authority; consult and escalate when beyond your authority; avoid both inaction and over-reaction.
 - **Problem-solving steps:** define the problem, gather facts, generate options, evaluate (feasibility, cost, side effects, fairness), decide, implement, review.
 - **Typical wrong options:** passing the buck, ignoring the issue, acting illegally for a good cause, harsh punishment without inquiry, personal favouritism.
+
+**A case to work on.** You are the officer in charge of relief after a flood. Food packets for 500 families have reached you, but 700 families are waiting. A local leader wants packets for his own supporters first. Trucks with more food will come in 12 hours. What should you do?
+
+- **A.** Give the packets on a first come, first served basis.
+- **B.** Give them to the leader to share out.
+- **C.** Hold them back till the trucks come, so that all are treated alike.
+- **D.** Serve first the families with small children, the old and the sick, tell the rest when food will come, and refuse the leader's request politely.
+
+**D is best.** It is fair, protects the weak, uses what is in hand and tells people the truth. A looks equal, but strong people reach the front first. C leaves food unused while people are hungry. B gives public goods to a private person and is the worst.
+
+**How to rank options.** In the older UPSC pattern more than one option could earn marks. Ask four questions of each:
+
+1. Is it lawful and within my powers?
+2. Does it deal with the cause and not only the sign?
+3. Is it fair to those who are not present?
+4. Can it be done now with what I have?
+
+The option with four "yes" answers comes first.
+
+**Finding the real problem.** Few children come to a school in July. The first idea may be "careless parents". Ask why, and ask again. They are absent since the path is under water. It is under water since the drain is blocked. Clearing the drain helps more than sending notices to parents. This is called the "five whys" method.
+
+**When values pull in two directions.** Rules and kindness may seem to differ. An old man has no proof of address and needs his pension. Breaking the rule is wrong, and sending him away is unkind. The third way is to help him to get the proof the same day, or to use another document that the rules allow.
+
+**Words that mark a weak option.** "Ignore", "wait and see", "transfer at once", "without telling anyone" and "as he is my friend".
 
 ## General Mental Ability
 
@@ -86,3 +171,30 @@ Paper II (CSAT) has **80 questions for 200 marks in two hours**, with one-third 
 - **Methods:** read the units and headings first; approximate before calculating; compare ratios without computing them exactly; growth rate = (new − old) ÷ old × 100; share = part ÷ total × 100.
 - **Data sufficiency:** decide whether statement I alone, II alone, both together, or neither is enough to answer. Do not solve fully; only check whether a unique answer is possible. A statement that gives a range or two possible values is not sufficient.
 - **Common pitfalls:** confusing percentage points with percentage change; reading cumulative data as annual; ignoring "approximately" in options.
+
+**Data sufficiency: four solved questions.**
+
+1. *Is the whole number x even?* I: 3x is even. II: x + 2 is more than 5.
+   I alone is enough, because 3 is odd and so x must be even. II is not. **I alone.**
+2. *What is the price of one pen?* I: 3 pens and 2 books cost ₹130. II: A book costs ₹20 more than a pen.
+   Each alone leaves many answers. Together 3p + 2(p + 20) = 130, so p = ₹18. **Both together.**
+3. *What is the value of y?* I: y² = 49. II: y is less than 0.
+   I gives 7 or −7. II alone gives many values. Together y = −7. **Both together.**
+4. *Who is taller, Ram or Shyam?* I: Ram is taller than Mohan. II: Mohan is shorter than Shyam.
+   Both are taller than Mohan, but we cannot compare them. **Not enough even together.**
+
+You need not find the final number. In question 2 it is enough to see that there are two different equations for two unknowns.
+
+**Watch for hidden facts.** "x is a whole number", "a two-digit number" and "ages of living people" are facts too. They can turn a doubtful statement into a sufficient one.
+
+**A small set of data.** The rainfall in a district in four years was 80, 100, 90 and 120 cm.
+
+- Rise from the first to the second year: 20 ÷ 80 = 25%.
+- Average: 390 ÷ 4 = 97.5 cm.
+- Years above the average: the second and the fourth.
+- The last year is what per cent of the first? 120 ÷ 80 = 150%. It is 50% more. These are two different questions.
+
+**Reading a graph with two scales.** Some graphs show rain on the left side and crop on the right side. Match each line with its own scale before you read. A point where two lines cross has no special meaning if the scales differ.
+
+**Do not go beyond the data.** If a table shows that sales rose after an advertisement, it does not prove that the advertisement was the cause. CSAT options often tempt you to say so.
+

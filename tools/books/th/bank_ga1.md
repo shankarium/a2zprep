@@ -75,6 +75,35 @@ General, Economy and Banking Awareness is a mains section (35 to 50 questions) i
 - **Digital banking units** (2022) in districts; **Account Aggregator** framework (consent-based sharing of financial data; NBFC-AA licences); **Unified Lending Interface** (RBI, 2024) for credit to small borrowers.
 - **Regulatory sandbox** for fintech; **payment aggregators** and **prepaid payment instruments** (wallets) licensed by the RBI.
 
+**Four ways to send money, side by side.**
+
+| Point | NEFT | RTGS | IMPS | UPI |
+|---|---|---|---|---|
+| Run by | RBI | RBI | NPCI | NPCI |
+| Least amount | None | ₹2 lakh | None | None |
+| Usual upper limit | Set by the bank | Set by the bank | ₹5 lakh | ₹1 lakh a day (more for some payments) |
+| Settlement | In half-hourly batches | One by one, at once | At once | At once |
+| Hours | 24×7 since December 2019 | 24×7 since December 2020 | 24×7 | 24×7 |
+
+RTGS means Real Time Gross Settlement. "Gross" means that each payment is settled singly. NEFT settles many payments together on a net basis in batches.
+
+**Codes.**
+
+- **IFSC:** 11 characters. The first four are letters for the bank, the fifth is 0, and the last six show the branch.
+- **MICR:** 9 digits on a cheque. The first three show the city, the next three the bank and the last three the branch.
+- **SWIFT/BIC:** 8 or 11 characters, for payments between countries.
+- **UPI ID:** a name such as name@bank, so that the account number need not be shared. The UPI PIN is needed to send money and never to receive it.
+
+**Cheques.** The Cheque Truncation System (CTS) sends an image of the cheque in place of the paper. Under Positive Pay, the customer confirms the main details of a cheque of ₹50,000 or more before it is paid. A cheque is valid for three months from its date. A cheque that is returned for lack of money can bring a case under Section 138 of the Negotiable Instruments Act, 1881.
+
+**e₹ and UPI are different.** UPI moves money that lies in a bank account. The e₹ is money itself, issued by the RBI in digital form, and is kept in a digital wallet like cash.
+
+**Safety and complaints.**
+
+1. Two-factor checks use two of these: something you know (PIN), something you have (phone) and something you are (fingerprint).
+2. If money is lost through a fraud in which the customer had no fault, and it is reported within three working days, the customer bears no loss under the RBI’s 2017 rules on customer liability. Report at once and check the present rule with the bank.
+3. A complaint that the bank does not settle within 30 days can go to the RBI Ombudsman, free of cost. The national number for cyber fraud is 1930.
+
 !!! note "Asked in past papers"
     Questions ask which organisation runs a payment product, CBDC pilots, UPI features launched recently, and the regulator of payment systems (RBI under the Payment and Settlement Systems Act, 2007).
 

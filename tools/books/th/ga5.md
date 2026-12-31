@@ -69,3 +69,42 @@ India's rivers fall into two groups. **Himalayan rivers** are perennial, fed by 
 ## Population and Society (Census Facts)
 
 Census data are collected every ten years by the Registrar General and Census Commissioner of India; the latest full census was held in 2011 (the next was delayed). According to the 2011 Census, Uttar Pradesh had the largest population, Bihar the highest population density, Kerala the highest literacy rate and the highest sex ratio among states, and India's overall sex ratio was 943 females per 1,000 males. Hindi is the most widely spoken language. These figures stay in exam papers until new census data are published.
+
+**India in the 2011 Census (final figures, rounded).**
+
+| Point | Figure |
+|---|---|
+| Total population | About 121 crore |
+| Growth from 2001 to 2011 | 17.7% |
+| Density | 382 people per sq km |
+| Sex ratio | 943 females per 1,000 males |
+| Child sex ratio (0–6 years) | 919 |
+| Literacy | About 73% (men about 81%, women about 65%) |
+| Share living in towns | About 31% |
+| Scheduled Castes | 16.6% |
+| Scheduled Tribes | 8.6% |
+
+Some books print the provisional figures of 2011, such as 74.04% for literacy. Choose the option nearest to either.
+
+**States at the top and at the bottom.**
+
+| Point | Highest | Lowest |
+|---|---|---|
+| Population | Uttar Pradesh | Sikkim |
+| Density | Bihar | Arunachal Pradesh |
+| Literacy | Kerala | Bihar |
+| Sex ratio | Kerala (1,084) | Haryana (879) |
+
+**A short history.** The first count of people in India was made in 1872, under Lord Mayo, but not on one date everywhere. The first count taken at the same time across the country was in 1881, under Lord Ripon. Since then it has been held every ten years up to 2011. The year 1921 is called the "year of the great divide", because the population fell between 1911 and 1921 and has grown in every decade after it.
+
+**The next Census.** The count due in 2021 was put off. For Census 2027 the listing of houses began in April 2026, and the counting of people is planned for February 2027. It is the first Census to be done on digital devices and will also record caste.
+
+**Words to know.**
+
+- **Birth rate:** live births in a year for every 1,000 people.
+- **Infant mortality rate:** deaths under one year of age for every 1,000 live births.
+- **Total fertility rate:** the average number of children born to a woman. A rate of 2.1 keeps the population steady over time.
+- **Demographic dividend:** the gain to the economy when the share of working-age people is large.
+
+World Population Day is 11 July.
+

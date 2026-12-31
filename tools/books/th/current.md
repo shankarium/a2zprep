@@ -23,6 +23,36 @@ Current events of national and international importance supply the largest singl
 - Concentrate on the six to eight months before the exam; railway papers rarely go further back.
 - Link every new fact to its static anchor in this book. A question on a new RBI Governor can also ask when the RBI was founded; a question on a new satellite can ask about Sriharikota.
 
+**What one good entry looks like.** Suppose a new RBI Governor is named. Do not write a paragraph. Write four short lines:
+
+1. **Fact:** the name, the post and the date.
+2. **Before:** the person who held the post earlier.
+3. **Static link:** the RBI began work on 1 April 1935, was nationalised on 1 January 1949, and has its head office in Mumbai.
+4. **Possible question:** "Who appoints the Governor?" The central government does.
+
+One entry like this can answer three or four questions.
+
+**A week that works.**
+
+| Day | Task | Time |
+|---|---|---|
+| Monday to Friday | Read the day's news and write 3 to 5 entries | 25 minutes |
+| Saturday | Take a quiz on the week and mark what you missed | 20 minutes |
+| Sunday | Read again all the entries of this month | 30 minutes |
+
+**What to give more time to.** In most papers the largest share goes to appointments, awards, sports, government schemes, national and international events, and science and defence. Give less time to party politics, crime and film news, which are seldom asked.
+
+**How different exams ask.**
+
+- **SSC and Railway:** one fact, one line. Who, where, which state, how many medals.
+- **Bank exams:** banking and economy news, RBI rates, numbers in schemes, and tie-ups between banks and companies.
+- **UPSC and state PSC:** the idea behind the news. A report on a wetland leads to a question on the Ramsar Convention.
+- **State exams:** add one page a month for the news of your own state.
+
+**Three passes before the exam.** Read all monthly pages once in the last 30 days. In the last 10 days read only what you marked as weak. In the last 2 days read lists alone: awards, books, sports winners and new posts.
+
+**Check the date.** A fact can change after you wrote it. If two sources differ, use the official release. Put a line through the old entry and write the new one beside it, so that you also remember who held the post before.
+
 ## Current Affairs Digest: December 2026
 
 Facts checked against official releases and news reports as of 28 December 2026. This section grows through the month.

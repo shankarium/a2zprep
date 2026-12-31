@@ -41,6 +41,32 @@ Puzzles and seating arrangements carry 18 to 25 of the 35 reasoning questions in
 - **Shortcut for "second to the left of the person who…":** convert every clue into a chain of seat numbers relative to one fixed person (place the first definite person at seat 1).
 - **Variables:** often each person also has a colour, profession or age. Keep a column next to the circle diagram.
 
+**A solved circle.** Six friends A, B, C, D, E and F sit round a table facing the centre.
+
+- A sits opposite D.
+- B is second to the right of A.
+- C is just to the left of A.
+- E is not next to D.
+
+Number the seats 1 to 6 clockwise. When people face the centre, left is clockwise and right is anticlockwise.
+
+1. Put A in seat 1. D is opposite, in seat 4.
+2. Second to the right is two seats anticlockwise: seat 5. B is there.
+3. Just to the left is one seat clockwise: seat 2. C is there.
+4. Seats 3 and 6 are left for E and F. Seat 3 is next to D, so E is in seat 6 and F in seat 3.
+
+Clockwise the order is A, C, F, D, B, E. So C is opposite B, and A sits between C and E.
+
+**If all faced outside**, left and right would change. B would be in seat 3 and C in seat 6.
+
+**Questions with both directions.** Put a small arrow beside each person as soon as the direction is known. "X and Y face opposite directions" is a clue in itself. "Immediate neighbours of M face the same direction as each other" tells you about two people at once.
+
+**Square table with eight people.** Four sit at the corners and four at the middle of the sides. Number the seats 1 to 8 clockwise, with the corners as 1, 3, 5 and 7. The person opposite is always four seats away. A corner person's neighbours are both at the middle of a side.
+
+**Rows facing each other.** In two rows of five, the person who sits opposite has the reverse left and right. Draw the north row facing south and the south row facing north. In the north row, a person's left is on your right side as you look at the page.
+
+**How many people?** Some sets do not give the number. "Only three people sit between G and H when counted from the left of G, and two when counted from the right" gives 3 + 2 + 2 = 7 people.
+
 !!! note "Asked in past papers"
     Circular arrangements with mixed facing directions are the most common seating type in IBPS PO and SBI Clerk prelims; square and rectangular tables appear in mains.
 
@@ -50,6 +76,38 @@ Puzzles and seating arrangements carry 18 to 25 of the 35 reasoning questions in
 - **Clue patterns:** "A lives on an odd-numbered floor above B", "only one floor between C and D", "E lives immediately above the person who likes tea", "as many floors above F as below G".
 - **Method:** fix the most definite floor; use "only n floors between" to create cases; note that "above" alone does not mean "immediately above".
 - **Floor + flat + variable:** three-column tables (floor, flat, person, item). Track west/east clues ("A lives in the flat to the west of B on the same floor").
+
+**A solved set.** Five people P, Q, R, S and T live on floors 1 to 5, one on each floor.
+
+- P lives on an even-numbered floor.
+- Two people live between P and Q.
+- R lives just above Q.
+- S lives above T.
+
+1. P is on floor 2 or 4.
+2. If P is on 2, Q must be on 5. Then R cannot live just above Q. This case fails.
+3. So P is on 4 and Q on 1. R is on 2.
+4. Floors 3 and 5 are left. S lives above T, so S is on 5 and T on 3.
+
+From the top: S, P, T, R, Q.
+
+**What the clues mean.**
+
+| Clue | Reading |
+|---|---|
+| Two people live between P and Q | The floors differ by 3 |
+| P lives three floors above Q | The floors differ by 3, so two people live between |
+| As many people live above P as below Q | If P is on floor 5 of 7, two are above, so Q is on floor 3 |
+| P does not live on the lowest or the top floor | Strike out two places |
+| The one who likes tea lives below the one who likes milk | Order only; there may be gaps |
+
+**Floors with two flats.** Draw two columns. Flat 1 is on the left (west) and Flat 2 on the right (east). "X lives just above Y in the same flat number" keeps both in one column. "X lives to the east of Y" puts both on the same floor with X in Flat 2.
+
+**Floors that are empty.** Read the first lines with care. If there are nine floors and seven people, two floors are vacant. Then "two floors between" is not the same as "two people between".
+
+**Adding a second item.** After the floors are fixed, add one column for the item. Mark a tick or a cross. If you know that R likes neither tea nor coffee and only three drinks are used, R has the third.
+
+**Cases.** Do not open more than three cases. If a clue would make four or more, leave it and use another first. Keep each case in its own column, side by side, and strike out a case as soon as one clue fails.
 
 !!! note "Asked in past papers"
     Floor puzzles with 7–8 floors (prelims) and floor–flat combinations with 12–16 people (mains) are regular in SBI and IBPS exams.
