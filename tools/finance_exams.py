@@ -40,6 +40,7 @@ IIBF_JAIIB_RULES = 'https://www.iibf.org.in/documents/RulesSyllabus/2026/Flagshi
 IIBF_CAIIB_RULES = 'https://www.iibf.org.in/documents/RulesSyllabus/2026/FlagshipCourses/60%20-%20CAIIB_24.07.25_Change_Final%20Website_23.02.2026.PDF'
 IIBF_HOME = 'https://www.iibf.org.in/'
 CAREERS360_RBIB = 'https://competition.careers360.com/articles/rbi-officer-grade-b-syllabus-exam-pattern'
+NABARD_AD = 'https://www.careerpower.in/blog/wp-content/uploads/2026/12/22201409/5_6147836554229327338.pdf'
 OLIVE_NABARD = 'https://www.oliveboard.in/blog/nabard-grade-a-notification-2025'
 INDIATV_NABARD = 'https://www.indiatvnews.com/jobs/news/nabard-grade-a-recruitment-notification-2025-out-at-nabard-org-check-eligibility-selection-process-2025-11-04-1015751'
 ADDA_NABARD = 'https://www.adda247.com/exams/bank/nabard-grade-a-result-2025/'
@@ -96,21 +97,21 @@ GUIDE = {
         name='NABARD Grade A', full='National Bank for Agriculture and Rural Development – Assistant Manager (Grade A)',
         body='National Bank for Agriculture and Rural Development (NABARD)', site='nabard.org', freq='About once a year',
         q='grad', age=[21, 30],
-        ageNote='21 to 30 in the 2024 cycle, as reported by Oliveboard. We could not open NABARD’s own website to confirm the latest notice, so check the age limit and its reference date on nabard.org.',
-        vac='Not confirmed from NABARD’s site. The 2025 cycle (registration 8 to 30 November 2025) was reported by India TV News; check nabard.org for the number of posts.',
+        ageNote='21 to 30 on 1 December 2026 for the Rural Development Banking Service, from NABARD’s advertisement 06/Grade A/2026-27.',
+        vac='158 in the 2026 advertisement: 150 in the Rural Development Banking Service, 4 in Rajbhasha and 4 in Protocol and Security.',
         about='NABARD, the apex development bank for agriculture and rural India, recruits Assistant Managers in Grade A for rural development banking (generalist) and specialist streams. Selection is in two phases and an interview.',
         who='Graduates who want an officer job in rural and agricultural finance, and who can study agriculture, rural development and economics in depth.',
-        qual='Reported for the generalist stream: graduation with 60% (55% for SC/ST/PwBD) or post-graduation with 55% (50% for SC/ST/PwBD), or CA/CS/ICWA or Ph.D. Specialist streams need their own degrees. Confirm in NABARD’s notice.',
+        qual='For the general stream: graduation with 60% (55% for SC/ST/PwBD) or post-graduation with 55% (50% for SC/ST/PwBD), or CA/CS/ICWA or Ph.D. Specialist streams need their own degrees. Confirm in NABARD’s notice.',
         posts=[['Assistant Manager (Grade A), Rural Development Banking Services', 'NABARD offices', 'NABARD officer scale', 'See notification']],
         role=['Appraising and monitoring rural and agricultural projects, refinance to banks, and development schemes such as watershed and self-help group programmes.'],
         career=[['Assistant Manager (Grade A)', 'Starting post'], ['Manager (Grade B) and above', 'Promotion']],
-        careerNote='Pay and promotion follow NABARD’s officer scales. We have not printed a pay figure because we could not check it on NABARD’s site.',
-        select=['Phase I (online, objective; reported): Reasoning, English, Computer Knowledge, Quantitative Aptitude, Decision Making, General Awareness, Economic and Social Issues and Agriculture and Rural Development; 200 marks',
-                'Phase II (reported): Paper I General English (descriptive) and Paper II on economic and social issues and agriculture and rural development (objective and descriptive)',
-                'Interview'],
-        relax='As in NABARD’s notification (SC/ST 5 years, OBC 3 years and PwBD 10 years were reported for the 2024 cycle).',
-        src=[['NABARD (official website; it would not open from our checking computer on 20 December 2026)', 'https://www.nabard.org'],
-             ['Oliveboard (reported): NABARD Grade A pattern and eligibility (2024 cycle)', OLIVE_NABARD],
+        careerNote='The 2026 advertisement gives a starting basic pay of ₹62,500 a month, about ₹1,33,730 a month in all at the start.',
+        select=['Phase I (online, objective): eight tests, 200 questions for 200 marks in 2 hours. Reasoning, English, Computer Knowledge, Quantitative Aptitude and Decision Making are only qualifying; General Awareness, Economic and Social Issues and Agriculture and Rural Development decide who goes to Phase II',
+                'Phase II: Paper I General English (descriptive) and Paper II on economic and social issues and agriculture and rural development (objective and descriptive)',
+                'Psychometric test and interview'],
+        relax='SC and ST 5 years, OBC (non-creamy layer) 3 years, and persons with disabilities 10 to 15 years by category.',
+        src=[['NABARD advertisement 06/Grade A/2026-27 (copy on Career Power; nabard.org did not open for us on 31 December 2026)', NABARD_AD],
+             ['NABARD (official website)', 'https://www.nabard.org'],
              ['India TV News (reported): NABARD Grade A 2025 registration dates', INDIATV_NABARD],
              ['Adda247 (reported): NABARD Grade A 2025-26 final result on 6 May 2026', ADDA_NABARD]],
     ),
@@ -174,14 +175,14 @@ SYL = {
                           dict(name='Interview – as reported', time='—', neg='None', rows=[['Interview', None, 75]])],
                   wsrc='Pattern as reported by Careers360. The RBI’s own scheme appendix (Appendix II of the advertisement) would not open for us on 20 December 2026; check it before the exam.',
                   note='Phase II objective parts have 30 questions for 50 marks each. Practise them with our Phase II objective test and the Economic and Social Issues and Finance and Management notes.'),
-    'NABARD': dict(name='NABARD Grade A', level='Graduate (60%) or postgraduate (55%) – as reported', weight=None,
-                   stages=[dict(name='Phase I (online, objective) – as reported', time='120 minutes in all', neg='Check NABARD’s notification',
-                                rows=[['Test of Reasoning', 20, 20], ['English Language', 30, 30], ['Computer Knowledge', None, 20], ['Quantitative Aptitude', 20, 20],
+    'NABARD': dict(name='NABARD Grade A', level='Graduate (60%) or postgraduate (55%)', weight=None,
+                   stages=[dict(name='Phase I (online, objective)', time='120 minutes in all', neg='−¼ of the marks of a wrong answer',
+                                rows=[['Test of Reasoning', 20, 20], ['English Language', 30, 30], ['Computer Knowledge', 20, 20], ['Quantitative Aptitude', 20, 20],
                                       ['Decision Making', 10, 10], ['General Awareness', 20, 20], ['Economic and Social Issues (rural focus)', 40, 40], ['Agriculture and Rural Development (rural focus)', 40, 40]]),
-                           dict(name='Phase II – as reported', time='90 + 30 + 90 minutes', neg='Check NABARD’s notification',
-                                rows=[['Paper I: General English (descriptive)', 3, 100], ['Paper II: ESI and ARD (objective)', 30, 50], ['Paper II: ESI and ARD (descriptive)', None, 50]]),
+                           dict(name='Phase II', time='90 + 30 + 90 minutes', neg='−¼ of the marks of a wrong answer (objective part)',
+                                rows=[['Paper I: General English (descriptive)', 3, 100], ['Paper II: ESI and ARD (objective)', 30, 50], ['Paper II: ESI and ARD (descriptive, any 4 of 6)', 4, 50]]),
                            dict(name='Interview', time='—', neg='None', rows=[['Interview', None, None]])],
-                   wsrc='Pattern as reported by Oliveboard for the 2024 cycle. NABARD’s website would not open from our checking computer on 20 December 2026, so check the latest notice.',
+                   wsrc='From NABARD’s advertisement 06/Grade A/2026-27, read from a copy on Career Power because nabard.org did not open for us.',
                    note='Practice here covers the rural economy, agriculture and rural development, and the general sections of Phase I.'),
     'SEBIA': dict(name='SEBI Grade A (General)', level='Master’s, law, engineering or professional qualification', weight=None,
                   stages=[dict(name='Phase I (online screening)', time='Paper 1: 60 minutes; Paper 2: 40 minutes', neg='−¼ of the marks of a wrong answer',
@@ -227,7 +228,7 @@ EXSUBJ = {'RBIA': ['Reasoning', 'English', 'Quantitative Aptitude', 'General Awa
 # Eligibility finder rows
 FIND = [dict(code='RBIA', label='RBI Assistant', q='grad', min=20, max=28, desc='Graduate with 50%; you must know the language of the state you apply in.'),
         dict(code='RBIGB', label='RBI Grade B Officer (General)', q='grad', min=21, max=30, desc='Graduation with 60% or post-graduation with 55% (lower for SC/ST/PwBD).'),
-        dict(code='NABARD', label='NABARD Grade A (Assistant Manager)', q='grad', min=21, max=30, desc='Reported: graduation with 60% or post-graduation with 55%. Check NABARD’s notice.'),
+        dict(code='NABARD', label='NABARD Grade A (Assistant Manager)', q='grad', min=21, max=30, desc='Graduation with 60% or post-graduation with 55% (less for SC, ST and PwBD).'),
         dict(code='SEBIA', label='SEBI Grade A (Assistant Manager), General', q='grad', min=0, max=30, desc='Needs a master’s or two-year PG diploma, a law or engineering degree, or CA/CS/CMA/CFA.'),
         dict(code='LICAAO', label='LIC AAO (Generalist)', q='grad', min=21, max=30)]
 
@@ -242,7 +243,7 @@ ROUTES = [
          note='You must be under 30. You need 60% in graduation or 55% in post-graduation (50% or pass marks for SC, ST and PwBD). PwBD relaxation was not checked by us.'),
     dict(code='NABARD', label='NABARD Grade A (Assistant Manager)', q='grad', min=21, max=30, rel=_STD, tags=['bank'], ok=False, fy=False,
          on='', src=('NABARD (official website)', 'https://www.nabard.org'),
-         note='Reported, not checked on NABARD’s site: 60% in graduation or 55% in post-graduation (lower for SC, ST and PwBD).'),
+         note='60% in graduation or 55% in post-graduation (lower for SC, ST and PwBD), from the 2026 advertisement.'),
     dict(code='SEBIA', label='SEBI Grade A (Assistant Manager), General', q='pg', min=0, max=30, rel=_STD, tags=['bank'], ok=True, fy=False,
          on='30 September 2025', src=('SEBI Officer Grade A 2025 advertisement', SEBI_AD),
          note='A master’s degree or two-year PG diploma in any subject. A law or engineering degree, or CA, CS, CMA or CFA, also qualifies.'),
@@ -458,9 +459,9 @@ OFFICIAL = {
     'RBIGB': ({'Phase I and Phase II subjects (as reported)': ['General Awareness', 'Reasoning', 'English Language', 'Quantitative Aptitude', 'Economic and Social Issues', 'Finance and Management']},
               ['Careers360 (reported): RBI Grade B pattern', CAREERS360_RBIB],
               {'General Awareness': GAB, 'Reasoning': RSN, 'English Language': ENG, 'Quantitative Aptitude': QNT, 'Economic and Social Issues': _H['fin_esi'], 'Finance and Management': _H['fin_fm']}),
-    'NABARD': ({'Phase I sections (as reported)': ['Test of Reasoning', 'English Language', 'Computer Knowledge', 'Quantitative Aptitude', 'Decision Making', 'General Awareness',
+    'NABARD': ({'Phase I sections': ['Test of Reasoning', 'English Language', 'Computer Knowledge', 'Quantitative Aptitude', 'Decision Making', 'General Awareness',
                                                    'Economic and Social Issues (rural focus)', 'Agriculture and Rural Development (rural focus)']},
-               ['Oliveboard (reported): NABARD Grade A pattern', OLIVE_NABARD],
+               ['NABARD advertisement 06/Grade A/2026-27 (copy on Career Power)', NABARD_AD],
                {'Test of Reasoning': RSN[:6], 'English Language': ENG, 'Computer Knowledge': CMP, 'Quantitative Aptitude': QNT, 'Decision Making': ['Critical and Analytical Reasoning'],
                 'General Awareness': GAB, 'Economic and Social Issues (rural focus)': _H['fin_esi'], 'Agriculture and Rural Development (rural focus)': _H['fin_ard']}),
     'LICAAO': ({'Main exam (LIC notification)': ['Reasoning Ability', 'General Knowledge and Current Affairs', 'Data Analysis and Interpretation', 'Insurance and Financial Market Awareness',
@@ -566,9 +567,8 @@ _RBIB_1 = ('Set to the RBI Grade B (General) Phase I pattern as reported by Care
 _RBIB_2 = ('Practice for the objective parts of RBI Grade B Phase II, as reported by Careers360: Paper I Economic and Social Issues and Paper III Finance and Management each '
            'have 30 objective questions for 50 marks in 30 minutes, alongside a descriptive part that this test does not cover. This test has no negative marking; '
            'check the RBI’s scheme for the real rule. All questions are new and original.')
-_NAB_1 = ('Set to the NABARD Grade A Phase I pattern as reported by Oliveboard for the 2024 cycle: 200 marks in 120 minutes across eight sections. Computer Knowledge here has '
-          '10 questions of 2 marks each to match its reported 20 marks. NABARD’s own website would not open for us, so check its notice for the latest pattern and negative '
-          'marking; this mock does not deduct marks. All questions are new and original.')
+_NAB_1 = ('Set to the Phase I pattern in NABARD’s 2026 advertisement: 200 questions for 200 marks in 120 minutes across eight sections, with a quarter of a mark taken off for a wrong answer. '
+          'The first five sections (Reasoning, English, Computer Knowledge, Quantitative Aptitude and Decision Making) are only qualifying in the real exam. All questions are new and original.')
 MOCKS = [
     dict(slug='rbi-assistant-prelims-mock-test-1', code='RBIA', title='RBI Assistant Prelims: Full Mock Test 1', mins=60, sectional=True,
          sections=[('English Language', 'rbia_en', 1, 0.25, 20), ('Numerical Ability', 'rbia_qa', 1, 0.25, 20), ('Reasoning Ability', 'rbia_rsn', 1, 0.25, 20)],
@@ -593,9 +593,9 @@ MOCKS = [
          sections=[('Paper I: Economic and Social Issues (objective)', 'rbigb2_esi', 50 / 30, 0, 30), ('Paper III: Finance and Management (objective)', 'rbigb2_fm', 50 / 30, 0, 30)],
          setting=_RBIB_2, qual=None),
     dict(slug='nabard-grade-a-phase-1-mock-test-1', code='NABARD', title='NABARD Grade A Phase I: Full Mock Test 1', mins=120, sectional=False,
-         sections=[('Test of Reasoning', 'nab_rsn', 1, 0, None), ('English Language', 'nab_en', 1, 0, None), ('Computer Knowledge', 'nab_comp', 2, 0, None),
-                   ('Quantitative Aptitude', 'nab_qa', 1, 0, None), ('Decision Making', 'nab_dm', 1, 0, None), ('General Awareness', 'nab_ga', 1, 0, None),
-                   ('Economic and Social Issues', 'nab_esi', 1, 0, None), ('Agriculture and Rural Development', 'nab_ard', 1, 0, None)],
+         sections=[('Test of Reasoning', 'nab_rsn', 1, 0.25, None), ('English Language', 'nab_en', 1, 0.25, None), ('Computer Knowledge', 'nab_comp', 1, 0.25, None),
+                   ('Quantitative Aptitude', 'nab_qa', 1, 0.25, None), ('Decision Making', 'nab_dm', 1, 0.25, None), ('General Awareness', 'nab_ga', 1, 0.25, None),
+                   ('Economic and Social Issues', 'nab_esi', 1, 0.25, None), ('Agriculture and Rural Development', 'nab_ard', 1, 0.25, None)],
          setting=_NAB_1, qual=None),
 ]
 
@@ -617,10 +617,10 @@ AUDIT_WEIGHT = {
              'Questions per test in the RBI Assistant mains, as in the RBI advertisement of 16 February 2026: 200 questions for 200 marks. RBI publishes no topic split within each test.'),
     'RBIGB': ({'Phase I (General), as reported': [['General Awareness', 80, 80], ['Reasoning', 60, 60], ['English Language', 30, 30], ['Quantitative Aptitude', 30, 30]]},
               'Phase I questions per section as reported by Careers360; we could not open the RBI’s own scheme of selection.'),
-    'NABARD': ({'Phase I, as reported (2024 cycle)': [['Test of Reasoning', 20, 20], ['English Language', 30, 30], ['Computer Knowledge', 20, 20], ['Quantitative Aptitude', 20, 20],
+    'NABARD': ({'Phase I (2026 advertisement)': [['Test of Reasoning', 20, 20], ['English Language', 30, 30], ['Computer Knowledge', 20, 20], ['Quantitative Aptitude', 20, 20],
                                                       ['Decision Making', 10, 10], ['General Awareness', 20, 20], ['Economic and Social Issues (rural focus)', 40, 40],
                                                       ['Agriculture and Rural Development (rural focus)', 40, 40]]},
-               'Phase I questions per section as reported by Oliveboard for the 2024 cycle; nabard.org did not load from our server, so check the latest notice.'),
+               'Phase I questions per section, from NABARD’s advertisement 06/Grade A/2026-27.'),
     'SEBIA': ({'Phase I and Phase II papers (SEBI 2025 advertisement and Phase II handout)': [['Phase I Paper 1: General Awareness, English, Quantitative Aptitude and Reasoning', 100, 100],
                                                                                                ['Phase I Paper 2: General stream subjects', 100, 100],
                                                                                                ['Phase II Paper 1: English descriptive (3 questions)', 3, 100],

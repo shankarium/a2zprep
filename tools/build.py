@@ -1092,7 +1092,7 @@ NO_MOCK_FOR = {'IBPSRRB': re.compile(r'Officer|Scale I', re.I)}
 
 
 # A line under an exam's group on /mock-tests/ saying which post each test fits (HTML, written here, not from data).
-MOCK_NOTE = {'IBPSRRB': 'Which test fits which post: Full Mock Test 1 is set to the Office Assistant mains pattern. Question Bank Sets 1 to 3 follow the prelims pattern. '
+MOCK_NOTE = {'KLSI': 'Which test to take now: the prelims of this round is over. For the main exam on 23 January 2027, take the Mains tests. Question Bank Sets 1 to 3 follow the prelims pattern and are only for extra practice.', 'IBPSRRB': 'Which test fits which post: Full Mock Test 1 is set to the Office Assistant mains pattern. Question Bank Sets 1 to 3 follow the prelims pattern. '
                         'There is no Officer Scale I mains mock yet, so for that exam use the <a href="/ibps-rrb/syllabus/">syllabus and practice questions</a>.'}
 
 
@@ -4985,6 +4985,7 @@ for _b in json.load(open(os.path.join(TOOLS, 'mocks', 'bank_models.json'), encod
     _c = _b['code']
     if _c not in SLUG: continue
     _nq = sum(len([1 for _l in open(os.path.join(TOOLS, 'mocks', _x[1] + '.txt'), encoding='utf-8') if _l.startswith('Q: ')]) for _x in _b['sections'])
+    if _c == 'KLSI': _b['stage'] = 'Prelims pattern; the prelims of this round is over and the main exam comes next'
     MODEL_PAPERS.append(dict(slug=f'{SLUG[_c]}-question-bank-model-paper-{_b["n"]}', code=_c, title=f'{SHORT[_c]} Model Paper: Question Bank Set {_b["n"]}',
         mins=_b['mins'], sectional=False, model=True, alt=True, bank=True, stage=_b['stage'],
         sections=[tuple(_x) for _x in _b['sections']],
@@ -5555,7 +5556,9 @@ def build_mocks():
         ups = upc_all.get(k, [])[:3]
         nxt = (('<p class="small muted">Coming up: ' + ' · '.join(f'{e(u["event"])}, {e(u["when"])}' for u in ups) + '</p>') if len(ups) > 1
                else (f'<p class="small muted">Next: {e(up["event"])}, {e(up["when"])}</p>' if up else ''))
-        html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '') + '<div class="mk-list" style="margin-top:10px">'
+        html_ += (f'<div class="panel" id="{k.lower()}"><h2>{e(SHORT[k])}</h2>' + nxt + (f'<p class="small">{MOCK_NOTE[k]}</p>' if k in MOCK_NOTE else '')
+                  + (lambda L: '<p class="small">State general knowledge practice: ' + ' · '.join(f'<a href="/mock-tests/{x["slug"]}/">{e(x["title"])}</a>' for x in L) + '</p>' if L else '')([x for x in MODEL_PAPERS if 'gk-practice-set' in x['slug'] and k in (x.get('also') or [])])
+                  + '<div class="mk-list" style="margin-top:10px">'
                   + fold([f'<div class="mk-card"><b>{e(m["title"])}</b> ' + (f'<span class="small">For: {e(m["stage"])}</span>' if m.get('stage') else '') + f'<span class="small muted">{nq} questions · {"%g" % maxm} marks · {m["mins"]} minutes' + (' · sectional timing' if m['sectional'] else '') + f'</span><a class="btn" href="{p}" aria-label="Take the test: {e(m["title"])}">Start</a></div>' for p, m, nq, maxm in cards[k]], 'tests')
                   + '</div>')
     soon = ['Air Force Agniveer', 'Army Agniveer', 'Navy Agniveer', 'Kerala PSC LDC', 'RRB Technician', 'Delhi Police', 'CUET UG', 'UPSC CSAT', 'CLAT', 'CAT']
