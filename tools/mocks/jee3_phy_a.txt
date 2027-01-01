@@ -1,20 +1,22 @@
 # JEE Main mock 3: Physics, Section A (20 MCQ)
 
-Q: A 2 kg block on a rough floor (coefficient of kinetic friction 0.5) is pulled horizontally with 20 N. What is its acceleration? (g = 10 m/s²)
-A) 5 m/s²
-B) 10 m/s²
-C) 7 m/s²
-D) 6 m/s²
+Q: Blocks of 2 kg and 3 kg are joined by a light string and lie on a floor with a coefficient of kinetic friction of 0.2. The 3 kg block is pulled with a level force of 30 N, away from the 2 kg block. The tension in the string is (g = 10 m/s²):
+A) 12 N
+B) 18 N
+C) 8 N
+D) 20 N
 ANS: A
-EXP: Friction = μmg = 10 N; a = (20 − 10)/2 = 5 m/s².
+EXP: a = (30 − 0.2 × 50)/5 = 4 m/s². For the 2 kg block, T − 4 = 2 × 4, so T = 12 N.
+REF: Laws of Motion and Friction
 
-Q: The escape velocity from the Earth depends on:
-A) the mass of the body
-B) the mass and radius of the Earth
-C) the angle of projection
-D) the shape of the body
+Q: Two stars, each of mass M, move round their common centre of mass at a distance d from each other. Their time period is:
+A) 2π√(d³/4GM)
+B) 2π√(d³/2GM)
+C) 2π√(d³/GM)
+D) 2π√(2d³/GM)
 ANS: B
-EXP: v = √(2GM/R); the mass of the body cancels out.
+EXP: Each star moves on a circle of radius d/2: GM²/d² = Mω²d/2. So ω² = 2GM/d³.
+REF: Gravitation: Fields, Orbits and Escape Velocity
 
 Q: Two masses of 3 kg and 2 kg hang over a frictionless pulley (Atwood machine). What is the acceleration of the system? (g = 10 m/s²)
 A) 2 m/s²
@@ -24,13 +26,14 @@ D) 10 m/s²
 ANS: A
 EXP: a = (m₁ − m₂)g/(m₁ + m₂) = 1×10/5 = 2 m/s².
 
-Q: In an Atwood machine with masses 3 kg and 2 kg (g = 10 m/s²), what is the tension in the string?
-A) 24 N
-B) 29 N
-C) 30 N
-D) 20 N
-ANS: A
-EXP: T = 2m₁m₂g/(m₁ + m₂) = 24 N.
+Q: Sand falls straight down on a level conveyor belt at 2 kg/s, and the belt is kept moving at 3 m/s. The extra power needed to keep the belt at this speed is:
+A) 9 W
+B) 6 W
+C) 12 W
+D) 18 W
+ANS: D
+EXP: The extra force is v dm/dt = 6 N. Power = 6 × 3 = 18 W. Half of it goes into kinetic energy and half into heat.
+REF: Laws of Motion and Friction
 
 Q: A charged particle moves parallel to a uniform magnetic field. The force on it is:
 A) zero
@@ -40,61 +43,68 @@ D) 2qvB
 ANS: A
 EXP: F = qvB sin θ and θ = 0.
 
-Q: A stone tied to a string moves in a circle at constant speed. Which quantity stays constant?
-A) Velocity
-B) Momentum
-C) Acceleration
-D) Kinetic energy
+Q: A 0.5 kg stone on a light string is whirled in a vertical circle. The difference between the tensions at the lowest and the highest points is (g = 10 m/s²):
+A) 10 N
+B) 30 N
+C) 20 N
+D) 15 N
+ANS: B
+EXP: T₁ − T₂ = m(v₁² − v₂²)/r + 2mg, and v₁² − v₂² = 4gr. So the difference is 6mg = 30 N.
+REF: Work, Energy and Power; Collisions
+
+Q: Light of intensity 900 W/m² falls straight on a perfectly reflecting surface. The pressure it exerts is:
+A) 3 × 10⁻⁶ Pa
+B) 9 × 10⁻⁶ Pa
+C) 1.5 × 10⁻⁶ Pa
+D) 6 × 10⁻⁶ Pa
 ANS: D
-EXP: Speed is constant, but the direction of the velocity, momentum and acceleration keeps changing.
+EXP: For full reflection, pressure = 2I/c = 1800/(3 × 10⁸) = 6 × 10⁻⁶ Pa.
+REF: Dual Nature of Radiation and Matter
 
-Q: Which electromagnetic waves have the shortest wavelength?
-A) X-rays
-B) Radio waves
-C) Ultraviolet rays
-D) Gamma rays
-ANS: D
-EXP: Gamma rays also have the highest frequency and photon energy.
-
-Q: In a simple harmonic motion, the acceleration is greatest:
-A) nowhere, as it is constant
-B) midway between them
-C) at the extreme positions
-D) at the mean position
-ANS: C
-EXP: a = −ω²x, so it is largest where the displacement is largest.
-
-Q: A small drop of liquid is spherical because of:
-A) surface tension
-B) gravity
-C) air pressure
-D) viscosity
+Q: A particle is in simple harmonic motion with amplitude A and time period T. The least time it takes to go from x = A/2 to x = A is:
+A) T/6
+B) T/8
+C) T/12
+D) T/4
 ANS: A
-EXP: For a given volume a sphere has the least surface area.
+EXP: From the mean position to A/2 it takes T/12, as sin 30° = 1/2. The rest is T/4 − T/12 = T/6.
+REF: Oscillations: Simple Harmonic Motion
 
-Q: An electron starts from rest and is accelerated through 100 V. Its de Broglie wavelength is about:
-A) 0.012 nm
-B) 12.3 nm
-C) 0.123 nm
-D) 1.23 nm
+Q: One thousand small drops of a liquid, all of the same size, join to form one large drop. The ratio of the total surface energy before to that after is:
+A) 100 : 1
+B) 1000 : 1
+C) 10 : 1
+D) 1 : 10
 ANS: C
-EXP: λ ≈ 1.227 ÷ √V nm = 1.227 ÷ 10 = 0.123 nm.
+EXP: R = 10r. The ratio is (1000 × 4πr²)/(4π × 100r²) = 10 : 1.
+REF: Surface Tension
 
-Q: What is the kinetic energy of a 2 kg object moving at 3 m/s?
-A) 19 J
-B) 9 J
-C) 6 J
-D) 18 J
-ANS: B
-EXP: KE = ½mv² = ½ × 2 × 3². 3² = 9, so KE = ½ × 2 × 9 = 9 J.
+Q: A proton and an alpha particle are accelerated from rest through the same potential difference. The ratio of the de Broglie wavelength of the proton to that of the alpha particle is:
+A) 2 : 1
+B) 1 : 2√2
+C) 2√2 : 1
+D) √2 : 1
+ANS: C
+EXP: λ = h/√(2mqV). The ratio is √[(4 × 2)/(1 × 1)] = 2√2.
+REF: Dual Nature of Radiation and Matter
 
-Q: In a p–n junction under reverse bias, the depletion layer:
-A) does not change
-B) becomes wider
-C) becomes thinner
-D) disappears
-ANS: B
-EXP: The applied voltage pulls the majority carriers away from the junction.
+Q: The kinetic energy of a body increases by 44%. Its momentum increases by:
+A) 22%
+B) 44%
+C) 20%
+D) 12%
+ANS: C
+EXP: Momentum is proportional to √K, and √1.44 = 1.2.
+REF: Work, Energy and Power; Collisions
+
+Q: The two inputs A and B are each passed through a NOT gate and then fed to a NOR gate. The whole circuit works as:
+A) an OR gate
+B) an XOR gate
+C) an AND gate
+D) a NAND gate
+ANS: C
+EXP: The output is NOT(NOT A OR NOT B), which is A AND B by De Morgan's law.
+REF: Semiconductor Electronics
 
 Q: A 5 kg gun fires a 20 g bullet at 500 m/s. What is the recoil speed of the gun?
 A) 0.2 m/s
@@ -112,50 +122,56 @@ D) 4 : 1
 ANS: D
 EXP: Extension is inversely proportional to the area, and so to r².
 
-Q: A 5 kg mass falls freely from 10 m. What is its speed just before hitting the ground? (g = 10 m/s²)
-A) 17.14 m/s
-B) 10 m/s
-C) 14.14 m/s
-D) 200 m/s
-ANS: C
-EXP: v = √(2gh) = √(2×10×10) = 14.14 m/s (independent of mass).
-
-Q: A simple pendulum of period 2 s is taken to a planet where g is one-fourth of its value here. What is its period there?
-A) 1 s
-B) 2 s
-C) 4 s
-D) 8 s
-ANS: C
-EXP: T is proportional to 1/√g, so it doubles.
-
-Q: A pipe open at both ends has a fundamental frequency of 300 Hz. If one end is closed, the fundamental becomes:
-A) 75 Hz
-B) 150 Hz
-C) 300 Hz
-D) 600 Hz
-ANS: B
-EXP: The closed pipe has a wavelength of 4L instead of 2L.
-
-Q: What is the moment of inertia of a solid sphere of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
-A) 0.2 kg m²
-B) 0.4 kg m²
-C) 0.3 kg m²
-D) 0.5 kg m²
-ANS: A
-EXP: I = 2/5 MR² = 2/5 × 2 × 0.5² = 0.2 kg m².
-
-Q: What is the moment of inertia of a ring of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
-A) 0.25 kg m²
-B) 0.5 kg m²
-C) 1 kg m²
-D) 0.6 kg m²
-ANS: B
-EXP: I = 1 MR² = 1 × 2 × 0.5² = 0.5 kg m².
-
-Q: What is the moment of inertia of a disc of mass 2 kg and radius 0.5 m about its central axis (for a sphere, about a diameter)?
-A) 0.5 kg m²
-B) 1.5 kg m²
-C) 0.35 kg m²
-D) 0.25 kg m²
+Q: The horizontal range of a projectile is 4√3 times its greatest height. The angle of projection with the horizontal is:
+A) 15°
+B) 45°
+C) 60°
+D) 30°
 ANS: D
-EXP: I = 1/2 MR² = 1/2 × 2 × 0.5² = 0.25 kg m².
+EXP: R/H = 4 cot θ = 4√3, so cot θ = √3 and θ = 30°.
+REF: Motion in a Plane and Projectile Motion
+
+Q: Two springs of force constants k and 2k support the same mass, first joined in parallel and then in series. The ratio of the time period in parallel to that in series is:
+A) 2 : 9
+B) √2 : 3
+C) 3 : √2
+D) 1 : √3
+ANS: B
+EXP: The constants are 3k in parallel and 2k/3 in series. T is proportional to 1/√k, so the ratio is √[(2/3)/3] = √2/3.
+REF: Oscillations: Simple Harmonic Motion
+
+Q: The first overtone of a pipe 30 cm long, closed at one end, has the same frequency as the fundamental note of a pipe open at both ends. Leaving out end corrections, the length of the open pipe is:
+A) 40 cm
+B) 20 cm
+C) 45 cm
+D) 15 cm
+ANS: B
+EXP: 3v/(4 × 30) = v/(2L) gives L = 20 cm.
+REF: Waves and Sound
+
+Q: The radius of gyration of a uniform solid sphere of radius R about a tangent is:
+A) √(3/2) R
+B) √(5/3) R
+C) √(7/5) R
+D) √(2/5) R
+ANS: C
+EXP: I = (2/5)MR² + MR² = (7/5)MR² = Mk².
+REF: Centre of Mass and Rotational Motion
+
+Q: An ideal gas expands according to PV² = constant. When its volume is doubled, its absolute temperature becomes:
+A) one-fourth
+B) double
+C) four times
+D) half
+ANS: D
+EXP: P = nRT/V, so TV is constant. When V doubles, T becomes half.
+REF: Thermodynamics
+
+Q: Two wires of equal length are bent into a square loop and a circular loop, each of one turn, and carry equal currents. The ratio of the magnetic moment of the square to that of the circle is:
+A) π : 4
+B) 1 : 1
+C) 2 : π
+D) 4 : π
+ANS: A
+EXP: The areas are L²/16 and L²/4π. Their ratio is 4π/16 = π/4.
+REF: Magnetic Effects of Current

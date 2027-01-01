@@ -1,20 +1,22 @@
 # JEE Main mock 2: Physics, Section A (20 MCQ)
 
-Q: A body starts with velocity 5 m/s and moves with uniform acceleration 2 m/s². What distance does it cover in 4 s?
-A) 36 m
-B) 46 m
-C) 20 m
-D) 32 m
-ANS: A
-EXP: s = ut + ½at² = 5×4 + ½×2×4² = 36 m.
+Q: A ball is dropped from a height of 45 m. One second later a second ball is thrown straight down from the same point with speed u. Both reach the ground together. With g = 10 m/s², u is:
+A) 20 m/s
+B) 15 m/s
+C) 10 m/s
+D) 12.5 m/s
+ANS: D
+EXP: The first ball takes 3 s, so the second has 2 s: 45 = 2u + 20, which gives u = 12.5 m/s.
+REF: Kinematics: Motion in a Straight Line
 
-Q: A body has initial velocity 5 m/s and acceleration 2 m/s². What is its velocity after 4 s?
-A) 7 m/s
-B) 13 m/s
-C) 8 m/s
-D) 18 m/s
-ANS: B
-EXP: v = u + at = 5 + 2×4 = 13 m/s.
+Q: The speed of a particle moving along the x-axis is v = 3√x, in SI units. Its acceleration is:
+A) 3 m/s²
+B) 2.25 m/s²
+C) 4.5 m/s²
+D) 9 m/s²
+ANS: C
+EXP: v² = 9x. Compare with v² = 2ax: a = 4.5 m/s², a constant.
+REF: Kinematics: Motion in a Straight Line
 
 Q: The dimensional formula of Planck's constant is the same as that of:
 A) energy
@@ -40,109 +42,122 @@ D) It becomes zero
 ANS: B
 EXP: The voltage is fixed and the capacitance rises, so Q = CV rises.
 
-Q: A satellite's orbital radius is made 4 times larger. Its time period becomes:
-A) 2 times
-B) 4 times
-C) 8 times
-D) 16 times
-ANS: C
-EXP: By Kepler's third law T is proportional to r^(3/2), and 4^(3/2) = 8.
-
-Q: The energy of the electron in the first excited state of hydrogen is:
-A) −13.6 eV
-B) −6.8 eV
-C) −3.4 eV
-D) −1.51 eV
-ANS: C
-EXP: E₂ = −13.6 ÷ 4 = −3.4 eV.
-
-Q: The rms speed of gas molecules becomes double when the absolute temperature is made:
-A) √2 times
-B) 8 times
-C) 4 times
-D) 2 times
-ANS: C
-EXP: The rms speed is proportional to √T.
-
-Q: A body starts with velocity 20 m/s and moves with uniform acceleration -2 m/s². What distance does it cover in 5 s?
-A) 75 m
-B) 100 m
-C) 85 m
-D) -50 m
-ANS: A
-EXP: s = ut + ½at² = 20×5 + ½×-2×5² = 75 m.
-
-Q: A body has initial velocity 20 m/s and acceleration -2 m/s². What is its velocity after 5 s?
-A) 18 m/s
-B) -10 m/s
-C) 10 m/s
-D) 15 m/s
-ANS: C
-EXP: v = u + at = 20 + -2×5 = 10 m/s.
-
-Q: A ball is projected at 20 m/s at 30° above the horizontal (g = 10 m/s²). What is the maximum height reached?
-A) 5 m
-B) 10 m
-C) 34.64 m
-D) 2.5 m
-ANS: A
-EXP: H = u²sin²θ/2g = 20² × sin²30° / 20 = 5 m.
-
-Q: A ball is projected at 20 m/s at 30° above the horizontal (g = 10 m/s²). What is its time of flight?
-A) 4 s
-B) 3 s
-C) 2 s
-D) 1 s
-ANS: C
-EXP: T = 2u sinθ / g = 2 × 20 × sin30° / 10 = 2 s.
-
-Q: The work function of a metal is 2 eV. What is the greatest kinetic energy of electrons freed by photons of 5 eV?
-A) 2.5 eV
-B) 3 eV
-C) 5 eV
-D) 7 eV
-ANS: B
-EXP: By Einstein's equation, Kmax = photon energy − work function = 5 eV − 2 eV = 3 eV. The work function is the energy used up in leaving the metal.
-
-Q: A long wire carries 5 A. What is the magnetic field 10 cm from it? (µ₀/4π = 10⁻⁷ T m/A)
-A) 1 × 10⁻⁷ T
-B) 5 × 10⁻⁵ T
-C) 1 × 10⁻⁵ T
-D) 2 × 10⁻⁴ T
-ANS: C
-EXP: B = 2 × 10⁻⁷ × 5 ÷ 0.1 = 10⁻⁵ T.
-
-Q: The critical angle for a medium of refractive index 2 in air is:
-A) 30°
-B) 45°
-C) 60°
-D) 90°
-ANS: A
-EXP: At the critical angle, sin C = 1/n = 1/2. Since sin 30° = 1/2, C = 30°. Light inside the medium that strikes the surface at more than 30° is totally reflected.
-
-Q: In Young's double-slit experiment, the fringe width doubles if:
-A) the brightness is doubled
-B) the slit separation is doubled
-C) the distance to the screen is doubled
-D) the wavelength is halved
-ANS: C
-EXP: Fringe width β = λD/d, where D is the distance to the screen and d the gap between the slits. Doubling D doubles β. Doubling d or halving λ would halve it.
-
-Q: Three capacitors of 3 µF each are connected in series. The equivalent capacitance is:
-A) 9 µF
-B) 1 µF
-C) 1/3 µF
-D) 3 µF
-ANS: B
-EXP: 1/C = 1/3 + 1/3 + 1/3 = 1.
-
-Q: In a series LCR circuit at resonance, the current is:
-A) zero
-B) at its smallest value
-C) ahead of the applied voltage by 90°
-D) in phase with the applied voltage
+Q: A body is projected straight up from the Earth's surface with half the escape speed. The greatest height it reaches is (R = radius of the Earth, no air resistance):
+A) R
+B) R/4
+C) R/2
+D) R/3
 ANS: D
-EXP: At resonance the inductive and capacitive reactances cancel, so the circuit acts as a pure resistance and the current is in phase and at its largest.
+EXP: v² = (1/4)(2gR) = gR/2. Energy: v²/2 = gRh/(R + h), so 1/4 = h/(R + h) and h = R/3.
+REF: Gravitation: Fields, Orbits and Escape Velocity
+
+Q: The radiation from He⁺ for the transition n = 4 to n = 2 has the same wavelength as which transition in the hydrogen atom?
+A) n = 2 to n = 1
+B) n = 3 to n = 2
+C) n = 4 to n = 2
+D) n = 3 to n = 1
+ANS: A
+EXP: For He⁺, 1/λ = 4R(1/4 − 1/16) = R(1 − 1/4), which is the n = 2 to n = 1 line of hydrogen.
+REF: Atoms and Nuclei
+
+Q: Helium (molar mass 4 g/mol) and oxygen (32 g/mol) are kept in the same vessel. The ratio of the rms speed of helium to that of oxygen is:
+A) 8 : 1
+B) 4 : 1
+C) 2√2 : 1
+D) 1 : 2√2
+ANS: C
+EXP: Both are at the same temperature, so v is proportional to 1/√M. The ratio is √(32/4) = 2√2.
+REF: Kinetic Theory of Gases
+
+Q: A block takes twice as long to slide down a rough plane inclined at 45° as it takes on a smooth plane of the same length and angle. The coefficient of kinetic friction is:
+A) 0.25
+B) 0.75
+C) 0.87
+D) 0.5
+ANS: B
+EXP: For the same length, a is proportional to 1/t². So 1 − μ = 1/4 and μ = 0.75.
+REF: Laws of Motion and Friction
+
+Q: An engine that gives constant power pulls a body from rest along a smooth level track. The distance covered in time t is proportional to:
+A) t^(1/2)
+B) t^(3/2)
+C) t
+D) t²
+ANS: B
+EXP: Pt = ½mv² gives v proportional to t^(1/2). On integrating, the distance is proportional to t^(3/2).
+REF: Work, Energy and Power; Collisions
+
+Q: A particle moves on a circle of radius 2 m with a speed v = 2t (in m/s). The magnitude of its total acceleration at t = 1 s is:
+A) √2 m/s²
+B) 2 m/s²
+C) 4 m/s²
+D) 2√2 m/s²
+ANS: D
+EXP: The tangential part is 2 m/s². The centripetal part is v²/r = 4/2 = 2 m/s². The total is √(4 + 4) = 2√2 m/s².
+REF: Motion in a Plane and Projectile Motion
+
+Q: A uniform solid cylinder rolls without slipping on a level floor at speed v and then rolls up an incline. The greatest height its centre rises is:
+A) v²/2g
+B) v²/g
+C) 3v²/4g
+D) 7v²/10g
+ANS: C
+EXP: Total kinetic energy = ½mv² + ¼mv² = ¾mv² = mgh.
+REF: Centre of Mass and Rotational Motion
+
+Q: Light of wavelength λ falling on a metal gives photoelectrons of greatest kinetic energy K. With wavelength λ/2 the greatest kinetic energy is 3K. The work function of the metal is:
+A) 2hc/(3λ)
+B) hc/(3λ)
+C) hc/λ
+D) hc/(2λ)
+ANS: D
+EXP: hc/λ = K + φ and 2hc/λ = 3K + φ. These give φ = K, so hc/λ = 2φ.
+REF: Dual Nature of Radiation and Matter
+
+Q: A long straight wire is bent in the middle into a semicircle of radius 10 cm, and the straight parts lie along the line of the diameter. It carries 5 A. The magnetic field at the centre of the semicircle is nearly:
+A) 1.57 × 10⁻⁵ T
+B) 6.28 × 10⁻⁵ T
+C) 1.0 × 10⁻⁵ T
+D) 3.14 × 10⁻⁵ T
+ANS: A
+EXP: The straight parts pass through the centre line and give no field there. B = μ₀I/(4R) = (4π × 10⁻⁷ × 5)/(0.4) = 1.57 × 10⁻⁵ T.
+REF: Magnetic Effects of Current
+
+Q: A small lamp lies at a depth of √7 m in water of refractive index 4/3. The radius of the circle on the surface through which its light comes out is:
+A) 3 m
+B) 4 m
+C) 9/4 m
+D) √7 m
+ANS: A
+EXP: r = h tan C with sin C = 3/4, so tan C = 3/√7 and r = 3 m.
+REF: Ray Optics: Refraction, Lenses and Prisms
+
+Q: In Young's double-slit experiment with light of wavelength 600 nm, a thin sheet of refractive index 1.5 and thickness 6 μm is put over one slit. The central bright fringe moves through a distance equal to how many fringe widths?
+A) 3
+B) 10
+C) 5
+D) 15
+ANS: C
+EXP: Shift = (n − 1)t/λ = (0.5 × 6 × 10⁻⁶)/(6 × 10⁻⁷) = 5 fringes.
+REF: Wave Optics
+
+Q: A 4 μF capacitor charged to 50 V and a 2 μF capacitor charged to 80 V are joined with plates of the same sign together. Their common potential is:
+A) 60 V
+B) 70 V
+C) 65 V
+D) 130 V
+ANS: A
+EXP: Total charge = 200 + 160 = 360 μC and total capacitance = 6 μF. V = 360/6 = 60 V.
+REF: Electric Potential and Capacitance
+
+Q: A coil takes 1 A from a 100 V dc supply and 0.5 A from a 100 V, 50 Hz ac supply. Its self-inductance is nearly:
+A) 0.64 H
+B) 0.55 H
+C) 1.73 H
+D) 0.32 H
+ANS: B
+EXP: R = 100 Ω and Z = 200 Ω, so X_L = √(200² − 100²) = 173 Ω. L = 173/(100π) = 0.55 H.
+REF: Alternating Current and Transformers
 
 Q: A 5 kg block on a rough floor (coefficient of kinetic friction 0.2) is pulled horizontally with 30 N. What is its acceleration? (g = 10 m/s²)
 A) 6 m/s²
@@ -152,10 +167,11 @@ D) 4 m/s²
 ANS: D
 EXP: Friction = μmg = 10 N; a = (30 − 10)/5 = 4 m/s².
 
-Q: The electric field inside a charged hollow conductor is:
-A) zero
-B) greatest at the centre
-C) the same as at its surface
-D) inversely proportional to the distance
-ANS: A
-EXP: All the charge stays on the outer surface.
+Q: The electric potential in a region is V = 3x² + 4y, with V in volts and x, y in metres. The magnitude of the electric field at the point (0.5 m, 1 m) is:
+A) 7 V/m
+B) 5 V/m
+C) 4.75 V/m
+D) 3 V/m
+ANS: B
+EXP: E_x = −6x = −3 V/m and E_y = −4 V/m. The magnitude is √(9 + 16) = 5 V/m.
+REF: Electric Potential and Capacitance
