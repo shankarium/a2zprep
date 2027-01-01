@@ -53,6 +53,13 @@ One entry like this can answer three or four questions.
 
 **Check the date.** A fact can change after you wrote it. If two sources differ, use the official release. Put a line through the old entry and write the new one beside it, so that you also remember who held the post before.
 
+## Current Affairs Digest: January 2027
+
+Facts checked against official releases and news reports as of 1 January 2027. This section grows through the month.
+
+- **Appointments:** **Sunil Kumar Singh**, an IRS officer and member of the Central Board of Direct Taxes, takes over as **CBDT Chairman** on or after **1 January 2027**, succeeding Ravi Agrawal (appointment order of 29 December 2026).
+- **Schemes:** UIDAI has extended the **free email update on the Aadhaar app** for another year, **1 January to 31 December 2027**; the normal fee is ₹75.
+
 ## Current Affairs Digest: December 2026
 
 Facts checked against official releases and news reports as of 28 December 2026. This section grows through the month.
