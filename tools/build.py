@@ -5531,6 +5531,25 @@ def mock_covers(secs, hi):
     return f'<div class="panel"><h2>{h}</h2><p class="small muted">{p}</p>{out}</div>'
 
 
+import mock_cutoffs   # which mock test matches which cut-off on /cut-off/
+
+
+def mock_rank(title):
+    """Order inside one exam's list: full papers, model papers, question bank sets, part tests, then current affairs and GK."""
+    if re.search(r'current affairs|\bGK\b', title, re.I): return 4
+    if re.search(r'Full Mock|फुल मॉक', title): return 0
+    if 'Question Bank' in title: return 2
+    if 'Model Paper' in title: return 1
+    if re.search(r'Practice|Numerical|Part [AB]\b|MCQ', title): return 3
+    return 1
+
+
+def start_row(label, line):
+    """Start button right under the title, above the pattern and the instructions."""
+    return (f'<div class="mk-go-row"><button class="btn alt mk-go" type="button" id="mk-start">{label}</button><span class="small muted">{line}</span></div>'
+            '<div id="mk-info"></div>')
+
+
 def build_mocks():
     os.makedirs(os.path.join(ROOT, 'assets', 'mocks'), exist_ok=True)
     upc_by, upc_all = {}, {}
@@ -5572,6 +5591,8 @@ def build_mocks():
             assert sum(x['mins'] for x in secs) == m['mins'], m['slug']
         data = {'id': m['slug'], 'title': m['title'], 'mins': m['mins'], 'sectional': m['sectional'], 'sections': secs, 'passages': passages,
                 'qual': m.get('qual'), 'book': BOOKS.get(m['code']), 'skip': m.get('skip'), 'code': m['code'], 'lang': m.get('lang'), 'plan': f"/tools/study-planner/#exam={m['code']}" if m['code'] in PLAN else None}
+        cut = mock_cutoffs.cut_for(globals(), m['slug'], maxm)   # last cut-off for the same paper, shown beside the score
+        if cut: data['cut'] = cut
         if any('ms' in y for x in secs for y in x['qs']): data['nort'] = 1  # no quick retry box for ticked answers
         open(os.path.join(ROOT, 'assets', 'mocks', m['slug'] + '.json'), 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
         k = m['code']
@@ -5593,7 +5614,7 @@ def build_mocks():
         guide = f'/hi/{SLUG[k]}/' if hi and SLUG[k] in HI_SLUGS else f'/{SLUG[k]}/'
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{m["slug"]}.json" data-id="{m["slug"]}">'
                 f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">' + t('Free timed mock test', 'मुफ़्त टाइम्ड मॉक टेस्ट') + f' · {e(SHORT[k])}</p><h1'+(f' lang="{m["lang"]}"' if m.get("lang") else '')+f'>{e(m["title"])}</h1>'
-                + (f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>' if not hi else f'<p class="lead">{nq} प्रश्न · {mk(maxm)} अंक · {m["mins"]} मिनट। {e(m.get("setting_hi") or m["setting"])}</p>') + f'{when}{twin_h}</div>'
+                + (f'<p class="lead">{nq} questions · {mk(maxm)} marks · {m["mins"]} minutes. {e(m["setting"])}</p>' if not hi else f'<p class="lead">{nq} प्रश्न · {mk(maxm)} अंक · {m["mins"]} मिनट। {e(m.get("setting_hi") or m["setting"])}</p>') + f'{when}{twin_h}' + start_row(t('Start the test', 'टेस्ट शुरू करें'), t(f'The {m["mins"]} minute timer starts when you press it.', f'दबाते ही {m["mins"]} मिनट का टाइमर चालू हो जाता है।')) + '</div>'
                 + ((f'<div class="panel"><h2>Test pattern</h2><div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>' + ('<th>Time</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>Marking:</b> {e(marking)}</p></div>'
                 '<div class="panel"><h2>Instructions</h2><ul>'
@@ -5602,10 +5623,10 @@ def build_mocks():
                 '<li><b>Save &amp; next</b> saves your answer; <b>Mark for review &amp; next</b> flags a question to revisit. Answered questions that are marked for review are still evaluated.</li>'
                 '<li>Your progress is saved on this device, so you can resume if the page closes. Nothing is sent to a server.</li>'
                 '<li>After you submit you get your score, section-wise accuracy and time, and a full solution for every question with a link to the study material.</li></ul>'
-                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt mk-go" type="button">Start the test</button>'
                 + (f'<a class="btn ghost" href="/model-papers/{m["slug"]}/">Read the paper with answers</a>' if m.get('model') else '') +
                 f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'
-                '<div id="mk-info" style="margin-top:10px"></div></div>' + covers +
+                '</div>' + covers +
                 '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>') if not hi else (
                 f'<div class="panel"><h2>टेस्ट पैटर्न</h2><div class="tw"><table><thead><tr><th>खंड</th><th>प्रश्न</th><th>अंक</th>' + ('<th>समय</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>अंक योजना:</b> {e(marking)}</p></div>'
@@ -5615,9 +5636,9 @@ def build_mocks():
                 '<li><b>सेव करें और आगे</b> आपका उत्तर सेव करता है; <b>रिव्यू के लिए चिह्नित करें और आगे</b> प्रश्न को दोबारा देखने के लिए चिह्नित करता है। जिन प्रश्नों का उत्तर दिया गया है और जो चिह्नित हैं, वे भी जाँचे जाते हैं।</li>'
                 '<li>आपकी प्रगति इसी डिवाइस पर सेव रहती है, इसलिए पेज बंद होने पर भी आप वहीं से जारी रख सकते हैं।</li>'
                 '<li>सबमिट करने के बाद आपको स्कोर, खंडवार सटीकता और समय, और हर प्रश्न का पूरा हल स्टडी मटेरियल के लिंक के साथ मिलता है।</li></ul>'
-                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">टेस्ट शुरू करें</button>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt mk-go" type="button">टेस्ट शुरू करें</button>'
                 f'<a class="btn ghost" href="{guide}">{e(SHORT[k])} परीक्षा गाइड</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">स्टडी मटेरियल</a>' if k in BOOKS else '') + '</div>'
-                '<div id="mk-info" style="margin-top:10px"></div></div>' + covers +
+                '</div>' + covers +
                 '<p class="small muted">सभी प्रश्न मौलिक हैं, जो A2Z Prep के लिए असली परीक्षा की शैली और स्तर पर लिखे गए हैं। ये पिछले प्रश्नपत्रों से कॉपी नहीं किए गए हैं।</p></div>'))
                 + '</div></div></section><script src="/assets/mock.js" defer></script>')
         path = f'/mock-tests/{m["slug"]}/'
@@ -5627,6 +5648,9 @@ def build_mocks():
                          body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/', lang=m.get('lang')).replace(
                   lang_switch(path), (f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="en" title="English">EN</a>' if hi else f'<a class="lswitch" href="/mock-tests/{twin[0]["slug"]}/" lang="hi" title="हिंदी में">हि</a>') if twin else ('<a class="lswitch" href="/mock-tests/" lang="en" title="English">EN</a>' if hi else lang_switch(path)), 1).replace('<link rel="canonical"', '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1 if m.get('model') else 0))
         cards.setdefault(k, []).append((path, m, nq, maxm))
+    for k in cards:
+        one = {c[0]: c for c in cards[k]}   # a test entered twice is listed once
+        cards[k] = sorted(one.values(), key=lambda c: mock_rank(c[1]['title']))
     order = sorted(cards, key=lambda k: upc_by[k]['d'] if k in upc_by else '9999')
     def fold(c, what, n=4): return ''.join(c) + '</div>' if len(c) <= n + 1 else ''.join(c[:n]) + f'</div><details class="mk-more"><summary>Show {len(c) - n} more {what}</summary><div class="mk-list">{"".join(c[n:])}</div></details>'
     html_ = ''
@@ -5707,15 +5731,15 @@ def build_short_tests():
         path = f'/mock-tests/{t["slug"]}/'
         body = (f'<section><div class="wrap stack mk-start" style="max-width:1200px"><div id="mock" data-src="/assets/mocks/{t["slug"]}.json" data-id="{t["slug"]}">'
                 f'<div class="stack" style="max-width:820px"><div><p class="eyebrow">Free timed practice test · {e(SHORT[k])}</p><h1>{e(t["title"])}</h1>'
-                f'<p class="lead">{kind}: {len(qs)} questions · {len(qs)} marks · {t["mins"]} minutes. This is a short practice test, not a full-length mock of the {e(SHORT[k])} pattern.</p></div>'
+                f'<p class="lead">{kind}: {len(qs)} questions · {len(qs)} marks · {t["mins"]} minutes. This is a short practice test, not a full-length mock of the {e(SHORT[k])} pattern.</p>' + start_row('Start the test', f'The {t["mins"]} minute timer starts when you press it.') + '</div>'
                 '<div class="panel"><h2>Instructions</h2><ul>'
                 '<li>The timer starts when you press <b>Start the test</b>. The test submits itself when the time runs out.</li>'
                 '<li>Each question carries 1 mark. There is no negative marking in this practice test.</li>'
                 '<li>Your progress is saved on this device, so you can resume if the page closes.</li>'
                 '<li>After you submit you get your score and a full solution for every question.</li></ul>'
-                '<div class="btns" style="margin-top:12px"><button class="btn alt" type="button" id="mk-start">Start the test</button>'
+                '<div class="btns" style="margin-top:12px"><button class="btn alt mk-go" type="button">Start the test</button>'
                 f'<a class="btn ghost" href="{prac_url(k)}">All {e(SHORT[k])} practice questions</a><a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a></div>'
-                '<div id="mk-info" style="margin-top:10px"></div></div>'
+                '</div>'
                 '<p class="small muted">All questions are original practice questions written for A2Z Prep. They are not previous-year questions.</p></div>'
                 '</div></div></section><script src="/assets/mock.js" defer></script>')
         write(path, page(path, f'{t["title"]} (Free, Timed) | A2Z Prep',
