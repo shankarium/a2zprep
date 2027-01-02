@@ -6212,7 +6212,7 @@ def build_hindi():
                  + (f'<a class="btn ghost" href="{BOOKS[k]}">मुफ़्त स्टडी मटेरियल</a>' if k in BOOKS else '') + f'<a class="btn ghost" href="/{sl}/syllabus/">सिलेबस (अंग्रेज़ी)</a>')
         body = f"""<section><div class="wrap stack" lang="hi" style="max-width:880px"><div><p class="eyebrow">हिंदी में परीक्षा गाइड</p><h1>{e(H['title'])}</h1>
 <p class="lead">{e(H['about'])}</p>{cd}<div class="btns" style="margin-top:10px">{links}</div></div>
-<div class="facts"><div class="fact"><small>योग्यता</small><b>{QUAL_HI(k)}</b></div><div class="fact"><small>आयु सीमा (सामान्य)</small><b>{age}</b></div><div class="fact"><small>शुरुआती मूल वेतन</small><b>{pay_range(k)}</b></div><div class="fact"><small>रिक्तियाँ</small><b>{e(H['vac'])}</b></div></div>
+<div class="facts"><div class="fact"><small>योग्यता</small><b>{QUAL_HI(k)}</b></div><div class="fact"><small>आयु सीमा (सामान्य)</small><b>{H.get('age') or age}</b></div><div class="fact"><small>शुरुआती मूल वेतन</small><b>{pay_range(k)}</b></div><div class="fact"><small>रिक्तियाँ</small><b>{e(H['vac'])}</b></div></div>
 <div class="panel"><h2>आयु सीमा और छूट</h2><p style="margin-top:6px">{e(H['age_note'])}</p>{f'<p class="small muted" style="margin-top:6px">{e(H["relax"])}</p>' if H.get("relax") else '' if "relax" in H else '<p class="small muted" style="margin-top:6px">आरक्षित वर्गों को ऊपरी आयु सीमा में छूट: OBC 3 वर्ष, SC/ST 5 वर्ष, दिव्यांग (PwBD) 10 वर्ष (आरक्षित PwBD को अधिक), पूर्व सैनिकों को नियमानुसार।</p>'}</div>
 <div class="panel"><h2>किसे आवेदन करना चाहिए</h2><p style="margin-top:6px">{e(H['who'])}</p></div>
 <div class="panel"><h2>चयन प्रक्रिया</h2><ol class="clean" style="margin-top:8px">{sel}</ol></div>
