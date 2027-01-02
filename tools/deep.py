@@ -327,6 +327,9 @@ def update_box(k, B):
     if not u or not u.get('intro'):
         return ''
     sh, slug = B['SHORT'].get(k) or B['ENT'][k]['short'], B['SLUG'][k]
+    import lean as LEAN
+    if LEAN.on(k):   # one sentence here, two when a caution or a live stage follows; the update page has every stage
+        return (f'<section class="latest" aria-label="Latest update"><h2>{e(sh)} latest update</h2><p>{e(" ".join(re.split(r"(?<=[.])[ ](?=[A-Z])", u["intro"])[:2 if "reported" in u["intro"] or "confirm" in u["intro"] or any(x[2] == "live" for x in u.get("stages", [])) else 1]))} <a href="/{slug}/{B["UPD_SLUG"]}/">Every stage, with sources →</a></p><p class="small">Checked {e(u["updated"])}</p></section>')
     nx = [s for s in u.get('stages', []) if s[2] in ('live', 'next')][:2]
     aw = [a['note'] for a in B['AWAIT'] if a['code'] == k and a['note'] not in u['intro']][:1]
     li = ''.join(f'<li><b>{e(a)}:</b> {e(b)}</li>' for a, b, _ in nx) or ''.join(f'<li>{e(a)}</li>' for a in aw)
@@ -373,7 +376,8 @@ def topic_sections(k, B, pattern=True):
     sh, slug, s, h = B['SHORT'][k], B['SLUG'][k], B['S'][k], ''
     if pattern:
         h += sec('pattern', f'{sh} exam pattern', stages_html(k, B) + f'<p class="small" style="margin-top:8px"><a href="/{slug}/syllabus/">Full {e(sh)} syllabus page, topic by topic →</a></p>')
-    if s.get('official') and pattern:
+    import lean as LEAN
+    if s.get('official') and pattern and not LEAN.on(k):
         body = ''.join(f'<h3 style="margin:12px 0 2px">{e(a)}</h3><p>{e("; ".join(b))}.</p>' for a, b in s['official'].items())
         h += sec('syllabus', f'{sh} syllabus in short', body, [tuple(s['officialSrc'])] if s.get('officialSrc') else None)
     w = s.get('weight')
@@ -405,6 +409,8 @@ def plan_html(k, B):
     if k in B['BOOKS']: links.append(f'<a class="btn ghost" href="{B["BOOKS"][k]}">Study notes</a>')
     if B['qcount'](k): links.append(f'<a class="btn ghost" href="{B["prac_url"](k)}">Practice questions</a>')
     links.append(f'<a class="btn ghost" href="/previous-year-papers/{slug}/">Previous papers</a>')
+    import lean as LEAN
+    if LEAN.on(k): links.append(f'<a class="btn ghost" href="/tools/study-planner/#exam={k}">Make a day-by-day plan</a>')
     return (f'<div class="panel" id="prepare"><h2>How to prepare for {e(sh)}</h2><ul class="clean" style="margin-top:8px">' + ''.join(f'<li>{e(t)}</li>' for t in PLAN[k])
             + f'</ul><div class="btns" style="margin-top:12px">{"".join(links)}</div></div>')
 
@@ -525,6 +531,8 @@ def units_html(k, B):
 
 def schedule(k, B):
     """An eight-week plan: six weeks of topics in order of weight, then two weeks of full papers."""
+    import lean as LEAN
+    if LEAN.on(k): return ''   # it listed the topics of the page a third time; the study planner makes a dated plan
     sh, slug, w = B['SHORT'][k], B['SLUG'][k], B['S'][k].get('weight') or {}
     subs = [(a, [r[0] for r in sorted(rows, key=lambda r: (-r[2], -r[1]))]) for a, rows in w.items()]
     subs = [(a, t) for a, t in subs if len(t) > 1][:4]
@@ -564,6 +572,9 @@ def samples(k, B):
     st, ns = FOC.SAMPLE_STATE.get(k, ('', 0))   # a state exam's samples show its own state's questions first
     own = sorted((q for q in B['Q'] if st and k in q['ex'] and st in q['t'] and q['l'] in 'EM' and len(q['o']) >= 4 and not q.get('p') and 30 < len(q['q']) < 330 and len(q['m']) > 60), key=lambda q: (q['l'] != 'M', q['id']))[:ns]
     pick = own + [q for x in subs for q in [y for y in by[x] if y not in own][-(n if x != 'General Awareness' or not own else 1):]]
+    import lean as LEAN
+    if LEAN.on(k):
+        pick = LEAN.samples(k, [q for q in B['Q'] if k in q['ex'] and q['l'] in 'EM' and len(q['o']) >= 4 and not q.get('p') and 40 < len(q['q']) < 330 and len(q['m']) > 60], FOC.SAMPLE_STATE.get(k, ('', 0))[0])
     if len(pick) < 3: return ''
     h = ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(B["SUBJ_NAME"].get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {B["_mhtml"](q["q"])}</summary><ol type="A">'
                 + ''.join(f'<li>{"<b>" + B["_mhtml"](o) + " ✓</b>" if j == q["a"] else B["_mhtml"](o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{B["_mhtml"](q["m"])}</p></details>' for i, q in enumerate(pick))

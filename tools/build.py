@@ -1356,9 +1356,12 @@ def build_updates():
 {faq_html}
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Dates can change. Always confirm on the official website. This page is updated as notices come out.</p></div>
 </div></section>'''
+        if LEAN.on(k):
+            i, j = body.index('<div class="panel" id="admit-card">'), body.rindex('<div class="panel"><h2>Sources</h2>')
+            body = body[:i] + LEAN.status_tail(k, globals(), off, FOC.admit_panel(k, u, globals()), None) + '\n' + body[j:]
         write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', fs['title'] + ' | A2Z Prep' if fs else f'{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result & Cut Off | A2Z Prep',
                                           f'{SHORT[k]} {u.get("yr", "2026")} admit card date, exam dates, answer key, result and previous cut-off, with official download links. Updated {u["updated"]}.',
-                                          body, crumbs=[('/', 'Home'), (f'/{slug}/', SHORT[k]), (f'/{slug}/{UPD_SLUG}/', 'Admit card and result')], jsonld=[faq_ld], nav='/upcoming-exams/'))
+                                          body, crumbs=[('/', 'Home'), (f'/{slug}/', SHORT[k]), (f'/{slug}/{UPD_SLUG}/', 'Admit card and result')], jsonld=[] if LEAN.on(k) else [faq_ld], nav='/upcoming-exams/'))
 
 # ---------------------------------------------------------------- EXAM NEWS (one page per exam stage, official sources only)
 import exam_news as XN
@@ -2000,12 +2003,15 @@ def build_guides():
         phys = f'<p style="margin-top:12px"><b>Physical standards:</b> {e(g["phys"])}</p>' if g.get('phys') else ''
         srcs = ''.join(f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(t)}</a></li>' for t, u in g['src'])
         faqs = guide_faqs(k) + DEEP.job(k, globals())[3]
+        if LEAN.on(k): faqs = LEAN.guide_faqs(faqs)
         faq_html, faq_ld = faq_block(faqs)
         faq_html = faq_html.replace('<div class="panel faq">', '<div class="panel faq" id="faq">', 1)
         subj_links = f'<a class="chip" href="{prac_url(k)}">{qcount(k)} {SHORT[k]} practice questions</a>' if qcount(k) else ''
         related = related_exams(k)
-        rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         d_top, d_pay, d_more, _ = DEEP.job(k, globals())
+        rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
+        rel_html = f'<div class="panel"><h2>Related exams</h2><ul class="clean" style="margin-top:8px">{rel}</ul></div>'
+        if LEAN.on(k): rel_html = '' if 'id="compare"' in d_more else f'<p class="small">Related exams: ' + ' · '.join(f'<a href="/{SLUG[x]}/">{SHORT[x]}</a>' for x in related) + '</p>'
         d_toc = DEEP.toc(d_top + d_pay + d_more + 'id="posts"id="faq"') if d_top else ''
         fz, f_tests = FOC.live(FOC.GUIDE.get(k), TODAY_ISO), ''
         if k in FOC.GUIDE:   # the free tests come near the top on these guides
@@ -2031,7 +2037,7 @@ def build_guides():
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}<p style="margin-top:10px"><a href="/{slug}/syllabus/">{SHORT[k]} syllabus, exam pattern and previous year papers →</a></p></div>
 {d_more}{guide_share(SHORT[k], f'/{slug}/', k in MOCK_OF)}
 {faq_html}
-<div class="panel"><h2>Related exams</h2><ul class="clean" style="margin-top:8px">{rel}</ul></div>
+{rel_html}
 </div>
 <aside class="side">
 <div class="panel"><h2 style="font-size:1.1rem;margin-bottom:10px">Eligibility</h2><dl class="list">
@@ -2079,6 +2085,9 @@ def papers_html(k):
             + '</div>')
 
 
+import lean as LEAN
+
+
 def build_syllabus():
     for k in ALLX:
         x, slug = S[k], SLUG[k]
@@ -2095,10 +2104,10 @@ def build_syllabus():
                 w += f'<h3 style="margin:14px 0 6px">{e(sname)}</h3><div class="wt">' + ''.join(
                     f'<div class="wrow"><span>{e(r[0])}</span><div class="wtrack"><div class="wfill hi" style="width:{r[2] / mx * 100:.0f}%"></div><div class="wfill" style="width:{r[1] / mx * 100:.0f}%"></div></div><span class="num">{r[1] if r[1] == r[2] else f"{r[1]}–{r[2]}"}</span></div>'
                     for r in rows) + '</div>'
-            weight = f'<div class="panel"><h2>How many questions each topic gets</h2><p class="muted small" style="margin-top:4px">Dark bar = usual minimum, light extension = maximum seen in recent papers. {e(x["wsrc"])}</p>{w}</div>'
+            weight = f'<div class="panel"><h2>How many questions each topic gets</h2><p class="muted small" style="margin-top:4px">{"" if LEAN.on(k) else "Dark bar = usual minimum, light extension = maximum seen in recent papers. "}{e(x["wsrc"])}</p>{LEAN.first_half(k, S) if LEAN.on(k) else ""}{w}</div>'
         else:
             weight = f'<div class="panel"><h2>What the papers focus on</h2><p style="margin-top:8px">{e(x["wsrc"])}</p></div>'
-        subs = ''
+        subs, labels = '', []
         for s in EXSUBJ[k]:
             n = sum(1 for q in Q if q['s'] == s and k in q['ex'])
             tops = ''.join(f'<span>{e(t)}</span>' for t in EXTOP.get((k, s), TOP[s]).split(' · '))
@@ -2137,6 +2146,7 @@ def build_syllabus():
                 label = 'General Knowledge and ' + {'KLDC': 'Kerala', 'TNG4': 'Tamil Nadu', 'BPSC': 'Bihar'}[k] + ' GK'
             if k in PSC_NEW and s == 'General Awareness':
                 label = 'General Studies and ' + PSC_NEW[k][3]
+            labels.append((label, n))
             subs += f'<div style="margin-top:16px"><h3>{e(label)}</h3><div class="topics">{tops}</div>' + (f'<p style="margin-top:8px"><a href="{prac_url(k)}">Practise {SHORT[k]} {e(label.split(" (")[0] if k == "CAF" else SUBJ_NAME.get(s, s))} questions ({n}) →</a></p>' if n else '') + '</div>'
         first = x['stages'][0]
         faqs = [
@@ -2155,10 +2165,23 @@ def build_syllabus():
 {faq_html}
 <p class="muted small">Patterns are from the latest notifications and published exam analyses. Always confirm with the official notice before the exam.</p>
 </div></section>'''
+        if LEAN.on(k):
+            _upd = f' · <a href="/{slug}/{UPD_SLUG}/">Admit card, answer key and result →</a>' if k in UPD else ''
+            _mw = f'<p style="margin-top:10px"><a href="{MW.hub(k)}">{SHORT[k]} mains answer writing: {MW.count(k)} questions with model answers →</a></p>' if k in MW.SETS else ''
+            _pr = LEAN.practice_line(k, globals(), labels) + _mw
+            body = f'''<section><div class="wrap stack">
+<div><p class="eyebrow">Syllabus and exam pattern</p><h1>{SHORT[k]} Syllabus and Exam Pattern</h1>
+<p class="lead">{LEAN.syllabus_lead(k, S, SHORT[k], slug, _upd)}</p>
+<p class="updated">Last updated {UPDATED}</p></div>
+<div class="grid2">{stages}</div>
+{weight}
+{official_html(k)}{LEAN.papers(k, globals())}{f'<div class="panel"><h2>Practise {SHORT[k]} by subject</h2>{_pr}</div>' if _pr else ''}
+<p class="muted small">Confirm the pattern with the official notice before the exam.</p>
+</div></section>'''
         write(f'/{slug}/syllabus/', page(f'/{slug}/syllabus/', f'{SHORT[k]} Syllabus {SYEAR.get(k, "2026")} & Exam Pattern | A2Z Prep',
                                          f'{SHORT[k]} syllabus and exam pattern: questions and marks per section, time, negative marking, full topic list and topic-wise weightage from recent papers. Free practice questions.',
                                          body, crumbs=[('/', 'Home'), ('/syllabus/', 'Syllabus'), (f'/{slug}/syllabus/', f'{SHORT[k]} syllabus')],
-                                         jsonld=[faq_ld], nav='/syllabus/'))
+                                         jsonld=[] if LEAN.on(k) else [faq_ld], nav='/syllabus/'))
     def _items(ks):
         return ''.join(f'<a href="/{SLUG[k]}/syllabus/">{SHORT[k]} syllabus<span>{sum(len(st["rows"]) for st in S[k]["stages"])} sections</span></a>' for k in ks)
     body = (f'<section><div class="wrap"><h1>Syllabus and Exam Pattern for Every Exam</h1><p class="lead">Pick an exam to see sections, marks, negative marking, the official syllabus, topic weightage and previous papers.</p><p class="updated">Last updated {UPDATED}</p>'
