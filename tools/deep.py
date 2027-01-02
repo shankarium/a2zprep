@@ -262,7 +262,7 @@ PLAN = {
               'Current affairs carries 15 marks. Cover the last 12 months, with extra care for Kerala schemes, awards and appointments.',
               'English, the regional language, and arithmetic with reasoning carry 10 marks each. Practise them for 30 minutes a day until you lose no more than one mark in each.',
               'One preliminary exam covers many posts, so apply for every post you are eligible for and give confirmation on time.'],
-    'TNG4': ['The Tamil part carries 100 of the 200 questions. You must reach its minimum before the rest of your paper is valued.',
+    'TNG4': ['The Tamil part carries 100 of the 200 questions. You need at least 60 of its 150 marks (40%), or the rest of your paper is not valued. The notice gives 90 as the minimum qualifying marks for all communities.',
              'Grammar brings 25 of the 100 Tamil questions. The Class 6 to 10 school textbooks are the best source.',
              'There is no negative marking, so mark an answer for all 200 questions.',
              'In General Studies, Tamil Nadu history and culture and the state’s economy and administration bring 20 questions each. Study them before all-India topics.',
@@ -560,7 +560,10 @@ def samples(k, B):
         by.setdefault(q['s'], []).append(q)
     subs = [x for x in B['EXSUBJ'][k] if x in by][:4]
     n = MORE.get(k) or (3 if len(subs) > 1 else 6)
-    pick = [q for x in subs for q in by[x][-n:]]
+    import focus_pages as FOC
+    st, ns = FOC.SAMPLE_STATE.get(k, ('', 0))   # a state exam's samples show its own state's questions first
+    own = sorted((q for q in B['Q'] if st and k in q['ex'] and st in q['t'] and q['l'] in 'EM' and len(q['o']) >= 4 and not q.get('p') and 30 < len(q['q']) < 330 and len(q['m']) > 60), key=lambda q: (q['l'] != 'M', q['id']))[:ns]
+    pick = own + [q for x in subs for q in [y for y in by[x] if y not in own][-(n if x != 'General Awareness' or not own else 1):]]
     if len(pick) < 3: return ''
     h = ''.join(f'<details class="pyqq"><summary><span class="muted small">{e(B["SUBJ_NAME"].get(q["s"], q["s"]))} · {e(q["t"])}</span><br>Q{i + 1}. {B["_mhtml"](q["q"])}</summary><ol type="A">'
                 + ''.join(f'<li>{"<b>" + B["_mhtml"](o) + " ✓</b>" if j == q["a"] else B["_mhtml"](o)}</li>' for j, o in enumerate(q['o'])) + f'</ol><p class="small">{B["_mhtml"](q["m"])}</p></details>' for i, q in enumerate(pick))

@@ -91,6 +91,7 @@ for _k, _v in PSC_NEW.items():
     ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'State'; EXSUBJ[_k] = [GA, QA, RE]
 # Teacher exams from the December 2026 gap release (see tools/teacher_exams.py)
 import teacher_exams as TCH
+import focus_pages as FOC   # TNPSC Group 4 and Kerala PSC: titles, test lists and hall ticket panel
 import deep as DEEP   # deeper sections for the top 30 exam pages, latest-update box, past-paper tables
 for _k in TCH.ORDER:
     _v = TCH.NEW[_k]; ORDER.append(_k); SLUG[_k] = _v[0]; SHORT[_k] = _v[1]; BODY[_k] = 'Teaching'; EXSUBJ[_k] = _v[3]
@@ -1336,24 +1337,26 @@ def build_updates():
         srcs = ''.join(f'<li><a href="{e(b)}" rel="nofollow noopener" target="_blank">{e(a)}</a></li>' for a, b in u['src'])
         off = e(u["official"][1].replace("https://", "").rstrip('/'))
         book = f'<a class="btn ghost" href="{BOOKS[k]}"{dl(k)}>Free study material</a>' if k in BOOKS else ''
-        faqs = [(f'When will the {SHORT[k]} admit card be released?', next((b for a, b, c in u['stages'] if 'dmit' in a or 'call letter' in a.lower()), NEWS[k]['stages']['admit-card'][1] if k in NEWS else 'Not announced yet.')),
+        faqs = [(f'When will the {SHORT[k]} admit card be released?', next((b for a, b, c in u['stages'] if 'dmit' in a or 'call letter' in a.lower() or ('all ticket' in a and 'admit' in u)), NEWS[k]['stages']['admit-card'][1] if k in NEWS else 'Not announced yet.')),
                 (f'Where do I download the {SHORT[k]} admit card and answer key?', f'Only from the official website, {u["official"][1].replace("https://", "")}. Log in with your registration number and password or date of birth. Never pay any site for an admit card.'),
                 (f'When will the {SHORT[k]} result come?', next((b for a, b, c in u['stages'] if 'esult' in a), 'Not announced yet.'))]
+        if u.get('admit'): faqs[1] = (faqs[1][0], f'Only from the official websites. {u["admit"]["steps"][0]} Never pay any site for a hall ticket.')
         faq_html, faq_ld = faq_block(faqs)
-        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result and Cut-off</h1>
+        fs = FOC.live(FOC.STATUS.get(k), TODAY_ISO)
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">Exam updates</p><h1>{e(fs["h1"]) if fs else f'{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result and Cut-off'}</h1>
 <p class="lead">{e(u["intro"])}</p><p class="updated">Last updated {e(u["updated"])}</p>
 <div class="btns" style="margin-top:12px"><a class="btn" href="{e(u["official"][1])}" rel="nofollow noopener" target="_blank">Go to {e(u["official"][0])}</a>{book}</div></div>
 <div class="panel"><h2>Status: every stage at a glance</h2><ul class="uplist">{rows}</ul></div>
 {notices_panel(k)}
 {cut}
-<div class="panel" id="admit-card"><h2>{SHORT[k]} admit card</h2><p style="margin-top:8px">It comes only from {off}: log in with your registration number and password or date of birth, then check the photo, centre and reporting time. <a href="{HELP}#admit-card">Steps with what to carry</a></p></div>
+{FOC.admit_panel(k, u, globals()) or f'<div class="panel" id="admit-card"><h2>{SHORT[k]} admit card</h2><p style="margin-top:8px">It comes only from {off}: log in with your registration number and password or date of birth, then check the photo, centre and reporting time. <a href="{HELP}#admit-card">Steps with what to carry</a></p></div>'}
 <div class="panel" id="answer-key"><h2>{SHORT[k]} answer key: work out your score</h2>{score_rows(k)}<p class="small" style="margin-top:8px"><a href="/tools/score-calculator/">Free score calculator</a> · <a href="{HELP}#answer-key">How to raise an objection</a></p></div>
 <div class="panel" id="result"><h2>{SHORT[k]} result and what comes next</h2>{next_steps(k)}<p class="small" style="margin-top:8px"><a href="{HELP}#result">How to find your roll number in the result</a> · <a href="/cut-off/">Previous cut-offs</a></p></div>
 <div class="panel"><h2>Prepare for {SHORT[k]}</h2><div class="btns" style="margin-top:8px"><a class="btn ghost" href="/{slug}/">Exam guide</a><a class="btn ghost" href="/{slug}/syllabus/">Syllabus and pattern</a><a class="btn ghost" href="/upcoming-exams/">All upcoming exams</a></div></div>
 {faq_html}
 <div class="panel"><h2>Sources</h2><ul class="clean" style="margin-top:8px">{srcs}</ul><p class="muted small" style="margin-top:6px">Dates can change. Always confirm on the official website. This page is updated as notices come out.</p></div>
 </div></section>'''
-        write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', f'{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result & Cut Off | A2Z Prep',
+        write(f'/{slug}/{UPD_SLUG}/', page(f'/{slug}/{UPD_SLUG}/', fs['title'] + ' | A2Z Prep' if fs else f'{SHORT[k]} Admit Card {u.get("yr", "2026")}, Answer Key, Result & Cut Off | A2Z Prep',
                                           f'{SHORT[k]} {u.get("yr", "2026")} admit card date, exam dates, answer key, result and previous cut-off, with official download links. Updated {u["updated"]}.',
                                           body, crumbs=[('/', 'Home'), (f'/{slug}/', SHORT[k]), (f'/{slug}/{UPD_SLUG}/', 'Admit card and result')], jsonld=[faq_ld], nav='/upcoming-exams/'))
 
@@ -2004,9 +2007,13 @@ def build_guides():
         rel = ''.join(f'<li><a href="/{SLUG[x]}/">{SHORT[x]}</a> <span class="muted small">– {e(first_sentence(G[x]["about"]))}</span></li>' for x in related)
         d_top, d_pay, d_more, _ = DEEP.job(k, globals())
         d_toc = DEEP.toc(d_top + d_pay + d_more + 'id="posts"id="faq"') if d_top else ''
+        fz, f_tests = FOC.live(FOC.GUIDE.get(k), TODAY_ISO), ''
+        if k in FOC.GUIDE:   # the free tests come near the top on these guides
+            _m = re.search(r'<div class="panel" id="papers">.*?</table></div></div>', d_more, re.S)
+            if _m: f_tests, d_more = _m.group(0), d_more.replace(_m.group(0), '', 1)
         body = f'''<section style="padding-bottom:0"><div class="wrap">
 <p class="eyebrow">{e(g['body'])}</p>
-<h1>{SHORT[k]}: Eligibility, Age Limit, Salary, Posts and Career Path</h1>
+<h1>{e(fz['h1']) if fz else SHORT[k] + ': Eligibility, Age Limit, Salary, Posts and Career Path'}</h1>
 <p class="lead">{e(g['full'])}. {e(g['about'])}</p>
 {prep_bar(k)}{DEEP.update_box(k, globals())}{start_bar(k)}{author_line(k)}{('<p class="small hilink"><a href="/hi/' + SLUG[k] + '/" lang="hi">यह गाइड हिंदी में पढ़ें →</a></p>') if k in HI_KEYS else ''}{('<p class="small hilink"><a href="/ml/kerala-psc-quiz/" lang="ml">മലയാളം ഡെയ്‌ലി ക്വിസും കുറിപ്പുകളും →</a></p>') if k in ('KLDC', 'KLDEG', 'KLSI') else ''}
 <div class="facts">
@@ -2015,10 +2022,10 @@ def build_guides():
 <div class="fact"><small>Starting basic pay</small><b class="num">{pay_range(k)}</b></div>
 <div class="fact"><small>Vacancies</small><b class="num">{e(g['vac'])}</b></div></div>
 <div class="layout"><div class="stack">
-{d_toc}{upbox(k)}{imp_links(k)}{d_top}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
+{d_toc}{FOC.last_days(k, globals())}{upbox(k)}{f_tests}{imp_links(k)}{d_top}<div class="panel"><h2>Who should apply for {SHORT[k]}</h2><p style="margin-top:8px">{e(g['who'])}</p></div>
 <div class="panel" id="posts"><h2>{SHORT[k]} posts, departments and salary</h2>
 <div class="tscroll" style="margin-top:8px"><table><thead><tr><th>Post</th><th>Where you work</th><th class="r">Pay level</th><th class="r">Starting basic pay</th></tr></thead><tbody>{posts}</tbody></table></div>
-<p class="muted small" style="margin-top:8px">{'The Agniveer package is fixed. DA and HRA are not added to it, and 30% goes into the exit fund.' if k in AGNIVEER else 'Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.'}</p></div>
+<p class="muted small" style="margin-top:8px">{'The Agniveer package is fixed. DA and HRA are not added to it, and 30% goes into the exit fund.' if k in AGNIVEER else 'Basic pay at entry on the state government pay scale. Take-home pay is higher once DA, HRA and other allowances are added.' if k in FOC.GUIDE else 'Basic pay at entry: 7th Pay Commission for central jobs, the bipartite settlement for banks, state pay scales for state jobs. Take-home pay is higher once DA, HRA and other allowances are added.'}</p></div>
 {d_pay}<div class="panel"><h2>What the job involves</h2><ul class="clean" style="margin-top:8px">{role}</ul></div>
 <div class="panel"><h2>{SHORT[k]} career path and promotions</h2><div class="path" style="margin-top:10px">{career}</div><p class="muted" style="margin-top:12px">{e(g['careerNote'])}</p></div>
 <div class="panel"><h2>{SHORT[k]} selection process</h2><ol class="clean" style="margin-top:8px">{sel}</ol>{phys}<p style="margin-top:10px"><a href="/{slug}/syllabus/">{SHORT[k]} syllabus, exam pattern and previous year papers →</a></p></div>
@@ -2042,6 +2049,7 @@ def build_guides():
 </aside></div></div></section>'''
         title = f'{SHORT[k]} {SYEAR.get(k, "2026")}: Eligibility, Age Limit, Salary, Posts | A2Z Prep'
         desc = f'{SHORT[k]} guide: {ex_qual(k)} eligibility, age {agestr(g)}, starting pay {pay_range(k)}, posts, job role, promotions and selection process. Free and updated.'
+        if fz: title, desc = fz['title'] + ' | A2Z Prep', fz.get('desc', desc)
         write(f'/{slug}/', page(f'/{slug}/', title, desc, body,
                                 crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (f'/{slug}/', SHORT[k])],
                                 jsonld=[faq_ld], nav='/exams/'))
@@ -3758,6 +3766,7 @@ def build_states():
         noteh = f'<div class="panel"><h2>Free {e(st)} notes and study material</h2><div class="chips" style="margin-top:8px">{nh}</div></div>' if nh else ''
         mk = ''.join(f'<a class="chip" href="{MOCK_OF[k]}">{e(SHORT[k])} mock test</a>' for k in ks if k in MOCK_OF)
         mkh = f'<div class="panel"><h2>Free {e(st)} mock tests</h2><div class="chips" style="margin-top:8px">{mk}</div></div>' if mk else ''
+        if st in FOC.STATE: mkh = f'<div class="panel" id="mock-tests"><h2>Free {e("Kerala PSC" if st == "Kerala" else "TNPSC")} mock tests</h2><p class="muted" style="margin-top:4px">Timed, with your score and a solution for every question. Written by A2Z Prep on the exam pattern; they are not previous-year papers.</p>{FOC.state_tests(ks, globals())}</div>'
         cen = ''.join(f'<a class="chip" href="/{SLUG[k]}/">{e(SHORT[k])}</a>' for k in CENTRAL if k in SLUG)
         fq = urllib.parse.quote(st)
         names = ', '.join(SHORT[k] for k in ks)
@@ -3765,7 +3774,7 @@ def build_states():
                 (f'Can candidates from other states apply for {st} exams?', 'It depends on the exam. Some are open to every Indian citizen with reserved seats and age relaxation only for the state\'s residents; others need a domicile certificate or the state\'s language. Each exam guide and the Career & Exam Finder say what the official notice states, and say so where we could not confirm a rule.'),
                 (f'Which central government exams can I take from {st}?', 'SSC, Railway (RRB) and bank (IBPS and SBI) exams recruit across India, so candidates from ' + st + ' apply for them like anyone else. The Career & Exam Finder shows which of them fit your qualification, age and category.')]
         faq_html, faq_ld = faq_block(faqs)
-        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">State government exams</p><h1>{e(st)} Government Exams 2026–27: Dates, Eligibility and Free Preparation</h1>
+        body = f'''<section><div class="wrap stack"><div><p class="eyebrow">State government exams</p><h1>{e(FOC.STATE[st]['h1']) if st in FOC.STATE else e(st) + ' Government Exams 2026–27: Dates, Eligibility and Free Preparation'}</h1>
 <p class="lead">Every {e(st)} exam on A2Z Prep in one place: {e(names)}. See the next dates, the latest updates with their source, free notes and mock tests, and the central exams you can also take.</p>
 <p class="updated">Last updated {UPDATED}</p>
 <p style="margin-top:10px"><a class="btn" href="{FINDER}?st={fq}">Find the exams I can apply for in {e(st)}</a></p></div>
@@ -3774,7 +3783,7 @@ def build_states():
 <div class="panel"><h2>Central government exams open to {e(st)} candidates</h2><p class="small muted">SSC, Railway and bank exams recruit across India.</p><div class="chips" style="margin-top:8px">{cen}</div></div>
 {faq_html}</div></section>'''
         desc = f'{st} government exams 2026–27: {names}. Next exam dates, latest updates with sources, eligibility, free notes, practice questions and mock tests.'
-        write(path, page(path, f'{st} Government Exams 2026–27: Dates, Eligibility & Free Prep | A2Z Prep', desc, body,
+        write(path, page(path, FOC.STATE[st]['title'] + ' | A2Z Prep' if st in FOC.STATE else f'{st} Government Exams 2026–27: Dates, Eligibility & Free Prep | A2Z Prep', desc, body,
                          crumbs=[('/', 'Home'), ('/exams/', 'Job exams'), (STATE_HUB, 'State government exams'), (path, st)], jsonld=[faq_ld], nav='/exams/'))
 
 
@@ -5627,7 +5636,7 @@ def build_mocks():
                 '<div class="btns" style="margin-top:12px"><button class="btn alt mk-go" type="button">Start the test</button>'
                 + (f'<a class="btn ghost" href="/model-papers/{m["slug"]}/">Read the paper with answers</a>' if m.get('model') else '') +
                 f'<a class="btn ghost" href="/{SLUG[k]}/">{e(SHORT[k])} exam guide</a>' + (f'<a class="btn ghost" href="{BOOKS[k]}">Study material</a>' if k in BOOKS else '') + '</div>'
-                '</div>' + covers +
+                '</div>' + FOC.siblings(k, m['slug'], globals()) + covers +
                 '<p class="small muted">All questions are original, written for A2Z Prep in the style and level of the real exam. They are not copied from past papers.</p></div>') if not hi else (
                 f'<div class="panel"><h2>टेस्ट पैटर्न</h2><div class="tw"><table><thead><tr><th>खंड</th><th>प्रश्न</th><th>अंक</th>' + ('<th>समय</th>' if m['sectional'] else '') +
                 f'</tr></thead><tbody>{rows}</tbody></table></div><p style="margin-top:8px"><b>अंक योजना:</b> {e(marking)}</p></div>'
@@ -5643,7 +5652,7 @@ def build_mocks():
                 '<p class="small muted">सभी प्रश्न मौलिक हैं, जो A2Z Prep के लिए असली परीक्षा की शैली और स्तर पर लिखे गए हैं। ये पिछले प्रश्नपत्रों से कॉपी नहीं किए गए हैं।</p></div>'))
                 + '</div></div></section><script src="/assets/mock.js" defer></script>')
         path = f'/mock-tests/{m["slug"]}/'
-        write(path, page(path, f'{m["title"]} (' + t('Free, Timed', 'मुफ़्त, टाइम्ड') + ') | A2Z Prep',
+        write(path, page(path, FOC.MOCK_TITLE[m['slug']] + ' | A2Z Prep' if m['slug'] in FOC.MOCK_TITLE else f'{m["title"]} (' + t('Free, Timed', 'मुफ़्त, टाइम्ड') + ') | A2Z Prep',
                          t(f'Free {m["title"]}: {nq} original questions, {m["mins"]} minutes, real exam marking, instant score, section-wise analysis and full solutions.',
                            f'मुफ़्त {m["title"]}: {nq} मौलिक प्रश्न, {m["mins"]} मिनट, असली परीक्षा जैसी अंक योजना, तुरंत स्कोर, खंडवार विश्लेषण और हर प्रश्न का पूरा हल।'),
                          body, crumbs=[('/', 'Home'), ('/mock-tests/', 'Mock tests'), (path, m['title'])], nav='/mock-tests/', lang=m.get('lang')).replace(
