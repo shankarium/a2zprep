@@ -223,8 +223,9 @@ def words(s):
     return len(html.unescape(re.sub(r'<[^>]+>', ' ', b)).split())
 
 
+# Current affairs: the hub and the month pages are open; day and topic pages repeat the month page (Jan 2027).
 # Sections open to Google by rule; any other page must be listed in tools/keep_open.json (Dec 2026, after Google dropped most of the site).
-CORE = re.compile(r'^/$|^/[^/]+/$|^/[^/]+/(syllabus|admit-card-answer-key-result)/$|^/(practice|current-affairs|tools|exam-analysis|state-government-exams)/')
+CORE = re.compile(r'^/$|^/[^/]+/$|^/[^/]+/(syllabus|admit-card-answer-key-result)/$|^/(practice|tools|exam-analysis|state-government-exams)/|^/current-affairs/[a-z]+-20\d\d/$')
 
 
 def close_weak(files, head):
