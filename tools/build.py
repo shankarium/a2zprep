@@ -545,7 +545,7 @@ STATE_EXTRA = {'Tamil Nadu': ['/study/tamil-nadu-', '/study/tnpsc-'], 'Bihar': [
 STATE_FILTER_EXTRA = {'Bihar': ['/study/bpsc-'], 'Uttar Pradesh': ['/study/upsssc-', '/study/upessc-', '/study/uppsc-'], 'Rajasthan': ['/study/rpsc-'],
                       'Maharashtra': ['/study/mpsc-'], 'Madhya Pradesh': ['/study/mppsc-'], 'Kerala': ['/study/kerala-', '/study/ktet-', '/study/malayalam-for-kerala-psc/']}
 for _st in set(STATE_OF.values()):
-    STATE_FILTER_EXTRA.setdefault(_st, []).append('/practice/general-awareness-and-science/' + _st.lower().replace(' ', '-') + '-gk/')
+    STATE_FILTER_EXTRA.setdefault(_st, []).extend(['/practice/general-awareness-and-science/' + _st.lower().replace(' ', '-') + '-gk/', '/mock-tests/' + _st.lower().replace(' ', '-') + '-gk-practice-set-'])
 STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh',
           'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha',
           'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal']
@@ -553,7 +553,8 @@ UTS = ['Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and 
        'Ladakh', 'Lakshadweep', 'Puducherry']
 
 
-def stbar():
+def stbar(default=''):
+    """default='all': a visitor who has not picked a filter yet sees every state's exams on this page, not national exams only."""
     pre, n = {}, {}
     for k, st in STATE_OF.items():
         sl = SLUG[k]
@@ -567,7 +568,7 @@ def stbar():
                  {f'/study-material/{b}/' for b in set(WEBBOOK_OF.values()) if not any(STATE_OF.get(c) for c, bb in WEBBOOK_OF.items() if bb == b)})
     data = html.escape(json.dumps({'pre': pre, 'n': n, 'ex': sorted(set(SLUG.values())), 'nat': nat}), quote=True)
     opt = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
-    return (f'<div class="stbar" data-map="{data}"><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
+    return (f'<div class="stbar" data-map="{data}"' + (f' data-default="{default}"' if default else '') + f'><label for="st-sel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Show exams for</label>'
             f'<select id="st-sel"><option value="">All India (national and every state)</option><option value="national">National exams only</option><optgroup label="Your state first, then national">{opt(STATES)}</optgroup>'
             f'<optgroup label="Union Territories">{opt(UTS)}</optgroup></select>'
@@ -653,9 +654,9 @@ def og_key(path):
     return 'default'
 
 
-def place_stbar(body):
+def place_stbar(body, default=''):
     """Put the state filter just below the page heading and its lead paragraph, not above the title."""
-    bar = '<div class="stwrap stin">' + stbar() + '</div>'
+    bar = '<div class="stwrap stin">' + stbar(default) + '</div>'
     i = body.find('</h1>')
     if i < 0:
         return bar + body
@@ -925,7 +926,7 @@ def page(path, title, desc, body, crumbs=None, jsonld=None, nav=None, h1_in_body
 {lang_switch(path)}{ACCT}</div></header>
 {crumbh}
 <main id="main">
-{place_stbar(body) if path in STBAR_PAGES else body}
+{place_stbar(body, 'all' if path == '/mock-tests/' else '') if path in STBAR_PAGES else body}
 </main>
 {'' if path in ('/', '/request/') else f'<aside class="fbstrip"><div class="wrap"><p><b>Missing an exam, a topic or more questions?</b> <span class="muted">Tell us and we will add it.</span></p><a class="btn ghost" href="/request/#from={quote(path)}">Request it</a></div></aside>'}
 <footer class="site"><div class="wrap cols">

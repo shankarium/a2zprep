@@ -338,6 +338,7 @@
   var M;try{M=JSON.parse(bars[0].getAttribute('data-map'))}catch(e){return}
   var KEY='a2z-state',cur='national',saved=null,locNote='';try{saved=localStorage.getItem(KEY)}catch(e){}
   if(saved!==null)cur=saved==='all'?'':saved;
+  else if(bars[0].getAttribute('data-default')==='all')cur='';
   var main=document.getElementById('main')||document.body,busy=false;
   function stOf(h){for(var s in M.pre)for(var i=0;i<M.pre[s].length;i++)if(h.indexOf(M.pre[s][i])===0)return s;return ''}
   function seg(h){var m=/^\/([^\/?#]+)\//.exec(h);return m?m[1]:''}
@@ -410,7 +411,7 @@
     var natOn=box&&exLinks(main).some(function(a){return !box.contains(a)&&kind(a.getAttribute('href'))==='nat'});
     if(natOn){var nh=document.createElement('h2');nh.className='sthead stnat';nh.textContent='National exams';box.appendChild(nh)}
     var n=cur&&cur!=='national'?(M.n[cur]||0):0,html,pre=locNote&&locNote===cur?'Your location: <b>'+esc(cur)+'</b>. ':'',clr=' <button type="button" class="stclr">Show all India</button>';
-    if(!cur)html='Showing national exams and every state\'s exams.';
+    if(!cur)html='Showing national exams and every state\'s exams. Choose your state from the list to see its exams first.';
     else if(cur==='national')html='Showing national exams only. For state exams like Kerala PSC, TNPSC or BPSC, choose your state, or All India, from the list.';
     else if(n&&here)html='Showing '+esc(cur)+(box&&!natOn?' exams.':' exams first, then national exams.')+clr;
     else if(n)html='There are no '+esc(cur)+' exams on this page yet, so national exams are shown.'+clr;
