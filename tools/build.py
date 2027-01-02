@@ -229,6 +229,7 @@ CHECKED.update(TCH.CHECKED)
 CHECKED.update(PSU.CHECKED)
 CHECKED.update(PS2.CHECKED)
 CHECKED.update(_PC.CHECKED)
+import official_notices as _ON; _ON.apply(G, CHECKED)   # official notices read for the popular guides
 
 
 _OFFICIAL = re.compile(r'//[^/]*(\.gov\.in|\.nic\.in|\.gov\.org|ibps\.in|sbi\.co\.in|bank\.in|icai\.org|icsi\.edu|icmai\.in|rbi\.org\.in|nta\.ac\.in|natboard\.edu\.in|consortiumofnlus\.ac\.in|iitk?\w*\.ac\.in|iim\w*\.ac\.in|xatonline\.in|snaptest\.org|aiimsexams\.ac\.in|aima\.in|sofworld\.org|licindia\.in|nabard\.org|sebi\.gov\.in|iibf\.org\.in)(/|$)', re.I)
