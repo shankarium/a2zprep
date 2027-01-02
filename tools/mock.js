@@ -153,7 +153,7 @@
         if (q.p !== undefined) { if (!byP[q.p]) { byP[q.p] = []; units.push(byP[q.p]); } byP[q.p].push(qi); } else units.push([qi]);
         if (q.m) perm[si + '.' + qi] = shuffle(q.o.map(function (_, k) { return k; }));
       });
-      ord.push([].concat.apply([], shuffle(units)));
+      ord.push([].concat.apply([], T.keep ? units : shuffle(units)));  // T.keep: an official paper keeps its own question order
     });
     build(ord, perm);
     S = { ans: flat.map(function () { return null; }), mark: flat.map(function () { return false; }), seen: flat.map(function () { return false; }),
