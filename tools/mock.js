@@ -66,6 +66,8 @@
     'Challenge your friends: share your score.': 'दोस्तों को चुनौती दें: अपना स्कोर शेयर करें।', 'Solutions': 'हल', 'All': 'सभी', 'Not attempted': 'बिना प्रयास',
     'Passage': 'गद्यांश', ' ✗ (your answer)': ' ✗ (आपका उत्तर)', 'Correct answer: {0}': 'सही उत्तर: {0}', ' · your answer: ': ' · आपका उत्तर: ',
     'Explanation:': 'व्याख्या:', 'Fix these topics now: short practice set': 'इन टॉपिक को अभी सुधारें: 12 अभ्यास प्रश्न', 'Study this topic →': 'यह टॉपिक पढ़ें →', 'Nothing here.': 'यहाँ कुछ नहीं है।',
+    'Your rank on A2Z Prep': 'A2Z Prep पर आपकी रैंक', 'out of {0} students': '/ {0} छात्र', 'You scored more than {0}% of them.': 'आपका स्कोर इनमें से {0}% से ज़्यादा है।',
+    'This counts only students who signed in and finished this test here, on their first attempt. It does not predict your rank in the real exam.': 'इसमें सिर्फ़ वे छात्र गिने गए हैं जिन्होंने साइन इन करके यह टेस्ट यहाँ पूरा किया (पहला प्रयास)। यह असली परीक्षा की रैंक का अनुमान नहीं है।',
     'Last cut-off': 'पिछला कट-ऑफ़', '{0} (out of {1})': '{0} ({1} में से)', '{0} above': '{0} ज़्यादा', '{0} short': '{0} कम', 'Equal': 'बराबर',
     'A guide only: this is a practice test, and cut-offs change every year with the paper, the candidates and the vacancies.': 'यह सिर्फ़ अंदाज़ा है: यह अभ्यास टेस्ट है, और कट-ऑफ़ हर साल पेपर, उम्मीदवारों और पदों के साथ बदलता है।',
     'Source: ': 'स्रोत: ', 'More cut-offs for this exam': 'इस परीक्षा के और कट-ऑफ़', 'Show {0} more': '{0} और दिखाएँ'
@@ -91,6 +93,20 @@
       (more.length ? '<details><summary class="small">' + L('Show {0} more', more.length) + '</summary><ul class="mk-cutl">' + more.join('') + '</ul></details>' : '') +
       '<p class="small muted">' + L('A guide only: this is a practice test, and cut-offs change every year with the paper, the candidates and the vacancies.') + (c.n ? ' ' + esc(c.n) : '') + '</p>' +
       '<p class="small">' + L('Source: ') + '<a href="' + esc(c.s[1]) + '" rel="nofollow noopener" target="_blank">' + esc(c.s[0]) + '</a> · <a href="' + c.u + '">' + L('More cut-offs for this exam') + '</a></p></div>';
+  }
+
+  // rank among signed-in students on this same test (a2zRank in auth.js). Shown only once RANK_MIN others have finished it,
+  // so that a rank is never drawn from a handful of people, and only for a real attempt of 5 minutes or more.
+  var RANK_MIN = 20;
+  function rankBox(sc, secs) {
+    if (!window.a2zRank || secs < 300) return;
+    window.a2zRank(ID, sc, function (r) {
+      var b = document.getElementById('mk-rank'); if (!b || !(r.others >= RANK_MIN)) return;
+      var n = r.others + 1, pc = Math.round(100 * (r.others - r.higher - r.same) / r.others);
+      b.innerHTML = '<div class="panel mk-rank"><h2>' + L('Your rank on A2Z Prep') + '</h2><p><b>' + (r.higher + 1) + '</b> ' + L('out of {0} students', n) + '</p>' +
+        (pc >= 1 ? '<p>' + L('You scored more than {0}% of them.', pc) + '</p>' : '') +
+        '<p class="small muted">' + L('This counts only students who signed in and finished this test here, on their first attempt. It does not predict your rank in the real exam.') + '</p></div>';
+    });
   }
 
   // ---------- start screen extras (history, resume)
@@ -375,10 +391,11 @@
     var cut = T.qual ? '<p>' + (pct >= T.qual.pct ? '✅ ' : '⚠️ ') + esc(T.qual.text) + '</p>' : '';
     root.innerHTML =
       '<div class="mk-res"><p class="eyebrow">' + (auto ? L('Time over: test submitted automatically') : L('Test submitted')) + '</p><h1>' + L('Your score: {0} / {1}', num(tot), max) + '</h1>' +
-      '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + cutBox(num(tot), max) + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/#next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') +
+      '<p class="lead">' + L('{0} correct, {1} wrong, {2} not attempted · time used {3} · accuracy {4}%', ca, wa, ua, fmt(tt), ca + wa ? Math.round(100 * ca / (ca + wa)) : 0) + '</p>' + cut + '<div id="mk-rank" aria-live="polite"></div>' + cutBox(num(tot), max) + (document.documentElement.classList.contains('a2z-in') ? '' : '<p class="small mk-signnote">' + L('Your score is saved on this device. <a href="/login/#next=/my-prep/">Sign in free</a> to keep it on any device and see your performance and where to focus for your exam.') + '</p>') +
       '<div class="tw"><table class="mk-rt"><thead><tr>' + ['Section', 'Attempted', 'Correct', 'Wrong', 'Accuracy', 'Score', 'Time'].map(function (x) { return '<th>' + L(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + ana + shareBox(num(tot), max) +
       (wa && !T.nort ? '<div class="btns"><button class="btn" type="button" id="mk-retry">' + L('Retry only the {0} you got wrong', wa) + '</button></div><div id="mk-rq"></div>' : '') + '<div class="btns"><button class="btn" type="button" id="mk-again">' + L('Take the test again') + '</button><a class="btn ghost" href="/mock-tests/">' + L('All mock tests') + '</a><a class="btn ghost" href="/my-prep/">' + L('See all my progress') + '</a>' + (T.book ? '<a class="btn ghost" href="' + T.book + '">' + L('Study material') + '</a>' : '') + '</div>' +
       '<h2 style="margin-top:22px">' + L('Solutions') + '</h2><div class="mk-filter" role="group"><button type="button" class="on" data-f="all">' + L('All') + '</button><button type="button" data-f="w">' + L('Wrong') + ' (' + wa + ')</button><button type="button" data-f="u">' + L('Not attempted') + ' (' + ua + ')</button><button type="button" data-f="c">' + L('Correct') + ' (' + ca + ')</button></div><div id="mk-sol"></div></div>';
+    rankBox(num(tot), Math.round(tt));
     document.body.classList.remove('mk-on');
     $('#mk-again').onclick = function () { ls(KEY, null); fresh(); begin(); };
     var rb = $('#mk-retry'); if (rb) rb.onclick = function () {

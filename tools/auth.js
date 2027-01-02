@@ -87,6 +87,13 @@
     if (navigator.onLine === false) { if (actQ.length < 20) actQ.push([kind, detail]); return; }
     client.from('activity').insert(row).then(function () { }, function () { });
   }
+  // rank among signed-in students who finished the same mock test (rank-setup.sql). Silent when signed out, offline or not set up yet.
+  window.a2zRank = function (test, score, cb) {
+    if (!hasToken() || navigator.onLine === false) return;
+    sb().then(function (c) { return c.rpc('mock_rank', { p_test: test, p_score: score }); }).then(function (r) {
+      var x = !r.error && r.data && r.data[0]; if (x) cb({ others: +x.others, higher: +x.higher, same: +x.same });
+    }).catch(function () { });
+  };
   window.addEventListener('online', function () { if (me && client) actQ.splice(0).forEach(function (a) { act(a[0], a[1]); }); });
   function startActivity() {
     var k = 'a2z-v:' + location.pathname, seen = null;
